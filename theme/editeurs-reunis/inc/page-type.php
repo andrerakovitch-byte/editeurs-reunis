@@ -24,7 +24,7 @@ defined( 'ABSPATH' ) || exit;
  * La version du contenu de la page « Page type » : on l'augmente pour la récrire d'après les patterns, tant que la page
  * est un essai. Le jour où l'on y travaille dans l'éditeur, on cesse de l'augmenter.
  */
-const ER_PAGE_TYPE_VERSION = 9;
+const ER_PAGE_TYPE_VERSION = 10;
 
 /**
  * Une photo de la Comédie-Française, en bloc image (dans la médiathèque : er-cf-<nom>.jpg).
@@ -97,9 +97,10 @@ function er_pt_rendez_vous() {
 add_shortcode( 'er_pt_rendez_vous', 'er_pt_rendez_vous' );
 
 /**
- * Les livres, dans le dessin de la recherche (principe 13) : six cadres, deux par colonne du triptyque.
+ * Les livres, dans le dessin de la recherche (principe 13) : six cadres, deux par colonne du triptyque ; ou, selon le
+ * module qui les porte, quatre sur les deux dernières colonnes (pt-livres-gauche) ou en liste (pt-livres-liste).
  *
- * @param array $att ids (des identifiants), auteur ou rayon (un identifiant de terme), nombre (6).
+ * @param array $att ids (des identifiants), auteur ou rayon (un identifiant ou un slug de terme), nombre (6).
  */
 function er_pt_livres( $att = array() ) {
 	if ( ! function_exists( 'wc_get_products' ) || ! function_exists( 'er_recherche_vue' ) ) {
@@ -136,11 +137,13 @@ function er_pt_livres( $att = array() ) {
 	} else {
 		$args['stock_status'] = 'instock';
 	}
-	$html = '';
-	foreach ( wc_get_products( $args ) as $livre ) {
+	$html   = '';
+	$livres = wc_get_products( $args );
+	foreach ( $livres as $livre ) {
 		$html .= '<div class="er-pt-livre">' . er_recherche_vue( $livre, false ) . '</div>'; // Hors de la librairie, sans prix ; er_recherche_vue() échappe.
 	}
-	return $html ? '<div class="er-pt-livres-grille">' . $html . '</div>' : '';
+	// --er-rangs : la moitié des livres, pour le module en liste (deux colonnes de lignes).
+	return $html ? '<div class="er-pt-livres-grille" style="--er-rangs:' . (int) ceil( count( $livres ) / 2 ) . '">' . $html . '</div>' : '';
 }
 add_shortcode( 'er_pt_livres', 'er_pt_livres' );
 
@@ -416,24 +419,3 @@ function er_pt_essai( $cle, $libelle, $dessins ) {
 </script>
 	<?php
 }
-
-// L'essai des dessins des livres (28 nov. 2026, à l'essai) : « ?liv=b » sur la page type (32-page-type.css,
-// html[data-er-liv]).
-add_action(
-	'wp_head',
-	function () {
-		if ( is_page( 'page-type' ) ) {
-			er_pt_essai(
-				'liv',
-				'Essai des livres',
-				array(
-					'a' => 'Actuel',
-					'b' => 'Le titre à gauche',
-					'c' => 'Trois grands',
-					'd' => 'En liste',
-				)
-			);
-		}
-	},
-	1
-);

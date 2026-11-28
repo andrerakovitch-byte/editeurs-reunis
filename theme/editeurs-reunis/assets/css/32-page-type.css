@@ -236,38 +236,30 @@
 .er-pt > .er-pt-lignes { margin-top: 48px !important; }
 .er-pt-livres-grille .er-r-vue-cadre img { max-height: 74%; max-width: 70%; }
 
-/* L'essai des dessins des livres (28 nov. 2026, à l'essai ; « ?liv=b ») : a, l'actuel ci-dessus. */
-/* b, le titre à gauche : le titre du module et son lien sur la première colonne du triptyque, comme l'intertitre
-   d'une section ; quatre livres sur les deux autres, deux par colonne. */
-html[data-er-liv="b"] .er-pt-livres,
-html[data-er-liv="d"] .er-pt-livres { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: auto 1fr; column-gap: 12px; align-items: start; }
-html[data-er-liv="b"] .er-pt-livres > .er-pt-module-titre,
-html[data-er-liv="d"] .er-pt-livres > .er-pt-module-titre { grid-column: 1; grid-row: 1; max-width: 9em; }
-html[data-er-liv="b"] .er-pt-livres > .er-pt-lien-fleche,
-html[data-er-liv="d"] .er-pt-livres > .er-pt-lien-fleche { grid-column: 1; grid-row: 2; margin-top: 24px !important; }
-html[data-er-liv="b"] .er-pt-livres-grille,
-html[data-er-liv="d"] .er-pt-livres-grille { grid-column: 2 / span 2; grid-row: 1 / span 2; margin-top: 0 !important; }
-html[data-er-liv="b"] .er-pt-livres-grille { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-html[data-er-liv="b"] .er-pt-livre:nth-child(n+5) { display: none; }
-/* c, trois grands : trois livres, un par colonne, dans des cadres de la hauteur d'une photo du triptyque. */
-html[data-er-liv="c"] .er-pt-livres { container-type: inline-size; }
-html[data-er-liv="c"] .er-pt-livres-grille { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-html[data-er-liv="c"] .er-pt-livre:nth-child(n+4) { display: none; }
-html[data-er-liv="c"] .er-pt-livres-grille .er-r-vue-cadre { height: calc((100cqw - 24px) / 3 * 1.25); }
-html[data-er-liv="c"] .er-pt-livres-grille .er-r-vue-cadre img { max-width: 58%; max-height: 72%; }
-html[data-er-liv="c"] .er-pt-livres-grille .er-r-vue-titre { font-size: 1.0625rem; }
-/* d, en liste : le titre à gauche comme en b ; six livres en lignes entre deux filets, trois par colonne, une petite
-   couverture, le titre, l'auteur, la flèche. */
-html[data-er-liv="d"] .er-pt-livres-grille { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(3, auto); grid-auto-flow: column; gap: 0 12px; }
-html[data-er-liv="d"] .er-pt-livre { border-top: 1px solid var(--wp--preset--color--filet); }
-html[data-er-liv="d"] .er-pt-livre:nth-child(3n) { border-bottom: 1px solid var(--wp--preset--color--filet); }
-html[data-er-liv="d"] .er-pt-livre .er-r-vue { position: relative; display: grid; grid-template-columns: 64px minmax(0, 1fr); column-gap: 20px; align-items: center; padding: 14px 32px 14px 0; }
-html[data-er-liv="d"] .er-pt-livres-grille .er-r-vue-cadre { width: 64px; height: 84px; }
-html[data-er-liv="d"] .er-pt-livres-grille .er-r-vue-cadre img { max-width: 72%; max-height: 78%; }
-html[data-er-liv="d"] .er-pt-livres-grille .er-r-vue-cadre .er-r-couverture-vide { height: 64px; }
-html[data-er-liv="d"] .er-pt-livre .er-r-vue-texte { margin-top: 0; }
-html[data-er-liv="d"] .er-pt-livre .er-r-vue::after { content: "→"; position: absolute; top: 50%; right: 0; transform: translateY(-50%); font-size: 0.9375rem; transition: transform 200ms ease; }
-html[data-er-liv="d"] .er-pt-livre .er-r-vue:hover::after { transform: translate(4px, -50%); }
+/* Trois modules de livres (28 nov. 2026) : les six cadres ci-dessus (pt-livres) ; le titre à gauche (pt-livres-gauche) ;
+   en liste (pt-livres-liste). */
+/* Le titre à gauche : le titre du module et son lien sur la première colonne du triptyque, comme l'intertitre d'une
+   section ; les livres sur les deux autres, deux par colonne. En liste, la même construction. */
+.er-pt.er-pt-livres-gauche,
+.er-pt.er-pt-livres-liste { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: auto 1fr; column-gap: 12px; align-items: start; }
+.er-pt.er-pt-livres-gauche > .er-pt-module-titre,
+.er-pt.er-pt-livres-liste > .er-pt-module-titre { grid-column: 1; grid-row: 1; max-width: 9em; }
+.er-pt.er-pt-livres-gauche > .er-pt-lien-fleche,
+.er-pt.er-pt-livres-liste > .er-pt-lien-fleche { grid-column: 1; grid-row: 2; margin-top: 24px !important; }
+.er-pt.er-pt-livres-gauche > .er-pt-livres-grille,
+.er-pt.er-pt-livres-liste > .er-pt-livres-grille { grid-column: 2 / span 2; grid-row: 1 / span 2; margin-top: 0 !important; }
+.er-pt-livres-gauche > .er-pt-livres-grille { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+/* En liste : des lignes entre deux filets, la moitié des livres par colonne ; une petite couverture, le titre,
+   l'auteur, la flèche. */
+.er-pt-livres-liste > .er-pt-livres-grille { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(var(--er-rangs, 3), auto); grid-auto-flow: column; gap: 0 12px; }
+.er-pt-livres-liste .er-pt-livre { margin-bottom: -1px; border-block: 1px solid var(--wp--preset--color--filet); }
+.er-pt-livres-liste .er-r-vue { position: relative; display: grid; grid-template-columns: 64px minmax(0, 1fr); column-gap: 20px; align-items: center; padding: 14px 32px 14px 0; }
+.er-pt-livres-liste .er-r-vue-cadre { width: 64px; height: 84px; }
+.er-pt-livres-liste .er-r-vue-cadre img { max-width: 72%; max-height: 78%; }
+.er-pt-livres-liste .er-r-vue-cadre .er-r-couverture-vide { height: 64px; }
+.er-pt-livres-liste .er-r-vue-texte { margin-top: 0; }
+.er-pt-livres-liste .er-r-vue::after { content: "→"; position: absolute; top: 50%; right: 0; transform: translateY(-50%); font-size: 0.9375rem; transition: transform 200ms ease; }
+.er-pt-livres-liste .er-r-vue:hover::after { transform: translate(4px, -50%); }
 
 /* Les lignes du journal : la date, le genre, le titre, la flèche ; un filet entre deux. */
 .er-pt-lignes { grid-column: 1 / -1; margin: 48px 0 0; padding: 0; list-style: none; border-bottom: 1px solid var(--wp--preset--color--filet); }
@@ -362,15 +354,18 @@ html[data-er-liv="d"] .er-pt-livre .er-r-vue:hover::after { transform: translate
 	.er-pt-rdv .er-pt-rdv-texte,
 	.er-pt-rdv-ambiance { grid-column: 1; padding-right: 0; }
 	.er-pt-livres-grille { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 12px; margin-top: 32px; }
-	html[data-er-liv] .er-pt-livres { grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: none; column-gap: 24px; align-items: baseline; }
-	html[data-er-liv] .er-pt-livres > .er-pt-module-titre { grid-column: 1; grid-row: 1; max-width: none; }
-	html[data-er-liv] .er-pt-livres > .er-pt-lien-fleche { grid-column: 2; grid-row: 1; margin-top: 0 !important; }
-	html[data-er-liv] .er-pt-livres-grille { grid-column: 1 / -1; grid-row: auto; margin-top: 32px !important; grid-template-columns: repeat(2, minmax(0, 1fr)); }
-	html[data-er-liv="c"] .er-pt-livre:nth-child(4) { display: block; }
-	html[data-er-liv="c"] .er-pt-livres-grille .er-r-vue-cadre { height: 220px; }
-	html[data-er-liv="d"] .er-pt-livres-grille { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; grid-auto-flow: row; }
-	html[data-er-liv="d"] .er-pt-livre:nth-child(3n) { border-bottom: 0; }
-	html[data-er-liv="d"] .er-pt-livre:last-child { border-bottom: 1px solid var(--wp--preset--color--filet); }
+	/* Le titre à gauche et la liste : le titre au-dessus, son lien à droite, comme les six cadres ; la liste sur une
+	   colonne. */
+	.er-pt.er-pt-livres-gauche,
+	.er-pt.er-pt-livres-liste { grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: none; column-gap: 24px; align-items: baseline; }
+	.er-pt.er-pt-livres-gauche > .er-pt-module-titre,
+	.er-pt.er-pt-livres-liste > .er-pt-module-titre { grid-column: 1; grid-row: 1; max-width: none; }
+	.er-pt.er-pt-livres-gauche > .er-pt-lien-fleche,
+	.er-pt.er-pt-livres-liste > .er-pt-lien-fleche { grid-column: 2; grid-row: 1; margin-top: 0 !important; }
+	.er-pt.er-pt-livres-gauche > .er-pt-livres-grille,
+	.er-pt.er-pt-livres-liste > .er-pt-livres-grille { grid-column: 1 / -1; grid-row: auto; margin-top: 32px !important; }
+	.er-pt-livres-gauche > .er-pt-livres-grille { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+	.er-pt-livres-liste > .er-pt-livres-grille { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; grid-auto-flow: row; }
 	.er-pt > .er-pt-livres-grille,
 	.er-pt > .er-pt-lignes { margin-top: 32px !important; }
 	.er-pt-ligne { grid-template-columns: auto minmax(0, 1fr); column-gap: 12px; row-gap: 6px; padding: 16px 0; }
