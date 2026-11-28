@@ -416,3 +416,24 @@ function er_pt_essai( $cle, $libelle, $dessins ) {
 </script>
 	<?php
 }
+
+// L'essai des dessins des livres (28 nov. 2026, à l'essai) : « ?liv=b » sur la page type (32-page-type.css,
+// html[data-er-liv]).
+add_action(
+	'wp_head',
+	function () {
+		if ( is_page( 'page-type' ) ) {
+			er_pt_essai(
+				'liv',
+				'Essai des livres',
+				array(
+					'a' => 'Actuel',
+					'b' => 'Le titre à gauche',
+					'c' => 'Trois grands',
+					'd' => 'En liste',
+				)
+			);
+		}
+	},
+	1
+);
