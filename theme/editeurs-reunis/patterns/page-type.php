@@ -25,6 +25,9 @@ include __DIR__ . '/pt-livres-gauche.php';
 unset( $er_pt_livres_titre, $er_pt_livres_choix );
 include __DIR__ . '/pt-sur-triptyque.php';
 include __DIR__ . '/pt-photo-marge.php';
+$er_pt_journal_choix = 'decalage="3"'; // D'autres articles que ceux du module en lignes, plus bas.
+include __DIR__ . '/pt-journal-colonnes.php';
+unset( $er_pt_journal_choix );
 include __DIR__ . '/pt-rendez-vous.php';
 include __DIR__ . '/pt-livres.php';
 $er_pt_intertitre = 'La mémoire de la dissidence';

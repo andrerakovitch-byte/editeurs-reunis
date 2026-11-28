@@ -24,7 +24,7 @@ defined( 'ABSPATH' ) || exit;
  * La version du contenu de la page « Page type » : on l'augmente pour la récrire d'après les patterns, tant que la page
  * est un essai. Le jour où l'on y travaille dans l'éditeur, on cesse de l'augmenter.
  */
-const ER_PAGE_TYPE_VERSION = 12;
+const ER_PAGE_TYPE_VERSION = 13;
 
 /**
  * Une photo de la Comédie-Française, en bloc image (dans la médiathèque : er-cf-<nom>.jpg).
@@ -149,15 +149,16 @@ add_shortcode( 'er_pt_livres', 'er_pt_livres' );
 
 /**
  * Les derniers articles du journal, en lignes : la date, le genre, le titre (la liste des pages de la National
- * Academies).
+ * Academies) ; ou, dans le module en trois colonnes (pt-journal-colonnes), avec l'image et le début du chapeau.
  *
- * @param array $att nombre (3), categorie (un identifiant ou un slug).
+ * @param array $att nombre (3), categorie (un identifiant ou un slug), decalage (combien d'articles récents sauter, 0).
  */
 function er_pt_journal( $att = array() ) {
 	$att      = shortcode_atts(
 		array(
 			'nombre'    => 3,
 			'categorie' => '',
+			'decalage'  => 0,
 		),
 		$att,
 		'er_pt_journal'
@@ -167,6 +168,7 @@ function er_pt_journal( $att = array() ) {
 			'post_type'        => 'post',
 			'post_status'      => 'publish',
 			'numberposts'      => max( 1, min( 10, (int) $att['nombre'] ) ),
+			'offset'           => max( 0, (int) $att['decalage'] ),
 			'category_name'    => is_numeric( $att['categorie'] ) ? '' : sanitize_title( $att['categorie'] ),
 			'cat'              => is_numeric( $att['categorie'] ) ? (int) $att['categorie'] : 0,
 			'suppress_filters' => false,
@@ -425,24 +427,3 @@ function er_pt_essai( $cle, $libelle, $dessins ) {
 </script>
 	<?php
 }
-
-// L'essai des dessins du journal (28 nov. 2026, à l'essai) : « ?jou=b » sur la page type (32-page-type.css,
-// html[data-er-jou]).
-add_action(
-	'wp_head',
-	function () {
-		if ( is_page( 'page-type' ) ) {
-			er_pt_essai(
-				'jou',
-				'Essai du journal',
-				array(
-					'a' => 'Actuel',
-					'b' => 'Le titre à gauche',
-					'c' => 'Trois colonnes',
-					'd' => 'À la une',
-				)
-			);
-		}
-	},
-	1
-);

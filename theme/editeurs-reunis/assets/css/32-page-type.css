@@ -283,57 +283,30 @@
 .er-pt-ligne-image,
 .er-pt-ligne-extrait { display: none; }
 
-/* L'essai des dessins du journal (28 nov. 2026, à l'essai ; « ?jou=b ») : a, l'actuel ci-dessus ; au téléphone, tous
-   reviennent aux lignes. */
+/* Deux modules du journal (28 nov. 2026), selon les contextes : en lignes, ci-dessus (pt-journal) ; en trois colonnes
+   (pt-journal-colonnes), un article par colonne du triptyque, l'image en 3/2, le genre et la date, le titre, le début
+   du chapeau. Au téléphone, une ligne par article, une petite image à gauche. */
+.er-pt-journal-colonnes .er-pt-ligne-date::before { content: "\00a0·\00a0"; }
+.er-pt-journal-colonnes .er-pt-ligne-genre,
+.er-pt-journal-colonnes .er-pt-ligne-date { font-size: 0.8125rem; }
+.er-pt-journal-colonnes .er-pt-ligne-image { display: block; }
+.er-pt-journal-colonnes .er-pt-ligne-image img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+.er-pt-journal-colonnes .er-pt-ligne-fleche { display: none; }
 @media (min-width: 782px) {
-	/* b et d : le titre du module et son lien sur la première colonne du triptyque, comme les livres « le titre à
-	   gauche ». */
-	html[data-er-jou="b"] .er-pt-journal,
-	html[data-er-jou="d"] .er-pt-journal { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: auto 1fr; column-gap: 12px; align-items: start; }
-	html[data-er-jou="b"] .er-pt-journal > .er-pt-module-titre { grid-column: 1; grid-row: 1; max-width: 9em; }
-	html[data-er-jou="b"] .er-pt-journal > .er-pt-lien-fleche { grid-column: 1; grid-row: 2; margin-top: 24px !important; }
-	html[data-er-jou="b"] .er-pt.er-pt-journal > .er-pt-lignes { grid-column: 2 / span 2; grid-row: 1 / span 2; margin-top: 0 !important; }
-	/* b : des lignes comme les liens de la marge du texte, le genre et la date en petit, le titre, la flèche. */
-	html[data-er-jou="b"] .er-pt-ligne,
-	html[data-er-jou="d"] li + li .er-pt-ligne { grid-template-columns: max-content minmax(0, 1fr) auto; grid-template-areas: "genre date fleche" "titre titre fleche"; column-gap: 0; row-gap: 4px; padding: 16px 0; }
-	html[data-er-jou="b"] .er-pt-ligne-genre,
-	html[data-er-jou="d"] li + li .er-pt-ligne-genre { grid-area: genre; font-size: 0.8125rem; }
-	html[data-er-jou="b"] .er-pt-ligne-date,
-	html[data-er-jou="d"] li + li .er-pt-ligne-date { grid-area: date; font-size: 0.8125rem; }
-	html[data-er-jou="b"] .er-pt-ligne-date::before,
-	html[data-er-jou="c"] .er-pt-ligne-date::before,
-	html[data-er-jou="d"] .er-pt-ligne-date::before { content: "\00a0·\00a0"; }
-	html[data-er-jou="b"] .er-pt-ligne-titre,
-	html[data-er-jou="d"] li + li .er-pt-ligne-titre { grid-area: titre; font-size: 1.0625rem; }
-	html[data-er-jou="b"] .er-pt-ligne-fleche,
-	html[data-er-jou="d"] li + li .er-pt-ligne-fleche { grid-area: fleche; align-self: center; margin-left: 24px; }
-
-	/* c : trois articles, un par colonne du triptyque ; l'image en 3/2, le genre et la date, le titre, le chapeau. */
-	html[data-er-jou="c"] .er-pt-lignes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 12px; border-bottom: 0; }
-	html[data-er-jou="c"] .er-pt-ligne { grid-template-columns: max-content minmax(0, 1fr); grid-template-areas: "image image" "genre date" "titre titre" "extrait extrait"; column-gap: 0; padding: 0; border-top: 0; }
-	html[data-er-jou="c"] .er-pt-ligne-image { grid-area: image; display: block; margin-bottom: 16px; }
-	html[data-er-jou="c"] .er-pt-ligne-image img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
-	html[data-er-jou="c"] .er-pt-ligne-genre { grid-area: genre; font-size: 0.8125rem; }
-	html[data-er-jou="c"] .er-pt-ligne-date { grid-area: date; font-size: 0.8125rem; }
-	html[data-er-jou="c"] .er-pt-ligne-titre { grid-area: titre; margin-top: 8px; font-size: 1.25rem; line-height: 1.25; letter-spacing: -0.01em; }
-	html[data-er-jou="c"] .er-pt-ligne-extrait { grid-area: extrait; display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 3; margin-top: 10px; font-size: 0.9375rem; line-height: 1.5; color: var(--wp--preset--color--discret); }
-	html[data-er-jou="c"] .er-pt-ligne-fleche { display: none; }
-
-	/* d : à la une ; le premier article sur les deux premières colonnes, son image en portrait sur la première, son
-	   titre en grand et son chapeau sur la deuxième ; les autres en lignes sur la troisième, à 40 px. Le titre du module
-	   passe au-dessus, son lien à droite, comme les six cadres. */
-	html[data-er-jou="d"] .er-pt-journal { grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: none; column-gap: 24px; align-items: baseline; }
-	html[data-er-jou="d"] .er-pt-lignes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: auto auto 1fr; column-gap: 12px; border-bottom: 0; }
-	html[data-er-jou="d"] .er-pt-lignes > li:first-child { grid-column: 1 / span 2; grid-row: 1 / -1; }
-	html[data-er-jou="d"] .er-pt-lignes > li + li { grid-column: 3; margin: 0 0 -1px 40px; border-block: 1px solid var(--wp--preset--color--filet); }
-	html[data-er-jou="d"] li:first-child .er-pt-ligne { grid-template-columns: calc((100% - 12px) / 2 + 12px) max-content minmax(0, 1fr); grid-template-rows: 1fr auto auto auto; grid-template-areas: "image . ." "image genre date" "image titre titre" "image extrait extrait"; column-gap: 0; padding: 0; border-top: 0; }
-	html[data-er-jou="d"] li:first-child .er-pt-ligne-image { grid-area: image; display: block; padding-right: 12px; }
-	html[data-er-jou="d"] li:first-child .er-pt-ligne-image img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
-	html[data-er-jou="d"] li:first-child .er-pt-ligne-genre { grid-area: genre; padding-left: 28px; font-size: 0.8125rem; }
-	html[data-er-jou="d"] li:first-child .er-pt-ligne-date { grid-area: date; font-size: 0.8125rem; }
-	html[data-er-jou="d"] li:first-child .er-pt-ligne-titre { grid-area: titre; margin-top: 12px; padding-left: 28px; font-size: clamp(1.5rem, 2.2vw, 2rem); line-height: 1.12; letter-spacing: -0.02em; }
-	html[data-er-jou="d"] li:first-child .er-pt-ligne-extrait { grid-area: extrait; display: block; margin-top: 14px; padding-left: 28px; font-size: 0.9375rem; line-height: 1.55; color: var(--wp--preset--color--discret); }
-	html[data-er-jou="d"] li:first-child .er-pt-ligne-fleche { display: none; }
+	.er-pt-journal-colonnes .er-pt-lignes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 12px; border-bottom: 0; }
+	.er-pt-journal-colonnes .er-pt-ligne { grid-template-columns: max-content minmax(0, 1fr); grid-template-areas: "image image" "genre date" "titre titre" "extrait extrait"; align-content: start; column-gap: 0; padding: 0; border-top: 0; }
+	.er-pt-journal-colonnes .er-pt-ligne-image { grid-area: image; margin-bottom: 16px; }
+	.er-pt-journal-colonnes .er-pt-ligne-genre { grid-area: genre; }
+	.er-pt-journal-colonnes .er-pt-ligne-date { grid-area: date; }
+	.er-pt-journal-colonnes .er-pt-ligne-titre { grid-area: titre; margin-top: 8px; font-size: 1.25rem; line-height: 1.25; letter-spacing: -0.01em; }
+	.er-pt-journal-colonnes .er-pt-ligne-extrait { grid-area: extrait; display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 3; margin-top: 10px; font-size: 0.9375rem; line-height: 1.5; color: var(--wp--preset--color--discret); }
+}
+@media (max-width: 781px) {
+	.er-pt-journal-colonnes .er-pt-ligne { grid-template-columns: 112px max-content minmax(0, 1fr); grid-template-areas: "image genre date" "image titre titre"; align-items: start; column-gap: 0; row-gap: 4px; }
+	.er-pt-journal-colonnes .er-pt-ligne-image { grid-area: image; margin-right: 16px; }
+	.er-pt-journal-colonnes .er-pt-ligne-genre { grid-area: genre; }
+	.er-pt-journal-colonnes .er-pt-ligne-date { grid-area: date; }
+	.er-pt-journal-colonnes .er-pt-ligne-titre { grid-area: titre; }
 }
 
 /* Pour aller plus loin : les pages voisines, en grand ; au survol, les autres s'effacent en gris. */
