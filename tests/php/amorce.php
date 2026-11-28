@@ -411,6 +411,7 @@ foreach ( array(
 	'plugin/er-librairie/inc/evenements.php',
 	'theme/editeurs-reunis/inc/bande.php',
 	'theme/editeurs-reunis/inc/tete.php',
+	'theme/editeurs-reunis/inc/photos-triptyque.php',
 ) as $fichier ) {
 	require_once ER_RACINE . '/' . $fichier;
 }

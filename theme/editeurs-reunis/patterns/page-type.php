@@ -19,7 +19,7 @@ include __DIR__ . '/pt-triptyque.php';
 include __DIR__ . '/pt-chapo.php';
 include __DIR__ . '/pt-texte.php';
 include __DIR__ . '/pt-deux-colonnes.php';
-include __DIR__ . '/pt-diptyque.php';
+include __DIR__ . '/pt-sur-triptyque.php';
 include __DIR__ . '/pt-photo-marge.php';
 include __DIR__ . '/pt-rendez-vous.php';
 include __DIR__ . '/pt-livres.php';

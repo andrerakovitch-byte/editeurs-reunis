@@ -26,6 +26,7 @@ require get_template_directory() . '/inc/essai.php';
 require get_template_directory() . '/inc/essai-menus.php';
 require get_template_directory() . '/inc/menus.php';
 require get_template_directory() . '/inc/page-type.php';
+require get_template_directory() . '/inc/photos-triptyque.php';
 require get_template_directory() . '/inc/apercu-livre.php';
 
 /**

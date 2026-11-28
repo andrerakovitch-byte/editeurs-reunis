@@ -5,7 +5,7 @@
  * calé en bas d'un blanc de la taille d'un menu ouvert), le triptyque, un chapô en grand, puis des
  * modules qui racontent dans l'ordre où on les lit,
  * chacun réarrangeable dans l'éditeur (patterns/pt-*.php, catégorie « Les modules d'une page ») : le texte en colonne,
- * une section sur deux colonnes, les photos (triptyque, diptyque, photo en marge,
+ * une section sur deux colonnes, les photos (triptyque, photos sur le triptyque, photo en marge,
  * frise), le rendez-vous en aplat (la seule rupture de couleur), les livres, le journal, « Pour aller plus loin ».
  *
  * Les photos d'ambiance sont celles de la Comédie-Française, dans la médiathèque de la bêta (jamais dans le dépôt) :
@@ -24,15 +24,16 @@ defined( 'ABSPATH' ) || exit;
  * La version du contenu de la page « Page type » : on l'augmente pour la récrire d'après les patterns, tant que la page
  * est un essai. Le jour où l'on y travaille dans l'éditeur, on cesse de l'augmenter.
  */
-const ER_PAGE_TYPE_VERSION = 7;
+const ER_PAGE_TYPE_VERSION = 8;
 
 /**
  * Une photo de la Comédie-Française, en bloc image (dans la médiathèque : er-cf-<nom>.jpg).
  *
  * @param string $nom     bleu-nuit, ciel-pale, creme, fenetre, or-brun, orange ou visage.
  * @param string $legende La légende, s'il y en a une.
+ * @param int    $colonne La colonne du triptyque, de 1 à 3 (0 : aucune).
  */
-function er_pt_photo( $nom, $legende = '' ) {
+function er_pt_photo( $nom, $legende = '', $colonne = 0 ) {
 	$url = content_url( 'uploads/2026/11/er-cf-' . sanitize_key( $nom ) . '.jpg' );
 	$id  = function_exists( 'attachment_url_to_postid' ) ? (int) attachment_url_to_postid( $url ) : 0;
 	$att = array(
@@ -42,8 +43,13 @@ function er_pt_photo( $nom, $legende = '' ) {
 	if ( $id ) {
 		$att = array( 'id' => $id ) + $att;
 	}
+	// La colonne du triptyque (inc/photos-triptyque.php) : le style « Colonne 2 du triptyque » du bloc Image.
+	$style = $colonne ? ' is-style-triptyque-' . (int) $colonne : '';
+	if ( $style ) {
+		$att['className'] = trim( $style );
+	}
 	return '<!-- wp:image ' . wp_json_encode( $att ) . " -->\n"
-		. '<figure class="wp-block-image size-full"><img src="' . esc_url( $url ) . '" alt=""' . ( $id ? ' class="wp-image-' . $id . '"' : '' ) . '/>'
+		. '<figure class="wp-block-image size-full' . $style . '"><img src="' . esc_url( $url ) . '" alt=""' . ( $id ? ' class="wp-image-' . $id . '"' : '' ) . '/>'
 		. ( '' !== $legende ? '<figcaption class="wp-element-caption">' . esc_html( $legende ) . '</figcaption>' : '' )
 		. "</figure>\n<!-- /wp:image -->\n";
 }
@@ -408,25 +414,3 @@ function er_pt_essai( $cle, $libelle, $dessins ) {
 </script>
 	<?php
 }
-
-// L'essai des dessins du diptyque (28 nov. 2026, à l'essai) : « ?dip=b » sur la page type (32-page-type.css,
-// html[data-er-dip]).
-add_action(
-	'wp_head',
-	function () {
-		if ( is_page( 'page-type' ) ) {
-			er_pt_essai(
-				'dip',
-				'Essai du diptyque',
-				array(
-					'a' => 'Actuel',
-					'b' => 'En paysage',
-					'c' => 'Une grande, une petite',
-					'd' => 'Légendes à part',
-					'e' => 'Plein cadre',
-				)
-			);
-		}
-	},
-	1
-);
