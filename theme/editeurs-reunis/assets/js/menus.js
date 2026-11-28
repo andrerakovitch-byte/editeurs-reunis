@@ -71,6 +71,7 @@
 				choix.setAttribute( 'aria-expanded', 'false' );
 			}
 		} );
+		racine.classList.remove( 'er-langue-ouverte' );
 		menu.hidden = false;
 		// Le menu ouvert, sur <html> : pas sous « data-er-em », le nom des boutons (closest( '[data-er-em]' ) trouvait
 		// <html> à chaque clic ; audit du 27 nov. 2026).

@@ -149,6 +149,26 @@ html.er-em-ouvert .er-mn .er-em-bouton[aria-expanded="false"] { color: #C6C6C1; 
 }
 .er-mn .er-em-bouton:hover,
 html.er-em-ouvert .er-mn .er-em-bouton:hover { color: var(--wp--preset--color--contrast); }
+/* La langue et la recherche ouvertes font comme un menu ouvert, le panier par exemple (André, 29 nov.) : les autres
+   éléments de l'en-tête pâlissent. La langue pâlit aussi la page, sous le voile des menus (elle reste devant) ; la
+   recherche a son propre voile sur la page, et pâlit la barre d'informations à la main. Les pictos qui ne sont pas
+   ouverts pâlissent de même, quel que soit le menu ouvert. */
+html.er-langue-ouverte .er-em-voile { opacity: 1; visibility: visible; }
+html.er-langue-ouverte .er-choix-langue { z-index: 3; }
+html.er-recherche-ouverte .er-mn .er-em-bouton,
+html.er-langue-ouverte .er-mn .er-em-bouton { color: #C6C6C1; }
+html.er-recherche-ouverte .er-mn .er-em-bouton:hover,
+html.er-langue-ouverte .er-mn .er-em-bouton:hover { color: var(--wp--preset--color--contrast); }
+html.er-em-ouvert .er-barre .er-picto:not([aria-expanded="true"]),
+html.er-recherche-ouverte .er-barre .er-picto:not([aria-expanded="true"]),
+html.er-langue-ouverte .er-barre .er-picto:not([aria-expanded="true"]) { color: #C6C6C1 !important; }
+html.er-recherche-ouverte .er-infos .er-info,
+html.er-recherche-ouverte .er-infos .er-info strong,
+html.er-recherche-ouverte .er-infos .er-choix-langue-bouton { color: #C6C6C1 !important; }
+@media (min-width: 782px) {
+	html.er-recherche-ouverte header.er-haut.est-compacte .er-mn .er-em-bouton,
+	html.er-langue-ouverte header.er-haut.est-compacte .er-mn .er-em-bouton { color: var(--er-gris-nom); }
+}
 .er-mn-outils {
 	display: flex;
 	align-items: center;

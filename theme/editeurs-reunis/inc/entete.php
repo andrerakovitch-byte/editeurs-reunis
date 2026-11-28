@@ -279,7 +279,7 @@ function er_choix_langue() {
 	$id = function_exists( 'wp_unique_id' ) ? wp_unique_id( 'er-choix-langue-liste-' ) : 'er-choix-langue-liste';
 	return '<div class="er-choix-langue">'
 		/* translators: %s: la langue de la page, dans sa langue (« Français »). */
-		. '<button type="button" class="er-choix-langue-bouton" aria-expanded="false" aria-controls="' . esc_attr( $id ) . '" aria-label=""' . esc_attr( sprintf( __( 'Langue du site : %s', 'editeurs-reunis' ), $ici['nom'] ) ) . '">'
+		. '<button type="button" class="er-choix-langue-bouton" aria-expanded="false" aria-controls="' . esc_attr( $id ) . '" aria-label="' . esc_attr( sprintf( __( 'Langue du site : %s', 'editeurs-reunis' ), $ici['nom'] ) ) . '">'
 		// La bulle « Aя » devant le nom de la langue (P5, 26 nov. 2026), sans chevron.
 		. '<svg class="er-choix-langue-bulle" width="22" height="19" viewBox="0 0 26 22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3.5 1h19A2.5 2.5 0 0 1 25 3.5v10a2.5 2.5 0 0 1-2.5 2.5H11L6 21v-5H3.5A2.5 2.5 0 0 1 1 13.5v-10A2.5 2.5 0 0 1 3.5 1z"/><text x="13" y="12.7" text-anchor="middle" font-family="Montserrat, Arial, sans-serif" font-size="11.5" font-weight="700" letter-spacing="-0.3" fill="currentColor" stroke="none">Aя</text></svg>' . '<span lang="' . esc_attr( $ici['code'] ) . '">' . esc_html( $ici['nom'] ) . '</span></button>'
 		. '<ul class="er-choix-langue-liste" id="' . esc_attr( $id ) . '" hidden>' . $items . '</ul></div>';

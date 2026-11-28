@@ -649,9 +649,15 @@
 		if ( ! bouton || ! liste ) {
 			return;
 		}
+		// Celle de la barre d'informations fait comme un menu ouvert (André, 29 nov. 2026) : les autres éléments de
+		// l'en-tête pâlissent, et la page sous le voile des menus (29-en-tete-retenu.css, er-langue-ouverte).
+		var barre = !! bloc.closest( '.er-infos' );
 		var ouvrir = function ( oui ) {
 			liste.hidden = ! oui;
 			bouton.setAttribute( 'aria-expanded', oui ? 'true' : 'false' );
+			if ( barre ) {
+				document.documentElement.classList.toggle( 'er-langue-ouverte', oui );
+			}
 		};
 		bouton.addEventListener( 'click', function () {
 			ouvrir( liste.hidden );
