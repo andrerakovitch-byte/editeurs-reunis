@@ -284,8 +284,8 @@
 .er-pt-ligne-extrait { display: none; }
 
 /* Deux modules du journal (28 nov. 2026), selon les contextes : en lignes, ci-dessus (pt-journal) ; en trois colonnes
-   (pt-journal-colonnes), un article par colonne du triptyque, l'image en 3/2, le genre et la date, le titre, le début
-   du chapeau. Au téléphone, une ligne par article, une petite image à gauche. */
+   (pt-journal-colonnes), un article par colonne du triptyque, l'image en 3/2, le genre et la date, le titre (trois
+   lignes au plus), le début du chapeau. Au téléphone, une ligne par article, une petite image à gauche. */
 .er-pt-journal-colonnes .er-pt-ligne-date::before { content: "\00a0·\00a0"; }
 .er-pt-journal-colonnes .er-pt-ligne-genre,
 .er-pt-journal-colonnes .er-pt-ligne-date { font-size: 0.8125rem; }
@@ -298,7 +298,7 @@
 	.er-pt-journal-colonnes .er-pt-ligne-image { grid-area: image; margin-bottom: 16px; }
 	.er-pt-journal-colonnes .er-pt-ligne-genre { grid-area: genre; }
 	.er-pt-journal-colonnes .er-pt-ligne-date { grid-area: date; }
-	.er-pt-journal-colonnes .er-pt-ligne-titre { grid-area: titre; margin-top: 8px; font-size: 1.25rem; line-height: 1.25; letter-spacing: -0.01em; }
+	.er-pt-journal-colonnes .er-pt-ligne-titre { grid-area: titre; display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 3; margin-top: 8px; font-size: 1.25rem; line-height: 1.25; letter-spacing: -0.01em; }
 	.er-pt-journal-colonnes .er-pt-ligne-extrait { grid-area: extrait; display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 3; margin-top: 10px; font-size: 0.9375rem; line-height: 1.5; color: var(--wp--preset--color--discret); }
 }
 @media (max-width: 781px) {
@@ -306,7 +306,7 @@
 	.er-pt-journal-colonnes .er-pt-ligne-image { grid-area: image; margin-right: 16px; }
 	.er-pt-journal-colonnes .er-pt-ligne-genre { grid-area: genre; }
 	.er-pt-journal-colonnes .er-pt-ligne-date { grid-area: date; }
-	.er-pt-journal-colonnes .er-pt-ligne-titre { grid-area: titre; }
+	.er-pt-journal-colonnes .er-pt-ligne-titre { grid-area: titre; display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 4; }
 }
 
 /* Pour aller plus loin : les pages voisines, en grand ; au survol, les autres s'effacent en gris. */
