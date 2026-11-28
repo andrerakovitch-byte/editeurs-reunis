@@ -14,7 +14,7 @@
 <!-- wp:group {"align":"full","className":"er-pt er-pt-journal er-pt-filet","layout":{"type":"default"}} -->
 <div class="wp-block-group alignfull er-pt er-pt-journal er-pt-filet">
 <!-- wp:heading {"className":"er-pt-module-titre"} -->
-<h2 class="wp-block-heading er-pt-module-titre">Du journal</h2>
+<h2 class="wp-block-heading er-pt-module-titre">Dans le journal du centre</h2>
 <!-- /wp:heading -->
 <!-- wp:paragraph {"className":"er-pt-lien-fleche"} -->
 <p class="er-pt-lien-fleche"><a href="<?php echo esc_url( home_url( '/journal/' ) ); ?>">Tout le journal&nbsp;→</a></p>

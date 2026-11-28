@@ -24,7 +24,7 @@ defined( 'ABSPATH' ) || exit;
  * La version du contenu de la page « Page type » : on l'augmente pour la récrire d'après les patterns, tant que la page
  * est un essai. Le jour où l'on y travaille dans l'éditeur, on cesse de l'augmenter.
  */
-const ER_PAGE_TYPE_VERSION = 11;
+const ER_PAGE_TYPE_VERSION = 12;
 
 /**
  * Une photo de la Comédie-Française, en bloc image (dans la médiathèque : er-cf-<nom>.jpg).
@@ -177,10 +177,16 @@ function er_pt_journal( $att = array() ) {
 		$genre  = function_exists( 'er_journal_genre' ) ? er_journal_genre( $p->ID ) : null;
 		$genre  = $genre instanceof WP_Term ? $genre->name : '';
 		$titre  = html_entity_decode( get_the_title( $p ), ENT_QUOTES, 'UTF-8' );
+		$lang   = preg_match( '/\p{Cyrillic}/u', $titre ) ? ' lang="ru"' : '';
+		$image  = get_the_post_thumbnail_url( $p, 'medium_large' );
+		$extrait = wp_trim_words( html_entity_decode( get_the_excerpt( $p ), ENT_QUOTES, 'UTF-8' ), 26, '…' );
+		// L'image et le chapeau servent aux dessins qui les montrent (32-page-type.css) ; cachés, l'image ne se charge pas.
 		$html  .= '<li><a class="er-pt-ligne" href="' . esc_url( get_permalink( $p ) ) . '">'
+			. ( $image ? '<span class="er-pt-ligne-image"><img src="' . esc_url( $image ) . '" alt="" loading="lazy"></span>' : '' )
 			. '<span class="er-pt-ligne-date">' . esc_html( er_pt_date_courte( $p->ID ) ) . '</span>'
 			. '<span class="er-pt-ligne-genre">' . esc_html( $genre ) . '</span>'
-			. '<span class="er-pt-ligne-titre"' . ( preg_match( '/\p{Cyrillic}/u', $titre ) ? ' lang="ru"' : '' ) . '>' . esc_html( $titre ) . '</span>'
+			. '<span class="er-pt-ligne-titre"' . $lang . '>' . esc_html( $titre ) . '</span>'
+			. ( '' !== $extrait ? '<span class="er-pt-ligne-extrait"' . ( preg_match( '/\p{Cyrillic}/u', $extrait ) ? ' lang="ru"' : '' ) . '>' . esc_html( $extrait ) . '</span>' : '' )
 			. '<span class="er-pt-ligne-fleche" aria-hidden="true">→</span></a></li>';
 	}
 	return $html ? '<ul class="er-pt-lignes">' . $html . '</ul>' : '';
@@ -419,3 +425,24 @@ function er_pt_essai( $cle, $libelle, $dessins ) {
 </script>
 	<?php
 }
+
+// L'essai des dessins du journal (28 nov. 2026, à l'essai) : « ?jou=b » sur la page type (32-page-type.css,
+// html[data-er-jou]).
+add_action(
+	'wp_head',
+	function () {
+		if ( is_page( 'page-type' ) ) {
+			er_pt_essai(
+				'jou',
+				'Essai du journal',
+				array(
+					'a' => 'Actuel',
+					'b' => 'Le titre à gauche',
+					'c' => 'Trois colonnes',
+					'd' => 'À la une',
+				)
+			);
+		}
+	},
+	1
+);
