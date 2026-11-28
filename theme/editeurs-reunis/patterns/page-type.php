@@ -26,6 +26,9 @@ include __DIR__ . '/pt-livres.php';
 $er_pt_intertitre = 'La mémoire de la dissidence';
 include __DIR__ . '/pt-deux-colonnes.php';
 unset( $er_pt_intertitre );
+$er_pt_photos = array( array( 'or-brun', '23' ) ); // Une horizontale sur les colonnes 2 et 3, sa légende à gauche.
+include __DIR__ . '/pt-sur-triptyque.php';
+unset( $er_pt_photos );
 include __DIR__ . '/pt-journal.php';
 include __DIR__ . '/pt-frise.php';
 include __DIR__ . '/pt-plus-loin.php';

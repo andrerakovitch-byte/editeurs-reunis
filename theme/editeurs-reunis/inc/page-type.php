@@ -24,16 +24,17 @@ defined( 'ABSPATH' ) || exit;
  * La version du contenu de la page « Page type » : on l'augmente pour la récrire d'après les patterns, tant que la page
  * est un essai. Le jour où l'on y travaille dans l'éditeur, on cesse de l'augmenter.
  */
-const ER_PAGE_TYPE_VERSION = 8;
+const ER_PAGE_TYPE_VERSION = 9;
 
 /**
  * Une photo de la Comédie-Française, en bloc image (dans la médiathèque : er-cf-<nom>.jpg).
  *
  * @param string $nom     bleu-nuit, ciel-pale, creme, fenetre, or-brun, orange ou visage.
  * @param string $legende La légende, s'il y en a une.
- * @param int    $colonne La colonne du triptyque, de 1 à 3 (0 : aucune).
+ * @param string $colonne Les colonnes du triptyque : 1, 2 ou 3 pour une verticale, 12, 23 ou 123 pour une horizontale
+ *                        (vide : aucune).
  */
-function er_pt_photo( $nom, $legende = '', $colonne = 0 ) {
+function er_pt_photo( $nom, $legende = '', $colonne = '' ) {
 	$url = content_url( 'uploads/2026/11/er-cf-' . sanitize_key( $nom ) . '.jpg' );
 	$id  = function_exists( 'attachment_url_to_postid' ) ? (int) attachment_url_to_postid( $url ) : 0;
 	$att = array(
@@ -43,8 +44,9 @@ function er_pt_photo( $nom, $legende = '', $colonne = 0 ) {
 	if ( $id ) {
 		$att = array( 'id' => $id ) + $att;
 	}
-	// La colonne du triptyque (inc/photos-triptyque.php) : le style « Colonne 2 du triptyque » du bloc Image.
-	$style = $colonne ? ' is-style-triptyque-' . (int) $colonne : '';
+	// Les colonnes du triptyque (inc/photos-triptyque.php) : le style « Colonne 2 du triptyque »… du bloc Image.
+	$colonne = preg_replace( '/[^123]/', '', (string) $colonne );
+	$style   = '' !== $colonne ? ' is-style-triptyque-' . $colonne : '';
 	if ( $style ) {
 		$att['className'] = trim( $style );
 	}

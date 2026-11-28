@@ -67,14 +67,17 @@
 .er-pt-triptyque .wp-block-image img { aspect-ratio: 4 / 5; }
 .er-pt-triptyque > .er-pt-legende { grid-column: 1 / -1; }
 /* Les photos sur le triptyque (D, retenu le 28 nov. 2026 ; inc/photos-triptyque.php) : une, deux ou trois photos,
-   chacune sur la colonne qu'on veut, en portrait comme celles du triptyque ; les légendes dans la colonne libre, en
-   bas, à 40 px des photos (de leur côté quand elles sont à gauche) ; avec trois photos, chaque légende sous la sienne. */
-.er-pt-sur-triptyque { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: 1fr auto auto; column-gap: 12px; }
+   chacune sur les colonnes qu'on veut, une pour une verticale, deux ou trois pour une horizontale, toutes à la hauteur
+   d'une photo du triptyque (une colonne en 4/5, calculée sur la largeur du module) ; les légendes dans la colonne
+   libre, en bas, à 40 px des photos (de leur côté quand elles sont à gauche) ; sans colonne libre, sous chaque photo. */
+.er-pt-sur-triptyque { container-type: inline-size; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: 1fr auto auto; column-gap: 12px; }
 .er-pt-sur-triptyque > .wp-block-image { display: contents; }
-.er-pt-sur-triptyque > .wp-block-image > img { grid-row: 1 / -1; aspect-ratio: 4 / 5; }
-.er-pt-sur-triptyque > .er-pt-col-1 > img { grid-column: 1; }
-.er-pt-sur-triptyque > .er-pt-col-2 > img { grid-column: 2; }
-.er-pt-sur-triptyque > .er-pt-col-3 > img { grid-column: 3; }
+.er-pt.er-pt-sur-triptyque > .wp-block-image > img { grid-row: 1 / -1; height: calc((100cqw - 24px) / 3 * 1.25); aspect-ratio: auto; }
+.er-pt-sur-triptyque > .er-pt-col-1 > img { grid-column-start: 1; }
+.er-pt-sur-triptyque > .er-pt-col-2 > img { grid-column-start: 2; }
+.er-pt-sur-triptyque > .er-pt-col-3 > img { grid-column-start: 3; }
+.er-pt-sur-triptyque > .er-pt-larg-2 > img { grid-column-end: span 2; }
+.er-pt-sur-triptyque > .er-pt-larg-3 > img { grid-column-end: span 3; }
 .er-pt.er-pt-sur-triptyque > .wp-block-image > .wp-element-caption { max-width: 18em; margin: 0 0 0 40px !important; }
 .er-pt-leg-1 > .wp-block-image > .wp-element-caption { grid-column: 1; }
 .er-pt-leg-2 > .wp-block-image > .wp-element-caption { grid-column: 2; }
@@ -86,9 +89,11 @@
 .er-pt-ou { font-weight: 500; color: var(--wp--preset--color--contrast); }
 .er-pt-leg-dessous { grid-template-rows: none; }
 .er-pt-leg-dessous > .wp-block-image { display: block; }
-.er-pt-leg-dessous > .er-pt-col-1 { grid-column: 1; }
-.er-pt-leg-dessous > .er-pt-col-2 { grid-column: 2; }
-.er-pt-leg-dessous > .er-pt-col-3 { grid-column: 3; }
+.er-pt-leg-dessous > .er-pt-col-1 { grid-column-start: 1; }
+.er-pt-leg-dessous > .er-pt-col-2 { grid-column-start: 2; }
+.er-pt-leg-dessous > .er-pt-col-3 { grid-column-start: 3; }
+.er-pt-leg-dessous > .er-pt-larg-2 { grid-column-end: span 2; }
+.er-pt-leg-dessous > .er-pt-larg-3 { grid-column-end: span 3; }
 .er-pt.er-pt-leg-dessous > .wp-block-image > .wp-element-caption { max-width: none; margin: 10px 0 0 !important; }
 .er-pt-frise { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); column-gap: 12px; }
 .er-pt-frise .wp-block-image img { aspect-ratio: 3 / 5; }
@@ -313,7 +318,7 @@
 	.er-pt-sur-triptyque > .wp-block-image { display: block; grid-column: 1; }
 	.er-pt-sur-triptyque > .er-pt-col-2 { order: 2; }
 	.er-pt-sur-triptyque > .er-pt-col-3 { order: 3; }
-	.er-pt-sur-triptyque > .wp-block-image > img { aspect-ratio: 3 / 2; }
+	.er-pt.er-pt-sur-triptyque > .wp-block-image > img { height: auto; aspect-ratio: 3 / 2; }
 	.er-pt.er-pt-sur-triptyque > .wp-block-image > .wp-element-caption { justify-self: auto; max-width: none; margin: 10px 0 0 !important; }
 	.er-pt-ou { display: none; }
 	.er-pt-rdv { padding-block: 56px; }
