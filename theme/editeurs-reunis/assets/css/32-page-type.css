@@ -231,6 +231,9 @@
 /* Six cadres, deux par colonne du triptyque (principe 13 : le dessin de la recherche). */
 .er-pt-livres-grille { grid-column: 1 / -1; margin-top: 48px; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 32px 12px; }
 .er-pt-livres-grille .er-r-vue-cadre { height: clamp(220px, 19vw, 300px); }
+/* L'écart sous le titre du module (la règle .er-pt > * le remettait à zéro). */
+.er-pt > .er-pt-livres-grille,
+.er-pt > .er-pt-lignes { margin-top: 48px !important; }
 .er-pt-livres-grille .er-r-vue-cadre img { max-height: 74%; max-width: 70%; }
 
 /* L'essai des dessins des livres (28 nov. 2026, à l'essai ; « ?liv=b ») : a, l'actuel ci-dessus. */
@@ -243,7 +246,7 @@ html[data-er-liv="d"] .er-pt-livres > .er-pt-module-titre { grid-column: 1; grid
 html[data-er-liv="b"] .er-pt-livres > .er-pt-lien-fleche,
 html[data-er-liv="d"] .er-pt-livres > .er-pt-lien-fleche { grid-column: 1; grid-row: 2; margin-top: 24px !important; }
 html[data-er-liv="b"] .er-pt-livres-grille,
-html[data-er-liv="d"] .er-pt-livres-grille { grid-column: 2 / span 2; grid-row: 1 / span 2; margin-top: 0; }
+html[data-er-liv="d"] .er-pt-livres-grille { grid-column: 2 / span 2; grid-row: 1 / span 2; margin-top: 0 !important; }
 html[data-er-liv="b"] .er-pt-livres-grille { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 html[data-er-liv="b"] .er-pt-livre:nth-child(n+5) { display: none; }
 /* c, trois grands : trois livres, un par colonne, dans des cadres de la hauteur d'une photo du triptyque. */
@@ -362,12 +365,14 @@ html[data-er-liv="d"] .er-pt-livre .er-r-vue:hover::after { transform: translate
 	html[data-er-liv] .er-pt-livres { grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: none; column-gap: 24px; align-items: baseline; }
 	html[data-er-liv] .er-pt-livres > .er-pt-module-titre { grid-column: 1; grid-row: 1; max-width: none; }
 	html[data-er-liv] .er-pt-livres > .er-pt-lien-fleche { grid-column: 2; grid-row: 1; margin-top: 0 !important; }
-	html[data-er-liv] .er-pt-livres-grille { grid-column: 1 / -1; grid-row: auto; margin-top: 32px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+	html[data-er-liv] .er-pt-livres-grille { grid-column: 1 / -1; grid-row: auto; margin-top: 32px !important; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+	html[data-er-liv="c"] .er-pt-livre:nth-child(4) { display: block; }
 	html[data-er-liv="c"] .er-pt-livres-grille .er-r-vue-cadre { height: 220px; }
 	html[data-er-liv="d"] .er-pt-livres-grille { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; grid-auto-flow: row; }
 	html[data-er-liv="d"] .er-pt-livre:nth-child(3n) { border-bottom: 0; }
 	html[data-er-liv="d"] .er-pt-livre:last-child { border-bottom: 1px solid var(--wp--preset--color--filet); }
-	.er-pt-lignes { margin-top: 32px; }
+	.er-pt > .er-pt-livres-grille,
+	.er-pt > .er-pt-lignes { margin-top: 32px !important; }
 	.er-pt-ligne { grid-template-columns: auto minmax(0, 1fr); column-gap: 12px; row-gap: 6px; padding: 16px 0; }
 	.er-pt-ligne-date { grid-column: 1; }
 	.er-pt-ligne-genre { grid-column: 2; }
