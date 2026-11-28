@@ -1,10 +1,10 @@
 <?php
 /**
- * Les livres et les articles du journal selon leur place dans la page (28 nov. 2026, à l'essai sur la page type) :
- * dans le corps du texte, un encart discret ([er_pt_encart]) ; à la fin, une mise en valeur : un livre à la une
- * ([er_pt_livre_une]), un article à la une ([er_pt_article_une]), ou « Pour continuer », un livre, un article et la
- * prochaine rencontre sur les trois colonnes du triptyque ([er_pt_pour_continuer]). Le dessin est dans
- * assets/css/34-mises-en-avant.css.
+ * Les livres et les articles du journal selon leur place dans la page (retenus le 29 nov. 2026) : dans le corps du
+ * texte, un encart discret ([er_pt_encart], une ligne ou un encadré ; patterns pt-encart-*) ; à la fin, une mise en
+ * valeur : un livre à la une ([er_pt_livre_une]), un article à la une ([er_pt_article_une]), ou « Pour continuer », un
+ * livre, un article et la prochaine rencontre sur les trois colonnes du triptyque ([er_pt_pour_continuer]). Le dessin
+ * est dans assets/css/34-mises-en-avant.css.
  *
  * @package editeurs-reunis
  */
@@ -100,10 +100,11 @@ function er_mav_fiche( $objet, $mots = 30, $taille = 'medium_large' ) {
 }
 
 /**
- * L'encart dans le corps du texte : un livre (« À lire ») ou un article (« Lire aussi »), entre deux filets. Son
- * dessin (une ligne, une vignette, un encadré) est dans le CSS.
+ * L'encart dans le corps du texte : un livre (« À lire ») ou un article (« Lire aussi »), en une ligne entre deux
+ * filets, ou en encadré sur le fond doux, avec l'image et le début du résumé.
  *
- * @param array $att type (livre ou article), id (un identifiant, ou le slug d'un livre), decalage (pour un article).
+ * @param array $att type (livre ou article), id (un identifiant, ou le slug d'un livre), decalage (pour un article),
+ *                   dessin (ligne ou encadre).
  */
 function er_pt_encart( $att = array() ) {
 	$att   = shortcode_atts(
@@ -111,6 +112,7 @@ function er_pt_encart( $att = array() ) {
 			'type'     => 'livre',
 			'id'       => '',
 			'decalage' => 0,
+			'dessin'   => 'ligne',
 		),
 		$att,
 		'er_pt_encart'
@@ -122,7 +124,7 @@ function er_pt_encart( $att = array() ) {
 	}
 	$f   = er_mav_fiche( $objet, 22, $livre ? 'medium' : 'medium_large' );
 	$sur = ( $livre ? __( 'À lire', 'editeurs-reunis' ) : __( 'Lire aussi', 'editeurs-reunis' ) ) . ( '' !== $f['sous'] ? ' · ' . $f['sous'] : '' );
-	return '<aside class="er-pt-encart er-pt-encart-' . ( $livre ? 'livre' : 'article' ) . '"><a class="er-pt-encart-lien" href="' . esc_url( $f['lien'] ) . '">'
+	return '<aside class="er-pt-encart er-pt-encart-' . ( $livre ? 'livre' : 'article' ) . ( 'encadre' === $att['dessin'] ? ' er-pt-encart-encadre' : '' ) . '"><a class="er-pt-encart-lien" href="' . esc_url( $f['lien'] ) . '">'
 		. ( $f['image'] ? '<span class="er-pt-encart-image"><img src="' . esc_url( $f['image'] ) . '" alt="" loading="lazy"></span>' : '' )
 		. '<span class="er-pt-encart-texte"><span class="er-pt-encart-sur">' . esc_html( $sur ) . '</span>'
 		. '<span class="er-pt-encart-titre"' . $f['lang'] . '>' . esc_html( $f['titre'] ) . '</span>'

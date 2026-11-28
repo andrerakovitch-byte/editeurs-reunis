@@ -1,11 +1,10 @@
 /* --------------------------------------------------------------------------
-   Les livres et les articles selon leur place dans la page (28 nov. 2026, à l'essai sur la page type ;
-   inc/mises-en-avant.php). Dans le corps du texte, l'encart, discret (« ?corps=b ») ; à la fin, la mise en valeur
-   (« ?fin=b ») : un livre et un article à la une, trois grands livres et le journal en trois colonnes, ou « Pour
-   continuer ».
+   Les livres et les articles selon leur place dans la page (retenus le 29 nov. 2026 ; inc/mises-en-avant.php). Dans le
+   corps du texte, l'encart, discret : une ligne, ou un encadré. À la fin, la mise en valeur : un livre ou un article à
+   la une, ou « Pour continuer » ; le journal en lignes reste l'autre fin possible (32-page-type.css).
    -------------------------------------------------------------------------- */
 
-/* L'encart dans le corps du texte. a, une ligne : entre deux filets, ce que c'est en petit, le titre, la flèche. */
+/* L'encart dans le corps du texte ([er_pt_encart]). Une ligne : entre deux filets, ce que c'est en petit, le titre, la flèche. */
 .er-pt-corps > .er-pt-encart { margin-block: 2rem !important; }
 .er-pt-corps > .er-pt-encart + * { margin-top: 2rem !important; }
 .er-pt-encart-lien { display: flex; align-items: center; gap: 16px; padding: 14px 0; border-block: 1px solid var(--wp--preset--color--filet); color: var(--wp--preset--color--contrast); text-decoration: none; }
@@ -18,26 +17,15 @@
 .er-pt-encart-lien:hover .er-pt-encart-titre,
 .er-pt-encart-lien:focus-visible .er-pt-encart-titre { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
 .er-pt-encart-lien:hover .er-pt-encart-fleche { transform: translateX(4px); }
-/* b, une vignette : la même ligne, la couverture ou l'image en petit à gauche. */
-html[data-er-corps="b"] .er-pt-encart-image,
-html[data-er-corps="c"] .er-pt-encart-image { display: block; flex: none; }
-html[data-er-corps="b"] .er-pt-encart-livre .er-pt-encart-image img { display: block; width: auto; height: 72px; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12), 0 4px 10px rgba(0, 0, 0, 0.1); }
-html[data-er-corps="b"] .er-pt-encart-article .er-pt-encart-image img { display: block; width: 72px; height: 72px; object-fit: cover; }
-/* c, un encadré : sur le fond doux, sans filets ; l'image plus grande, le début du résumé ou du chapeau. */
-html[data-er-corps="c"] .er-pt-encart-lien { align-items: flex-start; gap: 20px; padding: 20px; border: 0; background: var(--wp--preset--color--doux); }
-html[data-er-corps="c"] .er-pt-encart-livre .er-pt-encart-image img { display: block; width: auto; height: 112px; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12), 0 6px 14px rgba(0, 0, 0, 0.12); }
-html[data-er-corps="c"] .er-pt-encart-article .er-pt-encart-image img { display: block; width: 90px; height: 112px; object-fit: cover; }
-html[data-er-corps="c"] .er-pt-encart-titre { font-size: 1.0625rem; }
-html[data-er-corps="c"] .er-pt-encart-extrait { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 3; margin-top: 4px; font-size: 0.875rem; line-height: 1.5; color: var(--wp--preset--color--discret); }
-html[data-er-corps="c"] .er-pt-encart-fleche { align-self: flex-end; }
-
-/* À la fin : l'essai montre un dessin à la fois (a, les modules actuels). */
-html:not([data-er-fin="b"]) .er-pt-fin-b,
-html:not([data-er-fin="c"]) .er-pt-fin-c,
-html:not([data-er-fin="d"]) .er-pt-fin-d,
-html[data-er-fin="b"] .er-pt-fin-a,
-html[data-er-fin="c"] .er-pt-fin-a,
-html[data-er-fin="d"] .er-pt-fin-a { display: none !important; }
+/* Un encadré ([er_pt_encart dessin="encadre"]) : sur le fond doux, sans filets ; l'image, le début du résumé ou du
+   chapeau. */
+.er-pt-encart-encadre .er-pt-encart-lien { align-items: flex-start; gap: 20px; padding: 20px; border: 0; background: var(--wp--preset--color--doux); }
+.er-pt-encart-encadre .er-pt-encart-image { display: block; flex: none; }
+.er-pt-encart-encadre.er-pt-encart-livre .er-pt-encart-image img { display: block; width: auto; height: 112px; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12), 0 6px 14px rgba(0, 0, 0, 0.12); }
+.er-pt-encart-encadre.er-pt-encart-article .er-pt-encart-image img { display: block; width: 90px; height: 112px; object-fit: cover; }
+.er-pt-encart-encadre .er-pt-encart-titre { font-size: 1.0625rem; }
+.er-pt-encart-encadre .er-pt-encart-extrait { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 3; margin-top: 4px; font-size: 0.875rem; line-height: 1.5; color: var(--wp--preset--color--discret); }
+.er-pt-encart-encadre .er-pt-encart-fleche { align-self: flex-end; }
 
 /* À la une : la grande image à la hauteur d'une photo du triptyque ; le surtitre, le titre en grand, l'extrait, le
    lien, calés en bas, à 28 px de l'image. Le livre : la couverture sur la première colonne, le texte sur les deux
@@ -59,13 +47,6 @@ html[data-er-fin="d"] .er-pt-fin-a { display: none !important; }
 .er-pt-une-extrait { margin: 20px 0 0; font-size: 1.0625rem; line-height: 1.6; text-wrap: pretty; }
 .er-pt-une-action { margin: 28px 0 0; font-size: 0.9375rem; }
 .er-pt-une-action a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
-
-/* Trois grands livres : un par colonne, dans des cadres de la hauteur d'une photo du triptyque. */
-.er-pt-livres-grands { container-type: inline-size; }
-.er-pt-livres-grands > .er-pt-livres-grille { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.er-pt-livres-grands .er-r-vue-cadre { height: calc((100cqw - 24px) / 3 * 1.25); }
-.er-pt-livres-grands .er-r-vue-cadre img { max-width: 58%; max-height: 72%; }
-.er-pt-livres-grands .er-r-vue-titre { font-size: 1.0625rem; }
 
 /* Pour continuer : un livre, un article, la prochaine rencontre, un par colonne du triptyque ; au survol, les autres
    titres s'effacent en gris. */
@@ -91,8 +72,6 @@ html[data-er-fin="d"] .er-pt-fin-a { display: none !important; }
 	.er-pt-une-article .er-pt-une-texte { grid-column: 1; padding-left: 0; }
 	.er-pt-une-livre .er-pt-une-image { height: 360px; }
 	.er-pt-une-article .er-pt-une-image { height: auto; aspect-ratio: 3 / 2; }
-	.er-pt-livres-grands > .er-pt-livres-grille { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-	.er-pt-livres-grands .er-r-vue-cadre { height: 220px; }
 	.er-pt > .er-pt-suites { grid-template-columns: minmax(0, 1fr); row-gap: 32px; margin-top: 32px !important; }
 	.er-pt-suite-image { height: auto; aspect-ratio: 3 / 2; }
 	.er-pt-suite-livre .er-pt-suite-image { height: 280px; aspect-ratio: auto; }

@@ -42,8 +42,12 @@ unset( $er_pt_livres_titre, $er_pt_livres_choix );
 $er_pt_photos = array( array( 'or-brun', '23' ) ); // Une horizontale sur les colonnes 2 et 3, sa légende à gauche.
 include __DIR__ . '/pt-sur-triptyque.php';
 unset( $er_pt_photos );
-$er_pt_classe = ' er-pt-fin-a';
 include __DIR__ . '/pt-journal.php';
-include dirname( __DIR__ ) . '/inc/essai-fin.php'; // L'essai des mises en valeur à la fin (« ?fin=b »).
+$er_pt_livre_slug = 'cahiers-de-voronej';
+include __DIR__ . '/pt-livre-une.php';
+include __DIR__ . '/pt-article-une.php';
+$er_pt_livre_slug = 'le-troisieme-livre';
+include __DIR__ . '/pt-pour-continuer.php';
+unset( $er_pt_livre_slug );
 include __DIR__ . '/pt-frise.php';
 include __DIR__ . '/pt-plus-loin.php';
