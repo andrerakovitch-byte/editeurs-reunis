@@ -17,7 +17,9 @@
 
 include __DIR__ . '/pt-triptyque.php';
 include __DIR__ . '/pt-chapo.php';
+$er_pt_encarts = true;
 include __DIR__ . '/pt-texte.php';
+unset( $er_pt_encarts );
 include __DIR__ . '/pt-deux-colonnes.php';
 $er_pt_livres_titre = 'Pensée et religion';
 $er_pt_livres_choix = 'nombre="4" rayon="pensee-et-religion"';
@@ -40,6 +42,8 @@ unset( $er_pt_livres_titre, $er_pt_livres_choix );
 $er_pt_photos = array( array( 'or-brun', '23' ) ); // Une horizontale sur les colonnes 2 et 3, sa légende à gauche.
 include __DIR__ . '/pt-sur-triptyque.php';
 unset( $er_pt_photos );
+$er_pt_classe = ' er-pt-fin-a';
 include __DIR__ . '/pt-journal.php';
+include dirname( __DIR__ ) . '/inc/essai-fin.php'; // L'essai des mises en valeur à la fin (« ?fin=b »).
 include __DIR__ . '/pt-frise.php';
 include __DIR__ . '/pt-plus-loin.php';

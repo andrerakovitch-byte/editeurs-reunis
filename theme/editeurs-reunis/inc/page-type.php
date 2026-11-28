@@ -24,7 +24,7 @@ defined( 'ABSPATH' ) || exit;
  * La version du contenu de la page « Page type » : on l'augmente pour la récrire d'après les patterns, tant que la page
  * est un essai. Le jour où l'on y travaille dans l'éditeur, on cesse de l'augmenter.
  */
-const ER_PAGE_TYPE_VERSION = 13;
+const ER_PAGE_TYPE_VERSION = 14;
 
 /**
  * Une photo de la Comédie-Française, en bloc image (dans la médiathèque : er-cf-<nom>.jpg).
@@ -395,6 +395,7 @@ function er_pt_essai( $cle, $libelle, $dessins ) {
 		document.addEventListener('DOMContentLoaded', function () {
 			var s = document.createElement('div'), h = '';
 			s.setAttribute('role', 'group');
+			s.setAttribute('data-er-essai', P);
 			s.setAttribute('aria-label', <?php echo wp_json_encode( $libelle ); ?>);
 			s.style.cssText = 'position:fixed;left:16px;bottom:16px;z-index:99999;display:flex;align-items:center;gap:2px;padding:6px;border-radius:999px;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.08),0 6px 18px rgba(0,0,0,.14);font:500 12px/1 Montserrat,system-ui,sans-serif;color:#1C1C1C';
 			Object.keys(D).forEach(function (k) {
@@ -420,6 +421,8 @@ function er_pt_essai( $cle, $libelle, $dessins ) {
 				marquer(k);
 			});
 			marquer(c);
+			// Plusieurs essais à la fois : les sélecteurs s'empilent.
+			s.style.bottom = (16 + 48 * document.querySelectorAll('[data-er-essai]').length) + 'px';
 			document.body.appendChild(s);
 		});
 	} catch (e) {}
@@ -427,3 +430,33 @@ function er_pt_essai( $cle, $libelle, $dessins ) {
 </script>
 	<?php
 }
+
+// Les essais des livres et des articles selon leur place (28 nov. 2026, à l'essai) : « ?corps=b » dans le corps du
+// texte, « ?fin=b » à la fin (inc/mises-en-avant.php, 34-mises-en-avant.css).
+add_action(
+	'wp_head',
+	function () {
+		if ( is_page( 'page-type' ) ) {
+			er_pt_essai(
+				'corps',
+				'Essai des encarts dans le texte',
+				array(
+					'a' => 'Une ligne',
+					'b' => 'Une vignette',
+					'c' => 'Un encadré',
+				)
+			);
+			er_pt_essai(
+				'fin',
+				'Essai des mises en valeur à la fin',
+				array(
+					'a' => 'Actuel',
+					'b' => 'À la une',
+					'c' => 'Trois grands',
+					'd' => 'Pour continuer',
+				)
+			);
+		}
+	},
+	1
+);
