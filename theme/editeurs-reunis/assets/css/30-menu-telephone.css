@@ -148,7 +148,9 @@
 	.er-mp-outils > a { color: var(--wp--preset--color--contrast); }
 	.er-mp-langue { margin-left: auto; }
 	.er-mp-langue .er-choix-langue-bouton { gap: 8px; padding: 0; font-size: 0.9375rem; font-weight: 500; color: var(--wp--preset--color--contrast); }
-	/* Les langues montent au-dessus du bas, sur toute la largeur, en gras comme les maisons. */
+	/* La langue (B, retenu le 29 nov. 2026, sur l'essai des quatre dessins) : « Français » touché, les maisons
+	   s'effacent et les langues prennent leur place, dans leur grand corps, collées en bas comme elles ; on retouche
+	   « Français » pour revenir. Elles montaient avant au-dessus du bas, et coupaient le menu en deux. */
 	.er-mp-bas { position: relative; }
 	.er-mp-langue .er-choix-langue { position: static; }
 	.er-mp-langue .er-choix-langue-liste {
@@ -156,16 +158,22 @@
 		right: 0;
 		bottom: 100%;
 		left: 0;
-		gap: 4px;
+		gap: 0;
 		min-width: 0;
-		padding: 20px var(--wp--style--root--padding-right, 20px) 20px var(--wp--style--root--padding-left, 20px);
+		padding: 0 var(--wp--style--root--padding-right, 20px) 20px var(--wp--style--root--padding-left, 20px);
 		border: 0;
-		border-top: 1px solid var(--wp--preset--color--filet);
-		background: var(--wp--preset--color--base);
+		background: none;
+		animation: er-langue-apparait 240ms ease both;
 	}
-	.er-mp-langue .er-choix-langue-lien { font-size: 1.75rem; font-weight: 600; letter-spacing: -0.03em; line-height: 1.2; }
+	.er-mp-langue .er-choix-langue-lien { display: block; padding: 10px 0; font-size: 1.75rem; font-weight: 500; letter-spacing: -0.03em; line-height: 1.15; }
+	.er-mp-fenetre { transition: opacity 200ms ease, visibility 0s linear 0s; }
+	.er-mp:has(.er-mp-langue [aria-expanded="true"]) .er-mp-fenetre { opacity: 0; visibility: hidden; transition: opacity 200ms ease, visibility 0s linear 200ms; }
+	.er-mp:has(.er-mp-langue [aria-expanded="true"]) .er-mp-retour { opacity: 0; visibility: hidden; }
 }
 
+@keyframes er-langue-apparait { from { opacity: 0; } }
+
 @media (prefers-reduced-motion: reduce) {
-	.er-mp-rail, .er-mp-retour, .er-mp.est-pages .er-mp-retour, .er-mp-traits span { transition: none; }
+	.er-mp-rail, .er-mp-retour, .er-mp.est-pages .er-mp-retour, .er-mp-traits span, .er-mp-fenetre { transition: none; }
+	.er-mp-langue .er-choix-langue-liste { animation: none; }
 }
