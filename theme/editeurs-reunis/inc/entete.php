@@ -429,6 +429,26 @@ add_shortcode( 'er_lignes', 'er_lignes_maisons' );
  *   (André, au téléphone, 29 nov. 2026). On la garde en quittant la page, et on la rend dès que la page est lue, ses
  *   images ayant déjà leur place ; d'ici là la page reste masquée (une seconde et demie au plus).
  */
+// À l'essai (29 nov. 2026) : le choix de la langue dans le menu du téléphone, « ?langue=a » (35-essai-langue.css).
+add_action(
+	'wp_head',
+	function () {
+		if ( function_exists( 'er_pt_essai' ) ) {
+			er_pt_essai(
+				'langue',
+				'Essai : la langue au téléphone',
+				array(
+					'a' => 'Ligne',
+					'b' => 'Menu',
+					'c' => 'Feuille',
+					'd' => 'Bascule',
+				)
+			);
+		}
+	},
+	2
+);
+
 add_action(
 	'wp_head',
 	function () {
