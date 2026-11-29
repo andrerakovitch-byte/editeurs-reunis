@@ -78,6 +78,10 @@
 .er-pt-sur-triptyque > .er-pt-col-3 > img { grid-column-start: 3; }
 .er-pt-sur-triptyque > .er-pt-larg-2 > img { grid-column-end: span 2; }
 .er-pt-sur-triptyque > .er-pt-larg-3 > img { grid-column-end: span 3; }
+/* Une couverture ne se rogne pas : à la hauteur des photos, sa largeur suit sa forme, calée sur le bord extérieur du
+   triptyque (André, 29 nov. 2026). */
+.er-pt.er-pt-sur-triptyque > .er-pt-couverture > img { width: auto; max-width: 100%; object-fit: contain; justify-self: start; }
+.er-pt.er-pt-sur-triptyque > .er-pt-couverture.er-pt-col-3 > img { justify-self: end; }
 .er-pt.er-pt-sur-triptyque > .wp-block-image > .wp-element-caption { max-width: 18em; margin: 0 0 0 40px !important; }
 .er-pt-leg-1 > .wp-block-image > .wp-element-caption { grid-column: 1; }
 .er-pt-leg-2 > .wp-block-image > .wp-element-caption { grid-column: 2; }
@@ -393,6 +397,8 @@
 	/* Une verticale (une colonne au bureau) garde sa forme : en 3:2, une couverture perdait son titre et son auteur
 	   (André, 29 nov. 2026). */
 	.er-pt.er-pt-sur-triptyque > .er-pt-larg-1 > img { aspect-ratio: 4 / 5; }
+	/* Une couverture, entière : sa forme à elle, un 4:5 réservé tant qu'elle n'est pas arrivée. */
+	.er-pt.er-pt-sur-triptyque > .er-pt-couverture > img { width: 100%; height: auto; aspect-ratio: auto 4 / 5; }
 	.er-pt.er-pt-sur-triptyque > .wp-block-image > .wp-element-caption { justify-self: auto; max-width: none; margin: 10px 0 0 !important; }
 	.er-pt-ou { display: none; }
 	.er-pt-rdv { padding-block: 56px; }

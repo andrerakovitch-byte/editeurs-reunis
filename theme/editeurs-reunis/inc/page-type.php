@@ -29,7 +29,7 @@ const ER_PAGE_TYPE_VERSION = 17;
 /**
  * La version du contenu de la page d'essai « YMCA-Press » (/essai-ymca-press/), sur le même principe.
  */
-const ER_ESSAI_YMCA_VERSION = 6;
+const ER_ESSAI_YMCA_VERSION = 7;
 
 /**
  * Une photo en bloc image : une photo de la Comédie-Française (dans la médiathèque : er-cf-<nom>.jpg), ou une image du
@@ -69,6 +69,10 @@ function er_pt_photo( $nom, $legende = '', $colonne = '', $alt = '' ) {
 	// Les colonnes du triptyque (inc/photos-triptyque.php) : le style « Colonne 2 du triptyque »… du bloc Image.
 	$colonne = preg_replace( '/[^123]/', '', (string) $colonne );
 	$style   = '' !== $colonne ? ' is-style-triptyque-' . $colonne : '';
+	// Une couverture (livre:<identifiant>, ou une image du thème couv-…) ne se rogne pas (32-page-type.css).
+	if ( 0 === strpos( $nom, 'livre:' ) || 0 === strpos( basename( $nom ), 'couv-' ) ) {
+		$style .= ' er-pt-couverture';
+	}
 	if ( $style ) {
 		$att['className'] = trim( $style );
 	}
