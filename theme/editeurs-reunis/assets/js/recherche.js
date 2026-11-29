@@ -218,11 +218,20 @@
 	}
 	// Un nom du menu cliqué pendant la recherche ouvre son menu tout de suite : la recherche se retire (elle le
 	// couvrirait sinon) ; menus.js ouvre le menu (André, 27 nov.).
+	// De même pour la langue. Le voile des menus arrive alors sans fondu : la page restait sinon un instant sans voile,
+	// entre celui de la recherche, retiré, et celui du menu, qui montait (29 nov. 2026).
 	document.addEventListener( 'click', function ( e ) {
-		var nom = ouvert ? e.target.closest( '[data-er-em]' ) : null;
+		var nom = ouvert ? e.target.closest( '[data-er-em], .er-choix-langue-bouton' ) : null;
 		// Un clic dans la recherche (ouverte depuis le menu du téléphone) ne la referme pas.
 		if ( nom && ! panneau.contains( e.target ) ) {
+			var racine = document.documentElement;
+			racine.classList.add( 'er-bascule' );
 			fermer( true );
+			window.requestAnimationFrame( function () {
+				window.requestAnimationFrame( function () {
+					racine.classList.remove( 'er-bascule' );
+				} );
+			} );
 		}
 	}, true );
 

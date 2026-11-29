@@ -154,6 +154,10 @@ html.er-em-ouvert .er-mn .er-em-bouton:hover { color: var(--wp--preset--color--c
    recherche a son propre voile sur la page, et pâlit la barre d'informations à la main. Les pictos qui ne sont pas
    ouverts pâlissent de même, quel que soit le menu ouvert. */
 html.er-langue-ouverte .er-em-voile { opacity: 1; visibility: visible; }
+/* D'un panneau à l'autre (la recherche, puis un menu ou la langue) : le voile et les noms sans fondu (recherche.js). */
+html.er-bascule .er-em-voile,
+html.er-bascule .er-mn .er-em-bouton,
+html.er-bascule .er-barre .er-picto { transition: none !important; }
 html.er-langue-ouverte .er-choix-langue { z-index: 3; }
 html.er-recherche-ouverte .er-mn .er-em-bouton,
 html.er-langue-ouverte .er-mn .er-em-bouton { color: #C6C6C1; }

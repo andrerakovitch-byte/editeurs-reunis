@@ -283,8 +283,18 @@
 	} );
 	// Au clavier, la main qui sort d'un menu le referme : elle allait sinon sur des liens cachés sous le panneau ou
 	// sous le voile, menu toujours ouvert (audit du 27 nov. 2026). Le plan garde la main (son tour de Tab, plus bas).
+	// À la souris, non : le bouton prend la main dès l'appui, avant le clic ; le menu se refermait alors à l'appui et
+	// l'autre ne s'ouvrait qu'au relâchement, le panneau et le voile disparaissant un instant (André, 29 nov. 2026).
+	// C'est le clic qui décide.
+	var parLaSouris = false;
+	document.addEventListener( 'pointerdown', function () {
+		parLaSouris = true;
+	}, true );
+	document.addEventListener( 'keydown', function () {
+		parLaSouris = false;
+	}, true );
 	document.addEventListener( 'focusin', function ( e ) {
-		if ( ! courant || cible( courant ) === plan ) {
+		if ( parLaSouris || ! courant || cible( courant ) === plan ) {
 			return;
 		}
 		var menu = cible( courant );

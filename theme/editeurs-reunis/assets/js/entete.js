@@ -643,6 +643,15 @@
 
 	/* Le choix de la langue, au bout de la barre d'informations (B3, 25 nov. 2026) : le bouton ouvre et ferme la liste,
 	   à la même place ; un clic ailleurs ou Échap la referme. */
+	// La main donnée à la souris (l'appui sur un autre bouton de l'en-tête) ne referme pas la liste : le clic s'en
+	// charge, d'un même geste avec l'ouverture de l'autre (sinon le voile disparaissait un instant ; 29 nov. 2026).
+	var parLaSouris = false;
+	document.addEventListener( 'pointerdown', function () {
+		parLaSouris = true;
+	}, true );
+	document.addEventListener( 'keydown', function () {
+		parLaSouris = false;
+	}, true );
 	document.querySelectorAll( '.er-choix-langue' ).forEach( function ( bloc ) {
 		var bouton = bloc.querySelector( '.er-choix-langue-bouton' );
 		var liste = bloc.querySelector( '.er-choix-langue-liste' );
@@ -675,7 +684,7 @@
 		} );
 		// La main qui sort de la liste la referme (elle restait ouverte, et Échap n'y pouvait plus rien).
 		bloc.addEventListener( 'focusout', function ( e ) {
-			if ( ! liste.hidden && e.relatedTarget && ! bloc.contains( e.relatedTarget ) ) {
+			if ( ! parLaSouris && ! liste.hidden && e.relatedTarget && ! bloc.contains( e.relatedTarget ) ) {
 				ouvrir( false );
 			}
 		} );
