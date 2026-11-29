@@ -63,7 +63,7 @@ $er_ey_lien = static function ( $id ) {
 
 <!-- wp:group {"align":"full","className":"er-pt er-pt-photos er-pt-sur-triptyque","layout":{"type":"default"}} -->
 <div class="wp-block-group alignfull er-pt er-pt-photos er-pt-sur-triptyque">
-<?php echo er_pt_photo( 'triptyques/khokhloma.jpg', 'Dans la vitrine de la librairie, Баба-Яга, de Teffi, l’une des grandes plumes de l’exil, publié par la maison en 1932 avec les images de Nathalie Parrain. Photo [crédit]', '23', 'La vitrine de la librairie : des livres et des bols peints' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- er_pt_photo() échappe. ?>
+<?php echo er_pt_photo( 'une-imprimerie.jpg', 'Alexandre Soljenitsyne, Nikita Struve, Léonide Lifar et Serge Béresniak, à l’imprimerie Béresniak, où L’Archipel du Goulag fut composé en secret. Photo Hélène Lifar', '23', 'Alexandre Soljenitsyne et trois hommes autour d’une presse, à l’imprimerie Béresniak' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- er_pt_photo() échappe. ?>
 </div>
 <!-- /wp:group -->
 

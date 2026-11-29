@@ -29,7 +29,7 @@ const ER_PAGE_TYPE_VERSION = 17;
 /**
  * La version du contenu de la page d'essai « YMCA-Press » (/essai-ymca-press/), sur le même principe.
  */
-const ER_ESSAI_YMCA_VERSION = 3;
+const ER_ESSAI_YMCA_VERSION = 4;
 
 /**
  * Une photo en bloc image : une photo de la Comédie-Française (dans la médiathèque : er-cf-<nom>.jpg), ou une image du
