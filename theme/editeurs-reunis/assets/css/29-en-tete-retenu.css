@@ -158,7 +158,10 @@ html.er-langue-ouverte .er-em-voile { opacity: 1; visibility: visible; }
 html.er-bascule .er-em-voile,
 html.er-bascule .er-mn .er-em-bouton,
 html.er-bascule .er-barre .er-picto { transition: none !important; }
-html.er-langue-ouverte .er-choix-langue { z-index: 3; }
+/* La langue toujours devant le voile : un menu ouvert, un clic sur elle l'ouvre (le voile la couvrait, et le clic
+   refermait le menu) ; elle pâlit alors à la main, comme les noms. */
+.er-infos .er-choix-langue { z-index: 3; }
+html.er-em-ouvert .er-infos .er-choix-langue-bouton[aria-expanded="false"] { color: #C6C6C1 !important; }
 html.er-recherche-ouverte .er-mn .er-em-bouton,
 html.er-langue-ouverte .er-mn .er-em-bouton { color: #C6C6C1; }
 html.er-recherche-ouverte .er-mn .er-em-bouton:hover,
