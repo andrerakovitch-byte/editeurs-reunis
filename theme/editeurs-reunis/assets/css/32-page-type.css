@@ -315,29 +315,11 @@
 .er-pt-liens { margin: 0; padding: 0; list-style: none; font-size: clamp(1.75rem, 3.2vw, 2.875rem); font-weight: 500; line-height: 1.13; letter-spacing: -0.025em; }
 .er-pt-liens a { color: inherit; text-decoration: none; transition: color 300ms ease; }
 .er-pt-liens:has(a:hover, a:focus-visible) a:not(:hover):not(:focus-visible) { color: #8C8C87; }
-/* L'essai des dessins de « Pour aller plus loin » (29 nov. 2026, à l'essai ; « ?pll=b ») : a, l'actuel ci-dessus ;
-   au téléphone, tous reviennent à la liste. */
+/* Les grands mots (B, retenu le 29 nov. 2026) : les liens à la suite, comme les mots des menus de l'en-tête, sur les
+   deux premières colonnes du triptyque ; au téléphone, l'un sous l'autre. */
 @media (min-width: 782px) {
-	/* b, les grands mots : les liens à la suite, comme les mots des menus de l'en-tête, sur les deux premières
-	   colonnes du triptyque. */
-	html[data-er-pll="b"] .er-pt-liens { display: flex; flex-wrap: wrap; column-gap: 0.55em; max-width: calc((100% - 24px) / 3 * 2 + 12px); }
-	/* c et d : le titre à gauche, comme les modules de livres et de journal du même nom. */
-	html[data-er-pll="c"] .er-pt-plus-loin,
-	html[data-er-pll="d"] .er-pt-plus-loin { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 12px; align-items: start; }
-	html[data-er-pll="c"] .er-pt > .er-pt-plus-loin-titre,
-	html[data-er-pll="d"] .er-pt > .er-pt-plus-loin-titre { grid-column: 1; margin: 0 !important; max-width: 9em; font-size: clamp(1.75rem, 2.8vw, 2.5rem); font-weight: 500; line-height: 1.05; letter-spacing: -0.03em; color: var(--wp--preset--color--contrast); }
-	html[data-er-pll="c"] .er-pt-liens,
-	html[data-er-pll="d"] .er-pt-liens { grid-column: 2 / span 2; }
-	/* c, en deux colonnes : les liens plus petits, la moitié dans chaque colonne. */
-	html[data-er-pll="c"] .er-pt-liens { columns: 2; column-gap: 12px; font-size: clamp(1.375rem, 2vw, 1.75rem); line-height: 1.3; }
-	html[data-er-pll="c"] .er-pt-liens li { break-inside: avoid; padding-bottom: 6px; }
-	/* d, entre filets : une ligne par lien, de bord à bord des deux colonnes, la flèche au bout, comme les liens de la
-	   marge du texte, en grand. */
-	html[data-er-pll="d"] .er-pt-liens { font-size: clamp(1.5rem, 2.3vw, 2rem); line-height: 1.2; }
-	html[data-er-pll="d"] .er-pt-liens li { margin-bottom: -1px; border-block: 1px solid var(--wp--preset--color--filet); }
-	html[data-er-pll="d"] .er-pt-liens a { display: flex; align-items: baseline; justify-content: space-between; gap: 24px; padding: 18px 0; }
-	html[data-er-pll="d"] .er-pt-liens a::after { content: "→"; flex: none; font-size: 0.6em; transition: transform 200ms ease; }
-	html[data-er-pll="d"] .er-pt-liens a:hover::after { transform: translateX(4px); }
+	.er-pt-liens { display: flex; flex-wrap: wrap; column-gap: 0.55em; max-width: calc((100% - 24px) / 3 * 2 + 12px); }
+}
 }
 
 @media (max-width: 1100px) {

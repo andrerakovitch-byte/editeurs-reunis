@@ -454,24 +454,3 @@ add_filter(
 	10,
 	2
 );
-
-// L'essai des dessins de « Pour aller plus loin » (29 nov. 2026, à l'essai) : « ?pll=b » sur la page type
-// (32-page-type.css, html[data-er-pll]).
-add_action(
-	'wp_head',
-	function () {
-		if ( is_page( 'page-type' ) ) {
-			er_pt_essai(
-				'pll',
-				'Essai de « Pour aller plus loin »',
-				array(
-					'a' => 'Actuel',
-					'b' => 'Les grands mots',
-					'c' => 'Deux colonnes',
-					'd' => 'Entre filets',
-				)
-			);
-		}
-	},
-	1
-);
