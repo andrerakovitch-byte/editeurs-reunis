@@ -134,7 +134,10 @@ function er_triptyque_html( $cle ) {
 		// L'accueil (31-accueil-phrase.css) : au téléphone, seule la photo de droite se voit, et c'est la plus grande
 		// image de l'écran. Les deux autres n'y téléchargent rien (une source vide), et elle passe en premier
 		// (audit du 27 nov. 2026 : 1 s de gagnée sur l'image principale, en 4G).
-		$img = '<img src="' . esc_url( $src ) . '" alt="" decoding="async"' . ( 'accueil' === $cle && $rang === $dernier ? ' fetchpriority="high"' : '' ) . ' style="' . esc_attr( $style ) . '">';
+		// Décodées avec le premier dessin de la page, et demandées en priorité : en haut de page, une image décodée à
+		// part (decoding="async") arrivait une image après le reste, et clignotait à chaque ouverture, entre l'ancienne
+		// page et la nouvelle (André, 29 nov. 2026). À l'accueil, au téléphone, les deux premières ne téléchargent rien.
+		$img = '<img src="' . esc_url( $src ) . '" alt="" decoding="sync" fetchpriority="high" style="' . esc_attr( $style ) . '">';
 		if ( $src && 'accueil' === $cle && $rang !== $dernier ) {
 			$img = '<picture><source media="(max-width: 781px)" srcset="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7">' . $img . '</picture>';
 		}

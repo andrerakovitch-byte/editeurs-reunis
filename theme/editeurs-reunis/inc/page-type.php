@@ -24,7 +24,7 @@ defined( 'ABSPATH' ) || exit;
  * La version du contenu de la page « Page type » : on l'augmente pour la récrire d'après les patterns, tant que la page
  * est un essai. Le jour où l'on y travaille dans l'éditeur, on cesse de l'augmenter.
  */
-const ER_PAGE_TYPE_VERSION = 15;
+const ER_PAGE_TYPE_VERSION = 16;
 
 /**
  * Une photo de la Comédie-Française, en bloc image (dans la médiathèque : er-cf-<nom>.jpg).
@@ -35,7 +35,9 @@ const ER_PAGE_TYPE_VERSION = 15;
  *                        (vide : aucune).
  */
 function er_pt_photo( $nom, $legende = '', $colonne = '' ) {
-	$url = content_url( 'uploads/2026/11/er-cf-' . sanitize_key( $nom ) . '.jpg' );
+	// Le protocole du site : la page type peut s'écrire lors d'une requête en http (une vérification de l'hébergeur), et
+	// ses images restaient alors en http:// sur une page en https.
+	$url = set_url_scheme( content_url( 'uploads/2026/11/er-cf-' . sanitize_key( $nom ) . '.jpg' ), (string) wp_parse_url( home_url(), PHP_URL_SCHEME ) );
 	$id  = function_exists( 'attachment_url_to_postid' ) ? (int) attachment_url_to_postid( $url ) : 0;
 	$att = array(
 		'sizeSlug'        => 'full',
@@ -430,3 +432,25 @@ function er_pt_essai( $cle, $libelle, $dessins ) {
 </script>
 	<?php
 }
+
+// Le triptyque d'ouverture, en haut de la page : ses photos décodées avec le premier dessin et demandées en priorité
+// (le clignotement à l'ouverture, 29 nov. 2026 ; inc/triptyques.php). Posé ici, avant que WordPress n'ajoute
+// decoding="async" (wp_filter_content_tags, après le rendu des blocs), qui ne remplace pas un attribut déjà là.
+add_filter(
+	'render_block_core/group',
+	function ( $html, $block ) {
+		if ( ! preg_match( '/(^|\s)er-pt-triptyque(\s|$)/', (string) ( $block['attrs']['className'] ?? '' ) ) ) {
+			return $html;
+		}
+		return preg_replace_callback(
+			'/<img\b[^>]*>/',
+			function ( $m ) {
+				$img = preg_replace( '/\s(?:decoding|loading|fetchpriority)="[^"]*"/', '', $m[0] );
+				return preg_replace( '/^<img\b/', '<img decoding="sync" fetchpriority="high"', $img );
+			},
+			$html
+		);
+	},
+	10,
+	2
+);
