@@ -29,14 +29,14 @@ const ER_PAGE_TYPE_VERSION = 17;
 /**
  * La version du contenu de la page d'essai « YMCA-Press » (/essai-ymca-press/), sur le même principe.
  */
-const ER_ESSAI_YMCA_VERSION = 4;
+const ER_ESSAI_YMCA_VERSION = 5;
 
 /**
  * Une photo en bloc image : une photo de la Comédie-Française (dans la médiathèque : er-cf-<nom>.jpg), ou une image du
  * thème (« triptyques/peintre.jpg », dans assets/images ; les photos sur le triptyque lisent sa forme dans le fichier).
  *
- * @param string $nom     bleu-nuit, ciel-pale, creme, fenetre, or-brun, orange ou visage ; ou le chemin d'une image du
- *                        thème.
+ * @param string $nom     bleu-nuit, ciel-pale, creme, fenetre, or-brun, orange ou visage ; le chemin d'une image du
+ *                        thème ; ou livre:<identifiant>, la couverture d'un livre de la librairie.
  * @param string $legende La légende, s'il y en a une.
  * @param string $colonne Les colonnes du triptyque : 1, 2 ou 3 pour une verticale, 12, 23 ou 123 pour une horizontale
  *                        (vide : aucune).
@@ -46,6 +46,13 @@ function er_pt_photo( $nom, $legende = '', $colonne = '', $alt = '' ) {
 	if ( preg_match( '#^[a-z0-9/_-]+\.(?:jpe?g|png|webp)$#i', $nom ) ) {
 		$url = get_theme_file_uri( 'assets/images/' . $nom );
 		$id  = 0;
+	} elseif ( preg_match( '/^livre:(\d+)$/', $nom, $livre ) ) {
+		// La couverture d'un livre de la librairie (livre:<identifiant>), dans la médiathèque.
+		$id  = (int) get_post_thumbnail_id( (int) $livre[1] );
+		$url = $id ? (string) wp_get_attachment_image_url( $id, 'large' ) : '';
+		if ( '' === $url ) {
+			return '';
+		}
 	} else {
 		// Le protocole du site : la page type peut s'écrire lors d'une requête en http (une vérification de
 		// l'hébergeur), et ses images restaient alors en http:// sur une page en https.
