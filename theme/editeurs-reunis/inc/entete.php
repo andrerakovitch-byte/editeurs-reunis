@@ -423,13 +423,18 @@ add_shortcode( 'er_lignes', 'er_lignes_maisons' );
  * - la police, demandée tout de suite, pour que le texte n'arrive pas d'abord dans la police de secours ;
  * - la largeur de la barre de défilement quand elle prend de la place (Windows, macOS avec une souris) : la tête et la
  *   bande, de bord à bord, s'en retranchent (29-en-tete-retenu.css) ; entete.js la mesurait après coup, et elles
- *   glissaient de 7,5 px.
+ *   glissaient de 7,5 px ;
+ * - la position dans la page, quand on la recharge ou qu'on y revient : le navigateur ne la rendait qu'une fois toutes
+ *   les images chargées, et montrait la tête de la page pendant une seconde avant de sauter à l'endroit où l'on était
+ *   (André, au téléphone, 29 nov. 2026). On la garde en quittant la page, et on la rend dès que la page est lue, ses
+ *   images ayant déjà leur place ; d'ici là la page reste masquée (une seconde et demie au plus).
  */
 add_action(
 	'wp_head',
 	function () {
 		echo '<link rel="preload" href="' . esc_url( get_theme_file_uri( 'assets/fonts/montserrat.woff2' ) ) . '" as="font" type="font/woff2" crossorigin>' . "\n";
 		echo "<script>(function(){var r=document.documentElement,d=document.createElement('div');d.style.cssText='position:absolute;top:-200px;width:100px;height:100px;overflow:scroll;visibility:hidden';r.appendChild(d);var l=d.offsetWidth-d.clientWidth;r.removeChild(d);if(l>0){r.style.setProperty('--er-barre-defilement',l+'px');}})();</script>\n";
+		echo "<script>(function(){try{var h=history,d=document.documentElement,c='er-defile:'+location.pathname+location.search;if(!('scrollRestoration' in h)||!window.sessionStorage){return;}h.scrollRestoration='manual';addEventListener('pagehide',function(){try{sessionStorage.setItem(c,String(Math.round(scrollY)));}catch(e){}});var n=performance.getEntriesByType?performance.getEntriesByType('navigation')[0]:null,t=n?n.type:'',y=parseInt(sessionStorage.getItem(c)||'0',10);if((t!=='reload'&&t!=='back_forward')||!(y>0)||location.hash){return;}d.classList.add('er-retour');var f=function(){d.classList.remove('er-retour');},r=function(){scrollTo(0,y);f();};document.addEventListener('DOMContentLoaded',r,{once:true});setTimeout(f,1500);}catch(e){}})();</script><style>html.er-retour body{visibility:hidden}</style>\n";
 	},
 	1
 );
