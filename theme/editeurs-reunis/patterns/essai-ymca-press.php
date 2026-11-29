@@ -123,8 +123,7 @@ unset( $er_pt_livres_titre, $er_pt_livres_choix, $er_pt_livres_lien );
 <!-- wp:group {"align":"full","className":"er-pt er-pt-photos er-pt-sur-triptyque","layout":{"type":"default"}} -->
 <div class="wp-block-group alignfull er-pt er-pt-photos er-pt-sur-triptyque">
 <?php echo er_pt_photo( 'couv-maitre-marguerite.jpg', 'Мастер и Маргарита, de Mikhaïl Boulgakov, Paris, YMCA-Press, 1967 : le premier texte intégral du roman', '1', 'La couverture de Мастер и Маргарита, YMCA-Press, 1967' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- er_pt_photo() échappe. ?>
-<?php echo er_pt_photo( 'livre:1621', 'В круге первом, d’Alexandre Soljenitsyne, Paris, YMCA-Press', '2', 'La couverture de В круге первом, YMCA-Press' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- er_pt_photo() échappe. ?>
-<?php echo er_pt_photo( 'triptyques/photographe.jpg', 'Le Panthéon, à deux pas de la librairie. Photo [crédit]', '3', 'Une photographe dans la rue, le Panthéon derrière elle' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- er_pt_photo() échappe. ?>
+<?php echo er_pt_photo( 'livre:1621', 'В круге первом, d’Alexandre Soljenitsyne, Paris, YMCA-Press', '3', 'La couverture de В круге первом, YMCA-Press' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- er_pt_photo() échappe. ?>
 </div>
 <!-- /wp:group -->
 
