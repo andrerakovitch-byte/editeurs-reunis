@@ -27,18 +27,31 @@ defined( 'ABSPATH' ) || exit;
 const ER_PAGE_TYPE_VERSION = 17;
 
 /**
- * Une photo de la Comédie-Française, en bloc image (dans la médiathèque : er-cf-<nom>.jpg).
+ * La version du contenu de la page d'essai « YMCA-Press » (/essai-ymca-press/), sur le même principe.
+ */
+const ER_ESSAI_YMCA_VERSION = 1;
+
+/**
+ * Une photo en bloc image : une photo de la Comédie-Française (dans la médiathèque : er-cf-<nom>.jpg), ou une image du
+ * thème (« triptyques/peintre.jpg », dans assets/images ; les photos sur le triptyque lisent sa forme dans le fichier).
  *
- * @param string $nom     bleu-nuit, ciel-pale, creme, fenetre, or-brun, orange ou visage.
+ * @param string $nom     bleu-nuit, ciel-pale, creme, fenetre, or-brun, orange ou visage ; ou le chemin d'une image du
+ *                        thème.
  * @param string $legende La légende, s'il y en a une.
  * @param string $colonne Les colonnes du triptyque : 1, 2 ou 3 pour une verticale, 12, 23 ou 123 pour une horizontale
  *                        (vide : aucune).
+ * @param string $alt     Le texte de remplacement, s'il en faut un.
  */
-function er_pt_photo( $nom, $legende = '', $colonne = '' ) {
-	// Le protocole du site : la page type peut s'écrire lors d'une requête en http (une vérification de l'hébergeur), et
-	// ses images restaient alors en http:// sur une page en https.
-	$url = set_url_scheme( content_url( 'uploads/2026/11/er-cf-' . sanitize_key( $nom ) . '.jpg' ), (string) wp_parse_url( home_url(), PHP_URL_SCHEME ) );
-	$id  = function_exists( 'attachment_url_to_postid' ) ? (int) attachment_url_to_postid( $url ) : 0;
+function er_pt_photo( $nom, $legende = '', $colonne = '', $alt = '' ) {
+	if ( preg_match( '#^[a-z0-9/_-]+\.(?:jpe?g|png|webp)$#i', $nom ) ) {
+		$url = get_theme_file_uri( 'assets/images/' . $nom );
+		$id  = 0;
+	} else {
+		// Le protocole du site : la page type peut s'écrire lors d'une requête en http (une vérification de
+		// l'hébergeur), et ses images restaient alors en http:// sur une page en https.
+		$url = set_url_scheme( content_url( 'uploads/2026/11/er-cf-' . sanitize_key( $nom ) . '.jpg' ), (string) wp_parse_url( home_url(), PHP_URL_SCHEME ) );
+		$id  = function_exists( 'attachment_url_to_postid' ) ? (int) attachment_url_to_postid( $url ) : 0;
+	}
 	$att = array(
 		'sizeSlug'        => 'full',
 		'linkDestination' => 'none',
@@ -53,7 +66,7 @@ function er_pt_photo( $nom, $legende = '', $colonne = '' ) {
 		$att['className'] = trim( $style );
 	}
 	return '<!-- wp:image ' . wp_json_encode( $att ) . " -->\n"
-		. '<figure class="wp-block-image size-full' . $style . '"><img src="' . esc_url( $url ) . '" alt=""' . ( $id ? ' class="wp-image-' . $id . '"' : '' ) . '/>'
+		. '<figure class="wp-block-image size-full' . $style . '"><img src="' . esc_url( $url ) . '" alt="' . esc_attr( $alt ) . '"' . ( $id ? ' class="wp-image-' . $id . '"' : '' ) . '/>'
 		. ( '' !== $legende ? '<figcaption class="wp-element-caption">' . esc_html( $legende ) . '</figcaption>' : '' )
 		. "</figure>\n<!-- /wp:image -->\n";
 }
@@ -153,11 +166,13 @@ add_shortcode( 'er_pt_livres', 'er_pt_livres' );
  * Les derniers articles du journal, en lignes : la date, le genre, le titre (la liste des pages de la National
  * Academies) ; ou, dans le module en trois colonnes (pt-journal-colonnes), avec l'image et le début du chapeau.
  *
- * @param array $att nombre (3), categorie (un identifiant ou un slug), decalage (combien d'articles récents sauter, 0).
+ * @param array $att ids (des articles choisis, dans l'ordre), ou nombre (3), categorie (un identifiant ou un slug),
+ *                   decalage (combien d'articles récents sauter, 0).
  */
 function er_pt_journal( $att = array() ) {
 	$att      = shortcode_atts(
 		array(
+			'ids'       => '',
 			'nombre'    => 3,
 			'categorie' => '',
 			'decalage'  => 0,
@@ -165,17 +180,26 @@ function er_pt_journal( $att = array() ) {
 		$att,
 		'er_pt_journal'
 	);
-	$articles = get_posts(
-		array(
+	$requete  = array(
+		'post_type'        => 'post',
+		'post_status'      => 'publish',
+		'numberposts'      => max( 1, min( 10, (int) $att['nombre'] ) ),
+		'offset'           => max( 0, (int) $att['decalage'] ),
+		'category_name'    => is_numeric( $att['categorie'] ) ? '' : sanitize_title( $att['categorie'] ),
+		'cat'              => is_numeric( $att['categorie'] ) ? (int) $att['categorie'] : 0,
+		'suppress_filters' => false,
+	);
+	if ( '' !== $att['ids'] ) { // Des articles choisis, dans l'ordre donné.
+		$requete = array(
 			'post_type'        => 'post',
 			'post_status'      => 'publish',
-			'numberposts'      => max( 1, min( 10, (int) $att['nombre'] ) ),
-			'offset'           => max( 0, (int) $att['decalage'] ),
-			'category_name'    => is_numeric( $att['categorie'] ) ? '' : sanitize_title( $att['categorie'] ),
-			'cat'              => is_numeric( $att['categorie'] ) ? (int) $att['categorie'] : 0,
+			'post__in'         => array_map( 'absint', explode( ',', $att['ids'] ) ),
+			'orderby'          => 'post__in',
+			'numberposts'      => 10,
 			'suppress_filters' => false,
-		)
-	);
+		);
+	}
+	$articles = get_posts( $requete );
 	$html     = '';
 	foreach ( $articles as $p ) {
 		$genre  = function_exists( 'er_journal_genre' ) ? er_journal_genre( $p->ID ) : null;
@@ -320,55 +344,71 @@ function er_pt_lien( $att = array() ) {
 add_shortcode( 'er_pt_lien', 'er_pt_lien' );
 
 /**
- * Le contenu de la page type : le pattern patterns/page-type.php, rendu.
+ * Un pattern du thème, rendu (patterns/<nom>.php) : le contenu d'une page d'essai.
+ *
+ * @param string $nom page-type ou essai-ymca-press.
  */
-function er_page_type_contenu() {
+function er_pt_pattern_rendu( $nom ) {
 	ob_start();
-	include get_template_directory() . '/patterns/page-type.php';
+	include get_template_directory() . '/patterns/' . sanitize_file_name( $nom ) . '.php';
 	return (string) ob_get_clean();
 }
 
-// La page « Page type » (/page-type/), dans le gabarit « Page de texte » : créée au premier passage,
-// récrite quand ER_PAGE_TYPE_VERSION augmente, sauf si quelqu'un l'a retouchée dans l'éditeur depuis (son contenu ne
-// répond plus à l'empreinte de la dernière écriture) : la page de l'équipe passe avant. Hors des moteurs, comme toute
-// la bêta.
+/**
+ * Une page d'essai, dans le gabarit « Page de texte » : créée au premier passage, récrite d'après son pattern quand sa
+ * version augmente, sauf si quelqu'un l'a retouchée dans l'éditeur depuis (son contenu ne répond plus à l'empreinte de
+ * la dernière écriture) : la page de l'équipe passe avant. Hors des moteurs, comme toute la bêta.
+ *
+ * @param string $option  Le préfixe de ses options (_version, _empreinte, _verrou).
+ * @param int    $version La version de son contenu.
+ * @param string $chemin  Son adresse (le slug).
+ * @param string $titre   Son titre.
+ * @param string $pattern Le pattern qui l'écrit.
+ */
+function er_pt_page_d_essai( $option, $version, $chemin, $titre, $pattern ) {
+	if ( (int) get_option( $option . '_version' ) >= $version || wp_installing() ) {
+		return;
+	}
+	if ( (int) get_option( $option . '_verrou' ) < time() - 60 ) {
+		delete_option( $option . '_verrou' );
+	}
+	if ( ! add_option( $option . '_verrou', time(), '', false ) ) {
+		return;
+	}
+	$page      = get_page_by_path( $chemin );
+	$empreinte = (string) get_option( $option . '_empreinte' );
+	if ( $page && '' !== $empreinte && md5( $page->post_content ) !== $empreinte ) {
+		update_post_meta( $page->ID, '_wp_page_template', 'page-texte' );
+		update_option( $option . '_version', $version, false );
+		delete_option( $option . '_verrou' );
+		return;
+	}
+	$donnees = array(
+		'post_type'    => 'page',
+		'post_status'  => 'publish',
+		'post_name'    => $chemin,
+		'post_title'   => $titre,
+		'post_content' => er_pt_pattern_rendu( $pattern ),
+	);
+	$id      = $page ? wp_update_post( array( 'ID' => $page->ID ) + $donnees, true ) : wp_insert_post( $donnees, true );
+	if ( $id && ! is_wp_error( $id ) ) {
+		update_post_meta( $id, '_wp_page_template', 'page-texte' );
+		if ( ! $page && function_exists( 'pll_set_post_language' ) && function_exists( 'pll_default_language' ) ) {
+			pll_set_post_language( $id, pll_default_language() );
+		}
+		update_option( $option . '_version', $version, false );
+		update_option( $option . '_empreinte', md5( (string) get_post_field( 'post_content', $id, 'raw' ) ), false );
+	}
+	delete_option( $option . '_verrou' );
+}
+
+// Les deux pages d'essai : la page type (/page-type/), et la page type essayée sur un vrai sujet, la présentation
+// d'YMCA-Press (/essai-ymca-press/, d'après un script d'essai : le texte définitif sera écrit par la maison).
 add_action(
 	'init',
 	function () {
-		if ( (int) get_option( 'er_page_type_version' ) >= ER_PAGE_TYPE_VERSION || wp_installing() ) {
-			return;
-		}
-		if ( (int) get_option( 'er_page_type_verrou' ) < time() - 60 ) {
-			delete_option( 'er_page_type_verrou' );
-		}
-		if ( ! add_option( 'er_page_type_verrou', time(), '', false ) ) {
-			return;
-		}
-		$page      = get_page_by_path( 'page-type' );
-		$empreinte = (string) get_option( 'er_page_type_empreinte' );
-		if ( $page && '' !== $empreinte && md5( $page->post_content ) !== $empreinte ) {
-			update_post_meta( $page->ID, '_wp_page_template', 'page-texte' );
-			update_option( 'er_page_type_version', ER_PAGE_TYPE_VERSION, false );
-			delete_option( 'er_page_type_verrou' );
-			return;
-		}
-		$donnees = array(
-			'post_type'    => 'page',
-			'post_status'  => 'publish',
-			'post_name'    => 'page-type',
-			'post_title'   => 'Page type',
-			'post_content' => er_page_type_contenu(),
-		);
-		$id      = $page ? wp_update_post( array( 'ID' => $page->ID ) + $donnees, true ) : wp_insert_post( $donnees, true );
-		if ( $id && ! is_wp_error( $id ) ) {
-			update_post_meta( $id, '_wp_page_template', 'page-texte' );
-			if ( ! $page && function_exists( 'pll_set_post_language' ) && function_exists( 'pll_default_language' ) ) {
-				pll_set_post_language( $id, pll_default_language() );
-			}
-			update_option( 'er_page_type_version', ER_PAGE_TYPE_VERSION, false );
-			update_option( 'er_page_type_empreinte', md5( (string) get_post_field( 'post_content', $id, 'raw' ) ), false );
-		}
-		delete_option( 'er_page_type_verrou' );
+		er_pt_page_d_essai( 'er_page_type', ER_PAGE_TYPE_VERSION, 'page-type', 'Page type', 'page-type' );
+		er_pt_page_d_essai( 'er_essai_ymca', ER_ESSAI_YMCA_VERSION, 'essai-ymca-press', 'YMCA-Press', 'essai-ymca-press' );
 	},
 	40
 );

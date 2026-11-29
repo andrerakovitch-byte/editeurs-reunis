@@ -104,7 +104,18 @@ function er_pt_horizontale( $figure ) {
 			return $meta['width'] > $meta['height'];
 		}
 	}
-	return preg_match( '#<img\b[^>]*\bwidth="(\d+)"[^>]*\bheight="(\d+)"#', $figure, $t ) ? (int) $t[1] > (int) $t[2] : false;
+	if ( preg_match( '#<img\b[^>]*\bwidth="(\d+)"[^>]*\bheight="(\d+)"#', $figure, $t ) ) {
+		return (int) $t[1] > (int) $t[2];
+	}
+	// Une image du thème (er_pt_photo( 'triptyques/peintre.jpg' )) : sa forme, lue dans le fichier.
+	if ( function_exists( 'get_theme_file_path' ) && preg_match( '#<img\b[^>]*\bsrc="[^"]*/assets/images/([a-z0-9/_-]+\.(?:jpe?g|png|webp))"#i', $figure, $s ) ) {
+		$fichier = get_theme_file_path( 'assets/images/' . $s[1] );
+		$dims    = is_readable( $fichier ) ? getimagesize( $fichier ) : false;
+		if ( $dims ) {
+			return $dims[0] > $dims[1];
+		}
+	}
+	return false;
 }
 
 /**
