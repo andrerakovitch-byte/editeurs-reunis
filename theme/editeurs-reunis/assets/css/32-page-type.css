@@ -224,7 +224,7 @@
 /* Les livres et le journal : le titre du module, son lien à droite, puis la rangée ou les lignes. */
 .er-pt-livres,
 .er-pt-journal { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; column-gap: 24px; padding-block: 96px; }
-.er-pt > .er-pt-module-titre { grid-column: 1; font-size: clamp(1.75rem, 2.8vw, 2.5rem); font-weight: 500; line-height: 1.08; letter-spacing: -0.025em; }
+.er-pt > .er-pt-module-titre { grid-column: 1; font-size: clamp(1.75rem, 2.8vw, 2.5rem); font-weight: 500; line-height: 1.08; letter-spacing: -0.025em; overflow-wrap: normal; }
 .er-pt > .er-pt-lien-fleche { grid-column: 2; font-size: 0.9375rem; }
 .er-pt-lien-fleche a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
 
@@ -390,6 +390,9 @@
 	.er-pt-sur-triptyque > .er-pt-col-2 { order: 2; }
 	.er-pt-sur-triptyque > .er-pt-col-3 { order: 3; }
 	.er-pt.er-pt-sur-triptyque > .wp-block-image > img { height: auto; aspect-ratio: 3 / 2; }
+	/* Une verticale (une colonne au bureau) garde sa forme : en 3:2, une couverture perdait son titre et son auteur
+	   (André, 29 nov. 2026). */
+	.er-pt.er-pt-sur-triptyque > .er-pt-larg-1 > img { aspect-ratio: 4 / 5; }
 	.er-pt.er-pt-sur-triptyque > .wp-block-image > .wp-element-caption { justify-self: auto; max-width: none; margin: 10px 0 0 !important; }
 	.er-pt-ou { display: none; }
 	.er-pt-rdv { padding-block: 56px; }
@@ -409,6 +412,16 @@
 	.er-pt.er-pt-livres-liste > .er-pt-livres-grille { grid-column: 1 / -1; grid-row: auto; margin-top: 32px !important; }
 	.er-pt-livres-gauche > .er-pt-livres-grille { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 	.er-pt-livres-liste > .er-pt-livres-grille { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; grid-auto-flow: row; }
+	/* Le titre du module, puis son lien dessous : côte à côte, un lien long (« Tous les livres de la maison ») écrasait
+	   le titre, coupé au milieu d'un mot (« Quelqu-es livres », André, 29 nov. 2026). */
+	.er-pt-livres,
+	.er-pt-journal,
+	.er-pt.er-pt-livres-gauche,
+	.er-pt.er-pt-livres-liste { grid-template-columns: minmax(0, 1fr); }
+	.er-pt.er-pt-livres > .er-pt-lien-fleche,
+	.er-pt.er-pt-journal > .er-pt-lien-fleche,
+	.er-pt.er-pt-livres-gauche > .er-pt-lien-fleche,
+	.er-pt.er-pt-livres-liste > .er-pt-lien-fleche { grid-column: 1; grid-row: 2; margin-top: 12px !important; }
 	.er-pt > .er-pt-livres-grille,
 	.er-pt > .er-pt-lignes { margin-top: 32px !important; }
 	.er-pt-ligne { grid-template-columns: auto minmax(0, 1fr); column-gap: 12px; row-gap: 6px; padding: 16px 0; }
