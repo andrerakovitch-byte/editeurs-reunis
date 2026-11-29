@@ -23,11 +23,11 @@ $er_ey_lien = static function ( $id ) {
 ?>
 <!-- wp:group {"align":"full","className":"er-pt er-pt-photos er-pt-triptyque","layout":{"type":"default"}} -->
 <div class="wp-block-group alignfull er-pt er-pt-photos er-pt-triptyque">
-<?php echo er_pt_photo( 'triptyques/deux-lecteurs.jpg', '', '', 'Une lectrice entre les rayons de la librairie' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- er_pt_photo() échappe. ?>
-<?php echo er_pt_photo( 'triptyques/peintre.jpg', '', '', 'La devanture verte de la librairie, qu’on repeint' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- er_pt_photo() échappe. ?>
-<?php echo er_pt_photo( 'triptyques/lecteur.jpg', '', '', 'Un lecteur à la librairie' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- er_pt_photo() échappe. ?>
+<?php echo er_pt_photo( 'orange' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- er_pt_photo() échappe. ?>
+<?php echo er_pt_photo( 'or-brun' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- er_pt_photo() échappe. ?>
+<?php echo er_pt_photo( 'triptyques/vermont-portrait.jpg', '', '', 'Nikita Struve et Alexandre Soljenitsyne, dans le Vermont' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- er_pt_photo() échappe. ?>
 <!-- wp:paragraph {"className":"er-pt-legende"} -->
-<p class="er-pt-legende">À la librairie des Éditeurs réunis, rue de la Montagne-Sainte-Geneviève : une lectrice, la devanture qu’on repeint, un lecteur. Photos [crédits]</p>
+<p class="er-pt-legende">À droite : Nikita Struve et Alexandre Soljenitsyne, dans le Vermont. Photo [crédit]</p>
 <!-- /wp:paragraph -->
 </div>
 <!-- /wp:group -->
