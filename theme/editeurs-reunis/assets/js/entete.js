@@ -419,7 +419,8 @@
 		// Pas de relais quand la barre est cachée (au téléphone, ses informations sont dans le menu) : il tournait
 		// pour rien toutes les 4,5 s.
 		var oui = ! calme.matches && relaisListe().length > 1 && 'hidden' !== window.getComputedStyle( relaisDedans ).visibility;
-		var marche = infos.classList.contains( 'est-relais' );
+		// La page arrive déjà en relais (inc/entete.php) : il tourne dès qu'il a son information du moment.
+		var marche = !! relaisCourant;
 		if ( oui && ! marche ) {
 			var liste = relaisListe();
 			liste.forEach( function ( i ) {
@@ -435,9 +436,10 @@
 			} );
 			relaisCourant = liste[ 0 ];
 			relaisMontrer( relaisCourant );
-		} else if ( ! oui && marche ) {
+		} else if ( ! oui && infos.classList.contains( 'est-relais' ) ) {
 			clearTimeout( relaisMinuteur );
 			relaisPlus = null;
+			relaisCourant = null;
 			infos.classList.remove( 'est-relais' );
 			infos.querySelectorAll( '.er-info' ).forEach( function ( i ) {
 				i.classList.remove( 'est-ici', 'est-avant', 'sans-glisse' );

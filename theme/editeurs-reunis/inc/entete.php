@@ -364,7 +364,20 @@ function er_infos() {
 	// Le compte est passé dans le sac de la barre du nom (J, 26 nov. 2026) : il ne reste que la langue.
 	$outils = '<div class="er-infos-outils">' . er_choix_langue() . '</div>';
 
-	return '<div class="er-infos" role="region" aria-label="' . esc_attr__( 'En ce moment', 'editeurs-reunis' ) . '"><div class="er-infos-dedans"><div class="er-infos-fil">' . implode( '', $items ) . '</div>' . $outils . '</div></div>';
+	// Le relais dès le premier affichage : une information à la fois, la première à sa place. Sans cela, la barre
+	// montrait toutes ses informations à la suite jusqu'à ce qu'entete.js la mette en relais, et sautait à
+	// l'ouverture de chaque page (André, 29 nov. 2026). Le script le retire là où le relais ne tourne pas (le
+	// téléphone, le mouvement réduit).
+	$relais = count( array_filter( $items, fn( $i ) => false === strpos( $i, ' hidden>' ) ) ) > 1;
+	if ( $relais ) {
+		foreach ( $items as $n => $i ) {
+			if ( false === strpos( $i, ' hidden>' ) ) {
+				$items[ $n ] = preg_replace( '/class="er-info /', 'class="er-info est-ici ', $i, 1 );
+				break;
+			}
+		}
+	}
+	return '<div class="er-infos' . ( $relais ? ' est-relais' : '' ) . '" role="region" aria-label="' . esc_attr__( 'En ce moment', 'editeurs-reunis' ) . '"><div class="er-infos-dedans"><div class="er-infos-fil">' . implode( '', $items ) . '</div>' . $outils . '</div></div>';
 }
 add_shortcode( 'er_infos', 'er_infos' );
 
@@ -404,3 +417,19 @@ function er_lignes_maisons() {
 	return $html . '</div>';
 }
 add_shortcode( 'er_lignes', 'er_lignes_maisons' );
+
+/*
+ * Ce qui doit être juste dès le premier affichage (André, 29 nov. 2026 : la page sautait à l'ouverture) :
+ * - la police, demandée tout de suite, pour que le texte n'arrive pas d'abord dans la police de secours ;
+ * - la largeur de la barre de défilement quand elle prend de la place (Windows, macOS avec une souris) : la tête et la
+ *   bande, de bord à bord, s'en retranchent (29-en-tete-retenu.css) ; entete.js la mesurait après coup, et elles
+ *   glissaient de 7,5 px.
+ */
+add_action(
+	'wp_head',
+	function () {
+		echo '<link rel="preload" href="' . esc_url( get_theme_file_uri( 'assets/fonts/montserrat.woff2' ) ) . '" as="font" type="font/woff2" crossorigin>' . "\n";
+		echo "<script>(function(){var r=document.documentElement,d=document.createElement('div');d.style.cssText='position:absolute;top:-200px;width:100px;height:100px;overflow:scroll;visibility:hidden';r.appendChild(d);var l=d.offsetWidth-d.clientWidth;r.removeChild(d);if(l>0){r.style.setProperty('--er-barre-defilement',l+'px');}})();</script>\n";
+	},
+	1
+);
