@@ -50,4 +50,5 @@ $er_pt_livre_slug = 'le-troisieme-livre';
 include __DIR__ . '/pt-pour-continuer.php';
 unset( $er_pt_livre_slug );
 include __DIR__ . '/pt-frise.php';
+include __DIR__ . '/pt-plus-loin-colonnes.php';
 include __DIR__ . '/pt-plus-loin.php';

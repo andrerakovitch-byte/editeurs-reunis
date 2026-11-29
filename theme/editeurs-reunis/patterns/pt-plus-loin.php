@@ -1,18 +1,20 @@
 <?php
 /**
- * Title: Pour aller plus loin
+ * Title: Pour aller plus loin : les grands mots
  * Slug: editeurs-reunis/pt-plus-loin
  * Categories: er-modules
- * Description: Le module qui ferme la page : les pages voisines, en grand ; au survol, les autres s’effacent.
+ * Description: Le module qui ferme la page : les pages voisines, en grand, à la suite comme les mots des menus ; au survol, les autres s’effacent.
  *
- * Un module de la page type d'une page de texte qui informe (inc/page-type.php, assets/css/32-page-type.css).
+ * Un module de la page type d'une page de texte qui informe (inc/page-type.php, assets/css/32-page-type.css). L'autre
+ * dessin, pour finir de façon plus formelle : en deux colonnes, le titre à gauche (pt-plus-loin-colonnes.php).
  *
  * @package editeurs-reunis
  */
 
+$er_pt_classe = $er_pt_classe ?? '';
 ?>
-<!-- wp:group {"align":"full","className":"er-pt er-pt-plus-loin er-pt-filet","layout":{"type":"default"}} -->
-<div class="wp-block-group alignfull er-pt er-pt-plus-loin er-pt-filet">
+<!-- wp:group {"align":"full","className":"er-pt er-pt-plus-loin<?php echo esc_attr( $er_pt_classe ); ?> er-pt-filet","layout":{"type":"default"}} -->
+<div class="wp-block-group alignfull er-pt er-pt-plus-loin<?php echo esc_attr( $er_pt_classe ); ?> er-pt-filet">
 <!-- wp:paragraph {"className":"er-pt-plus-loin-titre"} -->
 <p class="er-pt-plus-loin-titre">Pour aller plus loin</p>
 <!-- /wp:paragraph -->
@@ -33,3 +35,5 @@
 <!-- /wp:list -->
 </div>
 <!-- /wp:group -->
+<?php
+unset( $er_pt_classe );
