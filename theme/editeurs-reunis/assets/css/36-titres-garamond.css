@@ -121,6 +121,11 @@ html:is(.er-titres-grands, .er-titres-tres-grands) .er-ap-reponses {
 @media (max-width: 781px) {
 	html:is(.er-titres-grands, .er-titres-tres-grands) .er-ap-reponses { grid-column: 1 / -1; font-size: 1.6875rem; }
 }
+/* Les sauts de ligne de l'ordinateur (« …Sainte-Geneviève, / est la plus ancienne… », inc/accueil-phrase.php). */
+.er-ap-saut-ordi { display: none; }
+@media (min-width: 782px) {
+	html:is(.er-titres-grands, .er-titres-tres-grands) .er-ap-saut-ordi { display: inline; }
+}
 
 /* Le journal (« propose les titres du journal en garamond aussi », 30 nov. 2026) : le titre de la page, les titres
    des sections (Le fil, Les chroniques…), ceux des articles à la une, dans les blocs et dans le fil, le titre d'un

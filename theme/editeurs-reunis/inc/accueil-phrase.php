@@ -188,7 +188,9 @@ function er_ap_reponses() {
 	// Un livre : la librairie.
 	$reponses[] = array(
 		'cle'   => 'livre',
-		'texte' => esc_html__( 'Notre librairie, rue de la Montagne-Sainte-Geneviève, est la plus ancienne librairie russe de Paris', 'editeurs-reunis' ),
+		// À l'ordinateur, la ligne se coupe après la rue (André, 30 nov. 2026) : « Notre librairie, rue de la
+		// Montagne-Sainte-Geneviève, / est la plus ancienne librairie russe de Paris → ». En français seulement.
+		'texte' => str_replace( 'Geneviève, est', 'Geneviève,<br class="er-ap-saut-ordi"> est', esc_html__( 'Notre librairie, rue de la Montagne-Sainte-Geneviève, est la plus ancienne librairie russe de Paris', 'editeurs-reunis' ) ),
 		'lien'  => er_em_lien( 'librairie/' ),
 		'photo' => er_ap_photo( 'triptyques/khokhloma.jpg' ),
 	);
