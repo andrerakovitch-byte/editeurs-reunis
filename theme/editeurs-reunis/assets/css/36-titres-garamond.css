@@ -68,3 +68,16 @@ html.er-titres-tres-grands :is(.er-pt-module-titre, .er-pt-plus-loin-titre, .er-
 	overflow-wrap: normal;
 	hyphens: manual;
 }
+
+/* La une de l'accueil, la phrase « Notre librairie, rue de la Montagne-Sainte-Geneviève… » (31-accueil-phrase.css),
+   et sa copie blanche sur la photo qui suit la souris : en Garamond dans les deux essais, plus grande dans le
+   troisième. */
+html:is(.er-titres-grands, .er-titres-tres-grands) .er-ap-reponses {
+	font-family: "EB Garamond", Garamond, "Times New Roman", serif;
+	font-weight: 400;
+	letter-spacing: -0.015em;
+	line-height: 1.02;
+	font-size-adjust: 0.56;
+	font-feature-settings: "liga", "onum";
+}
+html.er-titres-tres-grands .er-ap-reponses { font-size-adjust: 0.64; max-width: 22em; }
