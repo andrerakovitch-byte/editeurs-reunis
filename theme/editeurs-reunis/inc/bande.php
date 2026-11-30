@@ -151,7 +151,8 @@ function er_bande_ancre( $texte ) {
 
 /**
  * Le sommaire d'un rayon de la librairie : tout le rayon, son premier groupe de sous-rayons déplié (« Par genre »),
- * les autres repliés (« Par époque »). Sur un sous-rayon, la bande de son rayon, l'entrée du sous-rayon marquée.
+ * les autres repliés ; pas les groupes par époque, que le filtre des époques remplace. Sur un sous-rayon, la bande de
+ * son rayon, l'entrée du sous-rayon marquée.
  *
  * @param WP_Term $terme Le rayon ou le sous-rayon.
  */
@@ -194,6 +195,11 @@ function er_bande_rayon( $terme ) {
 	);
 	$premier = true;
 	foreach ( $groupes as $nom => $liste ) {
+		// Les sous-rayons par époque (ou par période) ne sont plus dans la bande : le filtre des époques, dans la
+		// colonne, fait la même chose (André, 30 nov. 2026). Leurs pages restent.
+		if ( in_array( $nom, array( 'Par époque', 'Par période' ), true ) ) {
+			continue;
+		}
 		$entrees[] = array( 'separateur' => true );
 		if ( $premier ) {
 			if ( '' !== $nom ) {
