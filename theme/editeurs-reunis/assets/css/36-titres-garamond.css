@@ -150,3 +150,6 @@ html:is(.er-titres-grands, .er-titres-tres-grands) :is(.er-mp-maison, .er-mp-pag
 }
 html:is(.er-titres-grands, .er-titres-tres-grands) .er-mp-maison { font-size-adjust: 0.58; line-height: 43px; }
 html:is(.er-titres-grands, .er-titres-tres-grands) .er-mp-pages { font-size-adjust: 0.54; line-height: 35px; gap: 9px; }
+/* Le nom de la maison, en petit, au-dessus des pages : plus d'air sous lui (André, 30 nov. 2026), les jambages et
+   les capitales du Garamond venant plus près que ceux du Montserrat. */
+html:is(.er-titres-grands, .er-titres-tres-grands) .er-mp-surtitre { margin-bottom: 22px; }
