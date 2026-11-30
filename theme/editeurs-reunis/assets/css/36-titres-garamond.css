@@ -42,6 +42,14 @@ html:is(.er-titres-grands, .er-titres-tres-grands) .er-tete-titre { font-size-ad
 /* Les jambages du Garamond (g, p, q) descendent plus bas que ceux du Montserrat : le titre remonte de 24 px à
    l'ordinateur (un peu moins sur un écran étroit), pour qu'ils ne frôlent pas le filet de la bande (« Pensée et religion », 30 nov. 2026). */
 html:is(.er-titres-grands, .er-titres-tres-grands) .er-tete-titres { margin-bottom: clamp(10px, 1.7vw, 24px); }
+/* Sur les écrans d'ordinateur portable (un MacBook Pro affiche de 1 200 à 1 500 px de large), le titre restait petit
+   dans les 446 px de la tête : il grandit plus vite avec la largeur et va plus loin (8 rem au lieu de 7,5 pour un
+   titre court), en restant sur ses sept colonnes. */
+@media (min-width: 782px) {
+	html:is(.er-titres-grands, .er-titres-tres-grands) .er-tete-titre-grand { font-size: clamp(3rem, 11vw, 8rem); }
+	html:is(.er-titres-grands, .er-titres-tres-grands) .er-tete-titre-moyen { font-size: clamp(2.5rem, 6.6vw, 5.75rem); }
+	html:is(.er-titres-grands, .er-titres-tres-grands) .er-tete-titre-long { font-size: clamp(2.125rem, 4.6vw, 4rem); }
+}
 html:is(.er-titres-grands, .er-titres-tres-grands) .er-ymca > .er-module__haut { font-size: 1.75rem; color: var(--wp--preset--color--encre-2); }
 
 /* Troisième essai (?titres=tres-grands) : le deuxième, plus les titres des modules de l'accueil et des pages types
