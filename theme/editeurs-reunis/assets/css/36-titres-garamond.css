@@ -78,8 +78,8 @@ html.er-titres-tres-grands :is(.er-pt-module-titre, .er-pt-plus-loin-titre, .er-
 }
 
 /* La une de l'accueil, la phrase « Notre librairie, rue de la Montagne-Sainte-Geneviève… » (31-accueil-phrase.css),
-   et sa copie blanche sur la photo qui suit la souris : en Garamond dans les deux essais, plus grande dans le
-   troisième. */
+   et sa copie blanche sur la photo qui suit la souris : en Garamond dans les deux essais, à la même taille dans le
+   troisième (« garde les titres du module d'accueil en version taille normale garamond », 30 nov. 2026). */
 html:is(.er-titres-grands, .er-titres-tres-grands) .er-ap-reponses {
 	font-family: "EB Garamond", Garamond, "Times New Roman", serif;
 	font-weight: 400;
@@ -89,7 +89,6 @@ html:is(.er-titres-grands, .er-titres-tres-grands) .er-ap-reponses {
 	font-size-adjust: 0.56;
 	font-feature-settings: "liga", "onum";
 }
-html.er-titres-tres-grands .er-ap-reponses { font-size-adjust: 0.64; line-height: 1.71; margin-bottom: -0.31em; max-width: 22em; }
 
 /* Le menu : les rayons de la librairie (Littérature, Histoire…), les grands mots des panneaux de la maison d'édition et
    du centre (La maison d'édition, Un siècle d'histoire…), et les titres des panneaux, en Garamond, plus grands, dans
