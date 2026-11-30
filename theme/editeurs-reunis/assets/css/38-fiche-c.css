@@ -1,0 +1,180 @@
+/* --------------------------------------------------------------------------
+   La page d'un livre, version C (canevas « La page d'un livre », retenue le 30 nov. 2026 ; patterns/fiche-livre.php).
+   Le livre au centre, sur une bande beige de marge à marge ; dessous, centrés, les mentions en capitales (sans
+   pastille), le titre en Garamond italique, l'auteur en capitales, le prix, puis « Ajouter au panier » ; après un
+   filet, le triptyque des pages types : le mot du libraire dans sa case bleu pâle, la présentation en Garamond
+   justifié comme le texte des pages types, la fiche aux libellés en petites capitales ; « Du même auteur » sous la
+   présentation. Au téléphone (version 3) : plus d'air, et un filet de bord à bord entre l'achat, la présentation et
+   le reste. Entre 782 et 1 099 px, le triptyque se replie en une colonne, comme au téléphone.
+   -------------------------------------------------------------------------- */
+
+.er-fiche-c > :is(.er-fiche-ariane, .er-fiche-bande, .er-fiche-tete, .er-fiche-triptyque) { margin-block: 0 !important; }
+
+/* Le fil d'Ariane et les messages de la boutique. */
+.er-fiche-c > .er-fiche-ariane { padding: 32px var(--wp--style--root--padding-right) 0 var(--wp--style--root--padding-left); }
+.er-fiche-c > .er-fiche-ariane > * { margin-block: 0 !important; }
+
+/* La bande beige et le livre au centre. */
+.er-fiche-c > .er-fiche-bande {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	margin-top: 24px !important;
+	padding: 64px var(--wp--style--root--padding-right) 64px var(--wp--style--root--padding-left);
+	background: #F3F2EE;
+}
+.er-fiche-bande > * { margin-block: 0 !important; }
+.er-fiche-bande .wp-block-woocommerce-product-image-gallery { width: 100%; max-width: none; }
+.er-fiche-bande .woocommerce-product-gallery { float: none !important; width: auto !important; margin: 0 auto !important; }
+.er-fiche-bande .woocommerce-product-gallery__trigger { display: none; }
+.er-fiche-bande .woocommerce-product-gallery__image { display: flex; justify-content: center; }
+.er-fiche-bande .woocommerce-product-gallery__image a { display: block; }
+/* Quatre classes, pour passer devant « .woocommerce div.product div.images img { height: auto } » de WooCommerce. */
+.er-fiche-c .er-fiche-bande .woocommerce-product-gallery .woocommerce-product-gallery__image img {
+	width: auto !important;
+	height: clamp(300px, 35.4vw, 510px) !important;
+	max-width: 100%;
+	object-fit: contain;
+	background: var(--wp--preset--color--doux);
+	box-shadow: var(--er-ombre-livre);
+}
+.er-fiche-bande .er-fiche-typo .er-couverture-typo { width: clamp(200px, 23.6vw, 340px); max-width: none; }
+.er-fiche-bande .flex-control-thumbs { display: flex; justify-content: center; gap: 8px; margin: 20px 0 0; padding: 0; list-style: none; }
+.er-fiche-bande .flex-control-thumbs li { width: 44px; float: none; }
+.er-fiche-bande .er-feuilleter { margin-top: 32px !important; }
+
+/* La tête, centrée : les mentions, le titre, l'auteur, le prix, puis le bouton. */
+.er-fiche-c > .er-fiche-tete { padding: 56px var(--wp--style--root--padding-right) 0 var(--wp--style--root--padding-left); text-align: center; }
+.er-fiche-c .er-fiche-tete .er-mentions { justify-content: center; gap: 0; margin: 0 0 12px !important; }
+.er-fiche-c .er-fiche-tete .er-mentions a {
+	padding: 0;
+	border-radius: 0;
+	background: none;
+	font-size: 0.6875rem;
+	line-height: 1.4;
+	letter-spacing: 0.16em;
+	color: var(--wp--preset--color--discret);
+}
+.er-fiche-c .er-fiche-tete .er-mentions a:not(:first-of-type)::before { content: "·"; margin: 0 0.7em; }
+.er-fiche-c .er-fiche-tete .er-mentions a[href*="nouveaute"] { color: var(--wp--preset--color--accent-texte); }
+.er-fiche-c .er-fiche-titre {
+	max-width: 16em;
+	margin: 0 auto !important;
+	font-size: clamp(2.875rem, 7.2vw, 6.5rem);
+	font-style: italic;
+	font-size-adjust: none !important;
+	line-height: 1.02 !important;
+	letter-spacing: -0.015em !important;
+	text-align: center;
+	text-wrap: balance;
+}
+.er-fiche-c .er-fiche-tete .er-fiche-auteur {
+	display: block;
+	margin: 18px 0 0 !important;
+	font-size: 0.875rem;
+	font-weight: 600;
+	line-height: 1.4;
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
+	color: var(--wp--preset--color--encre-2);
+}
+.er-fiche-c .er-fiche-tete .er-fiche-auteur a { color: inherit; }
+.er-fiche-c .er-fiche-prix { margin: 28px 0 0 !important; font-size: 1.625rem; font-weight: 500; text-align: center; }
+.er-fiche-c .er-fiche-prix .wc-block-components-product-price { display: block; font-size: inherit; text-align: center; }
+.er-fiche-c .er-fiche-stock { margin: 8px 0 0 !important; text-align: center !important; }
+.er-fiche-c .er-fiche-panier { margin: 16px 0 0 !important; }
+.er-fiche-c .er-fiche-panier form.cart { justify-content: center; }
+
+/* Le triptyque, après un filet de marge à marge. */
+.er-fiche-c > .er-fiche-triptyque {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	column-gap: 12px;
+	align-items: start;
+	margin-top: 72px !important;
+	padding: 88px var(--wp--style--root--padding-right) 32px var(--wp--style--root--padding-left);
+	border-top: 1px solid var(--wp--preset--color--filet);
+}
+.er-fiche-triptyque > * { min-width: 0; margin: 0 !important; }
+.er-fiche-triptyque > .er-fiche-gauche { grid-column: 1; grid-row: 1; padding-right: 40px; }
+.er-fiche-triptyque > .er-fiche-milieu { grid-column: 2; grid-row: 1; }
+.er-fiche-triptyque > .er-fiche-droite { grid-column: 3; grid-row: 1 / span 2; padding-left: 40px; }
+.er-fiche-triptyque > .er-fiche-meme-auteur { grid-column: 2; grid-row: 2; margin-top: 64px !important; }
+.er-fiche-triptyque > .er-fiche-meme-auteur:not(:has(> *)) { display: none; }
+.er-fiche-gauche > *, .er-fiche-droite > *, .er-fiche-milieu > *, .er-fiche-meme-auteur > * { margin-block: 0; }
+
+/* Le mot du libraire. */
+.er-fiche-libraire { padding: 24px; background: var(--wp--preset--color--accent-pale); }
+.er-fiche-libraire__haut { margin: 0; font-size: 0.8125rem; line-height: 1.4; color: var(--wp--preset--color--encre-2); }
+.er-fiche-libraire__phrase { margin: 28px 0 0; font-size: 1.0625rem; font-weight: 500; line-height: 1.35; }
+
+/* La présentation, comme le texte des pages types. */
+.er-fiche-c .er-fiche-resume { max-width: none; margin: 0 !important; color: var(--wp--preset--color--contrast); }
+.er-fiche-c .er-fiche-resume > * { margin-block: 0 !important; }
+.er-fiche-c .er-fiche-resume > * + * { margin-top: 2.2em !important; }
+.er-fiche-c .er-fiche-resume :is(p, li) {
+	font-family: "EB Garamond", Garamond, "Times New Roman", serif;
+	font-size: 1.625rem;
+	line-height: 1.27;
+	letter-spacing: -0.012em;
+	font-feature-settings: "liga", "onum";
+	text-align: justify;
+	-webkit-hyphens: auto;
+	hyphens: auto;
+	hyphenate-limit-chars: 7 3 3;
+}
+
+/* La fiche : une ligne par champ, entre deux filets ; les libellés en petites capitales. */
+.er-fiche-c .er-fiche-infos { display: block; margin: 0 !important; padding-top: 0; border-top: 1px solid var(--wp--preset--color--filet); font-size: 0.875rem; }
+.er-fiche-c .er-fiche-infos > :not(.wp-block-er-fiche-champs),
+.er-fiche-c .er-fiche-infos .er-fiche-champ {
+	margin: 0 !important;
+	padding: 10px 0 10px 120px;
+	text-indent: -120px;
+	line-height: 1.45;
+	border-bottom: 1px solid var(--wp--preset--color--filet);
+}
+.er-fiche-c .er-fiche-infos :is(.wp-block-post-terms__prefix, .er-fiche-champ__libelle, .wc-block-components-product-sku strong, .wp-block-woocommerce-product-sku > span:first-child) {
+	display: inline-block;
+	width: 120px;
+	text-indent: 0;
+	font-size: 0.6875rem;
+	font-weight: 600;
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
+	color: var(--wp--preset--color--discret);
+}
+.er-fiche-c .er-fiche-retrait { margin: 20px 0 0 !important; font-size: 0.8125rem; color: var(--wp--preset--color--discret); }
+
+/* Entre 782 et 1 099 px : le triptyque se replie en une colonne de 40 rem, centrée ; la présentation d'abord. */
+@media (max-width: 1099px) {
+	.er-fiche-c > .er-fiche-triptyque { display: flex; flex-direction: column; align-items: stretch; padding-top: 56px; padding-bottom: 32px; overflow-x: clip; }
+	.er-fiche-triptyque > * { width: 100%; max-width: 40rem; margin-inline: auto !important; padding: 0 !important; }
+	.er-fiche-triptyque > .er-fiche-milieu { order: 1; }
+	.er-fiche-triptyque > .er-fiche-gauche { order: 2; }
+	.er-fiche-triptyque > .er-fiche-droite { order: 3; margin-top: 64px !important; }
+	.er-fiche-triptyque > .er-fiche-meme-auteur { order: 4; }
+	/* Un filet de bord à bord entre la présentation et le reste (le triptyque, de marge à marge, le coupe à ses bords). */
+	.er-fiche-triptyque > .er-fiche-milieu { position: relative; padding-bottom: 56px !important; }
+	.er-fiche-triptyque > .er-fiche-milieu::after { content: ""; position: absolute; bottom: 0; left: 50%; width: 100vw; height: 1px; margin-left: -50vw; background: var(--wp--preset--color--filet); }
+	.er-fiche-triptyque > .er-fiche-gauche:has(> *) { margin-top: 56px !important; }
+}
+
+/* Au téléphone (version 3) : la bande plus basse, plus d'air entre les éléments de la tête et entre les parties. */
+@media (max-width: 781px) {
+	.er-fiche-c > .er-fiche-ariane { padding-top: 16px; }
+	.er-fiche-c > .er-fiche-bande { margin-top: 16px !important; padding-top: 48px; padding-bottom: 52px; }
+	.er-fiche-c .er-fiche-bande .woocommerce-product-gallery .woocommerce-product-gallery__image img { height: 345px !important; }
+	.er-fiche-bande .er-fiche-typo .er-couverture-typo { width: 230px; }
+	.er-fiche-c .er-fiche-tete .er-mentions { margin-bottom: 20px !important; }
+	.er-fiche-c .er-fiche-tete .er-fiche-auteur { margin-top: 26px !important; font-size: 0.75rem; }
+	.er-fiche-c .er-fiche-prix { margin-top: 44px !important; font-size: 1.375rem; }
+	.er-fiche-c .er-fiche-panier { margin-top: 20px !important; }
+	.er-fiche-c > .er-fiche-triptyque { margin-top: 56px !important; padding-bottom: 64px; }
+	.er-fiche-c .er-fiche-resume :is(p, li) { font-size: 1.4375rem; line-height: 1.22; }
+	.er-fiche-libraire { padding: 32px; }
+	.er-fiche-libraire__phrase { font-size: 1rem; }
+	.er-fiche-c .er-fiche-infos > :not(.wp-block-er-fiche-champs),
+	.er-fiche-c .er-fiche-infos .er-fiche-champ { padding-left: 104px; text-indent: -104px; }
+	.er-fiche-c .er-fiche-infos :is(.wp-block-post-terms__prefix, .er-fiche-champ__libelle, .wc-block-components-product-sku strong, .wp-block-woocommerce-product-sku > span:first-child) { width: 104px; }
+}

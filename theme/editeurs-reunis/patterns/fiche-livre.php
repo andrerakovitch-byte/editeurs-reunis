@@ -5,54 +5,69 @@
  * Categories: editeurs-reunis
  * Inserter: no
  *
- * En deux moitiés (la page C du canevas « Les Éditeurs réunis — plein écran », retenue le 24 nov. 2026) : à gauche,
- * sur le fond doux et collée au bord de l'écran, la couverture, qui reste à l'écran pendant qu'on lit, et dessous
- * « Feuilleter » quand le livre a des pages à montrer (er/fiche-feuilleter, inc/extraits.php) ; à droite,
- * tout le reste qui défile : le fil d'Ariane, les mentions, le titre, l'auteur, le prix, le panier, la présentation,
- * la fiche (rayon, langue, auteur, référence) et « Du même auteur » (er/fiche-auteur). Dessous, de marge à marge,
- * « Pour aller plus loin » : les modules choisis pour ce livre (er/fiche-continuer, inc/continuer.php de l'extension ;
- * la cinquième page du canevas des fiches, 25 nov. 2026).
+ * Version C (canevas « La page d'un livre », retenue le 30 nov. 2026) : le livre au centre, sur une bande beige de
+ * marge à marge, avec « Feuilleter » dessous quand le livre a des pages à montrer (er/fiche-feuilleter,
+ * inc/extraits.php) ; dessous, centrés, les mentions, le titre en Garamond italique, l'auteur en capitales, le prix,
+ * puis « Ajouter au panier » ; après un filet, le triptyque des pages types : le mot du libraire à gauche
+ * (er/fiche-libraire), la présentation au milieu, en Garamond comme le texte des pages types, la fiche à droite
+ * (rayon, langue, auteur, référence…) ; « Du même auteur » sous la présentation (er/fiche-auteur). Dessous, de marge
+ * à marge, « Pour aller plus loin » : les modules choisis pour ce livre (er/fiche-continuer, inc/continuer.php de
+ * l'extension). Le dessin : assets/css/38-fiche-c.css.
  *
  * @package editeurs-reunis
  */
 
 ?>
-<!-- wp:group {"tagName":"main","className":"er-fiche","style":{"spacing":{"padding":{"bottom":"var:preset|spacing|60"}}},"layout":{"type":"constrained"}} -->
-<main class="wp-block-group er-fiche" style="padding-bottom:var(--wp--preset--spacing--60)">
-	<!-- wp:group {"align":"full","className":"er-fiche-moities","layout":{"type":"default"}} -->
-	<div class="wp-block-group alignfull er-fiche-moities">
-		<!-- wp:group {"className":"er-fiche-couverture","layout":{"type":"default"}} -->
-		<div class="wp-block-group er-fiche-couverture">
-			<!-- wp:group {"className":"er-fiche-couverture-colle","layout":{"type":"default"}} -->
-			<div class="wp-block-group er-fiche-couverture-colle">
-				<!-- wp:woocommerce/product-image-gallery /-->
+<!-- wp:group {"tagName":"main","className":"er-fiche er-fiche-c","style":{"spacing":{"padding":{"bottom":"var:preset|spacing|60"}}},"layout":{"type":"constrained"}} -->
+<main class="wp-block-group er-fiche er-fiche-c" style="padding-bottom:var(--wp--preset--spacing--60)">
+	<!-- wp:group {"align":"full","className":"er-fiche-ariane","layout":{"type":"default"}} -->
+	<div class="wp-block-group alignfull er-fiche-ariane">
+		<!-- wp:woocommerce/breadcrumbs {"fontSize":"x-small"} /-->
 
-				<!-- wp:er/fiche-feuilleter /-->
-			</div>
-			<!-- /wp:group -->
+		<!-- wp:woocommerce/store-notices /-->
+	</div>
+	<!-- /wp:group -->
+
+	<!-- wp:group {"align":"full","className":"er-fiche-bande","layout":{"type":"default"}} -->
+	<div class="wp-block-group alignfull er-fiche-bande">
+		<!-- wp:woocommerce/product-image-gallery /-->
+
+		<!-- wp:er/fiche-feuilleter /-->
+	</div>
+	<!-- /wp:group -->
+
+	<!-- wp:group {"align":"full","className":"er-fiche-tete","layout":{"type":"default"}} -->
+	<div class="wp-block-group alignfull er-fiche-tete">
+		<!-- wp:post-terms {"term":"product_tag","className":"er-mentions"} /-->
+
+		<!-- wp:post-title {"level":1,"className":"er-fiche-titre","__woocommerceNamespace":"woocommerce/product-query/product-title"} /-->
+
+		<!-- wp:post-terms {"term":"auteur","className":"er-fiche-auteur"} /-->
+
+		<!-- wp:woocommerce/product-price {"className":"er-fiche-prix"} /-->
+
+		<!-- wp:woocommerce/product-stock-indicator {"className":"er-fiche-stock"} /-->
+
+		<!-- wp:woocommerce/add-to-cart-form {"className":"er-fiche-panier"} /-->
+	</div>
+	<!-- /wp:group -->
+
+	<!-- wp:group {"align":"full","className":"er-fiche-triptyque","layout":{"type":"default"}} -->
+	<div class="wp-block-group alignfull er-fiche-triptyque">
+		<!-- wp:group {"className":"er-fiche-gauche","layout":{"type":"default"}} -->
+		<div class="wp-block-group er-fiche-gauche">
+			<!-- wp:er/fiche-libraire /-->
 		</div>
 		<!-- /wp:group -->
 
-		<!-- wp:group {"className":"er-fiche-texte","layout":{"type":"default"}} -->
-		<div class="wp-block-group er-fiche-texte">
-			<!-- wp:woocommerce/breadcrumbs {"fontSize":"x-small"} /-->
-
-			<!-- wp:woocommerce/store-notices /-->
-
-			<!-- wp:post-terms {"term":"product_tag","className":"er-mentions"} /-->
-
-			<!-- wp:post-title {"level":1,"className":"er-fiche-titre","__woocommerceNamespace":"woocommerce/product-query/product-title"} /-->
-
-			<!-- wp:post-terms {"term":"auteur","className":"er-fiche-auteur"} /-->
-
-			<!-- wp:woocommerce/product-price {"fontSize":"x-large","className":"er-fiche-prix"} /-->
-
-			<!-- wp:woocommerce/product-stock-indicator {"className":"er-fiche-stock"} /-->
-
-			<!-- wp:woocommerce/add-to-cart-form {"className":"er-fiche-panier"} /-->
-
+		<!-- wp:group {"className":"er-fiche-milieu","layout":{"type":"default"}} -->
+		<div class="wp-block-group er-fiche-milieu">
 			<!-- wp:post-content {"className":"er-fiche-resume","layout":{"type":"default"}} /-->
+		</div>
+		<!-- /wp:group -->
 
+		<!-- wp:group {"className":"er-fiche-droite","layout":{"type":"default"}} -->
+		<div class="wp-block-group er-fiche-droite">
 			<!-- wp:group {"className":"er-fiche-infos","layout":{"type":"default"}} -->
 			<div class="wp-block-group er-fiche-infos">
 				<!-- wp:post-terms {"term":"product_cat","prefix":"<?php echo er_attr( _x( 'Rayon', 'fiche d’un livre', 'editeurs-reunis' ) ); ?>"} /-->
@@ -70,7 +85,11 @@
 			<!-- wp:paragraph {"className":"er-fiche-retrait","fontSize":"small"} -->
 			<p class="er-fiche-retrait has-small-font-size"><?php esc_html_e( 'Vous pouvez aussi le demander à la librairie, 11, rue de la Montagne-Sainte-Geneviève, du mardi au samedi.', 'editeurs-reunis' ); ?></p>
 			<!-- /wp:paragraph -->
+		</div>
+		<!-- /wp:group -->
 
+		<!-- wp:group {"className":"er-fiche-meme-auteur","layout":{"type":"default"}} -->
+		<div class="wp-block-group er-fiche-meme-auteur">
 			<!-- wp:er/fiche-auteur /-->
 		</div>
 		<!-- /wp:group -->

@@ -220,6 +220,32 @@ add_action(
 );
 
 /**
+ * Le mot du libraire sur la page d'un livre (version C, retenue le 30 nov. 2026) : sa phrase (er_reco_phrase(),
+ * phrases.php), dans une case bleu pâle comme celles du fil de la librairie. Rien quand le livre n'en a pas.
+ */
+add_action(
+	'init',
+	function () {
+		register_block_type(
+			'er/fiche-libraire',
+			array(
+				'api_version'     => 3,
+				'uses_context'    => array( 'postId' ),
+				'render_callback' => function ( $attributs, $contenu, $bloc ) {
+					$id     = isset( $bloc->context['postId'] ) ? (int) $bloc->context['postId'] : get_the_ID();
+					$phrase = ( $id && function_exists( 'er_reco_phrase' ) ) ? er_reco_phrase( $id ) : '';
+					if ( '' === $phrase ) {
+						return '';
+					}
+					return '<div class="er-fiche-libraire"><p class="er-fiche-libraire__haut">' . esc_html__( 'Le mot du libraire', 'er-librairie' ) . '</p>'
+						. '<p class="er-fiche-libraire__phrase">' . esc_html( $phrase ) . '</p></div>';
+				},
+			)
+		);
+	}
+);
+
+/**
  * Les corrections faites une fois dans le contenu déjà en place (les pages semées avant la correction du texte).
  */
 add_action(
