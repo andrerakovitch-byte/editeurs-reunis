@@ -677,14 +677,16 @@ function er_rayonnage_module_moment( $rayon ) {
 	$valeur = $p->is_in_stock()
 		? trim( html_entity_decode( wp_strip_all_tags( wc_price( wc_get_price_to_display( $p ) ) ), ENT_QUOTES, 'UTF-8' ) )
 		: __( 'épuisé pour l’instant', 'er-librairie' );
+	// Une seule case bleu pâle sur deux colonnes : en haut ce que c'est, à gauche le livre posé sur le bleu, à droite
+	// sa phrase (30 nov. 2026 : le livre dans son cadre beige, à côté de la case, se lisait comme un livre de plus).
 	return '<li class="er-module er-module--large er-moment">'
+		. '<p class="er-module__haut">' . esc_html__( 'Le livre du moment', 'er-librairie' ) . '</p>'
 		. '<div class="er-moment__livre">'
 		. '<a class="er-carte__couv" href="' . $lien . '" tabindex="-1" aria-hidden="true">' . er_carte_couverture( $p, '240px' ) . '</a>'
 		. '<h3 class="er-carte__titre"><a href="' . $lien . '"' . ( er_carte_cyrillique( $titre ) ? ' lang="ru"' : '' ) . '>' . esc_html( $titre ) . '</a></h3>'
 		. '<p class="er-carte__ligne">' . ( $noms ? '<span class="er-carte__qui">' . esc_html( implode( ', ', $noms ) ) . '</span>' : '' ) . '<span class="er-carte__combien">' . esc_html( $valeur ) . '</span></p>'
 		. '</div>'
-		. '<div class="er-module__case">'
-		. '<p class="er-module__haut">' . esc_html__( 'Le livre du moment', 'er-librairie' ) . '</p>'
+		. '<div class="er-moment__texte">'
 		. ( '' !== $texte ? '<p class="er-module__grand">' . esc_html( $texte ) . '</p>' : '' )
 		. '<a class="er-module__lien" href="' . $lien . '">' . esc_html__( 'Voir le livre', 'er-librairie' ) . '&nbsp;→</a>'
 		. '</div>'

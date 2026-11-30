@@ -613,7 +613,9 @@ function er_facettes_colonne( $etat ) {
 		if ( '' === $corps ) {
 			return;
 		}
-		$sections .= '<details class="er-facette" data-facette="' . esc_attr( $id ) . '" open><summary class="er-facette__tete"><span class="er-facette__libelle">' . esc_html( $libelle ) . '</span>'
+		// Fermées à l'arrivée, sauf la langue et celles où un choix est posé (30 nov. 2026).
+		$ouverte   = 'langue' === $id || $nb;
+		$sections .= '<details class="er-facette" data-facette="' . esc_attr( $id ) . '"' . ( $ouverte ? ' open' : '' ) . '><summary class="er-facette__tete"><span class="er-facette__libelle">' . esc_html( $libelle ) . '</span>'
 			. ( $nb ? '<span class="er-facette__actifs">' . esc_html( $nb ) . '</span>' : '' ) . '</summary><div class="er-facette__corps">' . $corps . '</div></details>';
 	};
 	$cles_triees = function ( $f, $c, $ordre = null ) use ( $sel, $etat ) {

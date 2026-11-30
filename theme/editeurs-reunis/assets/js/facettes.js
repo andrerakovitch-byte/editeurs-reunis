@@ -64,9 +64,9 @@
 				}
 			} );
 		} else if ( etroit.matches ) {
-			// Au téléphone, seules les facettes où un choix est posé restent ouvertes, avec la première.
-			c.querySelectorAll( 'details[data-facette]' ).forEach( function ( d, i ) {
-				d.open = 0 === i || !! d.querySelector( '.er-facette__actifs' );
+			// Au téléphone comme ailleurs : la langue ouverte, et les facettes où un choix est posé.
+			c.querySelectorAll( 'details[data-facette]' ).forEach( function ( d ) {
+				d.open = 'langue' === d.dataset.facette || !! d.querySelector( '.er-facette__actifs' );
 			} );
 		}
 	}
