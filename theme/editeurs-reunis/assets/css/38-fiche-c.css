@@ -24,23 +24,34 @@
 	background: #F3F2EE;
 }
 .er-fiche-bande > * { margin-block: 0 !important; }
-.er-fiche-bande .wp-block-woocommerce-product-image-gallery { width: 100%; max-width: none; }
-.er-fiche-bande .woocommerce-product-gallery { float: none !important; width: auto !important; margin: 0 auto !important; }
+/* La galerie a la largeur d'une couverture, centrée : le diaporama de WooCommerce (flexslider) donne à chaque image
+   la largeur de la galerie et la cale à gauche, et ses vignettes prennent chacune un quart de cette largeur (la bêta,
+   30 nov. 2026 : sur toute la bande, la couverture partait à gauche et les vignettes grossissaient, floues). */
+.er-fiche-bande .wp-block-woocommerce-product-image-gallery { width: auto; max-width: 100%; margin-inline: auto !important; }
+.er-fiche-c .er-fiche-bande .woocommerce-product-gallery { float: none !important; width: clamp(240px, 25vw, 360px) !important; max-width: 100%; margin: 0 auto !important; }
 .er-fiche-bande .woocommerce-product-gallery__trigger { display: none; }
-.er-fiche-bande .woocommerce-product-gallery__image { display: flex; justify-content: center; }
+.er-fiche-bande .woocommerce-product-gallery__image { text-align: center; }
 .er-fiche-bande .woocommerce-product-gallery__image a { display: block; }
 /* Quatre classes, pour passer devant « .woocommerce div.product div.images img { height: auto } » de WooCommerce. */
 .er-fiche-c .er-fiche-bande .woocommerce-product-gallery .woocommerce-product-gallery__image img {
+	display: block;
 	width: auto !important;
-	height: clamp(300px, 35.4vw, 510px) !important;
+	height: auto !important;
 	max-width: 100%;
+	max-height: clamp(300px, 35.4vw, 510px);
+	margin-inline: auto;
 	object-fit: contain;
 	background: var(--wp--preset--color--doux);
 	box-shadow: var(--er-ombre-livre);
 }
-.er-fiche-bande .er-fiche-typo .er-couverture-typo { width: clamp(200px, 23.6vw, 340px); max-width: none; }
-.er-fiche-bande .flex-control-thumbs { display: flex; justify-content: center; gap: 8px; margin: 20px 0 0; padding: 0; list-style: none; }
-.er-fiche-bande .flex-control-thumbs li { width: 44px; float: none; }
+.er-fiche-bande .er-fiche-typo .er-couverture-typo { width: clamp(200px, 23.6vw, 340px); max-width: 100%; margin-inline: auto; }
+/* Les vignettes des autres images : petites, centrées sous la couverture (WooCommerce leur donne un quart de la
+   largeur, avec plus de poids : !important). */
+.er-fiche-c .er-fiche-bande .woocommerce-product-gallery .flex-control-thumbs { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 20px 0 0; padding: 0; list-style: none; }
+.er-fiche-c .er-fiche-bande .woocommerce-product-gallery .flex-control-thumbs li { width: 44px !important; margin: 0 !important; float: none !important; }
+.er-fiche-c .er-fiche-bande .woocommerce-product-gallery .flex-control-thumbs li img { display: block; width: 100% !important; height: auto !important; opacity: 0.55; box-shadow: none; }
+.er-fiche-c .er-fiche-bande .woocommerce-product-gallery .flex-control-thumbs li img.flex-active,
+.er-fiche-c .er-fiche-bande .woocommerce-product-gallery .flex-control-thumbs li img:hover { opacity: 1; }
 .er-fiche-bande .er-feuilleter { margin-top: 32px !important; }
 
 /* La tête, centrée : les mentions, le titre, l'auteur, le prix, puis le bouton. */
@@ -164,7 +175,8 @@
 @media (max-width: 781px) {
 	.er-fiche-c > .er-fiche-ariane { padding-top: 16px; }
 	.er-fiche-c > .er-fiche-bande { margin-top: 16px !important; padding-top: 48px; padding-bottom: 52px; }
-	.er-fiche-c .er-fiche-bande .woocommerce-product-gallery .woocommerce-product-gallery__image img { height: 345px !important; }
+	.er-fiche-c .er-fiche-bande .woocommerce-product-gallery { width: 240px !important; }
+	.er-fiche-c .er-fiche-bande .woocommerce-product-gallery .woocommerce-product-gallery__image img { max-height: 345px; }
 	.er-fiche-bande .er-fiche-typo .er-couverture-typo { width: 230px; }
 	.er-fiche-c .er-fiche-tete .er-mentions { margin-bottom: 20px !important; }
 	.er-fiche-c .er-fiche-tete .er-fiche-auteur { margin-top: 26px !important; font-size: 0.75rem; }
