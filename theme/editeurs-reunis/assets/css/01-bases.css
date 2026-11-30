@@ -13,8 +13,8 @@
 body {
 	--er-contenu: min(100% - var(--wp--style--root--padding-left) - var(--wp--style--root--padding-right), var(--wp--style--global--wide-size));
 	--er-bande: calc((100% - var(--er-contenu)) / 2 + 0.22 * var(--er-contenu));
-	-webkit-font-smoothing: antialiased;
-	-moz-osx-font-smoothing: grayscale;
+	/* Le lissage par défaut du navigateur, comme sur le canevas : « antialiased » amincissait les lettres sur Mac, le
+	   Garamond surtout, qui paraissait plus maigre en ligne que sur les planches (André, 1er déc. 2026). */
 	text-rendering: optimizeLegibility;
 	font-feature-settings: "kern";
 }
