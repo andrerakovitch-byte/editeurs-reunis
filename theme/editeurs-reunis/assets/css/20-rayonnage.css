@@ -327,24 +327,31 @@
 .er-livres--liste > .er-chapitre { margin: 0; padding: 2rem 0 0.75rem; border-top: 0; }
 @media (max-width: 600px) { .er-chapitre__nom { font-size: 1.375rem; } }
 
-/* « Voir 24 livres de plus » : avec le script, elle remplace les numéros de page. */
-.er-suite { display: none; flex-direction: column; align-items: center; gap: 0.875rem; padding-top: 4rem; }
-.er-rayonnage-js .er-suite { display: flex; }
+/* « Voir 24 livres de plus » : avec le script, elle remplace les numéros de page. Le dessin de la planche A1 : une
+   rangée de toute la largeur des livres, entre deux filets, le libellé à gauche et la flèche à droite. */
+.er-suite { display: none; margin-top: 24px; }
+.er-rayonnage-js .er-suite { display: block; }
 .er-rayonnage-js .er-rayonnage__livres .wp-block-query-pagination { display: none; }
-.er-suite__compte { margin: 0; font-size: 0.8125rem; color: var(--wp--preset--color--discret); font-variant-numeric: tabular-nums; }
-.er-suite__barre { display: block; width: 12.5rem; height: 2px; background: var(--wp--preset--color--filet); }
-.er-suite__barre > span { display: block; height: 2px; background: var(--wp--preset--color--contrast); }
 .er-suite__plus {
-	min-height: 3rem;
-	padding: 0 1.625rem;
-	border: 1px solid var(--wp--preset--color--contrast);
-	border-radius: 999px;
-	background: var(--wp--preset--color--base);
+	display: flex;
+	justify-content: space-between;
+	align-items: baseline;
+	gap: 1rem;
+	width: 100%;
+	margin: 0;
+	padding: 14px 0;
+	border: 0;
+	border-block: 1px solid var(--wp--preset--color--filet);
+	border-radius: 0;
+	background: none;
 	color: var(--wp--preset--color--contrast);
 	font: inherit;
-	font-size: 0.875rem;
-	font-weight: 600;
+	font-size: 15px;
+	font-weight: 500;
+	line-height: 1.4;
+	text-align: left;
 	cursor: pointer;
 }
-.er-suite__plus:hover { background: var(--wp--preset--color--contrast); color: var(--wp--preset--color--base); }
-.er-suite__plus.is-charge { opacity: 0.6; cursor: progress; }
+.er-suite__plus:hover > span:first-child { text-decoration: underline; text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
+.er-suite__plus:focus-visible { outline: 2px solid var(--wp--preset--color--contrast); outline-offset: 2px; }
+.er-suite__plus.is-charge { color: var(--wp--preset--color--discret); cursor: progress; }

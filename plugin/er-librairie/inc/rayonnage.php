@@ -978,12 +978,10 @@ add_filter(
 		if ( $reste <= 0 ) {
 			return $html;
 		}
+		// Le dessin de la planche A1 : une rangée entre deux filets, le libellé à gauche, la flèche à droite.
 		return $html . '<div class="er-suite">'
-			/* translators: 1: les livres vus, 2: le total. */
-			. '<p class="er-suite__compte">' . esc_html( sprintf( __( '%1$s livres sur %2$s', 'er-librairie' ), number_format_i18n( $vus ), number_format_i18n( $total ) ) ) . '</p>'
-			. '<span class="er-suite__barre" aria-hidden="true"><span style="width: ' . esc_attr( (string) round( 100 * $vus / max( 1, $total ) ) ) . '%"></span></span>'
 			/* translators: %s: le nombre de livres. */
-			. '<button type="button" class="er-suite__plus">' . esc_html( sprintf( _n( 'Voir %s livre de plus', 'Voir %s livres de plus', $reste, 'er-librairie' ), number_format_i18n( $reste ) ) ) . '</button>'
+			. '<button type="button" class="er-suite__plus"><span>' . esc_html( sprintf( _n( 'Voir %s livre de plus', 'Voir %s livres de plus', $reste, 'er-librairie' ), number_format_i18n( $reste ) ) ) . '</span><span class="er-suite__fleche" aria-hidden="true">↓</span></button>'
 			. '</div>';
 	}
 );
