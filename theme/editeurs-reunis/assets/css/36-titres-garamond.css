@@ -101,16 +101,24 @@ html:is(.er-titres-grands, .er-titres-tres-grands) :is(.er-pt-module-titre, .er-
 }
 
 /* La une de l'accueil, la phrase « Notre librairie, rue de la Montagne-Sainte-Geneviève… » (31-accueil-phrase.css),
-   et sa copie blanche sur la photo qui suit la souris : en Garamond dans les deux essais, à la même taille dans le
-   troisième (« garde les titres du module d'accueil en version taille normale garamond », 30 nov. 2026). */
+   et sa copie blanche sur la photo qui suit la souris : plus petite que les grands titres (planches « La phrase à
+   l'ordinateur · B » et « au téléphone · C », avec les retouches d'André, 30 nov. 2026). 52 px de Garamond à l'œil
+   dès 1 440 px, sur 1 042 px au plus (dix colonnes) ; 27 px au téléphone. L'interligne à 1,08 fois la taille, comme
+   l'affiche ; les tailles sont celles qu'on voit, sans font-size-adjust. Les noms et les titres courts ne se coupent
+   pas (inc/accueil-phrase.php). */
 html:is(.er-titres-grands, .er-titres-tres-grands) .er-ap-reponses {
+	grid-column: 1 / span 10;
+	max-width: 1042px;
 	font-family: "EB Garamond", Garamond, "Times New Roman", serif;
+	font-size: clamp(2.125rem, 3.61vw, 3.25rem);
+	font-size-adjust: none;
 	font-weight: 400;
 	letter-spacing: -0.015em;
-	line-height: 1.5;
-	margin-bottom: -0.21em;
-	font-size-adjust: 0.56;
+	line-height: 1.08;
 	font-feature-settings: "liga", "onum";
+}
+@media (max-width: 781px) {
+	html:is(.er-titres-grands, .er-titres-tres-grands) .er-ap-reponses { grid-column: 1 / -1; font-size: 1.6875rem; }
 }
 
 /* Le journal (« propose les titres du journal en garamond aussi », 30 nov. 2026) : le titre de la page, les titres

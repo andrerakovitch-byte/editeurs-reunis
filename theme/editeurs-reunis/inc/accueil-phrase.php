@@ -82,6 +82,40 @@ function er_ap_minuscule( $texte ) {
 }
 
 /**
+ * Un titre court qui ne se coupe pas (24 signes au plus : « Adieu ma Russie » reste d'un bloc ; un titre plus long
+ * peut passer à la ligne, sans quoi il déborderait au téléphone). Le texte est déjà échappé.
+ *
+ * @param string $texte Le titre.
+ */
+function er_ap_bloc( $texte ) {
+	return mb_strlen( wp_strip_all_tags( html_entity_decode( $texte, ENT_QUOTES, 'UTF-8' ) ) ) <= 24 ? str_replace( ' ', "\u{00A0}", $texte ) : $texte;
+}
+
+/**
+ * La rencontre : les noms de ses intervenants ne se coupent pas, et au téléphone le premier passe à la ligne
+ * (« rencontre avec l'historien / Nicolas Werth, autour du livre… », retouche d'André sur le canevas, 30 nov. 2026),
+ * comme l'artiste d'une exposition. Le texte est déjà échappé.
+ *
+ * @param string $texte La phrase.
+ * @param int    $id    La rencontre.
+ */
+function er_ap_noms( $texte, $id ) {
+	$noms  = taxonomy_exists( 'er_intervenant' ) ? wp_get_post_terms( $id, 'er_intervenant', array( 'fields' => 'names' ) ) : array();
+	$saute = false;
+	foreach ( is_wp_error( $noms ) ? array() : $noms as $nom ) {
+		$nom = esc_html( $nom );
+		$pos = '' !== $nom ? mb_strpos( $texte, ' ' . $nom ) : false;
+		if ( false === $pos ) {
+			continue;
+		}
+		$bloc  = str_replace( ' ', "\u{00A0}", $nom );
+		$texte = mb_substr( $texte, 0, $pos ) . ( $saute ? ' ' : '<br class="er-ap-saut"> ' ) . $bloc . mb_substr( $texte, $pos + 1 + mb_strlen( $nom ) );
+		$saute = true;
+	}
+	return $texte;
+}
+
+/**
  * Une date d'un seul tenant : pas de saut de ligne entre un nombre et ce qui le suit (« 30 novembre », « 19 h »), ni
  * après « jusqu'au » (André, 26 nov. : « jusqu'au 30 / novembre » coupait la date).
  *
@@ -169,10 +203,10 @@ function er_ap_reponses() {
 		$quand = function_exists( 'er_info_quand' ) ? er_info_quand( $r->ID ) : '';
 		$quand = '' !== $quand ? er_ap_insecable( mb_strtoupper( mb_substr( $quand, 0, 1 ) ) . mb_substr( $quand, 1 ) ) . ', ' : '';
 		$livre = er_ap_livre_de_la_rencontre( $r->ID );
-		$texte = esc_html( $quand . er_ap_minuscule( html_entity_decode( get_the_title( $id ), ENT_QUOTES, 'UTF-8' ) ) );
+		$texte = er_ap_noms( esc_html( $quand . er_ap_minuscule( html_entity_decode( get_the_title( $id ), ENT_QUOTES, 'UTF-8' ) ) ), $r->ID );
 		if ( $livre ) {
 			/* translators: %s: le titre du livre, en italique */
-			$texte .= sprintf( $livre[1] ? esc_html__( ', autour de son livre %s', 'editeurs-reunis' ) : esc_html__( ', autour du livre %s', 'editeurs-reunis' ), '<em>' . esc_html( html_entity_decode( get_the_title( $livre[0] ), ENT_QUOTES, 'UTF-8' ) ) . '</em>' );
+			$texte .= sprintf( $livre[1] ? esc_html__( ', autour de son livre %s', 'editeurs-reunis' ) : esc_html__( ', autour du livre %s', 'editeurs-reunis' ), '<em>' . er_ap_bloc( esc_html( html_entity_decode( get_the_title( $livre[0] ), ENT_QUOTES, 'UTF-8' ) ) ) . '</em>' );
 		}
 		$photo      = $livre ? (int) get_post_thumbnail_id( $livre[0] ) : (int) get_post_thumbnail_id( $id );
 		$reponses[] = array(
@@ -189,7 +223,7 @@ function er_ap_reponses() {
 	// Une exposition : celle du moment (en cours, sinon la prochaine).
 	$expo = function_exists( 'er_expo_du_moment' ) ? er_expo_du_moment() : 0;
 	if ( $expo ) {
-		$titre = '<em>' . esc_html( html_entity_decode( get_the_title( $expo ), ENT_QUOTES, 'UTF-8' ) ) . '</em>';
+		$titre = '<em>' . er_ap_bloc( esc_html( html_entity_decode( get_the_title( $expo ), ENT_QUOTES, 'UTF-8' ) ) ) . '</em>';
 		$artistes = function_exists( 'er_expo_artistes' ) ? er_expo_artistes( $expo ) : '';
 		$fin      = function_exists( 'er_evt_date' ) ? er_evt_date( $expo, 'er_fin' ) : null;
 		// Au téléphone, l'artiste passe à la ligne : « Je m'appelle la guerre, / de Victoria Ivleva, » (André, 27 nov.) ;
