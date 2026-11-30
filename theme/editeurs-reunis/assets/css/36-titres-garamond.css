@@ -12,7 +12,14 @@
 @font-face { font-family: "EB Garamond"; font-style: italic; font-weight: 400; font-display: swap; src: url("../fonts/eb-garamond-latin-ext-400-italic.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
 @font-face { font-family: "EB Garamond"; font-style: italic; font-weight: 400; font-display: swap; src: url("../fonts/eb-garamond-latin-400-italic.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 
-/* Les titres : la tête de page, les titres du contenu, des cartes et des cases. Pas l'en-tête, le pied, le menu ni
+/* L'interligne, sur le modèle de l'affiche d'Ammann pour Mandelstam : serré, mais sans que les jambages d'une ligne
+   touchent les hampes de la suivante, environ 1,08 fois le corps du Garamond tel qu'on le voit. font-size-adjust
+   grossit le Garamond sans changer le corps calculé, sur lequel se compte l'interligne : 1,08 multiplié par le
+   grossissement (0,405 étant l'œil de l'EB Garamond : 0,56 donne 1,5 ; 0,6 donne 1,6 ; 0,675 donne 1,8 ; 0,72 donne
+   1,92). Dans la tête et la une, calées en bas, une marge négative reprend la moitié de l'interligne ajouté, pour que
+   la ligne de base ne bouge pas.
+
+   Les titres : la tête de page, les titres du contenu, des cartes et des cases. Pas l'en-tête, le pied, le menu ni
    les filtres, qui sont de l'interface. Le Garamond a un œil plus petit que le Montserrat : font-size-adjust le
    remonte (sinon, il paraît d'un corps plus petit). */
 html.er-titres-garamond :is(.er-tete-titre, main :is(h1, h2, h3, [class*="__titre"]), .wp-block-post-title):not(:is(header, footer, nav, .er-facettes, .er-rangee, .er-menu) *):not(.er-facettes__titre) {
@@ -20,6 +27,7 @@ html.er-titres-garamond :is(.er-tete-titre, main :is(h1, h2, h3, [class*="__titr
 	font-weight: 400 !important;
 	letter-spacing: -0.01em !important;
 	font-size-adjust: 0.46;
+	line-height: 1.24 !important;
 	font-feature-settings: "liga", "onum";
 }
 
@@ -33,12 +41,12 @@ html:is(.er-titres-grands, .er-titres-tres-grands) :is(.er-tete-titre, main :is(
 	font-weight: 400 !important;
 	letter-spacing: -0.01em !important;
 	font-size-adjust: 0.56;
-	line-height: 1.02;
+	line-height: 1.5;
 	font-feature-settings: "liga", "onum";
 }
 /* Le titre de la tête comme sur le canevas (planche « Garamond · A », 30 nov. 2026) : le Garamond en 200 px quand
    le Montserrat était à 120 (font-size-adjust : 0,405 × 200 / 120). */
-html:is(.er-titres-grands, .er-titres-tres-grands) .er-tete-titre { font-size-adjust: 0.675; line-height: 0.88; }
+html:is(.er-titres-grands, .er-titres-tres-grands) .er-tete-titre { font-size-adjust: 0.675; line-height: 1.8; margin-bottom: -0.46em; }
 /* Les jambages du Garamond (g, p, q) descendent plus bas que ceux du Montserrat : le titre remonte de 24 px à
    l'ordinateur (un peu moins sur un écran étroit), pour qu'ils ne frôlent pas le filet de la bande (« Pensée et religion », 30 nov. 2026). */
 html:is(.er-titres-grands, .er-titres-tres-grands) .er-tete-titres { margin-bottom: clamp(10px, 1.7vw, 24px); }
@@ -62,7 +70,7 @@ html.er-titres-tres-grands :is(.er-pt-module-titre, .er-pt-plus-loin-titre, .er-
 	font-weight: 400 !important;
 	letter-spacing: -0.015em !important;
 	font-size-adjust: 0.72;
-	line-height: 1 !important;
+	line-height: 1.92 !important;
 	max-width: none !important;
 	font-feature-settings: "liga", "onum";
 	overflow-wrap: normal;
@@ -76,19 +84,21 @@ html:is(.er-titres-grands, .er-titres-tres-grands) .er-ap-reponses {
 	font-family: "EB Garamond", Garamond, "Times New Roman", serif;
 	font-weight: 400;
 	letter-spacing: -0.015em;
-	line-height: 1.02;
+	line-height: 1.5;
+	margin-bottom: -0.21em;
 	font-size-adjust: 0.56;
 	font-feature-settings: "liga", "onum";
 }
-html.er-titres-tres-grands .er-ap-reponses { font-size-adjust: 0.64; max-width: 22em; }
+html.er-titres-tres-grands .er-ap-reponses { font-size-adjust: 0.64; line-height: 1.71; margin-bottom: -0.31em; max-width: 22em; }
 
-/* Le menu de la librairie : les rayons (Littérature, Histoire…), et les titres des autres panneaux du menu, en
-   Garamond, plus grands, dans les deux essais. « Toute la librairie → » et les sous-rayons restent en Montserrat. */
-html:is(.er-titres-grands, .er-titres-tres-grands) :is(.er-mn-rayons, .er-em-rayons, .er-mn-titre) {
+/* Le menu : les rayons de la librairie (Littérature, Histoire…), les grands mots des panneaux de la maison d'édition et
+   du centre (La maison d'édition, Un siècle d'histoire…), et les titres des panneaux, en Garamond, plus grands, dans
+   les deux essais. « Toute la librairie → » et les sous-rayons restent en Montserrat. */
+html:is(.er-titres-grands, .er-titres-tres-grands) :is(.er-mn-rayons, .er-em-rayons, .er-mn-titre, .er-em-mots) {
 	font-family: "EB Garamond", Garamond, "Times New Roman", serif;
 	font-weight: 400;
 	letter-spacing: -0.01em;
-	line-height: 1.45;
+	line-height: 1.6;
 	font-size-adjust: 0.6;
 	font-feature-settings: "liga", "onum";
 }
