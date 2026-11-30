@@ -83,12 +83,12 @@ html:is(.er-titres-grands, .er-titres-tres-grands) .er-livres > .er-module .er-m
 html:is(.er-titres-grands, .er-titres-tres-grands) .er-livres > .er-module--auteur .er-module__portrait + .er-module__titre { margin-top: 20px; }
 html:is(.er-titres-grands, .er-titres-tres-grands) :is(.er-moment__livre, .er-moment__texte) { margin-top: 38px !important; }
 
-/* Les titres des pages types en très grand (le titre d'un module, « Pour aller plus loin », l'intertitre, la une, les
-   rendez-vous, l'encart) : font-size-adjust à 0,72, soit des capitales deux tiers plus hautes que celles du
-   Montserrat au même corps. Les largeurs maximales en em sautent : le Garamond, ainsi grossi, coupait trop tôt. Ceux
-   de l'accueil (l'affiche, le journal, les vidéos, l'encyclopédie, le communiqué, les diapositives, les panneaux),
-   très grands dans le troisième essai, gardent la taille des autres titres (30 nov. 2026). */
-html:is(.er-titres-grands, .er-titres-tres-grands) :is(.er-pt-module-titre, .er-pt-plus-loin-titre, .er-pt-intertitre, .er-pt-une-titre, .er-pt-rdv-titre, .er-pt-encart-titre) {
+/* Les titres des mises en avant des pages types en très grand (la une, les rendez-vous, l'encart) : font-size-adjust à
+   0,72, soit des capitales deux tiers plus hautes que celles du Montserrat au même corps. Les largeurs maximales en
+   em sautent : le Garamond, ainsi grossi, coupait trop tôt. Ceux de l'accueil (l'affiche, le journal, les vidéos,
+   l'encyclopédie, le communiqué, les diapositives, les panneaux), très grands dans le troisième essai, gardent la
+   taille des autres titres ; l'intertitre et le titre d'un module suivent la page « comme un livre » (plus bas). */
+html:is(.er-titres-grands, .er-titres-tres-grands) :is(.er-pt-une-titre, .er-pt-rdv-titre, .er-pt-encart-titre) {
 	font-family: "EB Garamond", Garamond, "Times New Roman", serif !important;
 	font-weight: 400 !important;
 	letter-spacing: -0.015em !important;
@@ -98,6 +98,33 @@ html:is(.er-titres-grands, .er-titres-tres-grands) :is(.er-pt-module-titre, .er-
 	font-feature-settings: "liga", "onum";
 	overflow-wrap: normal;
 	hyphens: manual;
+}
+
+/* Les pages types « comme un livre de la maison » (planche « La page YMCA-Press · C », retenue le 30 nov. 2026, avec la
+   retouche d'André : l'amorce en romain) : tout ce qui se lit en Garamond, sauf l'interface et les livres. Le titre de
+   la page en 200 px, le chapô en 42, l'intertitre et le titre d'un module en 46, l'amorce en 26, le texte en 20 sur
+   un interligne d'une fois et demie, les légendes en italique, les liens de « Pour aller plus loin » en grands mots ;
+   au téléphone, 84, 27, 36, 23, 18. Les tailles sont celles qu'on voit, sans font-size-adjust. « Pour aller plus
+   loin », le petit titre gris, reste en Montserrat. */
+html:is(.er-titres-grands, .er-titres-tres-grands) :is(.er-tete-texte-titre, .er-pt-chapo, .er-pt-intertitre, .er-pt > .er-pt-module-titre, .er-pt-amorce, .er-pt-texte p, .er-pt-colonnes p, .er-pt .wp-element-caption, .er-pt > .er-pt-legende, .er-pt-liens) {
+	font-family: "EB Garamond", Garamond, "Times New Roman", serif !important;
+	font-size-adjust: none !important;
+	font-weight: 400 !important;
+	letter-spacing: -0.012em !important;
+	font-feature-settings: "liga", "onum";
+}
+html:is(.er-titres-grands, .er-titres-tres-grands) .er-tete-texte > .er-tete-texte-titre { max-width: none; font-size: clamp(5.25rem, 13.9vw, 12.5rem); line-height: 0.9 !important; letter-spacing: -0.02em !important; }
+html:is(.er-titres-grands, .er-titres-tres-grands) .er-pt-intro > .er-pt-chapo { font-size: clamp(1.6875rem, 2.92vw, 2.625rem); line-height: 1.1; }
+html:is(.er-titres-grands, .er-titres-tres-grands) :is(.er-pt-texte > .er-pt-intertitre, .er-pt > .er-pt-module-titre) { font-size: clamp(2.25rem, 3.2vw, 2.875rem); line-height: 1.08 !important; }
+html:is(.er-titres-grands, .er-titres-tres-grands) :is(.er-pt-corps, .er-pt-texte) > .er-pt-amorce { font-size: 1.625rem; line-height: 1.27; font-style: normal; }
+html:is(.er-titres-grands, .er-titres-tres-grands) :is(.er-pt-texte p:not(.er-pt-amorce), .er-pt-colonnes p) { font-size: 1.25rem; line-height: 1.5; }
+html:is(.er-titres-grands, .er-titres-tres-grands) :is(.er-pt .wp-element-caption, .er-pt > .er-pt-legende) { font-size: 1rem; line-height: 1.38; font-style: italic; }
+html:is(.er-titres-grands, .er-titres-tres-grands) .er-pt-liens { font-size: clamp(2.125rem, 3.9vw, 3.5rem); line-height: 1.07; column-gap: 0.75em; row-gap: 4px; }
+@media (max-width: 781px) {
+	html:is(.er-titres-grands, .er-titres-tres-grands) .er-pt-intro > .er-pt-chapo { line-height: 1.07; }
+	html:is(.er-titres-grands, .er-titres-tres-grands) :is(.er-pt-corps, .er-pt-texte) > .er-pt-amorce { font-size: 1.4375rem; line-height: 1.22; }
+	html:is(.er-titres-grands, .er-titres-tres-grands) :is(.er-pt-texte p:not(.er-pt-amorce), .er-pt-colonnes p) { font-size: 1.125rem; }
+	html:is(.er-titres-grands, .er-titres-tres-grands) :is(.er-pt .wp-element-caption, .er-pt > .er-pt-legende) { font-size: 0.9375rem; }
 }
 
 /* La une de l'accueil, la phrase « Notre librairie, rue de la Montagne-Sainte-Geneviève… » (31-accueil-phrase.css),
