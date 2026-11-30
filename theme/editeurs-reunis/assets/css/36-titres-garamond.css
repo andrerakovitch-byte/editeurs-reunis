@@ -36,5 +36,7 @@ html.er-titres-grands :is(.er-tete-titre, main :is(h1, h2), .wp-block-post-title
 	line-height: 1.02;
 	font-feature-settings: "liga", "onum";
 }
-html.er-titres-grands .er-tete-titre { line-height: 0.92; }
+/* Le titre de la tête comme sur le canevas (planche « Garamond · A », 30 nov. 2026) : le Garamond en 200 px quand
+   le Montserrat était à 120 (font-size-adjust : 0,405 × 200 / 120). */
+html.er-titres-grands .er-tete-titre { font-size-adjust: 0.675; line-height: 0.88; }
 html.er-titres-grands .er-ymca > .er-module__haut { font-size: 1.75rem; color: var(--wp--preset--color--encre-2); }
