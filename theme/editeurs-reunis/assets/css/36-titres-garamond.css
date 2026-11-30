@@ -22,3 +22,19 @@ html.er-titres-garamond :is(.er-tete-titre, main :is(h1, h2, h3, [class*="__titr
 	font-size-adjust: 0.46;
 	font-feature-settings: "liga", "onum";
 }
+
+/* Deuxième essai (?titres=grands) : seuls les grands titres en Garamond, et agrandis. La tête de page, les titres
+   des sections et des pages, les titres des cases du fil (l'époque, l'auteur, le livre du moment, Bilingue, et
+   « Aux éditions YMCA-Press »). Les titres des livres dans les grilles et les petits titres restent en Montserrat.
+   font-size-adjust à 0,56 : l'œil du Garamond un peu plus haut que celui du Montserrat, ses capitales et ses
+   hampes nettement plus grandes, soit des titres d'un bon quart plus grands à l'œil. */
+html.er-titres-grands :is(.er-tete-titre, main :is(h1, h2), .wp-block-post-title, .er-module__titre, .er-moment .er-carte__titre, .er-ymca > .er-module__haut):not(:is(header, footer, nav, .er-facettes, .er-rangee, .er-menu) *):not(.er-facettes__titre) {
+	font-family: "EB Garamond", Garamond, "Times New Roman", serif !important;
+	font-weight: 400 !important;
+	letter-spacing: -0.01em !important;
+	font-size-adjust: 0.56;
+	line-height: 1.02;
+	font-feature-settings: "liga", "onum";
+}
+html.er-titres-grands .er-tete-titre { line-height: 0.92; }
+html.er-titres-grands .er-ymca > .er-module__haut { font-size: 1.75rem; color: var(--wp--preset--color--encre-2); }
