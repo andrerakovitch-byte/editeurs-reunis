@@ -507,7 +507,10 @@ function er_em_panneau_mots( $cle, $m ) {
 	$defaut = '';
 	foreach ( $m['pages'] as $p ) {
 		$avec  = '' !== $p['photo'];
-		$mots .= '<li><a href="' . esc_url( $p['lien'] ) . '"' . ( $avec ? ' data-photo="' . esc_attr( $p['cle'] ) . '"' : '' ) . '>' . esc_html( $p['nom'] ) . '</a></li>';
+		// Pour l'essai des menus (?menus=a ou b, 37-menus-essai.css) : chaque mot porte sa clé, et « La maison
+		// d'édition » a sa suite, « YMCA-Press », qui ne se montre que pendant l'essai.
+		$suite = 'page-ymca-press' === $p['cle'] ? '<span class="er-em-mot-suite"> YMCA-Press</span>' : '';
+		$mots .= '<li data-cle="' . esc_attr( $p['cle'] ) . '"><a href="' . esc_url( $p['lien'] ) . '"' . ( $avec ? ' data-photo="' . esc_attr( $p['cle'] ) . '"' : '' ) . '>' . esc_html( $p['nom'] ) . $suite . '</a></li>';
 		if ( $avec ) {
 			$classe  = '' === $defaut ? 'er-em-photo est-vue' : 'er-em-photo';
 			$defaut  = '' === $defaut ? $p['cle'] : $defaut;
