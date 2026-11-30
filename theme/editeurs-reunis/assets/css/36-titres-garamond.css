@@ -144,15 +144,31 @@ html.er-titres-garamond :is(.er-j-t-module, .er-j-t-bloc, .er-j-t-fil, .er-jd-ti
 }
 
 /* Les trois maisons de l'accueil, « Le Centre culturel Alexandre Soljenitsyne œuvre pour la liberté… »
-   (25-trois-maisons.css), et leur copie blanche sur les photos : dans le même style que la une (« passe ce module
-   dans le même style », 30 nov. 2026). L'italique (L'Archipel du Goulag) est celui de l'EB Garamond. */
+   (25-trois-maisons.css), et leur copie blanche sur les photos : la planche « Les trois maisons · B » avec les
+   retouches d'André (30 nov. 2026). 50 px de Garamond à l'œil à 1 440 px, sur toute la largeur, l'interligne à
+   1,08 fois la taille ; à l'ordinateur, les lignes se coupent au sens, comme sur la planche (« œuvre pour / la
+   liberté… », « de Paris, / proposent… ») : les sauts sont dans inc/trois-maisons.php, en français seulement, et ne se
+   montrent qu'au-dessus de 1 000 px, là où la taille suit la largeur. 27 px au téléphone. L'italique est celui de
+   l'EB Garamond. */
 html:is(.er-titres-grands, .er-titres-tres-grands) .er-tm-corps {
+	max-width: none;
+	padding-top: 0;
 	font-family: "EB Garamond", Garamond, "Times New Roman", serif;
+	font-size: clamp(2rem, 3.47vw, 3.125rem);
+	font-size-adjust: none;
 	font-weight: 400;
 	letter-spacing: -0.015em;
-	line-height: 1.5;
-	font-size-adjust: 0.56;
+	line-height: 1.08;
 	font-feature-settings: "liga", "onum";
+}
+html:is(.er-titres-grands, .er-titres-tres-grands) .er-tm-corps p + p { margin-top: 0.56em; }
+.er-tm-saut { display: none; }
+@media (min-width: 1000px) {
+	html:is(.er-titres-grands, .er-titres-tres-grands) .er-tm-saut { display: inline; }
+}
+@media (max-width: 781px) {
+	html:is(.er-titres-grands, .er-titres-tres-grands) .er-tm-corps { font-size: 1.6875rem; }
+	html:is(.er-titres-grands, .er-titres-tres-grands) .er-tm-corps p + p { margin-top: 18px; }
 }
 
 /* Le menu : les rayons de la librairie (Littérature, Histoire…), les grands mots des panneaux de la maison d'édition et

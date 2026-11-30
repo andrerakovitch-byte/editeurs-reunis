@@ -151,8 +151,20 @@ function er_trois_maisons_html() {
 
 	// Les espaces insécables : avant « ; » (une insécable entière : Montserrat n'a pas d'espace fine), entre « prix » et
 	// « Nobel ».
+	// Les lignes coupées au sens, à l'ordinateur (planche « Les trois maisons · B », retouches d'André, 30 nov. 2026) :
+	// les sauts ne se montrent qu'au-dessus de 1 000 px, en Garamond (36-titres-garamond.css). Le texte français
+	// seulement : dans une autre langue, ces bouts de phrase ne se trouvent pas, et rien ne change.
+	$saut   = '<br class="er-tm-saut">';
+	$sauts  = array(
+		'œuvre pour la liberté'       => 'œuvre pour' . $saut . ' la liberté',
+		'de la dissidence. Il'        => 'de la dissidence.' . $saut . ' Il',
+		'russe de Paris, proposent'   => 'russe de Paris,' . $saut . ' proposent',
+		'd’occasion, en russe'        => 'd’occasion,' . $saut . ' en russe',
+		'a publié cinq '              => 'a publié cinq' . $saut . ' ',
+	);
 	$html = '';
 	foreach ( $paragraphes as $p ) {
+		$p     = str_replace( array_keys( $sauts ), array_values( $sauts ), $p );
 		$html .= '<p>' . str_replace( array( ' ;', 'prix Nobel' ), array( "\u{00A0};", "prix\u{00A0}Nobel" ), $p ) . '</p>';
 	}
 
