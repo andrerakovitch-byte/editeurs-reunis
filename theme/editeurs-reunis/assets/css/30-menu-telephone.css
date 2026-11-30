@@ -90,7 +90,9 @@
 
 	/* Les pages d'une maison : son nom en petit et en gris, puis ses pages en 24 px gras ; la page ouverte soulignée. */
 	.er-mp-tiroir[hidden] { display: none; }
-	.er-mp-surtitre { margin: 0 0 16px; font-size: 0.8125rem; font-weight: 500; color: var(--wp--preset--color--discret); } /* 10 px jusqu'au 30 nov. (« espace un peu », André). */
+	/* Le nom de la maison au-dessus de ses pages ne se voit plus (André, 30 nov. : « pour mieux afficher le menu ») :
+	   « ‹ Le menu » dit déjà où l'on est. Il reste pour les lecteurs d'écran. */
+	.er-mp-surtitre { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 	.er-mp-pages { display: flex; flex-direction: column; gap: 4px; margin: 0; padding: 0; list-style: none; font-size: 1.5rem; font-weight: 600; letter-spacing: -0.025em; line-height: 1.25; }
 	.er-mp-pages a { color: var(--wp--preset--color--contrast); }
 	.er-mp-pages a[aria-current] { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.16em; }
