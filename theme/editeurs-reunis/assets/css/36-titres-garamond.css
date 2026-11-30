@@ -102,9 +102,8 @@ html:is(.er-titres-grands, .er-titres-tres-grands) :is(.er-pt-une-titre, .er-pt-
 
 /* Les pages types « comme un livre de la maison » (planche « La page YMCA-Press · C », retenue le 30 nov. 2026, avec la
    retouche d'André : l'amorce en romain) : tout ce qui se lit en Garamond, sauf l'interface et les livres. Le titre de
-   la page en 200 px, le chapô en 42, l'intertitre et le titre d'un module en 46, l'amorce en 26, le texte en 20 sur
-   un interligne d'une fois et demie, les légendes en italique, les liens de « Pour aller plus loin » en grands mots ;
-   au téléphone, 84, 27, 36, 23, 18. Les tailles sont celles qu'on voit, sans font-size-adjust. « Pour aller plus
+   la page en 200 px, le chapô en 42, l'intertitre et le titre d'un module en 46, l'amorce et le texte en 26, justifiés,
+   les légendes en italique, les liens de « Pour aller plus loin » en grands mots ; au téléphone, 84, 27, 36, 23, 23. Les tailles sont celles qu'on voit, sans font-size-adjust. « Pour aller plus
    loin », le petit titre gris, reste en Montserrat. */
 html:is(.er-titres-grands, .er-titres-tres-grands) :is(.er-tete-texte-titre, .er-pt-chapo, .er-pt-intertitre, .er-pt > .er-pt-module-titre, .er-pt-amorce, .er-pt-texte p, .er-pt-colonnes p, .er-pt .wp-element-caption, .er-pt > .er-pt-legende, .er-pt-liens) {
 	font-family: "EB Garamond", Garamond, "Times New Roman", serif !important;
@@ -118,13 +117,23 @@ html:is(.er-titres-grands, .er-titres-tres-grands) .er-tete-texte > .er-tete-tex
 html:is(.er-titres-grands, .er-titres-tres-grands) .er-pt-intro > .er-pt-chapo { font-size: clamp(1.6875rem, 2.92vw, 2.625rem); line-height: 1.1; }
 html:is(.er-titres-grands, .er-titres-tres-grands) :is(.er-pt-texte > .er-pt-intertitre, .er-pt > .er-pt-module-titre) { font-size: clamp(2.25rem, 3.2vw, 2.875rem); line-height: 1.08 !important; }
 html:is(.er-titres-grands, .er-titres-tres-grands) :is(.er-pt-corps, .er-pt-texte) > .er-pt-amorce { font-size: 1.625rem; line-height: 1.27; font-style: normal; }
-html:is(.er-titres-grands, .er-titres-tres-grands) :is(.er-pt-texte p:not(.er-pt-amorce), .er-pt-colonnes p) { font-size: 1.25rem; line-height: 1.5; }
+/* Le texte à la taille de l'amorce, justifié, deux fois plus d'air entre les paragraphes (planche « G aérée », avec la
+   retouche d'André : le texte justifié, 30 nov. 2026). La coupure des mots évite les blancs qui se creusent dans une
+   colonne aussi étroite (une trentaine de signes). */
+html:is(.er-titres-grands, .er-titres-tres-grands) :is(.er-pt-texte p:not(.er-pt-amorce), .er-pt-colonnes p) { font-size: 1.625rem; line-height: 1.27; }
+html:is(.er-titres-grands, .er-titres-tres-grands) :is(.er-pt-corps, .er-pt-texte, .er-pt-colonnes) p {
+	text-align: justify;
+	-webkit-hyphens: auto;
+	hyphens: auto;
+	hyphenate-limit-chars: 7 3 3;
+}
+html:is(.er-titres-grands, .er-titres-tres-grands) :is(.er-pt-corps, .er-pt-texte) > p + p { margin-top: 2.2em !important; }
 html:is(.er-titres-grands, .er-titres-tres-grands) :is(.er-pt .wp-element-caption, .er-pt > .er-pt-legende) { font-size: 1rem; line-height: 1.38; font-style: italic; }
 html:is(.er-titres-grands, .er-titres-tres-grands) .er-pt-liens { font-size: clamp(2.125rem, 3.9vw, 3.5rem); line-height: 1.07; column-gap: 0.75em; row-gap: 4px; }
 @media (max-width: 781px) {
 	html:is(.er-titres-grands, .er-titres-tres-grands) .er-pt-intro > .er-pt-chapo { line-height: 1.07; }
 	html:is(.er-titres-grands, .er-titres-tres-grands) :is(.er-pt-corps, .er-pt-texte) > .er-pt-amorce { font-size: 1.4375rem; line-height: 1.22; }
-	html:is(.er-titres-grands, .er-titres-tres-grands) :is(.er-pt-texte p:not(.er-pt-amorce), .er-pt-colonnes p) { font-size: 1.125rem; }
+	html:is(.er-titres-grands, .er-titres-tres-grands) :is(.er-pt-texte p:not(.er-pt-amorce), .er-pt-colonnes p) { font-size: 1.4375rem; line-height: 1.22; }
 	html:is(.er-titres-grands, .er-titres-tres-grands) :is(.er-pt .wp-element-caption, .er-pt > .er-pt-legende) { font-size: 0.9375rem; }
 }
 
