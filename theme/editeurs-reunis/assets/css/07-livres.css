@@ -54,6 +54,8 @@
 .er-couverture-typo__titre {
 	margin-top: auto;
 	font-family: "EB Garamond", Garamond, "Times New Roman", serif;
+	-webkit-font-smoothing: auto;
+	-moz-osx-font-smoothing: auto;
 	font-size: 13.5cqi;
 	font-style: italic;
 	font-weight: 400;

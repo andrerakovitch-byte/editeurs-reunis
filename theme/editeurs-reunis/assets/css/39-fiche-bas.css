@@ -30,7 +30,7 @@
 .er-fiche-c .er-reco-auteur-tete { flex-wrap: wrap; align-items: baseline; gap: 12px 16px; }
 .er-fiche-c .er-reco-auteur-tete > div { flex: 1 1 auto; min-width: 0; }
 .er-fiche-c .er-reco-auteur-tete .er-petit-titre { font-size: 0.6875rem; letter-spacing: 0.18em; color: var(--wp--preset--color--discret); }
-.er-fiche-c .er-reco-auteur-nom { margin: 12px 0 0; font-family: "EB Garamond", Garamond, "Times New Roman", serif; font-size: 2.25rem; font-weight: 400; line-height: 1; letter-spacing: -0.01em; }
+.er-fiche-c .er-reco-auteur-nom { margin: 12px 0 0; font-family: "EB Garamond", Garamond, "Times New Roman", serif; -webkit-font-smoothing: auto; -moz-osx-font-smoothing: auto; font-size: 2.25rem; font-weight: 400; line-height: 1; letter-spacing: -0.01em; }
 .er-fiche-c .er-reco-auteur-nom > span { font-weight: 400; }
 .er-fiche-c .er-reco-dates { margin-top: 8px; font-family: Montserrat, system-ui, sans-serif; font-size: 0.8125rem; letter-spacing: 0; color: var(--wp--preset--color--discret); }
 .er-fiche-c .er-reco-auteur-tete .er-lien-fleche { margin: 0 0 0 auto; align-self: flex-end; font-size: 0.8125rem; font-weight: 600; }
@@ -39,14 +39,14 @@
 .er-fiche-c .er-reco-court .er-reco-couverture { display: flex; align-items: center; justify-content: center; height: 200px; background: #F3F2EE; }
 .er-fiche-c .er-reco-court .er-reco-couverture img { width: auto; height: 74%; max-width: 70%; aspect-ratio: auto; object-fit: contain; }
 .er-fiche-c .er-reco-court .er-reco-couverture .er-couverture-typo { width: auto; height: 74%; max-width: 70%; }
-.er-fiche-c .er-reco-court .er-reco-titre { display: block; margin: 14px 8px 0 0; font-family: "EB Garamond", Garamond, "Times New Roman", serif; font-size: 1.1875rem; font-style: italic; font-weight: 400; line-height: 1.12; text-wrap: balance; }
+.er-fiche-c .er-reco-court .er-reco-titre { display: block; margin: 14px 8px 0 0; font-family: "EB Garamond", Garamond, "Times New Roman", serif; -webkit-font-smoothing: auto; -moz-osx-font-smoothing: auto; font-size: 1.1875rem; font-style: italic; font-weight: 400; line-height: 1.12; text-wrap: balance; }
 .er-fiche-c .er-reco-court :is(.er-reco-prix, .er-reco-epuise) { display: block; margin-top: 6px; font-size: 0.8125rem; font-weight: 400; color: var(--wp--preset--color--discret); }
 
 /* « Pour aller plus loin » : l'ouverture --------------------------------------------------------------------- */
 .er-fiche-c .er-plus-loin { margin-top: 64px !important; }
 .er-fiche-c .er-plus-loin__ouverture { padding: 96px var(--wp--style--root--padding-right) 56px var(--wp--style--root--padding-left); max-width: none; border-top: 1px solid var(--wp--preset--color--filet); text-align: center; }
 .er-fiche-c .er-plus-loin__sur { letter-spacing: 0.18em; }
-.er-fiche-c .er-plus-loin__titre { margin: 16px 0 0; font-family: "EB Garamond", Garamond, "Times New Roman", serif; font-size: clamp(2.75rem, 5vw, 4.5rem); font-weight: 400 !important; font-size-adjust: none !important; line-height: 1 !important; letter-spacing: -0.015em !important; }
+.er-fiche-c .er-plus-loin__titre { margin: 16px 0 0; font-family: "EB Garamond", Garamond, "Times New Roman", serif; -webkit-font-smoothing: auto; -moz-osx-font-smoothing: auto; font-size: clamp(2.75rem, 5vw, 4.5rem); font-weight: 400 !important; font-size-adjust: none !important; line-height: 1 !important; letter-spacing: -0.015em !important; }
 .er-fiche-c .er-plus-loin__resume { display: none; }
 
 /* Les modules : le triptyque, entre des filets ; ce qui relie le module au livre à gauche, le reste à droite. */
@@ -67,6 +67,8 @@
 .er-fiche-c .er-pl-module--secondaire .er-pl-module__titre {
 	margin: 0;
 	font-family: "EB Garamond", Garamond, "Times New Roman", serif;
+	-webkit-font-smoothing: auto;
+	-moz-osx-font-smoothing: auto;
 	font-size: clamp(1.875rem, 2.5vw, 2.25rem);
 	font-weight: 400 !important;
 	font-size-adjust: none !important;
@@ -89,7 +91,7 @@
 .er-fiche-c .er-pl-vignette__case .er-couverture-typo { height: 74%; max-width: 70%; }
 .er-fiche-c .er-pl-vignette__texte { gap: 0; margin-top: 0; }
 .er-fiche-c .er-pl-vignette__texte .er-reco-mention { order: 0; margin-top: 12px; }
-.er-fiche-c :is(.er-pl-vignette__titre, .er-pl-ligne__titre) { order: 1; margin: 14px 8px 0 0; font-family: "EB Garamond", Garamond, "Times New Roman", serif; font-size: clamp(1.1875rem, 1.46vw, 1.3125rem); font-style: italic; font-weight: 400; line-height: 1.12; text-wrap: balance; }
+.er-fiche-c :is(.er-pl-vignette__titre, .er-pl-ligne__titre) { order: 1; margin: 14px 8px 0 0; font-family: "EB Garamond", Garamond, "Times New Roman", serif; -webkit-font-smoothing: auto; -moz-osx-font-smoothing: auto; font-size: clamp(1.1875rem, 1.46vw, 1.3125rem); font-style: italic; font-weight: 400; line-height: 1.12; text-wrap: balance; }
 .er-fiche-c .er-pl-vignette__texte .er-reco-mention + .er-pl-vignette__titre { margin-top: 6px; }
 .er-fiche-c :is(.er-pl-vignette__glose, .er-pl-ligne__glose) { order: 2; margin-top: 4px; }
 .er-fiche-c :is(.er-pl-vignette__auteur, .er-pl-ligne__auteur, .er-pl-vedette__auteur) {
@@ -115,7 +117,7 @@
 .er-fiche-c .er-pl-vedette__case img { max-width: 70%; max-height: 74%; }
 .er-fiche-c .er-pl-vedette__case .er-couverture-typo { height: 74%; max-width: 70%; }
 .er-fiche-c .er-pl-vedette__texte { gap: 0; padding-left: 28px; }
-.er-fiche-c .er-pl-vedette__titre { font-family: "EB Garamond", Garamond, "Times New Roman", serif; font-size: 1.875rem; font-style: italic; font-weight: 400; line-height: 1.05; }
+.er-fiche-c .er-pl-vedette__titre { font-family: "EB Garamond", Garamond, "Times New Roman", serif; -webkit-font-smoothing: auto; -moz-osx-font-smoothing: auto; font-size: 1.875rem; font-style: italic; font-weight: 400; line-height: 1.05; }
 .er-fiche-c .er-pl-vedette__auteur { margin-top: 10px; font-size: 0.75rem; letter-spacing: 0.14em; }
 .er-fiche-c .er-pl-vedette__texte:not(:has(.er-pl-vedette__titre)) .er-pl-vedette__auteur { display: none; }
 .er-fiche-c .er-pl-vedette__phrase { margin-top: 24px; font-size: 1.1875rem; font-weight: 500; line-height: 1.35; letter-spacing: 0; }
@@ -156,7 +158,7 @@
 .er-fiche-c .er-pl-carte__genre { grid-area: genre; letter-spacing: 0.16em; color: var(--wp--preset--color--discret); }
 .er-fiche-c .er-pl-carte .er-reco-point,
 .er-fiche-c .er-pl-carte__lettre { display: none; }
-.er-fiche-c .er-pl-carte__titre { grid-area: titre; font-family: "EB Garamond", Garamond, "Times New Roman", serif; font-size: 1.875rem; font-weight: 400; line-height: 1.08; }
+.er-fiche-c .er-pl-carte__titre { grid-area: titre; font-family: "EB Garamond", Garamond, "Times New Roman", serif; -webkit-font-smoothing: auto; -moz-osx-font-smoothing: auto; font-size: 1.875rem; font-weight: 400; line-height: 1.08; }
 .er-fiche-c .er-pl-carte__meta { grid-area: meta; font-size: 0.8125rem; font-weight: 600; white-space: nowrap; color: var(--wp--preset--color--contrast); }
 /* Une carte parmi des vignettes : debout, sous un filet, à la hauteur des livres. */
 .er-fiche-c .er-pl-vignettes > .er-pl-carte a { display: flex; flex-direction: column; justify-content: flex-start; gap: 10px; padding: 18px 0 0; border-top: 1px solid var(--wp--preset--color--contrast); border-bottom: 0; }

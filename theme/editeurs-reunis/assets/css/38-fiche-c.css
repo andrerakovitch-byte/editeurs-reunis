@@ -125,6 +125,8 @@
 .er-fiche-c .er-fiche-resume > * + * { margin-top: 2.2em !important; }
 .er-fiche-c .er-fiche-resume :is(p, li) {
 	font-family: "EB Garamond", Garamond, "Times New Roman", serif;
+	-webkit-font-smoothing: auto;
+	-moz-osx-font-smoothing: auto;
 	font-size: 1.625rem;
 	line-height: 1.27;
 	letter-spacing: -0.012em;

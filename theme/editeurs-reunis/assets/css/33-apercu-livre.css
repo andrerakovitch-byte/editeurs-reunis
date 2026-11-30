@@ -30,6 +30,8 @@
 .er-apercu .er-r-vue .er-r-vue-titre {
 	-webkit-line-clamp: 3;
 	font-family: "EB Garamond", Garamond, "Times New Roman", serif;
+	-webkit-font-smoothing: auto;
+	-moz-osx-font-smoothing: auto;
 	font-size: 1.375rem;
 	font-size-adjust: none;
 	font-style: italic;

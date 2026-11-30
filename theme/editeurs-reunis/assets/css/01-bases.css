@@ -13,8 +13,10 @@
 body {
 	--er-contenu: min(100% - var(--wp--style--root--padding-left) - var(--wp--style--root--padding-right), var(--wp--style--global--wide-size));
 	--er-bande: calc((100% - var(--er-contenu)) / 2 + 0.22 * var(--er-contenu));
-	/* Le lissage par défaut du navigateur, comme sur le canevas : « antialiased » amincissait les lettres sur Mac, le
-	   Garamond surtout, qui paraissait plus maigre en ligne que sur les planches (André, 1er déc. 2026). */
+	/* Le Montserrat reste fin ; le Garamond reprend le lissage par défaut, comme sur le canevas (« antialiased »
+	   l'amincissait sur Mac : chaque règle qui le pose a aussi « -webkit-font-smoothing: auto », André, 1er déc. 2026). */
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
 	text-rendering: optimizeLegibility;
 	font-feature-settings: "kern";
 }

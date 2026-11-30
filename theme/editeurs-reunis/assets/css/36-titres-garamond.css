@@ -27,6 +27,8 @@
    remonte (sinon, il paraît d'un corps plus petit). */
 html.er-titres-garamond :is(.er-tete-titre, main :is(h1, h2, h3, [class*="__titre"]), .wp-block-post-title):not(:is(header, footer, nav, .er-facettes, .er-rangee, .er-menu, .er-expo-moment) *):not(.er-facettes__titre, .er-jd-sur, .er-evt-section, .er-petit-titre, .er-index-rubrique-titre) {
 	font-family: "EB Garamond", Garamond, "Times New Roman", serif !important;
+	-webkit-font-smoothing: auto;
+	-moz-osx-font-smoothing: auto;
 	font-weight: 400 !important;
 	letter-spacing: -0.01em !important;
 	font-size-adjust: 0.46;
@@ -41,6 +43,8 @@ html.er-titres-garamond :is(.er-tete-titre, main :is(h1, h2, h3, [class*="__titr
    hampes nettement plus grandes, soit des titres d'un bon quart plus grands à l'œil. */
 html:is(.er-titres-grands, .er-titres-tres-grands) :is(.er-tete-titre, main :is(h1, h2), .wp-block-post-title, .er-module__titre, .er-moment .er-carte__titre, .er-ymca > .er-module__haut):not(:is(header, footer, nav, .er-facettes, .er-rangee, .er-menu, .er-expo-moment) *):not(.er-facettes__titre, .er-jd-sur, .er-evt-section, .er-petit-titre, .er-index-rubrique-titre) {
 	font-family: "EB Garamond", Garamond, "Times New Roman", serif !important;
+	-webkit-font-smoothing: auto;
+	-moz-osx-font-smoothing: auto;
 	font-weight: 400 !important;
 	letter-spacing: -0.01em !important;
 	font-size-adjust: 0.56;
@@ -90,6 +94,8 @@ html:is(.er-titres-grands, .er-titres-tres-grands) :is(.er-moment__livre, .er-mo
    taille des autres titres ; l'intertitre et le titre d'un module suivent la page « comme un livre » (plus bas). */
 html:is(.er-titres-grands, .er-titres-tres-grands) :is(.er-pt-une-titre, .er-pt-rdv-titre, .er-pt-encart-titre) {
 	font-family: "EB Garamond", Garamond, "Times New Roman", serif !important;
+	-webkit-font-smoothing: auto;
+	-moz-osx-font-smoothing: auto;
 	font-weight: 400 !important;
 	letter-spacing: -0.015em !important;
 	font-size-adjust: 0.72;
@@ -107,6 +113,8 @@ html:is(.er-titres-grands, .er-titres-tres-grands) :is(.er-pt-une-titre, .er-pt-
    loin », le petit titre gris, reste en Montserrat. */
 html:is(.er-titres-grands, .er-titres-tres-grands) :is(.er-tete-texte-titre, .er-pt-chapo, .er-pt-intertitre, .er-pt > .er-pt-module-titre, .er-pt-amorce, .er-pt-texte p, .er-pt-colonnes p, .er-pt .wp-element-caption, .er-pt > .er-pt-legende, .er-pt-liens) {
 	font-family: "EB Garamond", Garamond, "Times New Roman", serif !important;
+	-webkit-font-smoothing: auto;
+	-moz-osx-font-smoothing: auto;
 	font-size-adjust: none !important;
 	font-weight: 400 !important;
 	letter-spacing: -0.012em !important;
@@ -148,6 +156,8 @@ html:is(.er-titres-grands, .er-titres-tres-grands) .er-ap-reponses {
 	grid-column: 1 / -1;
 	max-width: 22.1em;
 	font-family: "EB Garamond", Garamond, "Times New Roman", serif;
+	-webkit-font-smoothing: auto;
+	-moz-osx-font-smoothing: auto;
 	font-size: clamp(2.375rem, 4.03vw, 3.625rem);
 	font-size-adjust: none;
 	font-weight: 400;
@@ -170,6 +180,8 @@ html:is(.er-titres-grands, .er-titres-tres-grands) .er-ap-reponses {
    des blocs et du fil, plus petits, un peu moins grossis, avec un interligne plus ouvert pour leurs deux ou trois lignes. */
 html:is(.er-titres-grands, .er-titres-tres-grands) :is(.er-j-titre, .er-j-titre-sec :is(h1, h2), .er-j-t-module, .er-j-t-bloc, .er-j-t-fil, .er-article-titre, .er-jd-titre) {
 	font-family: "EB Garamond", Garamond, "Times New Roman", serif !important;
+	-webkit-font-smoothing: auto;
+	-moz-osx-font-smoothing: auto;
 	font-weight: 400 !important;
 	letter-spacing: -0.01em !important;
 	font-size-adjust: 0.56;
@@ -179,6 +191,8 @@ html:is(.er-titres-grands, .er-titres-tres-grands) :is(.er-j-titre, .er-j-titre-
 html:is(.er-titres-grands, .er-titres-tres-grands) :is(.er-j-t-bloc, .er-j-t-fil) { font-size-adjust: 0.5 !important; line-height: 1.42 !important; }
 html.er-titres-garamond :is(.er-j-t-module, .er-j-t-bloc, .er-j-t-fil, .er-jd-titre) {
 	font-family: "EB Garamond", Garamond, "Times New Roman", serif !important;
+	-webkit-font-smoothing: auto;
+	-moz-osx-font-smoothing: auto;
 	font-weight: 400 !important;
 	letter-spacing: -0.01em !important;
 	font-size-adjust: 0.46;
@@ -197,6 +211,8 @@ html:is(.er-titres-grands, .er-titres-tres-grands) .er-tm-corps {
 	max-width: none;
 	padding-top: 0;
 	font-family: "EB Garamond", Garamond, "Times New Roman", serif;
+	-webkit-font-smoothing: auto;
+	-moz-osx-font-smoothing: auto;
 	font-size: clamp(2rem, 3.47vw, 3.125rem);
 	font-size-adjust: none;
 	font-weight: 400;
@@ -219,6 +235,8 @@ html:is(.er-titres-grands, .er-titres-tres-grands) .er-tm-corps p + p { margin-t
    les deux essais. « Toute la librairie → » et les sous-rayons restent en Montserrat. */
 html:is(.er-titres-grands, .er-titres-tres-grands) :is(.er-mn-rayons, .er-em-rayons, .er-mn-titre, .er-em-mots) {
 	font-family: "EB Garamond", Garamond, "Times New Roman", serif;
+	-webkit-font-smoothing: auto;
+	-moz-osx-font-smoothing: auto;
 	font-weight: 400;
 	letter-spacing: -0.01em;
 	line-height: 1.6;
@@ -234,6 +252,8 @@ html:is(.er-titres-grands, .er-titres-tres-grands) .er-em-panneau .er-em-mots { 
    rayons de la librairie. Les tailles sont celles qu'on voit, sans font-size-adjust (Safari grossissait l'ajusté). */
 html:is(.er-titres-grands, .er-titres-tres-grands) :is(.er-mp-maison, .er-mp-pages) {
 	font-family: "EB Garamond", Garamond, "Times New Roman", serif;
+	-webkit-font-smoothing: auto;
+	-moz-osx-font-smoothing: auto;
 	font-weight: 400;
 	letter-spacing: -0.01em;
 	font-feature-settings: "liga", "onum";
@@ -249,6 +269,8 @@ html:is(.er-titres-grands, .er-titres-tres-grands) .er-em-plan .er-mp-tout { mar
    er_livre_sous() et recherche.js). Aligné à gauche ; l'aperçu au survol reste centré (33-apercu-livre.css). */
 html:is(.er-titres-grands, .er-titres-tres-grands) :is(.er-livres .er-carte__titre, .er-r-vue-titre, .er-mn-livre-titre, .er-ymca__titre, .er-deux-langues .er-module__titre--livre) {
 	font-family: "EB Garamond", Garamond, "Times New Roman", serif !important;
+	-webkit-font-smoothing: auto;
+	-moz-osx-font-smoothing: auto;
 	font-style: italic;
 	font-weight: 400 !important;
 	font-size-adjust: none !important;
