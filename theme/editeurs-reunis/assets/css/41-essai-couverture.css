@@ -1,0 +1,118 @@
+/* --------------------------------------------------------------------------
+   L'essai de la couverture sur la page d'un livre (inc/essai-couverture.php, 1er déc. 2026). Tout est sous
+   html[data-er-couverture], posé par le sélecteur en bas à gauche : la galerie de WooCommerce laisse alors la place au
+   livre de l'essai ; rien ne change pour les autres visiteurs.
+   -------------------------------------------------------------------------- */
+
+.er-couv { display: none; }
+html[data-er-couverture] .er-fiche-bande:has(.er-couv) .wp-block-woocommerce-product-image-gallery { display: none; }
+html[data-er-couverture] .er-couv { display: flex; flex-direction: column; align-items: center; }
+
+.er-couv__scene { perspective: 1600px; }
+.er-couv__livre { position: relative; display: block; }
+.er-couv__face {
+	display: block;
+	height: clamp(300px, 35.4vw, 510px);
+	width: auto;
+	max-width: min(100%, 360px);
+	object-fit: cover;
+	background: var(--wp--preset--color--doux);
+	box-shadow: var(--er-ombre-livre);
+}
+.er-couv__verso { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; }
+@media (max-width: 781px) { .er-couv__face { height: 345px; } }
+
+/* Les liens sous le livre : ceux de la version seulement. */
+.er-couv__liens { display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; gap: 12px 28px; margin-top: 32px; }
+.er-couv__lien,
+.er-couv__onglet { margin: 0; padding: 0; border: 0; background: none; font: inherit; color: var(--wp--preset--color--contrast); cursor: pointer; }
+.er-couv__lien { font-size: 0.8125rem; font-weight: 600; }
+.er-couv__lien:hover { text-decoration: underline; text-underline-offset: 0.2em; }
+.er-couv__retourner, .er-couv__agrandir, .er-couv__onglets { display: none; }
+.er-couv__onglets { gap: 22px; }
+.er-couv__onglet { padding-bottom: 4px; border-bottom: 1px solid transparent; font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--wp--preset--color--discret); }
+.er-couv__onglet.est-actif { border-bottom-color: var(--wp--preset--color--contrast); color: var(--wp--preset--color--contrast); }
+.er-fiche-bande:has(.er-couv) .er-feuilleter { margin-top: 14px !important; }
+
+/* A : retourner le livre. Le livre pivote sur sa tranche ; la 4e est au dos. */
+html[data-er-couverture="a"] .er-couv__retourner { display: inline; }
+html[data-er-couverture="a"] .er-couv__livre { transform-style: preserve-3d; transition: transform 900ms cubic-bezier(0.3, 0.7, 0.2, 1); }
+html[data-er-couverture="a"] .er-couv.est-verso .er-couv__livre { transform: rotateY(180deg); }
+html[data-er-couverture="a"] .er-couv__face { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+html[data-er-couverture="a"] .er-couv__verso { transform: rotateY(180deg); }
+
+/* B : les deux faces. La 4e dépasse derrière la couverture, à peine tournée ; au survol, elle glisse ; au clic, elle
+   passe devant et la couverture dépasse à son tour. */
+html[data-er-couverture="b"] .er-couv.a-deux-faces .er-couv__livre { margin-right: 40px; }
+html[data-er-couverture="b"] .er-couv__face { transition: transform 500ms cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 500ms ease; cursor: pointer; }
+html[data-er-couverture="b"] .er-couv__recto { position: relative; z-index: 2; }
+html[data-er-couverture="b"] .er-couv__verso { z-index: 1; transform: translate(34px, -8px) rotate(3deg); }
+html[data-er-couverture="b"] .er-couv:not(.est-verso) .er-couv__verso:hover { transform: translate(64px, -10px) rotate(5deg); }
+html[data-er-couverture="b"] .er-couv.est-verso .er-couv__verso { z-index: 2; transform: none; }
+html[data-er-couverture="b"] .er-couv.est-verso .er-couv__recto { z-index: 1; transform: translate(34px, -8px) rotate(3deg); }
+html[data-er-couverture="b"] .er-couv.est-verso .er-couv__recto:hover { transform: translate(64px, -10px) rotate(5deg); }
+
+/* C : le plein écran sur le beige. Au survol, la loupe du curseur et « Agrandir » ; au clic, la fenêtre. */
+html[data-er-couverture="c"] .er-couv__agrandir { display: inline; }
+html[data-er-couverture="c"] .er-couv__recto { cursor: zoom-in; }
+html[data-er-couverture="c"] .er-couv__verso { display: none; }
+.er-couv__plein {
+	position: fixed;
+	inset: 0;
+	box-sizing: border-box;
+	width: 100vw;
+	height: 100svh;
+	max-width: none;
+	max-height: none;
+	margin: 0;
+	padding: 72px 96px 88px;
+	border: 0;
+	background: #F3F2EE;
+	color: var(--wp--preset--color--contrast);
+}
+.er-couv__plein[open] { display: flex; align-items: center; justify-content: center; }
+.er-couv__plein::backdrop { background: #F3F2EE; }
+.er-couv__plein-scene { display: flex; align-items: center; justify-content: center; gap: 40px; height: 100%; min-width: 0; }
+.er-couv__grand { display: block; height: 32%; width: auto; max-width: 30vw; object-fit: contain; opacity: 0.5; cursor: pointer; box-shadow: var(--er-ombre-livre); transition: height 420ms cubic-bezier(0.2, 0.7, 0.2, 1), opacity 300ms ease; }
+.er-couv__grand.est-actif { height: 100%; max-width: 70vw; opacity: 1; cursor: zoom-out; }
+.er-couv__plein-scene .er-couv__grand:only-child { cursor: default; }
+.er-couv__fermer { position: absolute; top: 24px; right: 28px; margin: 0; padding: 0; border: 0; background: none; font: 600 0.8125rem/1 Montserrat, system-ui, sans-serif; color: inherit; cursor: pointer; }
+.er-couv__fleche { position: absolute; top: 50%; margin: 0; padding: 8px; border: 0; background: none; font-size: 1.75rem; line-height: 1; color: var(--wp--preset--color--contrast); cursor: pointer; transform: translateY(-50%); }
+.er-couv__prec { left: 28px; }
+.er-couv__suiv { right: 28px; }
+.er-couv__plein-onglets { position: absolute; left: 0; right: 0; bottom: 28px; display: flex; justify-content: center; }
+html:has(.er-couv__plein[open]) { overflow: hidden; }
+@media (max-width: 781px) {
+	.er-couv__plein { padding: 64px 20px 80px; }
+	.er-couv__plein-scene { gap: 16px; }
+	.er-couv__grand { height: auto; width: 22vw; max-width: none; }
+	.er-couv__grand.est-actif { width: 70vw; height: auto; max-height: 100%; }
+	.er-couv__fleche { display: none; }
+}
+
+/* D : la loupe ronde au survol, et les deux onglets sous le livre ; la 4e remplace la couverture en fondu. */
+html[data-er-couverture="d"] .er-couv__onglets { display: inline-flex; }
+html[data-er-couverture="d"] .er-couv__face { transition: opacity 360ms ease; }
+html[data-er-couverture="d"] .er-couv__verso { opacity: 0; }
+html[data-er-couverture="d"] .er-couv.est-verso .er-couv__verso { opacity: 1; }
+html[data-er-couverture="d"] .er-couv.est-verso .er-couv__recto { opacity: 0; }
+html[data-er-couverture="d"] .er-couv__livre { cursor: none; }
+.er-couv__loupe {
+	position: absolute;
+	z-index: 3;
+	width: 150px;
+	height: 150px;
+	border: 2px solid #fff;
+	border-radius: 50%;
+	background-repeat: no-repeat;
+	box-shadow: 0 8px 28px rgba(0, 0, 0, 0.28);
+	pointer-events: none;
+	opacity: 0;
+	transition: opacity 160ms ease;
+}
+html[data-er-couverture="d"] .er-couv__loupe.est-vue { opacity: 1; }
+@media (hover: none) { html[data-er-couverture="d"] .er-couv__livre { cursor: auto; } }
+
+@media (prefers-reduced-motion: reduce) {
+	.er-couv__livre, .er-couv__face, .er-couv__grand { transition: none !important; }
+}

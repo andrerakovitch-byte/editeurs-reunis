@@ -31,7 +31,8 @@
 .er-fiche-c .er-reco-auteur-tete > div { flex: 1 1 auto; min-width: 0; }
 .er-fiche-c .er-reco-auteur-tete .er-petit-titre { font-size: 0.6875rem; letter-spacing: 0.18em; color: var(--wp--preset--color--discret); }
 .er-fiche-c .er-reco-auteur-nom { margin: 12px 0 0; font-family: "EB Garamond", Garamond, "Times New Roman", serif; -webkit-font-smoothing: auto; -moz-osx-font-smoothing: auto; font-size: 2.25rem; font-weight: 400; line-height: 1; letter-spacing: -0.01em; }
-.er-fiche-c .er-reco-auteur-nom > span { font-weight: 400; }
+/* Le nom dans l'autre alphabet en gris pâle, comme tous les textes en deux couleurs du site (André, 1er déc. 2026). */
+.er-fiche-c .er-reco-auteur-nom > span:not(.er-reco-dates) { font-weight: 400; color: #8C8C87; }
 .er-fiche-c .er-reco-dates { margin-top: 8px; font-family: Montserrat, system-ui, sans-serif; font-size: 0.8125rem; letter-spacing: 0; color: var(--wp--preset--color--discret); }
 .er-fiche-c .er-reco-auteur-tete .er-lien-fleche { margin: 0 0 0 auto; align-self: flex-end; font-size: 0.8125rem; font-weight: 600; }
 .er-fiche-c .er-reco-courts { margin-top: 28px; gap: 32px 12px; }
