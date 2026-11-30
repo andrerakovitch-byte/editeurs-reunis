@@ -819,8 +819,8 @@ function er_fiche_livre() {
 
 /**
  * La couverture typographique : pour un livre sans photo, ou dont la photo est trop petite pour rester nette
- * (moins de 450 px de haut : er_couverture_qualite(), dans l'extension). L'auteur en haut, le titre, l'éditeur en bas
- * avec le point de sa maison ; un livre d'YMCA-Press sur l'aplat brun de la maison. Elle prend la place de la photo
+ * (moins de 450 px de haut : er_couverture_qualite(), dans l'extension). L'auteur en haut, le titre en bas, l'éditeur
+ * dessous ; sur l'un des trois aplats de la charte, un livre d'YMCA-Press sur le brun de la maison (07-livres.css). Elle prend la place de la photo
  * dans les grilles et sur la fiche, jusqu'à ce qu'une meilleure image arrive.
  *
  * @param WC_Product $produit Le livre.
@@ -832,7 +832,9 @@ function er_couverture_typo( $produit ) {
 	$ymca    = (bool) preg_match( '/ymca|имка/iu', $editeur );
 	$titre   = $produit->get_name();
 	$russe   = (bool) preg_match( '/\p{Cyrillic}/u', $titre );
-	return '<span class="er-couverture-typo' . ( $ymca ? ' er-couverture-typo--ymca' : '' ) . '"><span class="er-couverture-typo__page">'
+	// La couleur : le brun d'YMCA-Press, sinon l'un des trois aplats, toujours le même pour un livre.
+	$teinte = $ymca ? ' er-couverture-typo--ymca' : ' er-couverture-typo--teinte-' . ( 1 + $produit->get_id() % 3 );
+	return '<span class="er-couverture-typo' . $teinte . '"><span class="er-couverture-typo__page">'
 		. ( $auteur ? '<span class="er-couverture-typo__auteur"' . ( preg_match( '/\p{Cyrillic}/u', $auteur ) ? ' lang="ru"' : '' ) . '>' . esc_html( $auteur ) . '</span>' : '' )
 		. '<span class="er-couverture-typo__titre"' . ( $russe ? ' lang="ru"' : '' ) . '>' . esc_html( wptexturize( $titre ) ) . '</span>'
 		. ( $editeur ? '<span class="er-couverture-typo__editeur">' . esc_html( $editeur ) . '</span>' : '' )
