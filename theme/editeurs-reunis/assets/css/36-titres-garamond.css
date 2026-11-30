@@ -90,6 +90,18 @@ html:is(.er-titres-grands, .er-titres-tres-grands) .er-ap-reponses {
 	font-feature-settings: "liga", "onum";
 }
 
+/* Les trois maisons de l'accueil, « Le Centre culturel Alexandre Soljenitsyne œuvre pour la liberté… »
+   (25-trois-maisons.css), et leur copie blanche sur les photos : dans le même style que la une (« passe ce module
+   dans le même style », 30 nov. 2026). L'italique (L'Archipel du Goulag) est celui de l'EB Garamond. */
+html:is(.er-titres-grands, .er-titres-tres-grands) .er-tm-corps {
+	font-family: "EB Garamond", Garamond, "Times New Roman", serif;
+	font-weight: 400;
+	letter-spacing: -0.015em;
+	line-height: 1.5;
+	font-size-adjust: 0.56;
+	font-feature-settings: "liga", "onum";
+}
+
 /* Le menu : les rayons de la librairie (Littérature, Histoire…), les grands mots des panneaux de la maison d'édition et
    du centre (La maison d'édition, Un siècle d'histoire…), et les titres des panneaux, en Garamond, plus grands, dans
    les deux essais. « Toute la librairie → » et les sous-rayons restent en Montserrat. */
