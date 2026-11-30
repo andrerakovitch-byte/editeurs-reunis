@@ -1,8 +1,10 @@
 /* --------------------------------------------------------------------------
-   Essai du 30 novembre 2026 : les titres du site en EB Garamond (licence OFL, assets/fonts/), le texte et
-   l'interface en Montserrat. Rien ne change pour les visiteurs : l'essai s'allume avec ?titres=garamond dans
-   l'adresse (le navigateur s'en souvient d'une page à l'autre) et s'éteint avec ?titres=montserrat (functions.php).
-   Les polices ne se chargent que si l'essai est allumé.
+   Les titres du site en EB Garamond (licence OFL, assets/fonts/), le texte et l'interface en Montserrat. Essayés
+   le 30 novembre 2026, retenus le soir même pour tout le monde (« garamond pour tous, avec la taille actuelle pour
+   l'accueil et la version très grande pour les pages types et les titres de la librairie (mais pas partout) ») :
+   la classe er-titres-grands est posée sur la balise html (functions.php). ?titres=montserrat dans l'adresse
+   revient au Montserrat, ?titres=garamond montre le premier essai (tous les titres, à la taille du Montserrat),
+   ?titres=grands la version retenue ; le navigateur s'en souvient d'une page à l'autre.
    -------------------------------------------------------------------------- */
 @font-face { font-family: "EB Garamond"; font-style: normal; font-weight: 400; font-display: swap; src: url("../fonts/eb-garamond-cyrillic-ext-400-normal.woff2") format("woff2"); unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F; }
 @font-face { font-family: "EB Garamond"; font-style: normal; font-weight: 400; font-display: swap; src: url("../fonts/eb-garamond-cyrillic-400-normal.woff2") format("woff2"); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
@@ -59,14 +61,34 @@ html:is(.er-titres-grands, .er-titres-tres-grands) .er-tete-titres { margin-bott
 	html:is(.er-titres-grands, .er-titres-tres-grands) .er-tete-titre-moyen { font-size: clamp(2.5rem, 6.6vw, 5.75rem); }
 	html:is(.er-titres-grands, .er-titres-tres-grands) .er-tete-titre-long { font-size: clamp(2.125rem, 4.6vw, 4rem); }
 }
-html:is(.er-titres-grands, .er-titres-tres-grands) .er-ymca > .er-module__haut { font-size: 1.75rem; color: var(--wp--preset--color--encre-2); }
 
-/* Troisième essai (?titres=tres-grands) : le deuxième, plus les titres des modules de l'accueil et des pages types
-   (le titre d'un module, l'intertitre, la une, les rendez-vous, l'affiche, le journal, les vidéos, l'encyclopédie,
-   et les autres grands titres de l'accueil) en Garamond très grand : font-size-adjust à 0,72, soit des capitales deux tiers plus
-   hautes que celles du Montserrat au même corps. Les largeurs maximales en em sautent : le Garamond, ainsi grossi,
-   coupait trop tôt. */
-html.er-titres-tres-grands :is(.er-pt-module-titre, .er-pt-plus-loin-titre, .er-pt-intertitre, .er-pt-une-titre, .er-pt-rdv-titre, .er-pt-encart-titre, .er-une-affiche-titre, .er-une-journal-titre, .er-une-videos-titre, .er-une-encyclo-titre, .er-communique-titre, .er-diapo-titre, .er-panneau-titre) {
+/* Les titres des cases du fil de la librairie, en très grand (planche « Garamond · A », retenue le 30 nov. 2026) :
+   l'époque en 42 px, l'auteur en 34, le livre du moment et le livre bilingue en 26, « Aux éditions YMCA-Press » en
+   60, gris (la retouche d'André sur le canevas) ; des cases plus aérées, 28 px de marge intérieure au lieu de 18,
+   les écarts multipliés par 1,6. Les tailles sont celles de l'EB Garamond tel qu'on le voit (sans font-size-adjust)
+   à 1 440 px ; elles se resserrent sur un écran plus étroit. */
+html:is(.er-titres-grands, .er-titres-tres-grands) :is(.er-module--epoque .er-module__titre, .er-module--auteur .er-module__titre, .er-deux-langues .er-module__titre--livre, .er-moment .er-carte__titre, .er-ymca > .er-module__haut) {
+	font-size-adjust: none !important;
+	letter-spacing: -0.01em !important;
+}
+html:is(.er-titres-grands, .er-titres-tres-grands) .er-livres > .er-module--epoque .er-module__titre { font-size: clamp(2rem, 2.92vw, 2.625rem); line-height: 0.95 !important; }
+html:is(.er-titres-grands, .er-titres-tres-grands) .er-livres > .er-module--auteur .er-module__titre { font-size: clamp(1.75rem, 2.36vw, 2.125rem); line-height: 1 !important; }
+html:is(.er-titres-grands, .er-titres-tres-grands) .er-livres > .er-deux-langues .er-module__titre--livre { margin-top: 22px; font-size: clamp(1.375rem, 1.81vw, 1.625rem); line-height: 1.05 !important; }
+html:is(.er-titres-grands, .er-titres-tres-grands) .er-livres > .er-moment .er-carte__titre { margin-top: 20px; font-size: clamp(1.375rem, 1.81vw, 1.625rem); line-height: 1.05 !important; }
+html:is(.er-titres-grands, .er-titres-tres-grands) .er-ymca > .er-module__haut { font-size: clamp(2.375rem, 4.17vw, 3.75rem); line-height: 1.13 !important; letter-spacing: -0.008em !important; color: var(--wp--preset--color--encre-2); }
+html:is(.er-titres-grands, .er-titres-tres-grands) .er-livres > :is(.er-module, .er-ymca, .er-deux-langues) { padding: 28px; }
+html:is(.er-titres-grands, .er-titres-tres-grands) .er-livres > .er-module .er-module__texte { margin-top: 13px; }
+html:is(.er-titres-grands, .er-titres-tres-grands) .er-livres > .er-module .er-module__lien { margin-top: 28px; }
+html:is(.er-titres-grands, .er-titres-tres-grands) .er-livres > .er-module .er-module__dates { margin-top: 6px; }
+html:is(.er-titres-grands, .er-titres-tres-grands) .er-livres > .er-module--auteur .er-module__portrait + .er-module__titre { margin-top: 20px; }
+html:is(.er-titres-grands, .er-titres-tres-grands) :is(.er-moment__livre, .er-moment__texte) { margin-top: 38px !important; }
+
+/* Les titres des pages types en très grand (le titre d'un module, « Pour aller plus loin », l'intertitre, la une, les
+   rendez-vous, l'encart) : font-size-adjust à 0,72, soit des capitales deux tiers plus hautes que celles du
+   Montserrat au même corps. Les largeurs maximales en em sautent : le Garamond, ainsi grossi, coupait trop tôt. Ceux
+   de l'accueil (l'affiche, le journal, les vidéos, l'encyclopédie, le communiqué, les diapositives, les panneaux),
+   très grands dans le troisième essai, gardent la taille des autres titres (30 nov. 2026). */
+html:is(.er-titres-grands, .er-titres-tres-grands) :is(.er-pt-module-titre, .er-pt-plus-loin-titre, .er-pt-intertitre, .er-pt-une-titre, .er-pt-rdv-titre, .er-pt-encart-titre) {
 	font-family: "EB Garamond", Garamond, "Times New Roman", serif !important;
 	font-weight: 400 !important;
 	letter-spacing: -0.015em !important;

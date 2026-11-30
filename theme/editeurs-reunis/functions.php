@@ -913,16 +913,23 @@ add_filter(
 );
 
 /*
- * Essais du 30 novembre 2026 : les titres en EB Garamond (assets/css/36-titres-garamond.css). ?titres=garamond (tous
- * les titres), ?titres=grands (les grands titres seuls, agrandis) ou ?titres=tres-grands (en plus, les titres des
- * modules de l'accueil et des pages types en très grand) dans l'adresse l'allument, ?titres=montserrat
- * l'éteint ; le navigateur s'en souvient. La classe se pose dans l'en-tête,
- * avant que la page s'affiche.
+ * Les titres en EB Garamond (assets/css/36-titres-garamond.css), pour tout le monde depuis le 30 novembre 2026 : la
+ * classe er-titres-grands se pose sur la balise html, même sans JavaScript. ?titres=montserrat dans l'adresse revient
+ * au Montserrat, ?titres=garamond montre le premier essai, ?titres=grands la version retenue ; le navigateur s'en
+ * souvient, et le script de l'en-tête change la classe avant que la page s'affiche. Le troisième essai
+ * (?titres=tres-grands) n'existe plus : un navigateur qui s'en souvient revient à la version retenue.
  */
+add_filter(
+	'language_attributes',
+	function ( $attributs ) {
+		// Les pages du site seules : pas l'administration ni les flux, dont la balise html a déjà sa classe ou n'en veut pas.
+		return is_admin() || is_feed() ? $attributs : $attributs . ' class="er-titres-grands"';
+	}
+);
 add_action(
 	'wp_head',
 	function () {
-		wp_print_inline_script_tag( 'try{var q=new URLSearchParams(location.search).get("titres");if(q==="garamond"||q==="grands"||q==="tres-grands"){localStorage.setItem("er-titres",q)}else if(q==="montserrat"){localStorage.removeItem("er-titres")}var t=localStorage.getItem("er-titres");if(t==="garamond"||t==="grands"||t==="tres-grands"){document.documentElement.classList.add("er-titres-"+t)}}catch(e){}' );
+		wp_print_inline_script_tag( 'try{var d=document.documentElement,v=["garamond","grands","montserrat"],q=new URLSearchParams(location.search).get("titres");if(v.indexOf(q)>-1){localStorage.setItem("er-titres",q)}var t=localStorage.getItem("er-titres");if(t==="garamond"||t==="montserrat"){d.classList.remove("er-titres-grands");if(t==="garamond"){d.classList.add("er-titres-garamond")}}}catch(e){}' );
 	},
 	1
 );
