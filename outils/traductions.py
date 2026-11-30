@@ -211,8 +211,17 @@ T = {
     (None, 'Neuf'): ('New', 'Новые'),
     (None, 'Occasion'): ('Second-hand', 'Букинистика'),
     (None, 'Édition ancienne'): ('Old edition', 'Старое издание'),
-    (None, 'Très rare'): ('Very rare', 'Большая редкость'),
+    (None, 'Rare'): ('Rare', 'Редкость'),
     (None, 'de'): ('from', 'от'),
+    # La grille des livres (A, 30 nov. 2026) : le fil du libraire.
+    (None, 'Bilingue'): ('Bilingual', 'Двуязычные книги'),
+    (None, 'en russe'): ('in Russian', 'на русском'),
+    (None, 'en français'): ('in French', 'на французском'),
+    (None, 'Aux éditions YMCA-Press'): ('Published by YMCA-Press', 'В издательстве YMCA-Press'),
+    (None, 'Les livres de la maison'): ('The house’s books', 'Книги издательства'),
+    (None, 'Les livres de l’époque'): ('Books from this period', 'Книги этой эпохи'),
+    (None, 'Ses livres à la librairie'): ('Their books at the bookshop', 'Книги автора в магазине'),
+    (None, 'Un auteur'): ('An author', 'Автор'),
     (None, 'à'): ('to', 'до'),
     (None, 'Rechercher'): ('Search', 'Поиск'),
     (None, 'Chercher un titre, un auteur, un sujet'): ('Search for a title, an author, a subject', 'Найти название, автора, тему'),
@@ -373,7 +382,7 @@ T = {
     ('tuile du menu, nom', 'Il était une fois'): ('Once upon a time', 'Жили-были'),
     ('tuile du menu, surtitre', 'Bilingue'): ('Bilingual', 'Двуязычные книги'),
     ('tuile du menu, nom', 'Lire en deux langues'): ('Reading in two languages', 'Читать на двух языках'),
-    ('tuile du menu, surtitre', 'Très rare'): ('Very rare', 'Большая редкость'),
+    ('tuile du menu, surtitre', 'Rare'): ('Rare', 'Редкость'),
     ('tuile du menu, surtitre', 'Occasions'): ('Second-hand', 'Букинистика'),
     ('tuile du menu, nom', 'Des livres d’occasion, en russe et en français'): ('Second-hand books, in Russian and in French', 'Букинистические книги на русском и французском'),
 
@@ -1355,9 +1364,9 @@ T = {
     (None, 'La révolution en un poème&nbsp;: douze gardes rouges dans la neige.'):
         ('The revolution in one poem: twelve Red Guards in the snow.',
          'Революция в одной поэме: двенадцать красногвардейцев в снегу.'),
-    (None, 'Anthologie · très rare'):
-        ('Anthology · very rare',
-         'Антология · большая редкость'),
+    (None, 'Anthologie · rare'):
+        ('Anthology · rare',
+         'Антология · редкость'),
     (None, 'Un seul exemplaire, à venir feuilleter à la librairie.'):
         ('A single copy, to come and browse at the bookshop.',
          'Единственный экземпляр — приходите полистать в магазин.'),

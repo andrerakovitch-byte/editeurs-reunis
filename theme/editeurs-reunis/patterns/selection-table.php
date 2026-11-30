@@ -288,7 +288,7 @@
 						<!-- /wp:paragraph -->
 
 						<!-- wp:paragraph {"className":"er-une-livre-auteur"} -->
-						<p class="er-une-livre-auteur"><?php esc_html_e( 'Anthologie · très rare', 'editeurs-reunis' ); ?></p>
+						<p class="er-une-livre-auteur"><?php esc_html_e( 'Anthologie · rare', 'editeurs-reunis' ); ?></p>
 						<!-- /wp:paragraph -->
 
 						<!-- wp:paragraph {"className":"er-une-livre-pourquoi"} -->

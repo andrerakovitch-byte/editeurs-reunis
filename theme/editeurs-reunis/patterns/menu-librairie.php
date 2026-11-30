@@ -143,7 +143,7 @@ $tuiles = array(
 		array( 'fond' => 'lettre', 'aplat' => 'vert', 'lettre' => 'Ё', 'sur' => _x( 'Bilingue', 'tuile du menu, surtitre', 'editeurs-reunis' ), 'nom' => _x( 'Lire en deux langues', 'tuile du menu, nom', 'editeurs-reunis' ), 'lien' => er_rayon( 'livres-bilingues' ) ),
 	),
 	'promos'             => array(
-		array( 'fond' => 'couverture', 'aplat' => 'brun', 'livre' => 'russkaia-poezia', 'sur' => _x( 'Très rare', 'tuile du menu, surtitre', 'editeurs-reunis' ), 'nom' => 'Русская поэзия', 'lien' => er_livre( 'russkaia-poezia' ) ),
+		array( 'fond' => 'couverture', 'aplat' => 'brun', 'livre' => 'russkaia-poezia', 'sur' => _x( 'Rare', 'tuile du menu, surtitre', 'editeurs-reunis' ), 'nom' => 'Русская поэзия', 'lien' => er_livre( 'russkaia-poezia' ) ),
 		array( 'fond' => 'lettre', 'aplat' => 'vert', 'lettre' => 'б/у', 'sur' => _x( 'Occasions', 'tuile du menu, surtitre', 'editeurs-reunis' ), 'nom' => _x( 'Des livres d’occasion, en russe et en français', 'tuile du menu, nom', 'editeurs-reunis' ), 'lien' => er_mention( 'occasion' ) ),
 	),
 );

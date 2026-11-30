@@ -3,19 +3,21 @@
  * La grille des livres (canevas « Librairie — la grille des livres », 24 novembre 2026) : une seule grille, trois
  * façons de la voir.
  *
- * - La table : chaque livre est une carte (le bloc er/carte-livre, que le thème place dans ses grilles) : la
- *   couverture entière, posée sur la même ligne que ses voisines ; les mentions en pastilles ; le titre et, sous un
- *   titre russe, sa traduction (la méta er_titre_fr) ; l'auteur et, sous un nom en cyrillique, sa transcription (ses
- *   autres graphies) ; la langue, l'année, la maison (le point brun d'YMCA-Press) ; qui en parle ; le prix et
- *   « Ajouter », ou « Me prévenir ».
- * - Le fil du libraire : sur la page d'un rayon, sans filtre ni tri, des modules s'intercalent entre les livres : le
- *   livre du moment (choisi dans la fiche du rayon), une époque, la bande d'YMCA-Press, le même livre en deux langues,
- *   un auteur. Tous viennent de ce que le site sait déjà des livres du rayon (er_facettes_etat()).
+ * - La table (la grille A, retenue le 30 novembre 2026) : chaque livre est une carte (le bloc er/carte-livre, que le
+ *   thème place dans ses grilles), au dessin AE2 du système : la couverture entière au centre d'un cadre beige, la
+ *   mention en surtitre (« Nouveauté » en pervenche foncée, « Rare » en gris), le titre, la ligne grise (l'auteur, quand
+ *   on ne le sait pas déjà, et le prix, ou « épuisé pour l'instant »), puis la phrase du libraire (er_phrase,
+ *   phrases.php). La carte garde aussi la traduction du titre, la langue, l'année, la maison et qui en parle, pour la
+ *   liste et les autres grilles ; la feuille de style choisit (35-grille-livres.css, dans le thème).
+ * - Le fil du libraire : sur la page d'un rayon, sans filtre ni tri, des cases en bleu pâle s'intercalent entre les
+ *   livres, à la hauteur de leur rangée : une époque, le livre du moment (choisi dans la fiche du rayon), le même livre
+ *   en deux langues, les livres d'YMCA-Press, un auteur. Tous viennent de ce que le site sait déjà des livres du rayon
+ *   (er_facettes_etat()).
  * - Par époque : deux tris de plus, « L'époque dont parle le livre » et « L'époque d'écriture » ; la grille se range
  *   alors en chapitres, de l'Antiquité à aujourd'hui.
- * - Le catalogue : la vue en liste, une ligne par livre (titre, auteur, maison, année, pages, langue, prix). Les
- *   boutons « Couvertures » et « Liste » à côté du tri ; par défaut la liste sur la page d'une maison et sur
- *   « Très rare ». Le choix se garde dans le navigateur, et dans l'adresse (?vue=liste).
+ * - La liste (A3) : une ligne par livre, la petite couverture, le titre et l'auteur, la phrase, le prix. Les boutons
+ *   « Couvertures » et « Liste » à côté du tri ; par défaut la liste sur la page d'une maison et sur « Rare ». Le choix
+ *   se garde dans le navigateur, et dans l'adresse (?vue=liste).
  *
  * Et en bas de la grille, « Voir 24 livres de plus » remplace les numéros de page (assets/js/rayonnage.js ; sans
  * JavaScript, la pagination reste).
@@ -184,21 +186,33 @@ function er_carte_bouton( $produit, $texte = '' ) {
 }
 
 /**
- * Les pastilles d'un livre : ses mentions (Nouveauté, Très rare…), et « Épuisé ».
+ * Les mentions d'un livre (Nouveauté, Rare, Occasion…), en surtitre au-dessus du titre (3 bis, retenu le 29 novembre
+ * 2026). « Épuisé pour l'instant » n'en est pas une : il prend la place du prix, dans la ligne grise.
  *
  * @param WC_Product $produit Le livre.
  */
-function er_carte_pastilles( $produit ) {
-	$html   = '';
+function er_carte_mentions( $produit ) {
+	$html = '';
 	foreach ( er_termes( $produit->get_id(), 'product_tag' ) as $t ) {
-		$html .= '<span class="er-pastille er-pastille--' . esc_attr( $t->slug ) . '">' . esc_html( html_entity_decode( $t->name, ENT_QUOTES, 'UTF-8' ) ) . '</span>';
-	}
-	if ( ! $produit->is_in_stock() ) {
-		// « Épuisé » seul dirait que l'éditeur ne le réimprime plus : le même mot que partout ailleurs sur le site.
-		$html .= '<span class="er-pastille er-pastille--epuise">' . esc_html__( 'Épuisé pour l’instant', 'er-librairie' ) . '</span>';
+		$html .= '<span class="er-carte__mention er-carte__mention--' . esc_attr( $t->slug ) . '">' . esc_html( html_entity_decode( $t->name, ENT_QUOTES, 'UTF-8' ) ) . '</span>';
 	}
 	return $html;
 }
+
+/**
+ * « Rare » plutôt que « Très rare » (André, 29 novembre 2026) : le nom de la mention, partout où le site la montre
+ * (la carte, les filtres, la tête de sa page, la recherche). L'adresse reste /tres-rare/, et le nom en base aussi,
+ * jusqu'à ce qu'on le change dans l'administration, où ce filtre ne joue pas.
+ *
+ * @param WP_Term $terme La mention.
+ */
+function er_mention_nom( $terme ) {
+	if ( ! is_admin() && $terme instanceof WP_Term && 'tres-rare' === $terme->slug ) {
+		$terme->name = __( 'Rare', 'er-librairie' );
+	}
+	return $terme;
+}
+add_filter( 'get_product_tag', 'er_mention_nom' );
 
 /**
  * Les termes d'un livre dans une taxonomie, lus dans le cache que la requête de la grille a déjà rempli
@@ -253,6 +267,24 @@ function er_carte_html( $produit ) {
 	} elseif ( $parle['prix'] && '' !== $parle['prix'][0] ) {
 		$presse = '<p class="er-carte__presse">' . esc_html( $parle['prix'][0] ) . '</p>';
 	}
+	// La ligne grise du dessin AE2 : l'auteur, sauf sur sa propre page, puis le prix, ou « épuisé pour l'instant ».
+	$noms = array();
+	foreach ( array_slice( er_termes( $id, 'auteur' ), 0, 2 ) as $t ) {
+		if ( $t instanceof WP_Term && ! ( is_tax( 'auteur' ) && get_queried_object_id() === $t->term_id ) ) {
+			$noms[] = html_entity_decode( $t->name, ENT_QUOTES, 'UTF-8' );
+		}
+	}
+	if ( ! er_termes( $id, 'auteur' ) && function_exists( 'er_collectif_en_tete' ) ) {
+		$noms[] = trim( wp_strip_all_tags( er_collectif_en_tete( $id, false ) ) );
+	}
+	$noms   = array_filter( $noms );
+	$valeur = $produit->is_in_stock()
+		? trim( html_entity_decode( wp_strip_all_tags( wc_price( wc_get_price_to_display( $produit ) ) ), ENT_QUOTES, 'UTF-8' ) )
+		: __( 'épuisé pour l’instant', 'er-librairie' );
+	// Le point entre l'auteur et le prix vient de la feuille de style : la liste range l'un et l'autre dans leur colonne.
+	$ligne  = '<p class="er-carte__ligne">' . ( $noms ? '<span class="er-carte__qui">' . esc_html( implode( ', ', $noms ) ) . '</span>' : '' ) . '<span class="er-carte__combien">' . esc_html( $valeur ) . '</span></p>';
+	$phrase = function_exists( 'er_reco_phrase' ) ? er_reco_phrase( $id ) : '';
+
 	$faits  = '<span class="er-carte__langue">' . esc_html( $langue ) . '</span>';
 	$faits .= '<span class="er-carte__annee">' . esc_html( $annee ) . '</span>';
 	$faits .= '<span class="er-carte__maison' . ( $ymca ? ' er-carte__maison--ymca' : '' ) . '">' . esc_html( $maison ) . '</span>';
@@ -263,15 +295,18 @@ function er_carte_html( $produit ) {
 		. '<a class="er-carte__couv" href="' . $lien . '" tabindex="-1" aria-hidden="true">' . er_carte_couverture( $produit ) . '</a>'
 		. '<div class="er-carte__corps">'
 		. '<div class="er-carte__tete">'
-		. '<div class="er-carte__mentions">' . er_carte_pastilles( $produit ) . '</div>'
+		. '<div class="er-carte__mentions">' . er_carte_mentions( $produit ) . '</div>'
 		. '<h3 class="er-carte__titre"><a href="' . $lien . '"' . ( er_carte_cyrillique( $titre ) ? ' lang="ru"' : '' ) . '>' . esc_html( $titre ) . '</a></h3>'
 		. ( '' !== $glose ? '<p class="er-carte__glose">« ' . esc_html( trim( $glose, ' «»"' ) ) . ' »</p>' : '' )
 		. '</div>'
 		. '<p class="er-carte__auteur">' . implode( ', ', $auteurs ) . '</p>'
+		. $ligne
 		. '<p class="er-carte__faits">' . $faits . '</p>'
 		. $presse
+		. ( '' !== $phrase ? '<p class="er-carte__phrase">' . esc_html( $phrase ) . '</p>' : '' )
 		. '</div>'
 		. '<div class="er-carte__achat"><span class="er-carte__prix">' . $produit->get_price_html() . '</span>' . er_carte_bouton( $produit ) . '</div>'
+		. '<a class="er-carte__fleche" href="' . $lien . '" tabindex="-1" aria-hidden="true">→</a>'
 		. '</article>';
 }
 
@@ -298,7 +333,7 @@ add_action(
 /* Couvertures ou liste ---------------------------------------------------------------------------------------- */
 
 /**
- * La vue de la grille : celle de l'adresse (?vue=), sinon la liste sur la page d'une maison et sur « Très rare », les
+ * La vue de la grille : celle de l'adresse (?vue=), sinon la liste sur la page d'une maison et sur « Rare », les
  * couvertures ailleurs. Le choix gardé dans le navigateur s'applique ensuite, par le script.
  */
 function er_rayonnage_vue() {
@@ -614,40 +649,9 @@ function er_rayonnage_autre_langue( $id ) {
 }
 
 /**
- * Le surtitre d'un module : le point de la maison, en capitales.
- *
- * @param string $texte Le surtitre.
- * @param string $point 'librairie', 'ymca' ou ''.
- */
-function er_rayonnage_surtitre( $texte, $point = 'librairie' ) {
-	return '<p class="er-module__surtitre' . ( $point ? ' er-module__surtitre--' . esc_attr( $point ) : '' ) . '">' . esc_html( $texte ) . '</p>';
-}
-
-/**
- * La ligne d'un livre dans un module : son titre lié, son auteur, sa maison, son année.
- *
- * @param WC_Product $p Le livre.
- */
-function er_rayonnage_faits( $p ) {
-	list( $maison, $ymca ) = er_carte_maison( $p->get_id() );
-	$annee                 = er_carte_annee( $p->get_meta( 'er_annee' ) );
-	$pages                 = (int) $p->get_meta( 'er_pages' );
-	$faits                 = array();
-	if ( '' !== $maison ) {
-		$faits[] = ( $ymca ? '<span class="er-point er-point--ymca" aria-hidden="true"></span>' : '' ) . esc_html( $maison );
-	}
-	if ( '' !== $annee ) {
-		$faits[] = esc_html( $annee );
-	}
-	if ( $pages ) {
-		/* translators: %s: le nombre de pages. */
-		$faits[] = esc_html( sprintf( __( '%s pages', 'er-librairie' ), number_format_i18n( $pages ) ) );
-	}
-	return implode( ' · ', $faits );
-}
-
-/**
- * Le livre du moment d'un rayon : choisi dans la fiche du rayon (ou de son rayon parent), avec le mot du libraire.
+ * Le livre du moment d'un rayon, sur deux cases : à gauche le livre comme les autres (le cadre, le titre, la ligne
+ * grise) ; à droite, en bleu pâle sur toute la hauteur de la rangée, le mot du libraire (la fiche du rayon), sinon la
+ * phrase du livre.
  *
  * @param WP_Term $rayon Le rayon.
  */
@@ -662,46 +666,28 @@ function er_rayonnage_module_moment( $rayon ) {
 	if ( ! $p || 'publish' !== $p->get_status() ) {
 		return '';
 	}
-	$lien    = esc_url( $p->get_permalink() );
-	$titre   = er_carte_titre( $p );
-	$auteurs = wp_get_post_terms( $id, 'auteur', array( 'fields' => 'names' ) );
-	$trad    = function_exists( 'er_personnes_du_livre' ) ? wp_list_pluck( er_personnes_du_livre( $id, 'er_traduction' ), 'name' ) : array();
-	if ( ! $trad && '' !== trim( (string) $p->get_meta( 'er_traducteur' ) ) ) {
-		$trad = array( trim( (string) $p->get_meta( 'er_traducteur' ) ) );
+	$lien  = esc_url( $p->get_permalink() );
+	$titre = er_carte_titre( $p );
+	$texte = trim( $mot );
+	if ( '' === $texte && function_exists( 'er_reco_phrase' ) ) {
+		$texte = er_reco_phrase( $id );
 	}
-	$qui = esc_html( implode( ', ', is_array( $auteurs ) ? $auteurs : array() ) );
-	if ( $trad ) {
-		/* translators: %s: le ou les traducteurs. */
-		$qui .= '<br>' . esc_html( sprintf( __( 'traduit par %s', 'er-librairie' ), implode( ', ', $trad ) ) );
-	}
-	$parle   = er_carte_presse( $id );
-	$prix    = $parle['prix'] && '' !== $parle['prix'][0] ? '<p class="er-moment__prix-litteraire"><span class="er-pastille">' . esc_html( trim( $parle['prix'][0] . ' ' . $parle['prix'][1] ) ) . '</span></p>' : '';
-	$autres  = array();
-	if ( $parle['presse'] && '' !== $parle['presse'][0] ) {
-		$autres[] = esc_html__( 'Ils en parlent :', 'er-librairie' ) . ' ' . ( '' !== $parle['presse'][1] ? '<a href="' . esc_url( $parle['presse'][1] ) . '" rel="noopener">' . esc_html( $parle['presse'][0] ) . '</a>' : esc_html( $parle['presse'][0] ) );
-	}
-	$autre  = er_rayonnage_autre_langue( $id );
-	$decor  = '';
-	if ( $autre ) {
-		$ap       = wc_get_product( $autre );
-		$langue   = er_carte_cyrillique( $ap->get_name() ) ? __( 'Aussi en russe :', 'er-librairie' ) : __( 'Aussi en français :', 'er-librairie' );
-		$autres[] = esc_html( $langue ) . ' <a href="' . esc_url( $ap->get_permalink() ) . '">' . esc_html( er_carte_titre( $ap ) ) . '</a>' . ( $ap->is_in_stock() ? '' : esc_html__( ', épuisé', 'er-librairie' ) );
-		if ( er_carte_cyrillique( $ap->get_name() ) ) {
-			$decor = '<span class="er-module__lettre" aria-hidden="true">' . esc_html( preg_split( '/\s*[.,:(]/u', er_carte_titre( $ap ) )[0] ) . '</span>';
-		}
-	}
+	$noms   = wp_get_post_terms( $id, 'auteur', array( 'fields' => 'names' ) );
+	$noms   = is_array( $noms ) ? array_slice( $noms, 0, 2 ) : array();
+	$valeur = $p->is_in_stock()
+		? trim( html_entity_decode( wp_strip_all_tags( wc_price( wc_get_price_to_display( $p ) ) ), ENT_QUOTES, 'UTF-8' ) )
+		: __( 'épuisé pour l’instant', 'er-librairie' );
 	return '<li class="er-module er-module--large er-moment">'
-		. '<div class="er-moment__haut"><a class="er-moment__couv" href="' . $lien . '" tabindex="-1" aria-hidden="true">' . er_carte_couverture( $p, '160px' ) . '</a><div>'
-		. er_rayonnage_surtitre( __( 'Le livre du moment', 'er-librairie' ) )
-		. '<h2 class="er-moment__titre"><a href="' . $lien . '">' . esc_html( $titre ) . '</a></h2>'
-		. '<p class="er-moment__qui">' . $qui . '</p>'
-		. '<p class="er-moment__faits">' . er_rayonnage_faits( $p ) . '</p>'
-		. '</div></div>'
-		. $prix
-		. ( '' !== trim( $mot ) ? '<p class="er-moment__mot">' . esc_html( $mot ) . '</p>' : '' )
-		. ( $autres ? '<p class="er-moment__autres">' . implode( ' · ', $autres ) . '</p>' : '' )
-		. '<div class="er-moment__achat"><span class="er-moment__prix">' . $p->get_price_html() . '</span>' . er_carte_bouton( $p, __( 'Ajouter au panier', 'er-librairie' ) ) . '</div>'
-		. $decor
+		. '<div class="er-moment__livre">'
+		. '<a class="er-carte__couv" href="' . $lien . '" tabindex="-1" aria-hidden="true">' . er_carte_couverture( $p, '240px' ) . '</a>'
+		. '<h3 class="er-carte__titre"><a href="' . $lien . '"' . ( er_carte_cyrillique( $titre ) ? ' lang="ru"' : '' ) . '>' . esc_html( $titre ) . '</a></h3>'
+		. '<p class="er-carte__ligne">' . ( $noms ? '<span class="er-carte__qui">' . esc_html( implode( ', ', $noms ) ) . '</span>' : '' ) . '<span class="er-carte__combien">' . esc_html( $valeur ) . '</span></p>'
+		. '</div>'
+		. '<div class="er-module__case">'
+		. '<p class="er-module__haut">' . esc_html__( 'Le livre du moment', 'er-librairie' ) . '</p>'
+		. ( '' !== $texte ? '<p class="er-module__grand">' . esc_html( $texte ) . '</p>' : '' )
+		. '<a class="er-module__lien" href="' . $lien . '">' . esc_html__( 'Voir le livre', 'er-librairie' ) . '&nbsp;→</a>'
+		. '</div>'
 		. '</li>';
 }
 
@@ -716,7 +702,8 @@ function er_rayonnage_de_la_semaine( $candidats ) {
 }
 
 /**
- * Une époque, avec le nombre de livres du rayon qui en parlent et sa petite frise.
+ * Une époque que le rayon raconte : ses années en haut, son nom, sa description (la fiche de l'époque), le lien vers
+ * ses livres du rayon.
  *
  * @param array $etat er_facettes_etat().
  */
@@ -734,37 +721,23 @@ function er_rayonnage_module_epoque( $etat ) {
 		return '';
 	}
 	list( $slug, $nom, $annees ) = $e;
-	$n     = $compte[ $slug ];
-	$sel   = er_facettes_selection( array() );
+	$sel           = er_facettes_selection( array() );
 	$sel['epoque'] = array( $slug );
-	$terme = get_term_by( 'slug', $slug, 'er_periode' );
-	$desc  = $terme ? trim( wp_strip_all_tags( $terme->description ) ) : '';
+	$terme         = get_term_by( 'slug', $slug, 'er_periode' );
+	$desc          = $terme ? trim( wp_strip_all_tags( $terme->description ) ) : '';
 	if ( mb_strlen( $desc ) < 24 || false !== strpos( $desc, $annees ) ) {
 		$desc = ''; // Une description qui ne redit que les années.
 	}
-	$frise = '';
-	foreach ( $epoques as $x ) {
-		$frise .= '<span class="er-mini-frise__point' . ( $x[0] === $slug ? ' is-actif' : '' ) . '"></span>';
-	}
-	$lien_terme = $terme ? get_term_link( $terme ) : '';
 	return '<li class="er-module er-module--epoque">'
-		. er_rayonnage_surtitre( __( 'Une époque', 'er-librairie' ), '' )
-		. '<p class="er-module__annees">' . esc_html( $annees ) . '</p>'
+		. '<p class="er-module__haut">' . esc_html( $annees ) . '</p>'
 		. '<h2 class="er-module__titre">' . esc_html( $nom ) . '</h2>'
 		. ( '' !== $desc ? '<p class="er-module__texte">' . esc_html( wp_trim_words( $desc, 22 ) ) . '</p>' : '' )
-		/* translators: %s: le nombre de livres. */
-		. '<p class="er-module__texte">' . esc_html( sprintf( _n( '%s livre du rayon en parle.', '%s livres du rayon en parlent.', $n, 'er-librairie' ), number_format_i18n( $n ) ) ) . '</p>'
-		. '<div class="er-mini-frise" aria-hidden="true">' . $frise . '</div>'
-		. '<div class="er-module__liens">'
-		/* translators: %s: le nombre de livres. */
-		. '<a class="er-module__pilule" href="' . esc_url( er_facettes_url( $sel ) ) . '">' . esc_html( sprintf( __( 'Voir les %s livres', 'er-librairie' ), number_format_i18n( $n ) ) ) . '</a>'
-		. ( $lien_terme && ! is_wp_error( $lien_terme ) ? '<a class="er-module__lien" href="' . esc_url( $lien_terme ) . '">' . esc_html__( 'Toute l’époque, dans la librairie', 'er-librairie' ) . '</a>' : '' )
-		. '</div>'
+		. '<a class="er-module__lien" href="' . esc_url( er_facettes_url( $sel ) ) . '">' . esc_html__( 'Les livres de l’époque', 'er-librairie' ) . '&nbsp;→</a>'
 		. '</li>';
 }
 
 /**
- * La bande d'YMCA-Press : cinq de ses livres du rayon, sur l'aplat brun de la maison.
+ * Les livres d'YMCA-Press dans le rayon : quatre petites couvertures, sur deux cases.
  *
  * @param array $etat er_facettes_etat().
  */
@@ -773,49 +746,37 @@ function er_rayonnage_module_ymca( $etat ) {
 	if ( ! $terme ) {
 		return '';
 	}
-	$siens = array();
+	$en_stock = array();
 	foreach ( $etat['livres'] as $id => $l ) {
-		if ( in_array( $terme->slug, (array) ( $l['maison'] ?? array() ), true ) ) {
-			$siens[ $id ] = in_array( 'stock', (array) ( $l['dispo'] ?? array() ), true );
+		if ( in_array( $terme->slug, (array) ( $l['maison'] ?? array() ), true ) && in_array( 'stock', (array) ( $l['dispo'] ?? array() ), true ) ) {
+			$en_stock[] = $id;
 		}
 	}
-	$en_stock = array_keys( array_filter( $siens ) );
-	if ( count( $en_stock ) < 5 ) {
+	if ( count( $en_stock ) < 4 ) {
 		return '';
 	}
 	$items = '';
-	foreach ( array_slice( $en_stock, 0, 5 ) as $id ) {
+	foreach ( array_slice( $en_stock, 0, 4 ) as $id ) {
 		$p = wc_get_product( $id );
 		if ( ! $p ) {
 			continue;
 		}
-		$glose  = trim( (string) $p->get_meta( 'er_titre_fr' ), ' «»"' );
-		$auteur = wp_get_post_terms( $id, 'auteur' );
-		$auteur = $auteur && ! is_wp_error( $auteur ) ? ( er_carte_cyrillique( $auteur[0]->name ) && er_carte_autre_ecriture( $auteur[0] ) ? er_carte_autre_ecriture( $auteur[0] ) : $auteur[0]->name ) : '';
-		$items .= '<div class="er-ymca__livre"><a class="er-ymca__couv" href="' . esc_url( $p->get_permalink() ) . '" tabindex="-1" aria-hidden="true">' . er_carte_couverture( $p, '160px' ) . '</a>'
-			. '<h3 class="er-ymca__titre"><a href="' . esc_url( $p->get_permalink() ) . '" lang="ru">' . esc_html( er_carte_titre( $p ) ) . '</a></h3>'
-			. ( '' !== $glose ? '<p class="er-ymca__glose">« ' . esc_html( $glose ) . ' »</p>' : '' )
-			. ( '' !== $auteur ? '<p class="er-ymca__auteur">' . esc_html( $auteur ) . '</p>' : '' )
-			. '<p class="er-ymca__prix">' . $p->get_price_html() . '</p></div>';
+		$titre  = er_carte_titre( $p );
+		$items .= '<a class="er-ymca__livre" href="' . esc_url( $p->get_permalink() ) . '">'
+			. '<span class="er-ymca__couv">' . er_carte_couverture( $p, '120px' ) . '</span>'
+			. '<span class="er-ymca__titre"' . ( er_carte_cyrillique( $titre ) ? ' lang="ru"' : '' ) . '>' . esc_html( $titre ) . '</span></a>';
 	}
-	$n             = count( $siens );
 	$sel           = er_facettes_selection( array() );
 	$sel['maison'] = array( $terme->slug );
-	return '<li class="er-module er-module--bande er-ymca">'
-		. '<div class="er-ymca__tete"><div>'
-		. er_rayonnage_surtitre( __( 'YMCA-Press, la maison', 'er-librairie' ), 'ymca' )
-		. '<h2 class="er-module__titre">' . esc_html__( 'Publié à Paris, en russe', 'er-librairie' ) . '</h2>'
-		/* translators: %s: le nombre de livres. */
-		. '<p class="er-module__texte">' . esc_html( sprintf( _n( 'La maison de l’émigration russe, depuis 1921 : %s de ses livres est dans ce rayon.', 'La maison de l’émigration russe, depuis 1921 : %s de ses livres sont dans ce rayon.', $n, 'er-librairie' ), number_format_i18n( $n ) ) ) . '</p>'
-		/* translators: %s: le nombre de livres. */
-		. '</div><a class="er-module__pilule" href="' . esc_url( er_facettes_url( $sel ) ) . '">' . esc_html( sprintf( __( 'Voir les %s livres', 'er-librairie' ), number_format_i18n( $n ) ) ) . '</a></div>'
+	return '<li class="er-module er-module--large er-ymca">'
+		. '<p class="er-module__haut">' . esc_html__( 'Aux éditions YMCA-Press', 'er-librairie' ) . '</p>'
 		. '<div class="er-ymca__livres">' . $items . '</div>'
-		. '<span class="er-module__lettre" aria-hidden="true">ИМКА-Пресс</span>'
+		. '<a class="er-module__lien" href="' . esc_url( er_facettes_url( $sel ) ) . '">' . esc_html__( 'Les livres de la maison', 'er-librairie' ) . '&nbsp;→</a>'
 		. '</li>';
 }
 
 /**
- * Le même livre en deux langues, quand le rayon a les deux éditions.
+ * Le même livre en deux langues, quand le rayon a les deux éditions : « Bilingue », les deux couvertures, le titre.
  *
  * @param array $etat er_facettes_etat().
  */
@@ -832,44 +793,38 @@ function er_rayonnage_module_langues( $etat ) {
 	if ( ! $paire ) {
 		return '';
 	}
-	$cotes  = '';
-	$titres = array();
-	foreach ( $paire as $k => $id ) {
-		$p = wc_get_product( $id );
-		if ( ! $p ) {
-			return '';
-		}
-		$titres[] = er_carte_titre( $p );
-		$cotes   .= '<div class="er-deux-langues__cote"><a class="er-deux-langues__couv" href="' . esc_url( $p->get_permalink() ) . '" tabindex="-1" aria-hidden="true">' . er_carte_couverture( $p, '200px' ) . '</a>'
-			. '<p class="er-deux-langues__langue">' . esc_html( 0 === $k ? __( 'En français', 'er-librairie' ) : __( 'En russe', 'er-librairie' ) ) . '</p>'
-			. '<h3 class="er-deux-langues__titre"><a href="' . esc_url( $p->get_permalink() ) . '"' . ( 1 === $k ? ' lang="ru"' : '' ) . '>' . esc_html( er_carte_titre( $p ) ) . '</a></h3>'
-			. '<p class="er-deux-langues__faits">' . er_rayonnage_faits( $p ) . '</p>'
-			. '<div class="er-carte__achat"><span class="er-carte__prix">' . $p->get_price_html() . '</span>' . er_carte_bouton( $p ) . '</div></div>';
+	$fr = wc_get_product( $paire[0] );
+	$ru = wc_get_product( $paire[1] );
+	if ( ! $fr || ! $ru ) {
+		return '';
 	}
-	$auteurs = wp_get_post_terms( $paire[0], 'auteur', array( 'fields' => 'names' ) );
-	return '<li class="er-module er-module--large er-deux-langues">'
-		. er_rayonnage_surtitre( __( 'Lire en deux langues', 'er-librairie' ) )
-		. '<h2 class="er-module__titre">' . esc_html( preg_split( '/\s*[,:(—–]|\s-\s/u', $titres[0] )[0] . ' · ' . preg_split( '/\s*[.,:(—–]|\s-\s/u', $titres[1] )[0] ) . '</h2>'
-		/* translators: %s: l'auteur. */
-		. '<p class="er-module__texte">' . esc_html( sprintf( __( '%s : le même livre, en français et en russe.', 'er-librairie' ), $auteurs && ! is_wp_error( $auteurs ) ? $auteurs[0] : '' ) ) . '</p>'
+	$cotes = '';
+	foreach ( array(
+		array( $ru, __( 'en russe', 'er-librairie' ) ),
+		array( $fr, __( 'en français', 'er-librairie' ) ),
+	) as list( $p, $langue ) ) {
+		$cotes .= '<a class="er-deux-langues__cote" href="' . esc_url( $p->get_permalink() ) . '">'
+			. '<span class="er-deux-langues__couv">' . er_carte_couverture( $p, '80px' ) . '</span>'
+			. '<span class="er-deux-langues__langue">' . esc_html( $langue ) . '</span></a>';
+	}
+	return '<li class="er-module er-deux-langues">'
+		. '<p class="er-module__haut">' . esc_html__( 'Bilingue', 'er-librairie' ) . '</p>'
 		. '<div class="er-deux-langues__paire">' . $cotes . '</div>'
+		. '<p class="er-module__titre er-module__titre--livre"><a href="' . esc_url( $fr->get_permalink() ) . '">' . esc_html( er_carte_titre( $fr ) ) . '</a></p>'
 		. '</li>';
 }
 
 /**
- * Un auteur du rayon, de ceux qui y ont le plus de livres.
+ * Un auteur du rayon, de ceux qui y ont le plus de livres : son portrait, son nom, ses dates, la première phrase de sa
+ * présentation, le lien vers ses livres.
  *
  * @param array $etat er_facettes_etat().
  */
 function er_rayonnage_module_auteur( $etat ) {
 	$compte = array();
-	$russes = array();
 	foreach ( $etat['livres'] as $l ) {
 		foreach ( (array) ( $l['auteur'] ?? array() ) as $slug ) {
 			$compte[ $slug ] = ( $compte[ $slug ] ?? 0 ) + 1;
-			if ( in_array( 'russe', (array) ( $l['langue'] ?? array() ), true ) ) {
-				$russes[ $slug ] = ( $russes[ $slug ] ?? 0 ) + 1;
-			}
 		}
 	}
 	arsort( $compte );
@@ -879,28 +834,43 @@ function er_rayonnage_module_auteur( $etat ) {
 	if ( ! $terme ) {
 		return '';
 	}
-	$autre = er_carte_autre_ecriture( $terme );
-	$n     = $compte[ $slug ];
-	$r     = $russes[ $slug ] ?? 0;
-	/* translators: %s: le nombre de livres. */
-	$texte = sprintf( _n( '%s livre au rayon', '%s livres au rayon', $n, 'er-librairie' ), number_format_i18n( $n ) );
-	if ( $r && $r < $n ) {
-		/* translators: %s: le nombre de livres en russe. */
-		$texte .= sprintf( __( ', dont %s en russe', 'er-librairie' ), number_format_i18n( $r ) );
-	} elseif ( $r === $n ) {
-		$texte .= __( ', tous en russe', 'er-librairie' );
-	}
+	$lien     = get_term_link( $terme );
+	$lien     = is_wp_error( $lien ) ? '' : $lien;
+	$portrait = (int) get_term_meta( $terme->term_id, 'er_portrait', true );
+	$dates    = array_filter( array( (string) get_term_meta( $terme->term_id, 'er_naissance', true ), (string) get_term_meta( $terme->term_id, 'er_deces', true ) ) );
 	return '<li class="er-module er-module--auteur">'
-		. er_rayonnage_surtitre( __( 'Un auteur', 'er-librairie' ) )
-		. '<h2 class="er-module__titre er-module__titre--auteur"><a href="' . esc_url( get_term_link( $terme ) ) . '"' . ( er_carte_cyrillique( $terme->name ) ? ' lang="ru"' : '' ) . '>' . esc_html( $terme->name ) . '</a></h2>'
-		. ( '' !== $autre ? '<p class="er-module__autre"' . ( er_carte_cyrillique( $autre ) ? ' lang="ru"' : '' ) . '>' . esc_html( $autre ) . '</p>' : '' )
-		. '<p class="er-module__texte">' . esc_html( $texte . '.' ) . '</p>'
-		. '<div class="er-module__liens"><a class="er-module__pilule er-module__pilule--contour" href="' . esc_url( get_term_link( $terme ) ) . '">' . esc_html__( 'Sa page', 'er-librairie' ) . '</a></div>'
+		. '<p class="er-module__haut">' . esc_html__( 'Un auteur', 'er-librairie' ) . '</p>'
+		. ( $portrait ? '<span class="er-module__portrait">' . wp_get_attachment_image( $portrait, 'thumbnail', false, array( 'alt' => '' ) ) . '</span>' : '' )
+		. '<h2 class="er-module__titre"><a href="' . esc_url( $lien ) . '"' . ( er_carte_cyrillique( $terme->name ) ? ' lang="ru"' : '' ) . '>' . esc_html( $terme->name ) . '</a></h2>'
+		. ( $dates ? '<p class="er-module__dates">' . esc_html( implode( ' – ', $dates ) ) . '</p>' : '' )
+		. ( '' !== er_rayonnage_presentation( $terme ) ? '<p class="er-module__texte">' . esc_html( er_rayonnage_presentation( $terme ) ) . '</p>' : '' )
+		. '<a class="er-module__lien" href="' . esc_url( $lien ) . '">' . esc_html__( 'Ses livres à la librairie', 'er-librairie' ) . '&nbsp;→</a>'
 		. '</li>';
 }
 
 /**
- * Les modules du fil, à leur place : nombre de livres avant → module (une page en montre 16).
+ * La présentation d'une personne en une phrase : la première de sa description, sinon de sa biographie, coupée à
+ * trente mots.
+ *
+ * @param WP_Term $terme La personne.
+ */
+function er_rayonnage_presentation( $terme ) {
+	$texte = trim( (string) $terme->description );
+	if ( '' === $texte ) {
+		$texte = trim( (string) get_term_meta( $terme->term_id, 'er_biographie', true ) );
+	}
+	$texte = trim( wp_strip_all_tags( html_entity_decode( $texte, ENT_QUOTES, 'UTF-8' ) ) );
+	if ( '' === $texte ) {
+		return '';
+	}
+	$phrase = preg_split( '/(?<=[.!?…])\s+(?=\p{Lu})/u', $texte )[0];
+	return wp_trim_words( $phrase, 30 );
+}
+
+/**
+ * Les cases du fil, à leur place dans une grille de quatre livres par rangée : nombre de livres avant → cases. Une
+ * rangée n'en reçoit qu'une (le livre du moment en prend deux) ; s'il en manque une, la grille resserre les livres
+ * (grid-auto-flow: dense).
  */
 function er_rayonnage_modules() {
 	$etat  = er_facettes_etat();
@@ -909,11 +879,10 @@ function er_rayonnage_modules() {
 		return array();
 	}
 	$modules = array(
-		0  => er_rayonnage_module_moment( $rayon ),
-		5  => er_rayonnage_module_epoque( $etat ),
-		8  => er_rayonnage_module_ymca( $etat ),
-		11 => er_rayonnage_module_langues( $etat ),
-		14 => er_rayonnage_module_auteur( $etat ),
+		3 => er_rayonnage_module_epoque( $etat ) . er_rayonnage_module_moment( $rayon ),
+		6 => er_rayonnage_module_langues( $etat ),
+		8 => er_rayonnage_module_ymca( $etat ),
+		9 => er_rayonnage_module_auteur( $etat ),
 	);
 	return array_filter( $modules );
 }

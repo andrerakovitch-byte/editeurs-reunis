@@ -133,7 +133,7 @@ function er_panneau_recherche() {
 		'neuf'             => __( 'Neuf', 'editeurs-reunis' ),
 		'occasion'         => __( 'Occasion', 'editeurs-reunis' ),
 		'edition-ancienne' => __( 'Édition ancienne', 'editeurs-reunis' ),
-		'tres-rare'        => __( 'Très rare', 'editeurs-reunis' ),
+		'tres-rare'        => __( 'Rare', 'editeurs-reunis' ),
 	);
 	$courant_langues = (array) er_critere_courant( 'langue' );
 	$courant_etats   = (array) er_critere_courant( 'etat' );

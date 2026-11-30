@@ -1,0 +1,188 @@
+/* --------------------------------------------------------------------------
+   La grille des livres A (canevas « La librairie sur le système — propositions », A1 et A3, retenue le 30 novembre
+   2026) : les filtres sur la première colonne du triptyque, les livres sur les deux autres, au dessin AE2 du système ;
+   la mention en surtitre, la phrase du libraire sous chaque livre ; les cases du fil en bleu pâle ; la liste en lignes.
+   Par-dessus 19-facettes.css et 20-rayonnage.css, qui gardent le reste : les filtres eux-mêmes, les chapitres par
+   époque, « Voir 24 livres de plus ». Le code : er-librairie/inc/rayonnage.php.
+   -------------------------------------------------------------------------- */
+
+/* Le triptyque : la colonne de filtres sur la première colonne, les livres sur les deux autres, 12 px entre deux. */
+@media (min-width: 782px) {
+	.er-rayonnage:has(> .er-facettes) { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 12px; }
+	.er-rayonnage > .er-facettes { grid-column: 1; min-width: 0; padding-right: 40px; }
+	.er-rayonnage:has(> .er-facettes) > .er-rayonnage__livres { grid-column: 2 / span 2; min-width: 0; }
+}
+
+/* Deux cadres par colonne du triptyque : quatre à côté des filtres, six sur toute la largeur ; 12 px entre deux,
+   40 px entre deux rangées (la phrase descend sous le livre). */
+.er-rayonnage .er-livres,
+.er-auteur-role .er-livres { grid-template-columns: repeat(6, minmax(0, 1fr)) !important; gap: 40px 12px !important; }
+.er-rayonnage:has(> .er-facettes) .er-livres { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; }
+@media (max-width: 1099px) {
+	.er-rayonnage .er-livres,
+	.er-auteur-role .er-livres { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; }
+	.er-rayonnage:has(> .er-facettes) .er-livres { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+}
+@media (max-width: 781px) {
+	.er-rayonnage .er-livres,
+	.er-rayonnage:has(> .er-facettes) .er-livres,
+	.er-auteur-role .er-livres { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+}
+@media (max-width: 600px) {
+	.er-rayonnage .er-livres,
+	.er-rayonnage:has(> .er-facettes) .er-livres,
+	.er-auteur-role .er-livres { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 32px 12px !important; }
+}
+
+/* La carte, en couvertures : le cadre beige, la couverture entière au centre, avec son ombre. */
+.er-livres:not(.er-livres--liste) .er-carte__couv {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	aspect-ratio: auto;
+	height: clamp(220px, 19vw, 300px);
+	background: #F3F2EE;
+}
+.er-livres:not(.er-livres--liste) .er-carte__couv img { max-width: 70%; max-height: 74%; }
+.er-livres:not(.er-livres--liste) .er-carte__couv .er-couverture-typo { width: auto; height: 74%; max-width: 70%; }
+.er-livres:not(.er-livres--liste) :is(.er-carte__glose, .er-carte__auteur, .er-carte__faits, .er-carte__presse, .er-carte__achat, .er-carte__fleche) { display: none; }
+
+/* La mention, en surtitre (3 bis) : « Nouveauté » en pervenche foncée, les autres (« Rare », « Occasion »…) en gris. */
+.er-carte__mentions {
+	display: block;
+	min-height: 0;
+	margin: 12px 0 0;
+	font-size: 0.6875rem;
+	font-weight: 600;
+	line-height: 1.4;
+	letter-spacing: 0.16em;
+	text-transform: uppercase;
+	color: var(--wp--preset--color--discret);
+}
+.er-carte__mentions:empty { display: none; }
+.er-carte__mention + .er-carte__mention::before { content: " · "; color: var(--wp--preset--color--discret); }
+.er-carte__mention--nouveaute { color: var(--wp--preset--color--accent-texte); }
+
+/* Le titre, la ligne grise (l'auteur · le prix), la phrase du libraire. */
+.er-livres:not(.er-livres--liste) .er-carte__titre { margin: 12px 8px 0 0; font-size: 0.9375rem; font-weight: 500; line-height: 1.3; letter-spacing: 0; }
+.er-livres:not(.er-livres--liste) .er-carte__mentions:not(:empty) + .er-carte__titre { margin-top: 6px; }
+.er-carte__ligne { margin: 3px 0 0; font-size: 0.8125rem; line-height: 1.4; color: var(--wp--preset--color--discret); }
+.er-carte__qui::after { content: " · "; }
+.er-carte__phrase {
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 4;
+	overflow: hidden;
+	margin: 10px 4px 0 0;
+	font-size: 0.8125rem;
+	line-height: 1.5;
+	color: var(--wp--preset--color--encre-2);
+}
+
+/* Au survol, avec une souris : la couverture monte (20-rayonnage.css), le titre se souligne, les autres passent en gris. */
+@media (hover: hover) {
+	.er-livres:not(.er-livres--liste) .er-carte__titre a { transition: color 200ms ease; }
+	.er-livres:not(.er-livres--liste) > li:hover .er-carte__titre a { text-decoration: underline; text-underline-offset: 0.2em; }
+	.er-livres:not(.er-livres--liste):has(> li:hover) > li:not(:hover) .er-carte__titre a { color: #8C8C87; }
+}
+
+/* La liste (A3) : une ligne par livre, entre deux filets ; la petite couverture, le titre et l'auteur, la phrase au
+   milieu, le prix, la flèche. */
+.er-livres--liste { border-top: var(--er-filet) !important; }
+.er-livres--liste > .er-liste-tete { display: none !important; }
+.er-livres--liste .er-carte__couv { display: flex; align-items: center; justify-content: center; width: 64px; height: 84px !important; background: #F3F2EE; }
+.er-livres--liste .er-carte__couv img { max-height: 78%; max-width: 72%; }
+.er-livres--liste .er-carte__couv .er-couverture-typo { width: auto; height: 78%; }
+.er-livres--liste :is(.er-carte__glose, .er-carte__auteur, .er-carte__faits, .er-carte__presse, .er-carte__achat) { display: none !important; }
+.er-livres--liste .er-carte__mentions { margin: 0 0 4px; }
+.er-livres--liste .er-carte__titre { margin: 0; font-size: 0.9375rem; font-weight: 500; line-height: 1.3; }
+.er-livres--liste .er-carte__phrase { margin: 0; -webkit-line-clamp: 3; font-size: 0.875rem; }
+.er-livres--liste .er-carte__fleche { color: inherit; text-decoration: none; }
+@container livres (min-width: 40rem) {
+	.er-livres--liste .er-carte {
+		display: grid;
+		grid-template-columns: 64px minmax(0, 0.9fr) minmax(0, 1.4fr) 7rem 1.25rem;
+		grid-template-rows: auto auto;
+		align-content: center;
+		column-gap: 24px;
+		padding: 16px 0;
+	}
+	.er-livres--liste .er-carte__corps,
+	.er-livres--liste .er-carte__ligne { display: contents; }
+	.er-livres--liste .er-carte__couv { grid-column: 1; grid-row: 1 / span 2; }
+	.er-livres--liste .er-carte__tete { grid-column: 2; grid-row: 1; align-self: end; }
+	.er-livres--liste .er-carte__qui { grid-column: 2; grid-row: 2; align-self: start; margin-top: 3px; font-size: 0.8125rem; color: var(--wp--preset--color--discret); }
+	.er-livres--liste .er-carte__qui::after { content: none; }
+	.er-livres--liste .er-carte__phrase { grid-column: 3; grid-row: 1 / span 2; align-self: center; }
+	.er-livres--liste .er-carte__combien { grid-column: 4; grid-row: 1 / span 2; align-self: center; text-align: right; font-size: 0.9375rem; font-weight: 500; color: var(--wp--preset--color--contrast); }
+	.er-livres--liste .er-carte__fleche { grid-column: 5; grid-row: 1 / span 2; align-self: center; justify-self: end; }
+}
+@container livres (max-width: 39.99rem) {
+	.er-livres--liste .er-carte { grid-template-columns: 64px minmax(0, 1fr); padding: 14px 0; }
+	.er-livres--liste .er-carte__corps { grid-column: 2; }
+	.er-livres--liste .er-carte__fleche { display: none; }
+	.er-livres--liste .er-carte__phrase { margin-top: 6px; -webkit-line-clamp: 2; font-size: 0.8125rem; }
+}
+
+/* Le fil du libraire : des cases en bleu pâle, à la hauteur de leur rangée ; en haut ce que c'est, en bas le reste. */
+.er-livres > .er-module {
+	align-self: stretch;
+	min-height: clamp(220px, 19vw, 300px);
+	padding: 18px;
+	background: var(--wp--preset--color--accent-pale);
+	color: var(--wp--preset--color--contrast);
+}
+.er-livres > .er-module a { color: var(--wp--preset--color--contrast) !important; }
+.er-module__haut { margin: 0; font-size: 0.8125rem; line-height: 1.4; color: var(--wp--preset--color--encre-2); }
+.er-module > .er-module__haut + *,
+.er-module__case > .er-module__haut + * { margin-top: auto !important; }
+.er-livres > .er-module .er-module__titre { margin: 0; font-size: 1.625rem; font-weight: 500; line-height: 1.05; letter-spacing: -0.02em; }
+.er-livres > .er-module .er-module__titre a { text-decoration: none; }
+.er-livres > .er-module .er-module__titre--livre { margin-top: 14px; font-size: 0.9375rem; line-height: 1.3; letter-spacing: 0; }
+.er-livres > .er-module .er-module__texte { margin: 8px 0 0; font-size: 0.8125rem; line-height: 1.5; color: var(--wp--preset--color--encre-2); }
+.er-module__dates { margin: 4px 0 0; font-size: 0.8125rem; color: var(--wp--preset--color--encre-2); }
+.er-module__grand { margin: 0; font-size: 1.0625rem; font-weight: 500; line-height: 1.35; }
+.er-livres > .er-module .er-module__lien { margin-top: 18px; font-size: 0.8125rem; font-weight: 600; text-decoration: none; }
+.er-livres > .er-module .er-module__lien:hover { text-decoration: underline; text-underline-offset: 0.2em; }
+
+/* Un auteur : son portrait, petit, au-dessus de son nom. */
+.er-module__portrait { display: block; width: 64px; height: 80px; background: var(--wp--preset--color--pierre); }
+.er-module__portrait img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.er-livres > .er-module--auteur .er-module__portrait + .er-module__titre { margin-top: 12px; }
+.er-livres > .er-module--auteur .er-module__titre { font-size: 1.25rem; line-height: 1.15; letter-spacing: -0.01em; }
+
+/* Le livre du moment : à gauche un livre comme les autres, à droite sa phrase, en bleu pâle sur toute la hauteur. */
+.er-livres > .er-moment {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	column-gap: 12px;
+	min-height: 0;
+	padding: 0;
+	background: none;
+	color: var(--wp--preset--color--contrast);
+}
+.er-moment__livre { min-width: 0; }
+.er-module__case { display: flex; flex-direction: column; min-width: 0; padding: 18px; background: var(--wp--preset--color--accent-pale); }
+
+/* Les livres d'YMCA-Press : quatre petites couvertures, chacune dans son cadre beige. */
+.er-livres > .er-ymca { padding: 18px; }
+.er-ymca .er-ymca__livres { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-top: 0; overflow: visible; padding: 0; }
+.er-ymca__livre { display: flex; flex-direction: column; gap: 8px; min-width: 0; text-decoration: none; }
+.er-ymca .er-ymca__couv { display: flex; align-items: center; justify-content: center; aspect-ratio: auto; height: 110px; background: #F3F2EE; }
+.er-ymca .er-ymca__couv img { width: auto; height: auto; max-width: 70%; max-height: 76%; box-shadow: var(--er-ombre-livre); }
+.er-ymca .er-ymca__couv .er-couverture-typo { width: auto; height: 76%; }
+.er-ymca .er-ymca__titre { margin: 0; font-size: 0.75rem; font-weight: 400; line-height: 1.3; overflow-wrap: anywhere; }
+
+/* Bilingue : les deux couvertures, en russe et en français. */
+.er-livres > .er-deux-langues { padding: 18px; }
+.er-deux-langues .er-deux-langues__paire { display: flex; gap: 14px; margin-top: 0; }
+.er-deux-langues__cote { display: flex; flex-direction: column; gap: 6px; text-decoration: none; }
+.er-deux-langues .er-deux-langues__couv { display: block; height: 76px; }
+.er-deux-langues .er-deux-langues__couv img { display: block; width: auto; height: 76px; max-width: none; max-height: none; box-shadow: var(--er-ombre-livre); }
+.er-deux-langues .er-deux-langues__couv .er-couverture-typo { width: auto; height: 76px; }
+.er-deux-langues .er-deux-langues__langue { margin: 0; font-size: 0.75rem; font-weight: 400; letter-spacing: 0; text-transform: none; color: var(--wp--preset--color--encre-2); }
+
+/* Au téléphone : chaque case du fil prend toute la largeur. */
+@media (max-width: 600px) {
+	.er-livres > .er-module { grid-column: 1 / -1; }
+}
