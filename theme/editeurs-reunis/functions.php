@@ -911,3 +911,17 @@ add_filter(
 		);
 	}
 );
+
+/*
+ * Essai du 30 novembre 2026 : les titres en EB Garamond (assets/css/36-titres-garamond.css). ?titres=garamond dans
+ * l'adresse l'allume, ?titres=montserrat l'éteint ; le navigateur s'en souvient. La classe se pose dans l'en-tête,
+ * avant que la page s'affiche.
+ */
+add_action(
+	'wp_head',
+	function () {
+		wp_print_inline_script_tag( 'try{var q=new URLSearchParams(location.search).get("titres");if(q==="garamond"){localStorage.setItem("er-titres","garamond")}else if(q==="montserrat"){localStorage.removeItem("er-titres")}if(localStorage.getItem("er-titres")==="garamond"){document.documentElement.classList.add("er-titres-garamond")}}catch(e){}' );
+	},
+	1
+);
+

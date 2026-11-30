@@ -1,0 +1,24 @@
+/* --------------------------------------------------------------------------
+   Essai du 30 novembre 2026 : les titres du site en EB Garamond (licence OFL, assets/fonts/), le texte et
+   l'interface en Montserrat. Rien ne change pour les visiteurs : l'essai s'allume avec ?titres=garamond dans
+   l'adresse (le navigateur s'en souvient d'une page à l'autre) et s'éteint avec ?titres=montserrat (functions.php).
+   Les polices ne se chargent que si l'essai est allumé.
+   -------------------------------------------------------------------------- */
+@font-face { font-family: "EB Garamond"; font-style: normal; font-weight: 400; font-display: swap; src: url("../fonts/eb-garamond-cyrillic-ext-400-normal.woff2") format("woff2"); unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F; }
+@font-face { font-family: "EB Garamond"; font-style: normal; font-weight: 400; font-display: swap; src: url("../fonts/eb-garamond-cyrillic-400-normal.woff2") format("woff2"); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: "EB Garamond"; font-style: normal; font-weight: 400; font-display: swap; src: url("../fonts/eb-garamond-latin-ext-400-normal.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "EB Garamond"; font-style: normal; font-weight: 400; font-display: swap; src: url("../fonts/eb-garamond-latin-400-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "EB Garamond"; font-style: italic; font-weight: 400; font-display: swap; src: url("../fonts/eb-garamond-cyrillic-400-italic.woff2") format("woff2"); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: "EB Garamond"; font-style: italic; font-weight: 400; font-display: swap; src: url("../fonts/eb-garamond-latin-ext-400-italic.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "EB Garamond"; font-style: italic; font-weight: 400; font-display: swap; src: url("../fonts/eb-garamond-latin-400-italic.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
+/* Les titres : la tête de page, les titres du contenu, des cartes et des cases. Pas l'en-tête, le pied, le menu ni
+   les filtres, qui sont de l'interface. Le Garamond a un œil plus petit que le Montserrat : font-size-adjust le
+   remonte (sinon, il paraît d'un corps plus petit). */
+html.er-titres-garamond :is(.er-tete-titre, main :is(h1, h2, h3, [class*="__titre"]), .wp-block-post-title):not(:is(header, footer, nav, .er-facettes, .er-rangee, .er-menu) *):not(.er-facettes__titre) {
+	font-family: "EB Garamond", Garamond, "Times New Roman", serif !important;
+	font-weight: 400 !important;
+	letter-spacing: -0.01em !important;
+	font-size-adjust: 0.46;
+	font-feature-settings: "liga", "onum";
+}
