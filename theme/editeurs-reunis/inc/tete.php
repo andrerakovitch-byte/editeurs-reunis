@@ -66,6 +66,7 @@ function er_tete_page( $a ) {
 			'mot'        => null,
 			'image'      => '',
 			'sous_titre' => '',
+			'triptyque'  => true,
 		)
 	);
 	$maison = in_array( $a['maison'], array( 'librairie', 'ymca', 'centre' ), true ) ? $a['maison'] : 'aucune';
@@ -109,9 +110,10 @@ function er_tete_page( $a ) {
 	}
 	$titre  = '<div class="er-tete-titres"><' . $balise . ' class="er-tete-titre er-tete-titre-' . $taille . '"' . ( preg_match( '/\p{Cyrillic}/u', $a['titre'] ) ? ' lang="ru"' : '' ) . '>' . esc_html( $a['titre'] ) . '</' . $balise . '>'
 		. ( '' !== $a['sous_titre'] ? '<p class="er-tete-sous-titre">' . esc_html( $a['sous_titre'] ) . '</p>' : '' ) . '</div>';
+	// Sans triptyque (la Librairie et ses rayons, 30 nov. 2026), la tête garde sa hauteur : celle du menu, partout.
 	$droite = '' !== $a['image']
 		? '<figure class="er-tete-image">' . $a['image'] . '</figure>'
-		: ( function_exists( 'er_triptyque_html' ) ? er_triptyque_html( er_triptyque_de_la_page( $maison ) ) : '' );
+		: ( $a['triptyque'] && function_exists( 'er_triptyque_html' ) ? er_triptyque_html( er_triptyque_de_la_page( $maison ) ) : '' );
 	$classes = 'er-tete er-tete-' . $maison . ( '' !== $a['image'] ? ' er-tete-avec-image' : '' );
 	return '<section class="' . esc_attr( $classes ) . '"><div class="er-tete-corps">' . $titre . $droite . '</div></section>'
 		. er_tete_fil_ld( $chemin, $a['titre'] );
@@ -337,11 +339,12 @@ function er_tete_de_la_page() {
 		$n = 'product_cat' === $objet->taxonomy ? (int) get_term_meta( $objet->term_id, 'product_count_product_cat', true ) : 0;
 		return er_tete_page(
 			array(
-				'maison' => 'librairie',
-				'fil'    => $fil,
-				'faits'  => er_tete_livres( $n ? $n : (int) $objet->count ),
-				'titre'  => $objet->name,
-				'chapo'  => er_tete_chapo_terme( $objet ),
+				'maison'    => 'librairie',
+				'fil'       => $fil,
+				'faits'     => er_tete_livres( $n ? $n : (int) $objet->count ),
+				'titre'     => $objet->name,
+				'chapo'     => er_tete_chapo_terme( $objet ),
+				'triptyque' => false,
 			)
 		);
 	}
@@ -350,10 +353,11 @@ function er_tete_de_la_page() {
 		$n    = (int) wp_count_posts( 'product' )->publish;
 		return er_tete_page(
 			array(
-				'maison' => 'librairie',
-				'faits'  => er_tete_livres( $n ),
-				'titre'  => $page ? html_entity_decode( get_the_title( $page ), ENT_QUOTES, 'UTF-8' ) : __( 'Librairie', 'editeurs-reunis' ),
-				'chapo'  => __( 'Les Éditeurs réunis, librairie de référence depuis 1925', 'editeurs-reunis' ),
+				'maison'    => 'librairie',
+				'faits'     => er_tete_livres( $n ),
+				'titre'     => $page ? html_entity_decode( get_the_title( $page ), ENT_QUOTES, 'UTF-8' ) : __( 'Librairie', 'editeurs-reunis' ),
+				'chapo'     => __( 'Les Éditeurs réunis, librairie de référence depuis 1925', 'editeurs-reunis' ),
+				'triptyque' => false,
 			)
 		);
 	}
