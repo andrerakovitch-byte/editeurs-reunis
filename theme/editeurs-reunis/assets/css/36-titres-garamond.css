@@ -39,4 +39,7 @@ html.er-titres-grands :is(.er-tete-titre, main :is(h1, h2), .wp-block-post-title
 /* Le titre de la tête comme sur le canevas (planche « Garamond · A », 30 nov. 2026) : le Garamond en 200 px quand
    le Montserrat était à 120 (font-size-adjust : 0,405 × 200 / 120). */
 html.er-titres-grands .er-tete-titre { font-size-adjust: 0.675; line-height: 0.88; }
+/* Les jambages du Garamond (g, p, q) descendent plus bas que ceux du Montserrat : le titre remonte de 24 px à
+   l'ordinateur (un peu moins sur un écran étroit), pour qu'ils ne frôlent pas le filet de la bande (« Pensée et religion », 30 nov. 2026). */
+html.er-titres-grands .er-tete-titres { margin-bottom: clamp(10px, 1.7vw, 24px); }
 html.er-titres-grands .er-ymca > .er-module__haut { font-size: 1.75rem; color: var(--wp--preset--color--encre-2); }
