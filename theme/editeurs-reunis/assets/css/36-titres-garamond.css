@@ -81,3 +81,15 @@ html:is(.er-titres-grands, .er-titres-tres-grands) .er-ap-reponses {
 	font-feature-settings: "liga", "onum";
 }
 html.er-titres-tres-grands .er-ap-reponses { font-size-adjust: 0.64; max-width: 22em; }
+
+/* Le menu de la librairie : les rayons (Littérature, Histoire…), et les titres des autres panneaux du menu, en
+   Garamond, plus grands, dans les deux essais. « Toute la librairie → » et les sous-rayons restent en Montserrat. */
+html:is(.er-titres-grands, .er-titres-tres-grands) :is(.er-mn-rayons, .er-em-rayons, .er-mn-titre) {
+	font-family: "EB Garamond", Garamond, "Times New Roman", serif;
+	font-weight: 400;
+	letter-spacing: -0.01em;
+	line-height: 1.45;
+	font-size-adjust: 0.6;
+	font-feature-settings: "liga", "onum";
+}
+html:is(.er-titres-grands, .er-titres-tres-grands) .er-mn-rayons { gap: 8px; }
