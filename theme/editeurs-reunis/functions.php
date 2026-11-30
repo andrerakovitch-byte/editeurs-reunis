@@ -914,14 +914,15 @@ add_filter(
 
 /*
  * Essais du 30 novembre 2026 : les titres en EB Garamond (assets/css/36-titres-garamond.css). ?titres=garamond (tous
- * les titres) ou ?titres=grands (les grands titres seuls, agrandis) dans l'adresse l'allument, ?titres=montserrat
+ * les titres), ?titres=grands (les grands titres seuls, agrandis) ou ?titres=tres-grands (en plus, les titres des
+ * modules de l'accueil et des pages types en très grand) dans l'adresse l'allument, ?titres=montserrat
  * l'éteint ; le navigateur s'en souvient. La classe se pose dans l'en-tête,
  * avant que la page s'affiche.
  */
 add_action(
 	'wp_head',
 	function () {
-		wp_print_inline_script_tag( 'try{var q=new URLSearchParams(location.search).get("titres");if(q==="garamond"||q==="grands"){localStorage.setItem("er-titres",q)}else if(q==="montserrat"){localStorage.removeItem("er-titres")}var t=localStorage.getItem("er-titres");if(t==="garamond"||t==="grands"){document.documentElement.classList.add("er-titres-"+t)}}catch(e){}' );
+		wp_print_inline_script_tag( 'try{var q=new URLSearchParams(location.search).get("titres");if(q==="garamond"||q==="grands"||q==="tres-grands"){localStorage.setItem("er-titres",q)}else if(q==="montserrat"){localStorage.removeItem("er-titres")}var t=localStorage.getItem("er-titres");if(t==="garamond"||t==="grands"||t==="tres-grands"){document.documentElement.classList.add("er-titres-"+t)}}catch(e){}' );
 	},
 	1
 );
