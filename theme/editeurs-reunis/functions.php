@@ -927,16 +927,3 @@ add_action(
 	1
 );
 
-
-/*
- * Essai du 30 novembre 2026 : les menus à grands mots de la maison d'édition, du centre et du journal
- * (assets/css/37-menus-essai.css ; canevas, planches « A · Un par ligne » et « B · En ligne »). ?menus=a ou ?menus=b
- * dans l'adresse l'allume, ?menus=non l'éteint ; le navigateur s'en souvient. Rien ne change pour les visiteurs.
- */
-add_action(
-	'wp_head',
-	function () {
-		wp_print_inline_script_tag( 'try{var q=new URLSearchParams(location.search).get("menus");if(q==="a"||q==="b"){localStorage.setItem("er-menus",q)}else if(q==="non"){localStorage.removeItem("er-menus")}var m=localStorage.getItem("er-menus");if(m==="a"||m==="b"){document.documentElement.classList.add("er-menus-"+m)}}catch(e){}' );
-	},
-	1
-);

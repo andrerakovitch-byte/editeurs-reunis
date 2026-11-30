@@ -137,3 +137,16 @@ html:is(.er-titres-grands, .er-titres-tres-grands) :is(.er-mn-rayons, .er-em-ray
 	font-feature-settings: "liga", "onum";
 }
 html:is(.er-titres-grands, .er-titres-tres-grands) .er-mn-rayons { gap: 8px; }
+/* Les grands mots, un par ligne (A, 30 nov. 2026) : 40 px de Garamond à l'œil, une ligne de 43 px, 11 px d'écart. */
+html:is(.er-titres-grands, .er-titres-tres-grands) .er-em-panneau .er-em-mots { row-gap: 11px; }
+
+/* Le menu du téléphone, comme la planche « Au téléphone · A » : les maisons en Garamond de 40 px à l'œil, une par
+   ligne ; dans le tiroir, les pages en 32 px, au pas des rayons de la librairie. */
+html:is(.er-titres-grands, .er-titres-tres-grands) :is(.er-mp-maison, .er-mp-pages) {
+	font-family: "EB Garamond", Garamond, "Times New Roman", serif;
+	font-weight: 400;
+	letter-spacing: -0.01em;
+	font-feature-settings: "liga", "onum";
+}
+html:is(.er-titres-grands, .er-titres-tres-grands) .er-mp-maison { font-size-adjust: 0.58; line-height: 43px; }
+html:is(.er-titres-grands, .er-titres-tres-grands) .er-mp-pages { font-size-adjust: 0.54; line-height: 35px; gap: 9px; }

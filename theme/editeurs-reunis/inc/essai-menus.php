@@ -239,7 +239,9 @@ function er_em_donnees() {
 	foreach ( $pages['ymca'] as $chemin => $libelle ) {
 		$liste[] = array(
 			'cle'   => 'page-' . sanitize_title( $chemin ),
-			'nom'   => $libelle,
+			// Dans les menus, « La maison d'édition YMCA-Press » (André, 30 nov. 2026) ; le sous-menu de la maison, sous
+			// la tête de ses pages, garde « La maison d'édition ». YMCA-Press est un nom propre : il ne se traduit pas.
+			'nom'   => 'ymca-press/' === $chemin ? $libelle . ' YMCA-Press' : $libelle,
 			'lien'  => er_em_lien( $chemin ),
 			'photo' => isset( $photos[ $chemin ] ) ? $photos[ $chemin ] : '',
 		);
@@ -340,15 +342,7 @@ function er_em_donnees() {
 			);
 		}
 	}
-	$russe = er_em_dernier_texte( '', true );
-	if ( $russe && function_exists( 'er_journal_lien' ) ) {
-		$liste[] = array(
-			'cle'   => 'journal-russe',
-			'nom'   => __( 'En russe', 'editeurs-reunis' ),
-			'lien'  => er_journal_lien( array( 'en' => 'russe' ) ),
-			'photo' => er_em_image( get_post_thumbnail_id( $russe ), 'medium_large' ),
-		);
-	}
+	// Pas de « En russe » : les textes en russe se choisissent avec la langue (André, 30 nov. 2026).
 	$genre = $dernier ? wp_get_post_terms( $dernier, 'er_genre', array( 'fields' => 'names' ) ) : array();
 	$genre = ! is_wp_error( $genre ) && $genre ? mb_strtolower( $genre[0] ) . ', ' : '';
 	$menus['journal'] = array(
@@ -507,10 +501,7 @@ function er_em_panneau_mots( $cle, $m ) {
 	$defaut = '';
 	foreach ( $m['pages'] as $p ) {
 		$avec  = '' !== $p['photo'];
-		// Pour l'essai des menus (?menus=a ou b, 37-menus-essai.css) : chaque mot porte sa clé, et « La maison
-		// d'édition » a sa suite, « YMCA-Press », qui ne se montre que pendant l'essai.
-		$suite = 'page-ymca-press' === $p['cle'] ? '<span class="er-em-mot-suite"> YMCA-Press</span>' : '';
-		$mots .= '<li data-cle="' . esc_attr( $p['cle'] ) . '"><a href="' . esc_url( $p['lien'] ) . '"' . ( $avec ? ' data-photo="' . esc_attr( $p['cle'] ) . '"' : '' ) . '>' . esc_html( $p['nom'] ) . $suite . '</a></li>';
+		$mots .= '<li><a href="' . esc_url( $p['lien'] ) . '"' . ( $avec ? ' data-photo="' . esc_attr( $p['cle'] ) . '"' : '' ) . '>' . esc_html( $p['nom'] ) . '</a></li>';
 		if ( $avec ) {
 			$classe  = '' === $defaut ? 'er-em-photo est-vue' : 'er-em-photo';
 			$defaut  = '' === $defaut ? $p['cle'] : $defaut;

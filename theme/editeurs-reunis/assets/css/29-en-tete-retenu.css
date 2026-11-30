@@ -263,7 +263,25 @@ html.er-recherche-ouverte .er-infos .er-choix-langue-bouton { color: #C6C6C1 !im
 
 /* Les grands mots : 48 px, sur les deux premières colonnes du triptyque ; la photo de la page survolée remplit la
    dernière, sur toute la hauteur du panneau. */
-.er-em-mots { font-size: 3rem; font-weight: 500; line-height: 1.14; letter-spacing: -0.03em; }
+/* Les grands mots (la maison d'édition, le centre, le journal) : un par ligne, au pas des rayons de la librairie
+   (planche « A · Un par ligne », retenue le 30 nov. 2026). Six au plus dans la première colonne du triptyque ; au-delà
+   (le journal), cinq, et la suite dans la deuxième. Les deux colonnes de la liste tombent sur celles du triptyque :
+   la première perd la marge de la page. Un mot long (« La maison d'édition YMCA-Press ») reste sur sa ligne et passe
+   sur la deuxième colonne, vide dans ce panneau. */
+.er-em-panneau .er-em-mots {
+	display: grid;
+	grid-auto-flow: column;
+	grid-template-rows: repeat(6, auto);
+	grid-template-columns: calc(50% - (12px + var(--wp--style--root--padding-left)) / 2) calc(50% + (var(--wp--style--root--padding-left) - 12px) / 2);
+	gap: 18px 12px;
+	align-content: start;
+	font-size: 1.6875rem;
+	font-weight: 500;
+	line-height: 1.2;
+	letter-spacing: -0.02em;
+	white-space: nowrap;
+}
+.er-em-panneau .er-em-mots:has(> li:nth-child(7)) { grid-template-rows: repeat(5, auto); }
 .er-em-panneau .er-grille-tpq .er-em-mots-col { grid-column: 1 / span 2; }
 .er-em-panneau .er-grille-tpq .er-em-photos { grid-column: auto; display: block; height: 348px; }
 .er-em-panneau .er-grille-tpq .er-em-photos img { width: 100%; height: 100%; max-width: none; object-fit: cover; }
