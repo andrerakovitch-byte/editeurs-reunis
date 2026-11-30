@@ -88,7 +88,9 @@
 		}
 		GARDES.forEach( function ( p ) {
 			var v = donnees.get( p );
-			if ( v ) {
+			// Le tri par défaut ne s'écrit pas dans l'adresse.
+			var tri = 'orderby' === p ? form.querySelector( 'select[name="orderby"]' ) : null;
+			if ( v && ! ( tri && v === tri.dataset.defaut ) ) {
 				url.searchParams.set( p, v );
 			}
 		} );
@@ -201,7 +203,8 @@
 
 	document.addEventListener( 'change', function ( e ) {
 		var form = e.target.closest( '.er-facettes__panneau' );
-		if ( form && 'checkbox' === e.target.type ) {
+		// Une case, ou le tri en haut de la colonne : la grille se recharge sur place.
+		if ( form && ( 'checkbox' === e.target.type || 'orderby' === e.target.name ) ) {
 			charger( adresse( form ), true );
 		}
 	} );

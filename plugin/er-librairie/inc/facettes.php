@@ -754,9 +754,10 @@ function er_facettes_colonne( $etat ) {
 		}
 	}
 
-	// Les paramètres qui ne sont pas des filtres (le tri, la recherche, la vue) suivent le formulaire.
+	// Les paramètres qui ne sont pas des filtres (la recherche, la vue) suivent le formulaire ; le tri a son menu, en
+	// haut de la colonne (er_facettes_haut()).
 	$garder = '';
-	foreach ( array( 'orderby', 's', 'post_type', 'vue' ) as $p ) {
+	foreach ( array( 's', 'post_type', 'vue' ) as $p ) {
 		if ( isset( $_GET[ $p ] ) && is_string( $_GET[ $p ] ) ) { // phpcs:ignore WordPress.Security
 			$garder .= '<input type="hidden" name="' . esc_attr( $p ) . '" value="' . esc_attr( sanitize_text_field( wp_unslash( $_GET[ $p ] ) ) ) . '">'; // phpcs:ignore WordPress.Security
 		}
@@ -775,9 +776,66 @@ function er_facettes_colonne( $etat ) {
 		. '<div class="er-facettes__tete"><h2 class="er-facettes__titre" id="er-facettes-titre">' . esc_html__( 'Filtrer par', 'er-librairie' ) . '</h2>'
 		. ( $actifs ? '<a class="er-facettes__effacer" href="' . esc_url( er_facettes_url( $vide ) ) . '">' . esc_html__( 'Tout effacer', 'er-librairie' ) . '</a>' : '' )
 		. '<button type="button" class="er-facettes__fermer" aria-label="' . esc_attr__( 'Fermer les filtres', 'er-librairie' ) . '"></button></div>'
+		. er_facettes_haut( $etat, $actifs )
 		. $garder . $sections
 		. '<div class="er-facettes__pied"><button type="submit" class="er-facettes__voir">' . esc_html( $voir ) . '</button></div>'
 		. '</form></aside>';
+}
+
+/**
+ * En haut de la colonne, à l'ordinateur (canevas « La librairie sur le système », planche A1, 30 nov. 2026) : le
+ * nombre de livres, puis « Trier » et « Voir » entre des filets. Le tri est un menu du formulaire des filtres : il
+ * recharge la grille sur place comme un filtre (assets/js/facettes.js). Au téléphone, la barre au-dessus des livres
+ * garde le nombre, le tri et la vue (19-facettes.css).
+ *
+ * @param array $etat   er_facettes_etat().
+ * @param int   $actifs Le nombre de filtres posés.
+ */
+function er_facettes_haut( $etat, $actifs ) {
+	$n     = count( $etat['resultats'] );
+	$total = count( $etat['livres'] );
+	if ( $actifs && $n !== $total ) {
+		/* translators: 1: les livres retenus par les filtres, 2: tous les livres de la page. */
+		$compte = sprintf( __( '%1$s livres sur %2$s', 'er-librairie' ), number_format_i18n( $n ), number_format_i18n( $total ) );
+	} elseif ( is_tax( 'product_cat' ) ) {
+		/* translators: %s: un nombre de livres */
+		$compte = sprintf( _n( '%s livre dans ce rayon', '%s livres dans ce rayon', $n, 'er-librairie' ), number_format_i18n( $n ) );
+	} elseif ( function_exists( 'is_shop' ) && is_shop() ) {
+		/* translators: %s: un nombre de livres */
+		$compte = sprintf( _n( '%s livre à la librairie', '%s livres à la librairie', $n, 'er-librairie' ), number_format_i18n( $n ) );
+	} else {
+		/* translators: %s: un nombre de livres */
+		$compte = sprintf( _n( '%s livre', '%s livres', $n, 'er-librairie' ), number_format_i18n( $n ) );
+	}
+
+	// Les choix de WooCommerce (avec les deux époques de rayonnage.php), dits plus court.
+	$tris = array();
+	if ( is_search() ) {
+		$tris['relevance'] = __( 'La pertinence', 'er-librairie' );
+	}
+	$tris  += array(
+		'date'       => __( 'Les nouveautés', 'er-librairie' ),
+		'popularity' => __( 'Les meilleures ventes', 'er-librairie' ),
+		'price'      => __( 'Le prix, croissant', 'er-librairie' ),
+		'price-desc' => __( 'Le prix, décroissant', 'er-librairie' ),
+	);
+	$tris   = apply_filters( 'woocommerce_catalog_orderby', $tris ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals
+	$defaut = is_search() ? 'relevance' : (string) apply_filters( 'woocommerce_default_catalog_orderby', get_option( 'woocommerce_default_catalog_orderby', 'date' ) ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals
+	$tri    = isset( $_GET['orderby'] ) ? sanitize_key( wp_unslash( $_GET['orderby'] ) ) : $defaut; // phpcs:ignore WordPress.Security
+	if ( ! isset( $tris[ $tri ] ) ) {
+		$tri = isset( $tris[ $defaut ] ) ? $defaut : (string) array_key_first( $tris );
+	}
+	$options = '';
+	foreach ( $tris as $cle => $libelle ) {
+		$options .= '<option value="' . esc_attr( $cle ) . '"' . selected( $cle, $tri, false ) . '>' . esc_html( $libelle ) . '</option>';
+	}
+
+	return '<div class="er-facettes__haut">'
+		. '<p class="er-facettes__compte">' . esc_html( $compte ) . '</p>'
+		. '<div class="er-facettes__rang"><label for="er-facettes-tri">' . esc_html__( 'Trier', 'er-librairie' ) . '</label>'
+		. '<select name="orderby" id="er-facettes-tri" class="er-facettes__tri" data-defaut="' . esc_attr( $defaut ) . '">' . $options . '</select></div>'
+		. ( function_exists( 'er_rayonnage_bascule' ) ? '<div class="er-facettes__rang"><span class="er-facettes__libelle" aria-hidden="true">' . esc_html__( 'Voir', 'er-librairie' ) . '</span>' . er_rayonnage_bascule() . '</div>' : '' )
+		. '</div>';
 }
 
 /**
