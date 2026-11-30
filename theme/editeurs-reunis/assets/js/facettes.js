@@ -134,10 +134,10 @@
 				c.replaceWith( neuve );
 				ici.replaceWith( livres );
 				// La rangée du haut : le nombre de livres a changé.
-				var barre = doc.querySelector( '[data-er-barre]' );
-				var barreIci = document.querySelector( '[data-er-barre]' );
-				if ( barre && barreIci ) {
-					barreIci.replaceWith( barre );
+				var barre = doc.querySelector( '[data-er-rangee]' );
+				var rangeeIci = document.querySelector( '[data-er-rangee]' );
+				if ( barre && rangeeIci ) {
+					rangeeIci.replaceWith( barre );
 					suivreBascule();
 				}
 				// La grille a changé : la vue choisie (couvertures ou liste) s'y applique (rayonnage.js).
@@ -243,7 +243,7 @@
 	// functions.php le pose sur la page avant qu'elle s'affiche.
 	function suivreBascule() {
 		var masques = document.documentElement.classList.contains( 'er-filtres-masques' );
-		document.querySelectorAll( '.er-barre__bascule' ).forEach( function ( b ) {
+		document.querySelectorAll( '.er-rangee__bascule' ).forEach( function ( b ) {
 			b.setAttribute( 'aria-expanded', masques ? 'false' : 'true' );
 		} );
 		ajusterTri();
@@ -255,7 +255,7 @@
 		if ( window.CSS && CSS.supports && CSS.supports( 'field-sizing', 'content' ) ) {
 			return;
 		}
-		document.querySelectorAll( '.er-barre__tri' ).forEach( function ( s ) {
+		document.querySelectorAll( '.er-rangee__tri' ).forEach( function ( s ) {
 			var o = s.options[ s.selectedIndex ];
 			if ( ! o ) {
 				return;
@@ -281,7 +281,7 @@
 	}
 
 	document.addEventListener( 'click', function ( e ) {
-		var bascule = e.target.closest( '.er-barre__bascule' );
+		var bascule = e.target.closest( '.er-rangee__bascule' );
 		if ( bascule ) {
 			var masques = document.documentElement.classList.toggle( 'er-filtres-masques' );
 			try {

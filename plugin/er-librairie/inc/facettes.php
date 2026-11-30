@@ -833,18 +833,18 @@ function er_facettes_barre( $etat ) {
 		$options .= '<option value="' . esc_attr( $cle ) . '"' . selected( $cle, $tri, false ) . '>' . esc_html( $libelle ) . '</option>';
 	}
 
-	return '<div class="er-barre" data-er-barre>'
-		. '<button type="button" class="er-barre__bascule" aria-controls="er-facettes-panneau" aria-expanded="true">'
+	return '<div class="er-rangee" data-er-rangee>'
+		. '<button type="button" class="er-rangee__bascule" aria-controls="er-facettes-panneau" aria-expanded="true">'
 		. '<svg width="16" height="12" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path d="M1 3h14M1 9h14"/><circle cx="5" cy="3" r="1.8" style="fill: var(--wp--preset--color--base)"/><circle cx="11" cy="9" r="1.8" style="fill: var(--wp--preset--color--base)"/></svg>'
-		. '<span class="er-barre__masquer">' . esc_html__( 'Masquer les filtres', 'er-librairie' ) . '</span>'
-		. '<span class="er-barre__afficher">' . esc_html__( 'Afficher les filtres', 'er-librairie' ) . '</span>'
-		. ( $actifs ? '<span class="er-barre__nb">' . esc_html( number_format_i18n( $actifs ) ) . '</span>' : '' )
-		. '<span class="er-barre__fleche" aria-hidden="true"></span></button>'
-		. '<span class="er-barre__sep" aria-hidden="true"></span>'
-		. '<p class="er-barre__compte">' . esc_html( $compte ) . '</p>'
-		. '<span class="er-barre__trier-groupe"><label class="er-barre__trier" for="er-facettes-tri">' . esc_html__( 'Trier', 'er-librairie' ) . '</label>'
-		. '<select name="orderby" id="er-facettes-tri" class="er-barre__tri" form="er-facettes-panneau" data-defaut="' . esc_attr( $defaut ) . '">' . $options . '</select></span>'
-		. ( function_exists( 'er_rayonnage_bascule' ) ? '<span class="er-barre__sep" aria-hidden="true"></span>' . er_rayonnage_bascule() : '' )
+		. '<span class="er-rangee__masquer">' . esc_html__( 'Masquer les filtres', 'er-librairie' ) . '</span>'
+		. '<span class="er-rangee__afficher">' . esc_html__( 'Afficher les filtres', 'er-librairie' ) . '</span>'
+		. ( $actifs ? '<span class="er-rangee__nb">' . esc_html( number_format_i18n( $actifs ) ) . '</span>' : '' )
+		. '<span class="er-rangee__fleche" aria-hidden="true"></span></button>'
+		. '<span class="er-rangee__sep" aria-hidden="true"></span>'
+		. '<p class="er-rangee__compte">' . esc_html( $compte ) . '</p>'
+		. '<span class="er-rangee__trier-groupe"><label class="er-rangee__trier" for="er-facettes-tri">' . esc_html__( 'Trier', 'er-librairie' ) . '</label>'
+		. '<select name="orderby" id="er-facettes-tri" class="er-rangee__tri" form="er-facettes-panneau" data-defaut="' . esc_attr( $defaut ) . '">' . $options . '</select></span>'
+		. ( function_exists( 'er_rayonnage_bascule' ) ? '<span class="er-rangee__sep" aria-hidden="true"></span>' . er_rayonnage_bascule() : '' )
 		. '</div>';
 }
 

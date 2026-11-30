@@ -17,10 +17,10 @@
    « Masquer les filtres » / « Afficher les filtres » toujours à la même place, le nombre de livres, le tri et la vue.
    Masqués, les filtres laissent toute la largeur aux livres, six par rangée. Au téléphone, la barre au-dessus des
    livres et le panneau des filtres restent comme avant. */
-.er-barre { display: none; }
+.er-rangee { display: none; }
 @media (min-width: 782px) {
-	.er-rayonnage:has(> .er-barre) .er-tri { display: none; }
-	.er-rayonnage > .er-barre {
+	.er-rayonnage:has(> .er-rangee) .er-tri { display: none; }
+	.er-rayonnage > .er-rangee {
 		grid-column: 1 / -1;
 		display: flex;
 		align-items: center;
@@ -31,7 +31,7 @@
 		font-size: 15px;
 		line-height: 1.4;
 	}
-	.er-barre__bascule {
+	.er-rangee__bascule {
 		display: inline-flex;
 		align-items: center;
 		gap: 8px;
@@ -44,21 +44,21 @@
 		color: var(--wp--preset--color--contrast);
 		cursor: pointer;
 	}
-	.er-barre__bascule:hover > span:not(.er-barre__nb):not(.er-barre__fleche) { text-decoration: underline; text-underline-offset: 0.2em; }
-	.er-barre__bascule:focus-visible, .er-barre__tri:focus-visible { outline: 2px solid var(--wp--preset--color--contrast); outline-offset: 4px; }
-	.er-barre__afficher { display: none; }
-	.er-barre__fleche::before { content: "←"; }
-	.er-barre__nb {
+	.er-rangee__bascule:hover > span:not(.er-rangee__nb):not(.er-rangee__fleche) { text-decoration: underline; text-underline-offset: 0.2em; }
+	.er-rangee__bascule:focus-visible, .er-rangee__tri:focus-visible { outline: 2px solid var(--wp--preset--color--contrast); outline-offset: 4px; }
+	.er-rangee__afficher { display: none; }
+	.er-rangee__fleche::before { content: "←"; }
+	.er-rangee__nb {
 		display: inline-flex; align-items: center; justify-content: center; min-width: 20px; height: 20px; padding: 0 6px; box-sizing: border-box;
 		border-radius: 999px; background: var(--wp--preset--color--contrast); color: var(--wp--preset--color--base); font-size: 12px; font-weight: 600;
 	}
-	.er-barre__sep { width: 1px; height: 16px; margin: 0 8px; background: var(--wp--preset--color--filet); }
-	.er-barre__compte { flex: 1; margin: 0; color: var(--wp--preset--color--discret); font-variant-numeric: tabular-nums; }
+	.er-rangee__sep { width: 1px; height: 16px; margin: 0 8px; background: var(--wp--preset--color--filet); }
+	.er-rangee__compte { flex: 1; margin: 0; color: var(--wp--preset--color--discret); font-variant-numeric: tabular-nums; }
 	/* « Trier » et le menu sur la même ligne de base ; le menu à la largeur du tri choisi (field-sizing, et le script
 	   pour les navigateurs qui ne le connaissent pas). */
-	.er-barre__trier-groupe { display: inline-flex; align-items: baseline; gap: 8px; }
-	.er-barre__trier { margin: 0; padding: 0; line-height: 1.4; color: var(--wp--preset--color--discret); cursor: pointer; }
-	.er-barre__tri {
+	.er-rangee__trier-groupe { display: inline-flex; align-items: baseline; gap: 8px; }
+	.er-rangee__trier { margin: 0; padding: 0; line-height: 1.4; color: var(--wp--preset--color--discret); cursor: pointer; }
+	.er-rangee__tri {
 		-webkit-appearance: none;
 		appearance: none;
 		margin: 0;
@@ -77,29 +77,29 @@
 		color: var(--wp--preset--color--contrast);
 		cursor: pointer;
 	}
-	.er-barre .er-vue { display: inline-flex; align-items: baseline; padding: 0; border: 0; border-radius: 0; }
-	.er-barre .er-vue__choix { display: inline; height: auto; padding: 0; border-radius: 0; background: none !important; font-size: 15px; font-weight: 400; color: var(--wp--preset--color--discret) !important; text-decoration: none; }
-	.er-barre .er-vue__choix + .er-vue__choix::before { content: "·"; display: inline-block; margin: 0 0.6em; color: var(--wp--preset--color--discret); }
-	.er-barre .er-vue__choix[aria-pressed="true"] { font-weight: 600; color: var(--wp--preset--color--contrast) !important; text-decoration: underline; text-underline-offset: 3px; }
-	.er-barre .er-vue__choix:hover { color: var(--wp--preset--color--contrast) !important; }
+	.er-rangee .er-vue { display: inline-flex; align-items: baseline; padding: 0; border: 0; border-radius: 0; }
+	.er-rangee .er-vue__choix { display: inline; height: auto; padding: 0; border-radius: 0; background: none !important; font-size: 15px; font-weight: 400; color: var(--wp--preset--color--discret) !important; text-decoration: none; }
+	.er-rangee .er-vue__choix + .er-vue__choix::before { content: "·"; display: inline-block; margin: 0 0.6em; color: var(--wp--preset--color--discret); }
+	.er-rangee .er-vue__choix[aria-pressed="true"] { font-weight: 600; color: var(--wp--preset--color--contrast) !important; text-decoration: underline; text-underline-offset: 3px; }
+	.er-rangee .er-vue__choix:hover { color: var(--wp--preset--color--contrast) !important; }
 
 	/* La colonne, sous la rangée : sans titre visible (« Filtrer par » reste pour les lecteurs d'écran) ; « Tout
 	   effacer », quand il y a lieu, à droite ; un filet au-dessus de la première facette. */
-	.er-rayonnage:has(> .er-barre) > .er-facettes .er-facettes__tete { justify-content: flex-end; padding: 0; border: 0; }
-	.er-rayonnage:has(> .er-barre) > .er-facettes .er-facettes__titre { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
-	.er-rayonnage:has(> .er-barre) > .er-facettes .er-facettes__effacer { margin-bottom: 10px; }
-	.er-rayonnage:has(> .er-barre) > .er-facettes .er-facettes__panneau > .er-facette:first-of-type { border-top: var(--er-filet); }
+	.er-rayonnage:has(> .er-rangee) > .er-facettes .er-facettes__tete { justify-content: flex-end; padding: 0; border: 0; }
+	.er-rayonnage:has(> .er-rangee) > .er-facettes .er-facettes__titre { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+	.er-rayonnage:has(> .er-rangee) > .er-facettes .er-facettes__effacer { margin-bottom: 10px; }
+	.er-rayonnage:has(> .er-rangee) > .er-facettes .er-facettes__panneau > .er-facette:first-of-type { border-top: var(--er-filet); }
 
 	/* Les filtres masqués. */
-	html.er-filtres-masques .er-barre__masquer { display: none; }
-	html.er-filtres-masques .er-barre__afficher { display: inline; }
-	html.er-filtres-masques .er-barre__fleche::before { content: "→"; }
-	html.er-filtres-masques .er-rayonnage:has(> .er-barre) > .er-facettes { display: none; }
-	html.er-filtres-masques .er-rayonnage:has(> .er-barre) > .er-rayonnage__livres { grid-column: 1 / -1; }
-	html.er-filtres-masques .er-rayonnage:has(> .er-barre) .er-livres:not(.er-livres--liste) { grid-template-columns: repeat(6, minmax(0, 1fr)) !important; }
+	html.er-filtres-masques .er-rangee__masquer { display: none; }
+	html.er-filtres-masques .er-rangee__afficher { display: inline; }
+	html.er-filtres-masques .er-rangee__fleche::before { content: "→"; }
+	html.er-filtres-masques .er-rayonnage:has(> .er-rangee) > .er-facettes { display: none; }
+	html.er-filtres-masques .er-rayonnage:has(> .er-rangee) > .er-rayonnage__livres { grid-column: 1 / -1; }
+	html.er-filtres-masques .er-rayonnage:has(> .er-rangee) .er-livres:not(.er-livres--liste) { grid-template-columns: repeat(6, minmax(0, 1fr)) !important; }
 }
 @media (min-width: 782px) and (max-width: 1099px) {
-	html.er-filtres-masques .er-rayonnage:has(> .er-barre) .er-livres:not(.er-livres--liste) { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; }
+	html.er-filtres-masques .er-rayonnage:has(> .er-rangee) .er-livres:not(.er-livres--liste) { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; }
 }
 
 /* Deux cadres par colonne du triptyque : quatre à côté des filtres, six sur toute la largeur ; 12 px entre deux,
