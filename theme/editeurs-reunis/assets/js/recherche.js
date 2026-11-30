@@ -344,8 +344,9 @@
 		var qui = avecAuteur ? l.auteurs : '';
 		var prix = l.stock ? l.prix : ( qui ? M.rupture : M.rupture.charAt( 0 ).toUpperCase() + M.rupture.slice( 1 ) );
 		// Le « · » finit le nom de l'auteur (er_livre_sous() en PHP fait de même) : il part avec lui quand le cadre est
-		// étroit, plutôt que de rester seul en tête de ligne.
-		var sous = ( qui ? '<span class="er-r-vue-coupe"' + langue( qui ) + '>' + echapper( qui ) + ( prix ? '\u00a0·' : '' ) + '</span>' : '' )
+		// étroit, plutôt que de rester seul en tête de ligne. Dans son propre span : l'auteur en capitales, sur sa ligne,
+		// s'en passe (36-titres-garamond.css).
+		var sous = ( qui ? '<span class="er-r-vue-coupe"' + langue( qui ) + '>' + echapper( qui ) + ( prix ? '<span class="er-r-vue-point">\u00a0·</span>' : '' ) + '</span>' : '' )
 			+ ( prix ? '<span class="er-r-vue-prix">' + echapper( prix ) + '</span>' : '' );
 		return '<li><a class="er-r-lien er-r-vue" href="' + echapper( l.url ) + '"><span class="er-r-vue-cadre">' + couverture + '</span>'
 			+ '<span class="er-r-vue-texte"><span class="er-r-vue-titre"' + langue( l.titre ) + '>' + echapper( l.titre ) + '</span>'

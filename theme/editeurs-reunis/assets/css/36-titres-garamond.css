@@ -241,3 +241,53 @@ html:is(.er-titres-grands, .er-titres-tres-grands) :is(.er-mp-maison, .er-mp-pag
 html:is(.er-titres-grands, .er-titres-tres-grands) .er-mp-maison { padding-block: 9px; font-size: 2.1875rem; font-size-adjust: none; line-height: 38px; }
 html:is(.er-titres-grands, .er-titres-tres-grands) .er-mp-pages { gap: 8px; font-size: 1.75rem; font-size-adjust: none; line-height: 31px; }
 html:is(.er-titres-grands, .er-titres-tres-grands) .er-em-plan .er-mp-tout { margin-top: 16px; }
+
+/* Les livres : le titre en Garamond italique, l'auteur en capitales Montserrat (planches « Les livres », A, retenue
+   le 30 nov. 2026). Partout où paraît un livre : la grille et la liste de la librairie, les cases de son fil (le livre
+   du moment, Bilingue, YMCA-Press), la recherche, le menu Librairie, les livres des pages types, l'aperçu au survol.
+   L'auteur passe sur sa propre ligne, le prix dessous ; le point qui les séparait s'efface (.er-r-vue-point, posé par
+   er_livre_sous() et recherche.js). Aligné à gauche ; l'aperçu au survol reste centré (33-apercu-livre.css). */
+html:is(.er-titres-grands, .er-titres-tres-grands) :is(.er-livres .er-carte__titre, .er-r-vue-titre, .er-mn-livre-titre, .er-ymca__titre, .er-deux-langues .er-module__titre--livre) {
+	font-family: "EB Garamond", Garamond, "Times New Roman", serif !important;
+	font-style: italic;
+	font-weight: 400 !important;
+	font-size-adjust: none !important;
+	letter-spacing: -0.005em !important;
+	font-feature-settings: "liga", "onum";
+}
+/* La grille : 21 px à 1 440 px, 19 au téléphone. */
+html:is(.er-titres-grands, .er-titres-tres-grands) .er-livres:not(.er-livres--liste) .er-carte .er-carte__titre { margin: 14px 8px 0 0; font-size: clamp(1.1875rem, 1.46vw, 1.3125rem); line-height: 1.12; text-wrap: balance; }
+html:is(.er-titres-grands, .er-titres-tres-grands) .er-livres:not(.er-livres--liste) .er-carte .er-carte__mentions:not(:empty) + .er-carte__titre { margin-top: 6px; }
+html:is(.er-titres-grands, .er-titres-tres-grands) .er-livres:not(.er-livres--liste) .er-carte__ligne { margin-top: 8px; }
+html:is(.er-titres-grands, .er-titres-tres-grands) .er-livres .er-carte__qui {
+	display: block;
+	font-size: 0.6875rem;
+	font-weight: 600;
+	line-height: 1.4;
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+	color: var(--wp--preset--color--encre-2);
+}
+html:is(.er-titres-grands, .er-titres-tres-grands) .er-livres .er-carte__qui::after { content: none; }
+html:is(.er-titres-grands, .er-titres-tres-grands) .er-livres:not(.er-livres--liste) .er-carte__combien { display: block; margin-top: 2px; }
+html:is(.er-titres-grands, .er-titres-tres-grands) .er-livres:not(.er-livres--liste) .er-carte__phrase { margin-top: 12px; }
+/* La liste : le titre en 19 px, l'auteur dessous. */
+html:is(.er-titres-grands, .er-titres-tres-grands) .er-livres--liste .er-carte__titre { font-size: 1.1875rem; line-height: 1.15; }
+html:is(.er-titres-grands, .er-titres-tres-grands) .er-livres--liste .er-carte__qui { margin-top: 5px; }
+/* Les petits titres russes de la case YMCA-Press. */
+html:is(.er-titres-grands, .er-titres-tres-grands) .er-ymca .er-ymca__titre { font-size: 0.9375rem; line-height: 1.15; }
+/* La recherche, le menu Librairie, les pages types : le titre en 19 px, l'auteur et le prix l'un sous l'autre. */
+html:is(.er-titres-grands, .er-titres-tres-grands) :is(.er-r-vue-titre, .er-mn-livre-titre) { font-size: 1.1875rem; line-height: 1.12; }
+html:is(.er-titres-grands, .er-titres-tres-grands) :is(.er-r-vue-texte, .er-mn-livre-texte) { gap: 0; }
+html:is(.er-titres-grands, .er-titres-tres-grands) :is(.er-r-vue-sous, .er-mn-livre-sous) { flex-direction: column; align-items: flex-start; margin-top: 8px; }
+html:is(.er-titres-grands, .er-titres-tres-grands) .er-r-vue-coupe {
+	max-width: 100%;
+	margin-inline-end: 0;
+	font-size: 0.6875rem;
+	font-weight: 600;
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+	color: var(--wp--preset--color--encre-2);
+}
+html:is(.er-titres-grands, .er-titres-tres-grands) .er-r-vue-point { display: none; }
+html:is(.er-titres-grands, .er-titres-tres-grands) .er-r-vue-coupe + .er-r-vue-prix { margin-top: 2px; }

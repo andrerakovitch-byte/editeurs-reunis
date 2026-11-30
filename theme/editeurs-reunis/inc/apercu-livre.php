@@ -1,7 +1,7 @@
 <?php
 /**
  * L'aperçu d'un livre au survol de son lien dans un texte (retenu le 28 nov. 2026 : B, la carte au-dessus du lien ;
- * le C, dans la marge, était préféré mais plus compliqué). Partout où un texte cite un livre par un lien vers sa
+ * le C, dans la marge, était préféré mais plus compliqué ; redessinée le 30 nov. : C3, le cadre beige seul). Partout où un texte cite un livre par un lien vers sa
  * fiche : une page, un article du journal, une rencontre, une exposition.
  *
  * Le serveur reconnaît les titres liés (er-librairie, liens-livres.php : leur ancienne vignette s'efface) et les autres
