@@ -590,7 +590,7 @@ function er_continuer_mots_livre( $p, $bloc, $titre = true ) {
 	$id       = $p->get_id();
 	$lien     = get_permalink( $id );
 	$mentions = wp_get_post_terms( $id, 'product_tag' );
-	$mention  = $mentions && ! is_wp_error( $mentions ) ? '<span class="er-reco-mention' . ( 'tres-rare' === $mentions[0]->slug ? ' er-reco-mention--rare' : '' ) . '">' . esc_html( html_entity_decode( $mentions[0]->name, ENT_QUOTES, 'UTF-8' ) ) . '</span>' : '';
+	$mention  = $mentions && ! is_wp_error( $mentions ) ? '<span class="er-reco-mention er-reco-mention--' . esc_attr( $mentions[0]->slug ) . ( 'tres-rare' === $mentions[0]->slug ? ' er-reco-mention--rare' : '' ) . '">' . esc_html( html_entity_decode( $mentions[0]->name, ENT_QUOTES, 'UTF-8' ) ) . '</span>' : '';
 	$nom      = html_entity_decode( get_the_title( $id ), ENT_QUOTES, 'UTF-8' );
 	$glose    = preg_match( '/\p{Cyrillic}/u', $nom ) && ( ! function_exists( 'er_langue' ) || 'ru' !== er_langue() ) ? trim( (string) $p->get_meta( 'er_titre_fr' ), ' «»"' ) : '';
 	$auteurs  = wp_get_post_terms( $id, 'auteur', array( 'fields' => 'names' ) );
@@ -816,6 +816,14 @@ function er_continuer_bloc( $id ) {
 	$html    = '';
 	$phrases = array();
 	foreach ( $modules as $k => $m ) {
+		// Le bas de la page en A (30 nov. 2026) n'a plus de surtitre : les modules du centre prennent le leur pour titre
+		// (« Au centre culturel ») ; une rencontre, une vidéo ou un article garde ce qu'il est sur la ligne de dessous.
+		if ( in_array( $m['type'], array( 'centre', 'exposition' ), true ) && '' !== (string) $m['sur'] ) {
+			if ( 'centre' === $m['type'] && '' === (string) $m['ligne'] ) {
+				$m['ligne'] = $m['titre'];
+			}
+			$m['titre'] = $m['sur'];
+		}
 		$classes = array( 'er-pl-module', 'er-pl-module--' . $m['forme'], 'er-pl-module--' . $m['type'] );
 		if ( ! empty( $m['fond'] ) ) {
 			$classes[] = 'er-pl-module--fond';

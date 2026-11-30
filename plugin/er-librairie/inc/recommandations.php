@@ -165,7 +165,7 @@ function er_reco_carte( $pid, $classe = 'er-reco-livre' ) {
 	}
 	$auteurs  = wp_get_post_terms( $pid, 'auteur', array( 'fields' => 'names' ) );
 	$mentions = wp_get_post_terms( $pid, 'product_tag' );
-	$mention  = $mentions && ! is_wp_error( $mentions ) ? '<span class="er-reco-mention' . ( 'tres-rare' === $mentions[0]->slug ? ' er-reco-mention--rare' : '' ) . '">' . esc_html( $mentions[0]->name ) . '</span>' : '';
+	$mention  = $mentions && ! is_wp_error( $mentions ) ? '<span class="er-reco-mention er-reco-mention--' . esc_attr( $mentions[0]->slug ) . ( 'tres-rare' === $mentions[0]->slug ? ' er-reco-mention--rare' : '' ) . '">' . esc_html( $mentions[0]->name ) . '</span>' : '';
 	$russe    = preg_match( '/\p{Cyrillic}/u', $p->get_name() ) ? ' lang="ru"' : '';
 	$phrase   = false !== strpos( $classe, 'er-reco-livre' ) && function_exists( 'er_reco_phrase' ) ? er_reco_phrase( $pid ) : '';
 	return '<li class="' . esc_attr( $classe ) . '"><a href="' . esc_url( get_permalink( $pid ) ) . '">'

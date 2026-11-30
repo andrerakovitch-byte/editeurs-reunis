@@ -88,7 +88,7 @@ function er_feuilleter_html( $id ) {
 	return '<div class="er-feuilleter">'
 		. '<button type="button" class="er-feuilleter__ouvrir" aria-haspopup="dialog" aria-controls="' . esc_attr( $cible ) . '">'
 		. '<span class="er-feuilleter__vignettes" aria-hidden="true">' . $vignettes . '</span>'
-		. '<span class="er-feuilleter__libelle">' . esc_html__( 'Feuilleter', 'er-librairie' ) . ' <span class="er-feuilleter__nombre">' . esc_html( $compte ) . '</span></span>'
+		. '<span class="er-feuilleter__libelle"><span class="er-feuilleter__mot">' . esc_html__( 'Feuilleter le livre', 'er-librairie' ) . '</span> <span class="er-feuilleter__nombre">' . esc_html( $compte ) . '</span></span>'
 		. '</button>'
 		/* translators: %s: le titre du livre. */
 		. '<dialog class="er-feuilleter__fenetre" id="' . esc_attr( $cible ) . '" aria-label="' . esc_attr( sprintf( __( 'Feuilleter « %s »', 'er-librairie' ), $titre ) ) . '">'
