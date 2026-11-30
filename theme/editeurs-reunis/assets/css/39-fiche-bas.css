@@ -3,8 +3,8 @@
    retouches d'André, retenu le 30 nov. 2026) : par-dessus 16-fiche-livre.css et 21-feuilleter.css.
    « Du même auteur » sans boîte, sous un filet : le nom en Garamond, « Sa page », ses livres comme dans la grille.
    « Pour aller plus loin » : le grand titre centré en Garamond, sans la phrase d'ouverture ; chaque module sur le
-   triptyque, entre des filets, sans surtitre (les modules du centre prennent « Au centre culturel » pour titre,
-   continuer.php) ; les livres comme dans la grille (le cadre beige, la mention en capitales, le titre en Garamond
+   triptyque, entre des filets, sans surtitre ni ligne sous le titre (les modules du centre prennent « Au centre
+   culturel » pour titre, continuer.php) ; les livres comme dans la grille (le cadre beige, la mention en capitales, le titre en Garamond
    italique, l'auteur en capitales, le prix, la phrase) ; la vedette en grand, le bouton noir sous le prix ; les cartes
    du centre en lignes entre des filets. « Feuilleter » en B : un lien, le nombre de pages dessous.
    -------------------------------------------------------------------------- */
@@ -75,7 +75,9 @@
 	text-wrap: balance;
 }
 .er-fiche-c .er-pl-module__titre em { font-weight: 400; }
-.er-fiche-c .er-pl-module__ligne { margin-top: 14px; color: var(--wp--preset--color--discret); }
+/* Sans la ligne sous le titre (« On lui doit aussi deux romans. À retrouver aussi : une rencontre au centre. ») : le
+   titre et les livres suffisent (André, 1er déc. 2026). */
+.er-fiche-c .er-pl-module__ligne { display: none; }
 .er-fiche-c .er-pl-module__lien { margin: 20px 0 0; font-size: 0.8125rem; font-weight: 600; }
 
 /* Les livres en vignettes : comme dans la grille de la librairie. */

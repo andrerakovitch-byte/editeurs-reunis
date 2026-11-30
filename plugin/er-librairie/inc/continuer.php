@@ -817,11 +817,8 @@ function er_continuer_bloc( $id ) {
 	$phrases = array();
 	foreach ( $modules as $k => $m ) {
 		// Le bas de la page en A (30 nov. 2026) n'a plus de surtitre : les modules du centre prennent le leur pour titre
-		// (« Au centre culturel ») ; une rencontre, une vidéo ou un article garde ce qu'il est sur la ligne de dessous.
+		// (« Au centre culturel »).
 		if ( in_array( $m['type'], array( 'centre', 'exposition' ), true ) && '' !== (string) $m['sur'] ) {
-			if ( 'centre' === $m['type'] && '' === (string) $m['ligne'] ) {
-				$m['ligne'] = $m['titre'];
-			}
 			$m['titre'] = $m['sur'];
 		}
 		$classes = array( 'er-pl-module', 'er-pl-module--' . $m['forme'], 'er-pl-module--' . $m['type'] );
