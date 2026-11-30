@@ -1,0 +1,63 @@
+/* --------------------------------------------------------------------------
+   Le bandeau d'achat de la page d'un livre (inc/bandeau-achat.php ; version D, retenue le 1er déc. 2026) : en bas de
+   l'écran, tant que le vrai bouton n'y est pas ; il monte à l'ouverture et redescend quand on arrive au bouton.
+   -------------------------------------------------------------------------- */
+
+.er-fiche-bandeau {
+	position: fixed;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	z-index: 90;
+	display: flex;
+	align-items: center;
+	gap: 18px;
+	box-sizing: border-box;
+	min-height: 76px;
+	padding: 12px var(--wp--style--root--padding-right) 12px var(--wp--style--root--padding-left);
+	background: rgba(254, 252, 248, 0.97);
+	border-top: 1px solid var(--wp--preset--color--filet);
+	box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.06);
+	transform: translateY(100%);
+	visibility: hidden;
+	transition: transform 280ms cubic-bezier(0.2, 0.7, 0.2, 1), visibility 0s linear 280ms;
+}
+.er-fiche-bandeau.est-vu { transform: none; visibility: visible; transition: transform 280ms cubic-bezier(0.2, 0.7, 0.2, 1); }
+.er-fiche-bandeau__couv { flex: none; display: block; width: 36px; }
+.er-fiche-bandeau__couv img { display: block; width: 100%; height: auto; box-shadow: var(--er-ombre-livre); }
+.er-fiche-bandeau__couv .er-couverture-typo { width: 36px; }
+.er-fiche-bandeau__mots { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+.er-fiche-bandeau__titre {
+	overflow: hidden;
+	font-family: "EB Garamond", Garamond, "Times New Roman", serif;
+	-webkit-font-smoothing: auto;
+	-moz-osx-font-smoothing: auto;
+	font-size: 1.5rem;
+	font-style: italic;
+	line-height: 1;
+	white-space: nowrap;
+	text-overflow: ellipsis;
+}
+.er-fiche-bandeau__auteur { overflow: hidden; font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; white-space: nowrap; text-overflow: ellipsis; color: var(--wp--preset--color--encre-2); }
+.er-fiche-bandeau__achat { flex: none; display: flex; align-items: center; gap: 18px; }
+.er-fiche-bandeau__achat .er-reco-prix { font-size: 1.25rem; font-weight: 500; }
+.er-fiche-bandeau__achat .er-carte__ajouter {
+	width: auto;
+	height: auto;
+	padding: 0.9em 2em;
+	border-radius: 999px;
+	background: var(--wp--preset--color--contrast);
+	color: var(--wp--preset--color--base);
+	font-size: 0.875rem;
+	font-weight: 600;
+	text-decoration: none;
+}
+.er-fiche-bandeau__achat .er-carte__ajouter::before { content: none; }
+@media (max-width: 781px) {
+	.er-fiche-bandeau { gap: 12px; min-height: 64px; }
+	.er-fiche-bandeau__auteur { display: none; }
+	.er-fiche-bandeau__titre { font-size: 1.1875rem; }
+	.er-fiche-bandeau__achat { gap: 10px; }
+	.er-fiche-bandeau__achat .er-reco-prix { font-size: 1rem; }
+	.er-fiche-bandeau__achat .er-carte__ajouter { padding: 0.8em 1.2em; font-size: 0.8125rem; }
+}

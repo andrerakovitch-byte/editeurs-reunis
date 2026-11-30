@@ -1,43 +1,14 @@
 <?php
 /**
- * L'essai de l'ouverture de la page d'un livre (1er déc. 2026 ; canevas, « La page d'un livre : ce qu'on voit en
- * l'ouvrant »). En version C, on n'y voit à l'ouverture que la couverture : le titre, le prix et le bouton passent sous
- * le bas de l'écran. Quatre façons de les faire monter, essayées sur le site : « ?ouverture=a » (ou b, c, d) pose la
- * version (html[data-er-ouverture]) et ouvre le sélecteur en bas à gauche (er_pt_essai(), page-type.php) ; le
- * navigateur la retient, « × » revient à la version en ligne. Rien ne change pour les autres visiteurs.
- *
- * - A : la couverture à la hauteur de l'écran ;
- * - B : tout sur la bande, le titre et l'achat à droite de la couverture ;
- * - C : le titre d'abord, le prix et le bouton sur une ligne, la couverture dessous ;
- * - D : la page telle qu'elle est, et un bandeau d'achat en bas de l'écran tant que le vrai bouton n'y est pas.
- *
- * Le dessin : assets/css/40-essai-ouverture.css.
+ * Le bandeau d'achat de la page d'un livre (version D de l'essai de l'ouverture, retenue le 1er déc. 2026 ; canevas,
+ * « La page d'un livre : ce qu'on voit en l'ouvrant ») : en version C, la couverture occupe l'écran à l'ouverture et le
+ * titre, le prix et le bouton passent sous le bas. Un bandeau monte donc en bas de l'écran, avec la couverture en
+ * petit, le titre, l'auteur, le prix et « Ajouter au panier », tant que le vrai bouton n'est pas encore à l'écran ; il
+ * redescend dès qu'il y arrive. Seulement pour un livre qu'on peut acheter. Le dessin : assets/css/40-bandeau-achat.css.
  *
  * @package editeurs-reunis
  */
 
-add_action(
-	'wp_head',
-	function () {
-		if ( ! function_exists( 'is_product' ) || ! is_product() || ! function_exists( 'er_pt_essai' ) ) {
-			return;
-		}
-		er_pt_essai(
-			'ouverture',
-			'L’ouverture de la page d’un livre',
-			array(
-				'a' => 'La couverture à l’écran',
-				'b' => 'Tout sur la bande',
-				'c' => 'Le titre d’abord',
-				'd' => 'Le bandeau d’achat',
-			)
-		);
-	},
-	1
-);
-
-// D : le bandeau d'achat, posé sur toutes les pages d'un livre mais montré seulement dans l'essai D, tant que le vrai
-// bouton est encore sous le bas de l'écran.
 add_action(
 	'wp_footer',
 	function () {
@@ -45,7 +16,7 @@ add_action(
 			return;
 		}
 		$p = wc_get_product( get_queried_object_id() );
-		if ( ! $p ) {
+		if ( ! $p || ! $p->is_purchasable() || ! $p->is_in_stock() ) {
 			return;
 		}
 		$auteurs = wp_get_post_terms( $p->get_id(), 'auteur', array( 'fields' => 'names' ) );
