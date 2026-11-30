@@ -89,7 +89,7 @@
 		GARDES.forEach( function ( p ) {
 			var v = donnees.get( p );
 			// Le tri par défaut ne s'écrit pas dans l'adresse.
-			var tri = 'orderby' === p ? form.querySelector( 'select[name="orderby"]' ) : null;
+			var tri = 'orderby' === p ? form.elements.namedItem( 'orderby' ) : null;
 			if ( v && ! ( tri && v === tri.dataset.defaut ) ) {
 				url.searchParams.set( p, v );
 			}
@@ -133,6 +133,13 @@
 				}
 				c.replaceWith( neuve );
 				ici.replaceWith( livres );
+				// La rangée du haut : le nombre de livres a changé.
+				var barre = doc.querySelector( '[data-er-barre]' );
+				var barreIci = document.querySelector( '[data-er-barre]' );
+				if ( barre && barreIci ) {
+					barreIci.replaceWith( barre );
+					suivreBascule();
+				}
 				// La grille a changé : la vue choisie (couvertures ou liste) s'y applique (rayonnage.js).
 				document.dispatchEvent( new CustomEvent( 'er:livres' ) );
 				preparer( neuve, garde );
@@ -202,8 +209,9 @@
 	}
 
 	document.addEventListener( 'change', function ( e ) {
-		var form = e.target.closest( '.er-facettes__panneau' );
-		// Une case, ou le tri en haut de la colonne : la grille se recharge sur place.
+		// Le tri de la rangée du haut appartient au formulaire par son attribut form.
+		var form = e.target.form && e.target.form.classList.contains( 'er-facettes__panneau' ) ? e.target.form : e.target.closest( '.er-facettes__panneau' );
+		// Une case, ou le tri : la grille se recharge sur place.
 		if ( form && ( 'checkbox' === e.target.type || 'orderby' === e.target.name ) ) {
 			charger( adresse( form ), true );
 		}
@@ -228,7 +236,30 @@
 		}
 	} );
 
+	// « Masquer les filtres » / « Afficher les filtres », à l'ordinateur : le choix se garde dans le navigateur, et
+	// functions.php le pose sur la page avant qu'elle s'affiche.
+	function suivreBascule() {
+		var masques = document.documentElement.classList.contains( 'er-filtres-masques' );
+		document.querySelectorAll( '.er-barre__bascule' ).forEach( function ( b ) {
+			b.setAttribute( 'aria-expanded', masques ? 'false' : 'true' );
+		} );
+	}
+	suivreBascule();
+
 	document.addEventListener( 'click', function ( e ) {
+		var bascule = e.target.closest( '.er-barre__bascule' );
+		if ( bascule ) {
+			var masques = document.documentElement.classList.toggle( 'er-filtres-masques' );
+			try {
+				if ( masques ) {
+					window.localStorage.setItem( 'er-filtres', 'masques' );
+				} else {
+					window.localStorage.removeItem( 'er-filtres' );
+				}
+			} catch ( err ) {}
+			suivreBascule();
+			return;
+		}
 		var bouton = e.target.closest( '.er-frise__bascule button' );
 		if ( bouton ) {
 			basculer( bouton.dataset.mode );

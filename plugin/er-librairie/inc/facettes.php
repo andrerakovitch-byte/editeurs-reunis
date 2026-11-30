@@ -776,22 +776,25 @@ function er_facettes_colonne( $etat ) {
 		. '<div class="er-facettes__tete"><h2 class="er-facettes__titre" id="er-facettes-titre">' . esc_html__( 'Filtrer par', 'er-librairie' ) . '</h2>'
 		. ( $actifs ? '<a class="er-facettes__effacer" href="' . esc_url( er_facettes_url( $vide ) ) . '">' . esc_html__( 'Tout effacer', 'er-librairie' ) . '</a>' : '' )
 		. '<button type="button" class="er-facettes__fermer" aria-label="' . esc_attr__( 'Fermer les filtres', 'er-librairie' ) . '"></button></div>'
-		. er_facettes_haut( $etat, $actifs )
 		. $garder . $sections
 		. '<div class="er-facettes__pied"><button type="submit" class="er-facettes__voir">' . esc_html( $voir ) . '</button></div>'
 		. '</form></aside>';
 }
 
 /**
- * En haut de la colonne, à l'ordinateur (canevas « La librairie sur le système », planche A1, 30 nov. 2026) : le
- * nombre de livres, puis « Trier » et « Voir » entre des filets. Le tri est un menu du formulaire des filtres : il
- * recharge la grille sur place comme un filtre (assets/js/facettes.js). Au téléphone, la barre au-dessus des livres
- * garde le nombre, le tri et la vue (19-facettes.css).
+ * La rangée au-dessus des filtres et des livres, à l'ordinateur (canevas « La librairie sur le système », planche
+ * « La répartition · 1 », retenue le 30 nov. 2026) : entre deux filets, « Masquer les filtres » (ou « Afficher les
+ * filtres », toujours à la même place), le nombre de livres, puis le tri et la vue. Le tri appartient au formulaire
+ * des filtres (attribut form) : il recharge la grille sur place comme un filtre (assets/js/facettes.js). Au téléphone,
+ * la barre au-dessus des livres garde le nombre, le tri et la vue, et les filtres s'ouvrent en panneau.
  *
- * @param array $etat   er_facettes_etat().
- * @param int   $actifs Le nombre de filtres posés.
+ * @param array $etat er_facettes_etat().
  */
-function er_facettes_haut( $etat, $actifs ) {
+function er_facettes_barre( $etat ) {
+	$actifs = $etat['sel']['sans_date'] ? 0 : 1;
+	foreach ( array_keys( er_facettes_definitions() ) as $f ) {
+		$actifs += count( $etat['sel'][ $f ] );
+	}
 	$n     = count( $etat['resultats'] );
 	$total = count( $etat['livres'] );
 	if ( $actifs && $n !== $total ) {
@@ -830,11 +833,18 @@ function er_facettes_haut( $etat, $actifs ) {
 		$options .= '<option value="' . esc_attr( $cle ) . '"' . selected( $cle, $tri, false ) . '>' . esc_html( $libelle ) . '</option>';
 	}
 
-	return '<div class="er-facettes__haut">'
-		. '<p class="er-facettes__compte">' . esc_html( $compte ) . '</p>'
-		. '<div class="er-facettes__rang"><label for="er-facettes-tri">' . esc_html__( 'Trier', 'er-librairie' ) . '</label>'
-		. '<select name="orderby" id="er-facettes-tri" class="er-facettes__tri" data-defaut="' . esc_attr( $defaut ) . '">' . $options . '</select></div>'
-		. ( function_exists( 'er_rayonnage_bascule' ) ? '<div class="er-facettes__rang"><span class="er-facettes__libelle" aria-hidden="true">' . esc_html__( 'Voir', 'er-librairie' ) . '</span>' . er_rayonnage_bascule() . '</div>' : '' )
+	return '<div class="er-barre" data-er-barre>'
+		. '<button type="button" class="er-barre__bascule" aria-controls="er-facettes-panneau" aria-expanded="true">'
+		. '<svg width="16" height="12" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path d="M1 3h14M1 9h14"/><circle cx="5" cy="3" r="1.8" style="fill: var(--wp--preset--color--base)"/><circle cx="11" cy="9" r="1.8" style="fill: var(--wp--preset--color--base)"/></svg>'
+		. '<span class="er-barre__masquer">' . esc_html__( 'Masquer les filtres', 'er-librairie' ) . '</span>'
+		. '<span class="er-barre__afficher">' . esc_html__( 'Afficher les filtres', 'er-librairie' ) . '</span>'
+		. ( $actifs ? '<span class="er-barre__nb">' . esc_html( number_format_i18n( $actifs ) ) . '</span>' : '' )
+		. '<span class="er-barre__fleche" aria-hidden="true"></span></button>'
+		. '<span class="er-barre__sep" aria-hidden="true"></span>'
+		. '<p class="er-barre__compte">' . esc_html( $compte ) . '</p>'
+		. '<label class="er-barre__trier" for="er-facettes-tri">' . esc_html__( 'Trier', 'er-librairie' ) . '</label>'
+		. '<select name="orderby" id="er-facettes-tri" class="er-barre__tri" form="er-facettes-panneau" data-defaut="' . esc_attr( $defaut ) . '">' . $options . '</select>'
+		. ( function_exists( 'er_rayonnage_bascule' ) ? '<span class="er-barre__sep" aria-hidden="true"></span>' . er_rayonnage_bascule() : '' )
 		. '</div>';
 }
 
@@ -896,7 +906,11 @@ add_action(
 					if ( ! $etat || count( $etat['livres'] ) < 6 ) {
 						return '';
 					}
-					return 'puces' === ( $attributs['partie'] ?? '' ) ? er_facettes_puces( $etat ) : er_facettes_colonne( $etat );
+					$partie = $attributs['partie'] ?? '';
+					if ( 'barre' === $partie ) {
+						return er_facettes_barre( $etat );
+					}
+					return 'puces' === $partie ? er_facettes_puces( $etat ) : er_facettes_colonne( $etat );
 				},
 			)
 		);

@@ -97,8 +97,17 @@ add_action(
 				'in_footer' => true,
 			)
 		);
-		// « Filtrer par » : la colonne de filtres des pages de la librairie (er-librairie/inc/facettes.php).
+		// « Filtrer par » : la colonne de filtres des pages de la librairie (er-librairie/inc/facettes.php). Les filtres
+		// masqués (« Masquer les filtres ») le restent d'une visite à l'autre : la classe se pose dans l'en-tête, avant
+		// que la page s'affiche, pour que la colonne ne paraisse pas une fraction de seconde.
 		if ( function_exists( 'er_facettes_page' ) && er_facettes_page() ) {
+			add_action(
+				'wp_head',
+				function () {
+					wp_print_inline_script_tag( 'try{if(localStorage.getItem("er-filtres")==="masques"){document.documentElement.classList.add("er-filtres-masques")}}catch(e){}' );
+				},
+				2
+			);
 			wp_enqueue_script(
 				'editeurs-reunis-facettes',
 				get_theme_file_uri( 'assets/js/facettes.js' ),

@@ -106,6 +106,8 @@ if ( $er_bande ) :
 
 	<!-- wp:group {"align":"wide","className":"er-rayonnage","layout":{"type":"default"}} -->
 	<div class="wp-block-group alignwide er-rayonnage">
+	<!-- wp:er/facettes {"partie":"barre"} /-->
+
 	<!-- wp:er/facettes /-->
 
 	<!-- wp:group {"className":"er-rayonnage__livres","layout":{"type":"default"}} -->
