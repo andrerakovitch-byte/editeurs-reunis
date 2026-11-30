@@ -92,9 +92,13 @@
 .er-fiche-c .er-fiche-tete .er-fiche-auteur a { color: inherit; }
 .er-fiche-c .er-fiche-prix { margin: 28px 0 0 !important; font-size: 1.625rem; font-weight: 500; text-align: center; }
 .er-fiche-c .er-fiche-prix .wc-block-components-product-price { display: block; font-size: inherit; text-align: center; }
+.er-fiche-c .er-fiche-prix * { font-weight: inherit; }
 .er-fiche-c .er-fiche-stock { margin: 8px 0 0 !important; text-align: center !important; }
 .er-fiche-c .er-fiche-panier { margin: 16px 0 0 !important; }
 .er-fiche-c .er-fiche-panier form.cart { justify-content: center; }
+/* Sans le champ de quantité : on la règle dans le panier (André, 1er déc. 2026). Le champ reste dans le formulaire,
+   caché, et envoie 1. */
+.er-fiche-c .er-fiche-panier .quantity { display: none; }
 
 /* Le triptyque, après un filet de marge à marge. */
 .er-fiche-c > .er-fiche-triptyque {
