@@ -212,6 +212,9 @@
 		// Le tri de la rangée du haut appartient au formulaire par son attribut form.
 		var form = e.target.form && e.target.form.classList.contains( 'er-facettes__panneau' ) ? e.target.form : e.target.closest( '.er-facettes__panneau' );
 		// Une case, ou le tri : la grille se recharge sur place.
+		if ( 'orderby' === e.target.name ) {
+			ajusterTri();
+		}
 		if ( form && ( 'checkbox' === e.target.type || 'orderby' === e.target.name ) ) {
 			charger( adresse( form ), true );
 		}
@@ -243,8 +246,39 @@
 		document.querySelectorAll( '.er-barre__bascule' ).forEach( function ( b ) {
 			b.setAttribute( 'aria-expanded', masques ? 'false' : 'true' );
 		} );
+		ajusterTri();
+	}
+
+	// Le menu du tri à la largeur du tri choisi, la flèche juste après (sans field-sizing, un menu prend la largeur
+	// de sa plus longue option).
+	function ajusterTri() {
+		if ( window.CSS && CSS.supports && CSS.supports( 'field-sizing', 'content' ) ) {
+			return;
+		}
+		document.querySelectorAll( '.er-barre__tri' ).forEach( function ( s ) {
+			var o = s.options[ s.selectedIndex ];
+			if ( ! o ) {
+				return;
+			}
+			var cs = window.getComputedStyle( s );
+			var m = document.createElement( 'span' );
+			m.style.position = 'absolute';
+			m.style.visibility = 'hidden';
+			m.style.whiteSpace = 'pre';
+			m.style.fontFamily = cs.fontFamily;
+			m.style.fontSize = cs.fontSize;
+			m.style.fontWeight = cs.fontWeight;
+			m.style.letterSpacing = cs.letterSpacing;
+			m.textContent = o.text;
+			document.body.appendChild( m );
+			s.style.width = Math.ceil( m.getBoundingClientRect().width + parseFloat( cs.paddingRight || 0 ) + 2 ) + 'px';
+			m.remove();
+		} );
 	}
 	suivreBascule();
+	if ( document.fonts && document.fonts.ready ) {
+		document.fonts.ready.then( ajusterTri );
+	}
 
 	document.addEventListener( 'click', function ( e ) {
 		var bascule = e.target.closest( '.er-barre__bascule' );

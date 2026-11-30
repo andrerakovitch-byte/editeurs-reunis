@@ -842,8 +842,8 @@ function er_facettes_barre( $etat ) {
 		. '<span class="er-barre__fleche" aria-hidden="true"></span></button>'
 		. '<span class="er-barre__sep" aria-hidden="true"></span>'
 		. '<p class="er-barre__compte">' . esc_html( $compte ) . '</p>'
-		. '<label class="er-barre__trier" for="er-facettes-tri">' . esc_html__( 'Trier', 'er-librairie' ) . '</label>'
-		. '<select name="orderby" id="er-facettes-tri" class="er-barre__tri" form="er-facettes-panneau" data-defaut="' . esc_attr( $defaut ) . '">' . $options . '</select>'
+		. '<span class="er-barre__trier-groupe"><label class="er-barre__trier" for="er-facettes-tri">' . esc_html__( 'Trier', 'er-librairie' ) . '</label>'
+		. '<select name="orderby" id="er-facettes-tri" class="er-barre__tri" form="er-facettes-panneau" data-defaut="' . esc_attr( $defaut ) . '">' . $options . '</select></span>'
 		. ( function_exists( 'er_rayonnage_bascule' ) ? '<span class="er-barre__sep" aria-hidden="true"></span>' . er_rayonnage_bascule() : '' )
 		. '</div>';
 }

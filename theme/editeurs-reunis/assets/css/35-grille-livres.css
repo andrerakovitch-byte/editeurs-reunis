@@ -54,14 +54,23 @@
 	}
 	.er-barre__sep { width: 1px; height: 16px; margin: 0 8px; background: var(--wp--preset--color--filet); }
 	.er-barre__compte { flex: 1; margin: 0; color: var(--wp--preset--color--discret); font-variant-numeric: tabular-nums; }
-	.er-barre__trier { color: var(--wp--preset--color--discret); cursor: pointer; }
+	/* « Trier » et le menu sur la même ligne de base ; le menu à la largeur du tri choisi (field-sizing, et le script
+	   pour les navigateurs qui ne le connaissent pas). */
+	.er-barre__trier-groupe { display: inline-flex; align-items: baseline; gap: 8px; }
+	.er-barre__trier { margin: 0; padding: 0; line-height: 1.4; color: var(--wp--preset--color--discret); cursor: pointer; }
 	.er-barre__tri {
 		-webkit-appearance: none;
 		appearance: none;
 		margin: 0;
+		width: auto;
+		min-width: 0;
+		height: auto;
+		min-height: 0;
+		field-sizing: content;
 		padding: 0 16px 0 0;
 		border: 0;
 		border-radius: 0;
+		line-height: 1.4;
 		background: transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 6'%3E%3Cpath d='M0 0h8L4 6z' fill='%231C1C1C'/%3E%3C/svg%3E") right center / 8px 6px no-repeat;
 		font: inherit;
 		font-weight: 500;
@@ -87,31 +96,31 @@
 	html.er-filtres-masques .er-barre__fleche::before { content: "→"; }
 	html.er-filtres-masques .er-rayonnage:has(> .er-barre) > .er-facettes { display: none; }
 	html.er-filtres-masques .er-rayonnage:has(> .er-barre) > .er-rayonnage__livres { grid-column: 1 / -1; }
-	html.er-filtres-masques .er-rayonnage:has(> .er-barre) .er-livres { grid-template-columns: repeat(6, minmax(0, 1fr)) !important; }
+	html.er-filtres-masques .er-rayonnage:has(> .er-barre) .er-livres:not(.er-livres--liste) { grid-template-columns: repeat(6, minmax(0, 1fr)) !important; }
 }
 @media (min-width: 782px) and (max-width: 1099px) {
-	html.er-filtres-masques .er-rayonnage:has(> .er-barre) .er-livres { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; }
+	html.er-filtres-masques .er-rayonnage:has(> .er-barre) .er-livres:not(.er-livres--liste) { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; }
 }
 
 /* Deux cadres par colonne du triptyque : quatre à côté des filtres, six sur toute la largeur ; 12 px entre deux,
    40 px entre deux rangées (la phrase descend sous le livre). */
-.er-rayonnage .er-livres,
-.er-auteur-role .er-livres { grid-template-columns: repeat(6, minmax(0, 1fr)) !important; gap: 40px 12px !important; }
-.er-rayonnage:has(> .er-facettes) .er-livres { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; }
+.er-rayonnage .er-livres:not(.er-livres--liste),
+.er-auteur-role .er-livres:not(.er-livres--liste) { grid-template-columns: repeat(6, minmax(0, 1fr)) !important; gap: 40px 12px !important; }
+.er-rayonnage:has(> .er-facettes) .er-livres:not(.er-livres--liste) { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; }
 @media (max-width: 1099px) {
-	.er-rayonnage .er-livres,
-	.er-auteur-role .er-livres { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; }
-	.er-rayonnage:has(> .er-facettes) .er-livres { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+	.er-rayonnage .er-livres:not(.er-livres--liste),
+	.er-auteur-role .er-livres:not(.er-livres--liste) { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; }
+	.er-rayonnage:has(> .er-facettes) .er-livres:not(.er-livres--liste) { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
 }
 @media (max-width: 781px) {
-	.er-rayonnage .er-livres,
-	.er-rayonnage:has(> .er-facettes) .er-livres,
-	.er-auteur-role .er-livres { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+	.er-rayonnage .er-livres:not(.er-livres--liste),
+	.er-rayonnage:has(> .er-facettes) .er-livres:not(.er-livres--liste),
+	.er-auteur-role .er-livres:not(.er-livres--liste) { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
 }
 @media (max-width: 600px) {
-	.er-rayonnage .er-livres,
-	.er-rayonnage:has(> .er-facettes) .er-livres,
-	.er-auteur-role .er-livres { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 32px 12px !important; }
+	.er-rayonnage .er-livres:not(.er-livres--liste),
+	.er-rayonnage:has(> .er-facettes) .er-livres:not(.er-livres--liste),
+	.er-auteur-role .er-livres:not(.er-livres--liste) { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 32px 12px !important; }
 }
 
 /* La carte, en couvertures : le cadre beige, la couverture entière au centre, avec son ombre. */
@@ -169,6 +178,8 @@
 /* La liste (A3) : une ligne par livre, entre deux filets ; la petite couverture, le titre et l'auteur, la phrase au
    milieu, le prix, la flèche. */
 .er-livres--liste { border-top: var(--er-filet) !important; }
+/* Les cases du fil n'ont pas leur place dans la liste. */
+.er-livres--liste > .er-module { display: none !important; }
 .er-livres--liste > .er-liste-tete { display: none !important; }
 .er-livres--liste .er-carte__couv { display: flex; align-items: center; justify-content: center; width: 64px; height: 84px !important; background: #F3F2EE; }
 .er-livres--liste .er-carte__couv img { max-height: 78%; max-width: 72%; }
