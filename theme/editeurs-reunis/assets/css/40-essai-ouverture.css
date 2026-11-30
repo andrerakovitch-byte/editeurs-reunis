@@ -1,0 +1,132 @@
+/* --------------------------------------------------------------------------
+   L'essai de l'ouverture de la page d'un livre (inc/essai-ouverture.php, 1er déc. 2026) : quatre façons de faire
+   monter le titre, le prix et le bouton, que la version C laissait sous le bas de l'écran. Tout est sous
+   html[data-er-ouverture], posé par le sélecteur en bas à gauche : rien ne change pour les autres visiteurs.
+   -------------------------------------------------------------------------- */
+
+/* A : la couverture à la hauteur de l'écran. Elle prend ce qui reste une fois gardés l'en-tête (175 px) et la place
+   du titre, de l'auteur et du prix (305 px) : 510 px au plus, 260 au moins. */
+html[data-er-ouverture="a"] .er-fiche-c > .er-fiche-bande { padding-top: 40px; padding-bottom: 40px; }
+html[data-er-ouverture="a"] .er-fiche-c .er-fiche-bande .woocommerce-product-gallery .woocommerce-product-gallery__image img { max-height: clamp(260px, calc(100svh - 480px), 510px); }
+html[data-er-ouverture="a"] .er-fiche-bande .er-fiche-typo .er-couverture-typo { width: clamp(173px, calc((100svh - 480px) * 0.667), 340px); }
+html[data-er-ouverture="a"] .er-fiche-c > .er-fiche-tete { padding-top: 44px; }
+html[data-er-ouverture="a"] .er-fiche-c .er-fiche-titre { font-size: clamp(2.875rem, 6.6vw, 6rem); }
+html[data-er-ouverture="a"] .er-fiche-c .er-fiche-tete .er-fiche-auteur { margin-top: 14px !important; }
+html[data-er-ouverture="a"] .er-fiche-c .er-fiche-prix { margin-top: 22px !important; }
+
+/* B : tout sur la bande. La couverture dans la colonne du milieu, la tête dans la troisième, en bas, sur le beige. */
+@media (min-width: 782px) {
+	html[data-er-ouverture="b"] .er-fiche-c { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 12px; }
+	html[data-er-ouverture="b"] .er-fiche-c > * { grid-column: 1 / -1; }
+	html[data-er-ouverture="b"] .er-fiche-c > .er-fiche-ariane { grid-row: 1; }
+	html[data-er-ouverture="b"] .er-fiche-c > .er-fiche-bande {
+		grid-row: 2;
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		column-gap: 12px;
+		align-items: center;
+		padding-top: 56px;
+		padding-bottom: 56px;
+	}
+	html[data-er-ouverture="b"] .er-fiche-c > .er-fiche-bande > * { grid-column: 2; }
+	html[data-er-ouverture="b"] .er-fiche-c > .er-fiche-tete {
+		grid-row: 2;
+		grid-column: 3;
+		align-self: end;
+		z-index: 1;
+		padding: 0 var(--wp--style--root--padding-right) 56px 28px;
+		text-align: left;
+	}
+	html[data-er-ouverture="b"] .er-fiche-c .er-fiche-tete .er-mentions { justify-content: flex-start; }
+	html[data-er-ouverture="b"] .er-fiche-c .er-fiche-titre { max-width: none; margin: 0 !important; font-size: clamp(2.5rem, 4.4vw, 4rem); text-align: left; }
+	html[data-er-ouverture="b"] .er-fiche-c .er-fiche-tete .er-fiche-auteur { margin-top: 16px !important; }
+	html[data-er-ouverture="b"] .er-fiche-c .er-fiche-prix,
+	html[data-er-ouverture="b"] .er-fiche-c .er-fiche-prix .wc-block-components-product-price,
+	html[data-er-ouverture="b"] .er-fiche-c .er-fiche-stock { margin-top: 24px !important; text-align: left !important; }
+	html[data-er-ouverture="b"] .er-fiche-c .er-fiche-prix .wc-block-components-product-price { margin-top: 0 !important; }
+	html[data-er-ouverture="b"] .er-fiche-c .er-fiche-panier form.cart { justify-content: flex-start; }
+	html[data-er-ouverture="b"] .er-fiche-c > .er-fiche-triptyque { margin-top: 0 !important; border-top: 0; }
+}
+
+/* C : le titre d'abord, un peu plus petit ; le prix et le bouton sur une ligne ; puis la bande et la couverture. */
+html[data-er-ouverture="c"] .er-fiche-c { display: flex; flex-direction: column; }
+html[data-er-ouverture="c"] .er-fiche-c > * { order: 3; }
+html[data-er-ouverture="c"] .er-fiche-c > .er-fiche-ariane { order: 0; }
+html[data-er-ouverture="c"] .er-fiche-c > .er-fiche-tete {
+	order: 1;
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	align-items: center;
+	column-gap: 20px;
+	padding-top: 40px;
+	padding-bottom: 48px;
+}
+html[data-er-ouverture="c"] .er-fiche-c > .er-fiche-tete > * { flex: 0 0 100%; }
+html[data-er-ouverture="c"] .er-fiche-c > .er-fiche-tete > :is(.er-fiche-prix, .er-fiche-panier) { order: 5; flex: none; margin-top: 24px !important; }
+html[data-er-ouverture="c"] .er-fiche-c > .er-fiche-tete > .er-fiche-panier { order: 6; }
+html[data-er-ouverture="c"] .er-fiche-c > .er-fiche-tete > .er-fiche-stock { order: 9; }
+html[data-er-ouverture="c"] .er-fiche-c > .er-fiche-bande { order: 2; margin-top: 0 !important; }
+html[data-er-ouverture="c"] .er-fiche-c .er-fiche-titre { font-size: clamp(2.875rem, 5.8vw, 5.25rem); }
+html[data-er-ouverture="c"] .er-fiche-c .er-fiche-tete .er-fiche-auteur { margin-top: 14px !important; }
+
+/* D : le bandeau d'achat, en bas de l'écran, tant que le vrai bouton n'y est pas. */
+.er-fiche-bandeau { display: none; }
+html[data-er-ouverture="d"] .er-fiche-bandeau {
+	position: fixed;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	z-index: 90;
+	display: flex;
+	align-items: center;
+	gap: 18px;
+	box-sizing: border-box;
+	min-height: 76px;
+	padding: 12px var(--wp--style--root--padding-right) 12px var(--wp--style--root--padding-left);
+	background: rgba(254, 252, 248, 0.97);
+	border-top: 1px solid var(--wp--preset--color--filet);
+	box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.06);
+	transform: translateY(100%);
+	visibility: hidden;
+	transition: transform 280ms cubic-bezier(0.2, 0.7, 0.2, 1), visibility 0s linear 280ms;
+}
+html[data-er-ouverture="d"] .er-fiche-bandeau.est-vu { transform: none; visibility: visible; transition: transform 280ms cubic-bezier(0.2, 0.7, 0.2, 1); }
+.er-fiche-bandeau__couv { flex: none; display: block; width: 36px; }
+.er-fiche-bandeau__couv img { display: block; width: 100%; height: auto; box-shadow: var(--er-ombre-livre); }
+.er-fiche-bandeau__couv .er-couverture-typo { width: 36px; }
+.er-fiche-bandeau__mots { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+.er-fiche-bandeau__titre {
+	overflow: hidden;
+	font-family: "EB Garamond", Garamond, "Times New Roman", serif;
+	-webkit-font-smoothing: auto;
+	-moz-osx-font-smoothing: auto;
+	font-size: 1.5rem;
+	font-style: italic;
+	line-height: 1;
+	white-space: nowrap;
+	text-overflow: ellipsis;
+}
+.er-fiche-bandeau__auteur { overflow: hidden; font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; white-space: nowrap; text-overflow: ellipsis; color: var(--wp--preset--color--encre-2); }
+.er-fiche-bandeau__achat { flex: none; display: flex; align-items: center; gap: 18px; }
+.er-fiche-bandeau__achat .er-reco-prix { font-size: 1.25rem; font-weight: 500; }
+.er-fiche-bandeau__achat .er-carte__ajouter {
+	width: auto;
+	height: auto;
+	padding: 0.9em 2em;
+	border-radius: 999px;
+	background: var(--wp--preset--color--contrast);
+	color: var(--wp--preset--color--base);
+	font-size: 0.875rem;
+	font-weight: 600;
+	text-decoration: none;
+}
+.er-fiche-bandeau__achat .er-carte__ajouter::before { content: none; }
+@media (max-width: 781px) {
+	html[data-er-ouverture="d"] .er-fiche-bandeau { gap: 12px; min-height: 64px; }
+	.er-fiche-bandeau__auteur { display: none; }
+	.er-fiche-bandeau__titre { font-size: 1.1875rem; }
+	.er-fiche-bandeau__achat { gap: 10px; }
+	.er-fiche-bandeau__achat .er-reco-prix { font-size: 1rem; }
+	.er-fiche-bandeau__achat .er-carte__ajouter { padding: 0.8em 1.2em; font-size: 0.8125rem; }
+}
