@@ -1,0 +1,88 @@
+/* --------------------------------------------------------------------------
+   La couverture en plein écran, sur la page d'un livre (inc/couverture-plein-ecran.php, retenue le 1er déc. 2026).
+   Tout l'écran sur le beige ; la couverture et la 4e côte à côte, à la même taille ; celle qu'on regarde est pleine,
+   l'autre pâlit. Au téléphone, elles glissent l'une après l'autre.
+   -------------------------------------------------------------------------- */
+
+/* Sur la bande : la couverture s'agrandit au clic, plus au survol. */
+.er-fiche-bande.a-plein-ecran .woocommerce-product-gallery__image { cursor: zoom-in; }
+.er-fiche-bande.a-plein-ecran .zoomImg { display: none !important; }
+
+.er-plein {
+	position: fixed;
+	inset: 0;
+	box-sizing: border-box;
+	width: 100vw;
+	height: 100svh;
+	max-width: none;
+	max-height: none;
+	margin: 0;
+	/* Beaucoup d'air en haut et en bas, à l'ordinateur : les livres respirent (André, 1er déc. 2026). */
+	padding: max(120px, 15vh) 128px max(150px, 17vh);
+	border: 0;
+	background: #F3F2EE;
+	color: var(--wp--preset--color--contrast);
+}
+.er-plein[open] { display: flex; align-items: center; justify-content: center; }
+.er-plein::backdrop { background: #F3F2EE; }
+html:has(.er-plein[open]) { overflow: hidden; }
+
+/* Les deux faces à la même hauteur : celle de l'écran, moins les marges. */
+.er-plein__scene { display: flex; align-items: center; justify-content: center; gap: 72px; width: 100%; height: 100%; min-width: 0; }
+.er-plein__face {
+	display: block;
+	height: 100%;
+	width: auto;
+	max-width: calc((100% - 72px) / 2);
+	object-fit: contain;
+	box-shadow: var(--er-ombre-livre);
+	opacity: 0.45;
+	cursor: pointer;
+	transition: opacity 300ms ease;
+}
+.er-plein:not(.a-deux-faces) .er-plein__face { max-width: 100%; }
+.er-plein__face.est-active { opacity: 1; cursor: default; }
+.er-plein__fermer,
+.er-plein__fleche,
+.er-plein__mot { margin: 0; padding: 0; border: 0; background: none; font: inherit; color: inherit; cursor: pointer; }
+.er-plein__fermer { position: absolute; top: 34px; right: 40px; font-family: Montserrat, system-ui, sans-serif; font-size: 0.8125rem; font-weight: 600; }
+.er-plein__fermer:hover { text-decoration: underline; text-underline-offset: 0.2em; }
+.er-plein__fleche { position: absolute; top: 50%; padding: 8px; font-size: 1.75rem; line-height: 1; transform: translateY(-50%); }
+.er-plein__fleche:disabled { opacity: 0.25; cursor: default; }
+.er-plein__prec { left: 40px; }
+.er-plein__suiv { right: 40px; }
+.er-plein__mots { position: absolute; left: 0; right: 0; bottom: max(56px, 7vh); display: flex; justify-content: center; gap: 24px; }
+.er-plein__mot {
+	padding-bottom: 4px;
+	border-bottom: 1px solid transparent;
+	font-family: Montserrat, system-ui, sans-serif;
+	font-size: 0.6875rem;
+	font-weight: 600;
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
+	color: var(--wp--preset--color--discret);
+}
+.er-plein__mot.est-actif { border-bottom-color: var(--wp--preset--color--contrast); color: var(--wp--preset--color--contrast); }
+
+/* Au téléphone : les faces glissent, une à l'écran, la suivante dépasse un peu. */
+@media (max-width: 781px) {
+	.er-plein { padding: 64px 0 84px; }
+	.er-plein__mots { bottom: 30px; }
+	.er-plein__scene {
+		justify-content: flex-start;
+		gap: 16px;
+		padding-inline: 11vw;
+		overflow-x: auto;
+		scroll-snap-type: x mandatory;
+		scrollbar-width: none;
+	}
+	.er-plein__scene::-webkit-scrollbar { display: none; }
+	.er-plein__face { flex: none; width: 78vw; height: auto; max-width: none; max-height: 100%; scroll-snap-align: center; }
+	.er-plein:not(.a-deux-faces) .er-plein__scene { justify-content: center; }
+	.er-plein__fleche { display: none; }
+	.er-plein__fermer { top: 20px; right: 20px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.er-plein__face { transition: none; }
+}
