@@ -934,3 +934,22 @@ add_action(
 	1
 );
 
+
+/*
+ * Le titre d'une page de texte (templates/page-texte.html) en Garamond de 200 px : un titre long y prendrait trois
+ * lignes et sortirait de la tête de 446 px. Au-delà de 14 signes (« YMCA-Press » en a 10, « Un siècle d'histoire »
+ * 20), il porte la classe er-tete-texte-long, plus petite (36-titres-garamond.css).
+ */
+add_filter(
+	'render_block_core/post-title',
+	function ( $html, $bloc ) {
+		$classe = isset( $bloc['attrs']['className'] ) ? (string) $bloc['attrs']['className'] : '';
+		if ( false === strpos( $classe, 'er-tete-texte-titre' ) ) {
+			return $html;
+		}
+		$titre = trim( wp_strip_all_tags( html_entity_decode( $html, ENT_QUOTES, 'UTF-8' ) ) );
+		return mb_strlen( $titre ) > 14 ? str_replace( 'er-tete-texte-titre', 'er-tete-texte-titre er-tete-texte-long', $html ) : $html;
+	},
+	10,
+	2
+);
