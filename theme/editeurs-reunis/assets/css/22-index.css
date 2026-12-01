@@ -68,14 +68,21 @@
 	border-radius: 50%;
 	background: var(--er-point);
 }
+/* Les titres en Garamond, l'auteur d'un livre ou la série d'un podcast en gris, après la virgule (G1 aux couleurs de
+   G3, retenu par André le 1er déc. 2026) : 40 px à 1 440, 28 au téléphone. */
 .er-index-titre {
 	margin: 0;
-	font-size: clamp(1.5rem, 2.25vw, 2rem);
-	font-weight: 500;
+	font-family: "EB Garamond", Garamond, "Times New Roman", serif;
+	font-size: clamp(1.875rem, 2.78vw, 2.5rem);
+	font-weight: 400;
 	line-height: 1.1;
-	letter-spacing: -0.02em;
+	letter-spacing: -0.012em;
 	text-wrap: pretty;
+	-webkit-font-smoothing: auto;
+	-moz-osx-font-smoothing: auto;
+	font-feature-settings: "liga", "onum";
 }
+.er-index-qui { color: #8C8C87; transition: color 0.25s ease; }
 .er-index-titre a { color: inherit; text-decoration: none; }
 .er-index-titre a::after { content: ""; position: absolute; inset: 0; } /* Toute la ligne mène au contenu. */
 .er-index-titre a:focus-visible { outline: none; }
@@ -85,6 +92,7 @@
 /* La ligne en cours en noir, les autres en gris (seulement quand le script mène la colonne de droite). */
 .er-index.est-pilote .er-index-titre { color: #85857F; transition: color 0.25s ease; }
 .er-index.est-pilote .er-index-ligne.est-actif .er-index-titre { color: var(--wp--preset--color--contrast); }
+.er-index.est-pilote .er-index-ligne:not(.est-actif) .er-index-qui { color: #B8B6B0; }
 
 .er-index-vignette { display: none; }
 
@@ -254,7 +262,7 @@
 		padding: 1rem 0 1.125rem;
 	}
 	.er-index-quand { grid-column: 1 / -1; margin-bottom: 0.5rem; font-size: 0.8125rem; }
-	.er-index-titre { font-size: 1.3125rem; line-height: 1.15; }
+	.er-index-titre { font-size: 1.75rem; line-height: 1.1; }
 	.er-index-vignette { display: block; width: 3.5rem; }
 	.er-index-vignette img,
 	.er-index-vignette .er-couverture-typo { display: block; width: 100%; height: auto; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12), 0 6px 14px rgba(0, 0, 0, 0.1); }
@@ -269,6 +277,7 @@
 	.er-index-vue img,
 	.er-index-vue .er-couverture-typo,
 	.er-index.est-pilote .er-index-titre,
+	.er-index-qui,
 	.er-index-liens a,
 	.er-index-fil { transition: none !important; }
 }

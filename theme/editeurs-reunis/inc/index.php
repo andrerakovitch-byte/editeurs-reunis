@@ -109,7 +109,7 @@ function er_index_livre( $produit, $quand ) {
 			'maison'      => $ymca ? 'ymca' : 'librairie',
 			'quand'       => $quand,
 			'ts'          => (int) get_post_time( 'U', true, $id ),
-			'titre'       => '<em' . $ru . '>' . esc_html( $titre ) . '</em>' . ( $auteurs ? ', ' . esc_html( implode( ', ', $auteurs ) ) : '' ),
+			'titre'       => '<em' . $ru . '>' . esc_html( $titre ) . '</em>' . ( $auteurs ? '<span class="er-index-qui">, ' . esc_html( implode( ', ', $auteurs ) ) . '</span>' : '' ),
 			'lien'        => get_permalink( $id ),
 			'image'       => $typo ? 0 : $image,
 			'vue'         => $typo || ! $image ? 'typo' : 'livre',
@@ -196,6 +196,31 @@ function er_index_rencontre( $p, $a_venir ) {
 }
 
 /**
+ * Le titre d'une vidéo ou d'un podcast, en deux tons : s'il finit par le nom de sa série (« Épisode 1 : Le récit de
+ * l'arrestation, L'Archipel du Goulag »), la série passe en gris, comme l'auteur d'un livre (G1 aux couleurs de G3,
+ * retenu par André le 1er déc. 2026).
+ *
+ * @param string $titre Le titre, typographié.
+ * @param string $serie Le nom de sa série, ou ''.
+ */
+function er_index_titre_media( $titre, $serie ) {
+	$lang = preg_match( '/\p{Cyrillic}/u', $titre ) ? ' lang="ru"' : '';
+	$net  = function ( $t ) {
+		$t = html_entity_decode( (string) $t, ENT_QUOTES, 'UTF-8' );
+		return mb_strtolower( trim( str_replace( array( '’', '‘' ), "'", $t ) ) );
+	};
+	if ( '' !== $serie ) {
+		foreach ( array( ', ', ' – ', ' — ' ) as $sep ) {
+			$i = mb_strrpos( $titre, $sep );
+			if ( false !== $i && $net( mb_substr( $titre, $i + mb_strlen( $sep ) ) ) === $net( $serie ) ) {
+				return '<span' . $lang . '>' . esc_html( mb_substr( $titre, 0, $i ) ) . '<span class="er-index-qui">' . esc_html( mb_substr( $titre, $i ) ) . '</span></span>';
+			}
+		}
+	}
+	return '<span' . $lang . '>' . esc_html( $titre ) . '</span>';
+}
+
+/**
  * Une vidéo ou un podcast du centre : sa série et sa durée, « Regarder » ou « Écouter ».
  *
  * @param WP_Post $p     Le contenu.
@@ -221,7 +246,7 @@ function er_index_media( $p, $quand = '' ) {
 		array(
 			'quand'       => '' !== $quand ? $quand : er_index_jour( $ts ),
 			'ts'          => $ts,
-			'titre'       => '<span' . ( preg_match( '/\p{Cyrillic}/u', $titre ) ? ' lang="ru"' : '' ) . '>' . esc_html( $titre ) . '</span>',
+			'titre'       => er_index_titre_media( $titre, $series && ! is_wp_error( $series ) ? (string) $series[0] : '' ),
 			'lien'        => get_permalink( $id ),
 			'image'       => $image,
 			'vue'         => er_index_vue( $image ),
