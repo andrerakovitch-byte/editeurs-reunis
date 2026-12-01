@@ -109,7 +109,7 @@ function er_index_livre( $produit, $quand ) {
 			'maison'      => $ymca ? 'ymca' : 'librairie',
 			'quand'       => $quand,
 			'ts'          => (int) get_post_time( 'U', true, $id ),
-			'titre'       => '<em' . $ru . '>' . esc_html( $titre ) . '</em>' . ( $auteurs ? '<span class="er-index-qui">, ' . esc_html( implode( ', ', $auteurs ) ) . '</span>' : '' ),
+			'titre'       => '<em' . $ru . '>' . esc_html( $titre ) . '</em>' . ( $auteurs ? ' <span class="er-index-qui">' . esc_html( implode( ', ', $auteurs ) ) . '</span>' : '' ),
 			'lien'        => get_permalink( $id ),
 			'image'       => $typo ? 0 : $image,
 			'vue'         => $typo || ! $image ? 'typo' : 'livre',
@@ -196,20 +196,21 @@ function er_index_rencontre( $p, $a_venir ) {
 }
 
 /**
- * Le titre d'une vidéo ou d'un podcast, en deux tons, comme un livre et son auteur (G1 aux couleurs de G3, retenu par
+ * Le titre d'une vidéo ou d'un podcast, comme un livre et son auteur (la taille de G1, le système de G2, retenus par
  * André le 1er déc. 2026) : ce qui suit la dernière virgule d'un épisode de podcast (« Épisode 1 : Le récit de
- * l'arrestation, L'Archipel du Goulag »), ou le nom de la série quand le titre finit par lui, passe en gris.
+ * l'arrestation, L'Archipel du Goulag »), ou le nom de la série quand le titre finit par lui, passe dessous, en
+ * capitales.
  *
  * @param string $titre Le titre, typographié.
  * @param string $serie Le nom de sa série, ou ''.
- * @param bool   $apres_virgule Un podcast : ce qui suit la dernière virgule passe en gris.
+ * @param bool   $apres_virgule Un podcast : ce qui suit la dernière virgule passe dessous.
  */
 function er_index_titre_media( $titre, $serie, $apres_virgule = false ) {
 	$lang = preg_match( '/\p{Cyrillic}/u', $titre ) ? ' lang="ru"' : '';
-	// Un épisode de podcast nomme le livre dont il parle après la dernière virgule : ce livre-là passe en gris.
+	// Un épisode de podcast nomme le livre dont il parle après la dernière virgule : ce livre-là passe dessous.
 	$i = $apres_virgule ? mb_strrpos( $titre, ', ' ) : false;
 	if ( false !== $i && $i > 0 ) {
-		return '<span' . $lang . '>' . esc_html( mb_substr( $titre, 0, $i ) ) . '<span class="er-index-qui">' . esc_html( mb_substr( $titre, $i ) ) . '</span></span>';
+		return '<span' . $lang . '>' . esc_html( mb_substr( $titre, 0, $i ) ) . '</span> <span class="er-index-qui">' . esc_html( mb_substr( $titre, $i + 2 ) ) . '</span>';
 	}
 	$net  = function ( $t ) {
 		$t = html_entity_decode( (string) $t, ENT_QUOTES, 'UTF-8' );
@@ -219,7 +220,7 @@ function er_index_titre_media( $titre, $serie, $apres_virgule = false ) {
 		foreach ( array( ', ', ' – ', ' — ' ) as $sep ) {
 			$i = mb_strrpos( $titre, $sep );
 			if ( false !== $i && $net( mb_substr( $titre, $i + mb_strlen( $sep ) ) ) === $net( $serie ) ) {
-				return '<span' . $lang . '>' . esc_html( mb_substr( $titre, 0, $i ) ) . '<span class="er-index-qui">' . esc_html( mb_substr( $titre, $i ) ) . '</span></span>';
+				return '<span' . $lang . '>' . esc_html( mb_substr( $titre, 0, $i ) ) . '</span> <span class="er-index-qui">' . esc_html( mb_substr( $titre, $i + mb_strlen( $sep ) ) ) . '</span>';
 			}
 		}
 	}
