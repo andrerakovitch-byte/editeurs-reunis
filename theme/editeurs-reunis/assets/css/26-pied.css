@@ -155,6 +155,8 @@
 .er-pd-liste li { margin: 0; }
 .er-pd-texte { margin: 20px 0 0; font-size: 1.0625rem; font-weight: 500; line-height: 1.35; }
 .er-pd-tete + .er-pd-texte { margin-top: 28px; }
+/* Sous la lettre, l'arborescence vient tout de suite, sans blanc ni filet (André, 1er déc. 2026). */
+.er-pd-lettre + .er-pd-plan { margin-top: 0; border-top: 0; }
 
 /* Tout en bas. */
 .er-pd-bas {
