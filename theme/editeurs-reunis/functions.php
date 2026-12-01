@@ -34,6 +34,7 @@ require get_template_directory() . '/inc/personne-b2.php';
 require get_template_directory() . '/inc/bandeau-achat.php';
 require get_template_directory() . '/inc/couverture-plein-ecran.php';
 require get_template_directory() . '/inc/photos-triptyque.php';
+require get_template_directory() . '/inc/article-c.php';
 require get_template_directory() . '/inc/mises-en-avant.php';
 require get_template_directory() . '/inc/apercu-livre.php';
 
@@ -957,7 +958,9 @@ add_filter(
 			return $html;
 		}
 		$titre = trim( wp_strip_all_tags( html_entity_decode( $html, ENT_QUOTES, 'UTF-8' ) ) );
-		return mb_strlen( $titre ) > 14 ? str_replace( 'er-tete-texte-titre', 'er-tete-texte-titre er-tete-texte-long', $html ) : $html;
+		// Au-delà de 80 signes (les titres du journal : « Ignat Soljénitsyne – Discours pour l'inauguration… »), plus petit encore.
+		$taille = mb_strlen( $titre ) > 80 ? 'er-tete-texte-long er-tete-texte-tres-long' : 'er-tete-texte-long';
+		return mb_strlen( $titre ) > 14 ? str_replace( 'er-tete-texte-titre', 'er-tete-texte-titre ' . $taille, $html ) : $html;
 	},
 	10,
 	2

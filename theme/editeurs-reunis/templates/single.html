@@ -1,20 +1,22 @@
 <!-- wp:template-part {"slug":"header","tagName":"header","className":"er-haut"} /-->
 
-<!-- wp:group {"tagName":"main","className":"er-article","style":{"spacing":{"padding":{"top":"var:preset|spacing|60","bottom":"var:preset|spacing|60"}}},"layout":{"type":"constrained"}} -->
-<main class="wp-block-group er-article" style="padding-top:var(--wp--preset--spacing--60);padding-bottom:var(--wp--preset--spacing--60)">
-	<!-- wp:editeurs-reunis/fil /-->
-	<!-- wp:post-title {"level":1,"className":"er-article-titre"} /-->
-	<!-- wp:er/signature /-->
-	<!-- wp:post-featured-image {"align":"wide"} /-->
-	<!-- wp:post-content {"layout":{"type":"constrained"}} /-->
-	<!-- wp:er/livres-lies /-->
+<!-- wp:group {"tagName":"main","className":"er-article er-ja","style":{"spacing":{"blockGap":"0"}},"layout":{"type":"default"}} -->
+<main class="wp-block-group er-article er-ja">
+	<!-- wp:group {"className":"er-tete-texte","layout":{"type":"default"}} -->
+	<div class="wp-block-group er-tete-texte">
+		<!-- wp:editeurs-reunis/fil {"bande":false} /-->
+		<!-- wp:post-title {"level":1,"className":"er-tete-texte-titre"} /-->
+	</div>
+	<!-- /wp:group -->
+	<!-- wp:editeurs-reunis/article-ouverture /-->
+	<!-- wp:editeurs-reunis/article-une /-->
+	<!-- wp:post-content {"className":"er-ja-texte","layout":{"type":"default"}} /-->
+	<!-- wp:editeurs-reunis/article-signature /-->
 	<!-- wp:er/expo-liee /-->
-	<!-- wp:er/etiquettes /-->
+	<!-- wp:er/livres-lies /-->
 	<!-- wp:er/proches /-->
-	<!-- wp:separator {"style":{"spacing":{"margin":{"top":"var:preset|spacing|50","bottom":"var:preset|spacing|40"}}}} -->
-	<hr class="wp-block-separator has-alpha-channel-opacity" style="margin-top:var(--wp--preset--spacing--50);margin-bottom:var(--wp--preset--spacing--40)"/>
-	<!-- /wp:separator -->
-	<!-- wp:pattern {"slug":"editeurs-reunis/article-navigation"} /-->
+	<!-- wp:editeurs-reunis/article-plus-loin /-->
+	<!-- wp:editeurs-reunis/article-voisins /-->
 </main>
 <!-- /wp:group -->
 

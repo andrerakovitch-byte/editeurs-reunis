@@ -410,7 +410,9 @@ function er_carte_contenu( $p ) {
 		$genre = __( 'Exposition', 'er-librairie' );
 		$date  = function_exists( 'er_expo_quand' ) ? er_expo_quand( $p->ID ) : '';
 	} else {
-		$genre = __( 'Journal', 'er-librairie' );
+		// Un article : son genre (Critique, Hommage…), sinon « Journal ».
+		$sorte = function_exists( 'er_journal_genre' ) ? er_journal_genre( $p->ID ) : null;
+		$genre = $sorte ? $sorte->name : __( 'Journal', 'er-librairie' );
 		$date  = get_the_date( __( 'j F Y', 'er-librairie' ), $p );
 	}
 	$image = get_the_post_thumbnail( $p, 'medium_large', array( 'alt' => '', 'loading' => 'lazy' ) );
