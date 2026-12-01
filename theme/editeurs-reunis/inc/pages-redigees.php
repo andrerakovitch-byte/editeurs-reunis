@@ -19,7 +19,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * La version des textes : on l'augmente pour récrire les pages qui n'ont pas été retouchées.
  */
-const ER_PAGES_REDIGEES_VERSION = 1;
+const ER_PAGES_REDIGEES_VERSION = 2;
 
 /**
  * Les pages rédigées : leur chemin, le pattern qui les écrit, leur gabarit.
@@ -52,6 +52,24 @@ function er_page_est_ebauche( $contenu ) {
 }
 
 /**
+ * La page française d'un chemin : avec Polylang, une traduction peut porter le même slug, et get_page_by_path() rend
+ * la première trouvée.
+ *
+ * @param string $chemin Le chemin de la page.
+ * @return WP_Post|null
+ */
+function er_page_redigee_francaise( $chemin ) {
+	$page = get_page_by_path( $chemin );
+	if ( $page && function_exists( 'pll_get_post' ) && function_exists( 'pll_default_language' ) ) {
+		$fr = (int) pll_get_post( $page->ID, pll_default_language() );
+		if ( $fr && $fr !== (int) $page->ID ) {
+			$page = get_post( $fr );
+		}
+	}
+	return $page instanceof WP_Post ? $page : null;
+}
+
+/**
  * Écrit une page rédigée, si elle est encore une ébauche (ou telle que ce code l'a laissée).
  *
  * @param string $chemin  Le chemin de la page (« ymca-press/catalogue »).
@@ -63,7 +81,7 @@ function er_page_redigee( $chemin, $pattern, $gabarit ) {
 	if ( (int) get_option( $option . '_version' ) >= ER_PAGES_REDIGEES_VERSION ) {
 		return;
 	}
-	$page = get_page_by_path( $chemin );
+	$page = er_page_redigee_francaise( $chemin );
 	if ( ! $page ) {
 		return; // Une page absente n'est pas créée ; on regardera de nouveau au prochain passage.
 	}
@@ -103,6 +121,30 @@ add_action(
 		delete_option( 'er_redige_verrou' );
 	},
 	41
+);
+
+// L'état des pages rédigées, en lecture seule (?er_redige=etat) : pour vérifier d'ici ce que le code a fait.
+add_action(
+	'template_redirect',
+	function () {
+		if ( ! isset( $_GET['er_redige'] ) || 'etat' !== $_GET['er_redige'] ) { // phpcs:ignore WordPress.Security.NonceVerification
+			return;
+		}
+		$etat = array();
+		foreach ( array_keys( er_pages_redigees() ) as $chemin ) {
+			$option = 'er_redige_' . sanitize_key( str_replace( '/', '_', $chemin ) );
+			$brute  = get_page_by_path( $chemin );
+			$page   = er_page_redigee_francaise( $chemin );
+			$etat[ $chemin ] = array(
+				'trouvee'  => $brute ? (int) $brute->ID : 0,
+				'francaise' => $page ? (int) $page->ID : 0,
+				'ebauche'  => $page ? er_page_est_ebauche( $page->post_content ) : null,
+				'version'  => (int) get_option( $option . '_version' ),
+				'ecrite'   => '' !== (string) get_option( $option . '_empreinte' ),
+			);
+		}
+		wp_send_json( array( 'version' => ER_PAGES_REDIGEES_VERSION, 'verrou' => (int) get_option( 'er_redige_verrou' ), 'pages' => $etat ) );
+	}
 );
 
 /* Les modules, pour les patterns ------------------------------------------------------------------------------- */
