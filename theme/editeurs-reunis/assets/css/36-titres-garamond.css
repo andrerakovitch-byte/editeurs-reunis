@@ -305,6 +305,12 @@ html:is(.er-titres-grands, .er-titres-tres-grands) .er-livres--liste .er-carte__
 html:is(.er-titres-grands, .er-titres-tres-grands) .er-ymca .er-ymca__titre { font-size: 0.9375rem; line-height: 1.15; }
 /* La recherche, le menu Librairie, les pages types : le titre en 19 px, l'auteur et le prix l'un sous l'autre. */
 html:is(.er-titres-grands, .er-titres-tres-grands) :is(.er-r-vue-titre, .er-mn-livre-titre) { font-size: 1.1875rem; line-height: 1.12; }
+/* Le titre en entier, sans coupe à deux lignes, comme dans la grille de la librairie. En Garamond italique, sur un
+   interligne de 1,12, la queue du g, du p ou du y descend sous la ligne de 0,08 em : la coupe la rognait (« De l'esprit
+   bourgeois », dans une rangée, André, 1er déc. 2026). Lui laisser de la place sous la boîte ne suffisait pas : les
+   accents de la ligne cachée (É, Й) y pointaient. */
+html:is(.er-titres-grands, .er-titres-tres-grands) :is(.er-r-vue-titre, .er-mn-livre-titre),
+.er-apercu .er-r-vue .er-r-vue-titre { display: block; overflow: visible; -webkit-line-clamp: none; }
 html:is(.er-titres-grands, .er-titres-tres-grands) :is(.er-r-vue-texte, .er-mn-livre-texte) { gap: 0; }
 html:is(.er-titres-grands, .er-titres-tres-grands) :is(.er-r-vue-sous, .er-mn-livre-sous) { flex-direction: column; align-items: flex-start; margin-top: 8px; }
 html:is(.er-titres-grands, .er-titres-tres-grands) .er-r-vue-coupe {
