@@ -48,6 +48,7 @@ require __DIR__ . '/inc/evenements.php';
 require __DIR__ . '/inc/medias.php';
 require __DIR__ . '/inc/sujets.php';
 require __DIR__ . '/inc/auteurs.php';
+require __DIR__ . '/inc/auteurs-essai.php';
 require __DIR__ . '/inc/journal.php';
 require __DIR__ . '/inc/journal-une.php';
 require __DIR__ . '/inc/lettre.php';
