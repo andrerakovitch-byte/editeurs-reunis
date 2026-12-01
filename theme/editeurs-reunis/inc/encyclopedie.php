@@ -166,6 +166,8 @@ function er_en_photo( $fichier, $legende, $largeur = 'large', $alt = '' ) {
 	} else {
 		return '';
 	}
+	// Le protocole du site : la page peut s'écrire lors d'une requête en http (une vérification de l'hébergeur).
+	$url = set_url_scheme( $url, (string) wp_parse_url( home_url(), PHP_URL_SCHEME ) );
 	return "<!-- wp:html -->\n<figure class=\"er-en-photo er-en-photo-" . esc_attr( $largeur ) . '"><img src="' . esc_url( $url ) . '" alt="' . esc_attr( $alt ) . '" loading="lazy">'
 		. ( '' !== $legende ? '<figcaption>' . wp_kses_post( $legende ) . '</figcaption>' : '' ) . "</figure>\n<!-- /wp:html -->\n\n";
 }
@@ -302,7 +304,7 @@ add_action( 'init', 'er_en_essai', 42 );
 /**
  * La version d'Un siècle d'histoire en article de l'encyclopédie.
  */
-const ER_EN_HISTOIRE_VERSION = 1;
+const ER_EN_HISTOIRE_VERSION = 2;
 
 /**
  * Un siècle d'histoire (YMCA-Press) en article de l'encyclopédie (André, 1er déc. 2026, avec ses retouches sur la
