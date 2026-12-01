@@ -99,6 +99,10 @@
 	max-width: none;
 	opacity: 0;
 	transition: opacity 0.35s ease;
+	/* Assombrie, pour que le texte qu'elle couvre se lise en blanc quelle que soit la photo (« le choix des photos ne
+	   rend pas le texte très lisible », André, 1er déc. 2026) : même un blanc pur y descend assez bas pour un texte de
+	   cette taille (3:1 au moins). Le côté nocturne de la direction artistique. */
+	filter: brightness(0.55) contrast(1.08);
 }
 .er-tm-photo.est-visible { opacity: 1; }
 @media (prefers-reduced-motion: reduce) {
