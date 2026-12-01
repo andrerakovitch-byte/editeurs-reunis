@@ -175,6 +175,7 @@
 		{"name": "page-large", "title": "Page large (une liste : les événements)", "postTypes": ["page"]},
 		{"name": "page-exemple", "title": "Page d’exemple (maquette)", "postTypes": ["page"]},
 		{"name": "page-exemple-librairie", "title": "Page d’exemple (maquette), avec les rayons de la librairie", "postTypes": ["page"]},
+		{"name": "page-encyclopedie", "title": "Article de l’encyclopédie (B2, comme un livre de la maison)", "postTypes": ["page"]},
 		{"name": "page-essai", "title": "Page d’essai (l’en-tête épuré)", "postTypes": ["page"]}
 	]
 }
