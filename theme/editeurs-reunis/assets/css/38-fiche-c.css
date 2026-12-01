@@ -98,7 +98,9 @@
 .er-fiche-c .er-fiche-panier form.cart { justify-content: center; }
 /* Sans le champ de quantité : on la règle dans le panier (André, 1er déc. 2026). Le champ reste dans le formulaire,
    caché, et envoie 1. */
-.er-fiche-c .er-fiche-panier .quantity { display: none; }
+/* Le bloc de WooCommerce remet .quantity en flex (.wc-block-add-to-cart-form--input .quantity) : d'où le !important. */
+.er-fiche-c .er-fiche-panier .quantity,
+.er-fiche-bandeau .quantity { display: none !important; }
 
 /* Le triptyque, après un filet de marge à marge. */
 .er-fiche-c > .er-fiche-triptyque {
