@@ -9,7 +9,8 @@
  * titre, le chapô ; pour une personne, son portrait, ses graphies et ses dates), la bande de page (les sous-rayons
  * d'un rayon, le sommaire d'une personne), puis la colonne « Filtrer par » (le bloc er/facettes de l'extension) et les
  * livres à côté, les filtres en cours au-dessus d'eux. Pour une personne, sa
- * biographie, ses livres, ses rôles et ce qui l'entoure (er/autour).
+ * biographie, ses livres, ses rôles et ce qui l'entoure (er/autour). Une personne qui a une biographie s'ouvre
+ * autrement : comme un article de l'encyclopédie (inc/personne-b2.php).
  *
  * @package editeurs-reunis
  */
@@ -36,15 +37,49 @@ if ( is_tax( 'auteur' ) && function_exists( 'er_personne_livres' ) ) {
 	);
 	$er_ecrivain = ! empty( $er_livres['auteur'] ) || ! $er_roles;
 }
+
+// Une personne qui a une biographie : sa page s'ouvre comme un article de l'encyclopédie (inc/personne-b2.php, la
+// notice A3 à la manière de B2, tête T1, retenue le 1er déc. 2026) : le fil, puis la tête, le sommaire, les repères
+// et la biographie partie par partie, avec ses livres entre les parties ; « Pour aller plus loin » à la fin.
+$er_pb2     = '';
+$er_pb2_fin = '';
+if ( is_tax( 'auteur' ) && function_exists( 'er_pb2_ouverture' ) ) {
+	$er_pb2_livres = $er_ecrivain ? array(
+		array(
+			'texte' => __( 'Ses livres', 'editeurs-reunis' ),
+			'lien'  => '#ses-livres',
+		),
+	) : array();
+	foreach ( array_keys( $er_roles ) as $er_titre ) {
+		$er_pb2_livres[] = array(
+			'texte' => $er_titre,
+			'lien'  => '#' . sanitize_title( remove_accents( $er_titre ) ),
+		);
+	}
+	$er_pb2 = er_pb2_ouverture( get_queried_object(), $er_pb2_livres );
+	if ( $er_pb2 ) {
+		$er_pb2_fin = er_pb2_fin( get_queried_object() );
+	}
+}
 ?>
 <!-- wp:group {"tagName":"main","className":"er-librairie","style":{"spacing":{"padding":{"bottom":"var:preset|spacing|60"}}},"layout":{"type":"constrained"}} -->
-<main class="wp-block-group er-librairie" style="padding-bottom:var(--wp--preset--spacing--60)">
+<main class="wp-block-group er-librairie<?php echo $er_pb2 ? ' er-librairie-pb2' : ''; ?>" style="padding-bottom:var(--wp--preset--spacing--60)">
+<?php if ( $er_pb2 ) : ?>
+	<!-- wp:editeurs-reunis/fil /-->
+
+	<!-- wp:html -->
+	<?php echo $er_pb2; // phpcs:ignore WordPress.Security.EscapeOutput ?>
+	<!-- /wp:html -->
+<?php else : ?>
 	<!-- wp:editeurs-reunis/tete /-->
+<?php endif; ?>
 <?php
 // La bande de page, sous la tête : le sommaire d'une personne (sa biographie, ses livres, ses traductions…, ce qui
 // l'entoure au centre et au journal), ou les sous-rayons d'un rayon (inc/bande.php).
 $er_bande = '';
-if ( is_tax( 'auteur' ) && function_exists( 'er_bande_page' ) ) {
+if ( $er_pb2 ) {
+	$er_bande = ''; // Le sommaire est dans l'ouverture.
+} elseif ( is_tax( 'auteur' ) && function_exists( 'er_bande_page' ) ) {
 	$er_personne = get_queried_object();
 	$er_entrees  = array();
 	if ( '' !== trim( (string) get_term_meta( $er_personne->term_id, 'er_biographie', true ) ) ) {
@@ -89,12 +124,14 @@ if ( $er_bande ) :
 	<!-- /wp:html -->
 <?php endif; ?>
 <?php if ( is_tax( 'auteur' ) ) : ?>
+	<?php if ( ! $er_pb2 ) : ?>
 
 	<!-- wp:group {"align":"wide","className":"er-auteur-suite","layout":{"type":"default"}} -->
 	<div class="wp-block-group alignwide er-auteur-suite">
 		<!-- wp:er/auteur-fiche {"partie":"suite"} /-->
 	</div>
 	<!-- /wp:group -->
+	<?php endif; ?>
 	<?php if ( $er_ecrivain ) : ?>
 
 	<!-- wp:heading {"align":"wide","className":"er-auteur-livres"} -->
@@ -203,6 +240,12 @@ foreach ( $er_roles as $er_titre => $er_ids ) :
 		<!-- wp:er/autour /-->
 	</div>
 	<!-- /wp:group -->
+<?php endif; ?>
+<?php if ( $er_pb2_fin ) : ?>
+
+	<!-- wp:html -->
+	<?php echo $er_pb2_fin; // phpcs:ignore WordPress.Security.EscapeOutput ?>
+	<!-- /wp:html -->
 <?php endif; ?>
 </main>
 <!-- /wp:group -->

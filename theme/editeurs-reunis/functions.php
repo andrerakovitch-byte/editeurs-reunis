@@ -29,6 +29,7 @@ require get_template_directory() . '/inc/menus.php';
 require get_template_directory() . '/inc/page-type.php';
 require get_template_directory() . '/inc/pages-redigees.php';
 require get_template_directory() . '/inc/encyclopedie.php';
+require get_template_directory() . '/inc/personne-b2.php';
 require get_template_directory() . '/inc/bandeau-achat.php';
 require get_template_directory() . '/inc/couverture-plein-ecran.php';
 require get_template_directory() . '/inc/photos-triptyque.php';

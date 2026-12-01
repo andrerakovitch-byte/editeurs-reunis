@@ -1,0 +1,115 @@
+/* --------------------------------------------------------------------------
+   La page d'une personne, notice A3 à la manière de l'encyclopédie B2, tête T1 (retenue par André le 1er déc. 2026,
+   inc/personne-b2.php). Les styles de l'article (43-encyclopedie.css) font l'essentiel : la tête au centre, le
+   sommaire entre deux filets, les parties numérotées, le texte en Garamond 26 justifié sur la colonne du milieu. Ici,
+   ce qui est propre à la personne : le nom en 150 sur deux lignes, avec l'air qu'André a ajouté sur la planche (56 px
+   de plus sous le nom, 16 sous le russe) ; les repères ; les rangées de livres entre les parties, sur le triptyque, de
+   marge à marge, avec 96 px de plus après elles ; « Ses livres » au centre ; « Pour aller plus loin » en grands mots.
+   Au téléphone : le nom en 62, deux livres par rangée.
+   -------------------------------------------------------------------------- */
+
+.er-pb2 { --er-pb2-large: min(1280px, calc(100vw - var(--wp--style--root--padding-left, 5rem) - var(--wp--style--root--padding-right, 5rem))); }
+
+/* La tête : la qualité et les années, le nom, le russe, le chapô, la naissance et la mort. */
+html .er-en.er-pb2 .er-en-tete .er-pb2-nom {
+	font-size: clamp(3.875rem, 10.4vw, 9.375rem) !important;
+	line-height: 0.933 !important;
+	text-wrap: balance;
+}
+.er-pb2 .er-en-ru { margin-top: 72px !important; }
+.er-pb2 .er-en-chapo { margin-top: 80px !important; }
+
+/* Les repères : la naissance, la mort, ses livres à la librairie ; deux colonnes sous un filet. */
+.er-pb2-reperes { width: var(--er-en-large); margin: 96px auto 0; text-align: center; }
+.er-pb2-reperes-titre,
+.er-pb2-rangee-titre,
+.er-pb2-fin-sur.er-pb2-fin-sur {
+	margin: 0;
+	font-size: 0.6875rem;
+	font-weight: 600;
+	letter-spacing: 0.16em;
+	line-height: 1.7;
+	text-transform: uppercase;
+	color: var(--wp--preset--color--discret);
+}
+.er-pb2-reperes dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 40px; margin: 20px 0 0; text-align: left; }
+.er-pb2-reperes dl > div { padding: 12px 0; border-top: 1px solid var(--wp--preset--color--filet); }
+.er-pb2-reperes dt { font-size: 0.75rem; color: var(--wp--preset--color--discret); }
+.er-pb2-reperes dd { margin: 3px 0 0; font-size: 0.875rem; font-weight: 500; line-height: 1.45; }
+
+/* Une rangée de livres entre deux parties : trois livres sur le triptyque, le titre et l'auteur au centre. */
+.er-pb2-rangee { box-sizing: border-box; width: var(--er-pb2-large); margin: 120px auto 96px; }
+.er-pb2-rangee-titre { margin-bottom: 28px; text-align: center; }
+.er-pb2-rangee-livres { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 12px; align-items: start; }
+.er-pb2-rangee + .er-pb2-rangee { margin-top: 0; }
+.er-pb2 .er-pb2-rangee .er-r-vue { text-align: center; }
+.er-pb2 .er-pb2-rangee .er-r-vue-cadre { height: clamp(15rem, 27.6vw, 24.875rem); }
+.er-pb2 .er-pb2-rangee .er-r-vue-cadre img { max-width: 62%; max-height: 72%; }
+.er-pb2 .er-pb2-rangee .er-r-vue-cadre .er-r-couverture-vide { height: 72%; }
+.er-pb2 .er-pb2-rangee .er-r-vue-texte { align-items: center; margin-top: 16px; padding-inline: 16px; }
+html .er-pb2 .er-pb2-rangee .er-r-vue-titre { font-size: clamp(1.3125rem, 1.8vw, 1.625rem); line-height: 1.12; text-wrap: balance; }
+html .er-pb2 .er-pb2-rangee .er-r-vue-sous { align-items: center; }
+
+/* Ses livres, ses rôles : le titre au centre, en Garamond, sous un filet. */
+.er-librairie-pb2 .er-auteur-livres {
+	margin-top: 144px !important;
+	padding-top: 72px;
+	border-top: 1px solid var(--wp--preset--color--filet);
+	text-align: center;
+	font-family: "EB Garamond", Garamond, "Times New Roman", serif !important;
+	font-size: clamp(2.25rem, 3.2vw, 2.875rem) !important;
+	font-size-adjust: none !important;
+	font-weight: 400 !important;
+	line-height: 1.08;
+	letter-spacing: -0.012em;
+	-webkit-font-smoothing: auto;
+}
+.er-librairie-pb2 .er-auteur-livres + .er-rayonnage { margin-top: 48px !important; }
+
+/* La fin : les photos, s'il y en a ; « Pour aller plus loin », les liens en grands mots, au centre. */
+.er-pb2-fin { margin-top: 0 !important; }
+.er-pb2-photos { width: var(--er-pb2-large, min(1280px, calc(100vw - 40px))); margin: 120px auto 0; text-align: center; }
+.er-pb2-photos ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 28px 0 0; padding: 0; list-style: none; text-align: left; }
+.er-pb2-photos figure { margin: 0; }
+.er-pb2-photos img { display: block; width: 100%; height: auto; }
+.er-pb2-photos figcaption { margin-top: 8px; font-size: 0.75rem; line-height: 1.5; color: var(--wp--preset--color--discret); }
+.er-pb2-loin {
+	margin: 120px var(--wp--style--root--padding-right, 5rem) 0 var(--wp--style--root--padding-left, 5rem);
+	padding: 72px 0 120px;
+	border-top: 1px solid var(--wp--preset--color--filet);
+	text-align: center;
+}
+.er-pb2-loin .er-pb2-fin-sur { margin-bottom: 20px; font-size: 0.8125rem; font-weight: 400; letter-spacing: 0; text-transform: none; }
+.er-pb2-loin-liens {
+	margin: 0;
+	font-family: "EB Garamond", Garamond, "Times New Roman", serif;
+	font-size: clamp(1.75rem, 3.2vw, 2.875rem);
+	line-height: 1.22;
+	letter-spacing: -0.012em;
+	text-wrap: balance;
+	-webkit-font-smoothing: auto;
+}
+.er-pb2-loin-liens a { color: inherit; text-decoration: none; }
+.er-pb2-loin-liens a:hover,
+.er-pb2-loin-liens a:focus-visible { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
+.er-pb2-loin-point { color: #8C8C87; }
+
+@media (max-width: 781px) {
+	.er-pb2 { --er-pb2-large: calc(100vw - 40px); }
+	html .er-en.er-pb2 .er-en-tete .er-pb2-nom { line-height: 0.97 !important; }
+	.er-pb2 .er-en-ru { margin-top: 28px !important; }
+	.er-pb2 .er-en-chapo { margin-top: 40px !important; }
+	.er-pb2-reperes { margin-top: 64px; }
+	.er-pb2-reperes dl { grid-template-columns: minmax(0, 1fr); }
+	.er-pb2-rangee { margin: 64px auto 56px; }
+	.er-pb2-rangee-titre { margin-bottom: 18px; font-size: 0.625rem; }
+	.er-pb2-rangee-livres { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 12px; }
+	.er-pb2-rangee-livres > .er-pb2-livre:nth-child(n+3) { display: none; }
+	.er-pb2 .er-pb2-rangee .er-r-vue-cadre { height: 15rem; }
+	.er-pb2 .er-pb2-rangee .er-r-vue-texte { padding-inline: 4px; }
+	html .er-pb2 .er-pb2-rangee .er-r-vue-titre { font-size: 1.25rem; }
+	.er-librairie-pb2 .er-auteur-livres { margin-top: 72px !important; padding-top: 48px; }
+	.er-pb2-photos { margin-top: 72px; }
+	.er-pb2-photos ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+	.er-pb2-loin { margin: 72px 20px 0; padding: 48px 0 72px; }
+}

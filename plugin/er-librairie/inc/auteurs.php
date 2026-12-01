@@ -19,6 +19,7 @@ defined( 'ABSPATH' ) || exit;
 function er_auteur_champs() {
 	return array(
 		'er_portrait'   => array( __( 'Portrait', 'er-librairie' ), 'image', '' ),
+		'er_qualite'    => array( __( 'Qualité', 'er-librairie' ), 'texte', __( '« Écrivain », « Poétesse », « Traductrice » : en surtitre de sa page, avec ses années.', 'er-librairie' ) ),
 		'er_naissance'  => array( __( 'Naissance', 'er-librairie' ), 'texte', __( 'Le lieu et la date : « Kislovodsk, 11 décembre 1918 ».', 'er-librairie' ) ),
 		'er_deces'      => array( __( 'Mort', 'er-librairie' ), 'texte', __( '« Moscou, 3 août 2008 » ; vide s’il est vivant.', 'er-librairie' ) ),
 		'er_biographie' => array( __( 'Biographie', 'er-librairie' ), 'riche', __( 'Le texte de la page, avec ses intertitres et ses images. La présentation courte est le champ « Description ».', 'er-librairie' ) ),

@@ -427,6 +427,7 @@ foreach ( array(
 	'theme/editeurs-reunis/inc/tete.php',
 	'theme/editeurs-reunis/inc/fil.php',
 	'theme/editeurs-reunis/inc/photos-triptyque.php',
+	'theme/editeurs-reunis/inc/personne-b2.php',
 ) as $fichier ) {
 	require_once ER_RACINE . '/' . $fichier;
 }
