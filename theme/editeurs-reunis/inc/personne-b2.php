@@ -200,8 +200,9 @@ function er_pb2_fin( $t ) {
 
 /**
  * Une rangée de livres, dans une biographie, entre deux parties : trois livres sur le triptyque, de marge à marge.
- * [er_rangee titre="Du camp, deux romans" livres="В круге первом|Le premier cercle"] : les livres par leur titre, tels
- * qu'ils sont dans la librairie (les majuscules, les accents et la ponctuation comptent peu).
+ * [er_rangee titre="Deux romans du camp" livres="В круге первом|Le premier cercle"] : les livres par leur titre, tels
+ * qu'ils sont dans la librairie (les majuscules, les accents et la ponctuation comptent peu). Le titre seul, sans
+ * « À la librairie » devant (André, 1er déc. 2026).
  *
  * @param array $att titre, livres.
  */
@@ -241,7 +242,7 @@ function er_rangee( $att = array() ) {
 	if ( '' === $cartes ) {
 		return '';
 	}
-	return '<!--er-rangee--><section class="er-pb2-rangee">' . ( '' !== $att['titre'] ? '<p class="er-pb2-rangee-titre">' . esc_html__( 'À la librairie', 'editeurs-reunis' ) . ' · ' . esc_html( $att['titre'] ) . '</p>' : '' )
+	return '<!--er-rangee--><section class="er-pb2-rangee">' . ( '' !== $att['titre'] ? '<p class="er-pb2-rangee-titre">' . esc_html( $att['titre'] ) . '</p>' : '' )
 		. '<div class="er-pb2-rangee-livres">' . $cartes . '</div></section><!--/er-rangee-->';
 }
 add_shortcode( 'er_rangee', 'er_rangee' );

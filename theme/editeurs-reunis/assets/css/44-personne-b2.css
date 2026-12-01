@@ -49,7 +49,10 @@ html .er-en.er-pb2 .er-en-tete .er-pb2-nom {
 .er-pb2 .er-pb2-rangee .er-r-vue-cadre .er-r-couverture-vide { height: 72%; }
 .er-pb2 .er-pb2-rangee .er-r-vue-texte { align-items: center; margin-top: 16px; padding-inline: 16px; }
 html .er-pb2 .er-pb2-rangee .er-r-vue-titre { font-size: clamp(1.3125rem, 1.8vw, 1.625rem); line-height: 1.12; text-wrap: balance; }
-html .er-pb2 .er-pb2-rangee .er-r-vue-sous { align-items: center; }
+html .er-pb2 .er-pb2-rangee .er-r-vue-sous { align-items: center; max-width: 100%; }
+/* L'auteur, dans une rangée : sur deux lignes plutôt que de déborder sur le livre voisin (« Alexandre Soljenitsyne »,
+   sur le téléphone, André, 1er déc. 2026). La ligne grise ne dépasse jamais la carte. */
+html .er-pb2 .er-pb2-rangee .er-r-vue-coupe { max-width: 100%; overflow: visible; white-space: normal; text-overflow: clip; text-wrap: balance; overflow-wrap: anywhere; }
 
 /* Ses livres, ses rôles (et « À la librairie », sous un article de l'encyclopédie, au rayon qu'il ouvre) : le titre
    au centre, en Garamond, sous un filet. */

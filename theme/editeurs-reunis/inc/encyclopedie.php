@@ -187,7 +187,7 @@ function er_en_date( $sur, $date, $texte ) {
  * Une rangée de livres, entre deux chapitres : un livre de chacun des auteurs nommés, le plus récent en stock, sur
  * le triptyque. [er_en_rangee titre="Les penseurs de l'exil" auteurs="Berdiaev|Serge Boulgakov/Sergueï Boulgakov|Frank"] :
  * les auteurs par leur nom (ou une partie), les autres façons de l'écrire après une barre oblique. Un auteur qu'on ne
- * trouve pas est sauté ; sans aucun livre, rien.
+ * trouve pas est sauté ; sans aucun livre, rien. Le titre seul, sans « À la librairie » devant (André, 1er déc. 2026).
  *
  * @param array $att titre, auteurs.
  */
@@ -249,7 +249,7 @@ function er_en_rangee( $att = array() ) {
 	if ( '' === $cartes ) {
 		return '';
 	}
-	return '<section class="er-en-rangee">' . ( '' !== $att['titre'] ? '<p class="er-en-rangee-titre">' . esc_html__( 'À la librairie', 'editeurs-reunis' ) . ' · ' . esc_html( $att['titre'] ) . '</p>' : '' )
+	return '<section class="er-en-rangee">' . ( '' !== $att['titre'] ? '<p class="er-en-rangee-titre">' . esc_html( $att['titre'] ) . '</p>' : '' )
 		. '<div class="er-en-rangee-livres">' . $cartes . '</div></section>';
 }
 add_shortcode( 'er_en_rangee', 'er_en_rangee' );

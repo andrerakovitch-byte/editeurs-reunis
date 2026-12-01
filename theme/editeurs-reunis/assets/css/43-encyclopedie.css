@@ -256,7 +256,10 @@ html .er-en .er-en-partie .er-en-intertitre {
 .er-en .er-en-rangee .er-r-vue-cadre img { max-width: 62%; max-height: 72%; }
 .er-en .er-en-rangee .er-r-vue-texte { align-items: center; margin-top: 16px; padding-inline: 16px; }
 html .er-en .er-en-rangee .er-r-vue-titre { font-size: clamp(1.3125rem, 1.8vw, 1.625rem); line-height: 1.12; text-wrap: balance; }
-html .er-en .er-en-rangee .er-r-vue-sous { align-items: center; }
+html .er-en .er-en-rangee .er-r-vue-sous { align-items: center; max-width: 100%; }
+/* L'auteur, dans une rangée : sur deux lignes plutôt que de déborder sur le livre voisin (« Alexandre Soljenitsyne »,
+   sur le téléphone, André, 1er déc. 2026). La ligne grise ne dépasse jamais la carte. */
+html .er-en .er-en-rangee .er-r-vue-coupe { max-width: 100%; overflow: visible; white-space: normal; text-overflow: clip; text-wrap: balance; overflow-wrap: anywhere; }
 .er-en-loin { margin-top: 144px !important; }
 
 /* Plus d'air entre le surtitre et le titre (l'encyclopédie, Un siècle d'histoire : la retouche d'André, 1er déc.). Les

@@ -6,7 +6,8 @@
  * La présentation (le champ « Description »), les dates et la biographie, avec des faits établis ; pas de portrait
  * ni de photos, dont les droits restent à voir. Le code n'écrit que dans un champ vide, ou resté tel qu'il l'a laissé
  * (son empreinte) : ce que l'équipe saisit dans la fiche n'est jamais remplacé. Version 2 : la qualité (« Écrivain »)
- * et les rangées de livres de la biographie ([er_rangee], theme/inc/personne-b2.php). Une nouvelle version du texte
+ * et les rangées de livres de la biographie ([er_rangee], theme/inc/personne-b2.php). Version 3 : « Deux romans du
+ * camp » (André, 1er déc. 2026). Une nouvelle version du texte
  * (ER_FICHES_ESSAI_VERSION) se pose au prochain passage, aux mêmes conditions.
  *
  * @package er-librairie
@@ -14,7 +15,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-const ER_FICHES_ESSAI_VERSION = 2;
+const ER_FICHES_ESSAI_VERSION = 3;
 
 /**
  * Les fiches d'essai : le slug de l'auteur → ses champs (description, et les clés de er_auteur_champs()).
@@ -30,7 +31,7 @@ function er_fiches_essai() {
 		'<h3>La guerre et le camp</h3>',
 		'<p>Mobilisé en 1941, il devient officier d’artillerie et fait la guerre jusqu’en Prusse-Orientale. En février 1945, il est arrêté sur le front : dans des lettres à un ami, il avait critiqué Staline. Condamné à huit ans de camp, il passe plusieurs années dans une <em>charachka</em>, une prison près de Moscou où des savants détenus travaillent pour l’État : ce sera <em>Le Premier Cercle</em>. Puis il est envoyé au camp d’Ekibastouz, au Kazakhstan : ce sera <em>Une journée d’Ivan Denissovitch</em>.</p>',
 		'<p>Sa peine finie, en 1953, il est relégué « à perpétuité » au Kazakhstan, où il enseigne les mathématiques. Il y survit à un cancer, soigné à Tachkent : ce sera <em>Le Pavillon des cancéreux</em>. Libéré de la relégation en 1956, réhabilité l’année suivante, il s’installe à Riazan, enseigne, et écrit en secret.</p>',
-		'[er_rangee titre="Du camp, deux romans" livres="В круге первом|Le premier cercle|Один день Ивана Денисовича"]',
+		'[er_rangee titre="Deux romans du camp" livres="В круге первом|Le premier cercle|Один день Ивана Денисовича"]',
 		'<h3>Une journée d’Ivan Denissovitch</h3>',
 		'<p>En novembre 1962, avec l’accord de Khrouchtchev, la revue <em lang="ru">Новый мир</em>, que dirige Alexandre Tvardovski, publie <em>Une journée d’Ivan Denissovitch</em>. Pour la première fois, l’URSS lit le récit d’un camp, du lever au coucher d’un détenu.</p>',
 		'<p>Le dégel ne dure pas. En 1965, le KGB saisit une partie de ses manuscrits ; ses romans ne paraissent plus qu’hors d’URSS, <em>Le Premier Cercle</em> et <em>Le Pavillon des cancéreux</em> en 1968. Exclu de l’Union des écrivains en 1969, il reçoit le prix Nobel de littérature en 1970 ; il ne va pas le chercher à Stockholm, de peur de ne pas pouvoir rentrer.</p>',
