@@ -81,7 +81,8 @@ function er_pb2_ouverture( $t, $livres = null ) {
 		. '</header>';
 
 	// La biographie, partie par partie.
-	$parties = er_pb2_parties( wpautop( do_shortcode( $bio ) ) );
+	// Les codes courts après les paragraphes : une rangée reste entière, hors des <p>.
+	$parties = er_pb2_parties( do_shortcode( shortcode_unautop( wpautop( $bio ) ) ) );
 	$corps   = '';
 	$n       = 0;
 	foreach ( $parties as list( $titre, $ancre, $html ) ) {
@@ -90,7 +91,7 @@ function er_pb2_ouverture( $t, $livres = null ) {
 		$html    = preg_replace_callback(
 			'#<!--er-rangee-->(.*?)<!--/er-rangee-->#su',
 			function ( $m ) use ( &$rangees ) {
-				$rangees .= $m[1];
+				$rangees .= preg_replace( array( '#^\s*</p>\s*#', '#\s*<p>\s*$#' ), '', $m[1] );
 				return '';
 			},
 			$html
