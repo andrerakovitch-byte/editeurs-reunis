@@ -9,6 +9,12 @@
 
 .er-mp { display: none; }
 
+/* Le plan ouvert, la page dessous s'efface, une fois le plan déplié : sur l'iPhone, Safari peint la page sous la barre
+   d'état, au-dessus du plan (André, 1er déc. 2026 : « Nicolas Berdiaev » et son prix y paraissaient). L'en-tête reste,
+   pour le bouton du menu ; à la fermeture, la page revient tout de suite. */
+html.er-em-plan-ouvert .wp-site-blocks > :not(header) { visibility: hidden; transition: visibility 0s linear 420ms; }
+html.er-em-plan-ouvert { background: var(--wp--preset--color--base); }
+
 @media (max-width: 781px) {
 	/* Les informations du haut sont passées dans le menu : leur place reste, vide, pour aérer l'en-tête (André,
 	   26 nov. ; à remettre si ce n'est pas concluant : retirer ces deux lignes). */
