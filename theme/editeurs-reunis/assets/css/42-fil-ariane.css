@@ -1,6 +1,6 @@
 /* --------------------------------------------------------------------------
-   Le fil d'Ariane B, le même sur tout le site (retenu le 1er déc. 2026 ; inc/fil.php) : le point de couleur de la
-   maison, puis le chemin en petites capitales, ses étapes séparées par des points médians gris pâle. Toujours à la
+   Le fil d'Ariane A, le même sur tout le site (retenu le 1er déc. 2026 ; inc/fil.php) : le chemin en petites
+   capitales, comme les surtitres du site, ses étapes séparées par des barres obliques couleur de filet. Toujours à la
    même place : en haut à gauche, 32 px sous l'en-tête (20 au téléphone), au bord de la marge. Dans la tête des pages,
    en haut de la page d'un livre, d'un article, d'une rencontre, d'une exposition, d'une vidéo et d'une page de texte.
    -------------------------------------------------------------------------- */
@@ -17,12 +17,7 @@
 }
 .er-fil a { color: inherit; text-decoration: none; transition: color 160ms ease; }
 .er-fil a:hover, .er-fil a:focus-visible { color: var(--wp--preset--color--contrast); text-decoration: underline; text-underline-offset: 0.3em; }
-.er-fil-points { display: inline-flex; gap: 4px; margin-right: 12px; vertical-align: 1px; }
-.er-fil-point { display: block; width: 7px; height: 7px; border-radius: 50%; background: var(--wp--preset--color--discret); }
-.er-fil-librairie .er-fil-point, .er-fil-point-librairie { background: var(--wp--preset--color--point-librairie); }
-.er-fil-ymca .er-fil-point, .er-fil-point-ymca { background: var(--wp--preset--color--point-ymca); }
-.er-fil-centre .er-fil-point, .er-fil-point-centre { background: var(--wp--preset--color--point-centre); }
-.er-fil-sep { margin: 0 10px; color: #8C8C87; }
+.er-fil-sep { margin: 0 10px; color: var(--wp--preset--color--filet); }
 
 /* Sa bande, en haut des pages qui ont leur ouverture à elles (un article, une rencontre, une exposition, une vidéo) :
    de bord à bord, au bord de la marge, 40 px au-dessus du titre (le canevas). La page ne garde pas son air du haut. */

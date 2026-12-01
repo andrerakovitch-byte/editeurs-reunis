@@ -1,13 +1,13 @@
 <?php
 /**
- * Le fil d'Ariane, le même sur tout le site (version B, retenue le 1er décembre 2026 ; le canevas, page « resumes »,
- * rangée « Le fil d'Ariane ») : le point de couleur de la maison, puis le chemin en petites capitales, ses étapes
- * séparées par des points médians gris pâle.
+ * Le fil d'Ariane, le même sur tout le site (version A, retenue le 1er décembre 2026 ; le canevas, page « resumes »,
+ * rangée « Le fil d'Ariane ») : le chemin en petites capitales, comme les surtitres du site, ses étapes séparées par
+ * des barres obliques couleur de filet.
  *
  * - Le chemin part de la maison, pas de l'accueil : Librairie, Maison d'édition, Centre culturel, ou Journal pour le
  *   journal du centre (les quatre entrées du menu du haut).
  * - Il ne redit pas la page où l'on est : il s'arrête avant elle. Sur la page d'une maison, il n'y a donc pas de fil.
- * - Une page qui n'est d'aucune maison (un sujet, les pages communes) a les trois points ; sans chemin, pas de fil.
+ * - Sans chemin (une page commune sans page au-dessus), pas de fil.
  *
  * Il s'affiche dans la tête des pages (er_tete_page(), inc/tete.php), en haut de la page d'un livre, d'une page de
  * texte, d'une page de modules ou d'exemple, d'un article, d'une rencontre, d'une exposition et d'une vidéo (le bloc
@@ -188,7 +188,7 @@ function er_fil_de_la_page() {
 	}
 	if ( $objet instanceof WP_Term ) {
 		if ( 'er_sujet' === $objet->taxonomy ) {
-			// Un sujet traverse les trois maisons : les trois points, et « Sujet ».
+			// Un sujet traverse les trois maisons : « Sujet », sans maison.
 			return array( '', array( array( 'texte' => __( 'Sujet', 'editeurs-reunis' ) ) ) );
 		}
 		if ( in_array( $objet->taxonomy, get_object_taxonomies( 'product' ), true ) ) {
@@ -253,7 +253,7 @@ function er_fil_chemin( $racine, $etapes ) {
 }
 
 /**
- * Le fil, en HTML : le point de la maison (les trois points sans maison), puis les étapes.
+ * Le fil, en HTML : les étapes, séparées par des barres obliques. La maison reste dans sa classe (er-fil-librairie…).
  *
  * @param string $maison librairie, ymca, centre, aucune.
  * @param array  $etapes Les étapes : array( 'texte', 'lien' ).
@@ -262,9 +262,6 @@ function er_fil_html( $maison, $etapes ) {
 	if ( ! $etapes ) {
 		return '';
 	}
-	$points = 'aucune' === $maison
-		? '<span class="er-fil-point er-fil-point-librairie"></span><span class="er-fil-point er-fil-point-ymca"></span><span class="er-fil-point er-fil-point-centre"></span>'
-		: '<span class="er-fil-point"></span>';
 	$morceaux = array();
 	foreach ( $etapes as $e ) {
 		$morceaux[] = empty( $e['lien'] )
@@ -272,8 +269,7 @@ function er_fil_html( $maison, $etapes ) {
 			: '<a href="' . esc_url( $e['lien'] ) . '">' . esc_html( $e['texte'] ) . '</a>';
 	}
 	return '<nav class="er-fil er-fil-' . esc_attr( $maison ) . '" aria-label="' . esc_attr__( 'Fil d’Ariane', 'editeurs-reunis' ) . '">'
-		. '<span class="er-fil-points" aria-hidden="true">' . $points . '</span>'
-		. implode( '<span class="er-fil-sep" aria-hidden="true">·</span>', $morceaux ) . '</nav>';
+		. implode( '<span class="er-fil-sep" aria-hidden="true">/</span>', $morceaux ) . '</nav>';
 }
 
 /**

@@ -5,7 +5,7 @@
  *
  * Sur la teinte pâle de la maison, comme la bande qui la ferme (la tête et la bande ne font qu'un bloc ; en défilant,
  * la tête s'en va et la bande s'accroche) :
- * - le fil, en haut à gauche : le point de la maison, puis le chemin, en petites capitales (le fil B du 1er déc. 2026,
+ * - le fil, en haut à gauche : le chemin en petites capitales, à partir de la maison (le fil A du 1er déc. 2026,
  *   inc/fil.php) ; les faits en face, à droite (« 8 expositions depuis 2019 », « 312 livres »), qui ne s'affichent
  *   plus ;
  * - le titre (titre-page) sur 7 colonnes, le chapô sur 5, alignés par le bas ; sans chapô, le titre prend la largeur ;
@@ -84,7 +84,7 @@ function er_tete_page( $a ) {
 		);
 	}
 	$chemin = array_merge( $chemin, $a['fil'] );
-	// Le fil d'Ariane B (1er déc. 2026 ; inc/fil.php), le même sur tout le site, en haut à gauche de la tête ; le chemin
+	// Le fil d'Ariane A (1er déc. 2026 ; inc/fil.php), le même sur tout le site, en haut à gauche de la tête ; le chemin
 	// ci-dessus reste pour les moteurs de recherche (er_tete_fil_ld()). La tête retenue le 26 novembre 2026 (S1 et T1,
 	// canevas « Les pages intérieures, dans la direction ») : sur le blanc, 446 px de haut, le grand titre en bas à
 	// gauche, et à droite le triptyque de la page (inc/triptyques.php), ou le portrait d'une personne. Les faits et le

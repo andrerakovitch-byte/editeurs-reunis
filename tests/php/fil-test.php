@@ -9,7 +9,7 @@ function test_fil_sans_etapes_pas_de_fil() {
 	egal( '', er_fil_html( 'librairie', array() ) );
 }
 
-function test_fil_le_point_de_la_maison_et_les_points_medians() {
+function test_fil_les_etapes_et_les_barres_obliques() {
 	$html = er_fil_html(
 		'centre',
 		array(
@@ -18,14 +18,14 @@ function test_fil_le_point_de_la_maison_et_les_points_medians() {
 		)
 	);
 	vrai( false !== strpos( $html, 'class="er-fil er-fil-centre"' ), 'la maison du fil' );
-	egal( 1, substr_count( $html, 'er-fil-point"' ), 'un seul point' );
-	egal( 1, substr_count( $html, 'er-fil-sep' ), 'un point médian entre deux étapes' );
+	egal( 0, substr_count( $html, 'er-fil-point' ), 'pas de point' );
+	egal( 1, substr_count( $html, 'aria-hidden="true">/</span>' ), 'une barre oblique entre deux étapes' );
 	vrai( false !== strpos( $html, '<a href="https://exemple.fr/journal/">Journal</a>' ), 'les étapes sont des liens' );
 }
 
-function test_fil_sans_maison_les_trois_points() {
+function test_fil_sans_maison() {
 	$html = er_fil_html( 'aucune', array( array( 'texte' => 'Sujet' ) ) );
-	egal( 3, substr_count( $html, 'class="er-fil-point er-fil-point-' ), 'les trois points' );
+	vrai( false !== strpos( $html, 'class="er-fil er-fil-aucune"' ), 'sans maison' );
 	vrai( false !== strpos( $html, '<span>Sujet</span>' ), 'une étape sans adresse reste du texte' );
 }
 

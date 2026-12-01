@@ -90,26 +90,6 @@
 	.er-rayonnage:has(> .er-rangee) > .er-facettes .er-facettes__effacer { margin-bottom: 10px; }
 	.er-rayonnage:has(> .er-rangee) > .er-facettes .er-facettes__panneau > .er-facette:first-of-type { border-top: var(--er-filet); }
 
-	/* La rangée s'accroche sous la bande (André, 1er déc. 2026) : « Masquer les filtres », le nombre de livres, le tri
-	   et la vue restent en haut de l'écran, et la colonne des filtres s'accroche 32 px dessous, comme au repos ; sans
-	   la rangée, la colonne accrochée n'avait plus de tête et semblait passer sous la bande. Son filet du haut se
-	   confond avec celui de la bande (50 px, filets compris). */
-	.er-rayonnage > .er-rangee {
-		position: sticky;
-		top: calc(var(--wp-admin--admin-bar--height, 0px) + var(--er-ligne, 48px));
-		z-index: 80; /* sous la bande (90) */
-		background: var(--wp--preset--color--base);
-	}
-	main:has(.er-bande) .er-rayonnage > .er-rangee { top: calc(var(--wp-admin--admin-bar--height, 0px) + var(--er-ligne, 48px) + 49px); }
-	.er-rayonnage:has(> .er-rangee) .er-facettes__panneau {
-		top: calc(var(--wp-admin--admin-bar--height, 0px) + var(--er-ligne, 48px) + 58px + 32px);
-		max-height: calc(100vh - var(--wp-admin--admin-bar--height, 0px) - var(--er-ligne, 48px) - 58px - 56px);
-	}
-	main:has(.er-bande) .er-rayonnage:has(> .er-rangee) .er-facettes__panneau {
-		top: calc(var(--wp-admin--admin-bar--height, 0px) + var(--er-ligne, 48px) + 49px + 58px + 32px);
-		max-height: calc(100vh - var(--wp-admin--admin-bar--height, 0px) - var(--er-ligne, 48px) - 49px - 58px - 56px);
-	}
-
 	/* Les filtres masqués. */
 	html.er-filtres-masques .er-rangee__masquer { display: none; }
 	html.er-filtres-masques .er-rangee__afficher { display: inline; }
