@@ -19,7 +19,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * La version des textes : on l'augmente pour récrire les pages qui n'ont pas été retouchées.
  */
-const ER_PAGES_REDIGEES_VERSION = 3;
+const ER_PAGES_REDIGEES_VERSION = 4;
 
 /**
  * Les pages rédigées : leur chemin, le pattern qui les écrit, leur gabarit.
@@ -37,6 +37,60 @@ function er_pages_redigees() {
 		'mentions-legales'              => array( 'redige-mentions', 'page-texte' ),
 		'politique-de-confidentialite'  => array( 'redige-confidentialite', 'page-texte' ),
 	);
+}
+
+/**
+ * Les photos des pages rédigées, comme la page d'YMCA-Press (André, 1er déc. 2026) : trois photos de la
+ * Comédie-Française sur le triptyque, sous la tête ; pour les pages longues, une photo sur le triptyque avant une
+ * section (son rang, la photo, ses colonnes). Des photos d'ambiance, sans légende ; elles restent dans la médiathèque
+ * de la bêta, jamais dans le dépôt (inc/page-type.php, er_pt_photo()).
+ */
+function er_pages_redigees_photos() {
+	return array(
+		'redige-centre-culturel' => array( array( 'bleu-nuit', 'visage', 'fenetre' ), array( 3, 'or-brun', '23' ) ),
+		'redige-videos'          => array( array( 'visage', 'orange', 'ciel-pale' ) ),
+		'redige-podcasts'        => array( array( 'creme', 'bleu-nuit', 'or-brun' ) ),
+		'redige-catalogue'       => array( array( 'or-brun', 'creme', 'orange' ), array( 3, 'fenetre', '12' ) ),
+		'redige-amis'            => array( array( 'fenetre', 'ciel-pale', 'visage' ), array( 3, 'orange', '23' ) ),
+		'redige-faq'             => array( array( 'ciel-pale', 'or-brun', 'bleu-nuit' ), array( 3, 'creme', '12' ) ),
+		'redige-livraison'       => array( array( 'orange', 'fenetre', 'creme' ) ),
+		'redige-cgv'             => array( array( 'creme', 'visage', 'ciel-pale' ), array( 4, 'bleu-nuit', '23' ) ),
+		'redige-mentions'        => array( array( 'bleu-nuit', 'orange', 'fenetre' ) ),
+		'redige-confidentialite' => array( array( 'fenetre', 'creme', 'visage' ), array( 4, 'or-brun', '12' ) ),
+	);
+}
+
+/**
+ * Une page rédigée, illustrée : le triptyque en tête, et la photo de milieu avant sa section.
+ *
+ * @param string $pattern Le pattern de la page.
+ * @param string $html    Son contenu.
+ */
+function er_r_illustrer( $pattern, $html ) {
+	$photos = er_pages_redigees_photos();
+	if ( empty( $photos[ $pattern ] ) || ! function_exists( 'er_pt_photo' ) ) {
+		return $html;
+	}
+	list( $haut ) = $photos[ $pattern ];
+	$groupe       = static function ( $classe, $dedans ) {
+		return '<!-- wp:group {"align":"full","className":"er-pt er-pt-photos ' . $classe . '","layout":{"type":"default"}} -->' . "\n"
+			. '<div class="wp-block-group alignfull er-pt er-pt-photos ' . $classe . '">' . "\n" . $dedans . "</div>\n<!-- /wp:group -->\n\n";
+	};
+	if ( isset( $photos[ $pattern ][1] ) ) {
+		list( $rang, $nom, $colonnes ) = $photos[ $pattern ][1];
+		$marque = '<!-- wp:group {"align":"full","className":"er-pt er-pt-texte';
+		$pos    = -1;
+		for ( $n = 0; $n < $rang; $n++ ) {
+			$pos = strpos( $html, $marque, $pos + 1 );
+			if ( false === $pos ) {
+				break;
+			}
+		}
+		if ( false !== $pos && $pos >= 0 ) {
+			$html = substr( $html, 0, $pos ) . $groupe( 'er-pt-sur-triptyque', er_pt_photo( $nom, '', $colonnes ) ) . substr( $html, $pos );
+		}
+	}
+	return $groupe( 'er-pt-triptyque', implode( '', array_map( 'er_pt_photo', $haut ) ) ) . $html;
 }
 
 /**
@@ -94,7 +148,7 @@ function er_page_redigee( $chemin, $pattern, $gabarit ) {
 	$id = wp_update_post(
 		array(
 			'ID'           => $page->ID,
-			'post_content' => er_pt_pattern_rendu( $pattern ),
+			'post_content' => er_r_illustrer( $pattern, er_pt_pattern_rendu( $pattern ) ),
 		),
 		true
 	);
