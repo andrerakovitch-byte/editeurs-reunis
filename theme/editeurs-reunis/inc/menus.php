@@ -338,7 +338,7 @@ function er_menu_cartes() {
 			'image' => $photo ? er_em_image( $photo, 'medium', '64px' ) : er_menu_carte_image( 'signature' ),
 			'label' => __( 'Prochain événement', 'editeurs-reunis' ) . ( '' !== $quand ? ' · ' . $quand : '' ),
 			'titre' => get_the_title( $id ),
-			'debut' => $debut,
+			'debut' => function_exists( 'er_beta_est_vitrine' ) && er_beta_est_vitrine( $r->ID ) ? '' : $debut,
 		);
 	}
 	$expo = function_exists( 'er_info_exposition' ) ? er_info_exposition() : null;

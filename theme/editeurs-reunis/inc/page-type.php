@@ -102,6 +102,9 @@ function er_pt_rendez_vous() {
 		)
 	);
 	$id     = $q->posts ? (int) $q->posts[0]->ID : 0;
+	if ( ! $id && function_exists( 'er_beta_vitrine' ) ) {
+		$id = er_beta_vitrine( 'rencontre' ); // La vitrine de la bêta (inc/beta.php) ; 0 en ligne.
+	}
 	$bouton = $id && function_exists( 'er_evt_billet' ) && er_evt_billet( $id ) ? __( 'Réserver ma place', 'editeurs-reunis' ) : __( 'Voir la rencontre', 'editeurs-reunis' );
 	if ( ! $id && function_exists( 'er_expo_du_moment' ) ) {
 		$id     = er_expo_du_moment();

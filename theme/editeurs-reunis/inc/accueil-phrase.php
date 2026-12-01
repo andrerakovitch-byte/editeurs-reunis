@@ -198,7 +198,8 @@ function er_ap_reponses() {
 	// Une rencontre : la prochaine (deux heures après son début, elle est passée).
 	foreach ( function_exists( 'er_info_rencontres' ) ? er_info_rencontres() : array() as $r ) {
 		$debut = function_exists( 'er_info_iso' ) ? er_info_iso( $r->ID, 'er_debut' ) : '';
-		if ( ! $debut || strtotime( $debut ) + 2 * HOUR_IN_SECONDS < time() ) {
+		$vitrine = function_exists( 'er_beta_est_vitrine' ) && er_beta_est_vitrine( $r->ID );
+		if ( ! $debut || ( ! $vitrine && strtotime( $debut ) + 2 * HOUR_IN_SECONDS < time() ) ) {
 			continue;
 		}
 		$id    = function_exists( 'er_traduction' ) ? er_traduction( $r->ID ) : $r->ID;

@@ -131,6 +131,9 @@ function er_info_exposition() {
 			),
 		)
 	);
+	if ( ! $expos && function_exists( 'er_beta_vitrine' ) && er_beta_vitrine( 'expo' ) ) {
+		return get_post( er_beta_vitrine( 'expo' ) ); // La vitrine de la bêta (inc/beta.php).
+	}
 	return $expos ? $expos[0] : null;
 }
 
@@ -144,7 +147,7 @@ function er_info_rencontres() {
 	if ( ! post_type_exists( 'er_evenement' ) ) {
 		return array();
 	}
-	return get_posts(
+	$rencontres = get_posts(
 		array(
 			'post_type'      => 'er_evenement',
 			'post_status'    => 'publish',
@@ -175,6 +178,10 @@ function er_info_rencontres() {
 			),
 		)
 	);
+	if ( ! $rencontres && function_exists( 'er_beta_vitrine' ) && er_beta_vitrine( 'rencontre' ) ) {
+		$rencontres = array( get_post( er_beta_vitrine( 'rencontre' ) ) ); // La vitrine de la bêta (inc/beta.php).
+	}
+	return $rencontres;
 }
 
 /**
@@ -333,15 +340,16 @@ function er_infos() {
 			if ( ! $debut ) {
 				continue;
 			}
+			$vitrine = function_exists( 'er_beta_est_vitrine' ) && er_beta_est_vitrine( $r->ID );
 			$quand  = er_info_quand( $r->ID );
 			$court  = er_info_quand_court( $r->ID );
 			$titre  = esc_html( get_the_title( er_traduction( $r->ID ) ) );
 			$fr     = 'fr' === substr( determine_locale(), 0, 2 );
 			$liste .= sprintf(
 				// « Événement · » sans point devant (André, 27 nov. : il remplace « ● Prochain événement · »).
-				'<a class="er-info er-info-rencontre er-info-plus" href="%1$s" data-debut="%2$s" hidden><span class="er-info-long">%3$s<strong>%4$s</strong>%5$s</span><span class="er-info-court">%6$s<strong>%4$s</strong></span></a>',
+				'<a class="er-info er-info-rencontre er-info-plus" href="%1$s" data-debut="%2$s"' . ( $vitrine ? '' : ' hidden' ) . '><span class="er-info-long">%3$s<strong>%4$s</strong>%5$s</span><span class="er-info-court">%6$s<strong>%4$s</strong></span></a>',
 				esc_url( get_permalink( er_traduction( $r->ID ) ) ),
-				esc_attr( $debut ),
+				$vitrine ? '' : esc_attr( $debut ),
 				esc_html__( 'Événement', 'editeurs-reunis' ) . ' · ',
 				$titre,
 				'' !== $quand ? ', ' . esc_html( $quand ) : '',

@@ -371,7 +371,14 @@ function er_index_rubriques() {
 	};
 
 	// La prochaine rencontre et les deux suivantes.
-	foreach ( $rencontres( true, 3 ) as $rang => $p ) {
+	$prochaines = $rencontres( true, 3 );
+	$vitrine    = function_exists( 'er_beta_vitrine' ) ? er_beta_vitrine( 'rencontre' ) : 0;
+	if ( ! $prochaines && $vitrine ) {
+		$prochaines = array( get_post( $vitrine ) ); // La vitrine de la bêta (inc/beta.php), comme à venir.
+	} else {
+		$vitrine = 0;
+	}
+	foreach ( $prochaines as $rang => $p ) {
 		$haut[] = array( 'grand' => 0 === $rang ) + er_index_rencontre( $p, true );
 	}
 
@@ -468,6 +475,9 @@ function er_index_rubriques() {
 	// Ce qui s'est passé : les rencontres, les vidéos, les articles, les dix plus récents, mois par mois.
 	$passe = array();
 	foreach ( $rencontres( false, 8 ) as $p ) {
+		if ( $vitrine && (int) $p->ID === (int) $vitrine ) {
+			continue;
+		}
 		$passe[] = er_index_rencontre( $p, false );
 	}
 	$videos = new WP_Query(

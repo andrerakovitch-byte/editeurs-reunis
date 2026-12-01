@@ -302,8 +302,8 @@
 	   le haut. Une ligne plus longue que la place (au téléphone, la rencontre et l'adresse) ne se coupe pas : après
 	   un temps, elle glisse vers la gauche jusqu'à sa fin, s'y arrête, puis laisse la place. Chaque information reste
 	   au moins quatre secondes et demie. Tout attend pendant que la souris est sur la barre ou qu'on la parcourt au
-	   clavier ; si le système demande moins d'animations, la barre reste comme avant : tout en ligne sur ordinateur,
-	   l'ouverture seule au téléphone. */
+	   clavier ; si le système demande moins d'animations, l'information change sur place, sans glisser (1er déc.
+	   2026 : avant, tout restait en ligne, « Nous trouver » posé au bout de la barre). */
 	var calme = window.matchMedia( '(prefers-reduced-motion: reduce)' );
 	var relaisCourant = null;
 	var relaisDedans = infos && infos.querySelector( '.er-infos-dedans' );
@@ -387,6 +387,12 @@
 			relaisPlanifier( relaisSuivant, RELAIS_MINIMUM );
 			return;
 		}
+		if ( calme.matches ) {
+			// Sans glisser : la ligne s'efface au bord droit, et reste un peu plus longtemps.
+			info.classList.add( 'est-trop' );
+			relaisPlanifier( relaisSuivant, RELAIS_MINIMUM + RELAIS_ATTENTE );
+			return;
+		}
 		var decale = trop + Math.max( 0, 40 - droite );
 		var glisse = Math.round( decale / RELAIS_VITESSE * 1000 );
 		info.classList.add( 'est-trop' );
@@ -418,7 +424,9 @@
 	function relaisRegler() {
 		// Pas de relais quand la barre est cachée (au téléphone, ses informations sont dans le menu) : il tournait
 		// pour rien toutes les 4,5 s.
-		var oui = ! calme.matches && relaisListe().length > 1 && 'hidden' !== window.getComputedStyle( relaisDedans ).visibility;
+		// Avec moins d'animations demandées, le relais tourne aussi, mais sans glisser : l'information change sur place
+		// (André, 1er déc. 2026 : « Nous trouver » restait posé au bout de la barre au lieu de défiler).
+		var oui = relaisListe().length > 1 && 'hidden' !== window.getComputedStyle( relaisDedans ).visibility;
 		// La page arrive déjà en relais (inc/entete.php) : il tourne dès qu'il a son information du moment.
 		var marche = !! relaisCourant;
 		if ( oui && ! marche ) {

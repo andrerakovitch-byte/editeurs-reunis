@@ -64,6 +64,9 @@ function er_expo_du_moment() {
 	asort( $en_cours );
 	asort( $a_venir );
 	$ids = array_keys( $en_cours ? $en_cours : $a_venir );
+	if ( ! $ids && function_exists( 'er_beta_vitrine' ) ) {
+		return er_beta_vitrine( 'expo' ); // La vitrine de la bêta (inc/beta.php) ; 0 en ligne.
+	}
 	return $ids ? (int) $ids[0] : 0;
 }
 

@@ -11,6 +11,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
+require get_template_directory() . '/inc/beta.php';
 require get_template_directory() . '/inc/recherche.php';
 require get_template_directory() . '/inc/entete.php';
 require get_template_directory() . '/inc/bande.php';

@@ -533,6 +533,10 @@ header.er-haut {
 	-webkit-mask-image: linear-gradient(to right, transparent, #000 var(--wp--style--root--padding-left), #000 calc(100% - 36px), transparent);
 	mask-image: linear-gradient(to right, transparent, #000 var(--wp--style--root--padding-left), #000 calc(100% - 36px), transparent);
 }
+/* Moins d'animations demandées : le relais tourne sur place, sans glisser (entete.js). */
+@media (prefers-reduced-motion: reduce) {
+	.er-infos.est-relais .er-info { transition: none; }
+}
 @media (max-width: 781px) {
 	.er-infos.est-relais { --er-infos-h: 31px; }
 	.er-infos.est-relais .er-info { padding-inline-end: var(--wp--style--root--padding-right); }
