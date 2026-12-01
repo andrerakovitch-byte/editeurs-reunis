@@ -380,19 +380,24 @@ html .er-en .er-en-index .er-en-index-titre { margin: 0 !important; font-family:
    ajoutés à ceux du code. La tête : 162 px de plus sous le fil d'Ariane, 33 de plus entre le titre et le nom russe, le
    chapô resserré (773 px) et coupé où il l'a coupé, 118 px de plus avant le sommaire. Les chapitres des articles (pas
    ceux d'une biographie) : 43 px de plus entre le numéro et l'intertitre, 40 entre l'intertitre et le texte. Après une
-   rangée de livres, 220 px de plus ; avant la bande de la date, 192 de plus. Sur le téléphone, environ la moitié. */
+   rangée de livres, 220 px de plus, devenus la règle de tous les chapitres (plus bas) ; avant la bande de la date, 192 de plus. Sur le téléphone, environ la moitié. */
 .er-en-tete.er-en-tete-ample { padding-top: 234px; padding-bottom: 182px; }
 .er-en-tete-ample .er-en-ru { margin-top: 45px !important; }
 .er-en-tete-ample .er-en-chapo { max-width: 773px; }
 html .er-en .er-en-partie:not(.er-pb2-partie) .er-en-intertitre { margin-top: 57px !important; }
 .er-en-partie:not(.er-pb2-partie) > .er-en-intertitre + p { margin-top: 96px !important; }
-.er-en .er-en-rangee { margin-bottom: 220px !important; }
 .er-en .er-en-date { margin-top: 336px !important; }
+/* Au-dessus du numéro d'un chapitre, partout l'espace qu'André a donné après les rangées de livres (220 + 144 = 364 px),
+   quel que soit le module d'avant : le sommaire, les repères, une photo, la bande de la date, le chapitre précédent
+   (« augmente l'espace entre le chiffre et le précédent module… tu l'as fait sur le II, le III mais pas partout »,
+   1er déc., midi). La rangée n'ajoute donc plus rien en dessous. */
+.er-en .er-en-rangee { margin-bottom: 0 !important; }
+.er-en .er-en-partie:not(.er-pb2-partie) { padding-top: 364px; }
 @media (max-width: 781px) {
 	.er-en-tete.er-en-tete-ample { padding-top: 120px; padding-bottom: 96px; }
 	.er-en-tete-ample .er-en-ru { margin-top: 28px !important; }
 	html .er-en .er-en-partie:not(.er-pb2-partie) .er-en-intertitre { margin-top: 32px !important; }
 	.er-en-partie:not(.er-pb2-partie) > .er-en-intertitre + p { margin-top: 56px !important; }
-	.er-en .er-en-rangee { margin-bottom: 112px !important; }
 	.er-en .er-en-date { margin-top: 160px !important; }
+	.er-en .er-en-partie:not(.er-pb2-partie) { padding-top: 168px; }
 }
