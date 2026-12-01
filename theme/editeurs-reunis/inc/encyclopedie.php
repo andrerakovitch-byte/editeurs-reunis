@@ -308,7 +308,7 @@ add_action( 'init', 'er_en_essai', 42 );
  */
 function er_en_pages_essai() {
 	return array(
-		'hist'    => array( 'ymca-press/histoire', 'essai-histoire', 3 ),
+		'hist'    => array( 'ymca-press/histoire', 'essai-histoire', 4 ),
 		'encyclo' => array( 'librairie/encyclopedie', 'essai-encyclopedie', 1 ),
 	);
 }

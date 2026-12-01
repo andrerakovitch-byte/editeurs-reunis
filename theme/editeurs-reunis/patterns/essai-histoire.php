@@ -34,15 +34,15 @@ $er_h_chapitres = array(
 );
 // phpcs:disable WordPress.Security.EscapeOutput.OutputNotEscaped -- écrit dans le thème ; les morceaux échappent ce qui vient d'ailleurs.
 ?>
-<!-- wp:group {"className":"er-en-tete er-en-tete-aere","layout":{"type":"default"}} -->
-<div class="wp-block-group er-en-tete er-en-tete-aere">
+<!-- wp:group {"className":"er-en-tete er-en-tete-aere er-en-tete-ample","layout":{"type":"default"}} -->
+<div class="wp-block-group er-en-tete er-en-tete-aere er-en-tete-ample">
 <?php echo er_en_p( '1921&nbsp;–&nbsp;aujourd’hui', 'er-en-sur' ); ?>
 <!-- wp:heading {"level":1,"className":"er-en-titre"} -->
 <h1 class="wp-block-heading er-en-titre">Un siècle d’histoire</h1>
 <!-- /wp:heading -->
 <?php
 echo er_en_p( '<span lang="ru">ИМКА-Пресс</span>', 'er-en-ru' );
-echo er_en_p( 'Un siècle d’édition russe, de Prague à Paris, puis de Paris à Moscou. <span class="er-en-chapo-suite">La philosophie de l’émigration, les écrivains interdits en URSS, ' . $er_h_em( 'L’Archipel du Goulag' ) . '&nbsp;: l’histoire d’une maison qui a publié ce que la Russie ne pouvait pas lire.</span>', 'er-en-chapo' );
+echo er_en_p( 'Un siècle d’édition russe, de Prague à Paris,<br class="er-en-br"> puis de Paris à Moscou. <span class="er-en-chapo-suite">La philosophie de l’émigration, les écrivains interdits en URSS, ' . $er_h_em( 'L’Archipel du Goulag' ) . '&nbsp;: l’histoire d’une maison<br class="er-en-br"> qui a publié ce que la Russie<br class="er-en-br"> ne pouvait pas lire.</span>', 'er-en-chapo' );
 ?>
 </div>
 <!-- /wp:group -->
