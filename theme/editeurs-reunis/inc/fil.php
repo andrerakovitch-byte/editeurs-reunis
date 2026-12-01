@@ -229,7 +229,7 @@ function er_fil_ici() {
 }
 
 /**
- * Le fil : la racine et les étapes, jusqu'à la page où l'on est (exclue).
+ * Le fil : la racine et les étapes, jusqu'à la page où l'on est (exclue) ; rien en deçà de deux étapes.
  *
  * @param string $racine librairie, ymca, centre, journal ; '' pour aucune maison.
  * @param array  $etapes Les étapes après la racine : array( 'texte', 'lien' ).
@@ -245,6 +245,12 @@ function er_fil_chemin( $racine, $etapes ) {
 			break;
 		}
 		$garde[] = $e;
+	}
+	// Le fil seulement quand il y a une arborescence, au moins deux niveaux (« Librairie / Littérature »,
+	// « Journal / Critique ») : un seul mot, la maison, le menu le dit déjà, et une page de texte (la FAQ, le
+	// catalogue d'YMCA-Press) s'ouvre plus simplement sur son titre (André, 1er déc. 2026).
+	if ( count( $garde ) < 2 ) {
+		$garde = array();
 	}
 	return array(
 		'maison' => $r ? $r['maison'] : 'aucune',

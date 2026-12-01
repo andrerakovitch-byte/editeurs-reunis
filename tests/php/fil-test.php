@@ -42,3 +42,17 @@ function test_fil_ne_redit_pas_la_page_ou_l_on_est() {
 	egal( 2, count( er_fil_chemin( '', $etapes )['etapes'] ), 'ailleurs, tout le chemin' );
 	unset( $_SERVER['REQUEST_URI'] );
 }
+
+function test_fil_seulement_quand_il_y_a_une_arborescence() {
+	$_SERVER['REQUEST_URI'] = '/faq/';
+	egal( array(), er_fil_chemin( '', array( array( 'texte' => 'Librairie', 'lien' => 'https://exemple.fr/librairie/' ) ) )['etapes'], 'un seul niveau : pas de fil' );
+	$deux = array(
+		array( 'texte' => 'Journal', 'lien' => 'https://exemple.fr/journal/' ),
+		array( 'texte' => 'Critique', 'lien' => 'https://exemple.fr/genre/critique/' ),
+	);
+	$_SERVER['REQUEST_URI'] = '/un-article/';
+	egal( 2, count( er_fil_chemin( '', $deux )['etapes'] ), 'deux niveaux : le fil' );
+	$_SERVER['REQUEST_URI'] = '/genre/critique/';
+	egal( array(), er_fil_chemin( '', $deux )['etapes'], 'sur la page du genre, il ne reste que la maison : pas de fil' );
+	unset( $_SERVER['REQUEST_URI'] );
+}
