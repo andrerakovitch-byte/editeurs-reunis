@@ -17,7 +17,7 @@
 
 /* L'inscription : la lettre C, sur le fond papier, de bord à bord, en haut du pied (André, 1er déc. 2026). Une
    phrase en Garamond 72, « Recevoir la lettre du centre culturel à [votre adresse] → », le champ souligné dans la
-   phrase, un peu plus long que la phrase au-dessus, l'indication et l'adresse tapée en gris et en italique (André,
+   phrase, plus long que la phrase au-dessus, l'indication et l'adresse tapée en gris et en italique (André,
    1er déc. 2026) ; ce qu'on fait de l'adresse paraît au clic dans le champ, à sa place réservée,
    et reste tant qu'il y a une adresse (ou une erreur). Au téléphone : 42 px, « S'inscrire » sous la phrase. */
 .er-pd { padding-top: 0; }
@@ -43,14 +43,20 @@
 }
 .er-pd-phrase label { cursor: text; }
 .er-pd-br { display: none; }
-/* Le champ et le bouton sur leur ligne : le champ va un peu plus loin que la phrase au-dessus (12 em : une adresse
-   peut être longue, une trentaine de lettres à l'ordinateur ; André, 1er déc. 2026), le bouton juste après. */
+/* Le champ et le bouton sur leur ligne : la barre va plus loin que la phrase au-dessus, de 1,25 em, quelle que soit la
+   langue (une adresse peut être longue ; André, 1er déc. 2026, 23 h), le bouton juste après. La phrase est une grille
+   d'une colonne, large comme la phrase sur une ligne ; la ligne du champ la déborde, sans dépasser le pied. */
 .er-pd-saisie { display: flex; align-items: center; gap: 0.15em; width: 100%; }
+@media (min-width: 782px) {
+	.er-pd-form { container-type: inline-size; }
+	.er-pd-phrase { display: grid; grid-template-columns: fit-content(100%); }
+	.er-pd-saisie { width: min(calc(100% + 1.4em + 99px), 100cqi); }
+}
 .er-pd-champ {
 	box-sizing: border-box;
 	display: block;
-	flex: 0 1 12em;
-	width: auto;
+	flex: 1 1 auto;
+	width: 0;
 	min-width: 0;
 	height: 1.12em;
 	margin: 0;
