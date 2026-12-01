@@ -19,7 +19,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * La version des textes : on l'augmente pour récrire les pages qui n'ont pas été retouchées.
  */
-const ER_PAGES_REDIGEES_VERSION = 2;
+const ER_PAGES_REDIGEES_VERSION = 3;
 
 /**
  * Les pages rédigées : leur chemin, le pattern qui les écrit, leur gabarit.

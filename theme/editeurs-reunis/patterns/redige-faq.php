@@ -43,7 +43,7 @@ echo er_r_section( // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEsca
 echo er_r_section( // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- écrit dans le thème.
 	'La librairie et le centre',
 	array(
-		er_r_question( 'Où êtes-vous, et quand&nbsp;?', 'Au 11, rue de la Montagne-Sainte-Geneviève, dans le 5<sup>e</sup> arrondissement de Paris (métro Maubert–Mutualité, ligne 10), du mardi au samedi, de 10&nbsp;h&nbsp;30 à 18&nbsp;h&nbsp;30.' ),
+		er_r_question( 'Où êtes-vous, et quand&nbsp;?', 'Au 11, rue de la Montagne-Sainte-Geneviève, dans le 5<sup>e</sup> arrondissement de Paris (métro Maubert–Mutualité, ligne 10), du mardi au samedi, de 10&nbsp;h à 18&nbsp;h&nbsp;30.' ),
 		er_r_question( 'Faut-il réserver pour une rencontre&nbsp;?', '[Comment réserver, et si l’entrée est libre&nbsp;: à préciser.] Le programme est dans <a href="' . $er_l( '/centre-culturel/evenements/' ) . '">Nos événements</a>.' ),
 		er_r_question( 'Le site existe-t-il en russe et en anglais&nbsp;?', 'Oui, en français, en russe et en anglais&nbsp;: le choix de la langue est en haut de chaque page. [Les traductions sont en cours.]' ),
 	)

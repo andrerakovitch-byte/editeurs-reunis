@@ -34,7 +34,7 @@ echo er_r_section( // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEsca
 	array(
 		'[Le montant de l’adhésion, et ce qu’elle apporte aux adhérents&nbsp;: à compléter.]',
 		'[Comment adhérer&nbsp;: à la librairie, par virement ou en ligne&nbsp;: à préciser.]',
-		'Pour toute question, écrivez-nous&nbsp;: <a href="mailto:les-editeurs-reunis@orange.fr">les-editeurs-reunis@orange.fr</a>, ou passez nous voir au 11, rue de la Montagne-Sainte-Geneviève, du mardi au samedi, de 10&nbsp;h&nbsp;30 à 18&nbsp;h&nbsp;30.',
+		'Pour toute question, écrivez-nous&nbsp;: <a href="mailto:les-editeurs-reunis@orange.fr">les-editeurs-reunis@orange.fr</a>, ou passez nous voir au 11, rue de la Montagne-Sainte-Geneviève, du mardi au samedi, de 10&nbsp;h à 18&nbsp;h&nbsp;30.',
 	)
 );
 
