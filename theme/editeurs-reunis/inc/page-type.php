@@ -126,7 +126,8 @@ add_shortcode( 'er_pt_rendez_vous', 'er_pt_rendez_vous' );
  * Les livres, dans le dessin de la recherche (principe 13) : six cadres, deux par colonne du triptyque ; ou, selon le
  * module qui les porte, quatre sur les deux dernières colonnes (pt-livres-gauche) ou en liste (pt-livres-liste).
  *
- * @param array $att ids (des identifiants), auteur ou rayon (un identifiant ou un slug de terme), nombre (6).
+ * @param array $att ids (des identifiants), auteur, rayon, editeur (une maison d'édition) ou mention (« nouveaute ») :
+ *                   un identifiant ou un slug de terme ; nombre (6).
  */
 function er_pt_livres( $att = array() ) {
 	if ( ! function_exists( 'wc_get_products' ) || ! function_exists( 'er_recherche_vue' ) ) {
@@ -136,8 +137,10 @@ function er_pt_livres( $att = array() ) {
 		array(
 			'ids'    => '',
 			'auteur' => '',
-			'rayon'  => '',
-			'nombre' => 6,
+			'rayon'   => '',
+			'editeur' => '',
+			'mention' => '',
+			'nombre'  => 6,
 		),
 		$att,
 		'er_pt_livres'
@@ -152,14 +155,26 @@ function er_pt_livres( $att = array() ) {
 	if ( '' !== $att['ids'] ) {
 		$args['include'] = array_map( 'absint', explode( ',', $att['ids'] ) );
 		$args['orderby'] = 'post__in';
-	} elseif ( '' !== $att['auteur'] || '' !== $att['rayon'] ) {
-		$args['tax_query'] = array( // phpcs:ignore WordPress.DB.SlowDBQuery
-			array(
-				'taxonomy' => '' !== $att['auteur'] ? 'auteur' : 'product_cat',
-				'field'    => is_numeric( '' !== $att['auteur'] ? $att['auteur'] : $att['rayon'] ) ? 'term_id' : 'slug',
-				'terms'    => '' !== $att['auteur'] ? $att['auteur'] : $att['rayon'],
-			),
+	} elseif ( '' !== $att['auteur'] || '' !== $att['rayon'] || '' !== $att['editeur'] || '' !== $att['mention'] ) {
+		// Le premier choix posé : l'auteur, le rayon, la maison d'édition (les pages d'YMCA-Press), la mention.
+		$choix = array(
+			'auteur'  => 'auteur',
+			'rayon'   => 'product_cat',
+			'editeur' => 'er_editeur',
+			'mention' => 'product_tag',
 		);
+		foreach ( $choix as $cle => $taxonomie ) {
+			if ( '' !== $att[ $cle ] ) {
+				$args['tax_query'] = array( // phpcs:ignore WordPress.DB.SlowDBQuery
+					array(
+						'taxonomy' => $taxonomie,
+						'field'    => is_numeric( $att[ $cle ] ) ? 'term_id' : 'slug',
+						'terms'    => $att[ $cle ],
+					),
+				);
+				break;
+			}
+		}
 	} else {
 		$args['stock_status'] = 'instock';
 	}
