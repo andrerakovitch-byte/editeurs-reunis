@@ -127,3 +127,27 @@ add_action(
 	},
 	60
 );
+
+// L'état des fiches d'essai, en lecture seule (?er_fiche=etat) : pour vérifier d'ici ce que le code a fait.
+add_action(
+	'template_redirect',
+	function () {
+		if ( ! isset( $_GET['er_fiche'] ) || 'etat' !== $_GET['er_fiche'] ) { // phpcs:ignore WordPress.Security.NonceVerification
+			return;
+		}
+		$etat = array();
+		foreach ( array_keys( er_fiches_essai() ) as $slug ) {
+			$brut = get_term_by( 'slug', $slug, 'auteur' );
+			$t    = er_fiche_essai_terme( $slug );
+			$etat[ $slug ] = array(
+				'trouve'      => $brut ? (int) $brut->term_id : 0,
+				'francais'    => $t ? (int) $t->term_id : 0,
+				'description' => $t ? mb_strlen( (string) $t->description ) : null,
+				'naissance'   => $t ? (string) get_term_meta( $t->term_id, 'er_naissance', true ) : null,
+				'biographie'  => $t ? mb_strlen( (string) get_term_meta( $t->term_id, 'er_biographie', true ) ) : null,
+				'empreintes'  => $t ? array_keys( (array) get_term_meta( $t->term_id, 'er_essai_empreintes', true ) ) : null,
+			);
+		}
+		wp_send_json( array( 'version' => (int) get_option( 'er_fiches_essai_version' ), 'verrou' => (bool) get_transient( 'er_fiches_essai_verrou' ), 'fiches' => $etat ) );
+	}
+);
