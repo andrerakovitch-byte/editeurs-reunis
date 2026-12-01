@@ -84,13 +84,20 @@ function er_en_notion( $sur, $titre, $russe, $texte ) {
 
 /**
  * Un livre en encadré, au fil du texte : « À la librairie », la couverture, le titre, « Voir le livre ». Sans prix ni
- * auteur (la retouche d'André sur B2). [er_en_livre slug="les-douze"]
+ * auteur (la retouche d'André sur B2). [er_en_livre slug="les-douze"], ou [er_en_livre id="1306"].
  *
  * @param array $att slug : le livre.
  */
 function er_en_livre( $att = array() ) {
-	$att = shortcode_atts( array( 'slug' => '' ), $att, 'er_en_livre' );
-	$p   = '' !== $att['slug'] ? get_page_by_path( sanitize_title( $att['slug'] ), OBJECT, 'product' ) : null;
+	$att = shortcode_atts(
+		array(
+			'slug' => '',
+			'id'   => '',
+		),
+		$att,
+		'er_en_livre'
+	);
+	$p   = '' !== $att['slug'] ? get_page_by_path( sanitize_title( $att['slug'] ), OBJECT, 'product' ) : ( (int) $att['id'] ? get_post( (int) $att['id'] ) : null );
 	$l   = $p && function_exists( 'wc_get_product' ) ? wc_get_product( $p->ID ) : null;
 	if ( ! $l || 'publish' !== $l->get_status() ) {
 		return '';
@@ -126,6 +133,124 @@ function er_en_suite( $courant, $avant, $apres ) {
 	return "<!-- wp:html -->\n<nav class=\"er-en-suite\" aria-label=\"" . esc_attr__( 'Les chapitres', 'editeurs-reunis' ) . '">' . $cote( $avant, 'avant' )
 		. '<div class="er-en-suite-points" aria-hidden="true">' . $points . '</div>' . $cote( $apres, 'apres' ) . "</nav>\n<!-- /wp:html -->\n";
 }
+
+/**
+ * Les repères d'un chapitre, sur une seule colonne (André, 1er déc. 2026) : la date, puis ce qui s'y passe.
+ *
+ * @param array  $items array( date => texte en HTML ).
+ * @param string $titre Le petit titre.
+ */
+function er_en_reperes( $items, $titre = 'Repères' ) {
+	$dl = '';
+	foreach ( $items as $date => $texte ) {
+		$dl .= '<div><dt>' . esc_html( $date ) . '</dt><dd>' . wp_kses_post( $texte ) . '</dd></div>';
+	}
+	return "<!-- wp:html -->\n<aside class=\"er-en-reperes\"><p class=\"er-en-reperes-titre\">" . esc_html( $titre ) . '</p><dl>' . $dl . "</dl></aside>\n<!-- /wp:html -->\n\n";
+}
+
+/**
+ * Une photo d'archive, avec sa légende : une image du thème (assets/images) ou une des maquettes (l'extension
+ * er-bascule, donnees/exemples/images). Telle qu'elle est, jamais rognée : à sa largeur (large, colonne ou petite).
+ *
+ * @param string $fichier Le nom du fichier.
+ * @param string $legende La légende (HTML).
+ * @param string $largeur large (1 100 px), colonne (680) ou petite (la colonne du texte).
+ * @param string $alt     Le texte de remplacement.
+ */
+function er_en_photo( $fichier, $legende, $largeur = 'large', $alt = '' ) {
+	$fichier = sanitize_file_name( $fichier );
+	if ( file_exists( get_theme_file_path( 'assets/images/' . $fichier ) ) ) {
+		$url = get_theme_file_uri( 'assets/images/' . $fichier );
+	} elseif ( file_exists( WP_PLUGIN_DIR . '/er-bascule/donnees/exemples/images/' . $fichier ) ) {
+		$url = plugins_url( 'donnees/exemples/images/' . $fichier, WP_PLUGIN_DIR . '/er-bascule/er-bascule.php' );
+	} else {
+		return '';
+	}
+	return "<!-- wp:html -->\n<figure class=\"er-en-photo er-en-photo-" . esc_attr( $largeur ) . '"><img src="' . esc_url( $url ) . '" alt="' . esc_attr( $alt ) . '" loading="lazy">'
+		. ( '' !== $legende ? '<figcaption>' . wp_kses_post( $legende ) . '</figcaption>' : '' ) . "</figure>\n<!-- /wp:html -->\n\n";
+}
+
+/**
+ * Une date en très grand, sur le beige, de bord à bord (« 28 décembre 1973 »).
+ *
+ * @param string $sur   Le petit titre.
+ * @param string $date  La date.
+ * @param string $texte Une phrase ou deux (HTML ; la suite en gris dans un <span>).
+ */
+function er_en_date( $sur, $date, $texte ) {
+	return "<!-- wp:html -->\n<section class=\"er-en-date alignfull\"><p class=\"er-en-date-sur\">" . esc_html( $sur ) . '</p><p class="er-en-date-jour">' . esc_html( $date ) . '</p><p class="er-en-date-texte">' . wp_kses_post( $texte ) . "</p></section>\n<!-- /wp:html -->\n\n";
+}
+
+/**
+ * Une rangée de livres, entre deux chapitres : un livre de chacun des auteurs nommés, le plus récent en stock, sur
+ * le triptyque. [er_en_rangee titre="Les penseurs de l'exil" auteurs="Berdiaev|Serge Boulgakov/Sergueï Boulgakov|Frank"] :
+ * les auteurs par leur nom (ou une partie), les autres façons de l'écrire après une barre oblique. Un auteur qu'on ne
+ * trouve pas est sauté ; sans aucun livre, rien.
+ *
+ * @param array $att titre, auteurs.
+ */
+function er_en_rangee( $att = array() ) {
+	$att = shortcode_atts(
+		array(
+			'titre'   => '',
+			'auteurs' => '',
+		),
+		$att,
+		'er_en_rangee'
+	);
+	if ( ! function_exists( 'wc_get_products' ) || ! function_exists( 'er_recherche_vue' ) ) {
+		return '';
+	}
+	$cartes = '';
+	$vus    = array();
+	foreach ( array_filter( array_map( 'trim', explode( '|', $att['auteurs'] ) ) ) as $noms ) {
+		$terme = null;
+		foreach ( array_filter( array_map( 'trim', explode( '/', $noms ) ) ) as $nom ) {
+			$termes = get_terms(
+				array(
+					'taxonomy'   => 'auteur',
+					'name__like' => $nom,
+					'hide_empty' => true,
+					'orderby'    => 'count',
+					'order'      => 'DESC',
+					'number'     => 1,
+				)
+			);
+			if ( $termes && ! is_wp_error( $termes ) ) {
+				$terme = $termes[0];
+				break;
+			}
+		}
+		if ( ! $terme ) {
+			continue;
+		}
+		$livres = wc_get_products(
+			array(
+				'status'       => 'publish',
+				'limit'        => 1,
+				'visibility'   => 'catalog',
+				'stock_status' => 'instock',
+				'orderby'      => 'date',
+				'order'        => 'DESC',
+				'exclude'      => $vus,
+				'tax_query'    => array( array( 'taxonomy' => 'auteur', 'field' => 'term_id', 'terms' => $terme->term_id ) ), // phpcs:ignore WordPress.DB.SlowDBQuery
+			)
+		);
+		if ( $livres ) {
+			$vus[]   = $livres[0]->get_id();
+			$cartes .= '<div class="er-en-rangee-livre">' . er_recherche_vue( $livres[0], true ) . '</div>';
+		}
+		if ( count( $vus ) >= 3 ) {
+			break;
+		}
+	}
+	if ( '' === $cartes ) {
+		return '';
+	}
+	return '<section class="er-en-rangee">' . ( '' !== $att['titre'] ? '<p class="er-en-rangee-titre">' . esc_html__( 'À la librairie', 'editeurs-reunis' ) . ' · ' . esc_html( $att['titre'] ) . '</p>' : '' )
+		. '<div class="er-en-rangee-livres">' . $cartes . '</div></section>';
+}
+add_shortcode( 'er_en_rangee', 'er_en_rangee' );
 
 /**
  * La page d'essai : L'Âge d'argent prend le dessin B2, à la place de sa maquette (une page d'exemple, plugin
@@ -173,6 +298,47 @@ function er_en_essai() {
 	delete_transient( 'er_en_age_verrou' );
 }
 add_action( 'init', 'er_en_essai', 42 );
+
+/**
+ * La version d'Un siècle d'histoire en article de l'encyclopédie.
+ */
+const ER_EN_HISTOIRE_VERSION = 1;
+
+/**
+ * Un siècle d'histoire (YMCA-Press) en article de l'encyclopédie (André, 1er déc. 2026, avec ses retouches sur la
+ * planche) : à la place de sa maquette, tant que personne ne l'a retouchée ; elle suit ensuite les versions.
+ */
+function er_en_essai_histoire() {
+	if ( (int) get_option( 'er_en_hist_version' ) >= ER_EN_HISTOIRE_VERSION || wp_installing() || get_transient( 'er_en_hist_verrou' ) ) {
+		return;
+	}
+	set_transient( 'er_en_hist_verrou', 1, 60 );
+	$page = get_page_by_path( 'ymca-press/histoire' );
+	if ( $page && function_exists( 'pll_get_post' ) && function_exists( 'pll_default_language' ) ) {
+		$fr   = (int) pll_get_post( $page->ID, pll_default_language() );
+		$page = $fr ? get_post( $fr ) : $page;
+	}
+	if ( ! $page instanceof WP_Post ) {
+		delete_transient( 'er_en_hist_verrou' );
+		return;
+	}
+	$empreinte = (string) get_option( 'er_en_hist_empreinte' );
+	$a_nous    = '' !== $empreinte && md5( $page->post_content ) === $empreinte;
+	$maquette  = false !== strpos( $page->post_content, 'er-exemple' );
+	if ( $a_nous || $maquette ) {
+		wp_update_post(
+			array(
+				'ID'           => $page->ID,
+				'post_content' => er_pt_pattern_rendu( 'essai-histoire' ),
+			)
+		);
+		update_post_meta( $page->ID, '_wp_page_template', 'page-encyclopedie' );
+		update_option( 'er_en_hist_empreinte', md5( (string) get_post_field( 'post_content', $page->ID, 'raw' ) ), false );
+	}
+	update_option( 'er_en_hist_version', ER_EN_HISTOIRE_VERSION, false );
+	delete_transient( 'er_en_hist_verrou' );
+}
+add_action( 'init', 'er_en_essai_histoire', 43 );
 
 /* L'article et son rayon, une seule page ------------------------------------------------------------------------- */
 

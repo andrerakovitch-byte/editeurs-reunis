@@ -215,8 +215,63 @@ html .er-en .er-en-partie .er-en-intertitre {
 .er-en-suite-points span { width: 8px; height: 8px; border-radius: 50%; background: var(--wp--preset--color--filet); }
 .er-en-suite-points .est-courant { background: var(--wp--preset--color--contrast); }
 
+/* Un article d'histoire (Un siècle d'histoire, 1er déc. 2026) : le sommaire en chiffres romains, avec les années ; le
+   numéro d'un chapitre en romain, ses années dessous ; les repères sur une seule colonne ; les photos d'archive à leur
+   largeur, jamais rognées ; une date en très grand sur le beige ; les rangées de livres sur le triptyque. */
+.er-en-sommaire-romain li::before { content: counter(er-en, upper-roman); width: 2.2em; }
+.er-en-sommaire-dates { margin-left: 6px; font-family: Montserrat, system-ui, sans-serif; font-size: 0.8125rem; letter-spacing: 0; color: #8C8C87; white-space: nowrap; }
+.er-en-reperes { box-sizing: border-box; width: var(--er-en-col); margin: 96px auto 0 !important; text-align: center; }
+.er-en-reperes-titre { margin: 0 !important; font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--wp--preset--color--discret); }
+.er-en-reperes dl { margin: 20px 0 0; text-align: left; }
+.er-en-reperes dl > div { padding: 12px 0; border-top: 1px solid var(--wp--preset--color--filet); }
+.er-en-reperes dl > div:last-child { border-bottom: 1px solid var(--wp--preset--color--filet); }
+.er-en-reperes dt { font-size: 0.75rem; color: var(--wp--preset--color--discret); }
+.er-en-reperes dd { margin: 3px 0 0; font-size: 0.875rem; font-weight: 500; line-height: 1.45; }
+.er-en-photo { box-sizing: border-box; margin: 120px auto 0 !important; }
+.er-en-photo-large { width: min(1100px, calc(100vw - var(--wp--style--root--padding-left, 5rem) - var(--wp--style--root--padding-right, 5rem))); }
+.er-en-photo-colonne { width: var(--er-en-large); }
+.er-en-photo-petite { width: var(--er-en-col); }
+.er-en-photo img { display: block; width: 100%; height: auto; }
+.er-en-photo figcaption { margin-top: 12px; font-size: 0.8125rem; line-height: 1.5; color: var(--wp--preset--color--discret); max-width: 46em; }
+.er-en-date {
+	box-sizing: border-box;
+	width: calc(100vw - var(--er-barre-defilement, 0px));
+	max-width: none !important;
+	margin: 144px calc(50% - 50vw + var(--er-barre-defilement, 0px) / 2) 0 !important;
+	padding: 120px var(--wp--style--root--padding-right, 5rem) 128px var(--wp--style--root--padding-left, 5rem);
+	background: var(--wp--preset--color--fond-doux, #F3F2EE);
+	text-align: center;
+}
+.er-en-date p { margin: 0; }
+.er-en-date-sur { font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--wp--preset--color--discret); }
+.er-en-date-jour { margin-top: 24px !important; font-family: var(--er-en-gar); font-size: clamp(3.5rem, 9.2vw, 8.25rem); line-height: 0.97; letter-spacing: -0.015em; font-feature-settings: "liga", "onum"; }
+.er-en-date-texte { max-width: 760px; margin: 40px auto 0 !important; font-family: var(--er-en-gar); font-size: clamp(1.5rem, 2.4vw, 2.125rem); line-height: 1.18; text-wrap: pretty; }
+.er-en-date-texte span { color: #8C8C87; }
+.er-en-date + .er-en-partie { padding-top: 120px; }
+.er-en-rangee { box-sizing: border-box; width: min(1280px, calc(100vw - var(--wp--style--root--padding-left, 5rem) - var(--wp--style--root--padding-right, 5rem))); margin: 120px auto 0; }
+.er-en-rangee-titre { margin: 0 0 28px !important; text-align: center; font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--wp--preset--color--discret); }
+.er-en-rangee-livres { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 12px; align-items: start; }
+.er-en .er-en-rangee .er-r-vue { text-align: center; }
+.er-en .er-en-rangee .er-r-vue-cadre { height: clamp(15rem, 27.6vw, 24.875rem); }
+.er-en .er-en-rangee .er-r-vue-cadre img { max-width: 62%; max-height: 72%; }
+.er-en .er-en-rangee .er-r-vue-texte { align-items: center; margin-top: 16px; padding-inline: 16px; }
+html .er-en .er-en-rangee .er-r-vue-titre { font-size: clamp(1.3125rem, 1.8vw, 1.625rem); line-height: 1.12; text-wrap: balance; }
+html .er-en .er-en-rangee .er-r-vue-sous { align-items: center; }
+.er-en-loin { margin-top: 144px !important; }
+
 @media (max-width: 781px) {
 	.er-en { --er-en-col: calc(100vw - 40px); }
+	.er-en-sommaire-dates { display: block; margin: 2px 0 0; }
+	.er-en-reperes { margin-top: 64px !important; }
+	.er-en-photo { margin-top: 64px !important; }
+	.er-en-photo-large, .er-en-photo-colonne { width: calc(100vw - 40px); }
+	.er-en-date { margin-top: 72px !important; padding: 64px 20px 72px; }
+	.er-en-date + .er-en-partie { padding-top: 64px; }
+	.er-en-rangee { width: calc(100vw - 40px); margin-top: 64px; }
+	.er-en-rangee-livres { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 12px; }
+	.er-en-rangee-livres > .er-en-rangee-livre:nth-child(n+3) { display: none; }
+	.er-en .er-en-rangee .er-r-vue-cadre { height: 15rem; }
+	.er-en-loin { margin-top: 72px !important; }
 	.er-en-tete { padding: 48px 20px 40px; }
 	.er-en-ru { font-size: 1.625rem; }
 	.er-en-chapo { margin-top: 36px !important; text-align: left; font-size: 1.6875rem; line-height: 1.11; }
