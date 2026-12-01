@@ -420,6 +420,9 @@ add_action(
 	function () {
 		er_pt_page_d_essai( 'er_page_type', ER_PAGE_TYPE_VERSION, 'page-type', 'Page type', 'page-type' );
 		er_pt_page_d_essai( 'er_essai_ymca', ER_ESSAI_YMCA_VERSION, 'essai-ymca-press', 'YMCA-Press', 'essai-ymca-press' );
+		// La page d'YMCA-Press du menu (« La maison d'édition », /ymca-press/), restée vide, prend le même contenu
+		// (André, 1er déc. 2026) ; elle suit les versions de l'essai tant que personne ne la retouche dans l'éditeur.
+		er_pt_page_d_essai( 'er_ymca_accueil', ER_ESSAI_YMCA_VERSION, 'ymca-press', 'YMCA-Press', 'essai-ymca-press' );
 	},
 	40
 );
