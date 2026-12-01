@@ -223,6 +223,24 @@ function er_fil_de_la_page() {
 /**
  * Le chemin de la page où l'on est, sans la barre finale, pour reconnaître une étape qui serait elle.
  */
+/**
+ * Les pages qui gardent leur fil même d'un seul mot (André, 1er déc. 2026) : les pages de la librairie classées par
+ * un terme (un rayon, même de premier niveau, un auteur, une langue, un éditeur, une collection) et l'encyclopédie.
+ */
+function er_fil_toujours() {
+	$objet = get_queried_object();
+	if ( $objet instanceof WP_Term ) {
+		return 'er_sujet' !== $objet->taxonomy && in_array( $objet->taxonomy, get_object_taxonomies( 'product' ), true );
+	}
+	if ( is_page() && $objet instanceof WP_Post ) {
+		return (bool) preg_match( '#(^|/)encyclopedie(/|$)#', trim( (string) get_page_uri( $objet ), '/' ) );
+	}
+	return false;
+}
+
+/**
+ * Le chemin de la page où l'on est, sans la barre oblique de la fin.
+ */
 function er_fil_ici() {
 	$uri = isset( $_SERVER['REQUEST_URI'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REQUEST_URI'] ) ) : '';
 	return untrailingslashit( (string) wp_parse_url( $uri, PHP_URL_PATH ) );
@@ -233,9 +251,10 @@ function er_fil_ici() {
  *
  * @param string $racine librairie, ymca, centre, journal ; '' pour aucune maison.
  * @param array  $etapes Les étapes après la racine : array( 'texte', 'lien' ).
+ * @param bool   $toujours Le fil même d'un seul mot (er_fil_toujours()).
  * @return array{maison:string,etapes:array}
  */
-function er_fil_chemin( $racine, $etapes ) {
+function er_fil_chemin( $racine, $etapes, $toujours = false ) {
 	$r     = er_fil_racine( $racine );
 	$tout  = $r ? array_merge( array( $r ), (array) $etapes ) : (array) $etapes;
 	$ici   = er_fil_ici();
@@ -248,8 +267,9 @@ function er_fil_chemin( $racine, $etapes ) {
 	}
 	// Le fil seulement quand il y a une arborescence, au moins deux niveaux (« Librairie / Littérature »,
 	// « Journal / Critique ») : un seul mot, la maison, le menu le dit déjà, et une page de texte (la FAQ, le
-	// catalogue d'YMCA-Press) s'ouvre plus simplement sur son titre (André, 1er déc. 2026).
-	if ( count( $garde ) < 2 ) {
+	// catalogue d'YMCA-Press) s'ouvre plus simplement sur son titre (André, 1er déc. 2026). Sauf les pages de la
+	// librairie qui en ont toujours un (er_fil_toujours()).
+	if ( ! $toujours && count( $garde ) < 2 ) {
 		$garde = array();
 	}
 	return array(
@@ -286,7 +306,7 @@ function er_fil() {
 	if ( ! $page ) {
 		return '';
 	}
-	$fil = er_fil_chemin( $page[0], $page[1] );
+	$fil = er_fil_chemin( $page[0], $page[1], er_fil_toujours() );
 	return er_fil_html( $fil['maison'], $fil['etapes'] );
 }
 
@@ -312,7 +332,7 @@ add_action(
 					if ( ! $page ) {
 						return '';
 					}
-					$fil  = er_fil_chemin( $page[0], $page[1] );
+					$fil  = er_fil_chemin( $page[0], $page[1], er_fil_toujours() );
 					$html = er_fil_html( $fil['maison'], $fil['etapes'] );
 					if ( '' === $html ) {
 						return '';

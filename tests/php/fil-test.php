@@ -56,3 +56,11 @@ function test_fil_seulement_quand_il_y_a_une_arborescence() {
 	egal( array(), er_fil_chemin( '', $deux )['etapes'], 'sur la page du genre, il ne reste que la maison : pas de fil' );
 	unset( $_SERVER['REQUEST_URI'] );
 }
+
+function test_fil_toujours_meme_d_un_seul_mot() {
+	$_SERVER['REQUEST_URI'] = '/rayon/litterature/';
+	$un = array( array( 'texte' => 'Librairie', 'lien' => 'https://exemple.fr/librairie/' ) );
+	egal( 1, count( er_fil_chemin( '', $un, true )['etapes'] ), 'un rayon de premier niveau garde « Librairie »' );
+	egal( array(), er_fil_chemin( '', $un )['etapes'], 'ailleurs, un seul mot : pas de fil' );
+	unset( $_SERVER['REQUEST_URI'] );
+}
