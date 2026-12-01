@@ -57,6 +57,11 @@ html:is(.er-titres-grands, .er-titres-tres-grands) .er-tete-titre { font-size-ad
 /* Les jambages du Garamond (g, p, q) descendent plus bas que ceux du Montserrat : le titre remonte de 24 px à
    l'ordinateur (un peu moins sur un écran étroit), pour qu'ils ne frôlent pas le filet de la bande (« Pensée et religion », 30 nov. 2026). */
 html:is(.er-titres-grands, .er-titres-tres-grands) .er-tete-titres { margin-bottom: clamp(10px, 1.7vw, 24px); }
+/* Le titre seul dans sa tête (plus de triptyque à côté depuis le 1er déc. 2026) prend toute la largeur : « Gouzel
+   Iakhina » tient sur une ligne. Et sous le titre d'une personne, ses graphies et ses dates ne remontent plus dans les
+   jambages : la marge négative, réglée pour un titre seul, est presque levée. */
+.er-tete.er-tete-seule .er-tete-titres { grid-column: 1 / -1; }
+html:is(.er-titres-grands, .er-titres-tres-grands) .er-tete-titre:has(+ .er-tete-sous-titre) { margin-bottom: -0.1em; }
 /* Sur les écrans d'ordinateur portable (un MacBook Pro affiche de 1 200 à 1 500 px de large), le titre restait petit
    dans les 446 px de la tête : il grandit plus vite avec la largeur et va plus loin (8 rem au lieu de 7,5 pour un
    titre court), en restant sur ses sept colonnes. */

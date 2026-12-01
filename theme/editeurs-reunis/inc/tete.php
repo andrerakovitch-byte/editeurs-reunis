@@ -107,7 +107,7 @@ function er_tete_page( $a ) {
 	$droite = '' !== $a['image']
 		? '<figure class="er-tete-image">' . $a['image'] . '</figure>'
 		: ( $a['triptyque'] && function_exists( 'er_triptyque_html' ) ? er_triptyque_html( er_triptyque_de_la_page( $maison ) ) : '' );
-	$classes = 'er-tete er-tete-' . $maison . ( '' !== $a['image'] ? ' er-tete-avec-image' : '' ) . ( '' !== $fil ? ' er-tete-avec-fil' : '' );
+	$classes = 'er-tete er-tete-' . $maison . ( '' !== $a['image'] ? ' er-tete-avec-image' : '' ) . ( '' !== $fil ? ' er-tete-avec-fil' : '' ) . ( '' === $droite ? ' er-tete-seule' : '' );
 	return '<section class="' . esc_attr( $classes ) . '">' . $fil . '<div class="er-tete-corps">' . $titre . $droite . '</div></section>'
 		. er_tete_fil_ld( $chemin, $a['titre'] );
 }
