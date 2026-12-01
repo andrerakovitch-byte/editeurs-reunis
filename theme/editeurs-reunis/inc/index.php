@@ -196,15 +196,21 @@ function er_index_rencontre( $p, $a_venir ) {
 }
 
 /**
- * Le titre d'une vidéo ou d'un podcast, en deux tons : s'il finit par le nom de sa série (« Épisode 1 : Le récit de
- * l'arrestation, L'Archipel du Goulag »), la série passe en gris, comme l'auteur d'un livre (G1 aux couleurs de G3,
- * retenu par André le 1er déc. 2026).
+ * Le titre d'une vidéo ou d'un podcast, en deux tons, comme un livre et son auteur (G1 aux couleurs de G3, retenu par
+ * André le 1er déc. 2026) : ce qui suit la dernière virgule d'un épisode de podcast (« Épisode 1 : Le récit de
+ * l'arrestation, L'Archipel du Goulag »), ou le nom de la série quand le titre finit par lui, passe en gris.
  *
  * @param string $titre Le titre, typographié.
  * @param string $serie Le nom de sa série, ou ''.
+ * @param bool   $apres_virgule Un podcast : ce qui suit la dernière virgule passe en gris.
  */
-function er_index_titre_media( $titre, $serie ) {
+function er_index_titre_media( $titre, $serie, $apres_virgule = false ) {
 	$lang = preg_match( '/\p{Cyrillic}/u', $titre ) ? ' lang="ru"' : '';
+	// Un épisode de podcast nomme le livre dont il parle après la dernière virgule : ce livre-là passe en gris.
+	$i = $apres_virgule ? mb_strrpos( $titre, ', ' ) : false;
+	if ( false !== $i && $i > 0 ) {
+		return '<span' . $lang . '>' . esc_html( mb_substr( $titre, 0, $i ) ) . '<span class="er-index-qui">' . esc_html( mb_substr( $titre, $i ) ) . '</span></span>';
+	}
 	$net  = function ( $t ) {
 		$t = html_entity_decode( (string) $t, ENT_QUOTES, 'UTF-8' );
 		return mb_strtolower( trim( str_replace( array( '’', '‘' ), "'", $t ) ) );
@@ -246,7 +252,7 @@ function er_index_media( $p, $quand = '' ) {
 		array(
 			'quand'       => '' !== $quand ? $quand : er_index_jour( $ts ),
 			'ts'          => $ts,
-			'titre'       => er_index_titre_media( $titre, $series && ! is_wp_error( $series ) ? (string) $series[0] : '' ),
+			'titre'       => er_index_titre_media( $titre, $series && ! is_wp_error( $series ) ? (string) $series[0] : '', $podcast ),
 			'lien'        => get_permalink( $id ),
 			'image'       => $image,
 			'vue'         => er_index_vue( $image ),
