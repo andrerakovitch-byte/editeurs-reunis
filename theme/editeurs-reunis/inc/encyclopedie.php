@@ -302,45 +302,56 @@ function er_en_essai() {
 add_action( 'init', 'er_en_essai', 42 );
 
 /**
- * La version d'Un siècle d'histoire en article de l'encyclopédie.
+ * Les pages écrites en article de l'encyclopédie, à la place de leur maquette (une page d'exemple de l'extension
+ * er-bascule), tant que personne ne les a retouchées ; elles suivent ensuite les versions de leur texte. Le chemin,
+ * le pattern, la version. (L'Âge d'argent a sa fonction à lui, er_en_essai(), qui lie aussi l'article à son rayon.)
  */
-const ER_EN_HISTOIRE_VERSION = 2;
+function er_en_pages_essai() {
+	return array(
+		'hist'    => array( 'ymca-press/histoire', 'essai-histoire', 3 ),
+		'encyclo' => array( 'librairie/encyclopedie', 'essai-encyclopedie', 1 ),
+	);
+}
 
 /**
- * Un siècle d'histoire (YMCA-Press) en article de l'encyclopédie (André, 1er déc. 2026, avec ses retouches sur la
- * planche) : à la place de sa maquette, tant que personne ne l'a retouchée ; elle suit ensuite les versions.
+ * Écrit les pages de er_en_pages_essai() qui en ont besoin.
  */
-function er_en_essai_histoire() {
-	if ( (int) get_option( 'er_en_hist_version' ) >= ER_EN_HISTOIRE_VERSION || wp_installing() || get_transient( 'er_en_hist_verrou' ) ) {
+function er_en_poser_essais() {
+	if ( wp_installing() || ! function_exists( 'er_pt_pattern_rendu' ) ) {
 		return;
 	}
-	set_transient( 'er_en_hist_verrou', 1, 60 );
-	$page = get_page_by_path( 'ymca-press/histoire' );
-	if ( $page && function_exists( 'pll_get_post' ) && function_exists( 'pll_default_language' ) ) {
-		$fr   = (int) pll_get_post( $page->ID, pll_default_language() );
-		$page = $fr ? get_post( $fr ) : $page;
+	foreach ( er_en_pages_essai() as $cle => list( $chemin, $pattern, $version ) ) {
+		if ( (int) get_option( 'er_en_' . $cle . '_version' ) >= $version || get_transient( 'er_en_' . $cle . '_verrou' ) ) {
+			continue;
+		}
+		set_transient( 'er_en_' . $cle . '_verrou', 1, 60 );
+		$page = get_page_by_path( $chemin );
+		if ( $page && function_exists( 'pll_get_post' ) && function_exists( 'pll_default_language' ) ) {
+			$fr   = (int) pll_get_post( $page->ID, pll_default_language() );
+			$page = $fr ? get_post( $fr ) : $page;
+		}
+		if ( ! $page instanceof WP_Post ) {
+			delete_transient( 'er_en_' . $cle . '_verrou' );
+			continue;
+		}
+		$empreinte = (string) get_option( 'er_en_' . $cle . '_empreinte' );
+		$a_nous    = '' !== $empreinte && md5( $page->post_content ) === $empreinte;
+		$maquette  = false !== strpos( $page->post_content, 'er-exemple' );
+		if ( $a_nous || $maquette ) {
+			wp_update_post(
+				array(
+					'ID'           => $page->ID,
+					'post_content' => er_pt_pattern_rendu( $pattern ),
+				)
+			);
+			update_post_meta( $page->ID, '_wp_page_template', 'page-encyclopedie' );
+			update_option( 'er_en_' . $cle . '_empreinte', md5( (string) get_post_field( 'post_content', $page->ID, 'raw' ) ), false );
+		}
+		update_option( 'er_en_' . $cle . '_version', $version, false );
+		delete_transient( 'er_en_' . $cle . '_verrou' );
 	}
-	if ( ! $page instanceof WP_Post ) {
-		delete_transient( 'er_en_hist_verrou' );
-		return;
-	}
-	$empreinte = (string) get_option( 'er_en_hist_empreinte' );
-	$a_nous    = '' !== $empreinte && md5( $page->post_content ) === $empreinte;
-	$maquette  = false !== strpos( $page->post_content, 'er-exemple' );
-	if ( $a_nous || $maquette ) {
-		wp_update_post(
-			array(
-				'ID'           => $page->ID,
-				'post_content' => er_pt_pattern_rendu( 'essai-histoire' ),
-			)
-		);
-		update_post_meta( $page->ID, '_wp_page_template', 'page-encyclopedie' );
-		update_option( 'er_en_hist_empreinte', md5( (string) get_post_field( 'post_content', $page->ID, 'raw' ) ), false );
-	}
-	update_option( 'er_en_hist_version', ER_EN_HISTOIRE_VERSION, false );
-	delete_transient( 'er_en_hist_verrou' );
 }
-add_action( 'init', 'er_en_essai_histoire', 43 );
+add_action( 'init', 'er_en_poser_essais', 43 );
 
 /* L'article et son rayon, une seule page ------------------------------------------------------------------------- */
 

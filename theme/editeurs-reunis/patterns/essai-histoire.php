@@ -9,15 +9,17 @@
  *
  * Écrit sur la page « Un siècle d'histoire » (/ymca-press/histoire/) à la place de sa maquette (inc/encyclopedie.php),
  * d'après la planche « Ebauche-Histoire » et les retouches d'André (1er déc. 2026) : la tête sans « YMCA-Press »
- * (« 1921 – aujourd'hui »), chaque chapitre ouvert par son numéro en chiffres romains et ses années dessous, les
- * repères sur une seule colonne. Le texte est celui de la maquette ; les photos sont celles de la maquette, avec leurs
+ * (« 1921 – aujourd'hui »), et plus d'air entre elle et le titre ; chaque chapitre ouvert par son numéro en chiffres
+ * romains et ses années dessous, en petites capitales ; les repères sur une seule colonne ; la date en très grand
+ * coupée en trois lignes. Le texte est celui de la maquette ; les photos sont celles de la maquette, avec leurs
  * légendes ; les crédits qui manquent restent entre crochets.
  *
  * @package editeurs-reunis
  */
 
 $er_h_em  = static fn( $t ) => '<em>' . $t . '</em>';
-$er_h_num = static fn( $romain, $annees ) => $romain . '<br>' . str_replace( ' – ', '&nbsp;–&nbsp;', $annees );
+// Le numéro du chapitre en chiffres romains, ses années dessous, en petites capitales (la retouche d'André sur VI).
+$er_h_num = static fn( $romain, $annees ) => $romain . '<br><span class="er-en-num-annees">' . str_replace( ' – ', '&nbsp;–&nbsp;', $annees ) . '</span>';
 $er_h_chapitres = array(
 	array( 'I', '1921 – 1925', 'la-naissance', 'La naissance' ),
 	array( 'II', '1925 – 1940', 'l-essor', 'L’essor' ),
@@ -32,8 +34,8 @@ $er_h_chapitres = array(
 );
 // phpcs:disable WordPress.Security.EscapeOutput.OutputNotEscaped -- écrit dans le thème ; les morceaux échappent ce qui vient d'ailleurs.
 ?>
-<!-- wp:group {"className":"er-en-tete","layout":{"type":"default"}} -->
-<div class="wp-block-group er-en-tete">
+<!-- wp:group {"className":"er-en-tete er-en-tete-aere","layout":{"type":"default"}} -->
+<div class="wp-block-group er-en-tete er-en-tete-aere">
 <?php echo er_en_p( '1921&nbsp;–&nbsp;aujourd’hui', 'er-en-sur' ); ?>
 <!-- wp:heading {"level":1,"className":"er-en-titre"} -->
 <h1 class="wp-block-heading er-en-titre">Un siècle d’histoire</h1>
@@ -170,7 +172,7 @@ echo er_en_reperes(
 );
 
 // VI. L'Archipel : la date, en grand, puis le chapitre.
-echo er_en_date( 'VI · 1973 – 1974', '28 décembre 1973', $er_h_em( 'L’Archipel du Goulag' ) . ' paraît en russe, rue de la Montagne-Sainte-Geneviève. <span>La file d’attente descend jusqu’à la place Maubert.</span>' );
+echo er_en_date( '1973 – 1974', '28 décembre 1973', $er_h_em( 'L’Archipel du Goulag' ) . ' paraît en russe,<br class="er-en-br"> rue de la Montagne-Sainte-Geneviève.<br class="er-en-br"> <span>La file d’attente descend jusqu’à la place Maubert.</span>' );
 echo er_en_partie(
 	$er_h_num( 'VI', '1973 – 1974' ),
 	'l-archipel',
