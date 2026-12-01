@@ -179,7 +179,7 @@
 
 /* Au téléphone (version 3) : la bande plus basse, plus d'air entre les éléments de la tête et entre les parties. */
 @media (max-width: 781px) {
-	.er-fiche-c > .er-fiche-ariane { padding-top: 16px; }
+	.er-fiche-c > .er-fiche-ariane { padding-top: 20px; }
 	.er-fiche-c > .er-fiche-bande { margin-top: 16px !important; padding-top: 48px; padding-bottom: 52px; }
 	.er-fiche-c .er-fiche-bande .woocommerce-product-gallery { width: 240px !important; }
 	.er-fiche-c .er-fiche-bande .woocommerce-product-gallery .woocommerce-product-gallery__image img { max-height: 345px; }

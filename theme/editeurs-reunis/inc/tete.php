@@ -5,8 +5,9 @@
  *
  * Sur la teinte pâle de la maison, comme la bande qui la ferme (la tête et la bande ne font qu'un bloc ; en défilant,
  * la tête s'en va et la bande s'accroche) :
- * - le fil, en haut à gauche : le point de la maison, puis le chemin, en petites capitales ; les faits en face, à
- *   droite (« 8 expositions depuis 2019 », « 312 livres ») ;
+ * - le fil, en haut à gauche : le point de la maison, puis le chemin, en petites capitales (le fil B du 1er déc. 2026,
+ *   inc/fil.php) ; les faits en face, à droite (« 8 expositions depuis 2019 », « 312 livres »), qui ne s'affichent
+ *   plus ;
  * - le titre (titre-page) sur 7 colonnes, le chapô sur 5, alignés par le bas ; sans chapô, le titre prend la largeur ;
  * - une image, s'il y en a une (le portrait d'une personne), sur 2 colonnes à gauche du titre ;
  * - le nom russe de la page, en très grand et en filigrane, a été retiré le 25 novembre 2026 (« trop, surtout au
@@ -83,22 +84,12 @@ function er_tete_page( $a ) {
 		);
 	}
 	$chemin = array_merge( $chemin, $a['fil'] );
-	$morceaux = array();
-	foreach ( $chemin as $c ) {
-		$morceaux[] = empty( $c['lien'] ) ? '<span>' . esc_html( $c['texte'] ) . '</span>' : '<a href="' . esc_url( $c['lien'] ) . '">' . esc_html( $c['texte'] ) . '</a>';
-	}
-	$points = 'aucune' === $maison
-		? '<span class="er-tete-point er-tete-point-librairie"></span><span class="er-tete-point er-tete-point-ymca"></span><span class="er-tete-point er-tete-point-centre"></span>'
-		: '<span class="er-tete-point"></span>';
-	$fil = '<div class="er-tete-haut"><nav class="er-tete-fil" aria-label="' . esc_attr__( 'Fil d’Ariane', 'editeurs-reunis' ) . '"><span class="er-tete-points" aria-hidden="true">' . $points . '</span>'
-		. implode( '<span class="er-tete-sep" aria-hidden="true">/</span>', $morceaux ) . '</nav>'
-		. ( '' !== $a['faits'] ? '<p class="er-tete-faits">' . esc_html( $a['faits'] ) . '</p>' : '' ) . '</div>';
-
-	// La tête retenue le 26 novembre 2026 (S1 et T1, canevas « Les pages intérieures, dans la direction ») : sur le
-	// blanc, 400 px de haut, le grand titre en bas à gauche, et à droite le triptyque de la page (inc/triptyques.php),
-	// ou le portrait d'une personne. Le fil, les faits et le chapô ne s'affichent plus ; le fil reste pour les moteurs
-	// de recherche (er_tete_fil_ld()).
-	unset( $fil, $points );
+	// Le fil d'Ariane B (1er déc. 2026 ; inc/fil.php), le même sur tout le site, en haut à gauche de la tête ; le chemin
+	// ci-dessus reste pour les moteurs de recherche (er_tete_fil_ld()). La tête retenue le 26 novembre 2026 (S1 et T1,
+	// canevas « Les pages intérieures, dans la direction ») : sur le blanc, 446 px de haut, le grand titre en bas à
+	// gauche, et à droite le triptyque de la page (inc/triptyques.php), ou le portrait d'une personne. Les faits et le
+	// chapô ne s'affichent plus.
+	$fil = function_exists( 'er_fil' ) ? er_fil() : '';
 	$balise = $a['h1'] ? 'h1' : 'p';
 	$long   = mb_strlen( $a['titre'] );
 	$taille = $long <= 16 ? 'grand' : ( $long <= 30 ? 'moyen' : ( $long <= 52 ? 'long' : 'tres-long' ) );
@@ -114,8 +105,8 @@ function er_tete_page( $a ) {
 	$droite = '' !== $a['image']
 		? '<figure class="er-tete-image">' . $a['image'] . '</figure>'
 		: ( $a['triptyque'] && function_exists( 'er_triptyque_html' ) ? er_triptyque_html( er_triptyque_de_la_page( $maison ) ) : '' );
-	$classes = 'er-tete er-tete-' . $maison . ( '' !== $a['image'] ? ' er-tete-avec-image' : '' );
-	return '<section class="' . esc_attr( $classes ) . '"><div class="er-tete-corps">' . $titre . $droite . '</div></section>'
+	$classes = 'er-tete er-tete-' . $maison . ( '' !== $a['image'] ? ' er-tete-avec-image' : '' ) . ( '' !== $fil ? ' er-tete-avec-fil' : '' );
+	return '<section class="' . esc_attr( $classes ) . '">' . $fil . '<div class="er-tete-corps">' . $titre . $droite . '</div></section>'
 		. er_tete_fil_ld( $chemin, $a['titre'] );
 }
 

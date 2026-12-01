@@ -15,6 +15,7 @@ require get_template_directory() . '/inc/recherche.php';
 require get_template_directory() . '/inc/entete.php';
 require get_template_directory() . '/inc/bande.php';
 require get_template_directory() . '/inc/tete.php';
+require get_template_directory() . '/inc/fil.php';
 require get_template_directory() . '/inc/triptyques.php';
 require get_template_directory() . '/inc/index.php';
 require get_template_directory() . '/inc/accueil-phrase.php';

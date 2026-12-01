@@ -1,0 +1,62 @@
+/* --------------------------------------------------------------------------
+   Le fil d'Ariane B, le même sur tout le site (retenu le 1er déc. 2026 ; inc/fil.php) : le point de couleur de la
+   maison, puis le chemin en petites capitales, ses étapes séparées par des points médians gris pâle. Toujours à la
+   même place : en haut à gauche, 32 px sous l'en-tête (20 au téléphone), au bord de la marge. Dans la tête des pages,
+   en haut de la page d'un livre, d'un article, d'une rencontre, d'une exposition, d'une vidéo et d'une page de texte.
+   -------------------------------------------------------------------------- */
+
+.er-fil {
+	display: block;
+	margin: 0;
+	font-size: 0.6875rem;
+	font-weight: 600;
+	letter-spacing: 0.16em;
+	line-height: 1.7;
+	text-transform: uppercase;
+	color: var(--wp--preset--color--discret);
+}
+.er-fil a { color: inherit; text-decoration: none; transition: color 160ms ease; }
+.er-fil a:hover, .er-fil a:focus-visible { color: var(--wp--preset--color--contrast); text-decoration: underline; text-underline-offset: 0.3em; }
+.er-fil-points { display: inline-flex; gap: 4px; margin-right: 12px; vertical-align: 1px; }
+.er-fil-point { display: block; width: 7px; height: 7px; border-radius: 50%; background: var(--wp--preset--color--discret); }
+.er-fil-librairie .er-fil-point, .er-fil-point-librairie { background: var(--wp--preset--color--point-librairie); }
+.er-fil-ymca .er-fil-point, .er-fil-point-ymca { background: var(--wp--preset--color--point-ymca); }
+.er-fil-centre .er-fil-point, .er-fil-point-centre { background: var(--wp--preset--color--point-centre); }
+.er-fil-sep { margin: 0 10px; color: #8C8C87; }
+
+/* Sa bande, en haut des pages qui ont leur ouverture à elles (un article, une rencontre, une exposition, une vidéo) :
+   de bord à bord, au bord de la marge, 40 px au-dessus du titre (le canevas). La page ne garde pas son air du haut. */
+.er-fil-bande {
+	box-sizing: border-box;
+	width: calc(100vw - var(--er-barre-defilement, 0px));
+	max-width: none !important;
+	margin-block: 0 !important;
+	margin-inline: calc(50% - 50vw + var(--er-barre-defilement, 0px) / 2) !important;
+	padding: 32px var(--wp--style--root--padding-right, 5rem) 0 var(--wp--style--root--padding-left, 5rem);
+}
+main:has(> .er-fil-bande:first-child) { padding-top: 0 !important; }
+.er-fil-bande + * { margin-block-start: 40px !important; }
+.er-fil-bande + .er-x-entete { margin-block-start: 0 !important; padding-top: 40px; }
+
+/* Dans la tête d'une page et d'une page de texte : en haut à gauche, le titre reste calé en bas. */
+.er-tete > .er-fil,
+.er-tete-texte > .er-fil {
+	position: absolute;
+	top: 32px;
+	left: var(--wp--style--root--padding-left, 5rem);
+	right: var(--wp--style--root--padding-right, 5rem);
+	margin: 0 !important;
+}
+.er-tete-texte { position: relative; }
+
+@media (max-width: 781px) {
+	.er-fil-bande { padding-top: 20px; }
+	.er-fil-bande + * { margin-block-start: 28px !important; }
+	.er-fil-bande + .er-x-entete { padding-top: 28px; }
+	/* Au téléphone, la tête n'a plus de hauteur fixe : le fil reste dans le cours de la page, au-dessus du titre. */
+	.er-tete.er-tete-avec-fil,
+	.er-tete-texte:has(> .er-fil) { flex-direction: column; align-items: stretch; padding-top: 20px !important; }
+	.er-tete-texte:has(> .er-fil) { justify-content: space-between; }
+	.er-tete > .er-fil,
+	.er-tete-texte > .er-fil { position: static; margin-bottom: 28px !important; }
+}

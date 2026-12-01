@@ -388,6 +388,20 @@ function wc_tax_enabled() {
 	return isset( $GLOBALS['er_test_taux_livraison'] );
 }
 
+function esc_attr__( $t, $d = '' ) {
+	return esc_attr( $t );
+}
+if ( ! function_exists( 'untrailingslashit' ) ) {
+	function untrailingslashit( $t ) {
+		return rtrim( (string) $t, '/\\' );
+	}
+}
+if ( ! function_exists( 'wp_parse_url' ) ) {
+	function wp_parse_url( $u, $partie = -1 ) {
+		return parse_url( $u, $partie );
+	}
+}
+
 /* Les fichiers testés ------------------------------------------------------------------------------------------ */
 
 foreach ( array(
@@ -411,6 +425,7 @@ foreach ( array(
 	'plugin/er-librairie/inc/evenements.php',
 	'theme/editeurs-reunis/inc/bande.php',
 	'theme/editeurs-reunis/inc/tete.php',
+	'theme/editeurs-reunis/inc/fil.php',
 	'theme/editeurs-reunis/inc/photos-triptyque.php',
 ) as $fichier ) {
 	require_once ER_RACINE . '/' . $fichier;

@@ -1,0 +1,44 @@
+<?php
+/**
+ * Le fil d'Ariane (theme/editeurs-reunis/inc/fil.php).
+ *
+ * @package editeurs-reunis
+ */
+
+function test_fil_sans_etapes_pas_de_fil() {
+	egal( '', er_fil_html( 'librairie', array() ) );
+}
+
+function test_fil_le_point_de_la_maison_et_les_points_medians() {
+	$html = er_fil_html(
+		'centre',
+		array(
+			array( 'texte' => 'Journal', 'lien' => 'https://exemple.fr/journal/' ),
+			array( 'texte' => 'Il y a cent ans', 'lien' => 'https://exemple.fr/genre/il-y-a-cent-ans/' ),
+		)
+	);
+	vrai( false !== strpos( $html, 'class="er-fil er-fil-centre"' ), 'la maison du fil' );
+	egal( 1, substr_count( $html, 'er-fil-point"' ), 'un seul point' );
+	egal( 1, substr_count( $html, 'er-fil-sep' ), 'un point médian entre deux étapes' );
+	vrai( false !== strpos( $html, '<a href="https://exemple.fr/journal/">Journal</a>' ), 'les étapes sont des liens' );
+}
+
+function test_fil_sans_maison_les_trois_points() {
+	$html = er_fil_html( 'aucune', array( array( 'texte' => 'Sujet' ) ) );
+	egal( 3, substr_count( $html, 'class="er-fil-point er-fil-point-' ), 'les trois points' );
+	vrai( false !== strpos( $html, '<span>Sujet</span>' ), 'une étape sans adresse reste du texte' );
+}
+
+function test_fil_ne_redit_pas_la_page_ou_l_on_est() {
+	$etapes = array(
+		array( 'texte' => 'Littérature', 'lien' => 'https://exemple.fr/rayon/litterature/' ),
+		array( 'texte' => 'Romans', 'lien' => 'https://exemple.fr/rayon/litterature/romans/' ),
+	);
+	$_SERVER['REQUEST_URI'] = '/rayon/litterature/?vue=liste';
+	$fil                    = er_fil_chemin( '', $etapes );
+	egal( array(), $fil['etapes'], 'le fil s’arrête avant la page où l’on est' );
+	egal( 'aucune', $fil['maison'] );
+	$_SERVER['REQUEST_URI'] = '/livre/un-livre/';
+	egal( 2, count( er_fil_chemin( '', $etapes )['etapes'] ), 'ailleurs, tout le chemin' );
+	unset( $_SERVER['REQUEST_URI'] );
+}

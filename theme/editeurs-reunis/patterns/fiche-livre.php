@@ -5,7 +5,7 @@
  * Categories: editeurs-reunis
  * Inserter: no
  *
- * Version C (canevas « La page d'un livre », retenue le 30 nov. 2026) : le livre au centre, sur une bande beige de
+ * Version C (canevas « La page d'un livre », retenue le 30 nov. 2026) : en haut, le fil d'Ariane (inc/fil.php) ; le livre au centre, sur une bande beige de
  * marge à marge, avec « Feuilleter » dessous quand le livre a des pages à montrer (er/fiche-feuilleter,
  * inc/extraits.php) ; dessous, centrés, les mentions, le titre en Garamond italique, l'auteur en capitales, le prix,
  * puis « Ajouter au panier » ; après un filet, le triptyque des pages types : le mot du libraire à gauche
@@ -22,7 +22,7 @@
 <main class="wp-block-group er-fiche er-fiche-c" style="padding-bottom:var(--wp--preset--spacing--60)">
 	<!-- wp:group {"align":"full","className":"er-fiche-ariane","layout":{"type":"default"}} -->
 	<div class="wp-block-group alignfull er-fiche-ariane">
-		<!-- wp:woocommerce/breadcrumbs {"fontSize":"x-small"} /-->
+		<!-- wp:editeurs-reunis/fil {"bande":false} /-->
 
 		<!-- wp:woocommerce/store-notices /-->
 	</div>
