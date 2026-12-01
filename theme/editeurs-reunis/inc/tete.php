@@ -67,7 +67,7 @@ function er_tete_page( $a ) {
 			'mot'        => null,
 			'image'      => '',
 			'sous_titre' => '',
-			'triptyque'  => true,
+			'triptyque'  => false,
 		)
 	);
 	$maison = in_array( $a['maison'], array( 'librairie', 'ymca', 'centre' ), true ) ? $a['maison'] : 'aucune';
@@ -101,7 +101,9 @@ function er_tete_page( $a ) {
 	}
 	$titre  = '<div class="er-tete-titres"><' . $balise . ' class="er-tete-titre er-tete-titre-' . $taille . '"' . ( preg_match( '/\p{Cyrillic}/u', $a['titre'] ) ? ' lang="ru"' : '' ) . '>' . esc_html( $a['titre'] ) . '</' . $balise . '>'
 		. ( '' !== $a['sous_titre'] ? '<p class="er-tete-sous-titre">' . esc_html( $a['sous_titre'] ) . '</p>' : '' ) . '</div>';
-	// Sans triptyque (la Librairie et ses rayons, 30 nov. 2026), la tête garde sa hauteur : celle du menu, partout.
+	// Sans triptyque (la Librairie et ses rayons le 30 nov. 2026, toutes les pages le 1er déc. : « le grand titre en
+	// Garamond est un élément graphique suffisant », André), la tête garde sa hauteur : celle du menu, partout. Le
+	// triptyque ne revient que si on le demande ('triptyque' => true).
 	$droite = '' !== $a['image']
 		? '<figure class="er-tete-image">' . $a['image'] . '</figure>'
 		: ( $a['triptyque'] && function_exists( 'er_triptyque_html' ) ? er_triptyque_html( er_triptyque_de_la_page( $maison ) ) : '' );
