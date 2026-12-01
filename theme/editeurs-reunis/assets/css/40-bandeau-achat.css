@@ -53,11 +53,28 @@
 	text-decoration: none;
 }
 .er-fiche-bandeau__achat .er-carte__ajouter::before { content: none; }
+/* Au téléphone (version A, retenue le 1er déc. 2026, canevas « Le bandeau d'achat au téléphone ») : sans la
+   miniature, le titre sur deux lignes au plus, le prix dessous, le bouton à droite. */
 @media (max-width: 781px) {
-	.er-fiche-bandeau { gap: 12px; min-height: 64px; }
-	.er-fiche-bandeau__auteur { display: none; }
-	.er-fiche-bandeau__titre { font-size: 1.1875rem; }
-	.er-fiche-bandeau__achat { gap: 10px; }
-	.er-fiche-bandeau__achat .er-reco-prix { font-size: 1rem; }
-	.er-fiche-bandeau__achat .er-carte__ajouter { padding: 0.8em 1.2em; font-size: 0.8125rem; }
+	.er-fiche-bandeau {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) auto;
+		grid-template-areas: "mots bouton" "prix bouton";
+		column-gap: 16px;
+		row-gap: 5px;
+		min-height: 72px;
+	}
+	.er-fiche-bandeau__couv, .er-fiche-bandeau__auteur { display: none; }
+	.er-fiche-bandeau__mots { grid-area: mots; align-self: end; }
+	.er-fiche-bandeau__titre {
+		display: -webkit-box;
+		-webkit-box-orient: vertical;
+		-webkit-line-clamp: 2;
+		font-size: 1.25rem;
+		line-height: 1.08;
+		white-space: normal;
+	}
+	.er-fiche-bandeau__achat { display: contents; }
+	.er-fiche-bandeau__achat > :not(.er-carte__ajouter) { grid-area: prix; align-self: start; font-size: 0.875rem; font-weight: 500; }
+	.er-fiche-bandeau__achat .er-carte__ajouter { grid-area: bouton; align-self: center; padding: 0.8em 1.2em; font-size: 0.8125rem; }
 }
