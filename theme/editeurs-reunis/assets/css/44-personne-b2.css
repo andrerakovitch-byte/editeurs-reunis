@@ -16,6 +16,7 @@ html .er-en.er-pb2 .er-en-tete .er-pb2-nom {
 	line-height: 0.933 !important;
 	text-wrap: balance;
 }
+.er-pb2-nom-ligne { display: block; }
 .er-pb2 .er-en-ru { margin-top: 72px !important; }
 .er-pb2 .er-en-chapo { margin-top: 80px !important; }
 

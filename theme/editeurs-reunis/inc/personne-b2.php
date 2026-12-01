@@ -26,6 +26,20 @@ function er_pb2_annee( $texte ) {
 }
 
 /**
+ * Le nom sur deux lignes, comme sur la planche T1 : le prénom, puis le nom (le dernier mot).
+ *
+ * @param string $nom Le nom.
+ */
+function er_pb2_nom( $nom ) {
+	$nom = trim( (string) $nom );
+	$i   = strrpos( $nom, ' ' );
+	if ( false === $i ) {
+		return esc_html( $nom );
+	}
+	return '<span class="er-pb2-nom-ligne">' . esc_html( substr( $nom, 0, $i ) ) . '</span> <span class="er-pb2-nom-ligne">' . esc_html( substr( $nom, $i + 1 ) ) . '</span>';
+}
+
+/**
  * La biographie en parties : chaque <h3> ouvre une partie (son titre, son ancre, son texte).
  *
  * @param string $html La biographie, codes courts déjà dépliés.
@@ -74,7 +88,7 @@ function er_pb2_ouverture( $t, $livres = null ) {
 	}
 	$tete = '<header class="er-en-tete er-pb2-tete">'
 		. ( '' !== $sur ? '<p class="er-en-sur">' . esc_html( $sur ) . '</p>' : '' )
-		. '<h1 class="er-en-titre er-pb2-nom">' . esc_html( $t->name ) . '</h1>'
+		. '<h1 class="er-en-titre er-pb2-nom">' . er_pb2_nom( $t->name ) . '</h1>'
 		. ( '' !== $russe ? '<p class="er-en-ru"' . ( preg_match( '/\p{Cyrillic}/u', $russe ) ? ' lang="ru"' : '' ) . '>' . esc_html( $russe ) . '</p>' : '' )
 		. $chapo
 		. ( $naissance || $deces ? '<p class="er-en-sig">' . esc_html( implode( ' · ', array_filter( array( $naissance, $deces ) ) ) ) . '</p>' : '' )

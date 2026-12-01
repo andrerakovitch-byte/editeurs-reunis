@@ -111,6 +111,68 @@
 	.er-pd-mention { transform: none; transition: none; }
 }
 
+/* L'arborescence. */
+.er-pd-plan {
+	display: grid;
+	grid-template-columns: repeat(5, minmax(0, 1fr));
+	column-gap: 40px;
+	margin-top: var(--er-pd-air);
+	padding-top: 4rem;
+	border-top: 1px solid var(--wp--preset--color--filet);
+}
+.er-pd .er-pd-tete {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	margin: 0;
+	font-family: inherit;
+	font-size: 0.6875rem;
+	font-weight: 600;
+	line-height: 1.4;
+	letter-spacing: 0.16em;
+	text-transform: uppercase;
+}
+.er-pd-point { flex: none; width: 7px; height: 7px; border-radius: 50%; }
+.er-pd-point[data-maison="librairie"] { background: var(--wp--preset--color--point-librairie); }
+.er-pd-point[data-maison="ymca"] { background: var(--wp--preset--color--point-ymca); }
+.er-pd-point[data-maison="centre"] { background: var(--wp--preset--color--point-centre); }
+.er-pd-liste {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+	margin: 28px 0 0;
+	padding: 0;
+	list-style: none;
+	font-size: 1.0625rem;
+	font-weight: 500;
+	line-height: 1.35;
+}
+.er-pd-liste li { margin: 0; }
+.er-pd-texte { margin: 20px 0 0; font-size: 1.0625rem; font-weight: 500; line-height: 1.35; }
+.er-pd-tete + .er-pd-texte { margin-top: 28px; }
+
+/* Tout en bas. */
+.er-pd-bas {
+	display: flex;
+	justify-content: space-between;
+	align-items: flex-end;
+	gap: 40px;
+	margin-top: var(--er-pd-air);
+	padding-top: 40px;
+	border-top: 1px solid var(--wp--preset--color--filet);
+}
+/* Le nom, le même que dans l'en-tête (assets/css/02-en-tete.css, .er-barre .er-logo) : 15 px, gras, 0,72 em entre
+   les lettres, 1,33 d'interligne ; 10 px au téléphone. */
+.er-pd .er-logo { line-height: 1.33; }
+.er-pd .er-logo a { font-size: 0.9375rem; letter-spacing: 0.72em; white-space: nowrap; }
+.er-pd .er-logo a:hover { text-decoration: none; }
+.er-pd-petit {
+	max-width: 34em;
+	margin: 0;
+	font-size: 0.8125rem;
+	line-height: 1.6;
+	color: var(--wp--preset--color--discret);
+}
 .er-pd-petit .er-pd-souligne,
 .er-pd-langues .est-actuelle { color: var(--wp--preset--color--contrast); }
 .er-pd-fin { white-space: nowrap; text-align: right; }

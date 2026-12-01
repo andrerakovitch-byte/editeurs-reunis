@@ -25,3 +25,8 @@ function test_pb2_sans_debut_pas_de_partie_vide() {
 	egal( 1, count( $parties ) );
 	egal( 'Une', $parties[0][0] );
 }
+
+function test_pb2_le_nom_sur_deux_lignes() {
+	egal( '<span class="er-pb2-nom-ligne">Alexandre</span> <span class="er-pb2-nom-ligne">Soljenitsyne</span>', er_pb2_nom( 'Alexandre Soljenitsyne' ) );
+	egal( 'Homère', er_pb2_nom( 'Homère' ), 'un seul mot, une seule ligne' );
+}
