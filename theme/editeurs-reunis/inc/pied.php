@@ -5,7 +5,8 @@
  * Retenu le 26 novembre 2026, planche « P · Le blanc » du canevas « Une nouvelle page d'accueil, aérée », avec les
  * corrections d'André : le titre « S’inscrire à la newsletter », sans phrase dessous ; le bouton réduit à sa flèche ;
  * les horaires sans la ligne des jours de fermeture. Trois étages, séparés par beaucoup d'air :
- * 1. l'inscription, en grand, et son champ ;
+ * 1. l'inscription, sur un fond papier : une phrase en Garamond, le champ dedans (la lettre C, retenue le 1er déc.
+ *    2026 ; le titre ne reste que pour les lecteurs d'écran) ;
  * 2. l'arborescence en cinq colonnes, un point de couleur par maison : la librairie (ses rayons, tirés des catégories de
  *    WooCommerce, comme le menu), YMCA-Press et le centre culturel (er_pages_des_maisons(), comme l'en-tête), nous
  *    rendre visite, les informations ;
@@ -73,24 +74,28 @@ function er_pied_colonne( $titre, $maison, $liens ) {
 function er_pied_html() {
 	// L'inscription : le formulaire, ou ce qu'il en est après l'envoi (?lettre=merci ou ?lettre=erreur).
 	$etat = isset( $_GET['lettre'] ) ? sanitize_key( wp_unslash( $_GET['lettre'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- un simple retour d'état, rien n'est enregistré.
+	// La lettre C, fond papier (André, 1er déc. 2026) : une phrase en Garamond, « Recevoir la lettre du centre culturel
+	// à [votre adresse] → », le champ dans la phrase ; ce qu'on fait de l'adresse n'apparaît qu'au clic dans le champ
+	// (et reste tant qu'il y a une adresse, ou une erreur). Au téléphone, « S'inscrire » sous la phrase.
 	if ( 'merci' === $etat ) {
 		$formulaire = '<p class="er-pd-reponse" role="status">' . esc_html__( 'Merci, c’est noté : vous recevrez la prochaine lettre.', 'editeurs-reunis' ) . '</p>';
 	} else {
-		$formulaire = '<form class="er-pd-form" method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '">'
+		$erreur     = 'erreur' === $etat;
+		$formulaire = '<form class="er-pd-form' . ( $erreur ? ' est-erreur' : '' ) . '" method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '">'
 			. '<input type="hidden" name="action" value="er_lettre">'
 			. '<input type="hidden" name="langue" value="' . esc_attr( function_exists( 'er_langue' ) ? er_langue() : substr( determine_locale(), 0, 2 ) ) . '">'
 			. wp_referer_field( false )
 			// Un champ que seuls les robots remplissent.
 			. '<p class="er-pd-piege" aria-hidden="true"><label>' . esc_html__( 'Ne pas remplir', 'editeurs-reunis' ) . ' <input type="text" name="site" tabindex="-1" autocomplete="off"></label></p>'
-			. '<label class="screen-reader-text" for="er-pd-courriel">' . esc_html__( 'Votre adresse électronique', 'editeurs-reunis' ) . '</label>'
-			. '<input id="er-pd-courriel" class="er-pd-champ" type="email" name="courriel" required placeholder="' . esc_attr__( 'Votre adresse électronique', 'editeurs-reunis' ) . '" autocomplete="email"' . ( 'erreur' === $etat ? ' aria-invalid="true" aria-describedby="er-pd-erreur"' : '' ) . '>'
-			. '<button class="er-pd-bouton" type="submit"><span class="screen-reader-text">' . esc_html__( 'S’inscrire', 'editeurs-reunis' ) . '</span>'
-			. '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>'
-			. '</form>'
+			. '<p class="er-pd-phrase"><label for="er-pd-courriel">' . esc_html__( 'Recevoir la lettre', 'editeurs-reunis' ) . '<br class="er-pd-br"> ' . esc_html__( 'du centre culturel à', 'editeurs-reunis' ) . '</label> '
+			. '<input id="er-pd-courriel" class="er-pd-champ" type="email" name="courriel" required placeholder="' . esc_attr__( 'votre adresse', 'editeurs-reunis' ) . '" autocomplete="email" aria-describedby="er-pd-mention' . ( $erreur ? ' er-pd-erreur' : '' ) . '"' . ( $erreur ? ' aria-invalid="true"' : '' ) . '>'
+			. '<button class="er-pd-bouton" type="submit"><span class="er-pd-bouton-texte">' . esc_html__( 'S’inscrire', 'editeurs-reunis' ) . '</span>'
+			. '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></p>'
 			// Ce qu'on fait de l'adresse, au moment où on la donne (RGPD, art. 13).
-			. '<p class="er-pd-mention">' . esc_html__( 'Votre adresse ne sert qu’à vous envoyer la lettre ; chaque lettre permet de se désinscrire.', 'editeurs-reunis' )
-			. ' <a href="' . esc_url( er_lien( 'politique-de-confidentialite/' ) ) . '">' . esc_html__( 'Vos données', 'editeurs-reunis' ) . '</a></p>'
-			. ( 'erreur' === $etat ? '<p id="er-pd-erreur" class="er-pd-reponse est-erreur" role="alert">' . esc_html__( 'Cette adresse ne semble pas valide : pouvez-vous la vérifier ?', 'editeurs-reunis' ) . '</p>' : '' );
+			. '<p class="er-pd-mention" id="er-pd-mention">' . esc_html__( 'En vous inscrivant à notre newsletter, vous acceptez', 'editeurs-reunis' )
+			. ' <a href="' . esc_url( er_lien( 'politique-de-confidentialite/' ) ) . '">' . esc_html__( 'notre politique de confidentialité', 'editeurs-reunis' ) . '</a>.</p>'
+			. '</form>'
+			. ( $erreur ? '<p id="er-pd-erreur" class="er-pd-reponse est-erreur" role="alert">' . esc_html__( 'Cette adresse ne semble pas valide : pouvez-vous la vérifier ?', 'editeurs-reunis' ) . '</p>' : '' );
 	}
 
 	// L'arborescence.
@@ -143,7 +148,7 @@ function er_pied_html() {
 
 	return '<div class="er-pd">'
 		. '<div class="er-pd-lettre" id="er-lettre">'
-		. '<h2 class="er-pd-titre">' . esc_html__( 'S’inscrire à la newsletter', 'editeurs-reunis' ) . '</h2>'
+		. '<h2 class="er-pd-titre screen-reader-text">' . esc_html__( 'S’inscrire à la newsletter', 'editeurs-reunis' ) . '</h2>'
 		. '<div class="er-pd-inscription">' . $formulaire . '</div>'
 		. '</div>'
 		. '<nav class="er-pd-plan" aria-label="' . esc_attr__( 'Plan du site', 'editeurs-reunis' ) . '">' . $colonnes . '</nav>'

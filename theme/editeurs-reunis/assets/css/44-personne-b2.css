@@ -50,8 +50,9 @@ html .er-en.er-pb2 .er-en-tete .er-pb2-nom {
 html .er-pb2 .er-pb2-rangee .er-r-vue-titre { font-size: clamp(1.3125rem, 1.8vw, 1.625rem); line-height: 1.12; text-wrap: balance; }
 html .er-pb2 .er-pb2-rangee .er-r-vue-sous { align-items: center; }
 
-/* Ses livres, ses rôles : le titre au centre, en Garamond, sous un filet. */
-.er-librairie-pb2 .er-auteur-livres {
+/* Ses livres, ses rôles (et « À la librairie », sous un article de l'encyclopédie, au rayon qu'il ouvre) : le titre
+   au centre, en Garamond, sous un filet. */
+.er-librairie-article .er-auteur-livres {
 	margin-top: 144px !important;
 	padding-top: 72px;
 	border-top: 1px solid var(--wp--preset--color--filet);
@@ -64,7 +65,7 @@ html .er-pb2 .er-pb2-rangee .er-r-vue-sous { align-items: center; }
 	letter-spacing: -0.012em;
 	-webkit-font-smoothing: auto;
 }
-.er-librairie-pb2 .er-auteur-livres + .er-rayonnage { margin-top: 48px !important; }
+.er-librairie-article .er-auteur-livres + .er-rayonnage { margin-top: 48px !important; }
 
 /* La fin : les photos, s'il y en a ; « Pour aller plus loin », les liens en grands mots, au centre. */
 .er-pb2-fin { margin-top: 0 !important; }
@@ -108,8 +109,13 @@ html .er-pb2 .er-pb2-rangee .er-r-vue-sous { align-items: center; }
 	.er-pb2 .er-pb2-rangee .er-r-vue-cadre { height: 15rem; }
 	.er-pb2 .er-pb2-rangee .er-r-vue-texte { padding-inline: 4px; }
 	html .er-pb2 .er-pb2-rangee .er-r-vue-titre { font-size: 1.25rem; }
-	.er-librairie-pb2 .er-auteur-livres { margin-top: 72px !important; padding-top: 48px; }
+	.er-librairie-article .er-auteur-livres { margin-top: 72px !important; padding-top: 48px; }
 	.er-pb2-photos { margin-top: 72px; }
 	.er-pb2-photos ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 	.er-pb2-loin { margin: 72px 20px 0; padding: 48px 0 72px; }
 }
+
+/* Le rayon ouvert par un article de l'encyclopédie (l'Âge d'argent) : l'article, puis ses livres, puis la suite des
+   chapitres (inc/encyclopedie.php). La suite garde son filet, sous les livres. */
+.er-en-rayon-suite { margin-top: 96px !important; }
+.er-en-rayon-suite .er-en-suite { margin-top: 0 !important; }

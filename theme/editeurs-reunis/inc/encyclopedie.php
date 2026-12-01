@@ -10,12 +10,17 @@
  * les morceaux ci-dessous, et la page d'essai : L'Âge d'argent (patterns/essai-age-d-argent.php), à la place de sa
  * maquette, tant que personne ne l'a retouchée dans l'éditeur.
  *
+ * Un article et un rayon peuvent ne faire qu'une page (André, 1er déc. 2026 : « l'encyclopédie permet de fusionner les
+ * deux pages actuelles âge argent en une seule », au rayon) : le rayon lié à un article (le champ « L'article de
+ * l'encyclopédie » de sa fiche) s'ouvre sur l'article, puis viennent « À la librairie », ses livres et leurs filtres,
+ * et la suite des chapitres ; l'adresse de l'article mène au rayon.
+ *
  * @package editeurs-reunis
  */
 
 defined( 'ABSPATH' ) || exit;
 
-const ER_EN_AGE_VERSION = 1;
+const ER_EN_AGE_VERSION = 2;
 
 /**
  * Une partie : son numéro, son intertitre (avec son ancre, pour le sommaire), ses paragraphes.
@@ -149,6 +154,11 @@ function er_en_essai() {
 	$empreinte = (string) get_option( 'er_en_age_empreinte' );
 	$a_nous    = '' !== $empreinte && md5( $page->post_content ) === $empreinte;
 	$maquette  = false !== strpos( $page->post_content, 'er-exemple' );
+	// La version 2 : l'article et le rayon de l'Âge d'argent ne font plus qu'une page, au rayon.
+	$rayon = get_term_by( 'slug', 'age-d-argent', 'product_cat' );
+	if ( $rayon instanceof WP_Term && ! get_term_meta( $rayon->term_id, 'er_encyclopedie', true ) ) {
+		update_term_meta( $rayon->term_id, 'er_encyclopedie', $page->ID );
+	}
 	if ( $a_nous || $maquette ) {
 		wp_update_post(
 			array(
@@ -163,3 +173,141 @@ function er_en_essai() {
 	delete_transient( 'er_en_age_verrou' );
 }
 add_action( 'init', 'er_en_essai', 42 );
+
+/* L'article et son rayon, une seule page ------------------------------------------------------------------------- */
+
+/**
+ * L'article de l'encyclopédie lié à un rayon, s'il y en a un, publié (sa version française).
+ *
+ * @param WP_Term|mixed $terme Le rayon.
+ * @return WP_Post|null
+ */
+function er_en_article_du_rayon( $terme ) {
+	if ( ! $terme instanceof WP_Term || 'product_cat' !== $terme->taxonomy ) {
+		return null;
+	}
+	$id = (int) get_term_meta( $terme->term_id, 'er_encyclopedie', true );
+	if ( $id && function_exists( 'pll_get_post' ) && function_exists( 'pll_current_language' ) ) {
+		$id = (int) ( pll_get_post( $id, pll_current_language() ) ?: $id );
+	}
+	$page = $id ? get_post( $id ) : null;
+	return $page instanceof WP_Post && 'publish' === $page->post_status ? $page : null;
+}
+
+/**
+ * Le rayon auquel un article de l'encyclopédie mène, s'il y en a un.
+ *
+ * @param int $page L'article.
+ * @return WP_Term|null
+ */
+function er_en_rayon_de_l_article( $page ) {
+	$ids = array_unique( array_filter( array( (int) $page, function_exists( 'pll_get_post' ) && function_exists( 'pll_default_language' ) ? (int) pll_get_post( (int) $page, pll_default_language() ) : 0 ) ) );
+	foreach ( $ids as $id ) {
+		$termes = get_terms(
+			array(
+				'taxonomy'   => 'product_cat',
+				'hide_empty' => false,
+				'number'     => 1,
+				'meta_query' => array( array( 'key' => 'er_encyclopedie', 'value' => (string) $id ) ), // phpcs:ignore WordPress.DB.SlowDBQuery
+			)
+		);
+		if ( $termes && ! is_wp_error( $termes ) ) {
+			return $termes[0];
+		}
+	}
+	return null;
+}
+
+/**
+ * L'article, en deux morceaux, pour la page du rayon : le texte (sans « Les livres de ce chapitre », que le rayon
+ * montre tous), et la suite des chapitres, qui va au bas de la page, après les livres. Le sommaire de l'article mène
+ * aussi aux livres.
+ *
+ * @param WP_Term $terme Le rayon.
+ * @return array array( article, suite ), en HTML ; deux chaînes vides sans article.
+ */
+function er_en_rayon_morceaux( $terme ) {
+	static $faits = array();
+	if ( ! $terme instanceof WP_Term ) {
+		return array( '', '' );
+	}
+	if ( isset( $faits[ $terme->term_id ] ) ) {
+		return $faits[ $terme->term_id ];
+	}
+	$page = er_en_article_du_rayon( $terme );
+	if ( ! $page ) {
+		$faits[ $terme->term_id ] = array( '', '' );
+		return $faits[ $terme->term_id ];
+	}
+	$article = '';
+	$suite   = '';
+	foreach ( parse_blocks( $page->post_content ) as $bloc ) {
+		$classe = isset( $bloc['attrs']['className'] ) ? (string) $bloc['attrs']['className'] : '';
+		if ( false !== strpos( $classe, 'er-en-livres' ) ) {
+			continue;
+		}
+		$html = render_block( $bloc );
+		if ( false !== strpos( $html, 'class="er-en-suite"' ) ) {
+			$suite .= $html;
+		} else {
+			$article .= $html;
+		}
+	}
+	$article = do_shortcode( $article );
+	$entree  = '<li><a href="#a-la-librairie">' . esc_html__( 'À la librairie', 'editeurs-reunis' ) . '</a></li>';
+	$article = preg_replace( '#(<ul[^>]*class="[^"]*er-en-sommaire[^"]*"[^>]*>.*?)(</ul>)#su', '$1' . $entree . '$2', $article, 1 );
+
+	$faits[ $terme->term_id ] = array(
+		'<div class="er-en er-en-rayon alignfull">' . $article . '</div>',
+		'' !== trim( $suite ) ? '<div class="er-en er-en-rayon-suite alignfull">' . do_shortcode( $suite ) . '</div>' : '',
+	);
+	return $faits[ $terme->term_id ];
+}
+
+// L'adresse de l'article mène au rayon, qui le montre tout entier (sauf en aperçu, pour l'équipe).
+add_action(
+	'template_redirect',
+	function () {
+		if ( ! is_page() || is_preview() ) {
+			return;
+		}
+		$rayon = er_en_rayon_de_l_article( get_queried_object_id() );
+		if ( ! $rayon || ! er_en_article_du_rayon( $rayon ) ) {
+			return;
+		}
+		$lien = get_term_link( $rayon );
+		if ( ! is_wp_error( $lien ) ) {
+			wp_safe_redirect( $lien, 302 );
+			exit;
+		}
+	}
+);
+
+// Le champ de la fiche d'un rayon : l'article qui l'ouvre.
+add_action(
+	'product_cat_edit_form_fields',
+	function ( $terme ) {
+		$id = (int) get_term_meta( $terme->term_id, 'er_encyclopedie', true );
+		echo '<tr class="form-field"><th scope="row"><label for="er_encyclopedie">' . esc_html__( 'L’article de l’encyclopédie', 'editeurs-reunis' ) . '</label></th><td>'
+			. '<input type="number" min="0" name="er_encyclopedie" id="er_encyclopedie" value="' . esc_attr( $id ? (string) $id : '' ) . '" style="width: 8em">'
+			. ( $id ? ' <a href="' . esc_url( (string) get_edit_post_link( $id ) ) . '">' . esc_html( get_the_title( $id ) ) . '</a>' : '' )
+			. '<p class="description">' . esc_html__( 'Le numéro de la page (dans l’adresse de sa fiche, post=…). La page du rayon s’ouvre sur l’article, puis montre ses livres ; l’adresse de l’article mène au rayon. Vide : le rayon et l’article restent deux pages.', 'editeurs-reunis' ) . '</p></td></tr>';
+	},
+	20
+);
+
+add_action(
+	'edited_product_cat',
+	function ( $terme_id ) {
+		if ( ! current_user_can( 'manage_product_terms' ) || ! isset( $_POST['er_encyclopedie'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification
+			return;
+		}
+		// Le formulaire du terme est déjà vérifié par WordPress (update-tag_…) avant edited_product_cat.
+		$id = absint( $_POST['er_encyclopedie'] ); // phpcs:ignore WordPress.Security.NonceVerification
+		if ( $id && 'page' === get_post_type( $id ) ) {
+			update_term_meta( $terme_id, 'er_encyclopedie', $id );
+		} else {
+			delete_term_meta( $terme_id, 'er_encyclopedie' );
+		}
+	}
+);

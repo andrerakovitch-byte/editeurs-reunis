@@ -61,14 +61,22 @@ if ( is_tax( 'auteur' ) && function_exists( 'er_pb2_ouverture' ) ) {
 		$er_pb2_fin = er_pb2_fin( get_queried_object() );
 	}
 }
+
+// Un rayon lié à un article de l'encyclopédie (l'Âge d'argent) : une seule page, l'article d'abord, puis « À la
+// librairie », ses livres et leurs filtres, et la suite des chapitres en bas (inc/encyclopedie.php).
+$er_en_rayon = array( '', '' );
+if ( is_tax( 'product_cat' ) && function_exists( 'er_en_rayon_morceaux' ) ) {
+	$er_en_rayon = er_en_rayon_morceaux( get_queried_object() );
+}
+$er_ouverture = $er_pb2 ? $er_pb2 : $er_en_rayon[0];
 ?>
 <!-- wp:group {"tagName":"main","className":"er-librairie","style":{"spacing":{"padding":{"bottom":"var:preset|spacing|60"}}},"layout":{"type":"constrained"}} -->
-<main class="wp-block-group er-librairie<?php echo $er_pb2 ? ' er-librairie-pb2' : ''; ?>" style="padding-bottom:var(--wp--preset--spacing--60)">
-<?php if ( $er_pb2 ) : ?>
+<main class="wp-block-group er-librairie<?php echo $er_ouverture ? ' er-librairie-article' : ''; ?>" style="padding-bottom:var(--wp--preset--spacing--60)">
+<?php if ( $er_ouverture ) : ?>
 	<!-- wp:editeurs-reunis/fil /-->
 
 	<!-- wp:html -->
-	<?php echo $er_pb2; // phpcs:ignore WordPress.Security.EscapeOutput ?>
+	<?php echo $er_ouverture; // phpcs:ignore WordPress.Security.EscapeOutput ?>
 	<!-- /wp:html -->
 <?php else : ?>
 	<!-- wp:editeurs-reunis/tete /-->
@@ -77,7 +85,7 @@ if ( is_tax( 'auteur' ) && function_exists( 'er_pb2_ouverture' ) ) {
 // La bande de page, sous la tête : le sommaire d'une personne (sa biographie, ses livres, ses traductions…, ce qui
 // l'entoure au centre et au journal), ou les sous-rayons d'un rayon (inc/bande.php).
 $er_bande = '';
-if ( $er_pb2 ) {
+if ( $er_ouverture ) {
 	$er_bande = ''; // Le sommaire est dans l'ouverture.
 } elseif ( is_tax( 'auteur' ) && function_exists( 'er_bande_page' ) ) {
 	$er_personne = get_queried_object();
@@ -138,6 +146,12 @@ if ( $er_bande ) :
 	<h2 class="wp-block-heading alignwide er-auteur-livres" id="ses-livres"><?php esc_html_e( 'Ses livres', 'editeurs-reunis' ); ?></h2>
 	<!-- /wp:heading -->
 	<?php endif; ?>
+<?php endif; ?>
+<?php if ( $er_en_rayon[0] ) : ?>
+
+	<!-- wp:heading {"align":"wide","className":"er-auteur-livres"} -->
+	<h2 class="wp-block-heading alignwide er-auteur-livres" id="a-la-librairie"><?php esc_html_e( 'À la librairie', 'editeurs-reunis' ); ?></h2>
+	<!-- /wp:heading -->
 <?php endif; ?>
 <?php if ( $er_ecrivain ) : ?>
 
@@ -240,6 +254,12 @@ foreach ( $er_roles as $er_titre => $er_ids ) :
 		<!-- wp:er/autour /-->
 	</div>
 	<!-- /wp:group -->
+<?php endif; ?>
+<?php if ( $er_en_rayon[1] ) : ?>
+
+	<!-- wp:html -->
+	<?php echo $er_en_rayon[1]; // phpcs:ignore WordPress.Security.EscapeOutput ?>
+	<!-- /wp:html -->
 <?php endif; ?>
 <?php if ( $er_pb2_fin ) : ?>
 

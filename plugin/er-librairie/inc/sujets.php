@@ -592,6 +592,10 @@ function er_autour_sections( $terme ) {
 	if ( $livres ) {
 		/* translators: %s: le nom de la personne */
 		$titre      = $sujet ? __( 'À la librairie', 'er-librairie' ) : sprintf( __( 'Autour de %s', 'er-librairie' ), $terme->name );
+		// En français, « Autour d’Alexandre Soljenitsyne » : l'élision devant une voyelle.
+		if ( ! $sujet && 0 === strpos( determine_locale(), 'fr' ) && preg_match( '/^[aeiouyàâäéèêëîïôöùûüœæ]/iu', $terme->name ) ) {
+			$titre = 'Autour d’' . $terme->name;
+		}
 		$sections['livres'] = array( $titre, '<ul class="er-autour-livres">' . implode( '', array_map( 'er_carte_livre', $livres ) ) . '</ul>' );
 	}
 	if ( $passees ) {
