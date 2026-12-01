@@ -17,7 +17,8 @@
 
 /* L'inscription : la lettre C, sur le fond papier, de bord à bord, en haut du pied (André, 1er déc. 2026). Une
    phrase en Garamond 72, « Recevoir la lettre du centre culturel à [votre adresse] → », le champ souligné dans la
-   phrase, l'indication et l'adresse tapée en gris et en italique (André, 1er déc. 2026) ; ce qu'on fait de l'adresse paraît au clic dans le champ, à sa place réservée,
+   phrase, sur toute la largeur que laisse le bouton, l'indication et l'adresse tapée en gris et en italique (André,
+   1er déc. 2026) ; ce qu'on fait de l'adresse paraît au clic dans le champ, à sa place réservée,
    et reste tant qu'il y a une adresse (ou une erreur). Au téléphone : 42 px, « S'inscrire » sous la phrase. */
 .er-pd { padding-top: 0; }
 .er-pd-lettre {
@@ -26,9 +27,9 @@
 	background: var(--wp--preset--color--papier, #F1E9DA);
 }
 .er-pd-form { position: relative; margin: 0; }
+.er-pd-reponse { max-width: 16em; }
 .er-pd-phrase,
 .er-pd-reponse {
-	max-width: 16em;
 	margin: 0;
 	font-family: "EB Garamond", Garamond, "Times New Roman", serif;
 	font-size: clamp(2.625rem, 5vw, 4.5rem);
@@ -41,11 +42,15 @@
 }
 .er-pd-phrase label { cursor: text; }
 .er-pd-br { display: none; }
+/* Le champ et le bouton sur leur ligne : le champ prend toute la place que le bouton laisse (une adresse peut être
+   longue : une quarantaine de lettres à l'ordinateur). */
+.er-pd-saisie { display: flex; align-items: center; gap: 0.15em; width: 100%; }
 .er-pd-champ {
 	box-sizing: border-box;
-	display: inline-block;
-	width: 9.1em;
-	max-width: 100%;
+	display: block;
+	flex: 1;
+	width: auto;
+	min-width: 0;
 	height: 1.12em;
 	margin: 0;
 	padding: 0;
@@ -69,16 +74,15 @@
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
+	flex: none;
 	width: 99px;
 	height: 56px;
-	margin-left: 0.15em;
 	padding: 0;
 	border: 0;
 	border-radius: 999px;
 	background: var(--wp--preset--color--contrast);
 	color: var(--wp--preset--color--base);
 	font-family: Montserrat, system-ui, sans-serif;
-	vertical-align: 0.08em;
 	cursor: pointer;
 	transition: background-color 0.2s ease;
 }
@@ -192,7 +196,8 @@
 	.er-pd-lettre { padding: 64px 20px 56px; margin-inline: calc(var(--wp--style--root--padding-left) * -1) calc(var(--wp--style--root--padding-right) * -1); }
 	.er-pd-phrase, .er-pd-reponse { font-size: 2.625rem; line-height: 1.19; }
 	.er-pd-br { display: inline; }
-	.er-pd-champ { width: 6.4em; }
+	.er-pd-saisie { display: block; }
+	.er-pd-champ { width: 100%; }
 	.er-pd-bouton { display: flex; width: auto; height: auto; min-height: 44px; margin: 22px 0 0; padding: 0 22px; font-size: 0.875rem; font-weight: 600; letter-spacing: 0; line-height: 1; }
 	.er-pd-bouton svg { display: none; }
 	.er-pd-bouton-texte { position: static; width: auto; height: auto; overflow: visible; clip: auto; }

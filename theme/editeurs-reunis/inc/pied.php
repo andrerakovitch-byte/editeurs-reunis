@@ -88,9 +88,9 @@ function er_pied_html() {
 			// Un champ que seuls les robots remplissent.
 			. '<p class="er-pd-piege" aria-hidden="true"><label>' . esc_html__( 'Ne pas remplir', 'editeurs-reunis' ) . ' <input type="text" name="site" tabindex="-1" autocomplete="off"></label></p>'
 			. '<p class="er-pd-phrase"><label for="er-pd-courriel">' . esc_html__( 'Recevoir la lettre', 'editeurs-reunis' ) . '<br class="er-pd-br"> ' . esc_html__( 'du centre culturel à', 'editeurs-reunis' ) . '</label> '
-			. '<input id="er-pd-courriel" class="er-pd-champ" type="email" name="courriel" required placeholder="' . esc_attr__( 'votre adresse', 'editeurs-reunis' ) . '" autocomplete="email" aria-describedby="er-pd-mention' . ( $erreur ? ' er-pd-erreur' : '' ) . '"' . ( $erreur ? ' aria-invalid="true"' : '' ) . '>'
+			. '<span class="er-pd-saisie"><input id="er-pd-courriel" class="er-pd-champ" type="email" name="courriel" required placeholder="' . esc_attr__( 'votre adresse', 'editeurs-reunis' ) . '" autocomplete="email" aria-describedby="er-pd-mention' . ( $erreur ? ' er-pd-erreur' : '' ) . '"' . ( $erreur ? ' aria-invalid="true"' : '' ) . '>'
 			. '<button class="er-pd-bouton" type="submit"><span class="er-pd-bouton-texte">' . esc_html__( 'S’inscrire', 'editeurs-reunis' ) . '</span>'
-			. '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></p>'
+			. '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></span></p>'
 			// Ce qu'on fait de l'adresse, au moment où on la donne (RGPD, art. 13).
 			. '<p class="er-pd-mention" id="er-pd-mention">' . esc_html__( 'En vous inscrivant à notre newsletter, vous acceptez', 'editeurs-reunis' )
 			. ' <a href="' . esc_url( er_lien( 'politique-de-confidentialite/' ) ) . '">' . esc_html__( 'notre politique de confidentialité', 'editeurs-reunis' ) . '</a>.</p>'
