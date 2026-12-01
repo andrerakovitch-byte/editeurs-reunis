@@ -11,7 +11,8 @@
 .er-trois-maisons {
 	--er-tm-gris: #8C8C87;
 	position: relative;
-	padding: 7.5rem var(--wp--style--root--padding-right) 7.5rem var(--wp--style--root--padding-left);
+	/* En bas, 160 px avant la lettre du pied, sur son papier (André, 1er déc. 2026 : 120 px ne suffisaient pas). */
+	padding: 7.5rem var(--wp--style--root--padding-right) 10rem var(--wp--style--root--padding-left);
 	background: var(--wp--preset--color--base);
 	color: var(--wp--preset--color--contrast);
 }
@@ -106,6 +107,6 @@
 }
 
 @media (max-width: 781px) {
-	.er-trois-maisons { padding-block: 4.5rem; }
+	.er-trois-maisons { padding-block: 4.5rem 6rem; }
 	.er-tm-corps { padding-top: 2.25rem; }
 }
