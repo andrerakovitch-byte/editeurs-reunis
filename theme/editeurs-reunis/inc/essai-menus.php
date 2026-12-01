@@ -534,7 +534,7 @@ function er_em_plan( $telephone = '' ) {
 	// Un menu qui se déplie sous son bouton (≡), pas une fenêtre : aria-modal cachait aux lecteurs d'écran le bouton
 	// qui le referme, hors du plan (audit du 27 nov. 2026). Le tour de Tab de menus.js garde la main dedans.
 	return '<div class="er-em-plan" id="er-em-plan" role="navigation" aria-label="' . esc_attr__( 'Menu', 'editeurs-reunis' ) . '" hidden>'
-		. '<div class="er-em-plan-barre"><p class="er-logo"><a href="' . er_lien() . '" rel="home"><span>' . esc_html_x( 'Centre culturel', 'logo, première ligne', 'editeurs-reunis' ) . '</span> <span>' . esc_html_x( 'Alexandre Soljenitsyne', 'logo, seconde ligne', 'editeurs-reunis' ) . '</span></a></p>'
+		. '<div class="er-em-plan-barre"><p class="er-logo"><a href="' . er_lien() . '" rel="home">' . er_logo_contenu() . '</a></p>'
 		. '<button type="button" class="er-em-fermer-plan"><span>' . esc_html__( 'Fermer', 'editeurs-reunis' ) . '</span>' . er_em_croix() . '</button></div>'
 		. '<div class="er-em-colonnes">' . $colonnes . '</div>'
 		. '<div class="er-em-plan-pied"><span>' . esc_html__( '11, rue de la Montagne-Sainte-Geneviève, 75005 Paris', 'editeurs-reunis' ) . '</span>'

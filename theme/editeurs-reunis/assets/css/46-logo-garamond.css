@@ -1,0 +1,57 @@
+/* Le nom du centre et les quatre rubriques en Garamond (1er déc. 2026, 22 h 50, André : « code cette dernière
+   option », puis « propose deux versions sur le site avec les deux logos » ; canevas, planche « Le site · les
+   rubriques rapprochées et agrandies »).
+
+   Le nom : par défaut « Centre Soljenitsyne » en EB Garamond, sur une ligne, 42 px dans la barre (31 px au
+   téléphone, 30 px dans la barre compacte), le même dans le pied. Avec ?logo=capitales (inc/logo.php), le nom en
+   capitales espacées, tel qu'il était (02-en-tete.css, 26-pied.css, 29-en-tete-retenu.css).
+
+   Les rubriques, dans les deux versions : Librairie, Maison d'édition, Centre culturel, Journal en Garamond 25 px,
+   en bas de casse, 22 px entre elles (au lieu des capitales Montserrat de 12 px, à 36 px). */
+
+/* Une seule des deux versions dans la page. */
+html .er-logo .er-logo-caps { display: none !important; }
+html.er-logo-capitales .er-logo .er-logo-cs { display: none !important; }
+html.er-logo-capitales .er-logo .er-logo-caps { display: block !important; }
+@media (min-width: 782px) {
+	html.er-logo-capitales header.er-haut.est-compacte .er-barre .er-logo .er-logo-caps { display: inline !important; }
+}
+
+/* Le nom en Garamond : ses propres mesures, sans l'interlettre ni les capitales du lien. */
+html .er-logo .er-logo-cs {
+	display: block;
+	font-family: "EB Garamond", Garamond, "Times New Roman", serif;
+	font-weight: 400;
+	font-size: 2.625rem;
+	line-height: 1;
+	letter-spacing: -0.01em;
+	text-transform: none;
+	font-feature-settings: "liga", "onum";
+	white-space: nowrap;
+}
+html:not(.er-logo-capitales) .er-barre .er-logo,
+html:not(.er-logo-capitales) .er-pd .er-logo { line-height: 1; }
+html .er-pd .er-logo .er-logo-cs { font-size: 2.25rem; }
+@media (min-width: 782px) {
+	html header.er-haut.est-compacte .er-barre .er-logo .er-logo-cs { font-size: 1.875rem; }
+}
+@media (max-width: 781px) {
+	html .er-barre .er-logo .er-logo-cs { font-size: 1.9375rem; }
+	html .er-pd .er-logo .er-logo-cs { font-size: 1.75rem; }
+}
+
+/* Les quatre rubriques. */
+html .er-mn { gap: 22px; }
+html .er-mn .er-em-bouton {
+	font-family: "EB Garamond", Garamond, "Times New Roman", serif;
+	font-size: 1.5625rem;
+	font-weight: 400;
+	letter-spacing: 0;
+	text-transform: none;
+	font-feature-settings: "liga", "onum";
+}
+html .er-mn .er-em-bouton > span { margin-inline-end: 0; }
+/* Le Garamond du site n'a qu'une graisse : le menu ouvert se reconnaît aux autres noms, qui passent en gris. */
+html .er-mn .er-em-bouton[aria-expanded="true"] { font-weight: 400; }
+/* Le trait du focus au clavier, sous les lettres en bas de casse (il était calé sur des capitales). */
+html .er-mn .er-em-bouton::after { top: calc(50% + 0.55em); }

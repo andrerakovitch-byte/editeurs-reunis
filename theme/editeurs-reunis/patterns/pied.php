@@ -20,7 +20,7 @@
 		<!-- wp:column {"width":"22%","className":"er-colonne"} -->
 		<div class="wp-block-column er-colonne" style="flex-basis:22%">
 			<!-- wp:paragraph {"className":"er-logo"} -->
-			<p class="er-logo"><a href="<?php echo er_lien(); ?>"><span><?php echo esc_html_x( 'Centre culturel', 'logo, première ligne', 'editeurs-reunis' ); ?></span> <span><?php echo esc_html_x( 'Alexandre Soljenitsyne', 'logo, seconde ligne', 'editeurs-reunis' ); ?></span></a></p>
+			<p class="er-logo"><a href="<?php echo er_lien(); ?>"><?php echo er_logo_contenu(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- échappé dans er_logo_contenu(). ?></a></p>
 			<!-- /wp:paragraph -->
 
 			<!-- wp:paragraph {"fontSize":"small"} -->

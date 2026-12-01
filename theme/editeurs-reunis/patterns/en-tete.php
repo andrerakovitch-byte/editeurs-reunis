@@ -28,7 +28,7 @@
 	<!-- wp:group {"align":"wide","className":"er-barre-dedans","layout":{"type":"flex","flexWrap":"nowrap","justifyContent":"space-between"}} -->
 	<div class="wp-block-group alignwide er-barre-dedans">
 		<!-- wp:paragraph {"className":"er-logo"} -->
-		<p class="er-logo"><a href="<?php echo er_lien(); ?>" rel="home"><span><?php echo esc_html_x( 'Centre culturel', 'logo, première ligne', 'editeurs-reunis' ); ?></span> <span><?php echo esc_html_x( 'Alexandre Soljenitsyne', 'logo, seconde ligne', 'editeurs-reunis' ); ?></span></a></p>
+		<p class="er-logo"><a href="<?php echo er_lien(); ?>" rel="home"><?php echo er_logo_contenu(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- échappé dans er_logo_contenu(). ?></a></p>
 		<!-- /wp:paragraph -->
 
 		<!-- wp:html --><div class="er-mn-droite">[er_menu]<span class="er-mn-outils"><a class="er-loupe er-picto" href="<?php echo esc_url( er_lien_recherche() ); ?>" aria-controls="er-recherche" aria-expanded="false" aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><circle cx="11.5" cy="11.5" r="6.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M16.4 16.4L20.5 20.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><span class="screen-reader-text er-loupe-libelle"><?php esc_html_e( 'Rechercher', 'editeurs-reunis' ); ?></span></a>[er_menu_sac][er_menu_bouton]</span></div><!-- /wp:html -->
