@@ -17,7 +17,7 @@
 
 /* L'inscription : la lettre C, sur le fond papier, de bord à bord, en haut du pied (André, 1er déc. 2026). Une
    phrase en Garamond 72, « Recevoir la lettre du centre culturel à [votre adresse] → », le champ souligné dans la
-   phrase, l'indication en italique ; ce qu'on fait de l'adresse paraît au clic dans le champ, à sa place réservée,
+   phrase, l'indication et l'adresse tapée en gris et en italique (André, 1er déc. 2026) ; ce qu'on fait de l'adresse paraît au clic dans le champ, à sa place réservée,
    et reste tant qu'il y a une adresse (ou une erreur). Au téléphone : 42 px, « S'inscrire » sous la phrase. */
 .er-pd { padding-top: 0; }
 .er-pd-lettre {
@@ -53,8 +53,9 @@
 	border-bottom: 2px solid var(--wp--preset--color--contrast);
 	border-radius: 0;
 	background: transparent;
-	color: var(--wp--preset--color--contrast);
+	color: #8C8C87;
 	font: inherit;
+	font-style: italic;
 	line-height: 1.02;
 	letter-spacing: inherit;
 	vertical-align: baseline;
