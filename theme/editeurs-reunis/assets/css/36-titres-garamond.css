@@ -314,17 +314,16 @@ html:is(.er-titres-grands, .er-titres-tres-grands) .er-r-vue-coupe {
 html:is(.er-titres-grands, .er-titres-tres-grands) .er-r-vue-point { display: none; }
 html:is(.er-titres-grands, .er-titres-tres-grands) .er-r-vue-coupe + .er-r-vue-prix { margin-top: 2px; }
 
-/* L'exposition du moment, le module du milieu de l'accueil, en Garamond elle aussi (André, 1er déc. 2026) : le nom et
-   le titre, d'une traite, grossis comme les autres titres (font-size-adjust : 0,56) pour garder la taille et les
-   coupures de la planche (« Victoria / Ivleva Je / m'appelle / la guerre ») ; l'interligne desserré d'autant, assez
-   pour que les jambages ne touchent pas la ligne suivante. Les deux lignes et le bouton restent en Montserrat. */
-html:is(.er-titres-garamond, .er-titres-grands, .er-titres-tres-grands) .er-expo-moment-titre {
+/* Le journal qui défile, sur l'accueil : les titres des articles en Garamond (André, 1er déc. 2026), grossis comme
+   les autres titres (font-size-adjust : 0,56) pour garder la taille de la planche (38 px à 1 440) ; l'interligne
+   desserré d'autant. La date, le genre et la signature restent en Montserrat. */
+html:is(.er-titres-garamond, .er-titres-grands, .er-titres-tres-grands) .er-jd-titre {
 	font-family: "EB Garamond", Garamond, "Times New Roman", serif;
 	-webkit-font-smoothing: auto;
 	-moz-osx-font-smoothing: auto;
 	font-weight: 400;
 	letter-spacing: -0.01em;
 	font-size-adjust: 0.56;
-	line-height: 1.14;
+	line-height: 1.3;
 	font-feature-settings: "liga", "onum";
 }
