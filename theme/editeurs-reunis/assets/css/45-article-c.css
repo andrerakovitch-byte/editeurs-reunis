@@ -5,7 +5,9 @@
 	--er-ja-gar: "EB Garamond", Garamond, "Times New Roman", serif;
 	--er-ja-beige: #F3F2EE;
 	--er-ja-gris: #8C8C87;
-	--er-ja-large: min(1280px, calc(100vw - var(--er-barre-defilement, 0px) - var(--wp--style--root--padding-left, 5rem) - var(--wp--style--root--padding-right, 5rem)));
+	/* La grille des pages types, de marge à marge, sans plafond (« la photo n'a pas la place d'un triptyque », André,
+	   1er déc. : plafonnée à 1 280 px, la colonne était plus étroite que celles du triptyque sur un grand écran). */
+	--er-ja-large: calc(100vw - var(--er-barre-defilement, 0px) - var(--wp--style--root--padding-left, 5rem) - var(--wp--style--root--padding-right, 5rem));
 	--er-ja-col: calc((var(--er-ja-large) - 24px) / 3);
 	/* Ce qui va dans une marge : à 40 px du texte, comme les liens de la marge d'une page type. */
 	--er-ja-marge: calc(var(--er-ja-col) - 40px);
