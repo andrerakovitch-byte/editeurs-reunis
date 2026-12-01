@@ -10,8 +10,8 @@
  * - Une page qui n'est d'aucune maison (un sujet, les pages communes) a les trois points ; sans chemin, pas de fil.
  *
  * Il s'affiche dans la tête des pages (er_tete_page(), inc/tete.php), en haut de la page d'un livre, d'une page de
- * texte, d'un article, d'une rencontre, d'une exposition et d'une vidéo (le bloc editeurs-reunis/fil). Pas sur
- * l'accueil. Le dessin : assets/css/42-fil-ariane.css.
+ * texte, d'une page de modules ou d'exemple, d'un article, d'une rencontre, d'une exposition et d'une vidéo (le bloc
+ * editeurs-reunis/fil). Pas sur l'accueil. Le dessin : assets/css/42-fil-ariane.css.
  *
  * @package editeurs-reunis
  */
@@ -318,7 +318,8 @@ add_action(
 					$ld = function_exists( 'er_tete_fil_ld' ) && is_singular()
 						? er_tete_fil_ld( $fil['etapes'], html_entity_decode( get_the_title( get_queried_object_id() ), ENT_QUOTES, 'UTF-8' ) )
 						: '';
-					return ( empty( $a['bande'] ) ? $html : '<div class="er-fil-bande alignfull">' . $html . '</div>' ) . $ld;
+					// Les données structurées dans la bande : entre elle et le titre, le script prenait la marge du titre.
+					return empty( $a['bande'] ) ? $html . $ld : '<div class="er-fil-bande alignfull">' . $html . $ld . '</div>';
 				},
 			)
 		);
