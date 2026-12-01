@@ -24,7 +24,8 @@
 .er-pd-lettre {
 	margin: 0 calc(var(--wp--style--root--padding-right) * -1) 0 calc(var(--wp--style--root--padding-left) * -1);
 	padding: 120px var(--wp--style--root--padding-right) 104px var(--wp--style--root--padding-left);
-	background: var(--wp--preset--color--papier, #F1E9DA);
+	/* Le papier au tiers (#F1E9DA mêlé au blanc du site, à 30 %) : « à peine teintée », André, 1er déc. 2026, 20 h. */
+	background: #FAF6EF;
 }
 .er-pd-form { position: relative; margin: 0; }
 .er-pd-reponse { max-width: 16em; }
