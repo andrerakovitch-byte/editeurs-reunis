@@ -6,11 +6,14 @@
    époque, « Voir 24 livres de plus ». Le code : er-librairie/inc/rayonnage.php.
    -------------------------------------------------------------------------- */
 
+/* La colonne (la rangée et les filtres) ne compte pas dans la grille, sauf filtres affichés à l'ordinateur (plus bas). */
+.er-colonne { display: contents; }
+
 /* Le triptyque : la colonne de filtres sur la première colonne, les livres sur les deux autres, 12 px entre deux. */
 @media (min-width: 782px) {
-	.er-rayonnage:has(> .er-facettes) { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 12px; }
-	.er-rayonnage > .er-facettes { grid-column: 1; min-width: 0; padding-right: 40px; }
-	.er-rayonnage:has(> .er-facettes) > .er-rayonnage__livres { grid-column: 2 / span 2; min-width: 0; }
+	.er-rayonnage:has(.er-facettes) { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 12px; }
+	.er-rayonnage .er-facettes { grid-column: 1; min-width: 0; padding-right: 40px; }
+	.er-rayonnage:has(.er-facettes) > .er-rayonnage__livres { grid-column: 2 / span 2; min-width: 0; }
 }
 
 /* La rangée du haut, à l'ordinateur (planche « La répartition · 1 ») : entre deux filets, sur toute la largeur,
@@ -19,8 +22,8 @@
    livres et le panneau des filtres restent comme avant. */
 .er-rangee { display: none; }
 @media (min-width: 782px) {
-	.er-rayonnage:has(> .er-rangee) .er-tri { display: none; }
-	.er-rayonnage > .er-rangee {
+	.er-rayonnage:has(.er-rangee) .er-tri { display: none; }
+	.er-rayonnage .er-rangee {
 		grid-column: 1 / -1;
 		display: flex;
 		align-items: center;
@@ -85,19 +88,34 @@
 
 	/* La colonne, sous la rangée : sans titre visible (« Filtrer par » reste pour les lecteurs d'écran) ; « Tout
 	   effacer », quand il y a lieu, à droite ; un filet au-dessus de la première facette. */
-	.er-rayonnage:has(> .er-rangee) > .er-facettes .er-facettes__tete { justify-content: flex-end; padding: 0; border: 0; }
-	.er-rayonnage:has(> .er-rangee) > .er-facettes .er-facettes__titre { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
-	.er-rayonnage:has(> .er-rangee) > .er-facettes .er-facettes__effacer { margin-bottom: 10px; }
-	.er-rayonnage:has(> .er-rangee) > .er-facettes .er-facettes__panneau > .er-facette:first-of-type { border-top: var(--er-filet); }
+	.er-rayonnage:has(.er-rangee) .er-facettes .er-facettes__tete { justify-content: flex-end; padding: 0; border: 0; }
+	.er-rayonnage:has(.er-rangee) .er-facettes .er-facettes__titre { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+	.er-rayonnage:has(.er-rangee) .er-facettes .er-facettes__effacer { margin-bottom: 10px; }
+	.er-rayonnage:has(.er-rangee) .er-facettes .er-facettes__panneau > .er-facette:first-of-type { border-top: var(--er-filet); }
 
 	/* La rangée dans la colonne des filtres (André, 2 déc. 2026 : « remets les filtres, les livres dans le rayon,
 	   trier etc. dans la colonne des filtres stp, sous le sous-menu ») : filtres affichés, elle passe en tête de la
 	   colonne, sous le sous-menu du rayon, une ligne chacun entre deux filets, comme les filtres dessous ; les livres
-	   montent à côté, dès le haut. Filtres masqués, elle reprend toute la largeur, au-dessus des livres. */
-	html:not(.er-filtres-masques) .er-rayonnage:has(> .er-rangee) { grid-template-rows: auto 1fr; }
-	html:not(.er-filtres-masques) .er-rayonnage > .er-rangee {
+	   montent à côté, dès le haut. Filtres masqués, elle reprend toute la largeur, au-dessus des livres.
+	   La colonne entière (.er-colonne, patterns/librairie.php : la rangée et les filtres) reste à l'écran quand on fait
+	   défiler, accrochée sous l'en-tête et le sous-menu, et défile en elle-même si elle est plus haute que l'écran : le
+	   sous-menu en cachait le haut (André, 2 déc. : « quand la page défile le sous-menu cache le haut du menu filtre »). */
+	:root { --er-colonne-haut: calc(var(--wp-admin--admin-bar--height, 0px) + var(--er-ligne, 48px)); }
+	:root:has(.er-bande) { --er-colonne-haut: calc(var(--wp-admin--admin-bar--height, 0px) + var(--er-ligne, 48px) + 55px); }
+	html:not(.er-filtres-masques) .er-rayonnage .er-colonne {
+		display: block;
 		grid-column: 1;
 		grid-row: 1;
+		align-self: start;
+		min-width: 0;
+		position: sticky;
+		top: var(--er-colonne-haut);
+		max-height: calc(100vh - var(--er-colonne-haut));
+		overflow-y: auto;
+		overscroll-behavior: contain;
+		scrollbar-width: thin;
+	}
+	html:not(.er-filtres-masques) .er-colonne .er-rangee {
 		flex-direction: column;
 		align-items: stretch;
 		gap: 0;
@@ -107,7 +125,7 @@
 		padding-right: 40px;
 		border-block: 0;
 	}
-	html:not(.er-filtres-masques) .er-rayonnage > .er-rangee > :not(.er-rangee__sep) {
+	html:not(.er-filtres-masques) .er-colonne .er-rangee > :not(.er-rangee__sep) {
 		display: flex;
 		align-items: baseline;
 		flex: none;
@@ -115,41 +133,43 @@
 		padding: 16px 0;
 		border-top: 1px solid var(--wp--preset--color--filet);
 	}
-	html:not(.er-filtres-masques) .er-rayonnage > .er-rangee > .er-rangee__bascule { align-items: center; }
-	html:not(.er-filtres-masques) .er-rayonnage > .er-rangee .er-rangee__sep { display: none; }
-	html:not(.er-filtres-masques) .er-rayonnage:has(> .er-rangee) > .er-facettes { grid-column: 1; grid-row: 2; margin-top: 0; }
-	html:not(.er-filtres-masques) .er-rayonnage:has(> .er-rangee) > .er-rayonnage__livres { grid-row: 1 / span 2; margin-top: 0; }
+	html:not(.er-filtres-masques) .er-colonne .er-rangee > .er-rangee__bascule { align-items: center; }
+	html:not(.er-filtres-masques) .er-colonne .er-rangee .er-rangee__sep { display: none; }
+	html:not(.er-filtres-masques) .er-colonne .er-facettes { margin-top: 0; padding-bottom: 32px; }
+	/* La colonne défile d'un tenant : le panneau des filtres ne s'accroche plus seul. */
+	html:not(.er-filtres-masques) .er-colonne .er-facettes__panneau { position: static; max-height: none; overflow: visible; padding-right: 0; }
+	html:not(.er-filtres-masques) .er-rayonnage:has(.er-colonne) > .er-rayonnage__livres { grid-row: 1; margin-top: 0; }
 
 	/* Les filtres masqués. */
 	html.er-filtres-masques .er-rangee__masquer { display: none; }
 	html.er-filtres-masques .er-rangee__afficher { display: inline; }
 	html.er-filtres-masques .er-rangee__fleche::before { content: "→"; }
-	html.er-filtres-masques .er-rayonnage:has(> .er-rangee) > .er-facettes { display: none; }
-	html.er-filtres-masques .er-rayonnage:has(> .er-rangee) > .er-rayonnage__livres { grid-column: 1 / -1; }
-	html.er-filtres-masques .er-rayonnage:has(> .er-rangee) .er-livres:not(.er-livres--liste) { grid-template-columns: repeat(6, minmax(0, 1fr)) !important; }
+	html.er-filtres-masques .er-rayonnage:has(.er-rangee) .er-facettes { display: none; }
+	html.er-filtres-masques .er-rayonnage:has(.er-rangee) > .er-rayonnage__livres { grid-column: 1 / -1; }
+	html.er-filtres-masques .er-rayonnage:has(.er-rangee) .er-livres:not(.er-livres--liste) { grid-template-columns: repeat(6, minmax(0, 1fr)) !important; }
 }
 @media (min-width: 782px) and (max-width: 1099px) {
-	html.er-filtres-masques .er-rayonnage:has(> .er-rangee) .er-livres:not(.er-livres--liste) { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; }
+	html.er-filtres-masques .er-rayonnage:has(.er-rangee) .er-livres:not(.er-livres--liste) { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; }
 }
 
 /* Deux cadres par colonne du triptyque : quatre à côté des filtres, six sur toute la largeur ; 12 px entre deux,
    40 px entre deux rangées (la phrase descend sous le livre). */
 .er-rayonnage .er-livres:not(.er-livres--liste),
 .er-auteur-role .er-livres:not(.er-livres--liste) { grid-template-columns: repeat(6, minmax(0, 1fr)) !important; gap: 40px 12px !important; }
-.er-rayonnage:has(> .er-facettes) .er-livres:not(.er-livres--liste) { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; }
+.er-rayonnage:has(.er-facettes) .er-livres:not(.er-livres--liste) { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; }
 @media (max-width: 1099px) {
 	.er-rayonnage .er-livres:not(.er-livres--liste),
 	.er-auteur-role .er-livres:not(.er-livres--liste) { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; }
-	.er-rayonnage:has(> .er-facettes) .er-livres:not(.er-livres--liste) { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+	.er-rayonnage:has(.er-facettes) .er-livres:not(.er-livres--liste) { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
 }
 @media (max-width: 781px) {
 	.er-rayonnage .er-livres:not(.er-livres--liste),
-	.er-rayonnage:has(> .er-facettes) .er-livres:not(.er-livres--liste),
+	.er-rayonnage:has(.er-facettes) .er-livres:not(.er-livres--liste),
 	.er-auteur-role .er-livres:not(.er-livres--liste) { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
 }
 @media (max-width: 600px) {
 	.er-rayonnage .er-livres:not(.er-livres--liste),
-	.er-rayonnage:has(> .er-facettes) .er-livres:not(.er-livres--liste),
+	.er-rayonnage:has(.er-facettes) .er-livres:not(.er-livres--liste),
 	.er-auteur-role .er-livres:not(.er-livres--liste) { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 32px 12px !important; }
 }
 

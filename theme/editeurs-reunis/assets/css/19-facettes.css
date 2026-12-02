@@ -4,7 +4,7 @@
    -------------------------------------------------------------------------- */
 
 /* La colonne à gauche, les livres à droite ; sans colonne (moins de six livres), les livres prennent toute la largeur. */
-.er-rayonnage:has(> .er-facettes) {
+.er-rayonnage:has(.er-facettes) {
 	display: grid;
 	grid-template-columns: 18rem minmax(0, 1fr);
 	gap: 0 2.5rem;
@@ -12,7 +12,7 @@
 }
 /* La colonne descend aussi bas que les livres : c'est dans sa hauteur que le panneau reste à l'écran (sticky). Aussi
    haute que le panneau, elle partait avec la page, et le bas du panneau restait coupé. */
-.er-rayonnage > .er-facettes { align-self: stretch; }
+.er-rayonnage .er-facettes { align-self: stretch; }
 .er-rayonnage .er-tri { margin-block-start: 0; }
 /* Ce que le script cache (une option que la recherche écarte, la frise de l'autre époque) reste caché. */
 .er-facettes [hidden] { display: none !important; }
@@ -141,7 +141,7 @@ html.er-facettes-charge .er-rayonnage__livres { opacity: 0.45; transition: opaci
 
 /* Sur une tablette étroite et au téléphone : un bouton « Filtrer », et la colonne s'ouvre en panneau plein écran. */
 @media (max-width: 781px) {
-	.er-rayonnage:has(> .er-facettes) { display: block; }
+	.er-rayonnage:has(.er-facettes) { display: block; }
 	.er-facettes__ouvrir {
 		display: inline-flex; align-items: center; gap: 0.5rem; height: 2.75rem; padding: 0 1.25rem; margin-bottom: var(--wp--preset--spacing--30);
 		border: 1px solid var(--wp--preset--color--contrast); border-radius: 999px; background: var(--wp--preset--color--base);

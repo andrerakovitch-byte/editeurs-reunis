@@ -159,9 +159,13 @@ if ( $er_bande ) :
 
 	<!-- wp:group {"align":"wide","className":"er-rayonnage","layout":{"type":"default"}} -->
 	<div class="wp-block-group alignwide er-rayonnage">
+	<!-- wp:group {"className":"er-colonne","layout":{"type":"default"}} -->
+	<div class="wp-block-group er-colonne">
 	<!-- wp:er/facettes {"partie":"barre"} /-->
 
 	<!-- wp:er/facettes /-->
+	</div>
+	<!-- /wp:group -->
 
 	<!-- wp:group {"className":"er-rayonnage__livres","layout":{"type":"default"}} -->
 	<div class="wp-block-group er-rayonnage__livres">
