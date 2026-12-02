@@ -212,16 +212,26 @@ function er_liens_ancre( $id, $texte ) {
 /**
  * Recompose un morceau de texte avec ses liens : le texte échappé, les liens posés à leur place.
  *
- * @param string $texte Le texte, décodé.
- * @param array  $poses Les liens : [début, fin, livre], dans l'ordre.
+ * @param string $texte    Le texte, décodé.
+ * @param array  $poses    Les liens : [début, fin, livre], dans l'ordre (en italique : [début, fin, livre, début du titre, fin du titre],
+ *                         les guillemets qui l'entouraient tombant avec l'italique).
+ * @param bool   $italique Le titre en italique plutôt qu'en lien.
  */
-function er_liens_recomposer( $texte, $poses ) {
+function er_liens_recomposer( $texte, $poses, $italique = false ) {
 	$html = '';
 	$pos  = 0;
-	foreach ( $poses as list( $debut, $fin, $id ) ) {
-		$html .= htmlspecialchars( substr( $texte, $pos, $debut - $pos ), ENT_NOQUOTES, 'UTF-8' )
-			. er_liens_ancre( $id, htmlspecialchars( substr( $texte, $debut, $fin - $debut ), ENT_NOQUOTES, 'UTF-8' ) );
-		$pos   = $fin;
+	foreach ( $poses as $pose ) {
+		list( $debut, $fin, $id ) = $pose;
+		$html .= htmlspecialchars( substr( $texte, $pos, $debut - $pos ), ENT_NOQUOTES, 'UTF-8' );
+		if ( $italique ) {
+			$t0    = isset( $pose[3] ) ? $pose[3] : $debut;
+			$t1    = isset( $pose[4] ) ? $pose[4] : $fin;
+			$titre = substr( $texte, $t0, $t1 - $t0 );
+			$html .= '<em' . ( preg_match( '/\p{Cyrillic}/u', $titre ) ? ' lang="ru"' : '' ) . '>' . htmlspecialchars( $titre, ENT_NOQUOTES, 'UTF-8' ) . '</em>';
+		} else {
+			$html .= er_liens_ancre( $id, htmlspecialchars( substr( $texte, $debut, $fin - $debut ), ENT_NOQUOTES, 'UTF-8' ) );
+		}
+		$pos = $fin;
 	}
 	return $html . htmlspecialchars( substr( $texte, $pos ), ENT_NOQUOTES, 'UTF-8' );
 }
@@ -230,10 +240,15 @@ function er_liens_recomposer( $texte, $poses ) {
  * Cherche les titres dans un morceau de texte (sans balises) et les lie. Le morceau n'est réécrit (décodé puis
  * échappé de nouveau) que s'il reçoit un lien.
  *
- * @param string $brut Le texte, tel qu'il est dans le HTML (avec ses entités : &nbsp;, &rsquo;…).
- * @param bool   $cite Le morceau est-il tout entier cité (seul dans un italique) ?
+ * En italique (le titre d'une rencontre ou d'un article, qui est déjà un lien) : chaque titre reconnu passe en italique,
+ * sans compter comme lié dans la page ; un titre de deux mots pleins y suffit (« Nostalgie russe »), et les guillemets
+ * qui entourent un titre tombent, l'italique les remplace.
+ *
+ * @param string $brut     Le texte, tel qu'il est dans le HTML (avec ses entités : &nbsp;, &rsquo;…).
+ * @param bool   $cite     Le morceau est-il tout entier cité (seul dans un italique) ?
+ * @param bool   $italique Mettre les titres en italique plutôt que les lier.
  */
-function er_liens_morceau( $brut, $cite ) {
+function er_liens_morceau( $brut, $cite, $italique = false ) {
 	$sommier = er_liens_sommier();
 	$texte   = false !== strpos( $brut, '&' ) ? html_entity_decode( $brut, ENT_QUOTES | ENT_HTML5, 'UTF-8' ) : $brut;
 	$mots    = er_liens_mots( $texte );
@@ -241,9 +256,9 @@ function er_liens_morceau( $brut, $cite ) {
 		return $brut;
 	}
 	$poses = array();
-	$deja  = er_liens_deja();
+	$deja  = $italique ? array() : er_liens_deja();
 	// Cité tout entier : le morceau est-il un titre, même peu distinctif ?
-	if ( $cite ) {
+	if ( $cite && ! $italique ) {
 		$cle = er_liens_cle( wp_list_pluck( $mots, 0 ) );
 		if ( isset( $sommier['titres'][ $cle ] ) && ! isset( $deja[ $sommier['titres'][ $cle ][0] ] ) && preg_match( '/^\p{Lu}|^\p{N}/u', $mots[0][0] ) ) {
 			$id = $sommier['titres'][ $cle ][0];
@@ -253,9 +268,11 @@ function er_liens_morceau( $brut, $cite ) {
 	}
 	// Entre guillemets « » : un titre cité.
 	$guillemets = array();
+	$bords      = array();
 	if ( preg_match_all( '/«[\s\x{00A0}\x{202F}]*([^«»]+?)[\s\x{00A0}\x{202F}]*»/u', $texte, $g, PREG_OFFSET_CAPTURE ) ) {
-		foreach ( $g[1] as list( $dedans, $pos ) ) {
+		foreach ( $g[1] as $j => list( $dedans, $pos ) ) {
 			$guillemets[ $pos ] = $pos + strlen( $dedans );
+			$bords[ $pos ]      = array( $g[0][ $j ][1], $g[0][ $j ][1] + strlen( $g[0][ $j ][0] ) );
 		}
 	}
 	$n = count( $mots );
@@ -296,13 +313,19 @@ function er_liens_morceau( $brut, $cite ) {
 				$fin = $mots[ $i + $longueur - 1 ][2];
 				// Distinctif (trois mots pleins, ou deux mots à majuscule) : partout ; sinon, seulement entre guillemets.
 				$majuscules = count( array_filter( $suite, fn( $m ) => ! er_liens_article( $m ) && preg_match( '/^\p{Lu}/u', $m ) ) );
-				$distinctif = $pleins >= 3 || ( $pleins >= 2 && $majuscules >= 2 );
+				$distinctif = $pleins >= 3 || ( $pleins >= 2 && ( $majuscules >= 2 || $italique ) );
 				$entre_guil = isset( $guillemets[ $debut ] ) && $guillemets[ $debut ] === $fin;
 				if ( ! $distinctif && ! $entre_guil ) {
 					continue;
 				}
-				$poses[] = array( $debut, $fin, $id );
-				$deja    = er_liens_deja( $id );
+				if ( $italique ) {
+					// Les guillemets tombent : l'italique les remplace.
+					$poses[]     = $entre_guil ? array( $bords[ $debut ][0], $bords[ $debut ][1], $id, $debut, $fin ) : array( $debut, $fin, $id );
+					$deja[ $id ] = true;
+				} else {
+					$poses[] = array( $debut, $fin, $id );
+					$deja    = er_liens_deja( $id );
+				}
 				$i      += $longueur - 1;
 				$trouve  = true;
 				break;
@@ -312,7 +335,35 @@ function er_liens_morceau( $brut, $cite ) {
 			}
 		}
 	}
-	return $poses ? er_liens_recomposer( $texte, $poses ) : $brut;
+	return $poses ? er_liens_recomposer( $texte, $poses, $italique ) : $brut;
+}
+
+/**
+ * Les titres des livres de la librairie en italique dans un morceau de HTML court : le titre d'une rencontre, d'un
+ * article, d'un épisode (« Présentation des traductions des Cahiers de Voronej… »). Ni lien ni vignette : ce titre est
+ * souvent déjà un lien. On ne touche qu'au texte, hors de ce qui est déjà en italique (em, i, cite) ; un titre du
+ * livre lui-même (sa fiche) n'y passe pas.
+ *
+ * @param string $html Le HTML (un titre échappé, ou un titre avec ses balises).
+ */
+function er_italiques_titres( $html ) {
+	if ( ! is_string( $html ) || '' === trim( $html ) || ! preg_match( '/\p{Lu}/u', $html ) ) {
+		return $html;
+	}
+	$morceaux = preg_split( '/(<!--.*?-->|<[^>]*>)/s', $html, -1, PREG_SPLIT_DELIM_CAPTURE );
+	$dans     = 0;
+	$sortie   = '';
+	foreach ( $morceaux as $k => $m ) {
+		if ( 1 === $k % 2 ) {
+			if ( preg_match( '#^<(/?)(em|i|cite|script|style|svg|code)\b#i', $m, $b ) ) {
+				$dans += '' === $b[1] ? 1 : -1;
+			}
+			$sortie .= $m;
+			continue;
+		}
+		$sortie .= $dans > 0 || '' === trim( $m ) ? $m : er_liens_morceau( $m, false, true );
+	}
+	return $sortie;
 }
 
 /**

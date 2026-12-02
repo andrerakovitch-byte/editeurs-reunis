@@ -580,7 +580,7 @@ function er_index_html() {
 			// Tous les titres à la même taille (26 nov.) : la prochaine rencontre n'est plus en grand, elle dépassait la phrase.
 			$liste  .= '<li class="er-index-ligne' . $actif . '" data-maison="' . esc_attr( $l['maison'] ) . '">'
 				. '<p class="er-index-quand"><span class="er-index-point" aria-hidden="true"></span>' . esc_html( $l['quand'] ) . '</p>'
-				. '<p class="er-index-titre"><a href="' . esc_url( $l['lien'] ) . '">' . $l['titre'] . '</a></p>' // Le titre est échappé pièce à pièce.
+				. '<p class="er-index-titre"><a href="' . esc_url( $l['lien'] ) . '">' . er_titre_oeuvres( $l['titre'] ) . '</a></p>' // Le titre est échappé pièce à pièce ; ses titres d'œuvres en italique.
 				. ( $vignette ? '<span class="er-index-vignette est-' . esc_attr( $l['vue'] ) . '" aria-hidden="true">' . $vignette . '</span>' : '' )
 				. '</li>';
 			// Toujours paresseuse : l'index vient après la phrase et le triptyque, hors de l'écran au chargement (la première

@@ -95,7 +95,7 @@ function er_journal_defile_html() {
 		$cartes .= '<li class="er-jd-article"><a href="' . esc_url( get_permalink( $id ) ) . '">'
 			. '<span class="er-jd-cadre est-' . esc_attr( $img ? $vue : 'aucune' ) . '">' . $img . '</span>'
 			. '<span class="er-jd-meta"><span class="er-jd-point" aria-hidden="true"></span>' . esc_html( $date ) . ( '' !== $genre ? '<span class="er-jd-genre">' . esc_html( $genre ) . '</span>' : '' ) . '</span>'
-			. '<span class="er-jd-titre"' . $ru . '>' . esc_html( $titre ) . '</span>'
+			. '<span class="er-jd-titre"' . $ru . '>' . er_titre_oeuvres( esc_html( $titre ) ) . '</span>'
 			. ( '' !== $sig ? '<span class="er-jd-sig">' . esc_html( $sig ) . '</span>' : '' )
 			. '</a></li>';
 	}

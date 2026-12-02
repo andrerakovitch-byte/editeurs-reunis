@@ -208,7 +208,7 @@ function er_ja_voisins( $id ) {
 		}
 		$genre = function_exists( 'er_journal_genre' ) ? er_journal_genre( $voisin->ID ) : null;
 		$sur   = esc_html( $sens ) . ( $genre ? '<span class="er-ja-point" aria-hidden="true"> · </span>' . esc_html( $genre->name ) : '' ) . '<span class="er-ja-point" aria-hidden="true"> · </span>' . esc_html( get_the_date( __( 'j F Y', 'editeurs-reunis' ), $voisin ) );
-		$html .= '<a class="er-ja-voisin er-ja-voisin-' . $cle . '" href="' . esc_url( get_permalink( $voisin ) ) . '"><span class="er-ja-voisin-sur">' . $sur . '</span><span class="er-ja-voisin-titre">' . esc_html( wptexturize( get_the_title( $voisin ) ) ) . '</span></a>';
+		$html .= '<a class="er-ja-voisin er-ja-voisin-' . $cle . '" href="' . esc_url( get_permalink( $voisin ) ) . '"><span class="er-ja-voisin-sur">' . $sur . '</span><span class="er-ja-voisin-titre">' . er_titre_oeuvres( esc_html( wptexturize( get_the_title( $voisin ) ) ) ) . '</span></a>';
 	}
 	return '<nav class="er-ja-voisins" aria-label="' . esc_attr__( 'Les articles voisins', 'editeurs-reunis' ) . '">' . $html . '</nav>';
 }

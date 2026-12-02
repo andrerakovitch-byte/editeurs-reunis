@@ -38,6 +38,7 @@ require get_template_directory() . '/inc/article-c.php';
 require get_template_directory() . '/inc/mises-en-avant.php';
 require get_template_directory() . '/inc/apercu-livre.php';
 require get_template_directory() . '/inc/logo.php';
+require get_template_directory() . '/inc/titres-oeuvres.php';
 
 /**
  * La typographie française de nos textes, en un seul endroit : une espace insécable avant « ; : ! ? » et dans les

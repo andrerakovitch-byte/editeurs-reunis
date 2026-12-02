@@ -127,7 +127,7 @@ function er_pt_encart( $att = array() ) {
 	return '<aside class="er-pt-encart er-pt-encart-' . ( $livre ? 'livre' : 'article' ) . ( 'encadre' === $att['dessin'] ? ' er-pt-encart-encadre' : '' ) . '"><a class="er-pt-encart-lien" href="' . esc_url( $f['lien'] ) . '">'
 		. ( $f['image'] ? '<span class="er-pt-encart-image"><img src="' . esc_url( $f['image'] ) . '" alt="" loading="lazy"></span>' : '' )
 		. '<span class="er-pt-encart-texte"><span class="er-pt-encart-sur">' . esc_html( $sur ) . '</span>'
-		. '<span class="er-pt-encart-titre"' . $f['lang'] . '>' . esc_html( $f['titre'] ) . '</span>'
+		. '<span class="er-pt-encart-titre"' . $f['lang'] . '>' . er_titre_oeuvres( esc_html( $f['titre'] ) ) . '</span>'
 		. ( '' !== $f['extrait'] ? '<span class="er-pt-encart-extrait">' . esc_html( $f['extrait'] ) . '</span>' : '' ) . '</span>'
 		. '<span class="er-pt-encart-fleche" aria-hidden="true">→</span></a></aside>';
 }
@@ -145,7 +145,7 @@ function er_mav_une( $f, $classe, $sur, $action ) {
 	return '<div class="er-pt-une ' . esc_attr( $classe ) . '">'
 		. '<a class="er-pt-une-image" href="' . esc_url( $f['lien'] ) . '" tabindex="-1" aria-hidden="true">' . ( $f['image'] ? '<img src="' . esc_url( $f['image'] ) . '" alt="" loading="lazy">' : '' ) . '</a>'
 		. '<div class="er-pt-une-texte"><p class="er-pt-une-sur">' . esc_html( $sur ) . '</p>'
-		. '<h3 class="er-pt-une-titre"' . $f['lang'] . '><a class="er-pt-une-lien" href="' . esc_url( $f['lien'] ) . '">' . esc_html( $f['titre'] ) . '</a></h3>'
+		. '<h3 class="er-pt-une-titre"' . $f['lang'] . '><a class="er-pt-une-lien" href="' . esc_url( $f['lien'] ) . '">' . er_titre_oeuvres( esc_html( $f['titre'] ) ) . '</a></h3>'
 		. ( '' !== $f['extrait'] ? '<p class="er-pt-une-extrait">' . esc_html( $f['extrait'] ) . '</p>' : '' )
 		. '<p class="er-pt-une-action"><a class="er-pt-une-lien" href="' . esc_url( $f['lien'] ) . '">' . esc_html( $action ) . '&nbsp;→</a></p></div></div>';
 }
@@ -251,7 +251,7 @@ function er_pt_pour_continuer( $att = array() ) {
 		$html .= '<a class="er-pt-suite er-pt-suite-' . $type . '" href="' . esc_url( $f['lien'] ) . '">'
 			. '<span class="er-pt-suite-image">' . ( $f['image'] ? '<img src="' . esc_url( $f['image'] ) . '" alt="" loading="lazy">' : '' ) . '</span>'
 			. '<span class="er-pt-suite-sur">' . esc_html( $sur ) . '</span>'
-			. '<span class="er-pt-suite-titre"' . $f['lang'] . '>' . esc_html( $f['titre'] ) . '</span>'
+			. '<span class="er-pt-suite-titre"' . $f['lang'] . '>' . er_titre_oeuvres( esc_html( $f['titre'] ) ) . '</span>'
 			. ( '' !== $f['sous'] ? '<span class="er-pt-suite-sous">' . esc_html( $f['sous'] ) . '</span>' : '' ) . '</a>';
 	}
 	return '<div class="er-pt-suites">' . $html . '</div>';
