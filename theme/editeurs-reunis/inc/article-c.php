@@ -18,8 +18,10 @@
  * - Les photos du texte, jamais recadrées : une verticale dans la colonne du texte, une horizontale du texte à la
  *   marge ; « Colonne 1 » ou « Colonne 3 » du triptyque (inc/photos-triptyque.php) : dans la marge de droite, à côté
  *   du texte (la colonne 1 est celle de la fiche).
- * - La fin, en attendant d'en choisir une nouvelle : la signature, les livres de l'article, « À lire, à revoir »,
- *   l'article d'avant et celui d'après.
+ * - La fin, F2 « Le livre, en grand » (retenue le 2 déc. 2026, avec les retouches d'André) : la signature en
+ *   italique ; « L'auteur », sa présentation (ce qui suit le dernier filet du texte) ; le livre de l'article sur une
+ *   bande beige, sans prix ni panier, et « Pour aller plus loin », ses autres livres ; puis, sur la grille de la
+ *   fiche, une étiquette à gauche : « À lire, à revoir », l'article d'avant, celui d'après.
  *
  * @package editeurs-reunis
  */
@@ -230,14 +232,141 @@ function er_ja_livre_marge( $pid ) {
 }
 
 /**
- * La signature, au bout du texte : « YVES HAMANT · 27 JANVIER 2026 ».
+ * La signature, au bout du texte (F2) : le nom en italique, à droite ; la date est dans la fiche. Le nom vient de la
+ * méta er_signature ou, à défaut, du paragraphe court que le texte met avant son dernier filet (l'import de Wix :
+ * « Yves Gauthier », un filet, sa présentation ; voir er_ja_detacher_fin).
  *
  * @param int $id L'article.
  */
 function er_ja_signature( $id ) {
 	$signature = trim( (string) get_post_meta( $id, 'er_signature', true ) );
-	$date      = get_the_date( __( 'j F Y', 'editeurs-reunis' ), $id );
-	return '<p class="er-ja-signature">' . ( '' !== $signature ? esc_html( $signature ) . '<span class="er-ja-point" aria-hidden="true"> · </span>' : '' ) . '<span class="er-ja-signature-date">' . esc_html( $date ) . '</span></p>';
+	if ( '' === $signature && ! empty( $GLOBALS['er_ja_signe'] ) ) {
+		$signature = (string) $GLOBALS['er_ja_signe'];
+	}
+	return '' !== $signature ? '<p class="er-ja-signature">' . esc_html( $signature ) . '</p>' : '';
+}
+
+/**
+ * La fin du texte, détachée (F2) : ce qui suit le dernier filet du texte, quand ce n'est qu'une courte présentation
+ * (des paragraphes, 1 200 signes au plus, sans titre ni image dans le texte), passe dans la section « L'auteur » sous
+ * la grille ; le paragraphe court juste avant le filet (un nom, sans point final) devient la signature.
+ *
+ * @param string $html Le texte rendu.
+ */
+function er_ja_detacher_fin( $html ) {
+	$GLOBALS['er_ja_note']  = '';
+	$GLOBALS['er_ja_signe'] = '';
+	if ( ! preg_match_all( '#<hr\b[^>]*\bwp-block-separator\b[^>]*>#', $html, $m, PREG_OFFSET_CAPTURE ) ) {
+		return $html;
+	}
+	$hr    = end( $m[0] );
+	$fin   = strrpos( $html, '</div>' );
+	$debut = $hr[1] + strlen( $hr[0] );
+	if ( false === $fin || $fin <= $debut ) {
+		return $html;
+	}
+	$note   = trim( substr( $html, $debut, $fin - $debut ) );
+	$sans   = preg_replace( '#<aside\b.*?</aside>#s', '', $note );
+	$lettre = trim( preg_replace( '/\s+/u', ' ', wp_strip_all_tags( $sans ) ) );
+	if ( '' === $note || mb_strlen( $lettre ) < 40 || mb_strlen( $lettre ) > 1200 || preg_match( '#<(h[1-6]|figure|ul|ol|blockquote|iframe|table|video)\b#i', $sans ) ) {
+		return $html;
+	}
+	$avant = substr( $html, 0, $hr[1] );
+	if ( preg_match( '#<p\b[^>]*>([^<]{2,60})</p>\s*$#u', $avant, $n ) && ! preg_match( '/[.!?:;…]\s*$/u', $n[1] ) ) {
+		$GLOBALS['er_ja_signe'] = trim( html_entity_decode( $n[1], ENT_QUOTES, 'UTF-8' ) );
+		$avant                  = substr( $avant, 0, - strlen( $n[0] ) );
+	}
+	$GLOBALS['er_ja_note'] = $note;
+	return rtrim( $avant ) . substr( $html, $fin );
+}
+
+/**
+ * « L'auteur » (F2) : la présentation détachée de la fin du texte, sur la grille de la fiche, ses livres en marge.
+ *
+ * @param int $id L'article.
+ */
+function er_ja_auteur( $id ) {
+	unset( $id );
+	if ( empty( $GLOBALS['er_ja_note'] ) ) {
+		return '';
+	}
+	return '<section class="er-ja-fin-ligne er-ja-auteur"><p class="er-ja-fin-etiquette">' . esc_html__( 'L’auteur', 'editeurs-reunis' ) . '</p><div class="er-ja-auteur-texte">' . $GLOBALS['er_ja_note'] . '</div></section>';
+}
+
+/**
+ * Les livres d'un article : ceux qu'il nomme (er_livres), puis ceux des personnes qu'il concerne, en stock, pas ceux
+ * de celui qui signe ; six au plus (comme er_bloc_livres_article, er-librairie/inc/journal.php).
+ *
+ * @param int $id L'article.
+ */
+function er_ja_livres_ids( $id ) {
+	$ids = array();
+	foreach ( array_filter( array_map( 'trim', explode( ',', (string) get_post_meta( $id, 'er_livres', true ) ) ) ) as $ref ) {
+		$trouve = ctype_digit( $ref ) ? (int) $ref : ( function_exists( 'wc_get_product_id_by_sku' ) ? (int) wc_get_product_id_by_sku( $ref ) : 0 );
+		if ( $trouve ) {
+			$ids[] = $trouve;
+		}
+	}
+	$signature = trim( (string) get_post_meta( $id, 'er_signature', true ) );
+	$signe     = '' !== $signature && function_exists( 'er_personne_trouver' ) ? er_personne_trouver( $signature ) : null;
+	$personnes = array();
+	$termes    = taxonomy_exists( 'auteur' ) ? wp_get_post_terms( $id, 'auteur' ) : array();
+	foreach ( is_wp_error( $termes ) ? array() : $termes as $t ) {
+		if ( $t->name !== $signature && ! ( $signe && (int) $signe->term_id === (int) $t->term_id ) ) {
+			$personnes[] = $t->term_id;
+		}
+	}
+	if ( $personnes && count( $ids ) < 6 ) {
+		$ids = array_merge(
+			$ids,
+			get_posts(
+				array(
+					'post_type'   => 'product',
+					'numberposts' => 6,
+					'fields'      => 'ids',
+					'tax_query'   => array( array( 'taxonomy' => 'auteur', 'terms' => $personnes ) ), // phpcs:ignore WordPress.DB.SlowDBQuery
+					'meta_query'  => array( array( 'key' => '_stock_status', 'value' => 'instock' ) ), // phpcs:ignore WordPress.DB.SlowDBQuery
+				)
+			)
+		);
+	}
+	return array_slice( array_values( array_unique( array_map( 'intval', $ids ) ) ), 0, 6 );
+}
+
+/**
+ * Les livres, à la fin (F2, avec les retouches d'André) : le livre de l'article sur une bande beige, la couverture en
+ * grand, le titre, l'auteur, l'éditeur, le mot du libraire ; ni prix ni panier. Dessous, « Pour aller plus loin » :
+ * les autres livres de l'article, en lignes. Sans livre de l'article, ses livres seuls, en lignes.
+ *
+ * @param int $id L'article.
+ */
+function er_ja_livres_fin( $id ) {
+	$principal = er_ja_livre_principal( $id );
+	$autres    = array_filter( er_ja_livres_ids( $id ), fn( $pid ) => ! $principal || $pid !== $principal->get_id() );
+	$lignes    = implode( '', array_map( 'er_ja_livre_marge', array_slice( $autres, 0, 3 ) ) );
+	if ( ! $principal ) {
+		return '' !== $lignes ? '<section class="er-ja-fin-ligne er-ja-livres-fin"><p class="er-ja-fin-etiquette">' . esc_html__( 'Les livres de l’article', 'editeurs-reunis' ) . '</p><div class="er-ja-livres-fin-liste">' . $lignes . '</div></section>' : '';
+	}
+	$pid     = $principal->get_id();
+	$titre   = html_entity_decode( $principal->get_name(), ENT_QUOTES, 'UTF-8' );
+	$lang    = preg_match( '/\p{Cyrillic}/u', $titre ) ? ' lang="ru"' : '';
+	$auteurs = wp_get_post_terms( $pid, 'auteur', array( 'fields' => 'names' ) );
+	$auteurs = is_wp_error( $auteurs ) ? '' : implode( ', ', $auteurs );
+	$editeur = '';
+	if ( function_exists( 'er_editeur_du_livre' ) ) {
+		$e       = er_editeur_du_livre( $pid );
+		$editeur = $e['termes'] ? html_entity_decode( $e['termes'][0]->name, ENT_QUOTES, 'UTF-8' ) : trim( wp_strip_all_tags( $e['texte'] ) );
+	}
+	$mot  = function_exists( 'er_reco_phrase' ) ? er_reco_phrase( $pid ) : '';
+	$lien = get_permalink( $pid );
+	$couv = $principal->get_image_id() ? wp_get_attachment_image( $principal->get_image_id(), 'large', false, array( 'alt' => '', 'loading' => 'lazy', 'sizes' => '(max-width: 781px) 60vw, 300px' ) ) : '';
+	return '<section class="er-ja-bande-livre"><a class="er-ja-bande-couv" href="' . esc_url( $lien ) . '" tabindex="-1" aria-hidden="true">' . $couv . '</a><div class="er-ja-bande-texte">'
+		. '<a class="er-ja-bande-titre" href="' . esc_url( $lien ) . '"' . $lang . '>' . esc_html( wptexturize( $titre ) ) . '</a>'
+		. ( '' !== $auteurs ? '<p class="er-ja-bande-auteur">' . esc_html( $auteurs ) . '</p>' : '' )
+		. ( '' !== $editeur ? '<p class="er-ja-bande-editeur">' . esc_html( $editeur ) . '</p>' : '' )
+		. ( '' !== $mot ? '<p class="er-ja-bande-mot">' . esc_html( wptexturize( $mot ) ) . '</p>' : '' )
+		. ( '' !== $lignes ? '<div class="er-ja-bande-autres"><p class="er-ja-bande-autres-titre">' . esc_html__( 'Pour aller plus loin', 'editeurs-reunis' ) . '</p>' . $lignes . '</div>' : '' )
+		. '</div></section>';
 }
 
 /**
@@ -279,20 +408,19 @@ function er_ja_voisins( $id ) {
 	}
 	$GLOBALS['post'] = $post; // phpcs:ignore WordPress.WP.GlobalVariablesOverride -- get_adjacent_post() lit l'article courant.
 	$cotes           = array(
-		'avant' => array( get_previous_post(), __( '← L’article d’avant', 'editeurs-reunis' ) ),
-		'apres' => array( get_next_post(), __( 'L’article d’après →', 'editeurs-reunis' ) ),
+		'avant' => array( get_previous_post(), __( 'L’article d’avant', 'editeurs-reunis' ) ),
+		'apres' => array( get_next_post(), __( 'L’article d’après', 'editeurs-reunis' ) ),
 	);
 	$html            = '';
 	foreach ( $cotes as $cle => list( $voisin, $sens ) ) {
 		if ( ! $voisin instanceof WP_Post ) {
-			$html .= '<span class="er-ja-voisin er-ja-voisin-' . $cle . '"></span>';
 			continue;
 		}
 		$genre = function_exists( 'er_journal_genre' ) ? er_journal_genre( $voisin->ID ) : null;
-		$sur   = esc_html( $sens ) . ( $genre ? '<span class="er-ja-point" aria-hidden="true"> · </span>' . esc_html( $genre->name ) : '' ) . '<span class="er-ja-point" aria-hidden="true"> · </span>' . esc_html( get_the_date( __( 'j F Y', 'editeurs-reunis' ), $voisin ) );
-		$html .= '<a class="er-ja-voisin er-ja-voisin-' . $cle . '" href="' . esc_url( get_permalink( $voisin ) ) . '"><span class="er-ja-voisin-sur">' . $sur . '</span><span class="er-ja-voisin-titre">' . er_titre_oeuvres( esc_html( wptexturize( get_the_title( $voisin ) ) ) ) . '</span></a>';
+		$sur   = ( $genre ? esc_html( $genre->name ) . '<span class="er-ja-point" aria-hidden="true"> · </span>' : '' ) . esc_html( get_the_date( __( 'j F Y', 'editeurs-reunis' ), $voisin ) );
+		$html .= '<div class="er-ja-fin-ligne er-ja-voisin-ligne"><p class="er-ja-fin-etiquette">' . esc_html( $sens ) . '</p><a class="er-ja-voisin er-ja-voisin-' . $cle . '" href="' . esc_url( get_permalink( $voisin ) ) . '"><span class="er-ja-voisin-sur">' . $sur . '</span><span class="er-ja-voisin-titre">' . er_titre_oeuvres( esc_html( wptexturize( get_the_title( $voisin ) ) ) ) . '</span></a></div>';
 	}
-	return '<nav class="er-ja-voisins" aria-label="' . esc_attr__( 'Les articles voisins', 'editeurs-reunis' ) . '">' . $html . '</nav>';
+	return '' !== $html ? '<nav class="er-ja-voisins" aria-label="' . esc_attr__( 'Les articles voisins', 'editeurs-reunis' ) . '">' . $html . '</nav>' : '';
 }
 
 // Les blocs du gabarit.
@@ -303,6 +431,7 @@ add_action(
 			'article-ouverture' => array( __( 'L’ouverture d’un article (la fiche, le chapô)', 'editeurs-reunis' ), fn( $id ) => er_ja_colonne( $id ) . er_ja_chapo( $id ) ),
 			'article-une'       => array( __( 'L’image d’un article', 'editeurs-reunis' ), 'er_ja_une' ),
 			'article-signature' => array( __( 'La signature d’un article', 'editeurs-reunis' ), 'er_ja_signature' ),
+			'article-auteur'    => array( __( 'L’auteur d’un article (sa présentation)', 'editeurs-reunis' ), 'er_ja_auteur' ),
 			'article-plus-loin' => array( __( 'Pour aller plus loin (un article)', 'editeurs-reunis' ), 'er_ja_plus_loin' ),
 			'article-voisins'   => array( __( 'L’article d’avant, l’article d’après', 'editeurs-reunis' ), 'er_ja_voisins' ),
 		);
@@ -345,6 +474,14 @@ add_filter(
 		return $html;
 	},
 	1
+);
+add_filter(
+	'render_block_core/post-content',
+	function ( $html, $bloc ) {
+		return false !== strpos( (string) ( $bloc['attrs']['className'] ?? '' ), 'er-ja-texte' ) ? er_ja_detacher_fin( $html ) : $html;
+	},
+	20,
+	2
 );
 
 /**
@@ -404,37 +541,22 @@ add_filter(
 	30
 );
 
-// « Les livres de l'article » plutôt que « À la librairie », et le lien vers toute la librairie.
+// Les livres, à la fin (F2) : la bande du livre de l'article, à la place des six cadres.
 add_filter(
 	'render_block_er/livres-lies',
 	function ( $html ) {
-		if ( '' === trim( $html ) || ! is_singular( 'post' ) ) {
-			return $html;
-		}
-		$boutique = function_exists( 'wc_get_page_permalink' ) ? wc_get_page_permalink( 'shop' ) : home_url( '/' );
-		return preg_replace(
-			'#<h2 class="er-evt-section">.*?</h2>#s',
-			'<div class="er-ja-module-haut"><h2 class="er-ja-module-titre">' . esc_html__( 'Les livres de l’article', 'editeurs-reunis' ) . '</h2><a class="er-ja-fleche" href="' . esc_url( $boutique ) . '">' . esc_html__( 'Toute la librairie', 'editeurs-reunis' ) . ' <span aria-hidden="true">→</span></a></div>',
-			$html,
-			1
-		);
+		return is_singular( 'post' ) ? er_ja_livres_fin( (int) get_queried_object_id() ) : $html;
 	}
 );
 
-// « À lire, à revoir », en lignes, et le lien vers tout le journal.
+// « À lire, à revoir », en lignes sur la grille de la fiche (F2) : le nom en étiquette, à gauche.
 add_filter(
 	'render_block_er/proches',
 	function ( $html ) {
 		if ( '' === trim( $html ) || ! is_singular( 'post' ) ) {
 			return $html;
 		}
-		$journal = get_option( 'page_for_posts' ) ? get_permalink( (int) get_option( 'page_for_posts' ) ) : home_url( '/journal/' );
-		return preg_replace(
-			'#<h2 class="er-evt-section">(.*?)</h2>#s',
-			'<div class="er-ja-module-haut"><h2 class="er-ja-module-titre">$1</h2><a class="er-ja-fleche" href="' . esc_url( $journal ) . '">' . esc_html__( 'Tout le journal', 'editeurs-reunis' ) . ' <span aria-hidden="true">→</span></a></div>',
-			$html,
-			1
-		);
+		return preg_replace( '#<h2 class="er-evt-section">(.*?)</h2>#s', '<p class="er-ja-fin-etiquette">$1</p>', $html, 1 );
 	}
 );
 

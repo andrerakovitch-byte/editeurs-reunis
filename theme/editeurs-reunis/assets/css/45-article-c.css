@@ -207,23 +207,80 @@ html .er-ja .er-ja-texte :is(h3, h4) { font-size: clamp(1.75rem, 2.4vw, 2.125rem
 .er-ja-texte .wp-block-pullquote p { font-size: clamp(2.25rem, 3.2vw, 2.875rem); line-height: 1.13; text-align: start; -webkit-hyphens: manual; hyphens: manual; text-wrap: balance; }
 .er-ja-texte .wp-block-pullquote cite { display: block; margin-top: 20px; font-size: 0.8125rem; font-style: normal; color: var(--wp--preset--color--discret); }
 
-/* La signature, au bout du texte. */
-.er-ja .er-ja-corps > .er-ja-signature { margin: 4rem 0 144px !important; }
+/* La signature, au bout du texte (F2) : le nom en italique, à droite. */
+.er-ja .er-ja-corps > .er-ja-signature { margin: 28px 0 0 !important; }
 .er-ja-signature {
 	clear: both;
-	box-sizing: border-box;
-	font-size: 0.6875rem;
-	font-weight: 600;
-	line-height: 1.6;
-	letter-spacing: 0.16em;
+	font-family: var(--er-ja-gar);
+	font-size: 1.875rem;
+	font-style: italic;
+	line-height: 1.2;
+	letter-spacing: -0.012em;
 	text-align: right;
-	text-transform: uppercase;
-	color: var(--wp--preset--color--encre-2);
+	-webkit-font-smoothing: auto;
+	-moz-osx-font-smoothing: auto;
 }
-.er-ja-signature-date { color: var(--wp--preset--color--discret); }
+.er-ja .er-ja-corps { padding-bottom: 96px; }
+
+/* La fin (F2) : des lignes sur la grille de la fiche, l'étiquette à gauche (colonnes 1 à 3), le contenu à partir de la
+   colonne 5, un filet au-dessus. */
+.er-ja .er-ja-fin-ligne {
+	box-sizing: border-box;
+	display: grid;
+	grid-template-columns: repeat(12, minmax(0, 1fr));
+	column-gap: 24px;
+	align-items: start;
+	width: var(--er-ja-large);
+	margin: 0 auto !important;
+	padding: 48px 0;
+	border-top: 1px solid var(--wp--preset--color--filet);
+}
+.er-ja .er-ja-fin-etiquette { grid-column: 1 / span 3; margin: 0 !important; font-size: 0.6875rem; font-weight: 600; line-height: 1.6; letter-spacing: 0.16em; text-transform: uppercase; color: var(--wp--preset--color--discret); }
+.er-ja .er-ja-fin-ligne > :not(.er-ja-fin-etiquette) { grid-column: 5 / span 8; min-width: 0; }
+
+/* « L'auteur » : sa présentation en Garamond gris, sur la colonne du texte ; ses livres dans la marge. */
+.er-ja .er-ja-auteur > .er-ja-auteur-texte { grid-column: 5 / span 6; }
+.er-ja-auteur-texte > * { margin: 0 !important; }
+.er-ja-auteur-texte > * + * { margin-top: 0.8em !important; }
+.er-ja-auteur-texte p {
+	font-family: var(--er-ja-gar);
+	font-size: 1.3125rem;
+	line-height: 1.43;
+	letter-spacing: -0.012em;
+	text-align: justify;
+	-webkit-hyphens: auto;
+	hyphens: auto;
+	color: var(--wp--preset--color--encre-2);
+	-webkit-font-smoothing: auto;
+	-moz-osx-font-smoothing: auto;
+}
+.er-ja-auteur .er-ja-marge { margin-top: 2px; }
+
+/* Le livre de l'article, en grand, sur une bande beige : la couverture à gauche ; à droite le titre, l'auteur,
+   l'éditeur, le mot du libraire, puis « Pour aller plus loin », ses autres livres. Ni prix ni panier. */
+.er-ja .er-ja-bande-livre {
+	box-sizing: border-box;
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	column-gap: 12px;
+	width: var(--er-ja-large);
+	margin: 48px auto 0 !important;
+	background: var(--er-ja-beige);
+}
+.er-ja-bande-couv { display: flex; align-items: center; justify-content: center; min-height: clamp(26rem, 43vw, 38.75rem); padding: 64px 0; box-sizing: border-box; }
+.er-ja-bande-couv img { display: block; width: auto; max-width: 56%; height: auto; max-height: 440px; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12), 0 10px 22px rgba(0, 0, 0, 0.16); }
+.er-ja-bande-texte { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; padding: 72px 64px 64px 24px; }
+.er-ja-bande-titre { font-family: var(--er-ja-gar); font-size: clamp(2.75rem, 4.45vw, 4rem); font-style: italic; line-height: 1.03; letter-spacing: -0.012em; color: inherit; text-decoration: none; text-wrap: balance; -webkit-font-smoothing: auto; -moz-osx-font-smoothing: auto; }
+.er-ja-bande-titre:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.12em; }
+.er-ja .er-ja-bande-auteur { margin: 14px 0 0 !important; font-size: 0.6875rem; font-weight: 600; line-height: 1.4; letter-spacing: 0.12em; text-transform: uppercase; color: var(--wp--preset--color--encre-2); }
+.er-ja .er-ja-bande-editeur { margin: 6px 0 0 !important; font-size: 0.875rem; line-height: 1.5; color: var(--wp--preset--color--discret); }
+.er-ja .er-ja-bande-mot { max-width: 440px; margin: 28px 0 0 !important; font-family: var(--er-ja-gar); font-size: 1.5rem; line-height: 1.3; color: var(--wp--preset--color--encre-2); -webkit-font-smoothing: auto; -moz-osx-font-smoothing: auto; }
+.er-ja-bande-autres { box-sizing: border-box; width: 100%; max-width: 440px; margin-top: auto; padding-top: 40px; }
+.er-ja .er-ja-bande-autres-titre { margin: 0 0 4px !important; font-size: 0.75rem; line-height: 1.5; color: var(--wp--preset--color--discret); }
+.er-ja .er-ja-livres-fin-liste .er-ja-livre:last-child { border-bottom: 1px solid var(--wp--preset--color--filet); }
 
 /* Les modules de la fin, comme ceux d'une page type : le titre en Garamond et son lien à droite. */
-.er-ja :is(.er-article-livres, .er-proches, .er-ja-plus-loin, .er-ja-voisins) { box-sizing: border-box; width: var(--er-ja-large); margin: 0 auto !important; border-top: 1px solid var(--wp--preset--color--filet); }
+.er-ja :is(.er-article-livres, .er-proches, .er-ja-plus-loin) { box-sizing: border-box; width: var(--er-ja-large); margin: 0 auto !important; border-top: 1px solid var(--wp--preset--color--filet); }
 .er-ja-module-haut { display: flex; justify-content: space-between; align-items: baseline; gap: 24px; }
 html .er-ja .er-ja-module-titre {
 	margin: 0 !important;
@@ -244,11 +301,11 @@ html .er-ja .er-ja-module-titre {
 .er-ja .er-article-livres .er-evt-livre-auteur { order: 2; margin-top: 8px; font-size: 0.6875rem; font-weight: 600; line-height: 1.4; letter-spacing: 0.12em; text-transform: uppercase; color: var(--wp--preset--color--encre-2); }
 .er-ja .er-article-livres .er-evt-livre a:hover .er-evt-livre-titre { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
 
-/* « À lire, à revoir » : en lignes, comme le journal d'une page type ; le titre à gauche, les lignes sur les colonnes
-   2 et 3. */
-.er-ja .er-proches { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 12px; align-items: start; padding: 96px 0; }
-.er-ja .er-proches .er-ja-module-haut { grid-column: 1; flex-direction: column; align-items: flex-start; }
-.er-ja .er-proches .er-cartes { grid-column: 2 / span 2; display: block; border-bottom: 1px solid var(--wp--preset--color--filet); }
+/* « À lire, à revoir » (F2) : en lignes, sur la grille de la fiche ; le nom en étiquette à gauche, les lignes à partir de
+   la colonne 5. Sous la bande du livre, sans filet. */
+.er-ja .er-proches { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; align-items: start; padding: 96px 0 48px; border-top: 0; }
+.er-ja .er-proches > .er-ja-fin-etiquette { grid-column: 1 / span 3; }
+.er-ja .er-proches .er-cartes { grid-column: 5 / span 8; display: block; border-bottom: 1px solid var(--wp--preset--color--filet); }
 .er-ja .er-proches .er-carte-contenu a { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 16px; align-items: baseline; padding: 18px 0; border-top: 1px solid var(--wp--preset--color--filet); }
 .er-ja .er-proches .er-carte-image { display: none; }
 .er-ja .er-proches .er-carte-genre { grid-column: 1; font-size: 0.8125rem; color: var(--wp--preset--color--discret); }
@@ -264,12 +321,12 @@ html .er-ja .er-ja-module-titre {
 .er-ja-plus-loin-liens a { color: inherit; text-decoration: none; }
 .er-ja-plus-loin-liens a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.12em; }
 
-/* L'article d'avant, l'article d'après. */
-.er-ja .er-ja-voisins { display: grid; grid-template-columns: 1fr 1fr; column-gap: 96px; padding: 48px 0 160px; }
-.er-ja-voisin { display: flex; flex-direction: column; gap: 16px; color: inherit; text-decoration: none; }
-.er-ja-voisin-apres { align-items: flex-end; text-align: right; }
-.er-ja-voisin-sur { font-size: 0.6875rem; font-weight: 600; line-height: 1.6; letter-spacing: 0.16em; text-transform: uppercase; color: var(--wp--preset--color--discret); }
-.er-ja-voisin-titre { font-family: var(--er-ja-gar); font-size: clamp(1.75rem, 2.4vw, 2.125rem); line-height: 1.15; text-wrap: balance; }
+/* L'article d'avant, l'article d'après (F2) : une ligne chacun sur la grille de la fiche ; le genre et la date, le
+   titre en Garamond. */
+.er-ja .er-ja-voisins { box-sizing: border-box; width: var(--er-ja-large); margin: 0 auto !important; padding: 0 0 112px; }
+.er-ja-voisin { display: flex; flex-direction: column; gap: 8px; color: inherit; text-decoration: none; }
+.er-ja-voisin-sur { font-size: 0.8125rem; line-height: 1.5; color: var(--wp--preset--color--discret); }
+.er-ja-voisin-titre { font-family: var(--er-ja-gar); font-size: clamp(1.75rem, 2.1vw, 1.875rem); line-height: 1.2; text-wrap: balance; }
 .er-ja-voisin:hover .er-ja-voisin-titre { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.12em; }
 
 /* Au téléphone : une seule colonne ; le chapô, puis la fiche (ses lignes sur deux colonnes, le livre, les sujets),
@@ -306,12 +363,19 @@ html .er-ja .er-ja-module-titre {
 	.er-ja .er-article-livres ul { margin-top: 28px; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 12px; }
 	.er-ja .er-article-livres .er-evt-livre:nth-child(n+5) { display: none; }
 	.er-ja .er-article-livres .er-evt-livre-couverture { height: 190px; }
-	.er-ja .er-proches { display: block; }
-	.er-ja .er-proches .er-ja-module-haut { flex-direction: row; align-items: baseline; margin-bottom: 20px; }
+	.er-ja .er-proches { display: block; padding: 48px 0 24px; }
+	.er-ja .er-ja-fin-ligne { display: block; padding: 32px 0; }
+	.er-ja .er-ja-fin-etiquette { margin-bottom: 14px !important; }
+	.er-ja-auteur-texte p { font-size: 1.1875rem; }
+	.er-ja .er-ja-bande-livre { display: block; margin-top: 32px !important; }
+	.er-ja-bande-couv { min-height: 0; padding: 40px 0; }
+	.er-ja-bande-couv img { max-width: 52%; max-height: 320px; }
+	.er-ja-bande-texte { padding: 0 24px 32px; }
+	.er-ja-bande-mot { font-size: 1.3125rem; }
+	.er-ja .er-ja-corps { padding-bottom: 56px; }
 	.er-ja .er-proches .er-carte-titre { font-size: 1.3125rem; }
 	.er-ja-plus-loin { padding: 40px 0 72px; text-align: left; }
 	.er-ja-plus-loin-liens { font-size: 1.875rem; }
-	.er-ja .er-ja-voisins { grid-template-columns: minmax(0, 1fr); row-gap: 40px; padding: 40px 0 96px; }
-	.er-ja-voisin-apres { align-items: flex-start; text-align: left; }
+	.er-ja .er-ja-voisins { padding-bottom: 72px; }
 	.er-ja-voisin-titre { font-size: 1.5rem; }
 }
