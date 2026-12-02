@@ -55,13 +55,55 @@ function er_ja_chapo( $id ) {
 }
 
 /**
- * La fiche d'un article : le genre, la date, qui signe, le temps de lecture, la langue s'il n'est pas qu'en français.
+ * La personne qu'un entretien interroge : le nom que le titre met en tête, avant les deux-points ou la virgule
+ * (« Boris Akounine : … »), retrouvé parmi les personnes de l'article sous toutes ses graphies (« Борис Акунин »).
+ * Rien hors du genre Entretien. Renvoie array( terme, nom tel que le titre l'écrit ) ou null.
+ *
+ * @param int $id L'article.
+ */
+function er_ja_interroge( $id ) {
+	static $vus = array();
+	if ( array_key_exists( $id, $vus ) ) {
+		return $vus[ $id ];
+	}
+	$vus[ $id ] = null;
+	$genre      = function_exists( 'er_journal_genre' ) ? er_journal_genre( $id ) : null;
+	if ( ! $genre || 'entretien' !== $genre->slug ) {
+		return null;
+	}
+	$titre = trim( html_entity_decode( wp_strip_all_tags( get_the_title( $id ) ), ENT_QUOTES, 'UTF-8' ) );
+	if ( ! preg_match( '/^([^:,«»]{3,60}?)[\s\x{00A0}\x{202F}]*[:,]/u', $titre, $m ) ) {
+		return null;
+	}
+	$nom    = trim( $m[1] );
+	$termes = taxonomy_exists( 'auteur' ) ? wp_get_post_terms( $id, 'auteur' ) : array();
+	$termes = is_wp_error( $termes ) ? array() : $termes;
+	$trouve = function_exists( 'er_personne_trouver' ) ? er_personne_trouver( $nom ) : null;
+	$cle    = function_exists( 'er_cle_recherche' ) ? er_cle_recherche( $nom ) : sanitize_title( $nom );
+	foreach ( $termes as $t ) {
+		if ( ( $trouve && (int) $trouve->term_id === (int) $t->term_id ) || $cle === ( function_exists( 'er_cle_recherche' ) ? er_cle_recherche( $t->name ) : sanitize_title( $t->name ) ) ) {
+			$vus[ $id ] = array( $t, $nom );
+			break;
+		}
+	}
+	return $vus[ $id ];
+}
+
+/**
+ * La fiche d'un article : la personne interrogée (un entretien), qui signe, le genre, la date, le temps de lecture,
+ * la langue s'il n'est pas qu'en français.
  *
  * @param int $id L'article.
  */
 function er_ja_fiche( $id ) {
 	$lignes = array();
-	// A3 : qui signe en tête, puis le genre et la date.
+	// Un entretien : la personne interrogée en tête (« c'est une interview exclusive de lui », André, 2 déc. 2026).
+	$interroge = er_ja_interroge( $id );
+	if ( $interroge ) {
+		$lien     = get_term_link( $interroge[0] );
+		$lignes[] = array( __( 'Entretien avec', 'editeurs-reunis' ), is_wp_error( $lien ) ? esc_html( $interroge[1] ) : '<a href="' . esc_url( $lien ) . '">' . esc_html( $interroge[1] ) . '</a>' );
+	}
+	// A3 : qui signe, puis le genre et la date.
 	$signature = trim( (string) get_post_meta( $id, 'er_signature', true ) );
 	if ( '' !== $signature ) {
 		$auteur   = function_exists( 'er_personne_trouver' ) ? er_personne_trouver( $signature ) : get_term_by( 'name', $signature, 'auteur' );
@@ -185,10 +227,11 @@ function er_ja_fiche_livre( $id ) {
 function er_ja_sujets( $id ) {
 	$liens     = array();
 	$signature = trim( (string) get_post_meta( $id, 'er_signature', true ) );
+	$interroge = er_ja_interroge( $id );
 	foreach ( array( 'auteur', 'er_sujet' ) as $taxonomie ) {
 		$termes = taxonomy_exists( $taxonomie ) ? wp_get_post_terms( $id, $taxonomie ) : array();
 		foreach ( is_wp_error( $termes ) ? array() : $termes as $t ) {
-			if ( 'auteur' === $taxonomie && $t->name === $signature ) {
+			if ( 'auteur' === $taxonomie && ( $t->name === $signature || ( $interroge && (int) $interroge[0]->term_id === (int) $t->term_id ) ) ) {
 				continue;
 			}
 			$lien = get_term_link( $t );
@@ -500,6 +543,16 @@ add_filter(
 	'render_block_core/paragraph',
 	function ( $html ) {
 		if ( ! er_ja_dans_texte() ) {
+			return $html;
+		}
+		// Une question d'entretien : un paragraphe tout en gras.
+		$sans = fn( $t ) => preg_replace( '/[\s\x{00A0}\x{202F}]+/u', '', html_entity_decode( wp_strip_all_tags( $t ), ENT_QUOTES, 'UTF-8' ) );
+		if ( preg_match_all( '#<(strong|b)\b[^>]*>(.*?)</\1>#s', $html, $gras ) && '' !== $sans( $html ) && $sans( implode( '', $gras[2] ) ) === $sans( $html ) ) {
+			$balise = new WP_HTML_Tag_Processor( $html );
+			if ( $balise->next_tag( 'p' ) ) {
+				$balise->add_class( 'er-ja-question' );
+				$html = $balise->get_updated_html();
+			}
 			return $html;
 		}
 		static $lettrine = false;
