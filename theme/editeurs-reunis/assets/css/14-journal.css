@@ -22,7 +22,7 @@
 .er-j-contexte::-webkit-scrollbar { display: none; }
 .er-j-contexte > * { flex: none; white-space: nowrap; }
 .er-j-contexte a, .er-j-contexte > span:not(.er-j-contexte-titre):not(.er-j-sep) { font-size: 0.875rem; font-weight: 600; }
-.er-j-contexte a:hover, .er-j-contexte a.est-actif { color: var(--wp--preset--color--accent-texte); }
+.er-j-contexte a:hover { text-decoration: underline; text-underline-offset: 0.3em; text-decoration-thickness: 1px; }
 .er-j-contexte a.est-actif { text-decoration: underline; text-underline-offset: 0.3em; text-decoration-thickness: 1px; }
 .er-j-contexte-titre { font-size: 0.6875rem; line-height: 1.4; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--wp--preset--color--discret); }
 .er-j-contexte .er-j-n { margin-left: 6px; font-weight: 400; color: var(--wp--preset--color--discret); }
@@ -48,7 +48,12 @@
 .er-j-g .er-j-couverture img { width: auto; max-width: 100%; height: 100%; object-fit: contain; box-shadow: var(--er-ombre-livre); }
 .er-j-histoire { display: flex; flex-direction: column; gap: 12px; }
 .er-j-histoire:hover .er-j-t-module, .er-j-histoire:hover .er-j-t-bloc, .er-j-histoire:hover .er-j-t-fil,
-.er-j-fil a:hover .er-j-t-fil, .er-j-sujet li a:hover .er-j-t-fil, .er-j-ligne:hover .er-j-t-bloc { color: var(--wp--preset--color--accent-texte); }
+.er-j-fil a:hover .er-j-t-fil, .er-j-sujet li a:hover .er-j-t-fil, .er-j-ligne:hover .er-j-t-bloc {
+	/* Au survol, le titre se souligne d'un filet, à l'encre : plus de bleu (André, 2 déc. 2026). */
+	text-decoration: underline;
+	text-decoration-thickness: 1px;
+	text-underline-offset: 0.12em;
+}
 .er-j-trois { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
 .er-j-titre-sec { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 8px 16px; padding-bottom: 16px; border-bottom: 1px solid var(--wp--preset--color--contrast); }
 .er-j-titre-sec h1, .er-j-titre-sec h2 { margin: 0; font-size: 1.75rem; }
@@ -74,7 +79,7 @@
 .er-j-fil .er-j-fil-sujets li a { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; padding-block: 10px; border-top: 1px solid var(--wp--preset--color--filet); font-size: 0.875rem; font-weight: 600; }
 .er-j-fil .er-j-fil-sujets li:nth-child(-n + 2) a { border-top: 0; }
 .er-j-fil-sujets li a span { font-size: 0.8125rem; font-weight: 400; color: var(--wp--preset--color--discret); }
-.er-j-fil-sujets li a:hover { color: var(--wp--preset--color--accent-texte); }
+.er-j-fil-sujets li a:hover { text-decoration: underline; text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
 
 /* Les chroniques et le grand format */
 .er-j-chroniques { list-style: none; margin: 32px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; }
