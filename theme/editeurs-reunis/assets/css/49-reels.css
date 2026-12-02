@@ -194,7 +194,16 @@
 .er-reels-note-vide { display: block; height: 80%; aspect-ratio: 2 / 3; background: var(--wp--preset--color--papier); }
 .er-reels-note-texte { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
 .er-reels-note-sous { font-size: 0.8125rem; line-height: 1.38; color: rgba(254, 252, 248, 0.72); }
-.er-reels-note-titre { font-size: 0.9375rem; font-weight: 500; line-height: 1.35; }
+/* Le nom ou le titre en Garamond, comme dans le texte ; le titre d'un livre en italique (la règle des titres d'œuvres). */
+.er-reels-note-titre {
+	font-family: var(--er-reels-gar);
+	font-size: 1.1875rem;
+	font-weight: 400;
+	line-height: 1.2;
+	letter-spacing: -0.012em;
+	font-feature-settings: "liga", "onum";
+}
+.er-reels-note-livre .er-reels-note-titre { font-style: italic; }
 .er-reels-note-fleche { flex: none; font-size: 0.9375rem; line-height: 1.35; transition: transform 200ms ease; }
 a.er-reels-note:hover .er-reels-note-titre { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
 a.er-reels-note:hover .er-reels-note-fleche { transform: translateX(4px); }

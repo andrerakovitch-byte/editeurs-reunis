@@ -172,8 +172,9 @@ function er_reels_personne( $noms ) {
 
 /**
  * Une note : une personne ou un livre nommé dans la vidéo, en encart bleu pervenche clair, sans étiquette (André,
- * 2 déc. 2026) : le nom seul, ou la couverture, le titre, l'auteur et le prix ; un lien quand le site a sa page (la page
- * d'auteur, sa biographie ; le livre de la boutique).
+ * 2 déc. 2026) : le nom seul, ou la couverture, le titre et l'auteur (jamais le prix hors de la librairie) ; un lien
+ * quand le site a sa page (la page d'auteur, sa biographie ; le livre de la boutique). Les noms et les titres en
+ * Garamond, les titres de livres en italique.
  *
  * @param array  $n      { type: personne|livre, nom | titre, auteur }.
  * @param float  $debut  Le début du sous-titre qui la nomme, en secondes.
@@ -194,12 +195,7 @@ function er_reels_note( $n, $debut, $langue ) {
 				'loading' => 'lazy',
 			)
 		) : '';
-		$prix    = '';
-		if ( $produit && function_exists( 'wc_get_product' ) ) {
-			$p    = wc_get_product( $produit );
-			$prix = $p ? trim( html_entity_decode( wp_strip_all_tags( $p->get_price_html() ), ENT_QUOTES, 'UTF-8' ) ) : '';
-		}
-		$sous   = implode( ' · ', array_filter( array( $auteur, $prix ) ) );
+		$sous    = $auteur; // Pas de prix hors de la librairie (André, 2 déc. 2026).
 		$dedans = '<span class="er-reels-note-cadre">' . ( $image ? $image : '<span class="er-reels-note-vide"></span>' ) . '</span>'
 			. '<span class="er-reels-note-texte"><span class="er-reels-note-titre">' . esc_html( $titre ) . '</span>'
 			. ( '' !== $sous ? '<span class="er-reels-note-sous">' . esc_html( $sous ) . '</span>' : '' ) . '</span>'
