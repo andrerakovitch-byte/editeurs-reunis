@@ -92,6 +92,11 @@ jobs:
           ssh-keyscan -p "$PORT" "$HOTE" >> ~/.ssh/known_hosts 2>/dev/null
           echo "SSH=ssh -i $HOME/.ssh/kinsta -p $PORT" >> "$GITHUB_ENV"
 
+      # La feuille que le site sert : les feuilles numérotées du thème réunies dans l'ordre, sans leurs commentaires
+      # (outils/feuilles.py). Jamais dans le dépôt : faite ici, envoyée avec le thème.
+      - name: La feuille de style du site
+        run: python3 outils/feuilles.py assembler theme/editeurs-reunis/assets/css theme/editeurs-reunis/assets/feuille.css
+
       # Les extensions avant le thème (le thème appelle leurs fonctions), et chaque dossier mis en place d'un coup à la
       # fin de son envoi (--delay-updates) : pas de page servie entre un functions.php neuf et ses inc/ d'avant.
       - name: Le thème et les extensions

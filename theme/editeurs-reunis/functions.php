@@ -86,13 +86,21 @@ add_action(
 	'wp_enqueue_scripts',
 	function () {
 		$version = wp_get_theme()->get( 'Version' );
-		// Chaque feuille après la précédente, la date du fichier dans son adresse : un navigateur ne garde jamais
-		// l'ancienne après un déploiement, même quand on oublie de changer le numéro de version.
-		$avant = array();
-		foreach ( er_feuilles_de_style() as $feuille ) {
-			$nom = 'editeurs-reunis-' . basename( $feuille, '.css' );
-			wp_enqueue_style( $nom, get_theme_file_uri( $feuille ), $avant, $version . '.' . filemtime( get_theme_file_path( $feuille ) ) );
-			$avant = array( $nom );
+		// La date du fichier dans son adresse : un navigateur ne garde jamais l'ancienne feuille après un déploiement,
+		// même quand on oublie de changer le numéro de version.
+		// Sur le site, une seule feuille : les numérotées réunies dans l'ordre, sans leurs commentaires, par le
+		// déploiement (outils/feuilles.py assembler, .github/workflows/kinsta.yml) ; elle n'est pas dans le dépôt.
+		// Sans elle (un poste de travail), chaque feuille numérotée après la précédente.
+		$unique = 'assets/feuille.css';
+		if ( file_exists( get_theme_file_path( $unique ) ) ) {
+			wp_enqueue_style( 'editeurs-reunis', get_theme_file_uri( $unique ), array(), $version . '.' . filemtime( get_theme_file_path( $unique ) ) );
+		} else {
+			$avant = array();
+			foreach ( er_feuilles_de_style() as $feuille ) {
+				$nom = 'editeurs-reunis-' . basename( $feuille, '.css' );
+				wp_enqueue_style( $nom, get_theme_file_uri( $feuille ), $avant, $version . '.' . filemtime( get_theme_file_path( $feuille ) ) );
+				$avant = array( $nom );
+			}
 		}
 		// menu-librairie.js n'est plus chargé (audit du 27 nov. 2026) : son menu (patterns/menu-librairie.php) ne sort
 		// plus que du code court [er_lignes] de l'ancien en-tête, qu'aucun gabarit n'appelle.
