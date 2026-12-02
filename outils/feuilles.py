@@ -3,6 +3,7 @@
     python3 outils/feuilles.py assembler <dossier> <sortie.css>
     python3 outils/feuilles.py elaguer <dossier> [--ecrire]
     python3 outils/feuilles.py retirer <dossier> <battus.json> [--ecrire]
+    python3 outils/feuilles.py orphelines <dossier> <battus.json> [--ecrire]
 
 assembler : les feuilles du dossier, dans l'ordre de leur nom (l'ordre où le site les charge), réunies en un seul fichier,
 sans les commentaires ni les lignes vides. C'est ce fichier que le site sert (functions.php) ; les feuilles numérotées
@@ -22,6 +23,11 @@ repli), ni une règle dont un sélecteur pourrait être refusé (:has, préfixes
 retirer : les déclarations que la mesure sur la bêta a trouvées battues partout (outils/styles_battus.py, son
 battus.json), sur des feuilles restées telles qu'elle les a mesurées ; chacune est reconnue par sa place, sa propriété
 et sa valeur, sinon laissée.
+
+orphelines : les règles qui ne visent rien sur les pages mesurées (le « jamais » de battus.json) et dont chaque
+sélecteur demande une classe du thème (er-…) que plus aucun fichier n'écrit : ni le PHP, ni les gabarits, ni le
+JavaScript, ni le contenu de l'ébauche (theme/, plugin/, hors feuilles de style). Une classe composée dans le code
+(« 'er-maison-' . $maison ») compte comme écrite dès que son début l'est.
 """
 import argparse
 import json
@@ -319,6 +325,63 @@ def retirer(args, feuilles):
                                                                                          if laisses else ''))
 
 
+def corpus(racine):
+    """Le texte de tout ce qui peut écrire une classe : PHP, gabarits, JavaScript, JSON, hors feuilles de style."""
+    textes = []
+    for dossier in ('theme', 'plugin'):
+        for p in sorted((racine / dossier).rglob('*')):
+            if p.is_file() and p.suffix in ('.php', '.html', '.js', '.json') and '/languages/' not in str(p):
+                textes.append(p.read_text(encoding='utf-8', errors='replace'))
+    return '\n'.join(textes)
+
+
+def classe_ecrite(classe, texte):
+    if re.search(r'(?<![\w-])' + re.escape(classe) + r'(?![\w-])', texte):
+        return True
+    # Composée : un début qui finit sur - ou _, suivi d'une fin de chaîne ou d'une interpolation.
+    for m in re.finditer(r'[-_]+', classe):
+        debut = classe[:m.end()]
+        if len(debut) > 4 and re.search(re.escape(debut) + r'(?=[\'"`]|\$\{|\{\$)', texte):
+            return True
+    return False
+
+
+def orphelines(args, feuilles):
+    jamais = json.loads(pathlib.Path(args.battus).read_text(encoding='utf-8')).get('jamais', {})
+    texte = corpus(pathlib.Path(__file__).resolve().parents[1])
+    connues = {}
+
+    def absente(c):
+        if c not in connues:
+            connues[c] = not classe_ecrite(c, texte)
+        return connues[c]
+
+    total_r, total_d = 0, 0
+    for nom, liste in sorted(jamais.items()):
+        if nom not in feuilles:
+            continue
+        blocs = {b.debut: b for b in regles(analyser(feuilles[nom]))}
+        mortes = []
+        for j in liste:
+            b = blocs.get(j['debut'])
+            if b is None or b.entete != j['regle']:
+                continue
+            if all(any(absente(c) for c in re.findall(r'\.((?:er|est)-[\w-]+)', s)) for s in b.selecteurs()):
+                mortes.append(b)
+        if not mortes:
+            continue
+        total_r += len(mortes)
+        total_d += sum(len(b.declarations) for b in mortes)
+        print(f'{nom} : {len(mortes)} règles, {sum(len(b.declarations) for b in mortes)} déclarations')
+        if args.ecrire:
+            t = feuilles[nom]
+            t = appliquer(t, [effacer_declaration(t, d) for b in mortes for d in b.declarations])
+            (pathlib.Path(args.dossier) / nom).write_text(elaguer_texte(t, []), encoding='utf-8')
+    absentes = sorted(c for c, a in connues.items() if a)
+    print(f'{total_r} règles orphelines, {total_d} déclarations' + (', retirées' if args.ecrire else '')
+          + f' ; classes que rien n’écrit : {" ".join(absentes)}')
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     sous = ap.add_subparsers(dest='action', required=True)
@@ -332,10 +395,16 @@ def main():
     r.add_argument('dossier')
     r.add_argument('battus')
     r.add_argument('--ecrire', action='store_true')
+    o = sous.add_parser('orphelines')
+    o.add_argument('dossier')
+    o.add_argument('battus')
+    o.add_argument('--ecrire', action='store_true')
     args = ap.parse_args()
     feuilles = lire(args.dossier)
     if args.action == 'retirer':
         return retirer(args, feuilles)
+    if args.action == 'orphelines':
+        return orphelines(args, feuilles)
     if args.action == 'assembler':
         css = ''.join(sans_commentaires(texte) for texte in feuilles.values())
         pathlib.Path(args.sortie).write_text(css, encoding='utf-8')
