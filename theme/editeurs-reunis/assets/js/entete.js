@@ -428,7 +428,12 @@
 		// (André, 1er déc. 2026 : « Nous trouver » restait posé au bout de la barre au lieu de défiler).
 		var oui = relaisListe().length > 1 && 'hidden' !== window.getComputedStyle( relaisDedans ).visibility;
 		// La page arrive déjà en relais (inc/entete.php) : il tourne dès qu'il a son information du moment.
-		var marche = !! relaisCourant;
+		var marche = !! relaisCourant && infos.classList.contains( 'est-relais' );
+		if ( relaisCourant && ! marche ) {
+			clearTimeout( relaisMinuteur ); // Un relais qui a perdu sa classe repart de zéro.
+			relaisPlus = null;
+			relaisCourant = null;
+		}
 		if ( oui && ! marche ) {
 			var liste = relaisListe();
 			liste.forEach( function ( i ) {
