@@ -3,6 +3,9 @@
  *
  * - L'épisode en vue joue (sans le son tant qu'on ne l'a pas mis) ; les autres attendent, leur vidéo ne se charge
  *   qu'au moment où l'on y arrive. L'adresse de la page suit l'épisode en vue.
+ * - Le fil tourne en boucle, sans fin de liste : une copie du dernier épisode avant le premier, une copie du premier
+ *   après le dernier ; quand le défilement s'arrête sur une copie, le fil saute, sans qu'on le voie, sur l'épisode
+ *   qu'elle copie.
  * - Les pictos de la vidéo : la lecture, le son (pour tous les épisodes), les épisodes voisins.
  * - Le texte suit la parole : la phrase qu'on entend à l'encre, à un tiers de la hauteur ; les personnes et les livres
  *   prennent leur couleur quand on les nomme. Une phrase cliquée y ramène la vidéo.
@@ -19,6 +22,32 @@
 	var diapos = Array.prototype.slice.call( scene.querySelectorAll( '.er-reels-diapo' ) );
 	var textes = Array.prototype.slice.call( scene.querySelectorAll( '.er-reels-texte' ) );
 	var calme = window.matchMedia && window.matchMedia( '(prefers-reduced-motion: reduce)' ).matches;
+	// La boucle : les copies aux deux bouts (sans leur vidéo, l'affiche suffit le temps d'y passer).
+	var boucle = diapos.length > 1;
+	if ( boucle ) {
+		var copie = function ( d ) {
+			var c = d.cloneNode( true );
+			c.classList.remove( 'est-en-vue' );
+			c.classList.add( 'est-copie' );
+			c.setAttribute( 'aria-hidden', 'true' );
+			c.setAttribute( 'inert', '' );
+			c.querySelectorAll( 'h1' ).forEach( function ( h ) {
+				var h2 = document.createElement( 'h2' );
+				h2.className = h.className;
+				h2.innerHTML = h.innerHTML;
+				h.replaceWith( h2 );
+			} );
+			c.querySelectorAll( 'video' ).forEach( function ( v ) {
+				v.removeAttribute( 'src' );
+				v.removeAttribute( 'data-src' );
+				v.preload = 'none';
+			} );
+			return c;
+		};
+		fil.insertBefore( copie( diapos[ diapos.length - 1 ] ), diapos[ 0 ] );
+		fil.appendChild( copie( diapos[ 0 ] ) );
+	}
+	var decalage = boucle ? 1 : 0; // La place d'un épisode dans le fil, copie du dernier comprise.
 	var courant = -1;
 	var avecSon = false;
 	var phrase = -1;
@@ -136,30 +165,60 @@
 		}
 	}
 
+	// Aller à un épisode ; au-delà des bouts, par la copie (le défilement continue dans le même sens).
 	function aller( i, doux ) {
-		if ( ! diapos[ i ] ) {
-			return;
+		var n = diapos.length;
+		var place = i + decalage;
+		if ( ! boucle ) {
+			if ( ! diapos[ i ] ) {
+				return;
+			}
+		} else if ( i < 0 || i >= n ) {
+			place = i < 0 ? 0 : n + 1;
+			i = ( i + n ) % n;
 		}
-		fil.scrollTo( { top: i * fil.clientHeight, behavior: doux && ! calme ? 'smooth' : 'auto' } );
+		fil.scrollTo( { top: place * fil.clientHeight, behavior: doux && ! calme ? 'smooth' : 'auto' } );
 		activer( i );
 	}
 
-	// Le défilement du fil : l'épisode qui occupe l'écran devient l'épisode en vue.
+	// Le défilement du fil : l'épisode qui occupe l'écran devient l'épisode en vue ; arrêté sur une copie, le fil
+	// saute sur l'épisode qu'elle copie (la même image : on ne voit rien).
 	var attente = null;
+	var arret = null;
+	function recaler() {
+		var n = diapos.length;
+		var place = Math.round( fil.scrollTop / Math.max( 1, fil.clientHeight ) );
+		if ( boucle && ( 0 === place || n + 1 === place ) ) {
+			fil.scrollTo( { top: ( 0 === place ? n : 1 ) * fil.clientHeight, behavior: 'auto' } );
+		}
+	}
 	fil.addEventListener(
 		'scroll',
 		function () {
+			window.clearTimeout( arret );
+			arret = window.setTimeout( recaler, 140 );
 			if ( attente ) {
 				return;
 			}
 			attente = window.requestAnimationFrame( function () {
 				attente = null;
-				var i = Math.round( fil.scrollTop / Math.max( 1, fil.clientHeight ) );
-				activer( Math.max( 0, Math.min( diapos.length - 1, i ) ) );
+				var n = diapos.length;
+				var place = Math.round( fil.scrollTop / Math.max( 1, fil.clientHeight ) );
+				var i = place - decalage;
+				if ( boucle ) {
+					i = ( i + n ) % n;
+				}
+				activer( Math.max( 0, Math.min( n - 1, i ) ) );
 			} );
 		},
 		{ passive: true }
 	);
+	if ( 'onscrollend' in window ) {
+		fil.addEventListener( 'scrollend', function () {
+			window.clearTimeout( arret );
+			recaler();
+		} );
+	}
 
 	diapos.forEach( function ( d, i ) {
 		var v = video( i );
@@ -274,7 +333,7 @@
 		var ligne = parseFloat( getComputedStyle( document.documentElement ).getPropertyValue( '--er-ligne' ) ) || 48;
 		window.scrollTo( { top: scene.getBoundingClientRect().top + window.scrollY - dessus - ligne, behavior: 'instant' } );
 	}
-	fil.scrollTop = depart * fil.clientHeight;
+	fil.scrollTop = ( depart + decalage ) * fil.clientHeight;
 	activer( depart );
 	majSon();
 }() );

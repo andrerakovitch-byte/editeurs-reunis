@@ -4,7 +4,8 @@
  * propositions », avec les retouches d'André) : l'humeur de TikTok, en grand écran, sur le papier de la page type.
  *
  * Sous l'en-tête habituel et le sous-menu du centre, les épisodes de la série en fil : chacun prend la hauteur de
- * l'écran, on fait défiler pour passer au suivant, et le défilement s'arrête sur chaque épisode. À gauche, calés en bas,
+ * l'écran, on fait défiler pour passer au suivant, et le défilement s'arrête sur chaque épisode. Le fil tourne en
+ * boucle (André, 2 déc. 2026) : après le dernier épisode revient le premier, avant le premier le dernier. À gauche, calés en bas,
  * la série et l'épisode, le titre en Garamond, le chapô en deux tons et « Partager » ; au milieu, la vidéo, avec ses
  * pictos (la lecture, le son, les épisodes voisins) ; à droite, le texte de la vidéo, qui suit la parole : la phrase
  * qu'on entend à l'encre, à hauteur de lecture ; les personnes et les livres nommés, en encarts bleu pervenche clair,
@@ -321,8 +322,8 @@ function er_reels_page( $id ) {
 			. ( $affi ? ' poster="' . esc_url( $affi ) . '"' : '' ) . ' muted loop playsinline></video>'
 			. '<span class="er-reels-voile er-reels-voile-haut" aria-hidden="true"></span><span class="er-reels-voile er-reels-voile-bas" aria-hidden="true"></span>'
 			. '<span class="er-reels-fleches">'
-			. '<button type="button" class="er-reels-picto-bouton er-reels-avant" aria-label="' . esc_attr__( 'Épisode précédent', 'editeurs-reunis' ) . '"' . ( 0 === $i ? ' disabled' : '' ) . '>' . er_reels_picto( 'haut', 26 ) . '</button>'
-			. '<button type="button" class="er-reels-picto-bouton er-reels-apres" aria-label="' . esc_attr__( 'Épisode suivant', 'editeurs-reunis' ) . '"' . ( $total - 1 === $i ? ' disabled' : '' ) . '>' . er_reels_picto( 'bas', 26 ) . '</button>'
+			. '<button type="button" class="er-reels-picto-bouton er-reels-avant" aria-label="' . esc_attr__( 'Épisode précédent', 'editeurs-reunis' ) . '"' . ( 1 === $total ? ' disabled' : '' ) . '>' . er_reels_picto( 'haut', 26 ) . '</button>'
+			. '<button type="button" class="er-reels-picto-bouton er-reels-apres" aria-label="' . esc_attr__( 'Épisode suivant', 'editeurs-reunis' ) . '"' . ( 1 === $total ? ' disabled' : '' ) . '>' . er_reels_picto( 'bas', 26 ) . '</button>'
 			. '<button type="button" class="er-reels-picto-bouton er-reels-partager-picto" aria-label="' . esc_attr__( 'Partager', 'editeurs-reunis' ) . '">' . er_reels_picto( 'partager', 24 ) . '</button>'
 			. '</span>'
 			. '<button type="button" class="er-reels-picto-bouton er-reels-lecture" aria-label="' . esc_attr__( 'Mettre en pause', 'editeurs-reunis' ) . '" data-pause="' . esc_attr__( 'Mettre en pause', 'editeurs-reunis' ) . '" data-lire="' . esc_attr__( 'Lire la vidéo', 'editeurs-reunis' ) . '">' . er_reels_picto( 'pause' ) . er_reels_picto( 'lire' ) . '</button>'
