@@ -117,8 +117,8 @@
 	}
 	html:not(.er-filtres-masques) .er-rayonnage > .er-rangee > .er-rangee__bascule { align-items: center; }
 	html:not(.er-filtres-masques) .er-rayonnage > .er-rangee .er-rangee__sep { display: none; }
-	html:not(.er-filtres-masques) .er-rayonnage:has(> .er-rangee) > .er-facettes { grid-column: 1; grid-row: 2; }
-	html:not(.er-filtres-masques) .er-rayonnage:has(> .er-rangee) > .er-rayonnage__livres { grid-row: 1 / span 2; }
+	html:not(.er-filtres-masques) .er-rayonnage:has(> .er-rangee) > .er-facettes { grid-column: 1; grid-row: 2; margin-top: 0; }
+	html:not(.er-filtres-masques) .er-rayonnage:has(> .er-rangee) > .er-rayonnage__livres { grid-row: 1 / span 2; margin-top: 0; }
 
 	/* Les filtres masqués. */
 	html.er-filtres-masques .er-rangee__masquer { display: none; }
