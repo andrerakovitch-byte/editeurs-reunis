@@ -300,3 +300,12 @@ html:is(.er-titres-grands, .er-titres-tres-grands) .er-r-vue-coupe + .er-r-vue-p
 html:is(.er-titres-garamond, .er-titres-grands, .er-titres-tres-grands) .er-jd-titre {
 	-moz-osx-font-smoothing: auto;
 }
+
+/* Le Garamond garde le lissage par défaut (01-bases.css) : ceux qui le prenaient sans le dire, relevés sur la bêta le
+   2 déc. 2026 (« c'est moi où ce n'est pas le même gras », André : les rubriques de la barre, lissées en
+   « antialiased », paraissaient plus maigres que les rayons du menu). */
+.er-em-bouton, .er-logo-cs, .er-pd-tete, .er-pd-liste, .er-pd-texte, .er-index-quand, .er-index-rubrique-titre,
+.er-index-qui, .er-carte-titre, .er-evt-livre-titre, .er-en-date-jour, .er-en-date-texte {
+	-webkit-font-smoothing: auto;
+	-moz-osx-font-smoothing: auto;
+}
