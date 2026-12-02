@@ -1,7 +1,8 @@
 <?php
 /**
  * Le pied de page : G4 du canevas « Le pied : le nom en très grand », retenu le 2 décembre 2026 (« G4 stp code »,
- * André, d'après sa F2 retouchée). Tout le pied sur le même papier, d'un seul tenant :
+ * André, d'après sa F2 retouchée), puis le pied en blanc sous la bande de papier de la lettre (« en blanc comme le
+ * fond du site pour contraster avec le bloc newsletter », 14 h 21) :
  * 1. l'inscription : une phrase en Garamond, le champ dedans (la lettre C, retenue le 1er déc. 2026 ; le titre ne
  *    reste que pour les lecteurs d'écran) ;
  * 2. le nom, « Centre Soljenitsyne », en EB Garamond, de marge à marge ;

@@ -1,14 +1,14 @@
 /* --------------------------------------------------------------------------
-   Le pied de page : G4 du canevas « Le pied : le nom en très grand » (André, 2 déc. 2026). Tout sur le papier au
-   tiers, d'un seul tenant : l'inscription à la lettre (la lettre C), le nom « Centre Soljenitsyne » en EB Garamond de
-   marge à marge, l'arborescence en quatre colonnes tout en Garamond, la ligne des mentions. Le contenu : inc/pied.php.
+   Le pied de page : G4 du canevas « Le pied : le nom en très grand » (André, 2 déc. 2026), puis le pied en blanc,
+   « comme le fond du site, pour contraster avec le bloc newsletter » (14 h 21) : l'inscription à la lettre sur sa bande
+   de papier (la lettre C) ; dessous, sur le blanc, le nom « Centre Soljenitsyne » en EB Garamond de marge à marge,
+   l'arborescence en quatre colonnes tout en Garamond, la ligne des mentions. Le contenu : inc/pied.php.
    -------------------------------------------------------------------------- */
 
 .er-pd {
 	--er-pd-papier: #FAF6EF;
-	--er-pd-filet: #E9E1D3;
 	padding: 0 var(--wp--style--root--padding-right) 0 var(--wp--style--root--padding-left);
-	background: var(--er-pd-papier);
+	background: var(--wp--preset--color--base);
 	color: var(--wp--preset--color--contrast);
 	/* Le nom se mesure à la largeur du pied, marges ôtées (cqi). */
 	container-type: inline-size;
@@ -25,10 +25,8 @@
 .er-pd { padding-top: 0; }
 .er-pd-lettre {
 	margin: 0 calc(var(--wp--style--root--padding-right) * -1) 0 calc(var(--wp--style--root--padding-left) * -1);
-	/* En bas, 40 px : la place gardée sous le champ pour ce qu'on fait de l'adresse (.er-pd-mention) fait le reste. */
-	padding: 120px var(--wp--style--root--padding-right) 40px var(--wp--style--root--padding-left);
-	/* Le papier au tiers (#F1E9DA mêlé au blanc du site, à 30 %) : « à peine teintée », André, 1er déc. 2026, 20 h ;
-	   depuis G4, celui de tout le pied. */
+	padding: 120px var(--wp--style--root--padding-right) 104px var(--wp--style--root--padding-left);
+	/* Le papier au tiers (#F1E9DA mêlé au blanc du site, à 30 %) : « à peine teintée », André, 1er déc. 2026, 20 h. */
 	background: var(--er-pd-papier);
 }
 .er-pd-form { position: relative; margin: 0; }
@@ -133,7 +131,7 @@
 /* Le nom, de marge à marge : EB Garamond, -0,02 em, 704 px de large à 100 px ; 14,1 % de la largeur du pied (marges
    ôtées) le fait tenir juste. 181 px à 1 440 px de large. */
 .er-pd-nom {
-	margin: 16px 0 0;
+	margin: 88px 0 0;
 	font-family: "EB Garamond", Garamond, "Times New Roman", serif;
 	font-size: 12.4vw;
 	font-size: 14.1cqi;
@@ -188,7 +186,7 @@
 	gap: 32px;
 	margin-top: 40px;
 	padding: 24px 0 40px;
-	border-top: 1px solid var(--er-pd-filet);
+	border-top: 1px solid var(--wp--preset--color--filet);
 	font-size: 0.8125rem;
 	line-height: 1.6;
 	color: var(--wp--preset--color--discret);
@@ -215,8 +213,7 @@
 	.er-pd-bouton svg { display: none; }
 	.er-pd-bouton-texte { position: static; width: auto; height: auto; overflow: visible; clip: auto; }
 	.er-pd-mention { margin-top: 18px; font-size: 0.75rem; }
-	.er-pd-lettre { padding-bottom: 24px; }
-	.er-pd-nom { margin-top: 8px; }
+	.er-pd-nom { margin-top: 48px; }
 	.er-pd-plan { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 20px; row-gap: 40px; margin-top: 48px; }
 	.er-pd .er-pd-tete { margin-bottom: 10px; font-size: 1.625rem; }
 	.er-pd-liste,
