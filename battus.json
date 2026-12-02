@@ -1,0 +1,2744 @@
+{
+ "revision": "abaf685574b317024ca7e2bedf102f3f27887a1d",
+ "pages": [
+  "/",
+  "/librairie/",
+  "/rayon/litterature/",
+  "/livre/dieu-et-letat/",
+  "/auteur/alexandre-soljenitsyne/",
+  "/centre-culturel/",
+  "/centre-culturel/evenements/",
+  "/centre-culturel/expositions/",
+  "/journal/",
+  "/ymca-press/histoire/",
+  "/librairie/encyclopedie/age-d-argent/",
+  "/sujet/poesie/",
+  "/nous-trouver/",
+  "/panier/",
+  "/mon-compte/",
+  "/?s=pouchkine",
+  "/page-qui-n-existe-pas/",
+  "/centre-culturel/expositions/je-m-appelle-la-guerre/",
+  "/ru/",
+  "/en/",
+  "/rayon/litterature/romans/",
+  "/ymca-press/",
+  "/journal/genre/chronique/",
+  "/commande/",
+  "/xenia-kirillova-nostalgie-russe/",
+  "/%d0%bd%d0%b0%d1%82%d0%b0%d0%bb%d0%b8%d1%8f-%d1%80%d0%be%d1%81%d0%ba%d0%b8%d0%bd%d0%b0-%d1%87%d0%b5%d1%82%d1%8b%d1%80%d0%b5-%d0%b3%d0%bb%d0%b0%d0%b2%d1%8b-ymca-press-1980-%d0%b8%d1%80%d0%b8%d0%bd%d0%b0/",
+  "/pour-le-10e-anniversaire-du-deces-de-nikita-struve-editeur-slavisant-professeur/",
+  "/mention/nouveaute/",
+  "/anne-marie-pelletier-resister-avec-vassily-grossman/",
+  "/ignat-soljenitsyne-discours-pour-l-inauguration-de-la-plaque-commemorant-la-publication-le-28-dec/",
+  "/hommage-a-alexandre-soljenitsyne/",
+  "/politique-de-confidentialite/",
+  "/promos/",
+  "/librairie/encyclopedie/",
+  "/conditions-generales-de-vente/",
+  "/livraison-et-retours/",
+  "/retractation/",
+  "/faq/",
+  "/mentions-legales/"
+ ],
+ "largeurs": [
+  360,
+  601,
+  640,
+  782,
+  896,
+  900,
+  901,
+  920,
+  1000,
+  1100,
+  1101,
+  1181,
+  1280,
+  1360,
+  1440,
+  1680
+ ],
+ "battus": {
+  "01-bases.css": [
+   {
+    "ligne": 38,
+    "debut": 1732,
+    "regle": ".wp-block-button.is-style-outline > .wp-block-button__link",
+    "declaration": "background: transparent"
+   },
+   {
+    "ligne": 39,
+    "debut": 1758,
+    "regle": ".wp-block-button.is-style-outline > .wp-block-button__link",
+    "declaration": "color: var(--wp--preset--color--contrast)"
+   },
+   {
+    "ligne": 40,
+    "debut": 1802,
+    "regle": ".wp-block-button.is-style-outline > .wp-block-button__link",
+    "declaration": "border: 1px solid currentColor"
+   },
+   {
+    "ligne": 41,
+    "debut": 1835,
+    "regle": ".wp-block-button.is-style-outline > .wp-block-button__link",
+    "declaration": "padding: 0.7em 1.5em"
+   }
+  ],
+  "02-en-tete.css": [
+   {
+    "ligne": 19,
+    "debut": 1301,
+    "regle": ".er-barre a",
+    "declaration": "color: inherit"
+   },
+   {
+    "ligne": 22,
+    "debut": 1467,
+    "regle": ".er-logo",
+    "declaration": "line-height: 1.45"
+   },
+   {
+    "ligne": 26,
+    "debut": 1550,
+    "regle": ".er-logo a",
+    "declaration": "font-size: 0.8125rem"
+   },
+   {
+    "ligne": 28,
+    "debut": 1592,
+    "regle": ".er-logo a",
+    "declaration": "letter-spacing: 0.95em"
+   },
+   {
+    "ligne": 35,
+    "debut": 1886,
+    "regle": ".er-barre .er-logo",
+    "declaration": "line-height: 1.33"
+   },
+   {
+    "ligne": 121,
+    "debut": 6725,
+    "regle": ".er-picto, .er-panier .wc-block-mini-cart__button",
+    "declaration": "width: 2.25rem"
+   },
+   {
+    "ligne": 122,
+    "debut": 6742,
+    "regle": ".er-picto, .er-panier .wc-block-mini-cart__button",
+    "declaration": "height: 2.25rem"
+   },
+   {
+    "ligne": 219,
+    "debut": 12572,
+    "regle": ".er-barre .er-loupe",
+    "declaration": "margin-inline-start: var(--er-ecart)"
+   },
+   {
+    "ligne": 221,
+    "debut": 12645,
+    "regle": ".er-barre .er-loupe::before",
+    "declaration": "content: \"\""
+   },
+   {
+    "ligne": 364,
+    "debut": 18662,
+    "regle": ".er-logo a",
+    "declaration": "letter-spacing: 0.6em"
+   },
+   {
+    "ligne": 378,
+    "debut": 19399,
+    "regle": ".er-logo a",
+    "declaration": "font-size: 0.66rem"
+   },
+   {
+    "ligne": 378,
+    "debut": 19419,
+    "regle": ".er-logo a",
+    "declaration": "letter-spacing: 0.3em"
+   },
+   {
+    "ligne": 396,
+    "debut": 20397,
+    "regle": "header.er-haut",
+    "declaration": "top: calc(-1 * var(--er-haut-cache, 96px))"
+   },
+   {
+    "ligne": 462,
+    "debut": 22827,
+    "regle": ".er-choix-langue-lien.est-absente .er-choix-langue-nom",
+    "declaration": "color: var(--wp--preset--color--discret)"
+   },
+   {
+    "ligne": 465,
+    "debut": 23138,
+    "regle": ".er-info",
+    "declaration": "color: inherit !important"
+   },
+   {
+    "ligne": 468,
+    "debut": 23349,
+    "regle": ".er-info strong",
+    "declaration": "color: var(--wp--preset--color--contrast)"
+   },
+   {
+    "ligne": 469,
+    "debut": 23449,
+    "regle": ".er-info:hover strong, .er-info:focus-visible strong",
+    "declaration": "text-decoration: underline"
+   }
+  ],
+  "03-bande.css": [
+   {
+    "ligne": 7,
+    "debut": 581,
+    "regle": ".er-bande-librairie",
+    "declaration": "--er-teinte: var(--wp--preset--color--teinte-librairie)"
+   },
+   {
+    "ligne": 7,
+    "debut": 638,
+    "regle": ".er-bande-librairie",
+    "declaration": "--er-trait: var(--wp--preset--color--maison-librairie)"
+   },
+   {
+    "ligne": 9,
+    "debut": 942,
+    "regle": ".er-bande-centre",
+    "declaration": "--er-teinte: var(--wp--preset--color--teinte-centre)"
+   },
+   {
+    "ligne": 9,
+    "debut": 996,
+    "regle": ".er-bande-centre",
+    "declaration": "--er-trait: var(--wp--preset--color--maison-centre)"
+   },
+   {
+    "ligne": 10,
+    "debut": 1122,
+    "regle": ".er-bande-aucune",
+    "declaration": "--er-teinte: var(--wp--preset--color--doux)"
+   },
+   {
+    "ligne": 10,
+    "debut": 1167,
+    "regle": ".er-bande-aucune",
+    "declaration": "--er-trait: var(--wp--preset--color--contrast)"
+   }
+  ],
+  "04-tete.css": [
+   {
+    "ligne": 65,
+    "debut": 3337,
+    "regle": ".er-tete-titre",
+    "declaration": "font-size: 3.5rem"
+   },
+   {
+    "ligne": 74,
+    "debut": 4001,
+    "regle": ".er-tete-titre",
+    "declaration": "font-size: 2.875rem"
+   },
+   {
+    "ligne": 80,
+    "debut": 4256,
+    "regle": ".er-tete-titre",
+    "declaration": "font-size: 2.25rem"
+   },
+   {
+    "ligne": 123,
+    "debut": 6866,
+    "regle": ".er-fiche-auteur",
+    "declaration": "display: none"
+   }
+  ],
+  "05-recherche.css": [
+   {
+    "ligne": 90,
+    "debut": 4911,
+    "regle": ".er-recherche-fermer",
+    "declaration": "padding: 0.5rem 0"
+   },
+   {
+    "ligne": 177,
+    "debut": 8853,
+    "regle": ".er-r-vue-texte",
+    "declaration": "gap: 3px"
+   },
+   {
+    "ligne": 178,
+    "debut": 8926,
+    "regle": ".er-r-vue-titre",
+    "declaration": "display: -webkit-box"
+   },
+   {
+    "ligne": 178,
+    "debut": 8948,
+    "regle": ".er-r-vue-titre",
+    "declaration": "overflow: hidden"
+   },
+   {
+    "ligne": 178,
+    "debut": 8996,
+    "regle": ".er-r-vue-titre",
+    "declaration": "-webkit-line-clamp: 2"
+   },
+   {
+    "ligne": 178,
+    "debut": 9019,
+    "regle": ".er-r-vue-titre",
+    "declaration": "font-size: 0.9375rem"
+   },
+   {
+    "ligne": 178,
+    "debut": 9041,
+    "regle": ".er-r-vue-titre",
+    "declaration": "font-weight: 500"
+   },
+   {
+    "ligne": 178,
+    "debut": 9059,
+    "regle": ".er-r-vue-titre",
+    "declaration": "line-height: 1.3"
+   },
+   {
+    "ligne": 183,
+    "debut": 9426,
+    "regle": ".er-r-vue-sous, .er-mn-livre-sous",
+    "declaration": "align-items: baseline"
+   },
+   {
+    "ligne": 184,
+    "debut": 9584,
+    "regle": ".er-r-vue-coupe",
+    "declaration": "margin-inline-end: 0.25em"
+   }
+  ],
+  "07-livres.css": [
+   {
+    "ligne": 96,
+    "debut": 4062,
+    "regle": ".er-livre-titre",
+    "declaration": "font-weight: 600 !important"
+   },
+   {
+    "ligne": 96,
+    "debut": 4151,
+    "regle": ".er-livre-titre",
+    "declaration": "letter-spacing: 0"
+   },
+   {
+    "ligne": 152,
+    "debut": 7024,
+    "regle": ".er-fiche-titre",
+    "declaration": "font-size: clamp(2rem, 4.2vw, 3.25rem)"
+   },
+   {
+    "ligne": 152,
+    "debut": 7064,
+    "regle": ".er-fiche-titre",
+    "declaration": "line-height: 1.04"
+   },
+   {
+    "ligne": 152,
+    "debut": 7083,
+    "regle": ".er-fiche-titre",
+    "declaration": "letter-spacing: -0.02em"
+   },
+   {
+    "ligne": 153,
+    "debut": 7164,
+    "regle": ".er-fiche-auteur",
+    "declaration": "font-size: var(--wp--preset--font-size--large)"
+   },
+   {
+    "ligne": 153,
+    "debut": 7212,
+    "regle": ".er-fiche-auteur",
+    "declaration": "font-weight: 500"
+   },
+   {
+    "ligne": 156,
+    "debut": 7430,
+    "regle": ".er-fiche-prix",
+    "declaration": "font-weight: 600"
+   },
+   {
+    "ligne": 157,
+    "debut": 7469,
+    "regle": ".er-fiche-resume",
+    "declaration": "color: var(--wp--preset--color--encre-2)"
+   },
+   {
+    "ligne": 157,
+    "debut": 7511,
+    "regle": ".er-fiche-resume",
+    "declaration": "max-width: 36rem"
+   },
+   {
+    "ligne": 158,
+    "debut": 7604,
+    "regle": ".er-fiche-resume > :first-child",
+    "declaration": "margin-block-start: 0"
+   },
+   {
+    "ligne": 184,
+    "debut": 8526,
+    "regle": ".er-fiche-infos",
+    "declaration": "border-top: var(--er-filet)"
+   },
+   {
+    "ligne": 184,
+    "debut": 8555,
+    "regle": ".er-fiche-infos",
+    "declaration": "padding-top: 1.1rem"
+   },
+   {
+    "ligne": 184,
+    "debut": 8616,
+    "regle": ".er-fiche-infos",
+    "declaration": "display: grid"
+   },
+   {
+    "ligne": 184,
+    "debut": 8645,
+    "regle": ".er-fiche-infos",
+    "declaration": "font-size: var(--wp--preset--font-size--small)"
+   },
+   {
+    "ligne": 187,
+    "debut": 8840,
+    "regle": ".er-fiche-infos .er-fiche-champ",
+    "declaration": "margin: 0"
+   },
+   {
+    "ligne": 192,
+    "debut": 9070,
+    "regle": ".er-fiche-infos .wp-block-post-terms__prefix, .er-fiche-infos .er-fiche-champ__libelle, .er-fiche-infos .wc-block-components-product-sku strong, .er-fiche-infos .wp-block-woocommerce-product-sku > span:first-child",
+    "declaration": "display: inline-block"
+   },
+   {
+    "ligne": 193,
+    "debut": 9094,
+    "regle": ".er-fiche-infos .wp-block-post-terms__prefix, .er-fiche-infos .er-fiche-champ__libelle, .er-fiche-infos .wc-block-components-product-sku strong, .er-fiche-infos .wp-block-woocommerce-product-sku > span:first-child",
+    "declaration": "width: 7rem"
+   },
+   {
+    "ligne": 194,
+    "debut": 9108,
+    "regle": ".er-fiche-infos .wp-block-post-terms__prefix, .er-fiche-infos .er-fiche-champ__libelle, .er-fiche-infos .wc-block-components-product-sku strong, .er-fiche-infos .wp-block-woocommerce-product-sku > span:first-child",
+    "declaration": "color: var(--wp--preset--color--discret)"
+   },
+   {
+    "ligne": 195,
+    "debut": 9151,
+    "regle": ".er-fiche-infos .wp-block-post-terms__prefix, .er-fiche-infos .er-fiche-champ__libelle, .er-fiche-infos .wc-block-components-product-sku strong, .er-fiche-infos .wp-block-woocommerce-product-sku > span:first-child",
+    "declaration": "font-weight: 500"
+   },
+   {
+    "ligne": 196,
+    "debut": 9170,
+    "regle": ".er-fiche-infos .wp-block-post-terms__prefix, .er-fiche-infos .er-fiche-champ__libelle, .er-fiche-infos .wc-block-components-product-sku strong, .er-fiche-infos .wp-block-woocommerce-product-sku > span:first-child",
+    "declaration": "text-transform: none"
+   },
+   {
+    "ligne": 200,
+    "debut": 9315,
+    "regle": ".er-fiche-retrait",
+    "declaration": "color: var(--wp--preset--color--discret)"
+   }
+  ],
+  "08-pages-pied-boutique.css": [
+   {
+    "ligne": 5,
+    "debut": 221,
+    "regle": ".er-page-titre, .er-article-titre",
+    "declaration": "letter-spacing: -0.025em"
+   }
+  ],
+  "12-rencontres.css": [
+   {
+    "ligne": 113,
+    "debut": 5130,
+    "regle": ".er-evt-livres ul",
+    "declaration": "grid-template-columns: repeat(3, minmax(0, 1fr))"
+   },
+   {
+    "ligne": 113,
+    "debut": 5180,
+    "regle": ".er-evt-livres ul",
+    "declaration": "gap: 2rem clamp(1rem, 2vw, 1.5rem)"
+   },
+   {
+    "ligne": 128,
+    "debut": 6148,
+    "regle": ".er-evt-livres ul",
+    "declaration": "grid-template-columns: repeat(2, minmax(0, 1fr))"
+   },
+   {
+    "ligne": 134,
+    "debut": 6528,
+    "regle": ".er-evts-titre",
+    "declaration": "font-weight: 600"
+   },
+   {
+    "ligne": 134,
+    "debut": 6546,
+    "regle": ".er-evts-titre",
+    "declaration": "letter-spacing: -0.015em"
+   }
+  ],
+  "13-etiquettes.css": [
+   {
+    "ligne": 19,
+    "debut": 1719,
+    "regle": ".er-carte-rencontre .er-carte-image",
+    "declaration": "aspect-ratio: 4 / 5"
+   },
+   {
+    "ligne": 70,
+    "debut": 6450,
+    "regle": ".er-auteur-livres",
+    "declaration": "padding-top: 0.9rem"
+   },
+   {
+    "ligne": 70,
+    "debut": 6471,
+    "regle": ".er-auteur-livres",
+    "declaration": "border-top: 1px solid var(--wp--preset--color--contrast)"
+   },
+   {
+    "ligne": 70,
+    "debut": 6529,
+    "regle": ".er-auteur-livres",
+    "declaration": "font-size: clamp(1.5rem, 2.6vw, 2rem)"
+   },
+   {
+    "ligne": 70,
+    "debut": 6568,
+    "regle": ".er-auteur-livres",
+    "declaration": "font-weight: 600"
+   },
+   {
+    "ligne": 70,
+    "debut": 6586,
+    "regle": ".er-auteur-livres",
+    "declaration": "letter-spacing: -0.015em"
+   }
+  ],
+  "14-journal.css": [
+   {
+    "ligne": 46,
+    "debut": 4335,
+    "regle": ".er-j-t-module",
+    "declaration": "line-height: 1.08"
+   },
+   {
+    "ligne": 46,
+    "debut": 4354,
+    "regle": ".er-j-t-module",
+    "declaration": "font-weight: 600"
+   },
+   {
+    "ligne": 46,
+    "debut": 4372,
+    "regle": ".er-j-t-module",
+    "declaration": "letter-spacing: -0.02em"
+   },
+   {
+    "ligne": 47,
+    "debut": 4445,
+    "regle": ".er-j-t-bloc",
+    "declaration": "line-height: 1.25"
+   },
+   {
+    "ligne": 47,
+    "debut": 4464,
+    "regle": ".er-j-t-bloc",
+    "declaration": "font-weight: 600"
+   },
+   {
+    "ligne": 47,
+    "debut": 4482,
+    "regle": ".er-j-t-bloc",
+    "declaration": "letter-spacing: -0.005em"
+   },
+   {
+    "ligne": 48,
+    "debut": 4557,
+    "regle": ".er-j-t-fil",
+    "declaration": "line-height: 1.35"
+   },
+   {
+    "ligne": 48,
+    "debut": 4576,
+    "regle": ".er-j-t-fil",
+    "declaration": "font-weight: 600"
+   },
+   {
+    "ligne": 63,
+    "debut": 6267,
+    "regle": ".er-j-titre-sec h1, .er-j-titre-sec h2",
+    "declaration": "line-height: 1.15"
+   },
+   {
+    "ligne": 63,
+    "debut": 6286,
+    "regle": ".er-j-titre-sec h1, .er-j-titre-sec h2",
+    "declaration": "font-weight: 600"
+   },
+   {
+    "ligne": 63,
+    "debut": 6304,
+    "regle": ".er-j-titre-sec h1, .er-j-titre-sec h2",
+    "declaration": "letter-spacing: -0.015em"
+   }
+  ],
+  "15-expositions.css": [
+   {
+    "ligne": 74,
+    "debut": 6852,
+    "regle": ".er-x-titre",
+    "declaration": "line-height: 1.04"
+   },
+   {
+    "ligne": 74,
+    "debut": 6871,
+    "regle": ".er-x-titre",
+    "declaration": "font-weight: 600"
+   },
+   {
+    "ligne": 74,
+    "debut": 6889,
+    "regle": ".er-x-titre",
+    "declaration": "letter-spacing: -0.025em"
+   }
+  ],
+  "16-fiche-livre.css": [
+   {
+    "ligne": 34,
+    "debut": 2039,
+    "regle": ".er-reco-mention",
+    "declaration": "font-size: 0.66rem"
+   },
+   {
+    "ligne": 34,
+    "debut": 2059,
+    "regle": ".er-reco-mention",
+    "declaration": "font-weight: 600"
+   },
+   {
+    "ligne": 34,
+    "debut": 2077,
+    "regle": ".er-reco-mention",
+    "declaration": "letter-spacing: 0.06em"
+   },
+   {
+    "ligne": 34,
+    "debut": 2101,
+    "regle": ".er-reco-mention",
+    "declaration": "text-transform: uppercase"
+   },
+   {
+    "ligne": 34,
+    "debut": 2128,
+    "regle": ".er-reco-mention",
+    "declaration": "line-height: 1"
+   },
+   {
+    "ligne": 34,
+    "debut": 2144,
+    "regle": ".er-reco-mention",
+    "declaration": "padding: 0.42em 0.75em"
+   },
+   {
+    "ligne": 34,
+    "debut": 2168,
+    "regle": ".er-reco-mention",
+    "declaration": "border-radius: 999px"
+   },
+   {
+    "ligne": 34,
+    "debut": 2190,
+    "regle": ".er-reco-mention",
+    "declaration": "background: var(--wp--preset--color--accent)"
+   },
+   {
+    "ligne": 34,
+    "debut": 2236,
+    "regle": ".er-reco-mention",
+    "declaration": "color: var(--wp--preset--color--contrast)"
+   },
+   {
+    "ligne": 41,
+    "debut": 2860,
+    "regle": ".er-reco-prix",
+    "declaration": "font-size: 0.95rem"
+   },
+   {
+    "ligne": 53,
+    "debut": 3655,
+    "regle": ".er-plus-loin",
+    "declaration": "margin-top: var(--wp--preset--spacing--60) !important"
+   },
+   {
+    "ligne": 73,
+    "debut": 4318,
+    "regle": ".er-plus-loin__titre",
+    "declaration": "margin: 0.75rem 0 0"
+   },
+   {
+    "ligne": 73,
+    "debut": 4339,
+    "regle": ".er-plus-loin__titre",
+    "declaration": "font-size: clamp(1.5rem, 2.4vw, 2rem)"
+   },
+   {
+    "ligne": 73,
+    "debut": 4378,
+    "regle": ".er-plus-loin__titre",
+    "declaration": "font-weight: 600"
+   },
+   {
+    "ligne": 73,
+    "debut": 4396,
+    "regle": ".er-plus-loin__titre",
+    "declaration": "line-height: 1.08"
+   },
+   {
+    "ligne": 73,
+    "debut": 4415,
+    "regle": ".er-plus-loin__titre",
+    "declaration": "letter-spacing: -0.02em"
+   },
+   {
+    "ligne": 75,
+    "debut": 4615,
+    "regle": ".er-plus-loin__ouverture",
+    "declaration": "padding-bottom: 1.75rem"
+   },
+   {
+    "ligne": 79,
+    "debut": 4838,
+    "regle": ".er-pl-module",
+    "declaration": "padding-top: 4.5rem"
+   },
+   {
+    "ligne": 80,
+    "debut": 4895,
+    "regle": ".er-pl-module__g",
+    "declaration": "grid-template-columns: minmax(0, 3fr) minmax(0, 9fr)"
+   },
+   {
+    "ligne": 80,
+    "debut": 4949,
+    "regle": ".er-pl-module__g",
+    "declaration": "gap: 3.5rem"
+   },
+   {
+    "ligne": 84,
+    "debut": 5299,
+    "regle": ".er-pl-module__corps",
+    "declaration": "max-width: 52rem"
+   },
+   {
+    "ligne": 85,
+    "debut": 5377,
+    "regle": ".er-pl-module:not(.er-pl-module--fond) .er-pl-module__g",
+    "declaration": "background-image: linear-gradient(var(--wp--preset--color--contrast), var(--wp--preset--color--contrast))"
+   },
+   {
+    "ligne": 85,
+    "debut": 5484,
+    "regle": ".er-pl-module:not(.er-pl-module--fond) .er-pl-module__g",
+    "declaration": "background-size: calc(100% - var(--wp--style--root--padding-left) - var(--wp--style--root--padding-right)) 1px"
+   },
+   {
+    "ligne": 85,
+    "debut": 5596,
+    "regle": ".er-pl-module:not(.er-pl-module--fond) .er-pl-module__g",
+    "declaration": "background-position: var(--wp--style--root--padding-left) 0"
+   },
+   {
+    "ligne": 85,
+    "debut": 5657,
+    "regle": ".er-pl-module:not(.er-pl-module--fond) .er-pl-module__g",
+    "declaration": "background-repeat: no-repeat"
+   },
+   {
+    "ligne": 85,
+    "debut": 5687,
+    "regle": ".er-pl-module:not(.er-pl-module--fond) .er-pl-module__g",
+    "declaration": "padding-top: 1.75rem"
+   },
+   {
+    "ligne": 86,
+    "debut": 5733,
+    "regle": ".er-pl-module--fond",
+    "declaration": "margin-top: 1.5rem"
+   },
+   {
+    "ligne": 86,
+    "debut": 5776,
+    "regle": ".er-pl-module--fond",
+    "declaration": "background: var(--wp--preset--color--doux)"
+   },
+   {
+    "ligne": 87,
+    "debut": 5883,
+    "regle": ".er-pl-module__tete",
+    "declaration": "gap: 0.6rem"
+   },
+   {
+    "ligne": 88,
+    "debut": 5921,
+    "regle": ".er-pl-module__titre",
+    "declaration": "margin: 0"
+   },
+   {
+    "ligne": 88,
+    "debut": 5932,
+    "regle": ".er-pl-module__titre",
+    "declaration": "font-size: clamp(1.25rem, 1.6vw, 1.5rem)"
+   },
+   {
+    "ligne": 88,
+    "debut": 5974,
+    "regle": ".er-pl-module__titre",
+    "declaration": "font-weight: 600"
+   },
+   {
+    "ligne": 88,
+    "debut": 5992,
+    "regle": ".er-pl-module__titre",
+    "declaration": "line-height: 1.1"
+   },
+   {
+    "ligne": 88,
+    "debut": 6010,
+    "regle": ".er-pl-module__titre",
+    "declaration": "letter-spacing: -0.02em"
+   },
+   {
+    "ligne": 92,
+    "debut": 6309,
+    "regle": ".er-pl-module__lien",
+    "declaration": "margin: 0.4rem 0 0"
+   },
+   {
+    "ligne": 97,
+    "debut": 6763,
+    "regle": ".er-pl-vignettes",
+    "declaration": "column-gap: 1.75rem"
+   },
+   {
+    "ligne": 97,
+    "debut": 6784,
+    "regle": ".er-pl-vignettes",
+    "declaration": "row-gap: 2.5rem"
+   },
+   {
+    "ligne": 98,
+    "debut": 6880,
+    "regle": ".er-pl-vignette",
+    "declaration": "gap: 0.5rem"
+   },
+   {
+    "ligne": 100,
+    "debut": 7045,
+    "regle": ".er-pl-vignette__texte .er-reco-mention",
+    "declaration": "position: absolute"
+   },
+   {
+    "ligne": 109,
+    "debut": 7394,
+    "regle": ".er-pl-vignette__case, .er-pl-vedette__case",
+    "declaration": "background: var(--wp--preset--color--doux)"
+   },
+   {
+    "ligne": 114,
+    "debut": 7633,
+    "regle": ".er-pl-vignette__case",
+    "declaration": "padding: 1.625rem 1.875rem"
+   },
+   {
+    "ligne": 116,
+    "debut": 7749,
+    "regle": ".er-pl-module--fond .er-pl-vignette__case, .er-pl-module--fond .er-pl-vedette__case",
+    "declaration": "background: var(--wp--preset--color--base)"
+   },
+   {
+    "ligne": 123,
+    "debut": 7920,
+    "regle": ".er-pl-vignette__case img, .er-pl-vedette__case img, .er-pl-ligne__case img",
+    "declaration": "max-width: 100%"
+   },
+   {
+    "ligne": 124,
+    "debut": 7938,
+    "regle": ".er-pl-vignette__case img, .er-pl-vedette__case img, .er-pl-ligne__case img",
+    "declaration": "max-height: 100%"
+   },
+   {
+    "ligne": 130,
+    "debut": 8159,
+    "regle": ".er-pl-vignette__case .er-couverture-typo, .er-pl-vedette__case .er-couverture-typo",
+    "declaration": "height: 100%"
+   },
+   {
+    "ligne": 130,
+    "debut": 8186,
+    "regle": ".er-pl-vignette__case .er-couverture-typo, .er-pl-vedette__case .er-couverture-typo",
+    "declaration": "max-width: 100%"
+   },
+   {
+    "ligne": 136,
+    "debut": 8558,
+    "regle": ".er-pl-vignette__texte, .er-pl-vedette__texte, .er-pl-ligne__texte",
+    "declaration": "gap: 0.3rem"
+   },
+   {
+    "ligne": 137,
+    "debut": 8612,
+    "regle": ".er-pl-vignette__texte",
+    "declaration": "margin-top: 0.4rem"
+   },
+   {
+    "ligne": 140,
+    "debut": 8703,
+    "regle": ".er-pl-vignette__titre, .er-pl-vedette__titre, .er-pl-ligne__titre",
+    "declaration": "font-weight: 600"
+   },
+   {
+    "ligne": 140,
+    "debut": 8721,
+    "regle": ".er-pl-vignette__titre, .er-pl-vedette__titre, .er-pl-ligne__titre",
+    "declaration": "font-style: italic"
+   },
+   {
+    "ligne": 140,
+    "debut": 8741,
+    "regle": ".er-pl-vignette__titre, .er-pl-vedette__titre, .er-pl-ligne__titre",
+    "declaration": "line-height: 1.25"
+   },
+   {
+    "ligne": 144,
+    "debut": 9001,
+    "regle": ".er-pl-vignette__titre",
+    "declaration": "font-size: 1rem"
+   },
+   {
+    "ligne": 150,
+    "debut": 9245,
+    "regle": ".er-pl-vignette__auteur, .er-pl-vedette__auteur, .er-pl-ligne__auteur",
+    "declaration": "font-size: 0.8125rem"
+   },
+   {
+    "ligne": 150,
+    "debut": 9267,
+    "regle": ".er-pl-vignette__auteur, .er-pl-vedette__auteur, .er-pl-ligne__auteur",
+    "declaration": "color: var(--wp--preset--color--discret)"
+   },
+   {
+    "ligne": 152,
+    "debut": 9401,
+    "regle": ".er-pl-module--fond .er-pl-vignette__auteur, .er-pl-module--fond .er-pl-vedette__auteur",
+    "declaration": "color: var(--wp--preset--color--encre-2)"
+   },
+   {
+    "ligne": 154,
+    "debut": 9493,
+    "regle": ".er-pl-vignette__phrase, .er-pl-ligne__phrase",
+    "declaration": "font-size: 0.875rem"
+   },
+   {
+    "ligne": 154,
+    "debut": 9514,
+    "regle": ".er-pl-vignette__phrase, .er-pl-ligne__phrase",
+    "declaration": "line-height: 1.5"
+   },
+   {
+    "ligne": 157,
+    "debut": 9712,
+    "regle": ".er-pl-vignette__achat, .er-pl-vedette__achat, .er-pl-ligne__achat",
+    "declaration": "margin-top: 0.15rem"
+   },
+   {
+    "ligne": 159,
+    "debut": 9809,
+    "regle": ".er-pl-vignette__achat .er-reco-prix, .er-pl-ligne__achat .er-reco-prix",
+    "declaration": "font-size: 0.875rem"
+   },
+   {
+    "ligne": 159,
+    "debut": 9830,
+    "regle": ".er-pl-vignette__achat .er-reco-prix, .er-pl-ligne__achat .er-reco-prix",
+    "declaration": "font-weight: 600"
+   },
+   {
+    "ligne": 231,
+    "debut": 14932,
+    "regle": ".er-pl-module__g",
+    "declaration": "grid-template-columns: minmax(0, 1fr)"
+   },
+   {
+    "ligne": 231,
+    "debut": 14971,
+    "regle": ".er-pl-module__g",
+    "declaration": "gap: 1.75rem"
+   },
+   {
+    "ligne": 242,
+    "debut": 15531,
+    "regle": ".er-pl-vignettes",
+    "declaration": "column-gap: 1.25rem"
+   },
+   {
+    "ligne": 243,
+    "debut": 15579,
+    "regle": ".er-pl-vignette__case",
+    "declaration": "padding: 1.125rem 1.25rem"
+   },
+   {
+    "ligne": 247,
+    "debut": 15726,
+    "regle": ".er-plus-loin__ouverture",
+    "declaration": "padding-bottom: 0.5rem"
+   },
+   {
+    "ligne": 248,
+    "debut": 15776,
+    "regle": ".er-plus-loin__titre",
+    "declaration": "font-size: 1.625rem"
+   },
+   {
+    "ligne": 250,
+    "debut": 15860,
+    "regle": ".er-pl-module",
+    "declaration": "padding-top: 2.5rem"
+   },
+   {
+    "ligne": 251,
+    "debut": 15906,
+    "regle": ".er-pl-module--fond",
+    "declaration": "margin-top: 2rem"
+   },
+   {
+    "ligne": 252,
+    "debut": 16016,
+    "regle": ".er-pl-module:not(.er-pl-module--fond) .er-pl-module__g",
+    "declaration": "padding-top: 1rem"
+   },
+   {
+    "ligne": 253,
+    "debut": 16057,
+    "regle": ".er-pl-module__g",
+    "declaration": "gap: 1.375rem"
+   },
+   {
+    "ligne": 254,
+    "debut": 16098,
+    "regle": ".er-pl-module__titre",
+    "declaration": "font-size: 1.5rem"
+   },
+   {
+    "ligne": 259,
+    "debut": 16270,
+    "regle": ".er-pl-vignettes, .er-pl-langues__ru .er-pl-vignettes",
+    "declaration": "gap: 1rem"
+   },
+   {
+    "ligne": 269,
+    "debut": 16781,
+    "regle": ".er-pl-vignette__case",
+    "declaration": "padding: 1.125rem 1.25rem"
+   }
+  ],
+  "19-facettes.css": [
+   {
+    "ligne": 65,
+    "debut": 4505,
+    "regle": ".is-vide",
+    "declaration": "cursor: default"
+   }
+  ],
+  "20-rayonnage.css": [
+   {
+    "ligne": 52,
+    "debut": 2480,
+    "regle": ".er-carte__mentions",
+    "declaration": "margin-top: 1rem"
+   },
+   {
+    "ligne": 71,
+    "debut": 3330,
+    "regle": ".er-carte__titre",
+    "declaration": "font-weight: 600"
+   },
+   {
+    "ligne": 71,
+    "debut": 3348,
+    "regle": ".er-carte__titre",
+    "declaration": "letter-spacing: -0.005em"
+   },
+   {
+    "ligne": 201,
+    "debut": 10560,
+    "regle": ".er-module",
+    "declaration": "display: flex"
+   },
+   {
+    "ligne": 201,
+    "debut": 10575,
+    "regle": ".er-module",
+    "declaration": "flex-direction: column"
+   },
+   {
+    "ligne": 201,
+    "debut": 10623,
+    "regle": ".er-module",
+    "declaration": "min-width: 0"
+   },
+   {
+    "ligne": 201,
+    "debut": 10637,
+    "regle": ".er-module",
+    "declaration": "padding: 1.75rem 1.5rem"
+   },
+   {
+    "ligne": 206,
+    "debut": 10943,
+    "regle": ".er-module--large, .er-module--epoque, .er-module--auteur",
+    "declaration": "grid-column: 1 / -1"
+   },
+   {
+    "ligne": 211,
+    "debut": 11518,
+    "regle": ".er-module__titre",
+    "declaration": "margin: 0.75rem 0 0"
+   },
+   {
+    "ligne": 211,
+    "debut": 11539,
+    "regle": ".er-module__titre",
+    "declaration": "font-size: 1.5rem"
+   },
+   {
+    "ligne": 211,
+    "debut": 11558,
+    "regle": ".er-module__titre",
+    "declaration": "line-height: 1.15"
+   },
+   {
+    "ligne": 211,
+    "debut": 11577,
+    "regle": ".er-module__titre",
+    "declaration": "font-weight: 600"
+   },
+   {
+    "ligne": 211,
+    "debut": 11595,
+    "regle": ".er-module__titre",
+    "declaration": "letter-spacing: -0.015em"
+   },
+   {
+    "ligne": 212,
+    "debut": 11645,
+    "regle": ".er-module__titre a",
+    "declaration": "color: inherit"
+   },
+   {
+    "ligne": 212,
+    "debut": 11661,
+    "regle": ".er-module__titre a",
+    "declaration": "text-decoration: none"
+   },
+   {
+    "ligne": 232,
+    "debut": 12759,
+    "regle": ".er-module__lien",
+    "declaration": "font-size: 0.8125rem"
+   },
+   {
+    "ligne": 232,
+    "debut": 12781,
+    "regle": ".er-module__lien",
+    "declaration": "color: inherit"
+   },
+   {
+    "ligne": 250,
+    "debut": 13368,
+    "regle": ".er-moment, .er-module--epoque",
+    "declaration": "background: var(--wp--preset--color--maison-librairie)"
+   },
+   {
+    "ligne": 250,
+    "debut": 13424,
+    "regle": ".er-moment, .er-module--epoque",
+    "declaration": "color: var(--wp--preset--color--base)"
+   },
+   {
+    "ligne": 251,
+    "debut": 13476,
+    "regle": ".er-ymca",
+    "declaration": "background: var(--wp--preset--color--maison-ymca)"
+   },
+   {
+    "ligne": 251,
+    "debut": 13527,
+    "regle": ".er-ymca",
+    "declaration": "color: var(--wp--preset--color--base)"
+   },
+   {
+    "ligne": 255,
+    "debut": 14029,
+    "regle": ":is(.er-moment, .er-module--epoque, .er-ymca) a:not(.er-module__pilule):not(.er-carte__ajouter)",
+    "declaration": "color: var(--wp--preset--color--base)"
+   },
+   {
+    "ligne": 257,
+    "debut": 14109,
+    "regle": ".er-deux-langues, .er-module--auteur",
+    "declaration": "background: var(--wp--preset--color--doux)"
+   },
+   {
+    "ligne": 286,
+    "debut": 16671,
+    "regle": ".er-ymca",
+    "declaration": "padding: 2.5rem"
+   },
+   {
+    "ligne": 289,
+    "debut": 16855,
+    "regle": ".er-ymca__livres",
+    "declaration": "display: grid"
+   },
+   {
+    "ligne": 289,
+    "debut": 16870,
+    "regle": ".er-ymca__livres",
+    "declaration": "grid-template-columns: repeat(5, minmax(0, 1fr))"
+   },
+   {
+    "ligne": 289,
+    "debut": 16920,
+    "regle": ".er-ymca__livres",
+    "declaration": "gap: 1.5rem"
+   },
+   {
+    "ligne": 289,
+    "debut": 16933,
+    "regle": ".er-ymca__livres",
+    "declaration": "margin-top: 2rem"
+   },
+   {
+    "ligne": 290,
+    "debut": 16970,
+    "regle": ".er-ymca__couv",
+    "declaration": "display: flex"
+   },
+   {
+    "ligne": 290,
+    "debut": 16985,
+    "regle": ".er-ymca__couv",
+    "declaration": "align-items: flex-end"
+   },
+   {
+    "ligne": 290,
+    "debut": 17008,
+    "regle": ".er-ymca__couv",
+    "declaration": "aspect-ratio: 2 / 3"
+   },
+   {
+    "ligne": 291,
+    "debut": 17068,
+    "regle": ".er-ymca__couv img",
+    "declaration": "width: auto"
+   },
+   {
+    "ligne": 291,
+    "debut": 17081,
+    "regle": ".er-ymca__couv img",
+    "declaration": "height: auto"
+   },
+   {
+    "ligne": 291,
+    "debut": 17095,
+    "regle": ".er-ymca__couv img",
+    "declaration": "max-width: 100%"
+   },
+   {
+    "ligne": 291,
+    "debut": 17112,
+    "regle": ".er-ymca__couv img",
+    "declaration": "max-height: 100%"
+   },
+   {
+    "ligne": 291,
+    "debut": 17130,
+    "regle": ".er-ymca__couv img",
+    "declaration": "box-shadow: var(--er-ombre-livre)"
+   },
+   {
+    "ligne": 293,
+    "debut": 17237,
+    "regle": ".er-ymca__titre",
+    "declaration": "margin: 0.875rem 0 0"
+   },
+   {
+    "ligne": 293,
+    "debut": 17259,
+    "regle": ".er-ymca__titre",
+    "declaration": "font-size: 0.9375rem"
+   },
+   {
+    "ligne": 293,
+    "debut": 17281,
+    "regle": ".er-ymca__titre",
+    "declaration": "line-height: 1.3"
+   },
+   {
+    "ligne": 293,
+    "debut": 17299,
+    "regle": ".er-ymca__titre",
+    "declaration": "font-weight: 600"
+   },
+   {
+    "ligne": 293,
+    "debut": 17317,
+    "regle": ".er-ymca__titre",
+    "declaration": "overflow-wrap: anywhere"
+   },
+   {
+    "ligne": 300,
+    "debut": 17805,
+    "regle": ".er-ymca",
+    "declaration": "padding: 1.5rem 1.25rem"
+   },
+   {
+    "ligne": 301,
+    "debut": 17852,
+    "regle": ".er-ymca__livres",
+    "declaration": "display: flex"
+   },
+   {
+    "ligne": 301,
+    "debut": 17867,
+    "regle": ".er-ymca__livres",
+    "declaration": "overflow-x: auto"
+   },
+   {
+    "ligne": 301,
+    "debut": 17885,
+    "regle": ".er-ymca__livres",
+    "declaration": "gap: 1rem"
+   },
+   {
+    "ligne": 301,
+    "debut": 17896,
+    "regle": ".er-ymca__livres",
+    "declaration": "padding-bottom: 0.25rem"
+   },
+   {
+    "ligne": 306,
+    "debut": 18019,
+    "regle": ".er-deux-langues",
+    "declaration": "padding: 2rem"
+   },
+   {
+    "ligne": 307,
+    "debut": 18062,
+    "regle": ".er-deux-langues__paire",
+    "declaration": "display: grid"
+   },
+   {
+    "ligne": 307,
+    "debut": 18127,
+    "regle": ".er-deux-langues__paire",
+    "declaration": "gap: 1.5rem"
+   },
+   {
+    "ligne": 307,
+    "debut": 18140,
+    "regle": ".er-deux-langues__paire",
+    "declaration": "margin-top: 1.25rem"
+   },
+   {
+    "ligne": 308,
+    "debut": 18188,
+    "regle": ".er-deux-langues__couv",
+    "declaration": "display: flex"
+   },
+   {
+    "ligne": 308,
+    "debut": 18226,
+    "regle": ".er-deux-langues__couv",
+    "declaration": "height: 12.5rem"
+   },
+   {
+    "ligne": 309,
+    "debut": 18274,
+    "regle": ".er-deux-langues__couv img",
+    "declaration": "display: block"
+   },
+   {
+    "ligne": 309,
+    "debut": 18290,
+    "regle": ".er-deux-langues__couv img",
+    "declaration": "width: auto"
+   },
+   {
+    "ligne": 309,
+    "debut": 18303,
+    "regle": ".er-deux-langues__couv img",
+    "declaration": "height: auto"
+   },
+   {
+    "ligne": 309,
+    "debut": 18317,
+    "regle": ".er-deux-langues__couv img",
+    "declaration": "max-width: 100%"
+   },
+   {
+    "ligne": 309,
+    "debut": 18334,
+    "regle": ".er-deux-langues__couv img",
+    "declaration": "max-height: 100%"
+   },
+   {
+    "ligne": 309,
+    "debut": 18352,
+    "regle": ".er-deux-langues__couv img",
+    "declaration": "box-shadow: var(--er-ombre-livre)"
+   },
+   {
+    "ligne": 311,
+    "debut": 18490,
+    "regle": ".er-deux-langues__langue",
+    "declaration": "margin: 0.875rem 0 0"
+   },
+   {
+    "ligne": 311,
+    "debut": 18512,
+    "regle": ".er-deux-langues__langue",
+    "declaration": "font-size: 0.6875rem"
+   },
+   {
+    "ligne": 311,
+    "debut": 18534,
+    "regle": ".er-deux-langues__langue",
+    "declaration": "font-weight: 600"
+   },
+   {
+    "ligne": 311,
+    "debut": 18552,
+    "regle": ".er-deux-langues__langue",
+    "declaration": "letter-spacing: 0.18em"
+   },
+   {
+    "ligne": 311,
+    "debut": 18576,
+    "regle": ".er-deux-langues__langue",
+    "declaration": "text-transform: uppercase"
+   },
+   {
+    "ligne": 311,
+    "debut": 18603,
+    "regle": ".er-deux-langues__langue",
+    "declaration": "color: var(--wp--preset--color--discret)"
+   },
+   {
+    "ligne": 315,
+    "debut": 19022,
+    "regle": ".er-deux-langues",
+    "declaration": "padding: 1.25rem"
+   },
+   {
+    "ligne": 315,
+    "debut": 19067,
+    "regle": ".er-deux-langues__couv",
+    "declaration": "height: 10.5rem"
+   }
+  ],
+  "22-index.css": [
+   {
+    "ligne": 54,
+    "debut": 2668,
+    "regle": ".er-index-rubrique:first-child .er-index-ligne:first-child",
+    "declaration": "border-top: 0"
+   }
+  ],
+  "24-journal-defile.css": [
+   {
+    "ligne": 179,
+    "debut": 5105,
+    "regle": ".er-jd-titre",
+    "declaration": "font-weight: 500"
+   },
+   {
+    "ligne": 180,
+    "debut": 5124,
+    "regle": ".er-jd-titre",
+    "declaration": "line-height: 1.14"
+   },
+   {
+    "ligne": 181,
+    "debut": 5144,
+    "regle": ".er-jd-titre",
+    "declaration": "letter-spacing: -0.015em"
+   }
+  ],
+  "25-trois-maisons.css": [
+   {
+    "ligne": 21,
+    "debut": 1148,
+    "regle": ".er-tm-corps",
+    "declaration": "padding-top: 3.5rem"
+   },
+   {
+    "ligne": 22,
+    "debut": 1170,
+    "regle": ".er-tm-corps",
+    "declaration": "font-size: clamp(1.6875rem, 3.2vw, 2.875rem)"
+   },
+   {
+    "ligne": 23,
+    "debut": 1257,
+    "regle": ".er-tm-corps",
+    "declaration": "max-width: 28em"
+   },
+   {
+    "ligne": 24,
+    "debut": 1380,
+    "regle": ".er-tm-corps",
+    "declaration": "font-weight: 500"
+   },
+   {
+    "ligne": 25,
+    "debut": 1399,
+    "regle": ".er-tm-corps",
+    "declaration": "line-height: 1.13"
+   },
+   {
+    "ligne": 26,
+    "debut": 1419,
+    "regle": ".er-tm-corps",
+    "declaration": "letter-spacing: -0.025em"
+   },
+   {
+    "ligne": 31,
+    "debut": 1548,
+    "regle": ".er-tm-corps p + p",
+    "declaration": "margin-top: 0.75em"
+   },
+   {
+    "ligne": 115,
+    "debut": 4532,
+    "regle": ".er-tm-corps",
+    "declaration": "padding-top: 2.25rem"
+   }
+  ],
+  "26-pied.css": [
+   {
+    "ligne": 131,
+    "debut": 5931,
+    "regle": ".er-pd-plan",
+    "declaration": "margin-top: var(--er-pd-air)"
+   },
+   {
+    "ligne": 133,
+    "debut": 5982,
+    "regle": ".er-pd-plan",
+    "declaration": "border-top: 1px solid var(--wp--preset--color--filet)"
+   },
+   {
+    "ligne": 180,
+    "debut": 7550,
+    "regle": ".er-pd .er-logo",
+    "declaration": "line-height: 1.33"
+   }
+  ],
+  "28-essai-menus.css": [
+   {
+    "ligne": 12,
+    "debut": 682,
+    "regle": ".er-em",
+    "declaration": "gap: 30px"
+   },
+   {
+    "ligne": 13,
+    "debut": 694,
+    "regle": ".er-em",
+    "declaration": "font-size: 0.9375rem"
+   },
+   {
+    "ligne": 19,
+    "debut": 791,
+    "regle": ".er-em-bouton",
+    "declaration": "padding: 10px 0"
+   },
+   {
+    "ligne": 32,
+    "debut": 1315,
+    "regle": ".er-em-point",
+    "declaration": "width: 7px"
+   },
+   {
+    "ligne": 32,
+    "debut": 1327,
+    "regle": ".er-em-point",
+    "declaration": "height: 7px"
+   },
+   {
+    "ligne": 63,
+    "debut": 2447,
+    "regle": ".er-em-dedans",
+    "declaration": "display: grid"
+   },
+   {
+    "ligne": 64,
+    "debut": 2463,
+    "regle": ".er-em-dedans",
+    "declaration": "grid-template-columns: repeat(12, minmax(0, 1fr))"
+   },
+   {
+    "ligne": 65,
+    "debut": 2515,
+    "regle": ".er-em-dedans",
+    "declaration": "column-gap: 24px"
+   },
+   {
+    "ligne": 66,
+    "debut": 2534,
+    "regle": ".er-em-dedans",
+    "declaration": "align-items: start"
+   },
+   {
+    "ligne": 67,
+    "debut": 2555,
+    "regle": ".er-em-dedans",
+    "declaration": "max-height: calc(100vh - 12rem)"
+   },
+   {
+    "ligne": 68,
+    "debut": 2589,
+    "regle": ".er-em-dedans",
+    "declaration": "overflow-y: auto"
+   },
+   {
+    "ligne": 69,
+    "debut": 2608,
+    "regle": ".er-em-dedans",
+    "declaration": "padding: 4rem var(--wp--style--root--padding-right) 4.5rem var(--wp--style--root--padding-left)"
+   },
+   {
+    "ligne": 129,
+    "debut": 5532,
+    "regle": ".er-em-mots-col",
+    "declaration": "grid-column: 1 / span 7"
+   },
+   {
+    "ligne": 131,
+    "debut": 5574,
+    "regle": ".er-em-mots",
+    "declaration": "display: flex"
+   },
+   {
+    "ligne": 133,
+    "debut": 5608,
+    "regle": ".er-em-mots",
+    "declaration": "gap: 4px 0.6em"
+   },
+   {
+    "ligne": 137,
+    "debut": 5669,
+    "regle": ".er-em-mots",
+    "declaration": "font-size: clamp(2.25rem, 3.4vw, 3rem)"
+   },
+   {
+    "ligne": 138,
+    "debut": 5710,
+    "regle": ".er-em-mots",
+    "declaration": "font-weight: 500"
+   },
+   {
+    "ligne": 139,
+    "debut": 5729,
+    "regle": ".er-em-mots",
+    "declaration": "line-height: 1.14"
+   },
+   {
+    "ligne": 140,
+    "debut": 5749,
+    "regle": ".er-em-mots",
+    "declaration": "letter-spacing: -0.03em"
+   },
+   {
+    "ligne": 146,
+    "debut": 6076,
+    "regle": ".er-em-photos",
+    "declaration": "grid-column: 8 / span 5"
+   },
+   {
+    "ligne": 146,
+    "debut": 6101,
+    "regle": ".er-em-photos",
+    "declaration": "display: flex"
+   },
+   {
+    "ligne": 146,
+    "debut": 6166,
+    "regle": ".er-em-photos",
+    "declaration": "height: 320px"
+   },
+   {
+    "ligne": 147,
+    "debut": 6218,
+    "regle": ".er-em-photos img",
+    "declaration": "width: auto"
+   },
+   {
+    "ligne": 147,
+    "debut": 6231,
+    "regle": ".er-em-photos img",
+    "declaration": "height: 320px"
+   },
+   {
+    "ligne": 147,
+    "debut": 6246,
+    "regle": ".er-em-photos img",
+    "declaration": "max-width: 100%"
+   },
+   {
+    "ligne": 147,
+    "debut": 6263,
+    "regle": ".er-em-photos img",
+    "declaration": "object-fit: cover"
+   },
+   {
+    "ligne": 219,
+    "debut": 9208,
+    "regle": ".er-em",
+    "declaration": "display: none"
+   }
+  ],
+  "29-en-tete-retenu.css": [
+   {
+    "ligne": 114,
+    "debut": 6616,
+    "regle": ".er-mn",
+    "declaration": "gap: 36px"
+   },
+   {
+    "ligne": 117,
+    "debut": 6691,
+    "regle": ".er-mn .er-em-bouton",
+    "declaration": "font-weight: 600"
+   },
+   {
+    "ligne": 118,
+    "debut": 6710,
+    "regle": ".er-mn .er-em-bouton",
+    "declaration": "letter-spacing: 0.18em"
+   },
+   {
+    "ligne": 119,
+    "debut": 6735,
+    "regle": ".er-mn .er-em-bouton",
+    "declaration": "text-transform: uppercase"
+   },
+   {
+    "ligne": 122,
+    "debut": 6825,
+    "regle": ".er-mn .er-em-bouton > span",
+    "declaration": "margin-inline-end: -0.18em"
+   },
+   {
+    "ligne": 131,
+    "debut": 7270,
+    "regle": ".er-mn .er-em-bouton::after",
+    "declaration": "top: calc(50% + 0.7em)"
+   },
+   {
+    "ligne": 217,
+    "debut": 11811,
+    "regle": ".er-em-panneau .er-em-dedans, .er-mn-dedans",
+    "declaration": "grid-template-columns: repeat(12, minmax(0, 1fr))"
+   },
+   {
+    "ligne": 218,
+    "debut": 11863,
+    "regle": ".er-em-panneau .er-em-dedans, .er-mn-dedans",
+    "declaration": "column-gap: 24px"
+   },
+   {
+    "ligne": 229,
+    "debut": 12636,
+    "regle": ".er-mn-rayons",
+    "declaration": "gap: 14px"
+   },
+   {
+    "ligne": 229,
+    "debut": 12667,
+    "regle": ".er-mn-rayons",
+    "declaration": "font-weight: 500"
+   },
+   {
+    "ligne": 229,
+    "debut": 12685,
+    "regle": ".er-mn-rayons",
+    "declaration": "line-height: 1.2"
+   },
+   {
+    "ligne": 260,
+    "debut": 14785,
+    "regle": ".er-mn-livre-texte",
+    "declaration": "gap: 3px"
+   },
+   {
+    "ligne": 261,
+    "debut": 14836,
+    "regle": ".er-mn-livre-titre",
+    "declaration": "display: -webkit-box"
+   },
+   {
+    "ligne": 261,
+    "debut": 14858,
+    "regle": ".er-mn-livre-titre",
+    "declaration": "overflow: hidden"
+   },
+   {
+    "ligne": 261,
+    "debut": 14906,
+    "regle": ".er-mn-livre-titre",
+    "declaration": "-webkit-line-clamp: 2"
+   },
+   {
+    "ligne": 261,
+    "debut": 14929,
+    "regle": ".er-mn-livre-titre",
+    "declaration": "font-size: 0.9375rem"
+   },
+   {
+    "ligne": 261,
+    "debut": 14951,
+    "regle": ".er-mn-livre-titre",
+    "declaration": "font-weight: 500"
+   },
+   {
+    "ligne": 261,
+    "debut": 14969,
+    "regle": ".er-mn-livre-titre",
+    "declaration": "line-height: 1.3"
+   },
+   {
+    "ligne": 279,
+    "debut": 16095,
+    "regle": ".er-em-panneau .er-em-mots",
+    "declaration": "font-weight: 500"
+   },
+   {
+    "ligne": 280,
+    "debut": 16114,
+    "regle": ".er-em-panneau .er-em-mots",
+    "declaration": "line-height: 1.2"
+   },
+   {
+    "ligne": 281,
+    "debut": 16133,
+    "regle": ".er-em-panneau .er-em-mots",
+    "declaration": "letter-spacing: -0.02em"
+   },
+   {
+    "ligne": 291,
+    "debut": 16794,
+    "regle": ".er-mn-titre",
+    "declaration": "font-weight: 500"
+   },
+   {
+    "ligne": 291,
+    "debut": 16812,
+    "regle": ".er-mn-titre",
+    "declaration": "letter-spacing: -0.01em"
+   },
+   {
+    "ligne": 478,
+    "debut": 28182,
+    "regle": ".er-tete-titres, .er-tete-avec-image .er-tete-titres",
+    "declaration": "grid-column: 1 / span 7"
+   },
+   {
+    "ligne": 479,
+    "debut": 28226,
+    "regle": ".er-tete-titre",
+    "declaration": "font-weight: 500"
+   },
+   {
+    "ligne": 479,
+    "debut": 28244,
+    "regle": ".er-tete-titre",
+    "declaration": "line-height: 0.95"
+   },
+   {
+    "ligne": 479,
+    "debut": 28263,
+    "regle": ".er-tete-titre",
+    "declaration": "letter-spacing: -0.045em"
+   },
+   {
+    "ligne": 480,
+    "debut": 28334,
+    "regle": ".er-tete-titre-grand",
+    "declaration": "font-size: clamp(3rem, 8.4vw, 7.5rem)"
+   },
+   {
+    "ligne": 481,
+    "debut": 28398,
+    "regle": ".er-tete-titre-moyen",
+    "declaration": "font-size: clamp(2.5rem, 5.6vw, 5rem)"
+   },
+   {
+    "ligne": 490,
+    "debut": 28812,
+    "regle": ".er-tpq",
+    "declaration": "height: clamp(288px, 20vw, 560px)"
+   },
+   {
+    "ligne": 524,
+    "debut": 30693,
+    "regle": ".er-tpq, .er-tete-image",
+    "declaration": "height: 220px"
+   },
+   {
+    "ligne": 533,
+    "debut": 31363,
+    "regle": ".er-tpq",
+    "declaration": "height: 190px"
+   },
+   {
+    "ligne": 533,
+    "debut": 31378,
+    "regle": ".er-tpq",
+    "declaration": "gap: 8px"
+   }
+  ],
+  "30-menu-telephone.css": [
+   {
+    "ligne": 87,
+    "debut": 4060,
+    "regle": ".er-mp-maison",
+    "declaration": "font-size: 1.75rem"
+   },
+   {
+    "ligne": 88,
+    "debut": 4082,
+    "regle": ".er-mp-maison",
+    "declaration": "font-weight: 500"
+   },
+   {
+    "ligne": 89,
+    "debut": 4102,
+    "regle": ".er-mp-maison",
+    "declaration": "letter-spacing: -0.03em"
+   },
+   {
+    "ligne": 90,
+    "debut": 4129,
+    "regle": ".er-mp-maison",
+    "declaration": "line-height: 1.15"
+   },
+   {
+    "ligne": 93,
+    "debut": 4214,
+    "regle": ".er-mp-maison",
+    "declaration": "-webkit-tap-highlight-color: transparent"
+   },
+   {
+    "ligne": 102,
+    "debut": 4858,
+    "regle": ".er-mp-pages",
+    "declaration": "gap: 4px"
+   },
+   {
+    "ligne": 102,
+    "debut": 4909,
+    "regle": ".er-mp-pages",
+    "declaration": "font-size: 1.5rem"
+   },
+   {
+    "ligne": 102,
+    "debut": 4928,
+    "regle": ".er-mp-pages",
+    "declaration": "font-weight: 600"
+   },
+   {
+    "ligne": 102,
+    "debut": 4946,
+    "regle": ".er-mp-pages",
+    "declaration": "letter-spacing: -0.025em"
+   },
+   {
+    "ligne": 102,
+    "debut": 4972,
+    "regle": ".er-mp-pages",
+    "declaration": "line-height: 1.25"
+   },
+   {
+    "ligne": 105,
+    "debut": 5231,
+    "regle": ".er-em-plan .er-mp-tout",
+    "declaration": "margin-top: 18px"
+   },
+   {
+    "ligne": 122,
+    "debut": 6086,
+    "regle": ".er-mp-carte",
+    "declaration": "color: var(--wp--preset--color--contrast)"
+   },
+   {
+    "ligne": 151,
+    "debut": 7898,
+    "regle": ".er-mp-recherche",
+    "declaration": "color: var(--wp--preset--color--discret)"
+   }
+  ],
+  "31-accueil-phrase.css": [
+   {
+    "ligne": 28,
+    "debut": 1809,
+    "regle": ".er-ap-reponses",
+    "declaration": "grid-column: 1 / span 9"
+   },
+   {
+    "ligne": 31,
+    "debut": 1870,
+    "regle": ".er-ap-reponses",
+    "declaration": "font-size: clamp(2.125rem, 3.35vw, 3rem)"
+   },
+   {
+    "ligne": 32,
+    "debut": 1984,
+    "regle": ".er-ap-reponses",
+    "declaration": "max-width: 20em"
+   },
+   {
+    "ligne": 33,
+    "debut": 2146,
+    "regle": ".er-ap-reponses",
+    "declaration": "font-weight: 500"
+   },
+   {
+    "ligne": 34,
+    "debut": 2165,
+    "regle": ".er-ap-reponses",
+    "declaration": "line-height: 1.08"
+   },
+   {
+    "ligne": 35,
+    "debut": 2185,
+    "regle": ".er-ap-reponses",
+    "declaration": "letter-spacing: -0.035em"
+   },
+   {
+    "ligne": 120,
+    "debut": 6059,
+    "regle": ".er-ap-reponses",
+    "declaration": "grid-column: 1 / -1"
+   },
+   {
+    "ligne": 120,
+    "debut": 6080,
+    "regle": ".er-ap-reponses",
+    "declaration": "font-size: 1.6875rem"
+   },
+   {
+    "ligne": 120,
+    "debut": 6102,
+    "regle": ".er-ap-reponses",
+    "declaration": "line-height: 1.12"
+   },
+   {
+    "ligne": 120,
+    "debut": 6121,
+    "regle": ".er-ap-reponses",
+    "declaration": "letter-spacing: -0.03em"
+   }
+  ],
+  "32-page-type.css": [
+   {
+    "ligne": 36,
+    "debut": 1886,
+    "regle": ".er-tete-texte > .er-tete-texte-titre",
+    "declaration": "max-width: 13em"
+   },
+   {
+    "ligne": 38,
+    "debut": 1916,
+    "regle": ".er-tete-texte > .er-tete-texte-titre",
+    "declaration": "font-size: clamp(2.75rem, 6.6vw, 6rem)"
+   },
+   {
+    "ligne": 39,
+    "debut": 1957,
+    "regle": ".er-tete-texte > .er-tete-texte-titre",
+    "declaration": "font-weight: 500"
+   },
+   {
+    "ligne": 40,
+    "debut": 1976,
+    "regle": ".er-tete-texte > .er-tete-texte-titre",
+    "declaration": "line-height: 0.98"
+   },
+   {
+    "ligne": 41,
+    "debut": 1996,
+    "regle": ".er-tete-texte > .er-tete-texte-titre",
+    "declaration": "letter-spacing: -0.04em"
+   },
+   {
+    "ligne": 52,
+    "debut": 2556,
+    "regle": ".er-pt-intro > .er-pt-chapo",
+    "declaration": "font-size: clamp(1.5rem, 2.35vw, 2.125rem)"
+   },
+   {
+    "ligne": 53,
+    "debut": 2601,
+    "regle": ".er-pt-intro > .er-pt-chapo",
+    "declaration": "font-weight: 500"
+   },
+   {
+    "ligne": 54,
+    "debut": 2620,
+    "regle": ".er-pt-intro > .er-pt-chapo",
+    "declaration": "line-height: 1.18"
+   },
+   {
+    "ligne": 55,
+    "debut": 2640,
+    "regle": ".er-pt-intro > .er-pt-chapo",
+    "declaration": "letter-spacing: -0.02em"
+   },
+   {
+    "ligne": 65,
+    "debut": 3079,
+    "regle": ".er-pt .wp-block-image .wp-element-caption, .er-pt > .er-pt-legende",
+    "declaration": "font-size: 0.8125rem"
+   },
+   {
+    "ligne": 65,
+    "debut": 3101,
+    "regle": ".er-pt .wp-block-image .wp-element-caption, .er-pt > .er-pt-legende",
+    "declaration": "line-height: 1.45"
+   },
+   {
+    "ligne": 109,
+    "debut": 6862,
+    "regle": ".er-pt-texte > * + *",
+    "declaration": "margin-top: 1.25em !important"
+   },
+   {
+    "ligne": 110,
+    "debut": 6912,
+    "regle": ".er-pt-texte p",
+    "declaration": "font-size: 1.0625rem"
+   },
+   {
+    "ligne": 110,
+    "debut": 6934,
+    "regle": ".er-pt-texte p",
+    "declaration": "line-height: 1.65"
+   },
+   {
+    "ligne": 113,
+    "debut": 7222,
+    "regle": ".er-pt-texte > .er-pt-intertitre",
+    "declaration": "font-size: clamp(1.75rem, 2.4vw, 2.25rem)"
+   },
+   {
+    "ligne": 113,
+    "debut": 7265,
+    "regle": ".er-pt-texte > .er-pt-intertitre",
+    "declaration": "font-weight: 500"
+   },
+   {
+    "ligne": 113,
+    "debut": 7283,
+    "regle": ".er-pt-texte > .er-pt-intertitre",
+    "declaration": "line-height: 1.1"
+   },
+   {
+    "ligne": 113,
+    "debut": 7301,
+    "regle": ".er-pt-texte > .er-pt-intertitre",
+    "declaration": "letter-spacing: -0.025em"
+   },
+   {
+    "ligne": 120,
+    "debut": 7774,
+    "regle": ".er-pt-corps > .er-pt-amorce",
+    "declaration": "font-size: 1.25rem"
+   },
+   {
+    "ligne": 120,
+    "debut": 7794,
+    "regle": ".er-pt-corps > .er-pt-amorce",
+    "declaration": "font-weight: 500"
+   },
+   {
+    "ligne": 120,
+    "debut": 7812,
+    "regle": ".er-pt-corps > .er-pt-amorce",
+    "declaration": "line-height: 1.45"
+   },
+   {
+    "ligne": 120,
+    "debut": 7831,
+    "regle": ".er-pt-corps > .er-pt-amorce",
+    "declaration": "letter-spacing: -0.005em"
+   },
+   {
+    "ligne": 141,
+    "debut": 9074,
+    "regle": ".er-pt-lien-fleche",
+    "declaration": "font-size: 0.9375rem"
+   },
+   {
+    "ligne": 197,
+    "debut": 13213,
+    "regle": ".er-pt-rdv-corps",
+    "declaration": "grid-template-columns: repeat(12, minmax(0, 1fr))"
+   },
+   {
+    "ligne": 197,
+    "debut": 13264,
+    "regle": ".er-pt-rdv-corps",
+    "declaration": "column-gap: 24px"
+   },
+   {
+    "ligne": 197,
+    "debut": 13282,
+    "regle": ".er-pt-rdv-corps",
+    "declaration": "align-items: center"
+   },
+   {
+    "ligne": 198,
+    "debut": 13324,
+    "regle": ".er-pt-rdv-texte",
+    "declaration": "grid-column: 1 / span 6"
+   },
+   {
+    "ligne": 200,
+    "debut": 13592,
+    "regle": ".er-pt-rdv .er-pt-rdv-titre",
+    "declaration": "font-weight: 500"
+   },
+   {
+    "ligne": 200,
+    "debut": 13610,
+    "regle": ".er-pt-rdv .er-pt-rdv-titre",
+    "declaration": "line-height: 1.1"
+   },
+   {
+    "ligne": 200,
+    "debut": 13628,
+    "regle": ".er-pt-rdv .er-pt-rdv-titre",
+    "declaration": "letter-spacing: -0.025em"
+   },
+   {
+    "ligne": 230,
+    "debut": 15400,
+    "regle": ".er-pt > .er-pt-module-titre",
+    "declaration": "font-size: clamp(1.75rem, 2.8vw, 2.5rem)"
+   },
+   {
+    "ligne": 230,
+    "debut": 15442,
+    "regle": ".er-pt > .er-pt-module-titre",
+    "declaration": "font-weight: 500"
+   },
+   {
+    "ligne": 230,
+    "debut": 15460,
+    "regle": ".er-pt > .er-pt-module-titre",
+    "declaration": "line-height: 1.08"
+   },
+   {
+    "ligne": 230,
+    "debut": 15479,
+    "regle": ".er-pt > .er-pt-module-titre",
+    "declaration": "letter-spacing: -0.025em"
+   },
+   {
+    "ligne": 235,
+    "debut": 15865,
+    "regle": ".er-pt-livres-grille",
+    "declaration": "margin-top: 48px"
+   },
+   {
+    "ligne": 318,
+    "debut": 22626,
+    "regle": ".er-pt-liens",
+    "declaration": "font-size: clamp(1.75rem, 3.2vw, 2.875rem)"
+   },
+   {
+    "ligne": 318,
+    "debut": 22670,
+    "regle": ".er-pt-liens",
+    "declaration": "font-weight: 500"
+   },
+   {
+    "ligne": 318,
+    "debut": 22688,
+    "regle": ".er-pt-liens",
+    "declaration": "line-height: 1.13"
+   },
+   {
+    "ligne": 318,
+    "debut": 22707,
+    "regle": ".er-pt-liens",
+    "declaration": "letter-spacing: -0.025em"
+   },
+   {
+    "ligne": 324,
+    "debut": 23192,
+    "regle": ".er-pt-liens",
+    "declaration": "column-gap: 0.55em"
+   },
+   {
+    "ligne": 407,
+    "debut": 28588,
+    "regle": ".er-pt-livres-grille",
+    "declaration": "margin-top: 32px"
+   }
+  ],
+  "34-mises-en-avant.css": [
+   {
+    "ligne": 35,
+    "debut": 3260,
+    "regle": ".er-pt-une-image",
+    "declaration": "display: block"
+   },
+   {
+    "ligne": 43,
+    "debut": 4138,
+    "regle": ".er-pt-une-titre",
+    "declaration": "font-weight: 500"
+   },
+   {
+    "ligne": 43,
+    "debut": 4156,
+    "regle": ".er-pt-une-titre",
+    "declaration": "line-height: 1.05"
+   },
+   {
+    "ligne": 43,
+    "debut": 4175,
+    "regle": ".er-pt-une-titre",
+    "declaration": "letter-spacing: -0.03em"
+   }
+  ],
+  "35-grille-livres.css": [
+   {
+    "ligne": 159,
+    "debut": 9481,
+    "regle": ".er-carte__qui::after",
+    "declaration": "content: \" · \""
+   },
+   {
+    "ligne": 222,
+    "debut": 13135,
+    "regle": ".er-livres > .er-module",
+    "declaration": "padding: 18px"
+   },
+   {
+    "ligne": 229,
+    "debut": 13584,
+    "regle": ".er-livres > .er-module .er-module__titre",
+    "declaration": "font-size: 1.625rem"
+   },
+   {
+    "ligne": 229,
+    "debut": 13605,
+    "regle": ".er-livres > .er-module .er-module__titre",
+    "declaration": "font-weight: 500"
+   },
+   {
+    "ligne": 229,
+    "debut": 13623,
+    "regle": ".er-livres > .er-module .er-module__titre",
+    "declaration": "line-height: 1.05"
+   },
+   {
+    "ligne": 229,
+    "debut": 13642,
+    "regle": ".er-livres > .er-module .er-module__titre",
+    "declaration": "letter-spacing: -0.02em"
+   },
+   {
+    "ligne": 231,
+    "debut": 13791,
+    "regle": ".er-livres > .er-module .er-module__titre--livre",
+    "declaration": "margin-top: 14px"
+   },
+   {
+    "ligne": 231,
+    "debut": 13809,
+    "regle": ".er-livres > .er-module .er-module__titre--livre",
+    "declaration": "font-size: 0.9375rem"
+   },
+   {
+    "ligne": 231,
+    "debut": 13831,
+    "regle": ".er-livres > .er-module .er-module__titre--livre",
+    "declaration": "line-height: 1.3"
+   },
+   {
+    "ligne": 231,
+    "debut": 13849,
+    "regle": ".er-livres > .er-module .er-module__titre--livre",
+    "declaration": "letter-spacing: 0"
+   },
+   {
+    "ligne": 235,
+    "debut": 14253,
+    "regle": ".er-livres > .er-module .er-module__lien",
+    "declaration": "margin-top: 18px"
+   },
+   {
+    "ligne": 242,
+    "debut": 14859,
+    "regle": ".er-livres > .er-module--auteur .er-module__titre",
+    "declaration": "font-size: 1.25rem"
+   },
+   {
+    "ligne": 242,
+    "debut": 14879,
+    "regle": ".er-livres > .er-module--auteur .er-module__titre",
+    "declaration": "line-height: 1.15"
+   },
+   {
+    "ligne": 242,
+    "debut": 14898,
+    "regle": ".er-livres > .er-module--auteur .er-module__titre",
+    "declaration": "letter-spacing: -0.01em"
+   },
+   {
+    "ligne": 253,
+    "debut": 15412,
+    "regle": ".er-moment__livre",
+    "declaration": "margin-top: 24px"
+   },
+   {
+    "ligne": 257,
+    "debut": 15807,
+    "regle": ".er-moment .er-carte__titre",
+    "declaration": "font-size: 0.9375rem"
+   },
+   {
+    "ligne": 257,
+    "debut": 15829,
+    "regle": ".er-moment .er-carte__titre",
+    "declaration": "font-weight: 500"
+   },
+   {
+    "ligne": 257,
+    "debut": 15847,
+    "regle": ".er-moment .er-carte__titre",
+    "declaration": "line-height: 1.3"
+   },
+   {
+    "ligne": 260,
+    "debut": 16111,
+    "regle": ".er-moment__texte",
+    "declaration": "margin-top: 24px !important"
+   },
+   {
+    "ligne": 263,
+    "debut": 16257,
+    "regle": ".er-livres > .er-ymca",
+    "declaration": "padding: 18px"
+   },
+   {
+    "ligne": 264,
+    "debut": 16378,
+    "regle": ".er-ymca .er-ymca__livres",
+    "declaration": "margin-top: 0"
+   },
+   {
+    "ligne": 269,
+    "debut": 16916,
+    "regle": ".er-ymca .er-ymca__titre",
+    "declaration": "font-size: 0.75rem"
+   },
+   {
+    "ligne": 269,
+    "debut": 16936,
+    "regle": ".er-ymca .er-ymca__titre",
+    "declaration": "font-weight: 400"
+   },
+   {
+    "ligne": 269,
+    "debut": 16954,
+    "regle": ".er-ymca .er-ymca__titre",
+    "declaration": "line-height: 1.3"
+   },
+   {
+    "ligne": 272,
+    "debut": 17096,
+    "regle": ".er-livres > .er-deux-langues",
+    "declaration": "padding: 18px"
+   },
+   {
+    "ligne": 273,
+    "debut": 17182,
+    "regle": ".er-deux-langues .er-deux-langues__paire",
+    "declaration": "margin-top: 0"
+   }
+  ],
+  "36-titres-garamond.css": [
+   {
+    "ligne": 56,
+    "debut": 6216,
+    "regle": "html:is(.er-titres-grands, .er-titres-tres-grands) .er-tete-titre",
+    "declaration": "font-size-adjust: 0.675"
+   },
+   {
+    "ligne": 56,
+    "debut": 6241,
+    "regle": "html:is(.er-titres-grands, .er-titres-tres-grands) .er-tete-titre",
+    "declaration": "line-height: 1.8"
+   },
+   {
+    "ligne": 81,
+    "debut": 8619,
+    "regle": "html:is(.er-titres-grands, .er-titres-tres-grands) :is(.er-module--epoque .er-module__titre, .er-module--auteur .er-module__titre, .er-deux-langues .er-module__titre--livre, .er-moment .er-carte__titre, .er-ymca > .er-module__haut)",
+    "declaration": "letter-spacing: -0.01em !important"
+   },
+   {
+    "ligne": 87,
+    "debut": 9561,
+    "regle": "html:is(.er-titres-grands, .er-titres-tres-grands) .er-ymca > .er-module__haut",
+    "declaration": "letter-spacing: -0.008em !important"
+   },
+   {
+    "ligne": 128,
+    "debut": 12798,
+    "regle": "html:is(.er-titres-grands, .er-titres-tres-grands) .er-tete-texte > .er-tete-texte-titre",
+    "declaration": "letter-spacing: -0.02em !important"
+   },
+   {
+    "ligne": 332,
+    "debut": 26591,
+    "regle": "html:is(.er-titres-garamond, .er-titres-grands, .er-titres-tres-grands) .er-jd-titre",
+    "declaration": "font-family: \"EB Garamond\", Garamond, \"Times New Roman\", serif"
+   },
+   {
+    "ligne": 333,
+    "debut": 26656,
+    "regle": "html:is(.er-titres-garamond, .er-titres-grands, .er-titres-tres-grands) .er-jd-titre",
+    "declaration": "-webkit-font-smoothing: auto"
+   },
+   {
+    "ligne": 335,
+    "debut": 26719,
+    "regle": "html:is(.er-titres-garamond, .er-titres-grands, .er-titres-tres-grands) .er-jd-titre",
+    "declaration": "font-weight: 400"
+   },
+   {
+    "ligne": 336,
+    "debut": 26738,
+    "regle": "html:is(.er-titres-garamond, .er-titres-grands, .er-titres-tres-grands) .er-jd-titre",
+    "declaration": "letter-spacing: -0.01em"
+   },
+   {
+    "ligne": 337,
+    "debut": 26764,
+    "regle": "html:is(.er-titres-garamond, .er-titres-grands, .er-titres-tres-grands) .er-jd-titre",
+    "declaration": "font-size-adjust: 0.56"
+   },
+   {
+    "ligne": 338,
+    "debut": 26789,
+    "regle": "html:is(.er-titres-garamond, .er-titres-grands, .er-titres-tres-grands) .er-jd-titre",
+    "declaration": "line-height: 1.3"
+   },
+   {
+    "ligne": 339,
+    "debut": 26808,
+    "regle": "html:is(.er-titres-garamond, .er-titres-grands, .er-titres-tres-grands) .er-jd-titre",
+    "declaration": "font-feature-settings: \"liga\", \"onum\""
+   }
+  ],
+  "38-fiche-c.css": [
+   {
+    "ligne": 78,
+    "debut": 5071,
+    "regle": ".er-fiche-c .er-fiche-titre",
+    "declaration": "letter-spacing: -0.015em !important"
+   }
+  ],
+  "39-fiche-bas.css": [
+   {
+    "ligne": 50,
+    "debut": 4526,
+    "regle": ".er-fiche-c .er-plus-loin__titre",
+    "declaration": "font-family: \"EB Garamond\", Garamond, \"Times New Roman\", serif"
+   },
+   {
+    "ligne": 50,
+    "debut": 4590,
+    "regle": ".er-fiche-c .er-plus-loin__titre",
+    "declaration": "-webkit-font-smoothing: auto"
+   },
+   {
+    "ligne": 50,
+    "debut": 4691,
+    "regle": ".er-fiche-c .er-plus-loin__titre",
+    "declaration": "font-weight: 400 !important"
+   },
+   {
+    "ligne": 50,
+    "debut": 4782,
+    "regle": ".er-fiche-c .er-plus-loin__titre",
+    "declaration": "letter-spacing: -0.015em !important"
+   }
+  ],
+  "41-couverture-plein-ecran.css": [
+   {
+    "ligne": 36,
+    "debut": 1522,
+    "regle": ".er-plein__face",
+    "declaration": "max-width: calc((100% - 72px) / 2)"
+   },
+   {
+    "ligne": 72,
+    "debut": 3204,
+    "regle": ".er-plein__scene",
+    "declaration": "justify-content: flex-start"
+   },
+   {
+    "ligne": 80,
+    "debut": 3465,
+    "regle": ".er-plein__face",
+    "declaration": "max-width: none"
+   }
+  ],
+  "43-encyclopedie.css": [
+   {
+    "ligne": 75,
+    "debut": 3852,
+    "regle": "html .er-en .er-en-partie .er-en-intertitre",
+    "declaration": "font-family: var(--er-en-gar) !important"
+   },
+   {
+    "ligne": 78,
+    "debut": 3987,
+    "regle": "html .er-en .er-en-partie .er-en-intertitre",
+    "declaration": "font-weight: 400 !important"
+   },
+   {
+    "ligne": 80,
+    "debut": 4048,
+    "regle": "html .er-en .er-en-partie .er-en-intertitre",
+    "declaration": "letter-spacing: -0.012em !important"
+   },
+   {
+    "ligne": 250,
+    "debut": 14076,
+    "regle": ".er-en-date + .er-en-partie",
+    "declaration": "padding-top: 120px"
+   },
+   {
+    "ligne": 310,
+    "debut": 20155,
+    "regle": "html .er-en .er-en-index .er-en-index-titre",
+    "declaration": "font-family: var(--er-en-gar) !important"
+   },
+   {
+    "ligne": 310,
+    "debut": 20287,
+    "regle": "html .er-en .er-en-index .er-en-index-titre",
+    "declaration": "font-weight: 400 !important"
+   },
+   {
+    "ligne": 347,
+    "debut": 23656,
+    "regle": ".er-en-date",
+    "declaration": "margin-top: 72px !important"
+   },
+   {
+    "ligne": 348,
+    "debut": 23743,
+    "regle": ".er-en-date + .er-en-partie",
+    "declaration": "padding-top: 64px"
+   }
+  ],
+  "44-personne-b2.css": [
+   {
+    "ligne": 64,
+    "debut": 4112,
+    "regle": ".er-librairie-article .er-auteur-livres",
+    "declaration": "font-family: \"EB Garamond\", Garamond, \"Times New Roman\", serif !important"
+   },
+   {
+    "ligne": 67,
+    "debut": 4280,
+    "regle": ".er-librairie-article .er-auteur-livres",
+    "declaration": "font-weight: 400 !important"
+   },
+   {
+    "ligne": 68,
+    "debut": 4310,
+    "regle": ".er-librairie-article .er-auteur-livres",
+    "declaration": "line-height: 1.08"
+   },
+   {
+    "ligne": 69,
+    "debut": 4330,
+    "regle": ".er-librairie-article .er-auteur-livres",
+    "declaration": "letter-spacing: -0.012em"
+   },
+   {
+    "ligne": 70,
+    "debut": 4357,
+    "regle": ".er-librairie-article .er-auteur-livres",
+    "declaration": "-webkit-font-smoothing: auto"
+   }
+  ],
+  "45-article-c.css": [
+   {
+    "ligne": 137,
+    "debut": 6785,
+    "regle": ".er-ja-livre-lien",
+    "declaration": "color: inherit"
+   },
+   {
+    "ligne": 137,
+    "debut": 6801,
+    "regle": ".er-ja-livre-lien",
+    "declaration": "text-decoration: none"
+   },
+   {
+    "ligne": 203,
+    "debut": 11844,
+    "regle": "html .er-ja .er-ja-module-titre",
+    "declaration": "font-family: var(--er-ja-gar) !important"
+   },
+   {
+    "ligne": 206,
+    "debut": 11979,
+    "regle": "html .er-ja .er-ja-module-titre",
+    "declaration": "font-weight: 400 !important"
+   },
+   {
+    "ligne": 208,
+    "debut": 12040,
+    "regle": "html .er-ja .er-ja-module-titre",
+    "declaration": "letter-spacing: -0.012em !important"
+   }
+  ]
+ }
+}
