@@ -22,7 +22,6 @@ import argparse
 import difflib
 import json
 import os
-import pathlib
 import re
 import subprocess
 import sys
@@ -37,7 +36,7 @@ PAGES = [
     '/ymca-press/histoire/', '/librairie/encyclopedie/age-d-argent/', '/sujet/poesie/', '/nous-trouver/',
     '/panier/', '/mon-compte/', '/?s=pouchkine', '/page-qui-n-existe-pas/',
 ]
-EN_PLUS = 22  # pages trouvées en suivant les liens : une par sorte d'adresse
+EN_PLUS = 45  # pages trouvées en suivant les liens : une par sorte d'adresse (deux premiers segments, profondeur)
 ETATS = (r':(hover|focus|focus-visible|focus-within|active|checked|target|visited|indeterminate|placeholder-shown|'
          r'invalid|valid|user-invalid|open|popover-open|playing|paused|disabled|enabled|empty|fullscreen|modal)\b')
 MOTIFS_ETAT = (r'(^|[-_])(is|has)-|(^|[-_])(ouverte?|fermee?|actif|active|visible|cachee?|masquee?|selected|choisie?|'
@@ -231,13 +230,12 @@ def largeurs(feuilles):
     return sorted(s for s in seuils if 360 <= s <= 1680)
 
 
-def classes_etat(racine):
-    classes = set()
-    for js in list(racine.glob('theme/editeurs-reunis/assets/js/*.js')) + list(racine.glob('plugin/*/assets/js/*.js')):
-        texte = js.read_text(encoding='utf-8')
-        for m in re.finditer(r'classList\.(?:add|remove|toggle|replace)\(([^)]*)\)', texte):
-            classes.update(re.findall(r'[\'"]([\w-]+)[\'"]', m.group(1)))
-    return sorted(classes)
+def classes_etat(revision):
+    """Les classes que le JavaScript pose ou retire, à cette révision : celui des fichiers, et celui écrit dans le PHP
+    (les choix gardés par le navigateur, comme ?logo=capitales)."""
+    sortie = subprocess.run(['git', 'grep', '-h', '-o', '-E', r'classList\.(add|remove|toggle|replace)\([^)]*\)', revision,
+                             '--', 'theme', 'plugin'], capture_output=True, text=True).stdout
+    return sorted({c for appel in sortie.splitlines() for c in re.findall(r'[\'"]([\w-]+)[\'"]', appel)})
 
 
 def injecter(page, feuilles):
@@ -260,8 +258,8 @@ def trouver_pages(page, site):
     sortes, file = set(), list(PAGES)
     for chemin in PAGES:
         p = urlparse(chemin).path.strip('/').split('/')
-        sortes.add((p[0], len(p)))
-    for depart in PAGES[:13]:
+        sortes.add((*p[:2], len(p)))
+    for depart in PAGES[:13] + ['/centre-culturel/podcasts/', '/centre-culturel/videos/', '/ymca-press/catalogue/']:
         try:
             page.goto(site + depart, wait_until='domcontentloaded', timeout=60000)
             liens = page.eval_on_selector_all('a[href]', 'as => as.map(a => a.href)')
@@ -272,7 +270,7 @@ def trouver_pages(page, site):
             if u.netloc != urlparse(site).netloc or u.query or '/wp-' in u.path or u.path.endswith(('.pdf', '.jpg')):
                 continue
             p = u.path.strip('/').split('/')
-            sorte = (p[0], len(p))
+            sorte = (*p[:2], len(p))
             if p[0] and sorte not in sortes and len(file) < len(PAGES) + EN_PLUS:
                 sortes.add(sorte)
                 file.append(u.path)
@@ -302,11 +300,10 @@ def main():
     from playwright.sync_api import sync_playwright
 
     os.makedirs(args.sortie, exist_ok=True)
-    racine = pathlib.Path(__file__).resolve().parents[1]
     feuilles = feuilles_revision(args.revision)
     noms = list(feuilles)
     tailles = largeurs(feuilles)
-    params = [noms, classes_etat(racine), ETATS, MOTIFS_ETAT, list(ATTRIBUTS_STABLES), list(F.VALEURS_FRAGILES)]
+    params = [noms, classes_etat(args.revision), ETATS, MOTIFS_ETAT, list(ATTRIBUTS_STABLES), list(F.VALEURS_FRAGILES)]
     total, selecteurs, mesures = {}, {}, []
     with sync_playwright() as p:
         nav = p.chromium.launch()
