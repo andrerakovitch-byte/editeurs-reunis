@@ -28,7 +28,6 @@
 .er-apercu .er-r-vue-cadre .er-r-couverture-vide { height: 160px; }
 .er-apercu .er-r-vue-texte { align-items: center; gap: 0; margin: 0; padding: 10px 30px 32px; }
 .er-apercu .er-r-vue .er-r-vue-titre {
-	-webkit-line-clamp: 3;
 	font-family: "EB Garamond", Garamond, "Times New Roman", serif;
 	-webkit-font-smoothing: auto;
 	-moz-osx-font-smoothing: auto;

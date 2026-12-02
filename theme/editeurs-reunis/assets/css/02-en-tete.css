@@ -14,7 +14,7 @@
 .er-onglet-ymca { --er-point: var(--wp--preset--color--point-ymca); }
 .er-onglet-centre { --er-point: var(--wp--preset--color--point-centre); }
 
-.er-barre { padding-block: 0.75rem; font-size: 0.8125rem; }
+.er-barre { font-size: 0.8125rem; }
 .er-barre-dedans { --er-ecart: 1.75rem; gap: var(--er-ecart); align-items: center; }
 .er-barre a { color: inherit; text-decoration: none; }
 
@@ -59,13 +59,9 @@
 .er-maison-librairie .er-onglet-librairie > .wp-block-navigation-item__content,
 .er-maison-ymca .er-onglet-ymca > .wp-block-navigation-item__content,
 .er-maison-centre .er-onglet-centre > .wp-block-navigation-item__content { color: var(--wp--preset--color--contrast); }
-.er-maison-librairie .er-onglet-librairie > .wp-block-navigation-item__content,
-.er-maison-ymca .er-onglet-ymca > .wp-block-navigation-item__content,
-.er-maison-centre .er-onglet-centre > .wp-block-navigation-item__content { font-weight: 600; }
 .er-maison-librairie .er-onglet-librairie > .wp-block-navigation-item__content .wp-block-navigation-item__label,
 .er-maison-ymca .er-onglet-ymca > .wp-block-navigation-item__content .wp-block-navigation-item__label,
 .er-maison-centre .er-onglet-centre > .wp-block-navigation-item__content .wp-block-navigation-item__label {
-	text-decoration: underline;
 	text-decoration-thickness: 2px;
 	text-underline-offset: 0.55em;
 }
@@ -330,7 +326,6 @@ html.er-panier-ouvert .wc-block-components-drawer__content { height: 100% !impor
 	.er-menu .er-menu-langues, .er-menu .er-menu-outils { display: none !important; }
 }
 
-
 /* Le menu de la maison, sur sa couleur : les pages d'YMCA-Press ou du centre culturel (la librairie a ses rayons, plus
    bas). Sur une ligne qu'on fait glisser de côté quand elle déborde. */
 .er-sous-menu { background: var(--er-maison); color: var(--wp--preset--color--base); }
@@ -373,9 +368,7 @@ html.er-panier-ouvert .wc-block-components-drawer__content { height: 100% !impor
 	.er-barre .er-logo a { letter-spacing: 0.72em; }
 }
 @media (max-width: 781px) {
-	.er-barre { padding-block: 0.8rem; }
-	.er-barre-dedans { --er-ecart: 0.8rem; }
-	.er-barre .er-logo a { font-size: 0.625rem; letter-spacing: 0.72em; }
+	.er-barre .er-logo a { font-size: 0.625rem; }
 	/* Au téléphone (B3, 25 nov. 2026), le nom et le menu seuls : la recherche et le panier en tête du menu, la langue
 	   et le compte au bas. */
 	.er-barre .er-loupe, .er-barre .er-panier { display: none !important; }
@@ -434,9 +427,6 @@ header.er-haut {
    son code, celle de la page cochée. */
 .er-choix-langue { position: relative; }
 .er-choix-langue-bouton {
-	display: flex;
-	align-items: center;
-	gap: 7px;
 	margin: 0;
 	padding: 6px 0;
 	border: 0;
@@ -456,27 +446,19 @@ header.er-haut {
 	top: calc(100% + 8px);
 	right: -12px;
 	z-index: 130;
-	min-width: 190px;
 	margin: 0;
-	padding: 6px 0;
 	list-style: none;
 	background: var(--wp--preset--color--base);
 	border: 1px solid var(--wp--preset--color--filet);
 }
-.er-choix-langue-liste[hidden] { display: none; }
 .er-choix-langue-lien {
 	display: flex;
 	justify-content: space-between;
 	align-items: center;
 	gap: 1rem;
-	padding: 10px 16px;
-	font-size: 0.8125rem;
-	font-weight: 500;
-	color: var(--wp--preset--color--contrast) !important;
 	text-decoration: none !important;
 }
 .er-choix-langue-lien:hover, .er-choix-langue-lien:focus-visible { background: var(--wp--preset--color--doux); }
-.er-choix-langue-lien[aria-current] { font-weight: 600; }
 .er-choix-langue-lien.est-absente .er-choix-langue-nom { color: var(--wp--preset--color--discret); }
 .er-choix-langue-code { display: flex; align-items: center; gap: 8px; font-size: 0.6875rem; letter-spacing: 0.08em; color: var(--wp--preset--color--discret); }
 .er-choix-langue-code svg { color: var(--wp--preset--color--contrast); }
@@ -545,10 +527,8 @@ header.er-haut {
 /* La barre du nom (B3, 25 nov. 2026) : blanche, 120 px (80 au téléphone), sans marge haute ni basse (la hauteur fait
    l'air). */
 .er-barre { padding-block: 0; }
-.er-barre-dedans { min-height: 120px; }
 @media (max-width: 781px) {
 	.er-barre { padding-block: 0; }
-	.er-barre-dedans { min-height: 80px; }
 }
 
 /* Les maisons : la maison ouverte (celle de la page, ou celle qu'on vient de cliquer) à l'encre, sans trait ; les autres

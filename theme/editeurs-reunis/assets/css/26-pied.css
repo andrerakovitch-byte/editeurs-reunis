@@ -216,5 +216,5 @@
 	.er-pd-texte { font-size: 1rem; }
 	.er-pd-bas { flex-direction: column; align-items: flex-start; }
 	.er-pd-fin { white-space: normal; text-align: left; }
-	.er-pd .er-logo a { font-size: 0.625rem; letter-spacing: 0.72em; }
+	.er-pd .er-logo a { font-size: 0.625rem; }
 }

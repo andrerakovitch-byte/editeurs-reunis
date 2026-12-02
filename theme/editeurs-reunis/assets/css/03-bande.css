@@ -15,15 +15,11 @@
 	z-index: 90; /* sous l'en-tête (100) et ses tiroirs */
 	box-sizing: border-box;
 	/* De bord à bord, quel que soit le contenant : la bande sort de la colonne du contenu. */
-	width: 100vw;
 	max-width: none !important;
 	margin-block: 0 !important;
-	margin-inline: calc(50% - 50vw) !important;
-	background: var(--er-teinte);
 	color: var(--wp--preset--color--contrast);
 	transition: box-shadow var(--er-transition);
 }
-.er-bande.est-accrochee { box-shadow: 0 1px 0 rgba(28, 28, 28, 0.12); }
 .er-bande-dedans {
 	display: flex;
 	align-items: center;
@@ -40,10 +36,7 @@
 	overflow: hidden;
 	opacity: 0;
 	white-space: nowrap;
-	font-size: 0.6875rem;
 	font-weight: 600;
-	letter-spacing: 0.18em;
-	text-transform: uppercase;
 	transition: max-width 300ms cubic-bezier(0.65, 0, 0.35, 1), opacity 300ms ease, margin 300ms cubic-bezier(0.65, 0, 0.35, 1), padding 300ms cubic-bezier(0.65, 0, 0.35, 1);
 }
 .er-bande.est-accrochee .er-bande-nom {
@@ -65,7 +58,6 @@
 	min-width: 0;
 	display: flex;
 	align-items: center;
-	gap: 0 28px;
 	height: 48px;
 	margin: 0;
 	padding: 0;
@@ -91,10 +83,7 @@
 	border: 0;
 	background: none;
 	font: inherit;
-	font-size: 0.875rem;
-	font-weight: 500;
 	line-height: 20px;
-	color: var(--wp--preset--color--encre-2);
 	text-decoration: none;
 	white-space: nowrap;
 	cursor: pointer;
@@ -120,8 +109,7 @@
 .er-bande-avant { font-size: 0.75rem; font-variant-numeric: tabular-nums; color: var(--wp--preset--color--encre-2); }
 .er-bande-chevron { flex: none; transition: transform var(--er-transition); }
 .er-bande-lien[aria-expanded="true"] .er-bande-chevron { transform: rotate(180deg); }
-.er-bande-sep { width: 1px; height: 16px; background: rgba(28, 28, 28, 0.2); }
-.er-bande-groupe { font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--wp--preset--color--encre-2); }
+.er-bande-sep { width: 1px; }
 /* L'action, à droite : une seule, facultative. */
 .er-bande-action {
 	flex: none;
@@ -154,12 +142,9 @@
 .er-bande-panneau a:hover, .er-bande-panneau a[aria-current] { color: var(--wp--preset--color--contrast); background: var(--er-teinte); }
 @media (max-width: 781px) {
 	.er-bande-dedans { height: 44px; padding-inline: var(--wp--style--root--padding-left, 1.25rem) 0; }
-	.er-bande-liste { height: 44px; gap: 0 22px; padding-inline-end: var(--wp--style--root--padding-right, 1.25rem); }
-	.er-bande-lien { height: 44px; font-size: 0.8125rem; }
+	.er-bande-liste { height: 44px; padding-inline-end: var(--wp--style--root--padding-right, 1.25rem); }
+	.er-bande-lien { height: 44px; }
 	.er-bande-nom, .er-bande-action { display: none; }
-}
-@media (max-width: 600px) {
-	.er-bande { top: var(--er-ligne, 48px); }
 }
 @media (prefers-reduced-motion: reduce) {
 	.er-bande, .er-bande-nom, .er-bande-lien::after, .er-bande-chevron { transition: none; }

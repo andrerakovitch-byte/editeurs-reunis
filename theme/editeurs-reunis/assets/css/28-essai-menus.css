@@ -153,7 +153,6 @@ html.er-em-plan-ouvert { overflow: hidden; }
 .er-em-plan {
 	position: fixed;
 	inset: 0;
-	z-index: 200;
 	overflow-y: auto;
 	background: var(--wp--preset--color--base);
 	color: var(--wp--preset--color--contrast);

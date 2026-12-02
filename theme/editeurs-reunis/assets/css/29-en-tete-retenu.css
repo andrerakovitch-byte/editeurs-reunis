@@ -422,7 +422,6 @@ html.er-em-plan-ouvert .er-mn-outils { border-inline-start-color: transparent; }
 	header.er-haut { position: relative; top: auto; }
 	header.er-haut.est-flottant .er-em-menu {
 		position: fixed;
-		top: 10px;
 		right: var(--er-menu-droite, var(--wp--style--root--padding-right, 20px));
 		z-index: 3;
 		border-radius: 50%;

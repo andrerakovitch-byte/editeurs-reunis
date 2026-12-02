@@ -172,7 +172,6 @@
 .er-pt-lien-livre .er-r-vue-cadre { height: 260px; }
 .er-pt-lien-livre .er-r-vue-cadre img { max-height: 76%; max-width: 62%; }
 
-
 /* La photo dans le texte : sa grandeur d'avant (de la quatrième à la neuvième colonne sur douze), sa légende dans la
    marge de droite ; le texte reprend dessous, dans la colonne étroite. */
 .er-pt-photo-marge { padding-top: 0; }
@@ -409,11 +408,9 @@
 	/* Le titre à gauche et la liste : le titre au-dessus, son lien à droite, comme les six cadres ; la liste sur une
 	   colonne. */
 	.er-pt.er-pt-livres-gauche,
-	.er-pt.er-pt-livres-liste { grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: none; column-gap: 24px; align-items: baseline; }
+	.er-pt.er-pt-livres-liste { grid-template-rows: none; column-gap: 24px; align-items: baseline; }
 	.er-pt.er-pt-livres-gauche > .er-pt-module-titre,
 	.er-pt.er-pt-livres-liste > .er-pt-module-titre { grid-column: 1; grid-row: 1; max-width: none; }
-	.er-pt.er-pt-livres-gauche > .er-pt-lien-fleche,
-	.er-pt.er-pt-livres-liste > .er-pt-lien-fleche { grid-column: 2; grid-row: 1; margin-top: 0 !important; }
 	.er-pt.er-pt-livres-gauche > .er-pt-livres-grille,
 	.er-pt.er-pt-livres-liste > .er-pt-livres-grille { grid-column: 1 / -1; grid-row: auto; margin-top: 32px !important; }
 	.er-pt-livres-gauche > .er-pt-livres-grille { grid-template-columns: repeat(2, minmax(0, 1fr)); }

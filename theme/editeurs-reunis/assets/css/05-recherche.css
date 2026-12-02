@@ -6,7 +6,7 @@
    quatre livres sur les deux autres, deux par colonne.
    -------------------------------------------------------------------------- */
 
-.er-point { display: inline-block; flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--wp--preset--color--noir); }
+.er-point { flex: none; background: var(--wp--preset--color--noir); }
 .er-point-librairie { background: var(--wp--preset--color--maison-librairie); }
 .er-point-ymca { background: var(--wp--preset--color--maison-ymca); }
 .er-point-centre { background: var(--wp--preset--color--maison-centre); }
@@ -328,7 +328,6 @@ html.er-rd-ouverte .er-recherche-champ { display: none; }
 }
 .er-rd-voir:hover { background: var(--wp--preset--color--encre-2); border-color: var(--wp--preset--color--encre-2); }
 .er-rd-voir:disabled { opacity: 0.4; cursor: default; }
-
 
 /* Au téléphone (AF1, retenu le 27 novembre 2026) : la recherche prend tout l'écran, blanche et opaque ; plus rien
    du site derrière, même quand le clavier de l'iPhone monte. Sa hauteur suit ce qu'on voit au-dessus du clavier
