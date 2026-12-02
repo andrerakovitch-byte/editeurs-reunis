@@ -2,6 +2,7 @@
 
     python3 outils/feuilles.py assembler <dossier> <sortie.css>
     python3 outils/feuilles.py elaguer <dossier> [--ecrire]
+    python3 outils/feuilles.py retirer <dossier> <battus.json> [--ecrire]
 
 assembler : les feuilles du dossier, dans l'ordre de leur nom (l'ordre où le site les charge), réunies en un seul fichier,
 sans les commentaires ni les lignes vides. C'est ce fichier que le site sert (functions.php) ; les feuilles numérotées
@@ -17,8 +18,13 @@ avec le commentaire collé au-dessus d'elle ; un @media vidé aussi. Sans --ecri
 Ne compte pas comme remplaçante : une déclaration de la même règle (souvent un repli voulu, « width: 100%; width:
 100cqi »), une valeur qu'un navigateur encore courant pourrait refuser (dvh, cqi, color-mix…, alors la première sert de
 repli), ni une règle dont un sélecteur pourrait être refusé (:has, préfixes) : un sélecteur refusé fait tomber la règle.
+
+retirer : les déclarations que la mesure sur la bêta a trouvées battues partout (outils/styles_battus.py, son
+battus.json), sur des feuilles restées telles qu'elle les a mesurées ; chacune est reconnue par sa place, sa propriété
+et sa valeur, sinon laissée.
 """
 import argparse
+import json
 import pathlib
 import re
 import sys
@@ -290,6 +296,29 @@ def lire(dossier):
     return {p.name: p.read_text(encoding='utf-8') for p in sorted(pathlib.Path(dossier).glob('*.css'))}
 
 
+def retirer(args, feuilles):
+    battus = json.loads(pathlib.Path(args.battus).read_text(encoding='utf-8'))['battus']
+    total, laisses = 0, 0
+    for nom, liste in sorted(battus.items()):
+        if nom not in feuilles:
+            laisses += len(liste)
+            continue
+        par_place = {d.debut: d for r in regles(analyser(feuilles[nom])) for d in r.declarations}
+        mortes = []
+        for b in liste:
+            d = par_place.get(b['debut'])
+            if d is not None and f'{d.propriete}: {d.valeur}' == b['declaration']:
+                mortes.append(d)
+            else:
+                laisses += 1
+        total += len(mortes)
+        print(f'{nom} : {len(mortes)}')
+        if args.ecrire and mortes:
+            (pathlib.Path(args.dossier) / nom).write_text(elaguer_texte(feuilles[nom], mortes), encoding='utf-8')
+    print(f'{total} déclarations battues' + (', retirées' if args.ecrire else '') + (f' ; {laisses} non retrouvées, laissées'
+                                                                                         if laisses else ''))
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     sous = ap.add_subparsers(dest='action', required=True)
@@ -299,8 +328,14 @@ def main():
     e = sous.add_parser('elaguer')
     e.add_argument('dossier')
     e.add_argument('--ecrire', action='store_true')
+    r = sous.add_parser('retirer')
+    r.add_argument('dossier')
+    r.add_argument('battus')
+    r.add_argument('--ecrire', action='store_true')
     args = ap.parse_args()
     feuilles = lire(args.dossier)
+    if args.action == 'retirer':
+        return retirer(args, feuilles)
     if args.action == 'assembler':
         css = ''.join(sans_commentaires(texte) for texte in feuilles.values())
         pathlib.Path(args.sortie).write_text(css, encoding='utf-8')
