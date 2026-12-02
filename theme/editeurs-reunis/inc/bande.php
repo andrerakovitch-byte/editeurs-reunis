@@ -14,7 +14,7 @@
  * - À droite, une action et une seule, facultative.
  * - Le nom de la page ne se glisse que s'il y a la place : les entrées passent avant.
  * - Au téléphone : 44 px, sans le nom de la page ni l'action ; la bande défile de côté et garde l'entrée courante en vue.
- * - Une page sans maison (un sujet) : la bande sur le fond doux, avec les trois points, accrochée seule en haut.
+ * - Une page sans maison (un sujet) : la bande sur le fond doux, accrochée seule en haut.
  *
  * @package editeurs-reunis
  */
@@ -87,10 +87,8 @@ function er_bande_page( $a ) {
 			$lis    .= '<li><a class="er-bande-lien" href="' . esc_url( $e['lien'] ) . '"' . $courant . '>' . $avant . '<span>' . esc_html( $e['texte'] ) . '</span></a></li>';
 		}
 	}
-	$points = 'aucune' === $maison
-		? '<span class="er-bande-point er-bande-point-librairie"></span><span class="er-bande-point er-bande-point-ymca"></span><span class="er-bande-point er-bande-point-centre"></span>'
-		: '<span class="er-bande-point"></span>';
-	$nom    = '' !== $a['nom'] ? '<span class="er-bande-nom" aria-hidden="true"><span class="er-bande-points">' . $points . '</span><span class="er-bande-nom-texte">' . esc_html( $a['nom'] ) . '</span></span>' : '';
+	// Le nom de la page seul, sans le point de couleur de la maison : cette DA n'a plus cours (André, 2 déc. 2026).
+	$nom    = '' !== $a['nom'] ? '<span class="er-bande-nom" aria-hidden="true"><span class="er-bande-nom-texte">' . esc_html( $a['nom'] ) . '</span></span>' : '';
 	$action = ! empty( $a['action']['lien'] ) ? '<a class="er-bande-action" href="' . esc_url( $a['action']['lien'] ) . '">' . esc_html( $a['action']['texte'] ) . '</a>' : '';
 	$libelle = '' !== $a['libelle'] ? $a['libelle'] : ( '' !== $a['nom'] ? $a['nom'] : __( 'Dans cette page', 'editeurs-reunis' ) );
 	return '<div class="er-bande-repere" aria-hidden="true"></div>'

@@ -47,12 +47,6 @@
 	border-inline-end: 1px solid rgba(28, 28, 28, 0.2);
 }
 .er-bande.est-accrochee.est-sans-nom .er-bande-nom { max-width: 0; opacity: 0; margin: 0; padding: 0; border: 0; }
-.er-bande-points { display: inline-flex; gap: 4px; }
-.er-bande-point { width: 8px; height: 8px; border-radius: 50%; background: var(--er-point); }
-.er-bande-aucune .er-bande-point { width: 7px; height: 7px; }
-.er-bande-point-librairie { background: var(--wp--preset--color--point-librairie); }
-.er-bande-point-ymca { background: var(--wp--preset--color--point-ymca); }
-.er-bande-point-centre { background: var(--wp--preset--color--point-centre); }
 .er-bande-liste {
 	flex: 1 1 auto;
 	min-width: 0;
