@@ -6,7 +6,7 @@
  * - Le fil tourne en boucle, sans fin de liste : une copie du dernier épisode avant le premier, une copie du premier
  *   après le dernier ; quand le défilement s'arrête sur une copie, le fil saute, sans qu'on le voie, sur l'épisode
  *   qu'elle copie.
- * - Les pictos de la vidéo : la lecture, le son (pour tous les épisodes), les épisodes voisins.
+ * - Les pictos de la vidéo : la lecture, le son (pour tous les épisodes) ; les flèches au bord : les épisodes voisins.
  * - Le texte suit la parole : la phrase qu'on entend à l'encre, à un tiers de la hauteur ; les personnes et les livres
  *   prennent leur couleur quand on les nomme. Une phrase cliquée y ramène la vidéo.
  * - « Partager » : le partage du téléphone, sinon le lien copié.
@@ -273,12 +273,6 @@
 				lire( v );
 			}
 		} );
-		d.querySelector( '.er-reels-avant' ).addEventListener( 'click', function () {
-			aller( i - 1, true );
-		} );
-		d.querySelector( '.er-reels-apres' ).addEventListener( 'click', function () {
-			aller( i + 1, true );
-		} );
 		// « Partager » : le bouton à gauche, ou le picto sous les flèches (au téléphone).
 		d.querySelectorAll( '.er-reels-partager, .er-reels-partager-picto' ).forEach( function ( bouton ) {
 			bouton.addEventListener( 'click', function () {
@@ -310,6 +304,20 @@
 			} );
 		} );
 	} );
+
+	// Les flèches, au bord de la page : l'épisode voisin de celui en vue (le fil tourne en boucle).
+	var avant = scene.querySelector( '.er-reels-nav .er-reels-avant' );
+	var apres = scene.querySelector( '.er-reels-nav .er-reels-apres' );
+	if ( avant ) {
+		avant.addEventListener( 'click', function () {
+			aller( courant - 1, true );
+		} );
+	}
+	if ( apres ) {
+		apres.addEventListener( 'click', function () {
+			aller( courant + 1, true );
+		} );
+	}
 
 	// Une phrase cliquée : la vidéo y revient.
 	textes.forEach( function ( bloc, i ) {

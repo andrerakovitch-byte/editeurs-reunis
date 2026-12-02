@@ -1,13 +1,14 @@
 <?php
 /**
- * La page d'un Reel (2 déc. 2026, planche « U6 · Les Reels en fil, en clair » du canevas « Les vidéos sur le site —
- * propositions », avec les retouches d'André) : l'humeur de TikTok, en grand écran, sur le papier de la page type.
+ * La page d'un Reel (2 déc. 2026, planche « U9 · En noir, les flèches au bord » du canevas « Les vidéos sur le site —
+ * propositions », avec les retouches d'André) : l'humeur de TikTok, en grand écran, dans le noir de la salle.
  *
  * Sous l'en-tête habituel et le sous-menu du centre, les épisodes de la série en fil : chacun prend la hauteur de
  * l'écran, on fait défiler pour passer au suivant, et le défilement s'arrête sur chaque épisode. Le fil tourne en
  * boucle (André, 2 déc. 2026) : après le dernier épisode revient le premier, avant le premier le dernier. À gauche, calés en bas,
  * la série et l'épisode, le titre en Garamond, le chapô en deux tons et « Partager » ; au milieu, la vidéo, avec ses
- * pictos (la lecture, le son, les épisodes voisins) ; à droite, le texte de la vidéo, qui suit la parole : la phrase
+ * pictos (la lecture, le son) ; au bord droit de la page, les flèches des épisodes voisins, centrées dans la hauteur ;
+ * à droite, le texte de la vidéo, qui suit la parole : la phrase
  * qu'on entend à l'encre, à hauteur de lecture ; les personnes et les livres nommés, en encarts bleu pervenche clair,
  * après le paragraphe qui les nomme, pâlis jusqu'au moment où on les nomme. Ni durée, ni langue, ni pastille ronde.
  * Au téléphone, la vidéo prend l'écran, le titre et le chapô par-dessus ; le texte s'efface (les sous-titres sont dans
@@ -321,11 +322,7 @@ function er_reels_page( $id ) {
 			. '<video class="er-reels-lecteur"' . ( $ici ? ' src="' . esc_url( $video ) . '" preload="metadata"' : ' data-src="' . esc_url( $video ) . '" preload="none"' )
 			. ( $affi ? ' poster="' . esc_url( $affi ) . '"' : '' ) . ' muted loop playsinline></video>'
 			. '<span class="er-reels-voile er-reels-voile-haut" aria-hidden="true"></span><span class="er-reels-voile er-reels-voile-bas" aria-hidden="true"></span>'
-			. '<span class="er-reels-fleches">'
-			. '<button type="button" class="er-reels-picto-bouton er-reels-avant" aria-label="' . esc_attr__( 'Épisode précédent', 'editeurs-reunis' ) . '"' . ( 1 === $total ? ' disabled' : '' ) . '>' . er_reels_picto( 'haut', 26 ) . '</button>'
-			. '<button type="button" class="er-reels-picto-bouton er-reels-apres" aria-label="' . esc_attr__( 'Épisode suivant', 'editeurs-reunis' ) . '"' . ( 1 === $total ? ' disabled' : '' ) . '>' . er_reels_picto( 'bas', 26 ) . '</button>'
-			. '<button type="button" class="er-reels-picto-bouton er-reels-partager-picto" aria-label="' . esc_attr__( 'Partager', 'editeurs-reunis' ) . '">' . er_reels_picto( 'partager', 24 ) . '</button>'
-			. '</span>'
+			. '<span class="er-reels-coin"><button type="button" class="er-reels-picto-bouton er-reels-partager-picto" aria-label="' . esc_attr__( 'Partager', 'editeurs-reunis' ) . '">' . er_reels_picto( 'partager', 24 ) . '</button></span>'
 			. '<button type="button" class="er-reels-picto-bouton er-reels-lecture" aria-label="' . esc_attr__( 'Mettre en pause', 'editeurs-reunis' ) . '" data-pause="' . esc_attr__( 'Mettre en pause', 'editeurs-reunis' ) . '" data-lire="' . esc_attr__( 'Lire la vidéo', 'editeurs-reunis' ) . '">' . er_reels_picto( 'pause' ) . er_reels_picto( 'lire' ) . '</button>'
 			. '<button type="button" class="er-reels-picto-bouton er-reels-son" aria-label="' . esc_attr__( 'Mettre le son', 'editeurs-reunis' ) . '" data-mettre="' . esc_attr__( 'Mettre le son', 'editeurs-reunis' ) . '" data-couper="' . esc_attr__( 'Couper le son', 'editeurs-reunis' ) . '">' . er_reels_picto( 'muet' ) . er_reels_picto( 'son' ) . '</button>'
 			. '<span class="er-reels-progres" aria-hidden="true"></span>'
@@ -357,6 +354,10 @@ function er_reels_page( $id ) {
 	return $bande
 		. '<section class="er-reels alignfull" data-courant="' . (int) $courant . '" data-copie="' . esc_attr__( 'Lien copié', 'editeurs-reunis' ) . '" aria-label="' . esc_attr( '' !== $serie ? $serie : __( 'Les Reels', 'editeurs-reunis' ) ) . '">'
 		. '<div class="er-reels-fil" tabindex="-1">' . $diapos . '</div>'
+		. '<div class="er-reels-nav">'
+		. '<button type="button" class="er-reels-picto-bouton er-reels-avant" aria-label="' . esc_attr__( 'Épisode précédent', 'editeurs-reunis' ) . '"' . ( 1 === $total ? ' disabled' : '' ) . '>' . er_reels_picto( 'haut', 32 ) . '</button>'
+		. '<button type="button" class="er-reels-picto-bouton er-reels-apres" aria-label="' . esc_attr__( 'Épisode suivant', 'editeurs-reunis' ) . '"' . ( 1 === $total ? ' disabled' : '' ) . '>' . er_reels_picto( 'bas', 32 ) . '</button>'
+		. '</div>'
 		. '<aside class="er-reels-textes" aria-label="' . esc_attr__( 'Le texte de la vidéo', 'editeurs-reunis' ) . '">' . $textes . '</aside>'
 		. '</section>';
 }

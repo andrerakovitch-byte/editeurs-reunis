@@ -1,8 +1,9 @@
 /* --------------------------------------------------------------------------
-   La page d'un Reel (2 déc. 2026, planche « U6 · Les Reels en fil, en clair » ; inc/reels.php, assets/js/reels.js).
-   Sous le sous-menu du centre, le fil des épisodes sur le fond doux, de la hauteur de l'écran : à gauche le titre, le
-   chapô et « Partager », calés en bas ; la vidéo au milieu et ses pictos ; à droite le texte, qui suit la parole, et
-   les personnes et les livres en encarts bleu pervenche clair. Au téléphone, la vidéo prend l'écran.
+   La page d'un Reel (2 déc. 2026, planche « U9 · En noir, les flèches au bord » ; inc/reels.php, assets/js/reels.js).
+   Sous le sous-menu du centre, le fil des épisodes dans le noir de la salle, de la hauteur de l'écran : à gauche le
+   titre, le chapô et « Partager », calés en bas ; la vidéo au milieu et ses pictos ; à droite le texte, qui suit la
+   parole, et les personnes et les livres en encarts bleu pervenche ; au bord, les flèches des épisodes. Au téléphone,
+   la vidéo prend l'écran.
    -------------------------------------------------------------------------- */
 
 .er-reels-page { margin: 0 !important; }
@@ -19,8 +20,8 @@
 	margin: 0 !important;
 	max-width: none !important;
 	overflow: hidden;
-	background: var(--wp--preset--color--doux);
-	color: var(--wp--preset--color--contrast);
+	background: var(--wp--preset--color--contrast);
+	color: var(--wp--preset--color--base);
 }
 
 /* Le fil : un épisode par écran, le défilement s'arrête sur chacun. */
@@ -47,7 +48,7 @@
 
 /* À gauche : la série et l'épisode, le titre, le chapô en deux tons, « Partager ». */
 .er-reels-infos { grid-column: 1; padding-bottom: 4px; }
-.er-reels-numero { margin: 0 0 16px; font-size: 0.8125rem; line-height: 1.35; color: var(--wp--preset--color--discret); }
+.er-reels-numero { margin: 0 0 16px; font-size: 0.8125rem; line-height: 1.35; color: rgba(254, 252, 248, 0.68); }
 .er-reels .er-reels-titre {
 	margin: 0;
 	font-family: var(--er-reels-gar);
@@ -66,7 +67,7 @@
 	letter-spacing: -0.012em;
 	font-feature-settings: "liga", "onum";
 }
-.er-reels-chapo-suite { color: #8C8C87; }
+.er-reels-chapo-suite { color: rgba(254, 252, 248, 0.5); }
 .er-reels-partager {
 	display: inline-flex;
 	align-items: center;
@@ -74,17 +75,17 @@
 	height: 44px;
 	margin-top: 32px;
 	padding: 0 18px;
-	border: 1px solid var(--wp--preset--color--contrast);
+	border: 1px solid var(--wp--preset--color--base);
 	border-radius: 0;
 	background: transparent;
-	color: var(--wp--preset--color--contrast);
+	color: var(--wp--preset--color--base);
 	font: inherit;
 	font-size: 0.875rem;
 	font-weight: 500;
 	cursor: pointer;
 }
 .er-reels-partager:hover .er-reels-partager-mot { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
-.er-reels-partager:focus-visible { outline: 2px solid var(--wp--preset--color--contrast); outline-offset: 3px; }
+.er-reels-partager:focus-visible { outline: 2px solid var(--wp--preset--color--base); outline-offset: 3px; }
 
 /* Au milieu : la vidéo, ses voiles en haut et en bas, ses pictos au trait. */
 .er-reels-video {
@@ -115,8 +116,11 @@
 .er-reels-picto-bouton:disabled { opacity: 0.35; cursor: default; }
 .er-reels-picto-bouton:focus-visible { outline: 2px solid var(--wp--preset--color--base); outline-offset: -4px; }
 .er-reels-picto { display: block; }
-.er-reels-fleches { position: absolute; top: 10px; right: 8px; display: flex; flex-direction: column; gap: 2px; }
+.er-reels-coin { position: absolute; top: 10px; right: 8px; }
 .er-reels-partager-picto { display: none; } /* « Partager » en picto, au téléphone seulement. */
+/* Les flèches des épisodes, au bord droit de la page, centrées dans la hauteur ; au trait, sans pastille. */
+.er-reels-nav { position: absolute; top: 50%; right: 20px; z-index: 2; display: flex; flex-direction: column; gap: 12px; transform: translateY(-50%); }
+.er-reels-nav .er-reels-picto-bouton { width: 48px; height: 48px; filter: none; }
 .er-reels-lecture { position: absolute; left: 10px; bottom: 12px; }
 .er-reels-son { position: absolute; right: 10px; bottom: 12px; }
 /* Le picto dit ce que fait le bouton : la pause quand la vidéo joue, la lecture quand elle attend ; le son coupé, mis. */
@@ -159,11 +163,11 @@
 }
 /* La phrase qu'on entend à l'encre, les autres en gris ; une phrase cliquée y ramène la vidéo. */
 .er-reels-vers {
-	color: #8C8C87;
+	color: rgba(254, 252, 248, 0.42);
 	cursor: pointer;
 	transition: color 350ms ease;
 }
-.er-reels-vers.est-en-cours { color: var(--wp--preset--color--contrast); }
+.er-reels-vers.est-en-cours { color: var(--wp--preset--color--base); }
 .er-reels-vers:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.14em; }
 
 /* Les personnes et les livres : des encarts bleu pervenche clair, après le paragraphe qui les nomme, pâlis jusqu'à ce
@@ -176,24 +180,24 @@
 	gap: 16px;
 	margin-top: 6px;
 	padding: 12px 14px;
-	background: var(--wp--preset--color--accent-pale);
-	color: var(--wp--preset--color--contrast);
+	background: rgba(157, 181, 245, 0.2); /* le bleu pervenche (accent), en voile sur le noir */
+	color: var(--wp--preset--color--base);
 	text-decoration: none;
 	opacity: 0.35;
 	transition: opacity 500ms ease;
 }
 .er-reels-note.est-venue { opacity: 1; }
 .er-reels-note-livre { display: grid; grid-template-columns: 52px minmax(0, 1fr) auto; column-gap: 16px; align-items: center; padding-block: 10px; }
-.er-reels-note-cadre { display: flex; align-items: center; justify-content: center; width: 52px; height: 68px; background: var(--wp--preset--color--base); }
+.er-reels-note-cadre { display: flex; align-items: center; justify-content: center; width: 52px; height: 68px; background: rgba(254, 252, 248, 0.1); }
 .er-reels-note-cadre img { display: block; width: auto; height: auto; max-width: 74%; max-height: 80%; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12), 0 8px 18px rgba(0, 0, 0, 0.2); }
 .er-reels-note-vide { display: block; height: 80%; aspect-ratio: 2 / 3; background: var(--wp--preset--color--papier); }
 .er-reels-note-texte { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
-.er-reels-note-sous { font-size: 0.8125rem; line-height: 1.38; color: var(--wp--preset--color--encre-2); }
+.er-reels-note-sous { font-size: 0.8125rem; line-height: 1.38; color: rgba(254, 252, 248, 0.72); }
 .er-reels-note-titre { font-size: 0.9375rem; font-weight: 500; line-height: 1.35; }
 .er-reels-note-fleche { flex: none; font-size: 0.9375rem; line-height: 1.35; transition: transform 200ms ease; }
 a.er-reels-note:hover .er-reels-note-titre { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
 a.er-reels-note:hover .er-reels-note-fleche { transform: translateX(4px); }
-a.er-reels-note:focus-visible { outline: 2px solid var(--wp--preset--color--contrast); outline-offset: 2px; }
+a.er-reels-note:focus-visible { outline: 2px solid var(--wp--preset--color--base); outline-offset: 2px; }
 
 @media (prefers-reduced-motion: reduce) {
 	.er-reels-vers, .er-reels-note, .er-reels-progres, .er-reels-note-fleche { transition: none; }
@@ -214,4 +218,6 @@ a.er-reels-note:focus-visible { outline: 2px solid var(--wp--preset--color--cont
 	.er-reels-infos .er-reels-partager,
 	.er-reels-textes { display: none; }
 	.er-reels-partager-picto { display: flex; }
+	.er-reels-nav { right: 8px; }
+	.er-reels-nav .er-reels-picto-bouton { filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.45)); }
 }
