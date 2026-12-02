@@ -46,9 +46,9 @@ echo er_r_section( // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEsca
 );
 
 echo er_r_section( // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- écrit dans le thème.
-	'Nos partenaires',
+	'Notre partenaire',
 	array(
-		'L’ACER-MJO, à Paris (15<sup>e</sup>), et la Fondation Michalski, à Montricher (Suisse).',
+		'La Fondation Michalski, à Montricher (Suisse).',
 	)
 );
 

@@ -86,7 +86,7 @@
 					<!-- /wp:paragraph -->
 
 					<!-- wp:paragraph {"fontSize":"x-small","className":"er-pied-discret"} -->
-					<p class="has-x-small-font-size er-pied-discret"><?php echo wp_kses_post( __( 'Avec nos partenaires <strong>ACER-MJO</strong>, 91, rue Olivier-de-Serres, Paris&nbsp;15<sup>e</sup>, et la <strong>Fondation Michalski</strong>, Montricher (Suisse).', 'editeurs-reunis' ) ); ?></p>
+					<p class="has-x-small-font-size er-pied-discret"><?php echo wp_kses_post( __( 'Avec notre partenaire la <strong>Fondation Michalski</strong>, Montricher (Suisse).', 'editeurs-reunis' ) ); ?></p>
 					<!-- /wp:paragraph -->
 				</div>
 				<!-- /wp:column -->

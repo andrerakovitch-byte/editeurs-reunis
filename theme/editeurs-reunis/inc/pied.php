@@ -157,7 +157,7 @@ function er_pied_html() {
 		. '<p class="er-logo"><a href="' . er_lien() . '" rel="home">' . er_logo_contenu() . '</a></p>'
 		. '<p class="er-pd-petit">' . esc_html__( 'Notre équipe est uniquement composée de bénévoles.', 'editeurs-reunis' ) . '<br>'
 		. '<a class="er-pd-souligne" href="' . er_lien( 'ymca-press/amis-ymca-press/' ) . '">' . esc_html__( 'Rejoindre l’Association des Amis d’YMCA-Press', 'editeurs-reunis' ) . '</a><br>'
-		. wp_kses_post( __( 'Avec nos partenaires l’ACER-MJO, Paris 15<sup>e</sup>, et la Fondation Michalski, Montricher (Suisse).', 'editeurs-reunis' ) ) . '</p>'
+		. wp_kses_post( __( 'Avec notre partenaire la Fondation Michalski, Montricher (Suisse).', 'editeurs-reunis' ) ) . '</p>'
 		. '<p class="er-pd-petit er-pd-fin">' . ( $langues ? '<span class="er-pd-langues">' . implode( ' · ', $langues ) . '</span><br>' : '' ) . '© ' . esc_html( gmdate( 'Y' ) ) . ' Les Éditeurs réunis</p>'
 		. '</div>'
 		. '</div>';

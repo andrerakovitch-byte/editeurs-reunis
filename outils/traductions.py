@@ -440,9 +440,11 @@ T = {
     (None, 'Au cœur du quartier latin, un vaste choix de livres neufs et d’occasion en russe et en français : la littérature russe classique et moderne, l’histoire et la civilisation russes, la pensée philosophique et la théologie orthodoxe, des manuels, des dictionnaires et des guides pour vos voyages.'):
         ('In the heart of the Latin Quarter, a wide choice of new and second-hand books in Russian and in French: classic and modern Russian literature, Russian history and civilisation, philosophy and Orthodox theology, textbooks, dictionaries and travel guides.',
          'В самом сердце Латинского квартала — большой выбор новых и букинистических книг на русском и французском языках: классическая и современная русская литература, история и культура России, философия и православное богословие, учебники, словари и путеводители.'),
-    (None, 'Avec nos partenaires <strong>ACER-MJO</strong>, 91, rue Olivier-de-Serres, Paris&nbsp;15<sup>e</sup>, et la <strong>Fondation Michalski</strong>, Montricher (Suisse).'):
-        ('With our partners <strong>ACER-MJO</strong>, 91 rue Olivier-de-Serres, Paris&nbsp;15<sup>e</sup>, and the <strong>Fondation Michalski</strong>, Montricher (Switzerland).',
-         'Наши партнёры — <strong>ACER-MJO</strong> (91, rue Olivier-de-Serres, Paris&nbsp;15<sup>e</sup>) и <strong>Fondation Michalski</strong> (Montricher, Швейцария).'),
+    (None, 'Avec notre partenaire la <strong>Fondation Michalski</strong>, Montricher (Suisse).'):
+        ('With our partner the <strong>Fondation Michalski</strong>, Montricher (Switzerland).',
+         'Наш партнёр — <strong>Fondation Michalski</strong> (Montricher, Швейцария).'),
+    (None, 'Avec notre partenaire la Fondation Michalski, Montricher (Suisse).'):
+        ('With our partner the Fondation Michalski, Montricher (Switzerland).', 'Наш партнёр — Fondation Michalski (Montricher, Швейцария).'),
 
     # L'extension de la librairie
     (None, 'Langue du site'): ('Site language', 'Язык сайта'),
