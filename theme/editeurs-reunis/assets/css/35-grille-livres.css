@@ -90,6 +90,36 @@
 	.er-rayonnage:has(> .er-rangee) > .er-facettes .er-facettes__effacer { margin-bottom: 10px; }
 	.er-rayonnage:has(> .er-rangee) > .er-facettes .er-facettes__panneau > .er-facette:first-of-type { border-top: var(--er-filet); }
 
+	/* La rangée dans la colonne des filtres (André, 2 déc. 2026 : « remets les filtres, les livres dans le rayon,
+	   trier etc. dans la colonne des filtres stp, sous le sous-menu ») : filtres affichés, elle passe en tête de la
+	   colonne, sous le sous-menu du rayon, une ligne chacun entre deux filets, comme les filtres dessous ; les livres
+	   montent à côté, dès le haut. Filtres masqués, elle reprend toute la largeur, au-dessus des livres. */
+	html:not(.er-filtres-masques) .er-rayonnage:has(> .er-rangee) { grid-template-rows: auto 1fr; }
+	html:not(.er-filtres-masques) .er-rayonnage > .er-rangee {
+		grid-column: 1;
+		grid-row: 1;
+		flex-direction: column;
+		align-items: stretch;
+		gap: 0;
+		min-width: 0;
+		min-height: 0;
+		margin: 0;
+		padding-right: 40px;
+		border-block: 0;
+	}
+	html:not(.er-filtres-masques) .er-rayonnage > .er-rangee > :not(.er-rangee__sep) {
+		display: flex;
+		align-items: baseline;
+		flex: none;
+		margin: 0;
+		padding: 16px 0;
+		border-top: 1px solid var(--wp--preset--color--filet);
+	}
+	html:not(.er-filtres-masques) .er-rayonnage > .er-rangee > .er-rangee__bascule { align-items: center; }
+	html:not(.er-filtres-masques) .er-rayonnage > .er-rangee .er-rangee__sep { display: none; }
+	html:not(.er-filtres-masques) .er-rayonnage:has(> .er-rangee) > .er-facettes { grid-column: 1; grid-row: 2; }
+	html:not(.er-filtres-masques) .er-rayonnage:has(> .er-rangee) > .er-rayonnage__livres { grid-row: 1 / span 2; }
+
 	/* Les filtres masqués. */
 	html.er-filtres-masques .er-rangee__masquer { display: none; }
 	html.er-filtres-masques .er-rangee__afficher { display: inline; }
