@@ -19,7 +19,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * La version des textes : on l'augmente pour récrire les pages qui n'ont pas été retouchées.
  */
-const ER_PAGES_REDIGEES_VERSION = 6;
+const ER_PAGES_REDIGEES_VERSION = 7;
 
 /**
  * Les pages rédigées : leur chemin, le pattern qui les écrit, leur gabarit.
@@ -93,7 +93,8 @@ function er_r_illustrer( $pattern, $html ) {
 }
 
 /**
- * Le contenu d'une page est-il encore une ébauche ?
+ * Le contenu d'une page est-il encore une ébauche ? Une page d'exemple (la maquette du canevas posée par semer.php,
+ * sous son bandeau « Page d'exemple ») en est une aussi : la page Nos vidéos l'était encore (2 déc. 2026).
  *
  * @param string $contenu Le contenu de la page.
  */
@@ -101,6 +102,7 @@ function er_page_est_ebauche( $contenu ) {
 	$contenu = (string) $contenu;
 	return false !== strpos( $contenu, 'Cette page est une ébauche' )
 		|| false !== strpos( $contenu, 'Suggested text:' )
+		|| false !== strpos( $contenu, 'class="er-exemple-note"' )
 		|| '' === trim( wp_strip_all_tags( strip_shortcodes( $contenu ) ) );
 }
 
