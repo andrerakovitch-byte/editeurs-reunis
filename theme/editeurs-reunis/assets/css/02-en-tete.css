@@ -446,6 +446,9 @@ header.er-haut {
 /* Au téléphone, des textes plus courts : la date d'abord pour l'événement, l'adresse seule. */
 .er-info-court { display: none; }
 .er-info-adresse { margin-inline-start: auto; }
+/* Sans le relais (sans script, ou s'il ne s'est pas mis en route), une seule information, les heures d'ouverture :
+   plus jamais toutes à la suite, coupées au bout de la barre (André, 2 déc. 2026). */
+.er-infos:not(.est-relais) .er-info-plus { display: none; }
 @media (max-width: 1100px) {
 	.er-info-adresse { display: none !important; }
 }

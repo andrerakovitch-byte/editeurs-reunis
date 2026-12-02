@@ -495,6 +495,20 @@
 			calme.addEventListener( 'change', relaisRegler );
 			window.matchMedia( '(max-width: 781px)' ).addEventListener( 'change', relaisRegler );
 		}
+		// Le relais se remet en marche de lui-même : à chaque changement de taille de la fenêtre, et au retour sur une
+		// page gardée par le navigateur (André, 2 déc. 2026 : « ça arrive souvent que les trucs apparaissent tous sans
+		// défiler »). relaisRegler ne fait rien quand le relais tourne déjà.
+		var relaisRetaille = false;
+		window.addEventListener( 'resize', function () {
+			if ( ! relaisRetaille ) {
+				relaisRetaille = true;
+				window.requestAnimationFrame( function () {
+					relaisRetaille = false;
+					relaisRegler();
+				} );
+			}
+		} );
+		window.addEventListener( 'pageshow', relaisRegler );
 	}
 
 	/* Les interrupteurs : la loupe, le panier et le menu (≡) referment ce qu'ils ont ouvert, à la même place (24 nov.).
