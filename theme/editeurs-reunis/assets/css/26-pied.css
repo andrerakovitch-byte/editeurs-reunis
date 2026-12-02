@@ -44,12 +44,15 @@
 .er-pd-phrase label { cursor: text; }
 .er-pd-br { display: none; }
 /* Le champ et le bouton sur leur ligne : la barre va plus loin que la phrase au-dessus, de 1,25 em, quelle que soit la
-   langue (une adresse peut être longue ; André, 1er déc. 2026, 23 h), le bouton juste après. La phrase est une grille
-   d'une colonne, large comme la phrase sur une ligne ; la ligne du champ la déborde, sans dépasser le pied. */
-.er-pd-saisie { display: flex; align-items: center; gap: 0.15em; width: 100%; }
+   langue (une adresse peut être longue ; André, 1er déc. 2026, 23 h), le bouton juste après. La phrase est un bloc
+   large comme la phrase sur une ligne (fit-content) ; la ligne du champ la déborde, sans dépasser le pied, et suit la
+   phrase à une ligne d'écart, comme la deuxième ligne d'un même paragraphe. Plus de grille : avec elle, un navigateur
+   ouvrait un grand blanc entre les deux lignes (André, 2 déc. 2026, 13 h 19). */
+.er-pd-saisie { display: flex; align-items: center; gap: 0.15em; width: 100%; margin: 0; }
 @media (min-width: 782px) {
 	.er-pd-form { container-type: inline-size; }
-	.er-pd-phrase { display: grid; grid-template-columns: fit-content(100%); }
+	.er-pd-phrase { display: block; width: -webkit-fit-content; width: fit-content; max-width: 100%; }
+	.er-pd-phrase label { display: block; }
 	.er-pd-saisie { width: min(calc(100% + 1.4em + 99px), 100cqi); }
 }
 .er-pd-champ {
