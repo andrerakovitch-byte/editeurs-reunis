@@ -18,7 +18,11 @@
  * le pousse (22-index.css). Un seul mot, sans compte ni flèches, et plus de mois : les dates s'écrivent en entier
  * (« Lundi 30 novembre à 19 h », « 16 novembre »), André, 2 déc.
  *
- * Au-dessus de chaque titre, seulement la date, ou « Nouveauté », « Parution », « Podcast » (25 nov. : « enlève
+ * Dans « Nouveautés », pas de « Nouveauté » répété : au-dessus du titre, ce qu'est le livre, en une ligne, son rayon,
+ * sa langue, son année, son éditeur, ses pages ; l'auteur en capitales, comme dans la librairie ; et la colonne de
+ * droite ne garde que l'image et le bouton, sans rien redire (D7, 2 déc. 2026 : « ok D7 stp »).
+ *
+ * Au-dessus des autres titres, seulement la date, ou « Podcast » (25 nov. : « enlève
  * rencontre, remplace arrivage par nouveauté ») ; le genre se comprend au bouton (« Réserver ma place », « Lire »…).
  *
  * @package editeurs-reunis
@@ -98,47 +102,103 @@ function er_index_ligne( $ligne ) {
 }
 
 /**
- * Un livre de la librairie : son éditeur et sa langue, « Voir le livre » (ni prix ni panier sur l'accueil, 28 nov. 2026 :
- * plus sérieux, moins commerce).
+ * Ce qu'est un livre, en un mot : le plus précis de ses rayons, un rayon de genre ou de thème plutôt qu'une époque
+ * (« Roman » plutôt que « Les contemporains » : les groupes de sous-rayons du menu, la méta « er_groupe »), au
+ * singulier quand le rayon est un pluriel de genre (« Romans », « Essais »).
+ *
+ * @param int $id Le livre.
+ */
+function er_index_rayon( $id ) {
+	$termes = get_the_terms( $id, 'product_cat' );
+	if ( ! $termes || is_wp_error( $termes ) ) {
+		return '';
+	}
+	$non_classe = (int) get_option( 'default_product_cat' );
+	$temps      = array( 'Par époque', 'Par période', 'Par âge' );
+	$meilleur   = null;
+	$score      = null;
+	foreach ( $termes as $t ) {
+		if ( (int) $t->term_id === $non_classe ) {
+			continue;
+		}
+		$groupe = (string) get_term_meta( $t->term_id, 'er_groupe', true );
+		$rang   = 'Par genre' === $groupe ? 0 : ( in_array( $groupe, $temps, true ) ? 2 : 1 );
+		$s      = array( $rang, -count( get_ancestors( $t->term_id, 'product_cat', 'taxonomy' ) ) );
+		if ( null === $score || $s < $score ) {
+			$meilleur = $t;
+			$score    = $s;
+		}
+	}
+	if ( ! $meilleur ) {
+		return '';
+	}
+	$singuliers = array(
+		'romans'           => _x( 'Roman', 'un livre, dans l’index de l’accueil', 'editeurs-reunis' ),
+		'romans-jeunesse'  => _x( 'Roman', 'un livre, dans l’index de l’accueil', 'editeurs-reunis' ),
+		'essais'           => _x( 'Essai', 'un livre, dans l’index de l’accueil', 'editeurs-reunis' ),
+		'biographies'      => _x( 'Biographie', 'un livre, dans l’index de l’accueil', 'editeurs-reunis' ),
+		'recit-de-voyage'  => _x( 'Récit de voyage', 'un livre, dans l’index de l’accueil', 'editeurs-reunis' ),
+		'albums'           => _x( 'Album', 'un livre, dans l’index de l’accueil', 'editeurs-reunis' ),
+		'dictionnaires'    => _x( 'Dictionnaire', 'un livre, dans l’index de l’accueil', 'editeurs-reunis' ),
+		'guides-de-voyage' => _x( 'Guide de voyage', 'un livre, dans l’index de l’accueil', 'editeurs-reunis' ),
+		'livres-audio'     => _x( 'Livre audio', 'un livre, dans l’index de l’accueil', 'editeurs-reunis' ),
+	);
+	return isset( $singuliers[ $meilleur->slug ] ) ? $singuliers[ $meilleur->slug ] : html_entity_decode( $meilleur->name, ENT_QUOTES, 'UTF-8' );
+}
+
+/**
+ * Un livre des nouveautés (D7, 2 déc. 2026 : « ok D7 stp ») : au-dessus du titre, ce qu'en dit sa fiche, en une ligne,
+ * son rayon, sa langue, « en poche », son année, son éditeur, ses pages (« Poésie · bilingue russe-français · 1999 ·
+ * Éditions Circé · 353 pages ») ; l'auteur en capitales, comme dans la librairie ; à droite, l'image seule et « Voir
+ * le livre » : rien n'y redit la gauche (ni prix ni panier sur l'accueil, 28 nov. 2026 : plus sérieux, moins commerce).
  *
  * @param WC_Product $produit Le livre.
- * @param string     $quand   « Nouveauté » ou « Parution ».
  */
-function er_index_livre( $produit, $quand ) {
+function er_index_livre( $produit ) {
 	$id      = $produit->get_id();
 	$ed      = function_exists( 'er_editeur_du_livre' ) ? er_editeur_du_livre( $id ) : array( 'termes' => array(), 'texte' => (string) $produit->get_meta( 'er_editeur' ) );
 	$editeur = $ed['termes'] ? $ed['termes'][0]->name : trim( wp_strip_all_tags( $ed['texte'] ) );
+	$editeur = html_entity_decode( $editeur, ENT_QUOTES, 'UTF-8' );
 	$ymca    = (bool) preg_match( '/ymca|имка/iu', $editeur );
 	$fr      = 'fr' === substr( determine_locale(), 0, 2 );
 	$langues = wp_get_post_terms( $id, 'langue', array( 'fields' => 'names' ) );
 	$langue  = '';
 	if ( $langues && ! is_wp_error( $langues ) ) {
-		$langue = mb_strtolower( $langues[0], 'UTF-8' );
+		$langue = mb_strtolower( html_entity_decode( $langues[0], ENT_QUOTES, 'UTF-8' ), 'UTF-8' );
 		$langue = $fr && false === strpos( $langue, ' ' ) && false === strpos( $langue, 'bilingue' ) ? 'en ' . $langue : $langue;
 	}
-	$legende = array_values( array_filter( array( esc_html( $editeur ), esc_html( $langue ) ) ) );
-	if ( $legende && ! $editeur ) {
-		$legende[0] = esc_html( mb_strtoupper( mb_substr( $langue, 0, 1 ) ) . mb_substr( $langue, 1 ) );
+	$details = array( er_index_rayon( $id ), $langue );
+	if ( 'poche' === mb_strtolower( trim( (string) $produit->get_meta( 'er_format' ) ), 'UTF-8' ) ) {
+		$details[] = _x( 'en poche', 'un livre, dans l’index de l’accueil', 'editeurs-reunis' );
+	}
+	$details[] = trim( (string) $produit->get_meta( 'er_annee' ) );
+	$details[] = $editeur;
+	$pages     = (int) $produit->get_meta( 'er_pages' );
+	if ( $pages ) {
+		/* translators: %s: un nombre de pages */
+		$details[] = sprintf( _n( '%s page', '%s pages', $pages, 'editeurs-reunis' ), number_format_i18n( $pages ) );
+	}
+	$details = array_values( array_filter( $details, fn( $d ) => '' !== $d ) );
+	if ( $details ) {
+		$details[0] = mb_strtoupper( mb_substr( $details[0], 0, 1 ) ) . mb_substr( $details[0], 1 );
 	}
 	$titre   = wptexturize( $produit->get_name() );
 	$auteurs = wp_get_post_terms( $id, 'auteur', array( 'fields' => 'names' ) );
 	$auteurs = is_array( $auteurs ) ? array_slice( $auteurs, 0, 2 ) : array();
 	$ru      = preg_match( '/\p{Cyrillic}/u', $titre ) ? ' lang="ru"' : '';
-	$prix    = ''; // L'accueil n'est pas la librairie : pas de prix, et la fiche plutôt que le panier (28 nov. 2026).
-	$image = (int) $produit->get_image_id();
-	$typo  = function_exists( 'er_couverture_a_remplacer' ) && er_couverture_a_remplacer( $produit );
+	$image   = (int) $produit->get_image_id();
+	$typo    = function_exists( 'er_couverture_a_remplacer' ) && er_couverture_a_remplacer( $produit );
 	return er_index_ligne(
 		array(
 			'maison'      => $ymca ? 'ymca' : 'librairie',
-			'quand'       => $quand,
+			'quand'       => $details ? implode( ' · ', $details ) : __( 'Nouveauté', 'editeurs-reunis' ),
 			'ts'          => (int) get_post_time( 'U', true, $id ),
-			'titre'       => '<em' . $ru . '>' . esc_html( $titre ) . '</em>' . ( $auteurs ? ' <span class="er-index-qui">' . esc_html( implode( ', ', $auteurs ) ) . '</span>' : '' ),
+			'titre'       => '<em' . $ru . '>' . esc_html( $titre ) . '</em>' . ( $auteurs ? ' <span class="er-index-qui est-auteur">' . esc_html( implode( ', ', $auteurs ) ) . '</span>' : '' ),
 			'lien'        => get_permalink( $id ),
 			'image'       => $typo ? 0 : $image,
 			'vue'         => $typo || ! $image ? 'typo' : 'livre',
 			'produit'     => $produit,
-			'legende'     => $legende,
-			'prix'        => $prix,
+			'legende'     => array(), // Tout est à gauche : la droite garde son image en plein (D7).
 			'action'      => __( 'Voir le livre', 'editeurs-reunis' ),
 			'action_lien' => get_permalink( $id ),
 		)
@@ -285,6 +345,24 @@ function er_index_media( $p, $quand = '' ) {
 			'action_lien' => get_permalink( $id ),
 		)
 	);
+}
+
+/**
+ * Le podcast des nouveautés (D7) : « Podcast », sa série et sa date, au-dessus du titre (« Podcast · à livre ouvert ·
+ * 23 novembre ») ; une série qui s'appelle « Les podcasts … » perd ses premiers mots, pour ne pas dire deux fois
+ * « podcast ».
+ *
+ * @param WP_Post $p Le podcast.
+ */
+function er_index_details_podcast( $p ) {
+	$bouts  = array( __( 'Podcast', 'editeurs-reunis' ) );
+	$series = wp_get_post_terms( $p->ID, 'er_serie', array( 'fields' => 'names' ) );
+	if ( $series && ! is_wp_error( $series ) ) {
+		$serie   = html_entity_decode( $series[0], ENT_QUOTES, 'UTF-8' );
+		$bouts[] = preg_replace( '/^(les|the)\s+podcasts?\s+/iu', '', $serie );
+	}
+	$bouts[] = er_index_jour( (int) get_post_time( 'U', true, $p->ID ) );
+	return implode( ' · ', array_filter( $bouts ) );
 }
 
 /**
@@ -458,7 +536,7 @@ function er_index_rubriques() {
 	}
 	$vus    = array();
 	foreach ( $ymca as $produit ) {
-		$nouveau[] = er_index_livre( $produit, __( 'Parution', 'editeurs-reunis' ) );
+		$nouveau[] = er_index_livre( $produit );
 		$vus[]  = $produit->get_id();
 	}
 
@@ -473,7 +551,7 @@ function er_index_rubriques() {
 		)
 	);
 	foreach ( $podcasts->posts as $p ) {
-		$nouveau[] = er_index_media( $p, __( 'Podcast', 'editeurs-reunis' ) );
+		$nouveau[] = array_merge( er_index_media( $p ), array( 'quand' => er_index_details_podcast( $p ), 'legende' => array() ) );
 	}
 
 	// Les sept dernières nouveautés de la librairie.
@@ -494,7 +572,7 @@ function er_index_rubriques() {
 			)
 		) as $produit
 	) {
-		$nouveau[] = er_index_livre( $produit, __( 'Nouveauté', 'editeurs-reunis' ) );
+		$nouveau[] = er_index_livre( $produit );
 	}
 
 	// Ce qui s'est passé : les rencontres, les vidéos, les articles, les dix plus récents.
@@ -534,7 +612,7 @@ function er_index_rubriques() {
 
 	$rubriques = array(
 		array( __( 'Bientôt', 'editeurs-reunis' ), $bientot ),
-		array( __( 'Nouveau', 'editeurs-reunis' ), $nouveau ),
+		array( __( 'Nouveautés', 'editeurs-reunis' ), $nouveau ),
 		array( __( 'Récemment', 'editeurs-reunis' ), $passe ),
 	);
 	return array_values( array_filter( $rubriques, fn( $r ) => (bool) $r[1] ) );
