@@ -934,10 +934,9 @@ add_filter(
 
 /*
  * Les titres en EB Garamond (assets/css/36-titres-garamond.css), pour tout le monde depuis le 30 novembre 2026 : la
- * classe er-titres-grands se pose sur la balise html, même sans JavaScript. ?titres=montserrat dans l'adresse revient
- * au Montserrat, ?titres=garamond montre le premier essai, ?titres=grands la version retenue ; le navigateur s'en
- * souvient, et le script de l'en-tête change la classe avant que la page s'affiche. Le troisième essai
- * (?titres=tres-grands) n'existe plus : un navigateur qui s'en souvient revient à la version retenue.
+ * classe er-titres-grands se pose sur la balise html, même sans JavaScript. Les essais qu'on rappelait par l'adresse
+ * (?titres=montserrat, ?titres=garamond) sont retirés le 2 décembre 2026, avec le ménage des feuilles de style : le
+ * Garamond est la base.
  */
 add_filter(
 	'language_attributes',
@@ -945,13 +944,6 @@ add_filter(
 		// Les pages du site seules : pas l'administration ni les flux, dont la balise html a déjà sa classe ou n'en veut pas.
 		return is_admin() || is_feed() ? $attributs : $attributs . ' class="er-titres-grands"';
 	}
-);
-add_action(
-	'wp_head',
-	function () {
-		wp_print_inline_script_tag( 'try{var d=document.documentElement,v=["garamond","grands","montserrat"],q=new URLSearchParams(location.search).get("titres");if(v.indexOf(q)>-1){localStorage.setItem("er-titres",q)}var t=localStorage.getItem("er-titres");if(t==="garamond"||t==="montserrat"){d.classList.remove("er-titres-grands");if(t==="garamond"){d.classList.add("er-titres-garamond")}}}catch(e){}' );
-	},
-	1
 );
 
 
