@@ -229,7 +229,7 @@ html:is(.er-titres-grands, .er-titres-tres-grands) .er-mn-rayons { gap: 8px; }
 /* Le panneau des langues ouvert, à l'ordinateur (« Français Русский English ») : en Garamond (André, 2 déc. 2026),
    aussi grand que l'ancien Montserrat de 48 px (« tu peux me augmenter les taille oui ») : 62 px, sans ajustement. */
 @media (min-width: 782px) {
-	html:is(.er-titres-grands, .er-titres-tres-grands) .er-infos .er-choix-langue-liste { gap: 4px 0.5em; }
+	html:is(.er-titres-grands, .er-titres-tres-grands) .er-infos .er-choix-langue-liste { gap: 4px 28px; }
 	html:is(.er-titres-grands, .er-titres-tres-grands) .er-infos .er-choix-langue-lien {
 		font-family: "EB Garamond", Garamond, "Times New Roman", serif;
 		-webkit-font-smoothing: auto;
