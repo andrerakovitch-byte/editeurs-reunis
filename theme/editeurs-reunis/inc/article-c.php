@@ -7,13 +7,14 @@
  * - La tête d'une page type : le fil en haut à gauche, le titre en grand, calé en bas d'un blanc de 446 px.
  * - Dessous, une grille de douze colonnes. À gauche (colonnes 1 à 3), la colonne de la fiche, accrochée quand on lit :
  *   qui signe, le genre, la date, le temps de lecture, la langue ; le livre de l'article (sa couverture, son titre,
- *   son éditeur et son prix, « Ajouter au panier ») ; les sujets en pastilles (l'ancien « Pour aller plus loin »).
+ *   son éditeur ; ni prix ni panier hors de la librairie) ; les sujets en pastilles (l'ancien « Pour aller plus
+ *   loin »).
  * - Plus de cadre pour une couverture : elle est dans la fiche. Une photo horizontale reste en tête, du texte à la
  *   marge ; une verticale, dans la colonne du texte.
  * - Le texte au milieu (colonnes 5 à 10, 630 px à 1 440), en Garamond 26 justifié, coupé, 16 px entre deux
  *   paragraphes, une lettrine droite sur deux lignes ; le chapô au-dessus, en deux tons. Chaque livre de la
  *   librairie que nomme un paragraphe (les titres liés, er-librairie/inc/liens-livres.php) passe dans la marge de
- *   droite (colonnes 11 et 12), à sa hauteur, sans prix, avec le « + » du panier.
+ *   droite (colonnes 11 et 12), à sa hauteur, sans prix ni panier.
  * - Les photos du texte, jamais recadrées : une verticale dans la colonne du texte, une horizontale du texte à la
  *   marge ; « Colonne 1 » ou « Colonne 3 » du triptyque (inc/photos-triptyque.php) : dans la marge de droite, à côté
  *   du texte (la colonne 1 est celle de la fiche).
@@ -138,8 +139,9 @@ function er_ja_livre_principal( $id ) {
 }
 
 /**
- * Le livre dans la fiche (A3) : la couverture, le titre en Garamond italique, l'auteur en capitales, l'éditeur et le
- * prix, « Ajouter au panier ». Sans livre de la librairie, la couverture de l'article seule, si c'en est une.
+ * Le livre dans la fiche (A3) : la couverture, le titre en Garamond italique, l'auteur en capitales, l'éditeur. Ni
+ * prix ni panier : hors de la librairie, les livres n'en ont pas (André, 2 déc. 2026). Sans livre de la librairie, la
+ * couverture de l'article seule, si c'en est une.
  *
  * @param int $id L'article.
  */
@@ -162,17 +164,14 @@ function er_ja_fiche_livre( $id ) {
 		$e       = er_editeur_du_livre( $pid );
 		$editeur = $e['termes'] ? html_entity_decode( $e['termes'][0]->name, ENT_QUOTES, 'UTF-8' ) : trim( wp_strip_all_tags( $e['texte'] ) );
 	}
-	$prix   = trim( html_entity_decode( wp_strip_all_tags( $p->get_price_html() ), ENT_QUOTES, 'UTF-8' ) );
-	$ligne  = implode( ' · ', array_filter( array( $editeur, $prix ) ) );
-	$lang   = preg_match( '/\p{Cyrillic}/u', $titre ) ? ' lang="ru"' : '';
-	$lien   = get_permalink( $pid );
-	$couv   = $p->get_image_id() ? wp_get_attachment_image( $p->get_image_id(), 'woocommerce_thumbnail', false, array( 'alt' => '', 'loading' => 'lazy', 'sizes' => '96px' ) ) : '<span class="er-ja-livre-vide" aria-hidden="true"></span>';
-	$bouton = function_exists( 'er_carte_bouton' ) ? er_carte_bouton( $p, __( 'Ajouter au panier', 'editeurs-reunis' ) ) : '';
+	$lang = preg_match( '/\p{Cyrillic}/u', $titre ) ? ' lang="ru"' : '';
+	$lien = get_permalink( $pid );
+	$couv = $p->get_image_id() ? wp_get_attachment_image( $p->get_image_id(), 'woocommerce_thumbnail', false, array( 'alt' => '', 'loading' => 'lazy', 'sizes' => '96px' ) ) : '<span class="er-ja-livre-vide" aria-hidden="true"></span>';
 	return '<div class="er-ja-fiche-livre"><a class="er-ja-fiche-couv" href="' . esc_url( $lien ) . '" tabindex="-1" aria-hidden="true">' . $couv . '</a><div class="er-ja-fiche-livre-texte">'
 		. '<a class="er-ja-fiche-livre-titre" href="' . esc_url( $lien ) . '"' . $lang . '>' . esc_html( wptexturize( $titre ) ) . '</a>'
 		. ( '' !== $auteurs ? '<span class="er-ja-fiche-livre-auteur">' . esc_html( $auteurs ) . '</span>' : '' )
-		. ( '' !== $ligne ? '<span class="er-ja-fiche-livre-ligne">' . esc_html( $ligne ) . '</span>' : '' )
-		. $bouton . '</div></div>';
+		. ( '' !== $editeur ? '<span class="er-ja-fiche-livre-ligne">' . esc_html( $editeur ) . '</span>' : '' )
+		. '</div></div>';
 }
 
 /**
@@ -209,8 +208,9 @@ function er_ja_colonne( $id ) {
 }
 
 /**
- * Un livre dans la marge : la couverture en petit, l'auteur en capitales, le titre en italique, le « + » du panier.
- * Sans prix (« enlève le prix des livres », André, 1er déc. 2026).
+ * Un livre dans la marge : la couverture en petit, l'auteur en capitales, le titre en italique. Sans prix ni panier
+ * (« enlève le prix des livres », André, 1er déc. 2026 ; « les livres hors de la librairie n'affichent pas ajouter au
+ * panier et le prix », 2 déc.).
  *
  * @param int $pid Le livre.
  */
@@ -224,17 +224,9 @@ function er_ja_livre_marge( $pid ) {
 	$auteurs = is_wp_error( $auteurs ) ? '' : implode( ', ', $auteurs );
 	$lang    = preg_match( '/\p{Cyrillic}/u', $titre ) ? ' lang="ru"' : '';
 	$couv    = $p->get_image_id() ? wp_get_attachment_image( $p->get_image_id(), 'woocommerce_thumbnail', false, array( 'alt' => '', 'loading' => 'lazy', 'sizes' => '40px' ) ) : '<span class="er-ja-livre-vide" aria-hidden="true"></span>';
-	$plus    = '';
-	if ( $p->is_type( 'simple' ) && $p->is_purchasable() && $p->is_in_stock() ) {
-		// Le lien de la grille (er_carte_bouton) : sans script, il ajoute en rechargeant la page ; avec, assets/js/rayonnage.js.
-		$ajax = class_exists( 'WC_AJAX' ) ? WC_AJAX::get_endpoint( 'add_to_cart' ) : '';
-		$plus = '<a class="er-carte__ajouter er-ja-livre-plus" href="' . esc_url( $p->add_to_cart_url() ) . '" data-product_id="' . (int) $pid . '" data-ajax="' . esc_url( $ajax ) . '" data-ajoute="✓" rel="nofollow" aria-label="'
-			/* translators: %s: le titre du livre. */
-			. esc_attr( sprintf( __( 'Ajouter au panier : %s', 'editeurs-reunis' ), $titre ) ) . '">+</a>';
-	}
 	return '<div class="er-ja-livre"><a class="er-ja-livre-lien" href="' . esc_url( get_permalink( $pid ) ) . '"><span class="er-ja-livre-couv">' . $couv . '</span><span class="er-ja-livre-texte">'
 		. ( '' !== $auteurs ? '<span class="er-ja-livre-auteur">' . esc_html( $auteurs ) . '</span>' : '' )
-		. '<span class="er-ja-livre-titre"' . $lang . '>' . esc_html( wptexturize( $titre ) ) . '</span></span></a>' . $plus . '</div>';
+		. '<span class="er-ja-livre-titre"' . $lang . '>' . esc_html( wptexturize( $titre ) ) . '</span></span></a></div>';
 }
 
 /**
