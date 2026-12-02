@@ -83,7 +83,7 @@ $er_ouverture = $er_pb2 ? $er_pb2 : $er_en_rayon[0];
 <?php endif; ?>
 <?php
 // La bande de page, sous la tête : le sommaire d'une personne (sa biographie, ses livres, ses traductions…, ce qui
-// l'entoure au centre et au journal), ou les sous-rayons d'un rayon (inc/bande.php).
+// l'entoure au centre et au journal), les sous-rayons d'un rayon, ou les rayons de la librairie (inc/bande.php).
 $er_bande = '';
 if ( $er_ouverture ) {
 	$er_bande = ''; // Le sommaire est dans l'ouverture.
@@ -124,6 +124,8 @@ if ( $er_ouverture ) {
 	);
 } elseif ( is_tax( 'product_cat' ) && function_exists( 'er_bande_rayon' ) ) {
 	$er_bande = er_bande_rayon( get_queried_object() );
+} elseif ( function_exists( 'is_shop' ) && is_shop() && ! is_search() && function_exists( 'er_bande_librairie' ) ) {
+	$er_bande = er_bande_librairie(); // Toute la librairie, puis ses rayons (S1, 2 déc. 2026).
 }
 if ( $er_bande ) :
 	?>

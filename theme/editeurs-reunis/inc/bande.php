@@ -223,5 +223,48 @@ function er_bande_rayon( $terme ) {
 	);
 }
 
+/**
+ * La bande de la page de la librairie (S1, 2 déc. 2026) : « Toute la librairie », puis ses rayons, dans l'ordre du
+ * menu ; la page d'un rayon a la sienne (er_bande_rayon()).
+ */
+function er_bande_librairie() {
+	$rayons = get_terms(
+		array(
+			'taxonomy'   => 'product_cat',
+			'parent'     => 0,
+			'hide_empty' => false,
+		)
+	);
+	if ( ! $rayons || is_wp_error( $rayons ) ) {
+		return '';
+	}
+	$non_classe = (int) get_option( 'default_product_cat' );
+	$rayons     = array_values( array_filter( $rayons, fn( $t ) => (int) $t->term_id !== $non_classe && 'sans-rayon' !== $t->slug ) );
+	usort( $rayons, fn( $x, $y ) => (int) get_term_meta( $x->term_id, 'order', true ) <=> (int) get_term_meta( $y->term_id, 'order', true ) );
+	$ici     = function_exists( 'wc_get_page_permalink' ) ? wc_get_page_permalink( 'shop' ) : home_url( '/librairie/' );
+	$entrees = array(
+		array(
+			'texte'   => __( 'Toute la librairie', 'editeurs-reunis' ),
+			'lien'    => $ici,
+			'courant' => true,
+		),
+		array( 'separateur' => true ),
+	);
+	foreach ( $rayons as $r ) {
+		$lien      = get_term_link( $r );
+		$entrees[] = array(
+			'texte' => html_entity_decode( $r->name, ENT_QUOTES, 'UTF-8' ),
+			'lien'  => is_wp_error( $lien ) ? '' : $lien,
+		);
+	}
+	return er_bande_page(
+		array(
+			'maison'  => 'librairie',
+			'nom'     => __( 'Librairie', 'editeurs-reunis' ),
+			'entrees' => $entrees,
+		)
+	);
+}
+
 // Le sommaire automatique des pages de texte (les intertitres repris en ancres dans la bande) a été retiré le
 // 28 nov. 2026 : une page de texte se lit en descendant, sans bande. Les bandes des rayons et des rubriques restent.

@@ -461,7 +461,7 @@ html.er-em-plan-ouvert .er-mn-outils { border-inline-start-color: transparent; }
 /* (Le fil d'Ariane des moteurs, un script, se glisse entre la tête et la bande.) */
 .er-tete:has(+ .er-bande-repere),
 .er-tete:has(+ script + .er-bande-repere),
-.er-tete:has(+ .wp-block-post-content > .er-bande-repere:first-child) { height: calc(446px - 50px); }
+.er-tete:has(+ .wp-block-post-content > .er-bande-repere:first-child) { height: calc(446px - 56px); }
 .er-tete-corps { width: 100%; margin-top: 0; column-gap: 24px; align-items: end; }
 .er-tete-titre { text-wrap: balance; }
 .er-tete-titre-long { font-size: clamp(2.125rem, 4vw, 3.5rem); line-height: 1; }
@@ -488,7 +488,9 @@ html.er-em-plan-ouvert .er-mn-outils { border-inline-start-color: transparent; }
 .er-tete-image { grid-column: 10 / -1; justify-self: end; height: clamp(288px, 20vw, 560px); aspect-ratio: auto; background: none; }
 .er-tete-image img { width: auto; height: 100%; max-width: 100%; }
 
-/* La bande : sur le blanc, entre deux filets ; l'entrée courante en demi-gras. */
+/* La bande : sur le blanc, entre deux filets ; en Garamond, comme les rubriques de l'en-tête et le menu de la librairie
+   (S1, 2 déc. 2026 : « S1 avec les corrections stp ») : les liens à l'encre adoucie, celui de la page à l'encre,
+   souligné d'un filet de 1 px ; le nom du groupe (« Par genre ») en italique, au gris du second ton. 54 px. */
 .er-bande {
 	--er-teinte: var(--wp--preset--color--base);
 	--er-trait: var(--wp--preset--color--contrast);
@@ -496,13 +498,34 @@ html.er-em-plan-ouvert .er-mn-outils { border-inline-start-color: transparent; }
 	border-block: 1px solid var(--wp--preset--color--filet);
 }
 .er-bande.est-accrochee { box-shadow: none; }
-.er-bande-liste { gap: 0 26px; }
-.er-bande-lien { font-size: 0.9375rem; font-weight: 400; color: var(--wp--preset--color--contrast); }
-.er-bande-lien[aria-current], .er-bande-lien.est-courant { font-weight: 600; }
-.er-bande-groupe { font-size: 0.9375rem; font-weight: 400; letter-spacing: 0; text-transform: none; color: var(--wp--preset--color--discret); }
-.er-bande-sep { height: 18px; background: var(--wp--preset--color--filet); }
-.er-bande-nom { font-size: 0.9375rem; letter-spacing: 0; text-transform: none; }
+.er-bande-dedans, .er-bande-liste, .er-bande-lien { height: 54px; }
+.er-bande-liste { gap: 0 28px; }
+.er-bande-lien,
+.er-bande-groupe,
+.er-bande-nom,
+.er-bande-panneau a {
+	font-family: "EB Garamond", Garamond, "Times New Roman", serif;
+	font-weight: 400;
+	letter-spacing: -0.012em;
+	text-transform: none;
+	font-feature-settings: "liga", "onum";
+	-webkit-font-smoothing: auto;
+	-moz-osx-font-smoothing: auto;
+}
+.er-bande-lien { font-size: 1.3125rem; line-height: 26px; color: var(--wp--preset--color--encre-2); }
+.er-bande-lien[aria-current], .er-bande-lien.est-courant { font-weight: 400; color: var(--wp--preset--color--contrast); }
+.er-bande-lien::after { height: 1px; }
+.er-bande-groupe { font-size: 1.1875rem; font-style: italic; color: #8C8C87; }
+.er-bande-sep { height: 20px; background: var(--wp--preset--color--filet); }
+.er-bande-nom { font-size: 1.3125rem; color: var(--wp--preset--color--contrast); }
 .er-bande.est-accrochee .er-bande-nom { border-inline-end-color: var(--wp--preset--color--filet); }
+.er-bande-panneau a { padding-block: 6px; font-size: 1.1875rem; }
+@media (max-width: 781px) {
+	.er-bande-dedans, .er-bande-liste, .er-bande-lien { height: 48px; }
+	.er-bande-liste { gap: 0 22px; }
+	.er-bande-lien { font-size: 1.1875rem; }
+	.er-bande-groupe { font-size: 1.0625rem; }
+}
 
 @media (max-width: 781px) {
 	.er-tete, .er-tete:has(+ .er-bande-repere), .er-tete:has(+ script + .er-bande-repere), .er-tete:has(+ .wp-block-post-content > .er-bande-repere:first-child) { height: auto; padding: 40px var(--wp--style--root--padding-right, 1.25rem) 28px var(--wp--style--root--padding-left, 1.25rem); }
