@@ -1,0 +1,267 @@
+{
+ "ident": "reel-annenkov",
+ "cues": [
+  {
+   "a": 0.3,
+   "fr": "Comment se fait-il",
+   "en": "How did it happen",
+   "ru": "Как получилось,"
+  },
+  {
+   "a": 0.8,
+   "fr": "qu’un homme qui a dessiné Lénine et Trotski",
+   "en": "that a man who drew Lenin and Trotsky",
+   "ru": "что человек, рисовавший портреты Ленина и Троцкого,"
+  },
+  {
+   "a": 3.9,
+   "fr": "ait, cinquante ans plus tard, habillé les livres",
+   "en": "would, fifty years later, design the books",
+   "ru": "спустя полвека стал оформлять книги"
+  },
+  {
+   "a": 6.1,
+   "fr": "de Soljenitsyne et de Boulgakov ?",
+   "en": "of Solzhenitsyn and Bulgakov?",
+   "ru": "Солженицына и Булгакова?"
+  },
+  {
+   "a": 8.8,
+   "fr": "C’est Iouri Annenkov,",
+   "en": "This is Yuri Annenkov,",
+   "ru": "Это Юрий Анненков —"
+  },
+  {
+   "a": 10.5,
+   "fr": "l’un des grands artistes de l’avant-garde russe.",
+   "en": "one of the leading artists of the Russian avant-garde.",
+   "ru": "один из главных художников русского авангарда."
+  },
+  {
+   "a": 13.0,
+   "fr": "En 1918, il illustre *Les Douze* de Blok.",
+   "en": "In 1918, he illustrates Blok’s *The Twelve*.",
+   "ru": "В 1918 году он иллюстрирует «Двенадцать» Блока."
+  },
+  {
+   "a": 17.5,
+   "fr": "La première édition illustrée ne paraît qu’à trois cents exemplaires.",
+   "en": "The first illustrated edition comes out in just three hundred copies.",
+   "ru": "Первое иллюстрированное издание выходит всего в трёхстах экземплярах."
+  },
+  {
+   "a": 20.6,
+   "fr": "Blok lui-même redoutait d’abord de voir les dessins,",
+   "en": "Blok himself was at first afraid to see the drawings,",
+   "ru": "Сам Блок сначала боялся увидеть рисунки,"
+  },
+  {
+   "a": 24.6,
+   "fr": "puis il a avoué",
+   "en": "but later admitted",
+   "ru": "но потом признавался,"
+  },
+  {
+   "a": 25.9,
+   "fr": "qu’ils lui étaient étonnamment proches.",
+   "en": "that they felt surprisingly close to him.",
+   "ru": "что они ему неожиданно близки."
+  },
+  {
+   "a": 28.1,
+   "fr": "Mais dès 1924, Annenkov quitte l’URSS pour toujours.",
+   "en": "But soon, in 1924, Annenkov leaves the USSR for good.",
+   "ru": "Но вскоре, в 1924 году, Анненков навсегда покидает СССР."
+  },
+  {
+   "a": 36.7,
+   "fr": "Ses costumes pour le film *Madame de…*",
+   "en": "His costumes for the film *Madame de…*",
+   "ru": "Его костюмы к фильму «Мадам де…»"
+  },
+  {
+   "a": 38.7,
+   "fr": "lui valent même une nomination aux Oscars.",
+   "en": "even earn him an Oscar nomination.",
+   "ru": "даже приносят ему номинацию на «Оскар»."
+  },
+  {
+   "a": 41.2,
+   "fr": "Et cinquante ans plus tard,",
+   "en": "And fifty years later,",
+   "ru": "И вот спустя 50 лет"
+  },
+  {
+   "a": 42.9,
+   "fr": "Annenkov travaille de nouveau sur des livres russes.",
+   "en": "Annenkov is working on Russian books again.",
+   "ru": "Анненков вновь работает над русскими книгами."
+  },
+  {
+   "a": 45.3,
+   "fr": "Cette fois pour YMCA-Press.",
+   "en": "This time for YMCA-Press.",
+   "ru": "На этот раз — для издательства YMCA-Press."
+  },
+  {
+   "a": 48.5,
+   "fr": "En 1968, il dessine la couverture du *Pavillon des cancéreux*",
+   "en": "In 1968, he designs the cover of *Cancer Ward*",
+   "ru": "В 1968 году он оформляет «Раковый корпус»"
+  },
+  {
+   "a": 51.8,
+   "fr": "de Soljenitsyne.",
+   "en": "by Solzhenitsyn.",
+   "ru": "Солженицына."
+  },
+  {
+   "a": 53.3,
+   "fr": "En 1969, celle du *Premier Cercle*.",
+   "en": "In 1969, *The First Circle*.",
+   "ru": "А в 1969-м — «В круге первом»."
+  },
+  {
+   "a": 56.0,
+   "fr": "Et la même année, celle du *Maître et Marguerite* de Boulgakov.",
+   "en": "And that same year, Bulgakov’s *The Master and Margarita*.",
+   "ru": "И в том же году — «Мастера и Маргариту» Булгакова."
+  },
+  {
+   "a": 59.4,
+   "fr": "Tous ces livres",
+   "en": "All these books",
+   "ru": "Все эти книги"
+  },
+  {
+   "a": 60.5,
+   "fr": "ne paraîtront en Union soviétique qu’à la fin des années 1980",
+   "en": "would only come out in the Soviet Union in the late 1980s",
+   "ru": "выйдут в Советском Союзе лишь в конце 80-х —"
+  },
+  {
+   "a": 63.1,
+   "fr": "ou au début des années 1990. C’est toute l’histoire du XXᵉ siècle,",
+   "en": "or early 1990s. It adds up to a whole history of the 20th century,",
+   "ru": "начале 90-х. Получается целая история XX века —"
+  },
+  {
+   "a": 66.7,
+   "fr": "du Petrograd révolutionnaire",
+   "en": "from revolutionary Petrograd",
+   "ru": "от революционного Петрограда до русского"
+  },
+  {
+   "a": 69.2,
+   "fr": "jusqu’au *tamizdat* russe de Paris.",
+   "en": "to Russian *tamizdat* in Paris.",
+   "ru": "тамиздата в Париже."
+  },
+  {
+   "a": 70.5,
+   "fr": "Et on peut la suivre à travers les couvertures d’un seul artiste.",
+   "en": "And you can trace it through the covers of a single artist.",
+   "ru": "И её можно проследить по обложкам всего одного художника."
+  }
+ ],
+ "paragraphes": [
+  0,
+  6,
+  11,
+  14
+ ],
+ "notes": [
+  {
+   "cue": 3,
+   "type": "personne",
+   "nom": {
+    "fr": "Alexandre Soljenitsyne",
+    "en": "Alexander Solzhenitsyn",
+    "ru": "Александр Солженицын"
+   }
+  },
+  {
+   "cue": 3,
+   "type": "personne",
+   "nom": {
+    "fr": "Mikhaïl Boulgakov",
+    "en": "Mikhail Bulgakov",
+    "ru": "Михаил Булгаков"
+   }
+  },
+  {
+   "cue": 4,
+   "type": "personne",
+   "nom": {
+    "fr": "Iouri Annenkov",
+    "en": "Yuri Annenkov",
+    "ru": "Юрий Анненков"
+   }
+  },
+  {
+   "cue": 6,
+   "type": "personne",
+   "nom": {
+    "fr": "Alexandre Blok",
+    "en": "Alexander Blok",
+    "ru": "Александр Блок"
+   }
+  },
+  {
+   "cue": 6,
+   "type": "livre",
+   "titre": {
+    "fr": "Les Douze",
+    "en": "The Twelve",
+    "ru": "Двенадцать"
+   },
+   "auteur": {
+    "fr": "Alexandre Blok",
+    "en": "Alexander Blok",
+    "ru": "Александр Блок"
+   }
+  },
+  {
+   "cue": 17,
+   "type": "livre",
+   "titre": {
+    "fr": "Le Pavillon des cancéreux",
+    "en": "Cancer Ward",
+    "ru": "Раковый корпус"
+   },
+   "auteur": {
+    "fr": "Alexandre Soljenitsyne",
+    "en": "Alexander Solzhenitsyn",
+    "ru": "Александр Солженицын"
+   }
+  },
+  {
+   "cue": 19,
+   "type": "livre",
+   "titre": {
+    "fr": "Le Premier Cercle",
+    "en": "The First Circle",
+    "ru": "В круге первом"
+   },
+   "auteur": {
+    "fr": "Alexandre Soljenitsyne",
+    "en": "Alexander Solzhenitsyn",
+    "ru": "Александр Солженицын"
+   }
+  },
+  {
+   "cue": 20,
+   "type": "livre",
+   "titre": {
+    "fr": "Le Maître et Marguerite",
+    "en": "The Master and Margarita",
+    "ru": "Мастер и Маргарита"
+   },
+   "auteur": {
+    "fr": "Mikhaïl Boulgakov",
+    "en": "Mikhail Bulgakov",
+    "ru": "Михаил Булгаков"
+   }
+  }
+ ]
+}

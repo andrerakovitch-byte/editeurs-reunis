@@ -24,6 +24,7 @@ require get_template_directory() . '/inc/expo-du-moment.php';
 require get_template_directory() . '/inc/journal-defile.php';
 require get_template_directory() . '/inc/videos-defile.php';
 require get_template_directory() . '/inc/page-videos.php';
+require get_template_directory() . '/inc/reels.php';
 require get_template_directory() . '/inc/trois-maisons.php';
 require get_template_directory() . '/inc/pied.php';
 require get_template_directory() . '/inc/essai.php';
@@ -199,6 +200,19 @@ add_action(
 				get_theme_file_uri( 'assets/js/page-videos.js' ),
 				array(),
 				$version . '.' . filemtime( get_theme_file_path( 'assets/js/page-videos.js' ) ),
+				array(
+					'strategy'  => 'defer',
+					'in_footer' => true,
+				)
+			);
+		}
+		// La page d'un Reel : le fil des épisodes, les pictos de la vidéo, le texte qui suit la parole (inc/reels.php).
+		if ( function_exists( 'er_reels_ici' ) && er_reels_ici() ) {
+			wp_enqueue_script(
+				'editeurs-reunis-reels',
+				get_theme_file_uri( 'assets/js/reels.js' ),
+				array(),
+				$version . '.' . filemtime( get_theme_file_path( 'assets/js/reels.js' ) ),
 				array(
 					'strategy'  => 'defer',
 					'in_footer' => true,

@@ -1,0 +1,501 @@
+{
+ "ident": "reel-tolstoi",
+ "cues": [
+  {
+   "a": 0.47,
+   "fr": "Cent ans, c’est un chiffre énorme.",
+   "en": "A hundred years is a huge number.",
+   "ru": "100 лет — огромная цифра,"
+  },
+  {
+   "a": 2.9,
+   "fr": "On considère",
+   "en": "It’s said",
+   "ru": "считается,"
+  },
+  {
+   "a": 3.53,
+   "fr": "que cela fait à peu près cinq générations biologiques",
+   "en": "that it’s roughly five biological generations",
+   "ru": "что это примерно пять биологических поколений"
+  },
+  {
+   "a": 7.57,
+   "fr": "et sept ou huit générations culturelles.",
+   "en": "and seven or eight cultural generations.",
+   "ru": "и семь-восемь поколений культурных."
+  },
+  {
+   "a": 9.97,
+   "fr": "Et bien peu d’institutions culturelles, maisons d’édition,",
+   "en": "And very few cultural institutions, publishers,",
+   "ru": "И далеко не все культурные институции — издательства,"
+  },
+  {
+   "a": 13.67,
+   "fr": "librairies, survivent à tant de changements",
+   "en": "bookshops, live through so many changes",
+   "ru": "магазины — переживают такое количество смен"
+  },
+  {
+   "a": 17.1,
+   "fr": "d’époque.",
+   "en": "of era.",
+   "ru": "этих вот эпох."
+  },
+  {
+   "a": 19.13,
+   "fr": "Mais nous voici dans l’un de ces lieux étonnants,",
+   "en": "But here we are in one of those remarkable places,",
+   "ru": "Но вот мы в одном из таких удивительных мест,"
+  },
+  {
+   "a": 21.73,
+   "fr": "de ces lieux qui ont la vie longue :",
+   "en": "the long-lived kind:",
+   "ru": "мест-долгожителей:"
+  },
+  {
+   "a": 23.4,
+   "fr": "la maison d’édition et librairie",
+   "en": "the publishing house and bookshop",
+   "ru": "это издательство и книжный магазин"
+  },
+  {
+   "a": 25.7,
+   "fr": "YMCA-Press, dans le 5ᵉ arrondissement de Paris.",
+   "en": "YMCA-Press, in Paris’s 5th arrondissement.",
+   "ru": "YMCA-Press в V округе Парижа."
+  },
+  {
+   "a": 28.37,
+   "fr": "La maison a fêté cette année ses 101 ans,",
+   "en": "The publishing house turned 101 this year,",
+   "ru": "101 год отметило издательство в этом году,"
+  },
+  {
+   "a": 31.97,
+   "fr": "et depuis plus de 65 ans,",
+   "en": "and for more than 65 years",
+   "ru": "и более 65 лет"
+  },
+  {
+   "a": 34.7,
+   "fr": "la librairie se trouve ici,",
+   "en": "the bookshop has been here,",
+   "ru": "магазин книжный находится здесь,"
+  },
+  {
+   "a": 37.9,
+   "fr": "à cet endroit même ! Et aujourd’hui,",
+   "en": "on this very spot! And today",
+   "ru": "на этом месте! И сегодня"
+  },
+  {
+   "a": 41.0,
+   "fr": "nous recevons dans ce Reel un client de toujours,",
+   "en": "with us in this Reel is a loyal,",
+   "ru": "с нами в этом рилсе постоянный,"
+  },
+  {
+   "a": 43.73,
+   "fr": "un fidèle de l’*IMKA*, Ivan Nikititch Tolstoï,",
+   "en": "devoted customer of the *IMKA*, Ivan Nikitich Tolstoy,",
+   "ru": "преданный покупатель «ИМКИ» Иван Никитич Толстой,"
+  },
+  {
+   "a": 47.07,
+   "fr": "venu de Prague.",
+   "en": "who has come to us from Prague.",
+   "ru": "приехавший к нам из Праги."
+  },
+  {
+   "a": 48.57,
+   "fr": "Ivan Nikititch, racontez-nous, s’il vous plaît :",
+   "en": "Ivan Nikitich, please tell us:",
+   "ru": "Иван Никитич, расскажите, пожалуйста,"
+  },
+  {
+   "a": 50.2,
+   "fr": "comment et quand êtes-vous venu",
+   "en": "how and when did you first find yourself",
+   "ru": "а как и когда вы впервые оказались"
+  },
+  {
+   "a": 53.07,
+   "fr": "ici pour la première fois ? — C’était il y a 38 ans.",
+   "en": "in this place? — It was 38 years ago.",
+   "ru": "в этом месте? — Это было 38 лет назад."
+  },
+  {
+   "a": 56.57,
+   "fr": "En 1988, j’ai décollé de Leningrad",
+   "en": "In 1988 I flew out of Leningrad",
+   "ru": "В 1988 я вылетел из Ленинграда"
+  },
+  {
+   "a": 59.93,
+   "fr": "et j’ai atterri deux heures et demie plus tard à Paris,",
+   "en": "and landed in Paris two and a half hours later,",
+   "ru": "и приземлился через два с половиной часа в Париже,"
+  },
+  {
+   "a": 63.6,
+   "fr": "et pour le lendemain matin, c’était décidé :",
+   "en": "and for the very next morning I had it planned:",
+   "ru": "и в ближайшее утро у меня было запланировано:"
+  },
+  {
+   "a": 67.4,
+   "fr": "je devais aller chez YMCA-Press.",
+   "en": "I had to go to YMCA-Press.",
+   "ru": "я должен идти в YMCA-Press."
+  },
+  {
+   "a": 69.8,
+   "fr": "Je n’en pouvais plus d’attendre l’ouverture de la librairie.",
+   "en": "I couldn’t wait for the shop to open.",
+   "ru": "Я не мог дождаться открытия магазина."
+  },
+  {
+   "a": 72.13,
+   "fr": "Je suis arrivé pour neuf heures,",
+   "en": "I got there by nine,",
+   "ru": "Я приехал к девяти,"
+  },
+  {
+   "a": 73.33,
+   "fr": "je pensais qu’elle ouvrait à neuf heures",
+   "en": "I thought the shop opened at nine",
+   "ru": "думал, магазин открывается в девять"
+  },
+  {
+   "a": 74.87,
+   "fr": "— À Leningrad, sûrement.",
+   "en": "— In Leningrad, surely.",
+   "ru": "— В Ленинграде точно."
+  },
+  {
+   "a": 76.77,
+   "fr": "— Non ! Elle n’ouvrait qu’à 10 heures.",
+   "en": "— No! It only opened at ten.",
+   "ru": "— Нет! Только в 10.00 он открывался."
+  },
+  {
+   "a": 79.27,
+   "fr": "J’ai mangé une part de pizza au coin de la rue,",
+   "en": "I ate a slice of pizza round the corner,",
+   "ru": "Я съел какой-то кусок пиццы за углом,"
+  },
+  {
+   "a": 82.7,
+   "fr": "je suis revenu en courant et j’ai attendu",
+   "en": "rushed back here and waited",
+   "ru": "примчался сюда и дождался,"
+  },
+  {
+   "a": 84.6,
+   "fr": "que le vendeur arrive.",
+   "en": "for the seller to come.",
+   "ru": "когда придёт продавец."
+  },
+  {
+   "a": 86.1,
+   "fr": "Le vendeur, c’était déjà Alik,",
+   "en": "The seller was the same Alik",
+   "ru": "Продавцом был всё тот же Алик,"
+  },
+  {
+   "a": 88.47,
+   "fr": "qui vend encore aujourd’hui.",
+   "en": "who still sells here today.",
+   "ru": "который продаёт и сегодня."
+  },
+  {
+   "a": 90.27,
+   "fr": "C’est un homme éternel.",
+   "en": "He’s an eternal man.",
+   "ru": "Это вечный человек."
+  },
+  {
+   "a": 91.73,
+   "fr": "— À l’époque, il avait donc 38 ans de plus :",
+   "en": "— So back then he was 38 years older:",
+   "ru": "— Ну, тогда он был на 38 лет старше,"
+  },
+  {
+   "a": 93.3,
+   "fr": "il doit vivre à rebours.",
+   "en": "he must be living backwards.",
+   "ru": "видимо, он живёт в обратную сторону."
+  },
+  {
+   "a": 94.93,
+   "fr": "— À rebours ! Je suis entré…",
+   "en": "— Backwards! I walked in…",
+   "ru": "— В обратную! Я вошёл…"
+  },
+  {
+   "a": 97.13,
+   "fr": "et je suis mort à ma vie d’avant,",
+   "en": "and I died to my old life,",
+   "ru": "и я умер для прежней жизни,"
+  },
+  {
+   "a": 100.37,
+   "fr": "et un nouvel Ivan est né.",
+   "en": "and a new Ivan was born.",
+   "ru": "и возник новый Иван."
+  },
+  {
+   "a": 102.77,
+   "fr": "Quand les livres,",
+   "en": "When books",
+   "ru": "Когда книги"
+  },
+  {
+   "a": 104.7,
+   "fr": "dans les librairies d’Occident, étaient offerts aux touristes russes…",
+   "en": "in Western shops were given away to Russian tourists…",
+   "ru": "в западных магазинах русским туристам дарились…"
+  },
+  {
+   "a": 108.9,
+   "fr": "Mon Dieu ! Quelle époque !",
+   "en": "Oh God! Those times!",
+   "ru": "О боже! Эти времена!"
+  },
+  {
+   "a": 110.6,
+   "fr": "Et vous savez ce qu’Alik a dit, au bout d’une heure",
+   "en": "And do you know what Alik said an hour after",
+   "ru": "А вы знаете, что Алик сказал через час после того,"
+  },
+  {
+   "a": 113.5,
+   "fr": "passée à prendre sur les rayons ces",
+   "en": "I started taking down these",
+   "ru": "как я отбирал с полок эти"
+  },
+  {
+   "a": 115.47,
+   "fr": "livres qui me faisaient trembler de partout ?",
+   "en": "books that made me tremble all over?",
+   "ru": "книги, от которых у меня дрожало всё?"
+  },
+  {
+   "a": 117.97,
+   "fr": "Alik suivait d’un air sombre ce que je faisais,",
+   "en": "Alik was gloomily watching what I was doing,",
+   "ru": "Алик так мрачно следил за моими действиями,"
+  },
+  {
+   "a": 120.57,
+   "fr": "puis il a dit :",
+   "en": "and then he said:",
+   "ru": "а потом сказал:"
+  },
+  {
+   "a": 121.47,
+   "fr": "« *Bon, ça suffit peut-être ?* »",
+   "en": "“*Well, perhaps that’s enough?*”",
+   "ru": "«Ну, может быть, хватит?»"
+  },
+  {
+   "a": 123.3,
+   "fr": "— Et vous vous souvenez de ce que vous avez acheté ?",
+   "en": "— And do you remember what you bought?",
+   "ru": "— А вы помните, что вы купили?"
+  },
+  {
+   "a": 125.2,
+   "fr": "— Bien sûr ! Enfin, ce que j’ai pris sur les rayons…",
+   "en": "— Of course! Well, I mean, what I took off the shelves…",
+   "ru": "— Ну конечно! Ну то есть, что я взял с полок…"
+  },
+  {
+   "a": 128.47,
+   "fr": "J’ai pris, bien sûr,",
+   "en": "I took, of course,",
+   "ru": "Я взял, конечно,"
+  },
+  {
+   "a": 129.3,
+   "fr": "du Soljenitsyne,",
+   "en": "Solzhenitsyn,",
+   "ru": "и Солженицына,"
+  },
+  {
+   "a": 130.93,
+   "fr": "j’ai pris du Siniavski,",
+   "en": "I took Sinyavsky too,",
+   "ru": "я взял и Синявского,"
+  },
+  {
+   "a": 133.13,
+   "fr": "j’ai pris du Voïnovitch,",
+   "en": "I took Voinovich too,",
+   "ru": "я взял и Войновича,"
+  },
+  {
+   "a": 135.1,
+   "fr": "et du Vladimov, et beaucoup d’autres livres.",
+   "en": "and Vladimov, and many other books.",
+   "ru": "и Владимова, и многие другие книги."
+  },
+  {
+   "a": 137.87,
+   "fr": "Et je peux vous dire",
+   "en": "And I can tell you",
+   "ru": "Я вам могу сказать,"
+  },
+  {
+   "a": 138.73,
+   "fr": "que j’ai perpétué cette tradition :",
+   "en": "that I kept up the tradition:",
+   "ru": "что я продолжил эту традицию:"
+  },
+  {
+   "a": 141.07,
+   "fr": "trois minutes avant",
+   "en": "three minutes before",
+   "ru": "за три минуты до того,"
+  },
+  {
+   "a": 143.17,
+   "fr": "que nous commencions à tourner ce Reel,",
+   "en": "we started filming this Reel,",
+   "ru": "как мы с вами начали снимать этот рилс,"
+  },
+  {
+   "a": 145.47,
+   "fr": "j’ai acheté un livre de plus ici.",
+   "en": "I bought another book here.",
+   "ru": "я купил ещё одну книгу здесь."
+  },
+  {
+   "a": 147.87,
+   "fr": "— Mais acheté, cette fois ! — Acheté, oui !",
+   "en": "— But bought it, this time! — Bought it, yes!",
+   "ru": "— Но уже купил! — Купил уже!"
+  },
+  {
+   "a": 150.37,
+   "fr": "— Mes amis, je tiens à dire",
+   "en": "— My friends, I want to say",
+   "ru": "— Друзья мои, я хочу сказать,"
+  },
+  {
+   "a": 151.5,
+   "fr": "que la tradition des livres offerts chez YMCA-Press",
+   "en": "that the tradition of free books at YMCA-Press",
+   "ru": "что традиция бесплатной раздачи книг в YMCA-Press"
+  },
+  {
+   "a": 154.27,
+   "fr": "est finie depuis longtemps,",
+   "en": "ended long ago,",
+   "ru": "давно закончилась,"
+  },
+  {
+   "a": 155.27,
+   "fr": "heureusement pour l’*IMKA*,",
+   "en": "luckily for the *IMKA*,",
+   "ru": "к счастью для «ИМКИ»,"
+  },
+  {
+   "a": 156.8,
+   "fr": "malheureusement pour nous tous.",
+   "en": "unluckily for all of us.",
+   "ru": "к несчастью для всех нас."
+  },
+  {
+   "a": 158.13,
+   "fr": "Mais",
+   "en": "But",
+   "ru": "Но"
+  },
+  {
+   "a": 159.2,
+   "fr": "pour 12 € seulement, on vend ici le premier livre",
+   "en": "for just €12, on sale here is the first",
+   "ru": "всего за 12 € здесь продаётся первая"
+  },
+  {
+   "a": 161.9,
+   "fr": "publié en ce siècle entièrement en russe",
+   "en": "entirely Russian-language book published this century",
+   "ru": "изданная в этом столетии полностью русскоязычная книга"
+  },
+  {
+   "a": 165.2,
+   "fr": "par YMCA-Press :",
+   "en": "by YMCA-Press:",
+   "ru": "издательства YMCA-Press —"
+  },
+  {
+   "a": 166.7,
+   "fr": "*Le Poète et le temps*.",
+   "en": "*The Poet and Time*.",
+   "ru": "«Поэт и время»."
+  },
+  {
+   "a": 167.97,
+   "fr": "Vous avez donc une raison de venir ici, pas seulement",
+   "en": "So you have a reason to come here, not only",
+   "ru": "Так что у вас есть повод сюда прийти не только для того,"
+  },
+  {
+   "a": 170.2,
+   "fr": "pour tirer des rayons de vieux livres,",
+   "en": "to pull old books off the shelves,",
+   "ru": "чтобы доставать с полок старые книги,"
+  },
+  {
+   "a": 172.9,
+   "fr": "mais aussi",
+   "en": "but also",
+   "ru": "но и для того,"
+  },
+  {
+   "a": 173.57,
+   "fr": "pour acheter un livre neuf.",
+   "en": "to buy a new one.",
+   "ru": "чтобы купить книгу новую."
+  }
+ ],
+ "paragraphes": [
+  0,
+  7,
+  15,
+  21,
+  30,
+  33,
+  41,
+  44,
+  50,
+  57,
+  63
+ ],
+ "notes": [
+  {
+   "cue": 16,
+   "type": "personne",
+   "nom": {
+    "fr": "Ivan Tolstoï",
+    "en": "Ivan Tolstoy",
+    "ru": "Иван Толстой"
+   }
+  },
+  {
+   "cue": 72,
+   "type": "livre",
+   "titre": {
+    "fr": "Le Poète et le temps",
+    "en": "The Poet and Time",
+    "ru": "Поэт и время"
+   },
+   "auteur": null
+  }
+ ]
+}

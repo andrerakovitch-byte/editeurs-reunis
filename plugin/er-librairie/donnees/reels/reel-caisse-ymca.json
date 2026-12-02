@@ -1,0 +1,230 @@
+{
+ "ident": "reel-caisse-ymca",
+ "cues": [
+  {
+   "a": 1.2,
+   "fr": "Que fait une caisse américaine dans la cave",
+   "en": "What is an American crate doing in the cellar",
+   "ru": "Что делает американский ящик в подвале"
+  },
+  {
+   "a": 3.13,
+   "fr": "d’une maison d’édition russe à Paris ?",
+   "en": "of a Russian publishing house in Paris?",
+   "ru": "русского издательства в Париже?"
+  },
+  {
+   "a": 6.1,
+   "fr": "Elle a traversé l’océan",
+   "en": "It crossed the ocean",
+   "ru": "Он пересёк океан"
+  },
+  {
+   "a": 7.13,
+   "fr": "pendant la Seconde Guerre mondiale.",
+   "en": "during the Second World War.",
+   "ru": "во время Второй мировой войны."
+  },
+  {
+   "a": 9.4,
+   "fr": "« *IMKA* » en russe,",
+   "en": "“IMKA” in Russian,",
+   "ru": "«ИМКА» по-русски,"
+  },
+  {
+   "a": 10.67,
+   "fr": "ou YMCA, *Young Men’s Christian Association*",
+   "en": "or YMCA, Young Men’s Christian Association",
+   "ru": "или YMCA, Young Men’s Christian Association"
+  },
+  {
+   "a": 13.3,
+   "fr": "en version originale.",
+   "en": "in the original.",
+   "ru": "в оригинале."
+  },
+  {
+   "a": 14.6,
+   "fr": "C’est cette organisation qui a donné son nom à YMCA-Press.",
+   "en": "This organization gave its name to YMCA-Press.",
+   "ru": "Эта организация дала имя издательству YMCA-Press."
+  },
+  {
+   "a": 17.87,
+   "fr": "La YMCA faisait partie d’un réseau mondial",
+   "en": "The YMCA was part of a worldwide network",
+   "ru": "YMCA была частью мировой сети христианских"
+  },
+  {
+   "a": 20.2,
+   "fr": "d’associations chrétiennes évangéliques.",
+   "en": "of Christian evangelical associations.",
+   "ru": "евангелических ассоциаций."
+  },
+  {
+   "a": 21.47,
+   "fr": "La branche américaine était la plus développée",
+   "en": "The American branch was the most developed",
+   "ru": "Американская ветвь была наиболее развитой"
+  },
+  {
+   "a": 23.7,
+   "fr": "et disposait des plus grands moyens.",
+   "en": "and had the greatest resources.",
+   "ru": "и обладала наибольшими ресурсами."
+  },
+  {
+   "a": 25.9,
+   "fr": "Les gens de la YMCA menaient une action chrétienne, sportive,",
+   "en": "YMCA workers carried out Christian, sports,",
+   "ru": "Деятели YMCA занимались христианской, спортивной,"
+  },
+  {
+   "a": 29.5,
+   "fr": "éducative et culturelle.",
+   "en": "educational and cultural work.",
+   "ru": "образовательной и культурной работой."
+  },
+  {
+   "a": 31.63,
+   "fr": "En temps de guerre, ils menaient le même travail",
+   "en": "In wartime, they did the same work",
+   "ru": "В военное время они вели такую же работу"
+  },
+  {
+   "a": 34.37,
+   "fr": "dans les camps de prisonniers de guerre.",
+   "en": "in prisoner-of-war camps.",
+   "ru": "в лагерях военнопленных."
+  },
+  {
+   "a": 36.13,
+   "fr": "Les guerres entraînent des crises humanitaires",
+   "en": "Wars lead to humanitarian crises",
+   "ru": "Войны приводят к гуманитарным кризисам"
+  },
+  {
+   "a": 38.77,
+   "fr": "et des migrations de masse.",
+   "en": "and mass migrations.",
+   "ru": "и массовым миграциям."
+  },
+  {
+   "a": 40.7,
+   "fr": "Les équipes de la YMCA aident les réfugiés",
+   "en": "YMCA staff help refugees",
+   "ru": "Сотрудники YMCA помогают беженцам"
+  },
+  {
+   "a": 43.33,
+   "fr": "et fondent avec eux de nouvelles entreprises.",
+   "en": "and start new ventures together with them.",
+   "ru": "и вместе с ними создают новые предприятия."
+  },
+  {
+   "a": 46.27,
+   "fr": "La maison d’édition YMCA-Press en est un exemple.",
+   "en": "The YMCA-Press publishing house is one example of this collaboration.",
+   "ru": "Издательство YMCA-Press — пример такого сотрудничества."
+  },
+  {
+   "a": 50.43,
+   "fr": "Dans les années 1920 et 1930, Paul Anderson et Gustave Kullmann, de la YMCA,",
+   "en": "In the 1920s and 1930s, YMCA staff members Paul Anderson and Gustave Kullmann",
+   "ru": "В 1920–30-е годы сотрудники YMCA Пол Андерсон и Густав Кульман"
+  },
+  {
+   "a": 53.7,
+   "fr": "siègent au comité éditorial de la maison,",
+   "en": "sit on the publisher’s editorial board",
+   "ru": "входят в редакционный комитет издательства"
+  },
+  {
+   "a": 56.67,
+   "fr": "aux côtés des philosophes émigrés",
+   "en": "alongside the émigré philosophers",
+   "ru": "вместе с философами-эмигрантами"
+  },
+  {
+   "a": 59.13,
+   "fr": "Boris Vycheslavtsev",
+   "en": "Boris Vysheslavtsev",
+   "ru": "Борисом Вышеславцевым"
+  },
+  {
+   "a": 60.6,
+   "fr": "et Nicolas Berdiaev.",
+   "en": "and Nikolai Berdyaev.",
+   "ru": "и Николаем Бердяевым."
+  },
+  {
+   "a": 61.93,
+   "fr": "Cette caisse en bois nous rappelle que l’histoire de YMCA-Press a commencé",
+   "en": "This wooden crate reminds us that the story of YMCA-Press began",
+   "ru": "Этот деревянный ящик напоминает нам, что история YMCA-Press началась"
+  },
+  {
+   "a": 65.2,
+   "fr": "par la rencontre entre des membres de la YMCA",
+   "en": "with a meeting between people from the YMCA",
+   "ru": "со встречи представителей YMCA"
+  },
+  {
+   "a": 66.67,
+   "fr": "et des émigrés de l’ancien Empire russe,",
+   "en": "and émigrés from the former Russian Empire",
+   "ru": "и эмигрантов из бывшей Российской империи"
+  },
+  {
+   "a": 68.27,
+   "fr": "dans la crise humanitaire qui a suivi la Première Guerre mondiale.",
+   "en": "amid the humanitarian crisis that followed the First World War.",
+   "ru": "на фоне гуманитарного кризиса после Первой мировой войны."
+  }
+ ],
+ "paragraphes": [
+  0,
+  4,
+  8,
+  16,
+  26
+ ],
+ "notes": [
+  {
+   "cue": 21,
+   "type": "personne",
+   "nom": {
+    "fr": "Paul Anderson",
+    "en": "Paul Anderson",
+    "ru": "Пол Андерсон"
+   }
+  },
+  {
+   "cue": 21,
+   "type": "personne",
+   "nom": {
+    "fr": "Gustave Kullmann",
+    "en": "Gustave Kullmann",
+    "ru": "Густав Кульман"
+   }
+  },
+  {
+   "cue": 24,
+   "type": "personne",
+   "nom": {
+    "fr": "Boris Vycheslavtsev",
+    "en": "Boris Vysheslavtsev",
+    "ru": "Борис Вышеславцев"
+   }
+  },
+  {
+   "cue": 25,
+   "type": "personne",
+   "nom": {
+    "fr": "Nicolas Berdiaev",
+    "en": "Nikolai Berdyaev",
+    "ru": "Николай Бердяев"
+   }
+  }
+ ]
+}

@@ -1,0 +1,395 @@
+{
+ "ident": "reel-registre",
+ "cues": [
+  {
+   "a": 0.6,
+   "fr": "Ce cahier est le cœur de YMCA-Press.",
+   "en": "This notebook is the heart of YMCA-Press.",
+   "ru": "Эта тетрадь — сердце YMCA-Press."
+  },
+  {
+   "a": 2.73,
+   "fr": "Chaque ligne y est toute une histoire.",
+   "en": "Every line in it is a whole story.",
+   "ru": "Каждая строка здесь — целая история."
+  },
+  {
+   "a": 5.2,
+   "fr": "Par exemple, l’été 1924.",
+   "en": "Take the summer of 1924.",
+   "ru": "Например, лето 1924-го года."
+  },
+  {
+   "a": 8.07,
+   "fr": "Après la période pragoise",
+   "en": "After the Prague and Berlin",
+   "ru": "После пражского и берлинского"
+  },
+  {
+   "a": 9.2,
+   "fr": "et berlinoise, YMCA-Press s’installe",
+   "en": "years, YMCA-Press moves",
+   "ru": "периода YMCA-Press переезжает"
+  },
+  {
+   "a": 10.67,
+   "fr": "en France, avec une nouvelle équipe.",
+   "en": "to France with a new team.",
+   "ru": "во Францию с новым коллективом."
+  },
+  {
+   "a": 12.6,
+   "fr": "Certains de ces gens",
+   "en": "Some of these people",
+   "ru": "Некоторые из этих людей"
+  },
+  {
+   "a": 13.6,
+   "fr": "ont été expulsés de la Russie soviétique en 1922, sur ordre de Lénine.",
+   "en": "were expelled from Soviet Russia in 1922 on Lenin’s orders.",
+   "ru": "высланы из Советской России в 22-м году по приказу Ленина."
+  },
+  {
+   "a": 16.87,
+   "fr": "D’autres sont partis d’eux-mêmes.",
+   "en": "Others left of their own accord.",
+   "ru": "Некоторые уехали сами."
+  },
+  {
+   "a": 19.93,
+   "fr": "Boris Vycheslavtsev, rédacteur en chef de YMCA-Press,",
+   "en": "Boris Vysheslavtsev, editor-in-chief of YMCA-Press,",
+   "ru": "Борис Вышеславцев — главный редактор YMCA-Press,"
+  },
+  {
+   "a": 23.1,
+   "fr": "émigré, professeur de philosophie à l’université de Moscou.",
+   "en": "an émigré, professor of philosophy at Moscow University.",
+   "ru": "В эмиграции профессор философии Московского университета."
+  },
+  {
+   "a": 27.1,
+   "fr": "Nicolas Berdiaev, philosophe libre, qui se tient un peu",
+   "en": "Nikolai Berdyaev, a free philosopher who stands somewhat",
+   "ru": "Николай Бердяев — свободный философ, стоящий несколько"
+  },
+  {
+   "a": 29.8,
+   "fr": "à l’écart des institutions de l’État.",
+   "en": "apart from state institutions.",
+   "ru": "в стороне от государственных институций."
+  },
+  {
+   "a": 32.2,
+   "fr": "Il écrit sur la liberté de l’homme,",
+   "en": "He writes about human freedom,",
+   "ru": "Он пишет о свободе человека,"
+  },
+  {
+   "a": 33.5,
+   "fr": "sur la possibilité de s’approcher du divin",
+   "en": "about the possibility of drawing near to the divine",
+   "ru": "о возможности приблизиться к божественному"
+  },
+  {
+   "a": 35.73,
+   "fr": "par la création.",
+   "en": "through creative work.",
+   "ru": "через творчество."
+  },
+  {
+   "a": 36.73,
+   "fr": "Il est rédacteur en chef de la revue *La Voie*",
+   "en": "He is editor-in-chief of the journal *The Way*",
+   "ru": "Он главный редактор журнала «Путь»"
+  },
+  {
+   "a": 38.37,
+   "fr": "et membre du comité éditorial de YMCA-Press.",
+   "en": "and a member of YMCA-Press’s editorial board.",
+   "ru": "и член редакции YMCA-Press."
+  },
+  {
+   "a": 40.73,
+   "fr": "Boris Kroutikov",
+   "en": "Boris Krutikov",
+   "ru": "Борис Крутиков"
+  },
+  {
+   "a": 41.93,
+   "fr": "tient pendant de longues années",
+   "en": "for many years keeps",
+   "ru": "долгие годы он ведёт"
+  },
+  {
+   "a": 43.1,
+   "fr": "la comptabilité complexe de la maison et de la librairie.",
+   "en": "the complicated accounts of the publishing house and the bookshop.",
+   "ru": "сложную бухгалтерию издательства и книжного магазина."
+  },
+  {
+   "a": 46.67,
+   "fr": "Tous sont inscrits comme « *réfugié russe* » :",
+   "en": "All of them are listed as “*réfugié russe*”:",
+   "ru": "Все они обозначены как «réfugié russe» —"
+  },
+  {
+   "a": 50.0,
+   "fr": "réfugiés russes, un statut",
+   "en": "Russian refugees, a status",
+   "ru": "русские беженцы — статус,"
+  },
+  {
+   "a": 51.6,
+   "fr": "apparu au début des années 1920",
+   "en": "that appeared in the early 1920s",
+   "ru": "который возник в начале 20-х годов прошлого века,"
+  },
+  {
+   "a": 54.17,
+   "fr": "pour identifier, tant bien que mal, les anciens",
+   "en": "to somehow identify the former",
+   "ru": "чтобы как-то идентифицировать бывших"
+  },
+  {
+   "a": 55.9,
+   "fr": "sujets de l’Empire russe effondré.",
+   "en": "subjects of the collapsed Russian Empire.",
+   "ru": "подданных распавшейся Российской империи."
+  },
+  {
+   "a": 58.93,
+   "fr": "Tamara Baïmakova, membre active de",
+   "en": "Tamara Baimakova, an active member of",
+   "ru": "Тамара Баймакова — деятельница ассоциации"
+  },
+  {
+   "a": 61.47,
+   "fr": "l’Action chrétienne",
+   "en": "the Russian Student",
+   "ru": "Русского христианского"
+  },
+  {
+   "a": 62.37,
+   "fr": "des étudiants russes, très liée à YMCA-Press.",
+   "en": "Christian Movement, closely tied to YMCA-Press.",
+   "ru": "студенческого движения, тесно связанной с YMCA-Press."
+  },
+  {
+   "a": 65.17,
+   "fr": "Pendant de longues années, elle tient les dossiers",
+   "en": "For many years she handles the paperwork",
+   "ru": "Долгие годы она ведёт документооборот"
+  },
+  {
+   "a": 67.27,
+   "fr": "de la maison et de la librairie.",
+   "en": "of the publishing house and the bookshop.",
+   "ru": "издательства и книжного магазина."
+  },
+  {
+   "a": 69.6,
+   "fr": "Passons aux années 1970.",
+   "en": "Now to the 1970s.",
+   "ru": "Переносимся в 70-е."
+  },
+  {
+   "a": 71.2,
+   "fr": "Nikita Struve, directeur littéraire de YMCA-Press,",
+   "en": "Nikita Struve, literary director of YMCA-Press,",
+   "ru": "Никита Струве — литературный директор YMCA-Press,"
+  },
+  {
+   "a": 73.8,
+   "fr": "connu surtout pour sa collaboration avec Alexandre Soljenitsyne.",
+   "en": "best known for his work with Alexander Solzhenitsyn.",
+   "ru": "особенно известный сотрудничеством с Александром Солженицыным."
+  },
+  {
+   "a": 76.63,
+   "fr": "Lui est déjà français.",
+   "en": "He is already French.",
+   "ru": "А он уже француз."
+  },
+  {
+   "a": 78.1,
+   "fr": "Né à Paris en 1931,",
+   "en": "Born in Paris in 1931,",
+   "ru": "Родился в 31-м году в Париже,"
+  },
+  {
+   "a": 80.33,
+   "fr": "dans la famille Struve, des émigrés de l’Empire russe.",
+   "en": "into the Struve family, émigrés from the Russian Empire.",
+   "ru": "в семье Струве — эмигрантов из Российской империи."
+  },
+  {
+   "a": 83.5,
+   "fr": "Ou André Savine, français lui aussi.",
+   "en": "Or André Savine, also French.",
+   "ru": "Или Андрей Савин, тоже француз."
+  },
+  {
+   "a": 85.7,
+   "fr": "Né à Paris en 1946, fils d’un combattant de l’Armée blanche.",
+   "en": "Born in Paris in 1946, the son of a White Army veteran.",
+   "ru": "Родился в семье белогвардейца в 46-м году в Париже."
+  },
+  {
+   "a": 88.6,
+   "fr": "Grand bibliophile, connaisseur du livre, André Savine",
+   "en": "A great bibliophile and book connoisseur, André Savine",
+   "ru": "Крупный библиофил, знаток книги, Андрей Савин"
+  },
+  {
+   "a": 91.17,
+   "fr": "travaille dans les années 1970",
+   "en": "in the 1970s",
+   "ru": "в 70-е годы"
+  },
+  {
+   "a": 92.07,
+   "fr": "chez YMCA-Press, puis",
+   "en": "works at YMCA-Press, then",
+   "ru": "работает в YMCA-Press, а затем"
+  },
+  {
+   "a": 93.5,
+   "fr": "ouvre sa propre librairie :",
+   "en": "opens his own shop:",
+   "ru": "открывает свой собственный магазин"
+  },
+  {
+   "a": 94.67,
+   "fr": "*Le Bibliophile russe*.",
+   "en": "*Le Bibliophile russe*, “The Russian Bibliophile”.",
+   "ru": "«Le Bibliophile russe» — «Русский библиофил»."
+  },
+  {
+   "a": 97.87,
+   "fr": "Et voici un autre cas intéressant :",
+   "en": "And here is another interesting one:",
+   "ru": "А вот ещё интересно:"
+  },
+  {
+   "a": 99.3,
+   "fr": "Vladimir Chocholous, lui aussi chez YMCA-Press dans les années 1970.",
+   "en": "Vladimir Chocholous, also at YMCA-Press in the 1970s.",
+   "ru": "Владимир Хохолуш. Тоже в YMCA-Press в 70-е годы."
+  },
+  {
+   "a": 102.9,
+   "fr": "Né à Traulin, petite ville d’Ukraine occidentale, en 1937,",
+   "en": "Born in Traulin, a small town in western Ukraine, in 1937,",
+   "ru": "Родился в Траулине — городке в Западной Украине — в 37-м году —"
+  },
+  {
+   "a": 107.3,
+   "fr": "l’année de la Grande Terreur et des répressions staliniennes de masse.",
+   "en": "the year of the Great Terror and Stalin’s mass repressions.",
+   "ru": "году большого террора и массовых сталинских репрессий."
+  },
+  {
+   "a": 110.77,
+   "fr": "Pour le centenaire de YMCA-Press,",
+   "en": "For YMCA-Press’s centenary",
+   "ru": "В честь столетия YMCA-Press"
+  },
+  {
+   "a": 112.37,
+   "fr": "nous vous avons préparé une exposition.",
+   "en": "we’ve prepared an exhibition for you.",
+   "ru": "Мы подготовили для вас выставку."
+  },
+  {
+   "a": 114.3,
+   "fr": "N’hésitez pas à monter au premier étage",
+   "en": "Feel free to come upstairs",
+   "ru": "Не стесняйтесь заглянуть на 2-й этаж"
+  },
+  {
+   "a": 116.7,
+   "fr": "de notre librairie, jusqu’à fin octobre.",
+   "en": "in our bookshop until the end of October.",
+   "ru": "нашего книжного до конца октября."
+  }
+ ],
+ "paragraphes": [
+  0,
+  2,
+  9,
+  11,
+  18,
+  21,
+  26,
+  31,
+  37,
+  44,
+  48
+ ],
+ "notes": [
+  {
+   "cue": 9,
+   "type": "personne",
+   "nom": {
+    "fr": "Boris Vycheslavtsev",
+    "en": "Boris Vysheslavtsev",
+    "ru": "Борис Вышеславцев"
+   }
+  },
+  {
+   "cue": 11,
+   "type": "personne",
+   "nom": {
+    "fr": "Nicolas Berdiaev",
+    "en": "Nikolai Berdyaev",
+    "ru": "Николай Бердяев"
+   }
+  },
+  {
+   "cue": 18,
+   "type": "personne",
+   "nom": {
+    "fr": "Boris Kroutikov",
+    "en": "Boris Krutikov",
+    "ru": "Борис Крутиков"
+   }
+  },
+  {
+   "cue": 26,
+   "type": "personne",
+   "nom": {
+    "fr": "Tamara Baïmakova",
+    "en": "Tamara Baimakova",
+    "ru": "Тамара Баймакова"
+   }
+  },
+  {
+   "cue": 32,
+   "type": "personne",
+   "nom": {
+    "fr": "Nikita Struve",
+    "en": "Nikita Struve",
+    "ru": "Никита Струве"
+   }
+  },
+  {
+   "cue": 37,
+   "type": "personne",
+   "nom": {
+    "fr": "André Savine",
+    "en": "André Savine",
+    "ru": "Андрей Савин"
+   }
+  },
+  {
+   "cue": 45,
+   "type": "personne",
+   "nom": {
+    "fr": "Vladimir Chocholous",
+    "en": "Vladimir Chocholous",
+    "ru": "Владимир Хохолуш"
+   }
+  }
+ ]
+}

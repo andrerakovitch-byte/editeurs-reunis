@@ -154,6 +154,36 @@ function er_media_vertical( $id ) {
 }
 
 /**
+ * Le texte minuté d'une vidéo (2 déc. 2026, la page d'un Reel) : ses sous-titres (le début en secondes, le texte en
+ * fr, en, ru, *en italique* entre astérisques), les débuts de paragraphe, et les notes, les personnes et les livres
+ * nommés, chacune accrochée au sous-titre qui la nomme. Depuis la méta er_texte_minute (le même JSON), sinon le fichier
+ * de l'extension pour l'identifiant de la vidéo (donnees/reels/<ident>.json, tiré des sous-titres des Reels).
+ *
+ * @param int $id Le contenu.
+ * @return array{cues:array,paragraphes:array,notes:array}|null
+ */
+function er_media_texte_minute( $id ) {
+	$json = (string) get_post_meta( $id, 'er_texte_minute', true );
+	if ( '' === $json ) {
+		$ident   = sanitize_file_name( (string) get_post_meta( $id, 'er_ident', true ) );
+		$fichier = dirname( __DIR__ ) . '/donnees/reels/' . $ident . '.json';
+		if ( '' === $ident || ! is_readable( $fichier ) ) {
+			return null;
+		}
+		$json = (string) file_get_contents( $fichier ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- un fichier de l'extension.
+	}
+	$texte = json_decode( $json, true );
+	if ( ! is_array( $texte ) || empty( $texte['cues'] ) || ! is_array( $texte['cues'] ) ) {
+		return null;
+	}
+	return array(
+		'cues'        => array_values( $texte['cues'] ),
+		'paragraphes' => isset( $texte['paragraphes'] ) && is_array( $texte['paragraphes'] ) ? array_map( 'intval', $texte['paragraphes'] ) : array( 0 ),
+		'notes'       => isset( $texte['notes'] ) && is_array( $texte['notes'] ) ? $texte['notes'] : array(),
+	);
+}
+
+/**
  * Les langues d'une vidéo, dans l'ordre de la saisie : [ code => nom ].
  */
 function er_media_langues() {

@@ -1,0 +1,337 @@
+{
+ "ident": "reel-soljenitsyne",
+ "cues": [
+  {
+   "a": 0.0,
+   "fr": "Alexandre Soljenitsyne. Prix Nobel. Exilé.",
+   "en": "Alexander Solzhenitsyn. Nobel laureate. Exile.",
+   "ru": "Александр Солженицын. Нобелевский лауреат. Изгнанник."
+  },
+  {
+   "a": 3.8,
+   "fr": "L’auteur le plus célèbre de YMCA-Press.",
+   "en": "YMCA-Press’s most famous author.",
+   "ru": "Самый знаменитый автор издательства YMCA-Press."
+  },
+  {
+   "a": 7.1,
+   "fr": "Comment cette collaboration a-t-elle commencé ?",
+   "en": "So how did this collaboration begin?",
+   "ru": "Как же началась история этого сотрудничества?"
+  },
+  {
+   "a": 10.5,
+   "fr": "En 1968, les textes de deux romans",
+   "en": "In 1968, the texts of two novels",
+   "ru": "В 1968 году на Запад проникают тексты двух"
+  },
+  {
+   "a": 14.7,
+   "fr": "de Soljenitsyne interdits en URSS",
+   "en": "by Solzhenitsyn, banned in the USSR,",
+   "ru": "запрещённых в СССР"
+  },
+  {
+   "a": 16.5,
+   "fr": "parviennent à l’Ouest : *Le Premier Cercle* et *Le Pavillon des cancéreux*.",
+   "en": "reach the West: *The First Circle* and *Cancer Ward*.",
+   "ru": "романов Солженицына: «В круге первом» и «Раковый корпус»."
+  },
+  {
+   "a": 20.7,
+   "fr": "À Paris, YMCA-Press les publie",
+   "en": "In Paris, YMCA-Press publishes them",
+   "ru": "В Париже их ещё без ведома"
+  },
+  {
+   "a": 22.4,
+   "fr": "à l’insu de leur auteur, qui vit à Moscou.",
+   "en": "without the knowledge of their author, who lives in Moscow.",
+   "ru": "живущего в Москве автора издаёт YMCA-Press."
+  },
+  {
+   "a": 26.3,
+   "fr": "Et en 1970, c’est l’auteur lui-même",
+   "en": "And in 1970, the author himself",
+   "ru": "А в 1970 году уже сам"
+  },
+  {
+   "a": 29.1,
+   "fr": "qui propose au directeur de YMCA-Press, Nikita",
+   "en": "offers YMCA-Press’s director, Nikita",
+   "ru": "автор предлагает руководителю YMCA-Press Никите"
+  },
+  {
+   "a": 32.1,
+   "fr": "Struve, de publier son nouveau manuscrit.",
+   "en": "Struve, his new manuscript for publication.",
+   "ru": "Струве издание своей новой рукописи."
+  },
+  {
+   "a": 34.8,
+   "fr": "C’était *Août quatorze*,",
+   "en": "It was the novel *August 1914*,",
+   "ru": "Это был роман «Август Четырнадцатого» —"
+  },
+  {
+   "a": 37.5,
+   "fr": "le premier nœud de sa fresque historique, *La Roue rouge*.",
+   "en": "the first node of his historical epic, *The Red Wheel*.",
+   "ru": "первый узел его исторической эпопеи «Красное колесо»."
+  },
+  {
+   "a": 42.4,
+   "fr": "Le manuscrit a quitté l’URSS en secret pour l’Ouest",
+   "en": "The manuscript was smuggled out of the USSR to the West",
+   "ru": "Рукопись тайно переправили из СССР на Запад"
+  },
+  {
+   "a": 45.6,
+   "fr": "grâce à Anastassia",
+   "en": "with the help of Anastasia",
+   "ru": "при помощи Анастасии"
+  },
+  {
+   "a": 46.9,
+   "fr": "Dourova, qui travaillait à l’ambassade de France à Moscou.",
+   "en": "Durova, who worked at the French Embassy in Moscow.",
+   "ru": "Дуровой, работавшей во французском посольстве в Москве."
+  },
+  {
+   "a": 51.0,
+   "fr": "Elle était de ceux que Soljenitsyne appelait « *les invisibles* ».",
+   "en": "She was one of those Solzhenitsyn called his “invisible allies.”",
+   "ru": "Она была одной из тех, кого Солженицын называл «невидимками»."
+  },
+  {
+   "a": 54.9,
+   "fr": "Ces gens aidaient l’écrivain",
+   "en": "These people helped the writer",
+   "ru": "Эти люди помогали писателю"
+  },
+  {
+   "a": 56.9,
+   "fr": "à faire passer ses écrits en secret à l’Ouest.",
+   "en": "secretly send his work to the West.",
+   "ru": "тайно переправлять материалы на Запад."
+  },
+  {
+   "a": 60.2,
+   "fr": "Instruit par l’expérience,",
+   "en": "Taught by experience,",
+   "ru": "Научённый опытом,"
+  },
+  {
+   "a": 61.4,
+   "fr": "Soljenitsyne voulait éviter toute fuite",
+   "en": "Solzhenitsyn wanted to prevent any leak",
+   "ru": "Солженицын хотел избежать утечки"
+  },
+  {
+   "a": 63.6,
+   "fr": "du texte et toute publication",
+   "en": "of the text and any unauthorized",
+   "ru": "текста и несанкционированного"
+  },
+  {
+   "a": 65.5,
+   "fr": "non autorisée du nouveau roman.",
+   "en": "publication of the new novel.",
+   "ru": "издания нового романа"
+  },
+  {
+   "a": 67.3,
+   "fr": "Il exigeait : pas de publicité avant l’heure,",
+   "en": "He insisted: no publicity ahead of time,",
+   "ru": "и требовал: никакой преждевременной огласки,"
+  },
+  {
+   "a": 70.3,
+   "fr": "le moins de personnes possible dans le secret.",
+   "en": "as few people in the know as possible.",
+   "ru": "минимальное число посвящённых."
+  },
+  {
+   "a": 73.1,
+   "fr": "Restait un problème :",
+   "en": "One problem remained:",
+   "ru": "Оставалась одна проблема:"
+  },
+  {
+   "a": 74.9,
+   "fr": "comment l’écrivain, qui était à Moscou,",
+   "en": "how could the writer, in Moscow,",
+   "ru": "как писателю, находившемуся в Москве,"
+  },
+  {
+   "a": 77.5,
+   "fr": "pourrait-il savoir vite que son livre avait paru à Paris ?",
+   "en": "quickly find out that his book was out in Paris?",
+   "ru": "оперативно узнать, что его книга вышла в Париже?"
+  },
+  {
+   "a": 81.2,
+   "fr": "Dans une lettre à Struve du 4 février 1971,",
+   "en": "In a letter to Struve dated February 4, 1971,",
+   "ru": "В письме Струве от 4 февраля 1971 года"
+  },
+  {
+   "a": 85.9,
+   "fr": "Soljenitsyne propose une solution inattendue :",
+   "en": "Solzhenitsyn proposed an unexpected solution:",
+   "ru": "Солженицын предложил неожиданное решение:"
+  },
+  {
+   "a": 89.2,
+   "fr": "« *Cela me conviendra tout à fait*",
+   "en": "“It would suit me perfectly",
+   "ru": "«Вполне устроит меня,"
+  },
+  {
+   "a": 91.1,
+   "fr": "*que la BBC l’annonce en russe,*",
+   "en": "if the BBC announced it in Russian,",
+   "ru": "если об этом сообщит по-русски Би-би-си,"
+  },
+  {
+   "a": 94.5,
+   "fr": "*surtout à 17 h 45, quand je l’écoute d’habitude.* »",
+   "en": "especially at 5:45 p.m., when I usually listen.”",
+   "ru": "особенно в 17:45, когда я обычно слушаю»."
+  },
+  {
+   "a": 99.5,
+   "fr": "*Août quatorze* paraît en juin 1971.",
+   "en": "*August 1914* came out in June 1971.",
+   "ru": "«Август Четырнадцатого» вышел в свет в июне 1971 года."
+  },
+  {
+   "a": 104.5,
+   "fr": "En recevant son exemplaire d’auteur,",
+   "en": "On receiving his author’s copy,",
+   "ru": "Получив авторский экземпляр,"
+  },
+  {
+   "a": 106.1,
+   "fr": "Soljenitsyne écrit à Nikita Struve :",
+   "en": "Solzhenitsyn wrote to Nikita Struve:",
+   "ru": "Солженицын писал Никите Струве:"
+  },
+  {
+   "a": 108.8,
+   "fr": "« *Jamais encore on ne m’avait aussi bien édité.* »",
+   "en": "“I have never been published so well.”",
+   "ru": "«Так хорошо меня ещё никогда не издавали»."
+  },
+  {
+   "a": 113.1,
+   "fr": "Pendant vingt ans, tous les livres de Soljenitsyne",
+   "en": "For the next 20 years, all of Solzhenitsyn’s books",
+   "ru": "Следующие 20 лет все книги Солженицына"
+  },
+  {
+   "a": 116.1,
+   "fr": "ont paru en russe pour la première fois",
+   "en": "were first published in Russian",
+   "ru": "выходили по-русски впервые"
+  },
+  {
+   "a": 117.6,
+   "fr": "chez YMCA-Press, et nulle part ailleurs.",
+   "en": "by none other than YMCA-Press.",
+   "ru": "именно в издательстве YMCA-Press."
+  }
+ ],
+ "paragraphes": [
+  0,
+  3,
+  13,
+  25,
+  33
+ ],
+ "notes": [
+  {
+   "cue": 0,
+   "type": "personne",
+   "nom": {
+    "fr": "Alexandre Soljenitsyne",
+    "en": "Alexander Solzhenitsyn",
+    "ru": "Александр Солженицын"
+   }
+  },
+  {
+   "cue": 5,
+   "type": "livre",
+   "titre": {
+    "fr": "Le Premier Cercle",
+    "en": "The First Circle",
+    "ru": "В круге первом"
+   },
+   "auteur": {
+    "fr": "Alexandre Soljenitsyne",
+    "en": "Alexander Solzhenitsyn",
+    "ru": "Александр Солженицын"
+   }
+  },
+  {
+   "cue": 5,
+   "type": "livre",
+   "titre": {
+    "fr": "Le Pavillon des cancéreux",
+    "en": "Cancer Ward",
+    "ru": "Раковый корпус"
+   },
+   "auteur": {
+    "fr": "Alexandre Soljenitsyne",
+    "en": "Alexander Solzhenitsyn",
+    "ru": "Александр Солженицын"
+   }
+  },
+  {
+   "cue": 10,
+   "type": "personne",
+   "nom": {
+    "fr": "Nikita Struve",
+    "en": "Nikita Struve",
+    "ru": "Никита Струве"
+   }
+  },
+  {
+   "cue": 11,
+   "type": "livre",
+   "titre": {
+    "fr": "Août quatorze",
+    "en": "August 1914",
+    "ru": "Август Четырнадцатого"
+   },
+   "auteur": {
+    "fr": "Alexandre Soljenitsyne",
+    "en": "Alexander Solzhenitsyn",
+    "ru": "Александр Солженицын"
+   }
+  },
+  {
+   "cue": 12,
+   "type": "livre",
+   "titre": {
+    "fr": "La Roue rouge",
+    "en": "The Red Wheel",
+    "ru": "Красное колесо"
+   },
+   "auteur": {
+    "fr": "Alexandre Soljenitsyne",
+    "en": "Alexander Solzhenitsyn",
+    "ru": "Александр Солженицын"
+   }
+  },
+  {
+   "cue": 15,
+   "type": "personne",
+   "nom": {
+    "fr": "Anastassia Dourova",
+    "en": "Anastasia Durova",
+    "ru": "Анастасия Дурова"
+   }
+  }
+ ]
+}
