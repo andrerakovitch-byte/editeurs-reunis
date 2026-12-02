@@ -25,7 +25,8 @@
 .er-pd { padding-top: 0; }
 .er-pd-lettre {
 	margin: 0 calc(var(--wp--style--root--padding-right) * -1) 0 calc(var(--wp--style--root--padding-left) * -1);
-	padding: 120px var(--wp--style--root--padding-right) 72px var(--wp--style--root--padding-left);
+	/* En bas, 40 px : la place gardée sous le champ pour ce qu'on fait de l'adresse (.er-pd-mention) fait le reste. */
+	padding: 120px var(--wp--style--root--padding-right) 40px var(--wp--style--root--padding-left);
 	/* Le papier au tiers (#F1E9DA mêlé au blanc du site, à 30 %) : « à peine teintée », André, 1er déc. 2026, 20 h ;
 	   depuis G4, celui de tout le pied. */
 	background: var(--er-pd-papier);
@@ -214,7 +215,7 @@
 	.er-pd-bouton svg { display: none; }
 	.er-pd-bouton-texte { position: static; width: auto; height: auto; overflow: visible; clip: auto; }
 	.er-pd-mention { margin-top: 18px; font-size: 0.75rem; }
-	.er-pd-lettre { padding-bottom: 40px; }
+	.er-pd-lettre { padding-bottom: 24px; }
 	.er-pd-nom { margin-top: 8px; }
 	.er-pd-plan { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 20px; row-gap: 40px; margin-top: 48px; }
 	.er-pd .er-pd-tete { margin-bottom: 10px; font-size: 1.625rem; }
