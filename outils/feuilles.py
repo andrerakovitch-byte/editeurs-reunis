@@ -6,7 +6,8 @@
 assembler : les feuilles du dossier, dans l'ordre de leur nom (l'ordre où le site les charge), réunies en un seul fichier,
 sans les commentaires ni les lignes vides. C'est ce fichier que le site sert (functions.php) ; les feuilles numérotées
 restent les sources, commentées, et l'éditeur de WordPress les lit encore une par une. Lancé au déploiement
-(.github/workflows/kinsta.yml) : le fichier assemblé n'est jamais dans le dépôt.
+(.github/workflows/kinsta.yml) : le fichier assemblé n'est jamais dans le dépôt. Il doit être à la même profondeur
+que les sources (assets/site/feuille.css) : leurs adresses relatives (../fonts/) n'y sont pas réécrites.
 
 elaguer : les déclarations qu'une autre, plus loin, remplace toujours : même sélecteur, même propriété, dans le même
 contexte (ou un contexte plus large : hors de tout @media), au moins aussi importante (!important). À sélecteur

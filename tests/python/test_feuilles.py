@@ -1,6 +1,7 @@
 """outils/feuilles.py : la feuille assemblée dit la même chose que les sources ; l'élagage ne retire que des
 déclarations qu'une autre remplace toujours."""
 import pathlib
+import re
 
 import feuilles as F
 
@@ -57,3 +58,13 @@ def test_gardees():
 def test_contexte_plus_large():
     texte = '@media (min-width: 50em) {\n\t.a { color: red; }\n}\n.a { color: blue; }\n'
     assert elaguer(texte) == '.a { color: blue; }\n'
+
+
+def test_adresses_relatives_depuis_la_feuille_du_site():
+    """La feuille assemblée (le chemin du workflow) trouve les polices que les sources désignent par ../fonts/."""
+    racine = CSS.parents[3]
+    flux = (racine / '.github/workflows/kinsta.yml').read_text(encoding='utf-8')
+    sortie = racine / re.search(r'feuilles\.py assembler \S+ (\S+)', flux).group(1)
+    for texte in F.lire(CSS).values():
+        for adresse in re.findall(r'url\(["\']?(\.\./[^"\')]+)', texte):
+            assert (sortie.parent / adresse).resolve().is_file(), adresse

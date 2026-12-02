@@ -28,4 +28,4 @@ composer.lock
 *commandes*.csv
 *orders*.csv
 # La feuille de style assemblée au déploiement (outils/feuilles.py) : faite par le workflow, jamais dans le dépôt.
-/theme/editeurs-reunis/assets/feuille.css
+/theme/editeurs-reunis/assets/site/feuille.css

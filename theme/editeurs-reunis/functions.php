@@ -91,7 +91,7 @@ add_action(
 		// Sur le site, une seule feuille : les numérotées réunies dans l'ordre, sans leurs commentaires, par le
 		// déploiement (outils/feuilles.py assembler, .github/workflows/kinsta.yml) ; elle n'est pas dans le dépôt.
 		// Sans elle (un poste de travail), chaque feuille numérotée après la précédente.
-		$unique = 'assets/feuille.css';
+		$unique = 'assets/site/feuille.css';
 		if ( file_exists( get_theme_file_path( $unique ) ) ) {
 			wp_enqueue_style( 'editeurs-reunis', get_theme_file_uri( $unique ), array(), $version . '.' . filemtime( get_theme_file_path( $unique ) ) );
 		} else {

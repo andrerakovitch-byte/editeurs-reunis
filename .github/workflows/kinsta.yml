@@ -93,9 +93,10 @@ jobs:
           echo "SSH=ssh -i $HOME/.ssh/kinsta -p $PORT" >> "$GITHUB_ENV"
 
       # La feuille que le site sert : les feuilles numérotées du thème réunies dans l'ordre, sans leurs commentaires
-      # (outils/feuilles.py). Jamais dans le dépôt : faite ici, envoyée avec le thème.
+      # (outils/feuilles.py). Jamais dans le dépôt : faite ici, envoyée avec le thème. Dans assets/site/, à la même
+      # profondeur que assets/css/ : ses adresses relatives (../fonts/) mènent au même endroit.
       - name: La feuille de style du site
-        run: python3 outils/feuilles.py assembler theme/editeurs-reunis/assets/css theme/editeurs-reunis/assets/feuille.css
+        run: mkdir -p theme/editeurs-reunis/assets/site && python3 outils/feuilles.py assembler theme/editeurs-reunis/assets/css theme/editeurs-reunis/assets/site/feuille.css
 
       # Les extensions avant le thème (le thème appelle leurs fonctions), et chaque dossier mis en place d'un coup à la
       # fin de son envoi (--delay-updates) : pas de page servie entre un functions.php neuf et ses inc/ d'avant.
