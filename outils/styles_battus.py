@@ -34,9 +34,13 @@ PAGES = [
     '/', '/librairie/', '/rayon/litterature/', '/livre/dieu-et-letat/', '/auteur/alexandre-soljenitsyne/',
     '/centre-culturel/', '/centre-culturel/evenements/', '/centre-culturel/expositions/', '/journal/',
     '/ymca-press/histoire/', '/librairie/encyclopedie/age-d-argent/', '/sujet/poesie/', '/nous-trouver/',
-    '/panier/', '/mon-compte/', '/?s=pouchkine', '/page-qui-n-existe-pas/',
+    '/panier/', '/mon-compte/', '/?s=pouchkine', '/page-qui-n-existe-pas/', '/faq/', '/xenia-kirillova-nostalgie-russe/',
+    '/hommage-a-alexandre-soljenitsyne/', '/anne-marie-pelletier-resister-avec-vassily-grossman/',
+    '/centre-culturel/podcasts/', '/centre-culturel/videos/', '/ymca-press/', '/ymca-press/catalogue/',
+    '/ymca-press/amis-ymca-press/', '/mention/nouveaute/', '/promos/', '/librairie/encyclopedie/',
 ]
-EN_PLUS = 45  # pages trouvées en suivant les liens : une par sorte d'adresse (deux premiers segments, profondeur)
+EN_PLUS = 70    # pages trouvées en suivant les liens
+PAR_SORTE = 4   # au plus, de chaque sorte d'adresse (sorte())
 ETATS = (r':(hover|focus|focus-visible|focus-within|active|checked|target|visited|indeterminate|placeholder-shown|'
          r'invalid|valid|user-invalid|open|popover-open|playing|paused|disabled|enabled|empty|fullscreen|modal)\b')
 MOTIFS_ETAT = (r'(^|[-_])(is|has)-|(^|[-_])(ouverte?|fermee?|actif|active|visible|cachee?|masquee?|selected|choisie?|'
@@ -253,13 +257,20 @@ def injecter(page, feuilles):
     }""", list(feuilles.items()))
 
 
+def sorte(chemin):
+    """La sorte d'une adresse : son premier segment (sauf pour une page à la racine), le deuxième quand il y en a un
+    troisième, et la profondeur. /livre/x/ et /livre/y/ sont de la même sorte ; /centre-culturel/evenements/x/ aussi
+    que les autres rencontres ; un article à la racine, comme une page de texte."""
+    p = urlparse(chemin).path.strip('/').split('/')
+    return (p[0] if len(p) > 1 else '', p[1] if len(p) > 2 else '', len(p))
+
+
 def trouver_pages(page, site):
-    """Les pages fixes, puis une page par sorte d'adresse (premier segment, profondeur) trouvée en suivant les liens."""
-    sortes, file = set(), list(PAGES)
-    for chemin in PAGES:
-        p = urlparse(chemin).path.strip('/').split('/')
-        sortes.add((*p[:2], len(p)))
-    for depart in PAGES[:13] + ['/centre-culturel/podcasts/', '/centre-culturel/videos/', '/ymca-press/catalogue/']:
+    """Les pages fixes, puis jusqu'à PAR_SORTE pages de chaque sorte d'adresse, trouvées en suivant les liens."""
+    file, compte = list(PAGES), {}
+    departs = PAGES[:13] + ['/centre-culturel/podcasts/', '/centre-culturel/videos/', '/ymca-press/catalogue/',
+                            '/ymca-press/', '/mention/nouveaute/', '/journal/genre/chronique/']
+    for depart in departs:
         try:
             page.goto(site + depart, wait_until='domcontentloaded', timeout=60000)
             liens = page.eval_on_selector_all('a[href]', 'as => as.map(a => a.href)')
@@ -269,10 +280,9 @@ def trouver_pages(page, site):
             u = urlparse(urljoin(site, lien))
             if u.netloc != urlparse(site).netloc or u.query or '/wp-' in u.path or u.path.endswith(('.pdf', '.jpg')):
                 continue
-            p = u.path.strip('/').split('/')
-            sorte = (*p[:2], len(p))
-            if p[0] and sorte not in sortes and len(file) < len(PAGES) + EN_PLUS:
-                sortes.add(sorte)
+            s = sorte(u.path)
+            if u.path not in file and compte.get(s, 0) < PAR_SORTE and len(file) < len(PAGES) + EN_PLUS:
+                compte[s] = compte.get(s, 0) + 1
                 file.append(u.path)
     return file
 
