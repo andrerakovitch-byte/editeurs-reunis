@@ -487,7 +487,7 @@ function er_journal_contexte( $vue, $quoi, $objet ) {
 	};
 
 	if ( 'une' === $vue ) {
-		// Le prochain rendez-vous au centre, et le dernier épisode du podcast.
+		// Le prochain rendez-vous au centre.
 		if ( function_exists( 'er_evt_requete' ) ) {
 			foreach ( er_evt_requete( true ) as $evt ) {
 				if ( 'annule' === get_post_meta( $evt->ID, 'er_etat', true ) || er_evt_dure( $evt->ID ) ) {
@@ -504,24 +504,7 @@ function er_journal_contexte( $vue, $quoi, $objet ) {
 				break;
 			}
 		}
-		// Le dernier épisode dont on connaît la date (sinon le dernier publié).
-		$podcast = get_posts( array( 'post_type' => 'er_media', 'post_status' => 'publish', 'numberposts' => 1, 'meta_query' => array( array( 'key' => 'er_genre', 'value' => 'podcast' ), array( 'key' => 'er_date_connue', 'value' => '1' ) ) ) ); // phpcs:ignore WordPress.DB.SlowDBQuery
-		if ( ! $podcast ) {
-			$podcast = get_posts( array( 'post_type' => 'er_media', 'post_status' => 'publish', 'numberposts' => 1, 'meta_key' => 'er_genre', 'meta_value' => 'podcast' ) ); // phpcs:ignore WordPress.DB.SlowDBQuery
-		}
-		if ( $podcast ) {
-			$serie     = wp_get_post_terms( $podcast[0]->ID, 'er_serie', array( 'fields' => 'names' ) );
-			$titre     = html_entity_decode( get_the_title( $podcast[0] ), ENT_QUOTES, 'UTF-8' );
-			$serie     = $serie && ! is_wp_error( $serie ) ? $serie[0] : '';
-			// « Les Secrets de l'Archipel du Goulag, épisode 3 » : court, pour tenir sur la ligne.
-			if ( $serie && preg_match( '/^[ÉE]pisode\s*(\d+)/u', $titre, $m ) ) {
-				/* translators: 1: la série, 2: le numéro de l'épisode */
-				$texte = sprintf( __( '%1$s, épisode %2$s', 'er-librairie' ), $serie, $m[1] );
-			} else {
-				$texte = ( $serie ? $serie . ' · ' : '' ) . wp_trim_words( $titre, 8, '…' );
-			}
-			$groupes[] = array( __( 'Le podcast', 'er-librairie' ), array( er_journal_repere( $texte, get_permalink( $podcast[0] ) ) ) );
-		}
+		// Plus de ligne « Le podcast » sous les genres (André, 2 déc. 2026 : « enlève le podcast sur le journal stp »).
 	} elseif ( 'genre' === $quoi && $objet ) {
 		$ids = er_journal_ids_du_genre( $objet->slug );
 		if ( in_array( $objet->slug, array( 'chronique', 'recit', 'archive' ), true ) ) {
