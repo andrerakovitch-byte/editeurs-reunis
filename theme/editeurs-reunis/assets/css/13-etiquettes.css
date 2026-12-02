@@ -39,6 +39,15 @@
 .er-media-tete { margin-bottom: 2.5rem; }
 .er-media-tete .er-evt-surtitre { margin-bottom: 1.25rem; }
 .er-media-principal .er-evt-lecteur iframe { aspect-ratio: 16 / 9; }
+/* Une vidéo verticale (un Reel, inc/medias.php de l'extension) : debout, sans dépasser la hauteur de l'écran. */
+.er-media-vertical video {
+	display: block;
+	width: min(100%, 26rem, calc(82vh * 9 / 16));
+	height: auto;
+	aspect-ratio: 9 / 16;
+	background: var(--wp--preset--color--contrast);
+	object-fit: contain;
+}
 
 /* La page d'un auteur, comme une page d'encyclopédie : le portrait à gauche, le nom, ses graphies, ses dates et sa
    présentation à droite ; la biographie (la suite se déplie), les photos, les liens ; puis ses livres. */

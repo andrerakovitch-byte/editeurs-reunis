@@ -402,6 +402,17 @@ if ( ! function_exists( 'wp_parse_url' ) ) {
 	}
 }
 
+if ( ! function_exists( 'esc_url_raw' ) ) {
+	function esc_url_raw( $u ) {
+		return (string) $u;
+	}
+}
+if ( ! function_exists( 'determine_locale' ) ) {
+	function determine_locale() {
+		return $GLOBALS['er_test_locale'] ?? 'fr_FR';
+	}
+}
+
 /* Les fichiers testés ------------------------------------------------------------------------------------------ */
 
 foreach ( array(
@@ -423,6 +434,7 @@ foreach ( array(
 	'plugin/er-bascule/inc/phrases.php',
 	'plugin/er-bascule/inc/recoupement.php',
 	'plugin/er-librairie/inc/evenements.php',
+	'plugin/er-librairie/inc/medias.php',
 	'theme/editeurs-reunis/inc/bande.php',
 	'theme/editeurs-reunis/inc/tete.php',
 	'theme/editeurs-reunis/inc/fil.php',

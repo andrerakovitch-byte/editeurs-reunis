@@ -3,7 +3,11 @@
  * Les vidéos et les podcasts du centre : un contenu à part (er_media), à l'adresse
  * /centre-culturel/videos-et-podcasts/<slug>/, étiqueté comme le reste (auteurs, sujets) et rangé en séries.
  *
- * Ce qu'il garde : le lien (YouTube, SoundCloud, un fichier audio…), le genre (vidéo ou podcast), la durée.
+ * Ce qu'il garde : le lien (YouTube, SoundCloud, un fichier audio…), le genre (vidéo ou podcast), la durée. Une vidéo
+ * verticale (les Reels du centre, la série « Histoires de YMCA-Press », 2 déc. 2026) a aussi le format « vertical » et
+ * ses versions sous-titrées, une par langue (« er_versions ») : on voit celle de la langue du site, sans que la page dise
+ * ni la langue ni la durée. « wp er videos importer <dossier> » les pose (le paquet que porte une publication du dépôt,
+ * .github/workflows/kinsta.yml) ; l'accueil les fait défiler (le thème, inc/videos-defile.php).
  * L'enregistrement d'une rencontre reste sur la page de la rencontre (« Revoir, réécouter ») : ici, les vidéos et les
  * épisodes qui ne sont pas une rencontre (les podcasts, les séries des bénévoles, les entretiens). Mais la liste les
  * montre aussi, par leur rencontre, dans « Les rencontres, à revoir » (24 nov. 2026, l'audit : 44 enregistrements
@@ -63,7 +67,7 @@ add_action(
 				'hierarchical'       => false,
 			)
 		);
-		foreach ( array( 'er_lien', 'er_genre', 'er_duree', 'er_ident' ) as $cle ) {
+		foreach ( array( 'er_lien', 'er_genre', 'er_duree', 'er_ident', 'er_format', 'er_versions' ) as $cle ) {
 			register_post_meta(
 				'er_media',
 				$cle,
@@ -102,6 +106,53 @@ function er_media_liens( $id ) {
 }
 
 /**
+ * Les versions sous-titrées d'une vidéo, par langue : la méta « er_versions », une ligne « fr | lien » par langue.
+ *
+ * @param int $id Le contenu.
+ * @return array [ langue => lien ].
+ */
+function er_media_versions( $id ) {
+	$versions = array();
+	foreach ( preg_split( '/\R/', (string) get_post_meta( $id, 'er_versions', true ) ) as $ligne ) {
+		if ( preg_match( '#^\s*([a-z]{2})\s*\|\s*(https?://\S+)\s*$#i', $ligne, $m ) ) {
+			$versions[ strtolower( $m[1] ) ] = esc_url_raw( $m[2] );
+		}
+	}
+	return $versions;
+}
+
+/**
+ * La vidéo à montrer : la version dans la langue du site, sinon la française, sinon la première ; sans versions, le
+ * lien principal.
+ *
+ * @param int $id Le contenu.
+ */
+function er_media_video( $id ) {
+	$versions = er_media_versions( $id );
+	$langue   = function_exists( 'er_langue' ) ? er_langue() : substr( determine_locale(), 0, 2 );
+	if ( isset( $versions[ $langue ] ) ) {
+		return $versions[ $langue ];
+	}
+	if ( isset( $versions['fr'] ) ) {
+		return $versions['fr'];
+	}
+	if ( $versions ) {
+		return reset( $versions );
+	}
+	$liens = er_media_liens( $id );
+	return $liens ? $liens[0][1] : '';
+}
+
+/**
+ * Une vidéo verticale (un Reel) ?
+ *
+ * @param int $id Le contenu.
+ */
+function er_media_vertical( $id ) {
+	return 'vertical' === get_post_meta( $id, 'er_format', true );
+}
+
+/**
  * Faute d'image : une vignette typographique sur le bleu du centre.
  *
  * @param int $id Le contenu.
@@ -129,6 +180,9 @@ add_action(
 					. '<option value="video"' . selected( $genre, 'video', false ) . '>' . esc_html__( 'Vidéo', 'er-librairie' ) . '</option>'
 					. '<option value="podcast"' . selected( $genre, 'podcast', false ) . '>' . esc_html__( 'Podcast', 'er-librairie' ) . '</option></select></td></tr>';
 				echo '<tr><th scope="row"><label for="er_duree">' . esc_html__( 'Durée (minutes)', 'er-librairie' ) . '</label></th><td><input type="number" min="0" class="small-text" id="er_duree" name="er_duree" value="' . esc_attr( (string) get_post_meta( $post->ID, 'er_duree', true ) ) . '"></td></tr>';
+				echo '<tr><th scope="row">' . esc_html__( 'Format', 'er-librairie' ) . '</th><td><label><input type="checkbox" name="er_format" value="vertical"' . checked( er_media_vertical( $post->ID ), true, false ) . '> ' . esc_html__( 'Vidéo verticale (un Reel) : elle défile sur l’accueil', 'er-librairie' ) . '</label></td></tr>';
+				echo '<tr><th scope="row"><label for="er_versions">' . esc_html__( 'Versions sous-titrées', 'er-librairie' ) . '</label></th><td><textarea class="large-text code" rows="3" id="er_versions" name="er_versions">' . esc_textarea( (string) get_post_meta( $post->ID, 'er_versions', true ) ) . '</textarea>'
+					. '<p class="description">' . esc_html__( 'Un fichier vidéo par langue, une ligne chacun : « fr | lien », « en | lien », « ru | lien ». La page montre celle de la langue du site, sinon la française.', 'er-librairie' ) . '</p></td></tr>';
 				echo '</tbody></table>';
 			},
 			'er_media',
@@ -148,6 +202,8 @@ add_action(
 		$duree = trim( sanitize_text_field( wp_unslash( $_POST['er_duree'] ?? '' ) ) );
 		update_post_meta( $id, 'er_genre', 'podcast' === $genre ? 'podcast' : 'video' );
 		update_post_meta( $id, 'er_duree', '' === $duree ? '' : (string) absint( $duree ) );
+		update_post_meta( $id, 'er_format', isset( $_POST['er_format'] ) ? 'vertical' : '' );
+		update_post_meta( $id, 'er_versions', sanitize_textarea_field( wp_unslash( $_POST['er_versions'] ?? '' ) ) );
 	}
 );
 
@@ -210,6 +266,14 @@ function er_media_bloc_lecteur( $id ) {
 		$parties[] = sprintf( __( '%d min', 'er-librairie' ), $duree );
 	}
 	$html = '<p class="er-evt-surtitre er-points-centre">' . esc_html( implode( ' · ', $parties ) ) . '</p>';
+	$video = er_media_vertical( $id ) ? er_media_video( $id ) : '';
+	if ( preg_match( '/\.(mp4|webm|m4v|mov)(\?|$)/i', $video ) ) {
+		// Un Reel : debout, dans la langue du site (ses sous-titres sont dans l'image), l'affiche avant qu'on le lance.
+		$affiche = get_the_post_thumbnail_url( $id, 'full' );
+		return '<div class="er-media-tete">' . $html . '<figure class="er-evt-media er-media-principal er-media-vertical">'
+			. '<video src="' . esc_url( $video ) . '" controls playsinline preload="metadata" width="720" height="1280"' . ( $affiche ? ' poster="' . esc_url( $affiche ) . '"' : '' ) . '></video>'
+			. '</figure></div>';
+	}
 	foreach ( $liens as $i => list( $titre, $url ) ) {
 		$html .= '<figure class="er-evt-media' . ( 0 === $i ? ' er-media-principal' : '' ) . '">' . er_evt_lecteur( $url ) . ( $titre ? '<figcaption>' . esc_html( $titre ) . '</figcaption>' : '' ) . '</figure>';
 	}
@@ -323,4 +387,172 @@ function er_media_bloc_liste( $genre ) {
 		)
 		: '';
 	return $bande . '<div class="er-autour alignwide">' . $html . '</div>';
+}
+
+/* Les vidéos verticales : l'import -----------------------------------------------------------------------------------
+ *
+ * wp er videos importer <dossier> : le dossier du paquet (son manifeste.json, les fichiers vidéo et les affiches), que
+ * le déploiement apporte depuis une publication du dépôt. Une vidéo se reconnaît à son identifiant (er_ident) :
+ * relancé, l'import ne crée rien en double et ne touche pas à ce qu'on a modifié.
+ */
+
+/**
+ * Pose une vidéo verticale, ses versions sous-titrées et son affiche.
+ *
+ * @param array  $v       { ident, titre, chapo, texte, serie, episode, affiche, versions : { fr : fichier, … } }.
+ * @param string $dossier Le dossier des fichiers.
+ * @param string $date    La date de publication (Y-m-d H:i:s), la même pour tout le paquet.
+ * @return string|WP_Error Ce qui a été fait.
+ */
+function er_media_poser_verticale( $v, $dossier, $date ) {
+	$ident = sanitize_key( (string) ( $v['ident'] ?? '' ) );
+	if ( '' === $ident || empty( $v['titre'] ) || empty( $v['versions'] ) || ! is_array( $v['versions'] ) ) {
+		return new WP_Error( 'er_videos', 'Entrée incomplète : ' . $ident );
+	}
+	$deja = get_posts(
+		array(
+			'post_type'   => 'er_media',
+			'post_status' => 'any',
+			'meta_key'    => 'er_ident', // phpcs:ignore WordPress.DB.SlowDBQuery
+			'meta_value'  => $ident, // phpcs:ignore WordPress.DB.SlowDBQuery
+			'numberposts' => 1,
+			'fields'      => 'ids',
+			'lang'        => '',
+		)
+	);
+	if ( $deja ) {
+		return 'déjà là (' . $deja[0] . '), laissée telle quelle';
+	}
+	require_once ABSPATH . 'wp-admin/includes/file.php';
+	require_once ABSPATH . 'wp-admin/includes/media.php';
+	require_once ABSPATH . 'wp-admin/includes/image.php';
+
+	$titre = (string) $v['titre'];
+	$id    = wp_insert_post(
+		wp_slash(
+			array(
+				'post_type'    => 'er_media',
+				'post_status'  => 'draft',
+				'post_title'   => $titre,
+				'post_excerpt' => wp_kses( (string) ( $v['chapo'] ?? '' ), array( 'em' => array() ) ),
+				'post_content' => wp_kses_post( (string) ( $v['texte'] ?? '' ) ),
+				'post_date'    => $date,
+				'menu_order'   => (int) ( $v['episode'] ?? 0 ),
+			)
+		),
+		true
+	);
+	if ( is_wp_error( $id ) ) {
+		return $id;
+	}
+	$poses   = array();
+	$annuler = function ( $erreur ) use ( $id, &$poses ) {
+		foreach ( $poses as $piece ) {
+			wp_delete_attachment( $piece, true );
+		}
+		wp_delete_post( $id, true );
+		return $erreur;
+	};
+	$poser = function ( $fichier, $nom, $legende ) use ( $id, $dossier, &$poses ) {
+		$source = trailingslashit( $dossier ) . basename( (string) $fichier );
+		if ( ! is_readable( $source ) ) {
+			return new WP_Error( 'er_videos', 'Fichier introuvable : ' . $source );
+		}
+		// media_handle_sideload déplace le fichier : on lui en donne une copie.
+		$copie = wp_tempnam( $source );
+		copy( $source, $copie );
+		$piece = media_handle_sideload(
+			array(
+				'name'     => $nom . '.' . strtolower( pathinfo( $source, PATHINFO_EXTENSION ) ),
+				'tmp_name' => $copie,
+			),
+			$id,
+			$legende
+		);
+		if ( ! is_wp_error( $piece ) ) {
+			$poses[] = (int) $piece;
+		}
+		return $piece;
+	};
+
+	$liens = array();
+	foreach ( $v['versions'] as $langue => $fichier ) {
+		$langue = sanitize_key( $langue );
+		$piece  = $poser( $fichier, $ident . '-' . $langue, $titre . ' (' . $langue . ')' );
+		if ( is_wp_error( $piece ) ) {
+			return $annuler( $piece );
+		}
+		$liens[ $langue ] = (string) wp_get_attachment_url( $piece );
+	}
+	if ( ! empty( $v['affiche'] ) ) {
+		$piece = $poser( $v['affiche'], $ident, $titre );
+		if ( is_wp_error( $piece ) ) {
+			return $annuler( $piece );
+		}
+		set_post_thumbnail( $id, $piece );
+	}
+
+	update_post_meta( $id, 'er_ident', $ident );
+	update_post_meta( $id, 'er_genre', 'video' );
+	update_post_meta( $id, 'er_format', 'vertical' );
+	$lignes = array();
+	foreach ( $liens as $langue => $lien ) {
+		$lignes[] = $langue . ' | ' . $lien;
+	}
+	update_post_meta( $id, 'er_versions', implode( "\n", $lignes ) );
+	update_post_meta( $id, 'er_lien', $liens['fr'] ?? reset( $liens ) );
+	if ( ! empty( $v['serie'] ) ) {
+		wp_set_object_terms( $id, (string) $v['serie'], 'er_serie' );
+	}
+	if ( function_exists( 'pll_set_post_language' ) ) {
+		pll_set_post_language( $id, 'fr' );
+	}
+	if ( function_exists( 'er_etiqueter' ) && function_exists( 'er_evt_auteurs_connus' ) ) {
+		er_etiqueter( $id, $titre . ' ' . wp_strip_all_tags( (string) ( $v['chapo'] ?? '' ) . ' ' . (string) ( $v['texte'] ?? '' ) ), er_evt_auteurs_connus() );
+	}
+	wp_update_post(
+		array(
+			'ID'          => $id,
+			'post_status' => 'publish',
+		)
+	);
+	return 'créée (' . $id . '), ' . count( $liens ) . ' versions';
+}
+
+if ( defined( 'WP_CLI' ) && WP_CLI ) {
+	/**
+	 * Pose les vidéos verticales d'un dossier : wp er videos importer <dossier> (son manifeste.json, les vidéos et les
+	 * affiches).
+	 *
+	 * @param array $args Le dossier.
+	 */
+	WP_CLI::add_command(
+		'er videos importer',
+		function ( $args ) {
+			$dossier = untrailingslashit( isset( $args[0] ) ? (string) $args[0] : '' );
+			$fichier = $dossier . '/manifeste.json';
+			if ( ! is_readable( $fichier ) ) {
+				WP_CLI::error( 'Manifeste introuvable : ' . $fichier );
+			}
+			$manifeste = json_decode( (string) file_get_contents( $fichier ), true ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- un fichier local du workflow.
+			if ( ! is_array( $manifeste ) ) {
+				WP_CLI::error( 'Manifeste illisible : ' . $fichier );
+			}
+			$date = current_time( 'mysql' );
+			$rate = 0;
+			foreach ( $manifeste as $v ) {
+				$fait = er_media_poser_verticale( (array) $v, $dossier, $date );
+				if ( is_wp_error( $fait ) ) {
+					WP_CLI::warning( ( $v['ident'] ?? '?' ) . ' : ' . $fait->get_error_message() );
+					++$rate;
+					continue;
+				}
+				WP_CLI::log( ( $v['ident'] ?? '?' ) . ' : ' . $fait );
+			}
+			if ( $rate ) {
+				WP_CLI::error( $rate . ' vidéo(s) non posée(s).' );
+			}
+			WP_CLI::success( 'Vidéos posées.' );
+		}
+	);
 }

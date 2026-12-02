@@ -1,0 +1,233 @@
+/* --------------------------------------------------------------------------
+   Les vidéos du centre, qui défilent de côté (2 déc. 2026, planche « B2 · Le grand titre » du canevas « Les vidéos
+   sur le site — propositions ») : le module de l'accueil qui suit le journal. Le fond doux après le blanc ; un grand
+   titre en Garamond ; les Reels debout en 9:16, la rencontre filmée couchée en 16:9, à 12 px l'une de l'autre ; en bas,
+   le trait qui avance et les deux flèches, à droite. Le contenu : inc/videos-defile.php ; le défilement et l'aperçu au
+   survol : assets/js/une-videos-defile.js.
+   -------------------------------------------------------------------------- */
+
+.er-accueil > .er-videos-defile { margin-block: 0 !important; }
+
+.er-videos-defile {
+	--er-vd-gar: "EB Garamond", Garamond, "Times New Roman", serif;
+	--er-vd-ecart: 12px;
+	--er-vd-debout: 15rem; /* 240 px. */
+	--er-vd-haut: calc(var(--er-vd-debout) * 16 / 9); /* 427 px : la hauteur de la ligne. */
+	padding-block: 6rem;
+	background: var(--wp--preset--color--doux);
+	color: var(--wp--preset--color--contrast);
+}
+
+/* L'en-tête : le grand titre ; à droite, le lien vers toutes les vidéos, sur la ligne de base du titre. */
+.er-vd-tete {
+	display: flex;
+	align-items: flex-end;
+	justify-content: space-between;
+	gap: 20px;
+	margin: 0 var(--wp--style--root--padding-right) 48px var(--wp--style--root--padding-left);
+}
+.er-vd-sur {
+	margin: 0;
+	font-family: var(--er-vd-gar);
+	font-size: clamp(2.25rem, 3.9vw, 3.5rem); /* 56 px à 1440. */
+	font-weight: 400;
+	font-feature-settings: "liga", "onum";
+	line-height: 1.04;
+	letter-spacing: -0.02em;
+}
+.er-vd-tout {
+	padding-bottom: 8px;
+	font-size: 0.875rem;
+	font-weight: 600;
+	white-space: nowrap;
+	color: inherit;
+	text-decoration: underline;
+	text-decoration-thickness: 1px;
+	text-underline-offset: 0.35em;
+}
+
+/* La ligne : elle part de la marge et file jusqu'au bord de l'écran ; on s'arrête toujours au début d'une vidéo. */
+.er-vd-piste {
+	display: flex;
+	align-items: flex-start;
+	gap: var(--er-vd-ecart);
+	margin: 0;
+	padding: 0 var(--wp--style--root--padding-right) 0 var(--wp--style--root--padding-left);
+	list-style: none;
+	overflow-x: auto;
+	overscroll-behavior-x: contain;
+	scroll-snap-type: x mandatory;
+	scroll-padding-inline: var(--wp--style--root--padding-left) var(--wp--style--root--padding-right);
+	scrollbar-width: none;
+}
+.er-vd-piste::-webkit-scrollbar { display: none; }
+
+.er-vd-carte {
+	flex: none;
+	margin: 0;
+	scroll-snap-align: start;
+}
+.er-vd-carte.est-debout { width: var(--er-vd-debout); }
+.er-vd-carte.est-couchee { width: calc(var(--er-vd-haut) * 16 / 9); } /* 759 px : la même hauteur, en 16:9. */
+.er-vd-carte > a {
+	display: flex;
+	flex-direction: column;
+	color: inherit;
+	text-decoration: none;
+}
+.er-vd-piste:focus-visible,
+.er-vd-carte > a:focus-visible,
+.er-vd-tout:focus-visible,
+.er-vd-fleche:focus-visible {
+	outline: 2px solid var(--wp--preset--color--accent-texte);
+	outline-offset: 4px;
+}
+
+/* L'image : l'affiche, puis, au survol, la vidéo par-dessus, sans le son. */
+.er-vd-cadre {
+	position: relative;
+	display: block;
+	width: 100%;
+	height: var(--er-vd-haut);
+	overflow: hidden;
+	background: var(--wp--preset--color--contrast);
+}
+.er-vd-carte.est-couchee .er-vd-cadre { background: var(--wp--preset--color--pierre); }
+.er-vd-cadre > img,
+.er-vd-cadre > video,
+.er-vd-cadre > .er-media-vignette {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+}
+.er-vd-cadre > img,
+.er-vd-cadre > video {
+	display: block;
+	object-fit: cover;
+}
+.er-vd-cadre > .er-media-vignette {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+.er-vd-apercu {
+	opacity: 0;
+	transition: opacity 0.3s ease;
+}
+.er-vd-apercu.est-en-cours { opacity: 1; }
+.er-vd-carte.est-couchee .er-vd-cadre > img { transition: transform 0.6s ease; }
+.er-vd-carte.est-couchee > a:hover .er-vd-cadre > img { transform: scale(1.03); }
+@media (prefers-reduced-motion: reduce) {
+	.er-vd-apercu { display: none; }
+	.er-vd-carte.est-couchee .er-vd-cadre > img { transition: none; }
+	.er-vd-carte.est-couchee > a:hover .er-vd-cadre > img { transform: none; }
+}
+
+/* La série ; le titre ; le chapô. */
+.er-vd-serie {
+	margin-top: 18px;
+	font-size: 0.625rem;
+	font-weight: 600;
+	line-height: 1.4;
+	letter-spacing: 0.16em;
+	text-transform: uppercase;
+	color: var(--wp--preset--color--discret);
+}
+.er-vd-titre {
+	display: block;
+	margin-top: 8px;
+	padding-right: 12px;
+	font-family: var(--er-vd-gar);
+	font-size: 1.5rem;
+	font-weight: 400;
+	font-feature-settings: "liga", "onum";
+	line-height: 1.15;
+	letter-spacing: -0.01em;
+	text-wrap: pretty;
+}
+.er-vd-chapo {
+	display: block;
+	margin-top: 10px;
+	padding-right: 12px;
+	font-size: 0.875rem;
+	line-height: 1.55;
+	color: var(--wp--preset--color--encre-2);
+}
+.er-vd-carte.est-couchee .er-vd-chapo { color: var(--wp--preset--color--discret); }
+
+/* En bas : le trait qui avance (sa longueur, la part qu'on voit ; sa place, où l'on en est) et les deux flèches. */
+.er-vd-bas {
+	display: flex;
+	align-items: center;
+	gap: 32px;
+	margin: 40px var(--wp--style--root--padding-right) 0 var(--wp--style--root--padding-left);
+}
+.er-vd-barre {
+	position: relative;
+	flex: 1;
+	height: 2px;
+	background: var(--wp--preset--color--filet);
+}
+.er-vd-barre > span {
+	position: absolute;
+	top: 0;
+	left: var(--er-vd-x, 0%);
+	width: var(--er-vd-w, 72%);
+	height: 2px;
+	background: var(--wp--preset--color--contrast);
+	transition: left 0.15s linear;
+}
+.er-vd-fleches {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+}
+.er-vd-fleche {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 44px;
+	height: 44px;
+	padding: 0;
+	border: 1.5px solid var(--wp--preset--color--contrast);
+	border-radius: 50%;
+	background: var(--wp--preset--color--doux);
+	color: var(--wp--preset--color--contrast);
+	cursor: pointer;
+	transition: background-color 0.2s ease, color 0.2s ease;
+}
+.er-vd-fleche[hidden] { display: none; }
+.er-vd-fleche:hover:not(:disabled) {
+	background: var(--wp--preset--color--contrast);
+	color: var(--wp--preset--color--doux);
+}
+.er-vd-fleche:disabled {
+	border-color: var(--wp--preset--color--filet);
+	color: #B5B5B0;
+	cursor: default;
+}
+.er-videos-defile:not(.est-pilote) .er-vd-bas,
+.er-videos-defile.est-court .er-vd-bas { display: none; }
+
+/* Au téléphone : on fait défiler au doigt, sans flèches ; la vidéo suivante dépasse. */
+@media (max-width: 781px) {
+	.er-videos-defile {
+		--er-vd-debout: 62vw;
+		padding-block: 4rem;
+	}
+	.er-vd-tete {
+		flex-wrap: wrap;
+		align-items: baseline;
+		margin-bottom: 28px;
+	}
+	.er-vd-tout { padding-bottom: 0; }
+	.er-vd-carte.est-couchee { width: 84vw; }
+	.er-vd-carte.est-couchee .er-vd-cadre {
+		height: auto;
+		aspect-ratio: 16 / 9;
+	}
+	.er-vd-titre { font-size: 1.375rem; }
+	.er-vd-bas { margin-top: 28px; }
+	.er-vd-fleches { display: none; }
+}
