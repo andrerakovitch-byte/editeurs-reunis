@@ -14,6 +14,7 @@ une image avant | après | différence (rouge), réduite.
 import argparse
 import io
 import os
+import re
 import subprocess
 import sys
 
@@ -40,8 +41,10 @@ HAUTEUR_MAX = 6000  # Le haut de la page suffit à voir une mise en page ; au-de
 CALME = '*, *::before, *::after { animation: none !important; transition: none !important; caret-color: transparent !important; }'
 
 
-def feuilles(revision):
-    """Les feuilles du thème à une révision, réunies dans l'ordre de chargement."""
+def feuilles(revision, site):
+    """Les feuilles du thème à une révision, réunies dans l'ordre de chargement. Leurs adresses relatives (../fonts/)
+    deviennent absolues : servies à une autre adresse, ou glissées dans la page, elles mèneraient ailleurs (le 2 déc.
+    2026, l'après retombait sur le Times et chaque titre en Garamond comptait comme un écart)."""
     def montrer(chemin):
         return subprocess.run(['git', 'show', f'{revision}:{chemin}'], capture_output=True, text=True).stdout
 
@@ -50,7 +53,7 @@ def feuilles(revision):
     css = montrer('theme/editeurs-reunis/style.css')
     for nom in sorted(n for n in noms if n.endswith('.css')):
         css += '\n' + montrer(f'theme/editeurs-reunis/assets/css/{nom}')
-    return css
+    return re.sub(r'url\((["\']?)\.\./', rf'url(\1{site}/wp-content/themes/editeurs-reunis/assets/', css)
 
 
 def cliche(page):
@@ -141,7 +144,7 @@ def main():
     ap.add_argument('--seuil', type=float, default=0.001, help='la part de pixels à partir de laquelle un écart compte')
     args = ap.parse_args()
     os.makedirs(args.sortie, exist_ok=True)
-    css_avant, css_apres = feuilles(args.avant), feuilles(args.apres)
+    css_avant, css_apres = feuilles(args.avant, args.site), feuilles(args.apres, args.site)
     if not css_avant.strip() or not css_apres.strip():
         sys.exit('Une des révisions n’a pas de feuille de style.')
     lignes, planches = [], []
