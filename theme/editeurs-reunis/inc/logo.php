@@ -1,6 +1,7 @@
 <?php
 /**
- * Le nom du centre, dans l'en-tête, le plan (≡) et le pied (1er déc. 2026, 22 h 50).
+ * Le nom du centre, dans l'en-tête et le plan (≡) (1er déc. 2026, 22 h 50). Le pied a le sien, en très grand, toujours
+ * en Garamond (G4, 2 déc. 2026 ; inc/pied.php).
  *
  * André : « code cette dernière option », puis « propose deux versions sur le site avec les deux logos ». Les deux
  * noms sont écrits dans la page, et la feuille assets/css/46-logo-garamond.css n'en montre qu'un :

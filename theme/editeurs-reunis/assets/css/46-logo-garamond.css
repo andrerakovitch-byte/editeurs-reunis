@@ -3,8 +3,9 @@
    rubriques rapprochées et agrandies »).
 
    Le nom : par défaut « Centre Soljenitsyne » en EB Garamond, sur une ligne, 42 px dans la barre (31 px au
-   téléphone, 30 px dans la barre compacte), le même dans le pied. Avec ?logo=capitales (inc/logo.php), le nom en
-   capitales espacées, tel qu'il était (02-en-tete.css, 26-pied.css, 29-en-tete-retenu.css).
+   téléphone, 30 px dans la barre compacte). Avec ?logo=capitales (inc/logo.php), le nom en capitales espacées, tel
+   qu'il était (02-en-tete.css, 29-en-tete-retenu.css). Le pied a le sien, en très grand et toujours en Garamond
+   (G4, 2 déc. 2026 ; 26-pied.css).
 
    Les rubriques, dans les deux versions : Librairie, Maison d'édition, Centre culturel, Journal en Garamond 25 px,
    en bas de casse, 22 px entre elles (au lieu des capitales Montserrat de 12 px, à 36 px). */
@@ -29,15 +30,12 @@ html .er-logo .er-logo-cs {
 	font-feature-settings: "liga", "onum";
 	white-space: nowrap;
 }
-html:not(.er-logo-capitales) .er-barre .er-logo,
-html:not(.er-logo-capitales) .er-pd .er-logo { line-height: 1; }
-html .er-pd .er-logo .er-logo-cs { font-size: 2.25rem; }
+html:not(.er-logo-capitales) .er-barre .er-logo { line-height: 1; }
 @media (min-width: 782px) {
 	html header.er-haut.est-compacte .er-barre .er-logo .er-logo-cs { font-size: 1.875rem; }
 }
 @media (max-width: 781px) {
 	html .er-barre .er-logo .er-logo-cs { font-size: 1.9375rem; }
-	html .er-pd .er-logo .er-logo-cs { font-size: 1.75rem; }
 }
 
 /* Les quatre rubriques. */

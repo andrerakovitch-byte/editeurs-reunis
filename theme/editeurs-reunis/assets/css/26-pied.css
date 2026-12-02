@@ -1,19 +1,21 @@
 /* --------------------------------------------------------------------------
-   Le pied de page (26 nov. 2026, planche « P · Le blanc », avec les corrections d'André) : très espacé. En haut,
-   l'inscription à la newsletter, en grand, sur le fond papier (la lettre C, 1er déc. 2026) ; au milieu, l'arborescence du site en cinq colonnes, un point de couleur
-   par maison ; tout en bas, en petit, le nom, les bénévoles, les langues. Le contenu : inc/pied.php.
+   Le pied de page : G4 du canevas « Le pied : le nom en très grand » (André, 2 déc. 2026). Tout sur le papier au
+   tiers, d'un seul tenant : l'inscription à la lettre (la lettre C), le nom « Centre Soljenitsyne » en EB Garamond de
+   marge à marge, l'arborescence en quatre colonnes tout en Garamond, la ligne des mentions. Le contenu : inc/pied.php.
    -------------------------------------------------------------------------- */
 
 .er-pd {
-	--er-pd-air: 10rem;
-	padding: var(--er-pd-air) var(--wp--style--root--padding-right) 4rem var(--wp--style--root--padding-left);
-	background: var(--wp--preset--color--base);
+	--er-pd-papier: #FAF6EF;
+	--er-pd-filet: #E9E1D3;
+	padding: 0 var(--wp--style--root--padding-right) 0 var(--wp--style--root--padding-left);
+	background: var(--er-pd-papier);
 	color: var(--wp--preset--color--contrast);
+	/* Le nom se mesure à la largeur du pied, marges ôtées (cqi). */
+	container-type: inline-size;
 }
 .er-pd a { color: inherit; text-decoration: none; }
 .er-pd a:hover { text-decoration: underline; text-underline-offset: 0.3em; text-decoration-thickness: 1px; }
 .er-pd a:focus-visible { outline: 2px solid var(--wp--preset--color--accent-texte); outline-offset: 3px; border-radius: 2px; }
-.er-pd .er-pd-souligne { text-decoration: underline; text-underline-offset: 0.3em; text-decoration-thickness: 1px; }
 
 /* L'inscription : la lettre C, sur le fond papier, de bord à bord, en haut du pied (André, 1er déc. 2026). Une
    phrase en Garamond 72, « Recevoir la lettre du centre culturel à [votre adresse] → », le champ souligné dans la
@@ -23,9 +25,10 @@
 .er-pd { padding-top: 0; }
 .er-pd-lettre {
 	margin: 0 calc(var(--wp--style--root--padding-right) * -1) 0 calc(var(--wp--style--root--padding-left) * -1);
-	padding: 120px var(--wp--style--root--padding-right) 104px var(--wp--style--root--padding-left);
-	/* Le papier au tiers (#F1E9DA mêlé au blanc du site, à 30 %) : « à peine teintée », André, 1er déc. 2026, 20 h. */
-	background: #FAF6EF;
+	padding: 120px var(--wp--style--root--padding-right) 72px var(--wp--style--root--padding-left);
+	/* Le papier au tiers (#F1E9DA mêlé au blanc du site, à 30 %) : « à peine teintée », André, 1er déc. 2026, 20 h ;
+	   depuis G4, celui de tout le pied. */
+	background: var(--er-pd-papier);
 }
 .er-pd-form { position: relative; margin: 0; }
 .er-pd-reponse { max-width: 16em; }
@@ -126,83 +129,82 @@
 	.er-pd-mention { transform: none; transition: none; }
 }
 
-/* L'arborescence. */
+/* Le nom, de marge à marge : EB Garamond, -0,02 em, 704 px de large à 100 px ; 14,1 % de la largeur du pied (marges
+   ôtées) le fait tenir juste. 181 px à 1 440 px de large. */
+.er-pd-nom {
+	margin: 16px 0 0;
+	font-family: "EB Garamond", Garamond, "Times New Roman", serif;
+	font-size: 12.4vw;
+	font-size: 14.1cqi;
+	font-weight: 400;
+	line-height: 0.86;
+	letter-spacing: -0.02em;
+	white-space: nowrap;
+	font-feature-settings: "liga", "onum";
+	-webkit-font-smoothing: auto;
+	-moz-osx-font-smoothing: auto;
+}
+.er-pd .er-pd-nom a:hover { text-decoration: none; }
+
+/* L'arborescence : quatre colonnes, le titre en Garamond 34 px, les liens en Garamond 20 px, à l'encre 2. */
 .er-pd-plan {
 	display: grid;
-	grid-template-columns: repeat(5, minmax(0, 1fr));
-	column-gap: 40px;
-	padding-top: 4rem;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	column-gap: 24px;
+	row-gap: 56px;
+	margin-top: 72px;
 }
 .er-pd .er-pd-tete {
-	display: flex;
-	align-items: center;
-	gap: 10px;
-	margin: 0;
-	font-family: inherit;
-	font-size: 0.6875rem;
-	font-weight: 600;
-	line-height: 1.4;
-	letter-spacing: 0.16em;
-	text-transform: uppercase;
+	margin: 0 0 18px;
+	font-family: "EB Garamond", Garamond, "Times New Roman", serif;
+	font-size: 2.125rem;
+	font-weight: 400;
+	line-height: 1.12;
+	letter-spacing: -0.012em;
+	font-feature-settings: "liga", "onum";
 }
-.er-pd-point { flex: none; width: 7px; height: 7px; border-radius: 50%; }
-.er-pd-point[data-maison="librairie"] { background: var(--wp--preset--color--point-librairie); }
-.er-pd-point[data-maison="ymca"] { background: var(--wp--preset--color--point-ymca); }
-.er-pd-point[data-maison="centre"] { background: var(--wp--preset--color--point-centre); }
-.er-pd-liste {
-	display: flex;
-	flex-direction: column;
-	gap: 12px;
-	margin: 28px 0 0;
+.er-pd-liste,
+.er-pd-texte {
+	margin: 0;
 	padding: 0;
 	list-style: none;
-	font-size: 1.0625rem;
-	font-weight: 500;
-	line-height: 1.35;
+	font-family: "EB Garamond", Garamond, "Times New Roman", serif;
+	font-size: 1.25rem;
+	font-weight: 400;
+	line-height: 1.85;
+	font-feature-settings: "liga", "onum";
+	color: var(--wp--preset--color--encre-2);
 }
 .er-pd-liste li { margin: 0; }
-.er-pd-texte { margin: 20px 0 0; font-size: 1.0625rem; font-weight: 500; line-height: 1.35; }
-.er-pd-tete + .er-pd-texte { margin-top: 28px; }
-/* Sous la lettre, l'arborescence vient tout de suite, sans blanc ni filet (André, 1er déc. 2026). */
-.er-pd-lettre + .er-pd-plan { margin-top: 0; border-top: 0; }
+.er-pd-texte + .er-pd-texte { margin-top: 12px; }
+.er-pd .er-pd-fort { color: var(--wp--preset--color--contrast); }
 
-/* Tout en bas. */
+/* La ligne des mentions : le © sur la première ligne, les liens sur la seconde, les langues au bout. */
 .er-pd-bas {
 	display: flex;
 	justify-content: space-between;
 	align-items: flex-end;
-	gap: 40px;
-	margin-top: var(--er-pd-air);
-	padding-top: 40px;
-	border-top: 1px solid var(--wp--preset--color--filet);
-}
-/* Le nom, le même que dans l'en-tête (assets/css/02-en-tete.css, .er-barre .er-logo) : 15 px, gras, 0,72 em entre
-   les lettres, 1,33 d'interligne ; 10 px au téléphone. */
-.er-pd .er-logo { line-height: 1.33; }
-.er-pd .er-logo a { font-size: 0.9375rem; letter-spacing: 0.72em; white-space: nowrap; }
-.er-pd .er-logo a:hover { text-decoration: none; }
-.er-pd-petit {
-	max-width: 34em;
-	margin: 0;
+	gap: 32px;
+	margin-top: 40px;
+	padding: 24px 0 40px;
+	border-top: 1px solid var(--er-pd-filet);
 	font-size: 0.8125rem;
 	line-height: 1.6;
 	color: var(--wp--preset--color--discret);
 }
-.er-pd-petit .er-pd-souligne,
+.er-pd-mentions,
+.er-pd-langues { margin: 0; }
+.er-pd-mentions a { text-decoration: underline; text-underline-offset: 0.25em; text-decoration-thickness: 1px; }
+.er-pd-langues { white-space: nowrap; }
 .er-pd-langues .est-actuelle { color: var(--wp--preset--color--contrast); }
-.er-pd-fin { white-space: nowrap; text-align: right; }
 
-/* Sur un écran moyen : l'arborescence sur trois colonnes, le nom au-dessus du reste. */
-@media (min-width: 782px) and (max-width: 1180px) {
-	.er-pd-plan { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 64px; }
-	/* Le nom sur sa ligne, le reste dessous. */
-	.er-pd-bas { flex-wrap: wrap; row-gap: 32px; }
-	.er-pd .er-logo { flex-basis: 100%; }
+/* Sur un écran moyen : l'arborescence sur deux colonnes. */
+@media (min-width: 782px) and (max-width: 1100px) {
+	.er-pd-plan { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 /* Au téléphone : l'inscription sous le titre, l'arborescence sur deux colonnes, le bas empilé. */
 @media (max-width: 781px) {
-	.er-pd { --er-pd-air: 5.5rem; padding-top: 0; }
 	.er-pd-lettre { padding: 64px 20px 56px; margin-inline: calc(var(--wp--style--root--padding-left) * -1) calc(var(--wp--style--root--padding-right) * -1); }
 	.er-pd-phrase, .er-pd-reponse { font-size: 2.625rem; line-height: 1.19; }
 	.er-pd-br { display: inline; }
@@ -212,10 +214,11 @@
 	.er-pd-bouton svg { display: none; }
 	.er-pd-bouton-texte { position: static; width: auto; height: auto; overflow: visible; clip: auto; }
 	.er-pd-mention { margin-top: 18px; font-size: 0.75rem; }
-	.er-pd-plan { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 24px; row-gap: 64px; }
+	.er-pd-lettre { padding-bottom: 40px; }
+	.er-pd-nom { margin-top: 8px; }
+	.er-pd-plan { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 20px; row-gap: 40px; margin-top: 48px; }
+	.er-pd .er-pd-tete { margin-bottom: 10px; font-size: 1.625rem; }
 	.er-pd-liste,
-	.er-pd-texte { font-size: 1rem; }
-	.er-pd-bas { flex-direction: column; align-items: flex-start; }
-	.er-pd-fin { white-space: normal; text-align: left; }
-	.er-pd .er-logo a { font-size: 0.625rem; }
+	.er-pd-texte { font-size: 1.125rem; line-height: 1.7; }
+	.er-pd-bas { flex-direction: column; align-items: flex-start; gap: 16px; }
 }

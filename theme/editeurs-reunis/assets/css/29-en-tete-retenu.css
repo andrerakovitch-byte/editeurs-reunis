@@ -432,8 +432,6 @@ html.er-em-plan-ouvert .er-mn-outils { border-inline-start-color: transparent; }
 	.er-barre .er-logo { min-width: 0; }
 	.er-barre .er-logo a { letter-spacing: clamp(0.36em, 4vw - 8.4px, 0.72em); }
 	.er-barre .er-logo a:lang(ru) { letter-spacing: clamp(0.25em, 4vw - 10px, 0.72em); }
-	.er-pd .er-logo a { letter-spacing: clamp(0.36em, 4vw - 6.7px, 0.72em); }
-	.er-pd .er-logo a:lang(ru) { letter-spacing: clamp(0.25em, 4vw - 7.8px, 0.72em); }
 	/* Les boutons du menu, sans le rectangle gris d'iOS au toucher. */
 	.er-em-menu, .er-mp a, .er-mp button { -webkit-tap-highlight-color: transparent; }
 }
