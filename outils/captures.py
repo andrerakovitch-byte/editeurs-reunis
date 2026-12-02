@@ -35,6 +35,12 @@ PAGES = [
     '/librairie/encyclopedie/age-d-argent/',
     '/sujet/poesie/',
     '/nous-trouver/',
+    '/centre-culturel/evenements/rencontre-avec-lhistorien-nicolas-werth/',
+    '/centre-culturel/expositions/je-m-appelle-la-guerre/',
+    '/centre-culturel/videos-et-podcasts/episode-1-le-recit-de-larrestation-larchipel-du-goulag/',
+    '/xenia-kirillova-nostalgie-russe/',
+    '/auteur/ossip-mandelstam/',
+    '/panier/',
 ]
 LARGEURS = [360, 420, 600, 640, 700, 720, 760, 781, 800, 860, 900, 960, 1024, 1099, 1100, 1180, 1240, 1279, 1280, 1440]
 HAUTEUR_MAX = 6000  # Le haut de la page suffit à voir une mise en page ; au-delà, des listes longues.
