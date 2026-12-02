@@ -5,7 +5,10 @@
  * fait défiler la page ; la souris, ou le clavier, la choisit aussi. La colonne reste accrochée sous l'en-tête
  * (position: sticky) : ce script l'accroche au bas de l'en-tête tel qu'il est et lui donne toute la hauteur sous
  * l'en-tête, pour que sa bande (le prix, le bouton) soit au bas de l'écran une fois accrochée ; avant, le bas de
- * l'écran la coupe. Au téléphone, la colonne est cachée : le script ne fait rien et les titres restent noirs.
+ * l'écran la coupe. Au téléphone, la colonne est cachée et les titres restent noirs.
+ *
+ * Il accroche aussi le titre courant (le nom du temps de chaque rubrique, T4, 2 déc. 2026) au bas de l'en-tête, sur
+ * l'ordinateur comme au téléphone, et lui donne son ombre une fois accroché.
  */
 ( function () {
 	'use strict';
@@ -16,6 +19,7 @@
 	}
 	var colonne = index.querySelector( '.er-index-image' );
 	var lignes = Array.prototype.slice.call( index.querySelectorAll( '.er-index-ligne' ) );
+	var titres = Array.prototype.slice.call( index.querySelectorAll( '.er-index-rubrique-titre' ) );
 	var panneaux = Array.prototype.slice.call( index.querySelectorAll( '.er-index-panneau' ) );
 	if ( ! colonne || ! lignes.length || lignes.length !== panneaux.length ) {
 		return;
@@ -49,12 +53,17 @@
 
 	function suivre() {
 		attente = false;
+		var haut = accroche();
+		index.style.setProperty( '--er-index-haut', haut + 'px' );
+		titres.forEach( function ( titre ) {
+			var r = titre.getBoundingClientRect();
+			titre.classList.toggle( 'est-colle', r.top <= haut + 1 && r.bottom > haut );
+		} );
 		var pilote = enService();
 		index.classList.toggle( 'est-pilote', pilote );
 		if ( ! pilote ) {
 			return;
 		}
-		var haut = accroche();
 		colonne.style.top = haut + 'px';
 		// Toujours toute la hauteur sous l'en-tête, même avant d'être accrochée : l'image n'est pas réduite pour tenir
 		// sous la phrase, c'est le bas de l'écran qui la coupe (Y3b, 26 nov.).

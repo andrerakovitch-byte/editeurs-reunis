@@ -8,7 +8,7 @@
 
 .er-accueil > .er-index { margin-block: 0 !important; }
 
-/* Sous le triptyque de l'accueil, 64 px ; le trait noir d'« À la une » et le haut de l'image s'alignent (Y3b). */
+/* Sous le triptyque de l'accueil, 64 px ; le haut de la première barre et le haut de l'image s'alignent (Y3b). */
 .er-index {
 	padding-top: 4rem;
 	background: var(--wp--preset--color--base);
@@ -30,20 +30,29 @@
 	min-width: 0;
 	padding: 0 3.5rem 0 var(--wp--style--root--padding-left);
 }
-.er-index-rubrique + .er-index-rubrique { margin-top: 3.5rem; }
-/* R1, « tout en Garamond, sans pastille » (André, 1er déc. 2026, 23 h : « ok pour R1 ») : la tête de la rubrique, le
-   surtitre et le nom en Garamond, au gris, sans couleur de maison ; la liste se lit comme une table des matières. */
+/* Le titre courant (T4, 2 déc. 2026 : « T4 code stp ») : le nom du temps, « Bientôt », « Nouveau », « Récemment », dans
+   une barre de toute la largeur de la colonne, filet à l'encre dessous. Elle reste accrochée sous l'en-tête tant
+   qu'on lit sa rubrique ; la rubrique suivante la pousse (l'écart entre deux rubriques est dans la première, pour
+   que la barre ne disparaisse pas avant que l'autre arrive). Accrochée, une ombre légère (une-index.js). Plus de
+   trait noir au-dessus : la barre suffit. Le surtitre et le nom restent en Garamond, au gris (R1, 1er déc.). */
+.er-index-rubrique { padding-bottom: 3.5rem; }
 .er-index-rubrique-titre {
-	margin: 0;
-	padding-top: 0.75rem;
-	border-top: 2px solid var(--wp--preset--color--contrast);
+	position: sticky;
+	top: var(--er-index-haut, calc(var(--wp-admin--admin-bar--height, 0px) + var(--er-ligne, 48px)));
+	z-index: 2;
+	margin: 0 -3.5rem 0 calc(-1 * var(--wp--style--root--padding-left));
+	padding: 1rem 3.5rem 0.875rem var(--wp--style--root--padding-left);
+	border-bottom: 1px solid var(--wp--preset--color--contrast);
+	background: var(--wp--preset--color--base);
 	font-family: "EB Garamond", Garamond, "Times New Roman", serif;
-	font-size: 1.375rem;
+	font-size: 1.625rem;
 	font-weight: 400;
-	line-height: 1.18;
+	line-height: 1.154;
 	letter-spacing: -0.012em;
 	font-feature-settings: "liga", "onum";
+	transition: box-shadow 0.2s ease;
 }
+.er-index-rubrique-titre.est-colle { box-shadow: 0 10px 18px -12px rgba(28, 28, 28, 0.18); }
 .er-index-lignes { list-style: none; margin: 0; padding: 0; }
 .er-index-ligne {
 	position: relative;
@@ -114,7 +123,7 @@
 	align-items: center;
 	box-sizing: border-box;
 	min-height: var(--er-index-bande-h);
-	margin-top: 3.5rem;
+	margin-top: 0; /* L'écart est au bas de la dernière rubrique, sous sa barre. */
 	padding: 0;
 	border-top: 2px solid var(--wp--preset--color--contrast);
 }
@@ -260,7 +269,13 @@
 	.er-index-image { display: none; }
 	.er-index { padding-top: 2.5rem; }
 	.er-index-liste { padding: 0 var(--wp--style--root--padding-right) 3.5rem var(--wp--style--root--padding-left); }
-	.er-index-rubrique + .er-index-rubrique { margin-top: 2.5rem; }
+	.er-index-rubrique { padding-bottom: 2.5rem; }
+	.er-index-rubrique-titre {
+		margin: 0 calc(-1 * var(--wp--style--root--padding-right)) 0 calc(-1 * var(--wp--style--root--padding-left));
+		padding: 0.75rem var(--wp--style--root--padding-right) 0.625rem var(--wp--style--root--padding-left);
+		font-size: 1.375rem;
+		line-height: 1.18;
+	}
 	.er-index-ligne {
 		display: grid;
 		grid-template-columns: minmax(0, 1fr) auto;
@@ -276,7 +291,7 @@
 	.er-index-vignette .er-couverture-typo { display: block; width: 100%; height: auto; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12), 0 6px 14px rgba(0, 0, 0, 0.1); }
 	.er-index-vignette.est-photo { width: 4.5rem; }
 	.er-index-vignette.est-photo img { aspect-ratio: 1; object-fit: cover; box-shadow: none; }
-	.er-index-fin { min-height: 0; margin-top: 2.5rem; padding-top: 1.125rem; }
+	.er-index-fin { min-height: 0; margin-top: 0; padding-top: 1.125rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -286,6 +301,7 @@
 	.er-index-vue .er-couverture-typo,
 	.er-index.est-pilote .er-index-titre,
 	.er-index-qui,
+	.er-index-rubrique-titre,
 	.er-index-liens a,
 	.er-index-fil { transition: none !important; }
 }

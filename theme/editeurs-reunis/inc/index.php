@@ -8,10 +8,15 @@
  * qu'on fait défiler la page (assets/js/une-index.js), avec en bas une seule ligne : ce que la gauche ne dit pas (un
  * éditeur et une langue, une entrée, une durée, une signature), le prix s'il y en a un, un bouton.
  *
- * Tout se lit dans le site à chaque affichage, rien n'est recopié : la prochaine rencontre et les deux
- * suivantes, la dernière parution d'YMCA-Press (de l'année ou de la précédente), le dernier podcast, les sept
- * dernières nouveautés de la librairie (la mention « nouveauté ») ; puis, mois par mois, les rencontres passées, les
- * vidéos et les articles du journal, les dix plus récents, les plus anciens sous « Plus tôt ».
+ * Trois temps, dans cet ordre (O5, avec le titre courant T4, retenu le 2 déc. 2026 : « T4 code stp ») :
+ * « Bientôt », la prochaine rencontre et les deux suivantes ; « Nouveau », la dernière parution d'YMCA-Press (de
+ * l'année ou de la précédente), le dernier podcast, les sept dernières nouveautés de la librairie (la mention
+ * « nouveauté ») ; « Récemment », les rencontres passées, les vidéos et les articles du journal, les dix plus récents.
+ * Tout se lit dans le site à chaque affichage, rien n'est recopié.
+ *
+ * Le nom du temps est le titre courant : il reste accroché sous l'en-tête tant qu'on lit sa rubrique, puis la suivante
+ * le pousse (22-index.css). Un seul mot, sans compte ni flèches, et plus de mois : les dates s'écrivent en entier
+ * (« Lundi 30 novembre à 19 h », « 16 novembre »), André, 2 déc.
  *
  * Au-dessus de chaque titre, seulement la date, ou « Nouveauté », « Parution », « Podcast » (25 nov. : « enlève
  * rencontre, remplace arrivage par nouveauté ») ; le genre se comprend au bouton (« Réserver ma place », « Lire »…).
@@ -22,19 +27,37 @@
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Le jour, en court : « 16 nov. » (en français) ; ailleurs, le format court de la langue.
+ * Le jour, en entier : « 16 novembre », « 1er décembre » ; l'année en plus quand ce n'est pas celle-ci (« 16 novembre
+ * 2025 »). Ailleurs qu'en français, le format long de la langue (les mois ne sont plus des titres : 2 déc. 2026).
  *
  * @param int $ts Le moment.
  */
 function er_index_jour( $ts ) {
 	$fuseau = new DateTimeZone( 'Europe/Paris' );
+	$d      = ( new DateTimeImmutable( '@' . $ts ) )->setTimezone( $fuseau );
+	$annee  = $d->format( 'Y' ) !== wp_date( 'Y', null, $fuseau );
 	if ( 'fr' !== substr( determine_locale(), 0, 2 ) ) {
-		return wp_date( _x( 'j M', 'date d’une ligne de l’index de l’accueil', 'editeurs-reunis' ), $ts, $fuseau );
+		return $annee
+			? wp_date( _x( 'F j, Y', 'date d’une ligne de l’index de l’accueil, une autre année', 'editeurs-reunis' ), $ts, $fuseau )
+			: wp_date( _x( 'F j', 'date d’une ligne de l’index de l’accueil', 'editeurs-reunis' ), $ts, $fuseau );
 	}
-	$mois = array( 1 => 'janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.' );
-	$d    = ( new DateTimeImmutable( '@' . $ts ) )->setTimezone( $fuseau );
+	$mois = array( 1 => 'janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre' );
 	$j    = (int) $d->format( 'j' );
-	return ( 1 === $j ? '1er' : $j ) . "\u{00A0}" . $mois[ (int) $d->format( 'n' ) ];
+	return ( 1 === $j ? '1er' : $j ) . "\u{00A0}" . $mois[ (int) $d->format( 'n' ) ] . ( $annee ? ' ' . $d->format( 'Y' ) : '' );
+}
+
+/**
+ * Le jour et l'heure d'une rencontre à venir, en entier, avec sa capitale : « Lundi 30 novembre à 19 h ».
+ *
+ * @param int $id La rencontre.
+ * @param int $ts Son début, si la date manque au format de la barre d'informations.
+ */
+function er_index_quand_rencontre( $id, $ts ) {
+	$quand = function_exists( 'er_info_quand' ) ? er_info_quand( $id ) : '';
+	if ( '' === $quand ) {
+		return $ts ? er_index_jour( $ts ) : '';
+	}
+	return mb_strtoupper( mb_substr( $quand, 0, 1 ) ) . mb_substr( $quand, 1 );
 }
 
 /**
@@ -181,7 +204,7 @@ function er_index_rencontre( $p, $a_venir ) {
 	return er_index_ligne(
 		array(
 			'maison'      => 'centre',
-			'quand'       => $a_venir && function_exists( 'er_info_quand_court' ) ? er_info_quand_court( $id ) : ( $debut ? er_index_jour( $debut->getTimestamp() ) : '' ),
+			'quand'       => $a_venir ? er_index_quand_rencontre( $id, $debut ? $debut->getTimestamp() : 0 ) : ( $debut ? er_index_jour( $debut->getTimestamp() ) : '' ),
 			'ts'          => $debut ? $debut->getTimestamp() : (int) get_post_time( 'U', true, $id ),
 			'titre'       => '<span' . ( preg_match( '/\p{Cyrillic}/u', $titre ) ? ' lang="ru"' : '' ) . '>' . esc_html( $titre ) . '</span>',
 			'lien'        => get_permalink( $id ),
@@ -340,10 +363,12 @@ function er_index_produits( $args ) {
 }
 
 /**
- * Les rubriques de l'index : [ titre, lignes ]. La première, « À la une » : ce qui vient, ce qui vient d'arriver.
+ * Les rubriques de l'index : [ titre, lignes ], les trois temps (O5) : « Bientôt », « Nouveau », « Récemment ». Une
+ * rubrique sans ligne ne se montre pas.
  */
 function er_index_rubriques() {
-	$haut       = array();
+	$bientot    = array();
+	$nouveau    = array();
 	$maintenant = ( new DateTimeImmutable( 'now', new DateTimeZone( 'Europe/Paris' ) ) )->modify( '-2 hours' )->format( 'Y-m-d H:i' );
 	$rencontres = function ( $a_venir, $nombre ) use ( $maintenant ) {
 		$q = new WP_Query(
@@ -379,7 +404,7 @@ function er_index_rubriques() {
 		$vitrine = 0;
 	}
 	foreach ( $prochaines as $rang => $p ) {
-		$haut[] = array( 'grand' => 0 === $rang ) + er_index_rencontre( $p, true );
+		$bientot[] = array( 'grand' => 0 === $rang ) + er_index_rencontre( $p, true );
 	}
 
 	// La dernière parution d'YMCA-Press, de l'année ou de la précédente.
@@ -433,7 +458,7 @@ function er_index_rubriques() {
 	}
 	$vus    = array();
 	foreach ( $ymca as $produit ) {
-		$haut[] = er_index_livre( $produit, __( 'Parution', 'editeurs-reunis' ) );
+		$nouveau[] = er_index_livre( $produit, __( 'Parution', 'editeurs-reunis' ) );
 		$vus[]  = $produit->get_id();
 	}
 
@@ -448,7 +473,7 @@ function er_index_rubriques() {
 		)
 	);
 	foreach ( $podcasts->posts as $p ) {
-		$haut[] = er_index_media( $p, __( 'Podcast', 'editeurs-reunis' ) );
+		$nouveau[] = er_index_media( $p, __( 'Podcast', 'editeurs-reunis' ) );
 	}
 
 	// Les sept dernières nouveautés de la librairie.
@@ -469,10 +494,10 @@ function er_index_rubriques() {
 			)
 		) as $produit
 	) {
-		$haut[] = er_index_livre( $produit, __( 'Nouveauté', 'editeurs-reunis' ) );
+		$nouveau[] = er_index_livre( $produit, __( 'Nouveauté', 'editeurs-reunis' ) );
 	}
 
-	// Ce qui s'est passé : les rencontres, les vidéos, les articles, les dix plus récents, mois par mois.
+	// Ce qui s'est passé : les rencontres, les vidéos, les articles, les dix plus récents.
 	$passe = array();
 	foreach ( $rencontres( false, 8 ) as $p ) {
 		if ( $vitrine && (int) $p->ID === (int) $vitrine ) {
@@ -507,30 +532,12 @@ function er_index_rubriques() {
 	usort( $passe, fn( $a, $b ) => $b['ts'] <=> $a['ts'] );
 	$passe = array_slice( $passe, 0, 10 );
 
-	// La première rubrique a son titre, « À la une », sur un trait noir comme les mois qui suivent (Y3b, 26 nov.).
-	$rubriques = $haut ? array( array( __( 'À la une', 'editeurs-reunis' ), $haut ) ) : array();
-	$fuseau    = new DateTimeZone( 'Europe/Paris' );
-	$ce_mois   = new DateTimeImmutable( 'first day of this month 00:00', $fuseau );
-	$limite    = $ce_mois->modify( '-2 months' )->getTimestamp();
-	$plus_tot  = __( 'Plus tôt', 'editeurs-reunis' );
-	foreach ( $passe as $ligne ) {
-		if ( $ligne['ts'] >= $limite ) {
-			$titre = wp_date( 'F', $ligne['ts'], $fuseau );
-			$titre = mb_strtoupper( mb_substr( $titre, 0, 1 ) ) . mb_substr( $titre, 1 );
-			if ( wp_date( 'Y', $ligne['ts'], $fuseau ) !== $ce_mois->format( 'Y' ) ) {
-				$titre .= ' ' . wp_date( 'Y', $ligne['ts'], $fuseau );
-			}
-		} else {
-			$titre = $plus_tot;
-		}
-		$dernier = count( $rubriques ) - 1;
-		if ( $dernier >= 0 && $rubriques[ $dernier ][0] === $titre ) {
-			$rubriques[ $dernier ][1][] = $ligne;
-		} else {
-			$rubriques[] = array( $titre, array( $ligne ) );
-		}
-	}
-	return $rubriques;
+	$rubriques = array(
+		array( __( 'Bientôt', 'editeurs-reunis' ), $bientot ),
+		array( __( 'Nouveau', 'editeurs-reunis' ), $nouveau ),
+		array( __( 'Récemment', 'editeurs-reunis' ), $passe ),
+	);
+	return array_values( array_filter( $rubriques, fn( $r ) => (bool) $r[1] ) );
 }
 
 /**
@@ -573,7 +580,8 @@ function er_index_html() {
 	$panneaux  = '';
 	$rang      = 0;
 	foreach ( $rubriques as list( $titre, $lignes ) ) {
-		$liste .= '<div class="er-index-rubrique">' . ( '' !== $titre ? '<h3 class="er-index-rubrique-titre">' . esc_html( $titre ) . '</h3>' : '' ) . '<ol class="er-index-lignes">';
+		// Le nom du temps, accroché sous l'en-tête tant qu'on lit sa rubrique (T4, 2 déc. 2026).
+		$liste .= '<div class="er-index-rubrique"><h3 class="er-index-rubrique-titre">' . esc_html( $titre ) . '</h3><ol class="er-index-lignes">';
 		foreach ( $lignes as $l ) {
 			$actif   = 0 === $rang ? ' est-actif' : '';
 			$vignette = er_index_image( $l, 'woocommerce_thumbnail', '72px' );
