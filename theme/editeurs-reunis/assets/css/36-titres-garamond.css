@@ -226,19 +226,19 @@ html:is(.er-titres-grands, .er-titres-tres-grands) :is(.er-mn-rayons, .er-em-ray
 	font-feature-settings: "liga", "onum";
 }
 html:is(.er-titres-grands, .er-titres-tres-grands) .er-mn-rayons { gap: 8px; }
-/* Le panneau des langues ouvert, à l'ordinateur (« Français Русский English ») : en Garamond, à la taille des grands
-   mots des panneaux (André, 2 déc. 2026). */
+/* Le panneau des langues ouvert, à l'ordinateur (« Français Русский English ») : en Garamond (André, 2 déc. 2026),
+   aussi grand que l'ancien Montserrat de 48 px (« tu peux me augmenter les taille oui ») : 62 px, sans ajustement. */
 @media (min-width: 782px) {
-	html:is(.er-titres-grands, .er-titres-tres-grands) .er-infos .er-choix-langue-liste { gap: 11px 0.6em; }
+	html:is(.er-titres-grands, .er-titres-tres-grands) .er-infos .er-choix-langue-liste { gap: 4px 0.5em; }
 	html:is(.er-titres-grands, .er-titres-tres-grands) .er-infos .er-choix-langue-lien {
 		font-family: "EB Garamond", Garamond, "Times New Roman", serif;
 		-webkit-font-smoothing: auto;
 		-moz-osx-font-smoothing: auto;
-		font-size: 1.6875rem;
+		font-size: 3.875rem;
 		font-weight: 400;
-		letter-spacing: -0.01em;
-		line-height: 1.6;
-		font-size-adjust: 0.6;
+		letter-spacing: -0.015em;
+		line-height: 1.1;
+		font-size-adjust: none;
 		font-feature-settings: "liga", "onum";
 	}
 }
