@@ -125,7 +125,8 @@ function er_pied_html() {
 	);
 
 	$visite = '<div class="er-pd-colonne"><h2 class="er-pd-tete">' . esc_html__( 'Nous rendre visite', 'editeurs-reunis' ) . '</h2>'
-		. '<p class="er-pd-texte">11, rue de la Montagne-Sainte-Geneviève<br>75005 Paris</p>'
+		// L'adresse ouvre Google Maps (André, 2 déc. 2026), dans un nouvel onglet ; au téléphone, l'application.
+		. '<p class="er-pd-texte"><a class="er-pd-adresse" href="' . esc_url( 'https://www.google.com/maps/search/?api=1&query=' . rawurlencode( '11 rue de la Montagne-Sainte-Geneviève, 75005 Paris' ) ) . '" target="_blank" rel="noopener">11, rue de la Montagne-Sainte-Geneviève<br>75005 Paris<span class="screen-reader-text"> ' . esc_html__( '(Google Maps, nouvel onglet)', 'editeurs-reunis' ) . '</span></a></p>'
 		. '<p class="er-pd-texte">' . esc_html__( 'Du mardi au samedi', 'editeurs-reunis' ) . '<br>' . wp_kses_post( __( 'de 10&nbsp;h&nbsp;30 à 18&nbsp;h&nbsp;30', 'editeurs-reunis' ) ) . '</p>'
 		// Des traits d'union insécables : l'adresse ne se coupe qu'avant l'arobase.
 		. '<p class="er-pd-texte"><a href="mailto:les-editeurs-reunis@orange.fr">' . "les\u{2011}editeurs\u{2011}reunis<wbr>@orange.fr" . '</a><br>'
