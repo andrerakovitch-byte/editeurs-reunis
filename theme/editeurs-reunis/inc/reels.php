@@ -3,7 +3,7 @@
  * La page d'un Reel (2 déc. 2026, planche « U9 · En noir, les flèches au bord » du canevas « Les vidéos sur le site —
  * propositions », avec les retouches d'André) : l'humeur de TikTok, en grand écran, dans le noir de la salle.
  *
- * Sous l'en-tête habituel et le sous-menu du centre, les épisodes de la série en fil : chacun prend la hauteur de
+ * Sous l'en-tête habituel et le sous-menu du centre, les vidéos de la série en fil (sans compteur d'épisodes) : chacune prend la hauteur de
  * l'écran, on fait défiler pour passer au suivant, et le défilement s'arrête sur chaque épisode. Le fil tourne en
  * boucle (André, 2 déc. 2026) : après le dernier épisode revient le premier, avant le premier le dernier. À gauche, calés en bas,
  * la série et l'épisode, le titre en Garamond, le chapô en deux tons et « Partager » ; au milieu, la vidéo, avec ses
@@ -308,12 +308,9 @@ function er_reels_page( $id ) {
 		$affi   = get_the_post_thumbnail_url( $p, 'large' );
 		$lien   = get_permalink( $p );
 		$balise = $ici ? 'h1' : 'h2';
-		/* translators: 1: le numéro de l'épisode, 2: le nombre d'épisodes */
-		$numero  = sprintf( __( 'Épisode %1$d sur %2$d', 'editeurs-reunis' ), $i + 1, $total );
-		$numero  = '' !== $serie ? $serie . ' · ' . $numero : $numero;
 		$diapos .= '<article class="er-reels-diapo' . ( $ici ? ' est-en-vue' : '' ) . '" data-i="' . (int) $i . '" data-lien="' . esc_url( $lien ) . '" data-titre="' . esc_attr( wp_strip_all_tags( $titre ) ) . '">'
 			. '<div class="er-reels-infos">'
-			. '<p class="er-reels-numero">' . esc_html( $numero ) . '</p>'
+			. ( '' !== $serie ? '<p class="er-reels-numero">' . esc_html( $serie ) . '</p>' : '' ) // La série seule : pas de compteur d'épisodes (André, 2 déc. 2026).
 			. '<' . $balise . ' class="er-reels-titre">' . $titre . '</' . $balise . '>'
 			. ( '' !== $chapo ? '<p class="er-reels-chapo">' . er_reels_chapo( $chapo ) . '</p>' : '' )
 			. '<button type="button" class="er-reels-partager">' . er_reels_picto( 'partager', 18 ) . '<span class="er-reels-partager-mot">' . esc_html__( 'Partager', 'editeurs-reunis' ) . '</span></button>'

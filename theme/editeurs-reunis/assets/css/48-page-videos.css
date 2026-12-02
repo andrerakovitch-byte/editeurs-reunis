@@ -87,20 +87,6 @@
 	.er-pv-couchee > a:hover .er-pv-cadre > img { transform: none; }
 }
 
-/* Le numéro de l'épisode, en haut à gauche de l'affiche. */
-.er-pv-numero {
-	position: absolute;
-	top: 10px;
-	left: 12px;
-	z-index: 1;
-	font-family: var(--er-pv-gar);
-	font-size: 30px;
-	font-feature-settings: "lnum";
-	line-height: 1;
-	color: var(--wp--preset--color--base);
-	text-shadow: 0 1px 8px rgba(0, 0, 0, 0.45);
-}
-
 /* Le surtitre (la date, la série) ; le titre ; le chapô ou la ligne de qui parlait. */
 .er-pv-surtitre {
 	margin-top: 16px;

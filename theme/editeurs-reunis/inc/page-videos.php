@@ -162,12 +162,12 @@ function er_pv_fines( $html ) {
 }
 
 /**
- * Une carte debout : l'affiche, le numéro de l'épisode, la vidéo au survol ; le titre ; le chapô.
+ * Une carte debout : l'affiche, la vidéo au survol ; le titre ; le chapô. Sans numéro d'épisode (André, 2 déc. 2026 :
+ * pas de compteur d'épisodes).
  *
  * @param WP_Post $p Le contenu.
- * @param int     $n Le numéro.
  */
-function er_pv_carte_debout( $p, $n ) {
+function er_pv_carte_debout( $p ) {
 	$video  = function_exists( 'er_media_video' ) ? er_media_video( $p->ID ) : '';
 	$image  = get_the_post_thumbnail(
 		$p,
@@ -185,7 +185,7 @@ function er_pv_carte_debout( $p, $n ) {
 	$chapo  = has_excerpt( $p ) ? er_pv_fines( wp_kses( $p->post_excerpt, array( 'em' => array() ) ) ) : '';
 	return '<li class="er-pv-debout"><a href="' . esc_url( get_permalink( $p ) ) . '">'
 		. '<span class="er-pv-cadre">' . ( $image ? $image : ( function_exists( 'er_media_vignette' ) ? er_media_vignette( $p->ID ) : '' ) ) . $apercu
-		. '<span class="er-pv-numero" aria-hidden="true">' . esc_html( (string) $n ) . '</span></span>'
+		. '</span>'
 		. '<span class="er-pv-titre">' . er_pv_titre( $p ) . '</span>'
 		. ( '' !== $chapo ? '<span class="er-pv-chapo">' . $chapo . '</span>' : '' )
 		. '</a></li>';
@@ -236,8 +236,8 @@ function er_page_videos() {
 		$titre = $terme && '' !== trim( (string) $terme->description ) ? trim( wp_strip_all_tags( $terme->description ) ) : $nom;
 		$ancre = 'serie-' . ( $terme ? $terme->slug : 'reels' );
 		$cartes = '';
-		foreach ( $s['posts'] as $i => $p ) {
-			$cartes .= er_pv_carte_debout( $p, $p->menu_order > 0 ? $p->menu_order : $i + 1 );
+		foreach ( $s['posts'] as $p ) {
+			$cartes .= er_pv_carte_debout( $p );
 		}
 		$entrees[] = array(
 			'texte'   => $nom,
