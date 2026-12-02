@@ -16,24 +16,29 @@
 	.er-rayonnage:has(.er-facettes) > .er-rayonnage__livres { grid-column: 2 / span 2; min-width: 0; }
 }
 
-/* La rangée du haut, à l'ordinateur (planche « La répartition · 1 ») : entre deux filets, sur toute la largeur,
-   « Masquer les filtres » / « Afficher les filtres » toujours à la même place, le nombre de livres, le tri et la vue.
-   Masqués, les filtres laissent toute la largeur aux livres, six par rangée. Au téléphone, la barre au-dessus des
-   livres et le panneau des filtres restent comme avant. */
+/* La rangée du haut, à l'ordinateur : « Masquer les filtres » / « Afficher les filtres », le nombre de livres, le tri
+   et la vue. Filtres masqués (canevas « sous-menus », H2, retenue le 2 déc. 2026) : une ligne discrète, sans filets,
+   entre le sous-menu et les livres, à 28 px de l'un et de l'autre ; les livres prennent toute la largeur, six par
+   rangée. « Afficher » et « Masquer » sur la même ligne, au même endroit, filtres affichés ou non : un interrupteur
+   (André : « à condition que le afficher masquer soit sur la même ligne pour faire on/off »). Au téléphone, la barre
+   au-dessus des livres et le panneau des filtres restent comme avant. */
 .er-rangee { display: none; }
 @media (min-width: 782px) {
 	.er-rayonnage:has(.er-rangee) .er-tri { display: none; }
+	.er-bande + .er-rayonnage { margin-block-start: 28px; }
 	.er-rayonnage .er-rangee {
 		grid-column: 1 / -1;
 		display: flex;
 		align-items: center;
 		gap: 12px;
-		min-height: 56px;
-		margin-bottom: 32px;
-		border-block: 1px solid var(--wp--preset--color--filet);
+		min-height: 24px;
+		margin-bottom: 28px;
 		font-size: 15px;
 		line-height: 1.4;
 	}
+	/* Les livres à 28 px sous la ligne, sans les 20 px de la mise en page des blocs. */
+	.er-rayonnage:has(.er-rangee) > .er-rayonnage__livres { margin-top: 0; }
+	.er-rayonnage:has(.er-rangee) .er-rayonnage__livres > .wp-block-woocommerce-product-collection { margin-block-start: 0; }
 	.er-rangee__bascule {
 		display: inline-flex;
 		align-items: center;
@@ -60,8 +65,9 @@
 	/* « Trier » et le menu sur la même ligne de base ; le menu à la largeur du tri choisi (field-sizing, et le script
 	   pour les navigateurs qui ne le connaissent pas). */
 	.er-rangee__trier-groupe { display: inline-flex; align-items: baseline; gap: 8px; }
-	.er-rangee__trier { margin: 0; padding: 0; line-height: 1.4; color: var(--wp--preset--color--discret); cursor: pointer; }
-	.er-rangee__tri {
+	/* Sans la marge que WooCommerce met sous les labels (.woocommerce-page label), qui faisait monter « Trier ». */
+	.er-rangee .er-rangee__trier { margin: 0; padding: 0; line-height: 1.4; color: var(--wp--preset--color--discret); cursor: pointer; }
+	.er-rangee .er-rangee__tri {
 		-webkit-appearance: none;
 		appearance: none;
 		margin: 0;
@@ -109,8 +115,8 @@
 		align-self: start;
 		min-width: 0;
 		position: sticky;
-		top: var(--er-colonne-haut);
-		max-height: calc(100vh - var(--er-colonne-haut));
+		top: calc(var(--er-colonne-haut) + 28px);
+		max-height: calc(100vh - var(--er-colonne-haut) - 28px);
 		overflow-y: auto;
 		overscroll-behavior: contain;
 		scrollbar-width: thin;
@@ -133,7 +139,9 @@
 		padding: 16px 0;
 		border-top: 1px solid var(--wp--preset--color--filet);
 	}
-	html:not(.er-filtres-masques) .er-colonne .er-rangee > .er-rangee__bascule { align-items: center; }
+	/* « Masquer les filtres » sur la ligne même d'« Afficher les filtres » (28 px sous le sous-menu, 24 px de haut),
+	   sans filet au-dessus : on rallume et on éteint au même endroit ; les livres commencent à sa hauteur. */
+	html:not(.er-filtres-masques) .er-colonne .er-rangee > .er-rangee__bascule { box-sizing: content-box; align-items: center; min-height: 24px; padding: 0 0 16px; border-top: 0; }
 	html:not(.er-filtres-masques) .er-colonne .er-rangee .er-rangee__sep { display: none; }
 	html:not(.er-filtres-masques) .er-colonne .er-facettes { margin-top: 0; padding-bottom: 32px; }
 	/* La colonne défile d'un tenant : le panneau des filtres ne s'accroche plus seul. */

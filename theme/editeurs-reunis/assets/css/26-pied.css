@@ -43,7 +43,9 @@
 	-moz-osx-font-smoothing: auto;
 	font-feature-settings: "liga", "onum";
 }
-.er-pd-phrase label { cursor: text; }
+/* Sans marge : sur les pages de la librairie, WooCommerce donne 0,7 em sous chaque label (.woocommerce-page label),
+   50 px à cette taille, le grand blanc entre la phrase et le champ (André, 2 déc. 2026, 13 h 19 et 16 h 33). */
+.er-pd-form .er-pd-phrase label { margin: 0; cursor: text; }
 .er-pd-br { display: none; }
 /* Le champ et le bouton sur leur ligne : la barre va plus loin que la phrase au-dessus, de 1,25 em, quelle que soit la
    langue (une adresse peut être longue ; André, 1er déc. 2026, 23 h), le bouton juste après. La phrase est un bloc
