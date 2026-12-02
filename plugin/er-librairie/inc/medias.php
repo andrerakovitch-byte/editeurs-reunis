@@ -6,8 +6,9 @@
  * Ce qu'il garde : le lien (YouTube, SoundCloud, un fichier audio…), le genre (vidéo ou podcast), la durée. Une vidéo
  * verticale (les Reels du centre, la série « Histoires de YMCA-Press », 2 déc. 2026) a aussi le format « vertical » et
  * ses versions sous-titrées, une par langue (« er_versions ») : on voit celle de la langue du site, sans que la page dise
- * ni la langue ni la durée. « wp er videos importer <dossier> » les pose (le paquet que porte une publication du dépôt,
- * .github/workflows/kinsta.yml) ; l'accueil les fait défiler (le thème, inc/videos-defile.php).
+ * ni la langue ni la durée. On les choisit dans la médiathèque, un bouton par langue (la saisie, plus bas) ; pour
+ * plusieurs d'un coup, « wp er videos importer <dossier> » les pose depuis un paquet (une publication du dépôt d'étiquette
+ * videos-…, .github/workflows/videos.yml). L'accueil les fait défiler (le thème, inc/videos-defile.php).
  * L'enregistrement d'une rencontre reste sur la page de la rencontre (« Revoir, réécouter ») : ici, les vidéos et les
  * épisodes qui ne sont pas une rencontre (les podcasts, les séries des bénévoles, les entretiens). Mais la liste les
  * montre aussi, par leur rencontre, dans « Les rencontres, à revoir » (24 nov. 2026, l'audit : 44 enregistrements
@@ -153,6 +154,52 @@ function er_media_vertical( $id ) {
 }
 
 /**
+ * Les langues d'une vidéo, dans l'ordre de la saisie : [ code => nom ].
+ */
+function er_media_langues() {
+	return array(
+		'fr' => 'Français',
+		'en' => 'English',
+		'ru' => 'Русский',
+	);
+}
+
+// La saisie des fichiers vidéo, par la médiathèque de WordPress : un bouton par langue, qui ouvre la médiathèque (on
+// peut y téléverser le fichier) ; une vidéo plus haute que large coche d'elle-même « Vidéo verticale ».
+add_action(
+	'admin_enqueue_scripts',
+	function ( $ecran ) {
+		global $post;
+		if ( ! in_array( $ecran, array( 'post.php', 'post-new.php' ), true ) || ! $post || 'er_media' !== $post->post_type ) {
+			return;
+		}
+		wp_enqueue_media();
+		$titre  = esc_js( __( 'La vidéo, dans cette langue', 'er-librairie' ) );
+		$bouton = esc_js( __( 'Prendre cette vidéo', 'er-librairie' ) );
+		wp_add_inline_script(
+			'media-editor',
+			"jQuery( function ( $ ) {
+				$( '.er-video-langue' ).each( function () {
+					var ligne = $( this ), champ = ligne.find( 'input' );
+					ligne.on( 'click', '.er-video-choisir', function () {
+						var cadre = wp.media( { title: '{$titre}', multiple: false, library: { type: 'video' }, button: { text: '{$bouton}' } } );
+						cadre.on( 'select', function () {
+							var t = cadre.state().get( 'selection' ).first().toJSON();
+							champ.val( t.url );
+							if ( t.width && t.height && t.height > t.width ) {
+								$( '#er_format' ).prop( 'checked', true );
+							}
+						} );
+						cadre.open();
+					} );
+					ligne.on( 'click', '.er-video-oter', function () { champ.val( '' ); } );
+				} );
+			} );"
+		);
+	}
+);
+
+/**
  * Faute d'image : une vignette typographique sur le bleu du centre.
  *
  * @param int $id Le contenu.
@@ -180,9 +227,19 @@ add_action(
 					. '<option value="video"' . selected( $genre, 'video', false ) . '>' . esc_html__( 'Vidéo', 'er-librairie' ) . '</option>'
 					. '<option value="podcast"' . selected( $genre, 'podcast', false ) . '>' . esc_html__( 'Podcast', 'er-librairie' ) . '</option></select></td></tr>';
 				echo '<tr><th scope="row"><label for="er_duree">' . esc_html__( 'Durée (minutes)', 'er-librairie' ) . '</label></th><td><input type="number" min="0" class="small-text" id="er_duree" name="er_duree" value="' . esc_attr( (string) get_post_meta( $post->ID, 'er_duree', true ) ) . '"></td></tr>';
-				echo '<tr><th scope="row">' . esc_html__( 'Format', 'er-librairie' ) . '</th><td><label><input type="checkbox" name="er_format" value="vertical"' . checked( er_media_vertical( $post->ID ), true, false ) . '> ' . esc_html__( 'Vidéo verticale (un Reel) : elle défile sur l’accueil', 'er-librairie' ) . '</label></td></tr>';
-				echo '<tr><th scope="row"><label for="er_versions">' . esc_html__( 'Versions sous-titrées', 'er-librairie' ) . '</label></th><td><textarea class="large-text code" rows="3" id="er_versions" name="er_versions">' . esc_textarea( (string) get_post_meta( $post->ID, 'er_versions', true ) ) . '</textarea>'
-					. '<p class="description">' . esc_html__( 'Un fichier vidéo par langue, une ligne chacun : « fr | lien », « en | lien », « ru | lien ». La page montre celle de la langue du site, sinon la française.', 'er-librairie' ) . '</p></td></tr>';
+				echo '<tr><th scope="row">' . esc_html__( 'Format', 'er-librairie' ) . '</th><td><label><input type="checkbox" id="er_format" name="er_format" value="vertical"' . checked( er_media_vertical( $post->ID ), true, false ) . '> ' . esc_html__( 'Vidéo verticale (un Reel) : elle défile sur l’accueil', 'er-librairie' ) . '</label></td></tr>';
+				// Une vidéo par langue, prise dans la médiathèque (ou téléversée sur place) : le plus simple pour un Reel.
+				$versions = er_media_versions( $post->ID );
+				echo '<tr><th scope="row">' . esc_html__( 'Les fichiers vidéo', 'er-librairie' ) . '</th><td>';
+				foreach ( er_media_langues() as $langue => $nom ) {
+					echo '<div class="er-video-langue" style="display:flex;align-items:center;gap:8px;margin:0 0 8px">'
+						. '<label for="er_version_' . esc_attr( $langue ) . '" style="width:6em;font-weight:600">' . esc_html( $nom ) . '</label>'
+						. '<input type="url" class="regular-text code" id="er_version_' . esc_attr( $langue ) . '" name="er_versions_langue[' . esc_attr( $langue ) . ']" value="' . esc_attr( $versions[ $langue ] ?? '' ) . '" placeholder="https://">'
+						. '<button type="button" class="button er-video-choisir">' . esc_html__( 'Choisir ou téléverser', 'er-librairie' ) . '</button>'
+						. '<button type="button" class="button-link er-video-oter">' . esc_html__( 'Ôter', 'er-librairie' ) . '</button>'
+						. '</div>';
+				}
+				echo '<p class="description">' . esc_html__( 'Une vidéo par langue, ses sous-titres dans l’image : la page montre celle de la langue du site, sinon la française. L’affiche est l’image mise en avant ; le chapô, l’extrait.', 'er-librairie' ) . '</p></td></tr>';
 				echo '</tbody></table>';
 			},
 			'er_media',
@@ -203,7 +260,19 @@ add_action(
 		update_post_meta( $id, 'er_genre', 'podcast' === $genre ? 'podcast' : 'video' );
 		update_post_meta( $id, 'er_duree', '' === $duree ? '' : (string) absint( $duree ) );
 		update_post_meta( $id, 'er_format', isset( $_POST['er_format'] ) ? 'vertical' : '' );
-		update_post_meta( $id, 'er_versions', sanitize_textarea_field( wp_unslash( $_POST['er_versions'] ?? '' ) ) );
+		$saisies = isset( $_POST['er_versions_langue'] ) && is_array( $_POST['er_versions_langue'] ) ? array_map( 'sanitize_text_field', wp_unslash( $_POST['er_versions_langue'] ) ) : array();
+		$lignes  = array();
+		foreach ( array_keys( er_media_langues() ) as $langue ) {
+			$lien = isset( $saisies[ $langue ] ) ? esc_url_raw( trim( $saisies[ $langue ] ) ) : '';
+			if ( '' !== $lien ) {
+				$lignes[] = $langue . ' | ' . $lien;
+			}
+		}
+		update_post_meta( $id, 'er_versions', implode( "\n", $lignes ) );
+		// Sans lien principal, celui de la première version (les listes et les données structurées s'en servent).
+		if ( $lignes && '' === trim( (string) get_post_meta( $id, 'er_lien', true ) ) ) {
+			update_post_meta( $id, 'er_lien', trim( explode( '|', $lignes[0], 2 )[1] ) );
+		}
 	}
 );
 

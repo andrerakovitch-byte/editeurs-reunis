@@ -1,0 +1,27 @@
+# Une publication (release) d'étiquette videos-… ou extraits-… lance d'elle-même le déploiement qui pose son zip
+# (kinsta.yml, entrées « videos » et « extraits ») : il suffit de créer la publication avec le zip joint, sans rien
+# lancer à la main. Le déploiement efface ensuite la publication et son étiquette.
+name: Poser un paquet publié
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  actions: write
+
+jobs:
+  lancer:
+    if: startsWith(github.event.release.tag_name, 'videos-') || startsWith(github.event.release.tag_name, 'extraits-')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Lancer le déploiement avec le paquet
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ETIQUETTE: ${{ github.event.release.tag_name }}
+        run: |
+          case "$ETIQUETTE" in
+            videos-[a-z0-9-]*) gh workflow run kinsta.yml --repo "$GITHUB_REPOSITORY" --ref main -f videos="$ETIQUETTE" ;;
+            extraits-[a-z0-9-]*) gh workflow run kinsta.yml --repo "$GITHUB_REPOSITORY" --ref main -f extraits="$ETIQUETTE" ;;
+            *) echo "Étiquette inattendue : $ETIQUETTE"; exit 1 ;;
+          esac
