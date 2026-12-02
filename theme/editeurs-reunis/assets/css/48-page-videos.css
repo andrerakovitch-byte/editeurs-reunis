@@ -1,0 +1,169 @@
+/* --------------------------------------------------------------------------
+   La page « Nos vidéos » (2 déc. 2026, planche « L1 · Le sommaire » du canevas « Les vidéos sur le site —
+   propositions » ; inc/page-videos.php). Sous la tête et la bande : les séries de Reels sur le fond doux, cinq épisodes
+   debout par rangée ; les rencontres filmées et les autres vidéos couchées en 16:9, trois par rangée, à 12 px.
+   -------------------------------------------------------------------------- */
+
+.er-page-videos {
+	--er-pv-gar: "EB Garamond", Garamond, "Times New Roman", serif;
+	margin-block: 0 !important;
+	max-width: none !important;
+	color: var(--wp--preset--color--contrast);
+}
+.er-page-videos > .er-pv-section {
+	margin: 0;
+	padding: 96px var(--wp--style--root--padding-right) 96px var(--wp--style--root--padding-left);
+	scroll-margin-top: 60px;
+}
+.er-page-videos > .er-pv-serie,
+.er-page-videos > .er-pv-aussi { background: var(--wp--preset--color--doux); }
+.er-page-videos > .er-pv-rencontres { padding-block: 104px; }
+.er-page-videos > .er-pv-section:last-child { padding-bottom: 120px; }
+
+.er-pv-h2 {
+	margin: 0 0 40px;
+	font-family: var(--er-pv-gar);
+	font-size: clamp(2.25rem, 3.6vw, 3.25rem); /* 52 px à 1440. */
+	font-weight: 400;
+	font-feature-settings: "liga", "onum";
+	line-height: 1.02;
+	letter-spacing: -0.02em;
+}
+
+.er-pv-grille-debout,
+.er-pv-grille-couchee {
+	display: grid;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+.er-pv-grille-debout { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 40px 12px; }
+.er-pv-grille-couchee { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px 12px; }
+.er-pv-grille-debout > li,
+.er-pv-grille-couchee > li { margin: 0; }
+.er-pv-js .est-en-reserve { display: none; }
+
+.er-pv-debout > a,
+.er-pv-couchee > a {
+	display: flex;
+	flex-direction: column;
+	color: inherit;
+	text-decoration: none;
+}
+.er-pv-debout > a:focus-visible,
+.er-pv-couchee > a:focus-visible,
+.er-pv-tout-bouton:focus-visible {
+	outline: 2px solid var(--wp--preset--color--accent-texte);
+	outline-offset: 4px;
+}
+
+/* L'image : debout en 9:16 (l'affiche, puis la vidéo au survol), couchée en 16:9. */
+.er-pv-cadre {
+	position: relative;
+	display: block;
+	width: 100%;
+	overflow: hidden;
+}
+.er-pv-debout .er-pv-cadre { aspect-ratio: 9 / 16; background: var(--wp--preset--color--contrast); }
+.er-pv-couchee .er-pv-cadre { aspect-ratio: 16 / 9; background: var(--wp--preset--color--pierre); }
+.er-pv-cadre > img,
+.er-pv-cadre > video,
+.er-pv-cadre > .er-media-vignette {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+}
+.er-pv-cadre > img,
+.er-pv-cadre > video { display: block; object-fit: cover; }
+.er-pv-cadre > .er-media-vignette { display: flex; align-items: center; justify-content: center; }
+.er-pv-apercu { opacity: 0; transition: opacity 0.3s ease; }
+.er-pv-apercu.est-en-cours { opacity: 1; }
+.er-pv-couchee .er-pv-cadre > img { transition: transform 0.6s ease; }
+.er-pv-couchee > a:hover .er-pv-cadre > img { transform: scale(1.03); }
+@media (prefers-reduced-motion: reduce) {
+	.er-pv-apercu { display: none; }
+	.er-pv-couchee .er-pv-cadre > img { transition: none; }
+	.er-pv-couchee > a:hover .er-pv-cadre > img { transform: none; }
+}
+
+/* Le numéro de l'épisode, en haut à gauche de l'affiche. */
+.er-pv-numero {
+	position: absolute;
+	top: 10px;
+	left: 12px;
+	z-index: 1;
+	font-family: var(--er-pv-gar);
+	font-size: 30px;
+	font-feature-settings: "lnum";
+	line-height: 1;
+	color: var(--wp--preset--color--base);
+	text-shadow: 0 1px 8px rgba(0, 0, 0, 0.45);
+}
+
+/* Le surtitre (la date, la série) ; le titre ; le chapô ou la ligne de qui parlait. */
+.er-pv-surtitre {
+	margin-top: 16px;
+	font-size: 0.625rem;
+	font-weight: 600;
+	line-height: 1.4;
+	letter-spacing: 0.16em;
+	text-transform: uppercase;
+	color: var(--wp--preset--color--discret);
+}
+.er-pv-titre {
+	display: block;
+	margin-top: 8px;
+	font-family: var(--er-pv-gar);
+	font-size: 1.375rem;
+	font-weight: 400;
+	font-feature-settings: "liga", "onum";
+	line-height: 1.15;
+	letter-spacing: -0.01em;
+	text-wrap: pretty;
+}
+.er-pv-debout .er-pv-titre { margin-top: 16px; padding-right: 8px; }
+.er-pv-chapo {
+	display: block;
+	margin-top: 8px;
+	padding-right: 8px;
+	font-size: 0.84375rem; /* 13,5 px. */
+	line-height: 1.55;
+	color: var(--wp--preset--color--encre-2);
+}
+.er-pv-ligne {
+	display: block;
+	margin-top: 6px;
+	font-size: 0.875rem;
+	line-height: 1.5;
+	color: var(--wp--preset--color--discret);
+}
+
+/* « Voir les … » : un lien souligné, pas une bulle. */
+.er-pv-tout { margin: 48px 0 0; }
+.er-pv-tout-bouton {
+	padding: 0;
+	border: 0;
+	background: none;
+	font: inherit;
+	font-size: 0.875rem;
+	font-weight: 600;
+	color: var(--wp--preset--color--contrast);
+	text-decoration: underline;
+	text-decoration-thickness: 1px;
+	text-underline-offset: 0.35em;
+	cursor: pointer;
+}
+.er-pv-tout-bouton[hidden] { display: none; }
+
+@media (max-width: 1100px) {
+	.er-pv-grille-debout { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+	.er-pv-grille-couchee { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 781px) {
+	.er-page-videos > .er-pv-section,
+	.er-page-videos > .er-pv-rencontres { padding-block: 64px; }
+	.er-pv-h2 { margin-bottom: 28px; }
+	.er-pv-grille-debout { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 12px; }
+	.er-pv-grille-couchee { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+}

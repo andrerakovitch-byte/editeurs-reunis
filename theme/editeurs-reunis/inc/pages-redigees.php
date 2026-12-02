@@ -19,7 +19,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * La version des textes : on l'augmente pour récrire les pages qui n'ont pas été retouchées.
  */
-const ER_PAGES_REDIGEES_VERSION = 5;
+const ER_PAGES_REDIGEES_VERSION = 6;
 
 /**
  * Les pages rédigées : leur chemin, le pattern qui les écrit, leur gabarit.
@@ -48,7 +48,6 @@ function er_pages_redigees() {
 function er_pages_redigees_photos() {
 	return array(
 		'redige-centre-culturel' => array( array( 'bleu-nuit', 'visage', 'fenetre' ), array( 3, 'or-brun', '23' ) ),
-		'redige-videos'          => array( array( 'visage', 'orange', 'ciel-pale' ) ),
 		'redige-podcasts'        => array( array( 'creme', 'bleu-nuit', 'or-brun' ) ),
 		'redige-catalogue'       => array( array( 'or-brun', 'creme', 'orange' ), array( 3, 'fenetre', '12' ) ),
 		'redige-amis'            => array( array( 'fenetre', 'ciel-pale', 'visage' ), array( 3, 'orange', '23' ) ),

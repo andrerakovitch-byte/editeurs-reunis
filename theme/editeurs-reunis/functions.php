@@ -23,6 +23,7 @@ require get_template_directory() . '/inc/accueil-phrase.php';
 require get_template_directory() . '/inc/expo-du-moment.php';
 require get_template_directory() . '/inc/journal-defile.php';
 require get_template_directory() . '/inc/videos-defile.php';
+require get_template_directory() . '/inc/page-videos.php';
 require get_template_directory() . '/inc/trois-maisons.php';
 require get_template_directory() . '/inc/pied.php';
 require get_template_directory() . '/inc/essai.php';
@@ -191,6 +192,19 @@ add_action(
 			) . ';',
 			'before'
 		);
+		// La page « Nos vidéos » : l'aperçu au survol et « Voir les … » (inc/page-videos.php).
+		if ( is_page() && false !== strpos( (string) get_post_field( 'post_content', get_queried_object_id() ), '[er_page_videos]' ) ) {
+			wp_enqueue_script(
+				'editeurs-reunis-page-videos',
+				get_theme_file_uri( 'assets/js/page-videos.js' ),
+				array(),
+				$version . '.' . filemtime( get_theme_file_path( 'assets/js/page-videos.js' ) ),
+				array(
+					'strategy'  => 'defer',
+					'in_footer' => true,
+				)
+			);
+		}
 		// Les pages d'exemple (les maquettes du canevas, dans la bêta) : réduites, sous 1 100 px.
 		if ( is_page_template( array( 'page-exemple', 'page-exemple-librairie' ) ) ) {
 			wp_enqueue_script(
@@ -807,7 +821,7 @@ add_shortcode(
 add_filter(
 	'render_block_core/html',
 	function ( $html ) {
-		return preg_match( '/\[er_(langues_entete|langues_menu|menu_outils|sous_menu|compte_entete|infos|lignes|index|accueil_phrase|expo_du_moment|journal_defile|videos_defile|trois_maisons|pied|essai_[a-z_]+|menu|menu_[a-z_]+)\]/', $html ) ? do_shortcode( $html ) : $html;
+		return preg_match( '/\[er_(langues_entete|langues_menu|menu_outils|sous_menu|compte_entete|infos|lignes|index|accueil_phrase|expo_du_moment|journal_defile|videos_defile|page_videos|trois_maisons|pied|essai_[a-z_]+|menu|menu_[a-z_]+)\]/', $html ) ? do_shortcode( $html ) : $html;
 	}
 );
 
