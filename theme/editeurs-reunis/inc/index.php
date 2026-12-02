@@ -98,6 +98,7 @@ function er_index_ligne( $ligne ) {
 		'action'      => '',
 		'action_lien' => '',
 		'grand'       => false,
+		'vue_sur'     => '', // Sans image, en haut de l'aplat : « Podcast · à livre ouvert » (P1).
 	);
 }
 
@@ -343,6 +344,7 @@ function er_index_media( $p, $quand = '' ) {
 			'legende'     => $parts,
 			'action'      => $podcast ? __( 'Écouter', 'editeurs-reunis' ) : __( 'Regarder', 'editeurs-reunis' ),
 			'action_lien' => get_permalink( $id ),
+			'vue_sur'     => er_index_genre_media( $p ),
 		)
 	);
 }
@@ -355,13 +357,22 @@ function er_index_media( $p, $quand = '' ) {
  * @param WP_Post $p Le podcast.
  */
 function er_index_details_podcast( $p ) {
-	$bouts  = array( __( 'Podcast', 'editeurs-reunis' ) );
-	$series = wp_get_post_terms( $p->ID, 'er_serie', array( 'fields' => 'names' ) );
+	return er_index_genre_media( $p ) . ' · ' . er_index_jour( (int) get_post_time( 'U', true, $p->ID ) );
+}
+
+/**
+ * Le genre d'une vidéo ou d'un podcast et sa série, courte : « Podcast · à livre ouvert », « Vidéo · À voix haute ».
+ *
+ * @param WP_Post $p Le contenu.
+ */
+function er_index_genre_media( $p ) {
+	$podcast = 'podcast' === get_post_meta( $p->ID, 'er_genre', true );
+	$bouts   = array( $podcast ? __( 'Podcast', 'editeurs-reunis' ) : __( 'Vidéo', 'editeurs-reunis' ) );
+	$series  = wp_get_post_terms( $p->ID, 'er_serie', array( 'fields' => 'names' ) );
 	if ( $series && ! is_wp_error( $series ) ) {
 		$serie   = html_entity_decode( $series[0], ENT_QUOTES, 'UTF-8' );
-		$bouts[] = preg_replace( '/^(les|the)\s+podcasts?\s+/iu', '', $serie );
+		$bouts[] = preg_replace( '/^(les|the)\s+(podcasts?|vidéos?|videos?)\s+/iu', '', $serie );
 	}
-	$bouts[] = er_index_jour( (int) get_post_time( 'U', true, $p->ID ) );
 	return implode( ' · ', array_filter( $bouts ) );
 }
 
@@ -647,6 +658,34 @@ function er_index_image( $ligne, $taille, $sizes, $paresseuse = true ) {
 }
 
 /**
+ * Sans image, l'aplat de la maison dit la ligne en Garamond (P1, 2 déc. 2026 : « P1 stp ») : en haut, en petites
+ * capitales, le genre et la série ; en bas, « Épisode 1 » en italique, le titre seul, puis l'œuvre ou l'auteur en
+ * italique, en blanc adouci (il était en gris sur le bleu, presque illisible).
+ *
+ * @param array $l La ligne.
+ */
+function er_index_vue_texte( $l ) {
+	// Le titre de la ligne : le titre, puis, dans la pièce « er-index-qui », l'œuvre ou l'auteur.
+	$qui   = '';
+	$titre = $l['titre'];
+	if ( preg_match( '#^(.*?)\s*<span class="er-index-qui[^"]*">(.*)</span>\s*$#su', $titre, $m ) ) {
+		$titre = $m[1];
+		$qui   = $m[2];
+	}
+	$tete = '';
+	if ( preg_match( '#^(<span[^>]*>)?\s*((?:Épisode|Episode|Эпизод|Выпуск)[\s\x{00A0}\x{202F}]*\d+)[\s\x{00A0}\x{202F}]*[:.–—-][\s\x{00A0}\x{202F}]*#u', $titre, $m ) ) {
+		$tete  = $m[2];
+		$titre = ( isset( $m[1] ) ? $m[1] : '' ) . mb_substr( $titre, mb_strlen( $m[0] ) );
+	}
+	return ( '' !== $l['vue_sur'] ? '<p class="er-index-vue-sur">' . esc_html( $l['vue_sur'] ) . '</p>' : '' )
+		. '<div class="er-index-vue-bas">'
+		. ( '' !== $tete ? '<p class="er-index-vue-tete">' . esc_html( $tete ) . '</p>' : '' )
+		. '<p class="er-index-vue-titre">' . $titre . '</p>' // Échappé pièce à pièce, comme le titre de la ligne.
+		. ( '' !== $qui ? '<p class="er-index-vue-qui">' . $qui . '</p>' : '' )
+		. '</div>';
+}
+
+/**
  * Le module : la liste à gauche, l'image à droite.
  */
 function er_index_html() {
@@ -674,7 +713,7 @@ function er_index_html() {
 			$image     = er_index_image( $l, 'photo' === $l['vue'] ? 'large' : 'medium_large', '(max-width: 781px) 1px, 45vw' );
 			$panneaux .= '<div class="er-index-panneau' . $actif . '" data-maison="' . esc_attr( $l['maison'] ) . '">'
 				. '<div class="er-index-vue est-' . esc_attr( $image ? $l['vue'] : 'aucune' ) . '">'
-				. ( $image ? $image : '<p class="er-index-vue-titre">' . $l['titre'] . '</p>' )
+				. ( $image ? $image : er_index_vue_texte( $l ) )
 				. '</div>'
 				. '<div class="er-index-bande">'
 				. '<p class="er-index-bande-texte">' . implode( ' · ', $l['legende'] ) . '</p>' // Échappé pièce à pièce.

@@ -219,22 +219,56 @@
 .er-index-panneau.est-actif .est-livre img,
 .er-index-panneau.est-actif .est-typo .er-couverture-typo { transform: none; }
 
-/* Rien à montrer : l'aplat de la maison, le titre en blanc. */
+/* Rien à montrer : l'aplat de la maison, la ligne en Garamond (P1, 2 déc. 2026) : en haut, le genre et la série en
+   petites capitales ; en bas, « Épisode 1 » en italique, le titre, l'œuvre ou l'auteur en italique, en blanc adouci. */
 .er-index-vue.est-aucune {
-	align-items: flex-end;
-	justify-content: flex-start;
-	padding: 3.5rem;
+	flex-direction: column;
+	align-items: flex-start;
+	justify-content: space-between;
+	padding: 3rem 3.5rem 3.5rem;
 	background: var(--er-aplat);
-}
-.er-index-vue-titre {
-	max-width: 32rem;
-	margin: 0;
 	color: var(--wp--preset--color--base);
-	font-size: clamp(1.75rem, 2.8vw, 2.5rem);
-	font-weight: 600;
-	line-height: 1.1;
-	letter-spacing: -0.02em;
 }
+.er-index-vue-sur {
+	margin: 0;
+	font-size: 0.6875rem;
+	font-weight: 600;
+	line-height: 1.5;
+	letter-spacing: 0.16em;
+	text-transform: uppercase;
+	color: rgba(255, 255, 255, 0.56);
+}
+.er-index-vue-bas { margin-top: auto; max-width: 34rem; }
+.er-index-vue-tete,
+.er-index-vue-qui {
+	margin: 0;
+	font-family: "EB Garamond", Garamond, "Times New Roman", serif;
+	font-size: 1.5rem;
+	font-style: italic;
+	font-weight: 400;
+	line-height: 1.17;
+	letter-spacing: -0.012em;
+	font-feature-settings: "liga", "onum";
+	color: rgba(255, 255, 255, 0.62);
+	-webkit-font-smoothing: auto;
+	-moz-osx-font-smoothing: auto;
+}
+.er-index-vue-tete { margin-bottom: 0.625rem; }
+.er-index-vue-qui { margin-top: 1.125rem; }
+.er-index-vue-titre {
+	margin: 0;
+	font-family: "EB Garamond", Garamond, "Times New Roman", serif;
+	font-size: clamp(2.25rem, 3.9vw, 3.5rem);
+	font-weight: 400;
+	line-height: 1.04;
+	letter-spacing: -0.012em;
+	font-feature-settings: "liga", "onum";
+	text-wrap: balance;
+	color: var(--wp--preset--color--base);
+	-webkit-font-smoothing: auto;
+	-moz-osx-font-smoothing: auto;
+}
+.er-index-vue-titre em, .er-index-vue-qui em { font-style: italic; }
 
 /* En bas, une seule ligne : l'essentiel, le prix, le bouton. */
 .er-index-bande {
