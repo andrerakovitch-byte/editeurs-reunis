@@ -15,7 +15,8 @@ Prudent par construction : ne compte comme gagnante qu'une règle qui gagne quel
 la largeur), dont la valeur n'est refusée par aucun navigateur courant ; et ne compte comme battue qu'une règle sans
 rien de tout cela. Une règle qui ne vise rien sur les pages mesurées n'est jamais comptée battue.
 
-Écrit dans <sortie>/ : battus.json (par feuille : chaque déclaration battue partout où elle s'applique, avec sa ligne)
+Écrit dans <sortie>/ : battus.json (par feuille : chaque déclaration battue partout où elle s’applique, avec sa ligne ;
+chaque règle qui ne vise rien sur les pages mesurées)
 et rapport.md.
 """
 import argparse
@@ -206,9 +207,10 @@ MESURER = r"""
       }
     }
   }
-  const selecteurs = {};
-  for (const x of infos) selecteurs[x.f + ':' + x.i] = x.sel;
-  return { resultat, selecteurs };
+  const selecteurs = {}, visees = [];
+  infos.forEach((x, k) => { selecteurs[x.f + ':' + x.i] = x.sel; });
+  for (const [, m] of parCle) for (const [, liste] of m) for (const e of liste) visees.push(infos[e.k].f + ':' + infos[e.k].i);
+  return { resultat, selecteurs, visees: [...new Set(visees)] };
 }
 """
 
@@ -314,7 +316,7 @@ def main():
     noms = list(feuilles)
     tailles = largeurs(feuilles)
     params = [noms, classes_etat(args.revision), ETATS, MOTIFS_ETAT, list(ATTRIBUTS_STABLES), list(F.VALEURS_FRAGILES)]
-    total, selecteurs, mesures = {}, {}, []
+    total, selecteurs, mesures, visees = {}, {}, [], set()
     with sync_playwright() as p:
         nav = p.chromium.launch()
         page = nav.new_page()
@@ -334,6 +336,7 @@ def main():
                 page.wait_for_timeout(150)
                 r = page.evaluate(MESURER, params)
                 selecteurs.update(r['selecteurs'])
+                visees.update(r['visees'])
                 for cle, props in r['resultat'].items():
                     t = total.setdefault(cle, {})
                     for nom, etat in props.items():
@@ -347,7 +350,7 @@ def main():
         longues = dict(zip(decls, page.evaluate(LONGUES, decls)))
         nav.close()
 
-    battus, compte = {}, 0
+    battus, jamais, compte = {}, {}, 0
     for f, nom in enumerate(noms):
         source = list(F.regles(arbres[nom]))
         page_sel = []
@@ -357,6 +360,11 @@ def main():
             k += 1
         paires = aligner(source, page_sel)
         for i, regle in paires.items():
+            if f'{f}:{i}' not in visees:
+                ligne = feuilles[nom].count('\n', 0, regle.ouverture) + 1
+                jamais.setdefault(nom, []).append({'ligne': ligne, 'debut': regle.debut, 'regle': regle.entete,
+                                                   'contexte': list(regle.contexte()),
+                                                   'declarations': len(regle.declarations)})
             etat = total.get(f'{f}:{i}')
             if not etat:
                 continue
@@ -368,7 +376,8 @@ def main():
                                                        'declaration': f'{d.propriete}: {d.valeur}'})
                     compte += 1
     with open(os.path.join(args.sortie, 'battus.json'), 'w', encoding='utf-8') as sortie:
-        json.dump({'revision': args.revision, 'pages': pages, 'largeurs': tailles, 'battus': battus}, sortie,
+        json.dump({'revision': args.revision, 'pages': pages, 'largeurs': tailles, 'battus': battus,
+                   'jamais': jamais}, sortie,
                   ensure_ascii=False, indent=1)
     with open(os.path.join(args.sortie, 'rapport.md'), 'w', encoding='utf-8') as sortie:
         sortie.write(f'# Styles battus : {args.revision}\n\n{len(pages)} pages, {len(tailles)} largeurs '
@@ -377,6 +386,11 @@ def main():
         for nom in noms:
             if battus.get(nom):
                 sortie.write(f'| {nom} | {len(battus[nom])} |\n')
+        sortie.write('\nRègles qui ne visent rien sur les pages mesurées, à aucune largeur (un état, une page '
+                     'non mesurée, ou du code mort) :\n\n| Feuille | Règles | Déclarations |\n| --- | --- | --- |\n')
+        for nom in noms:
+            if jamais.get(nom):
+                sortie.write(f'| {nom} | {len(jamais[nom])} | {sum(j["declarations"] for j in jamais[nom])} |\n')
         sortie.write('\n| Page | |\n| --- | --- |\n' + '\n'.join(mesures) + '\n')
     print(open(os.path.join(args.sortie, 'rapport.md'), encoding='utf-8').read())
 
