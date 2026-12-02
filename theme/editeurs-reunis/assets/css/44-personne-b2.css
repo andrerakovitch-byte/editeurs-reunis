@@ -61,13 +61,8 @@ html .er-pb2 .er-pb2-rangee .er-r-vue-coupe { max-width: 100%; overflow: visible
 	padding-top: 72px;
 	border-top: 1px solid var(--wp--preset--color--filet);
 	text-align: center;
-	font-family: "EB Garamond", Garamond, "Times New Roman", serif !important;
 	font-size: clamp(2.25rem, 3.2vw, 2.875rem) !important;
 	font-size-adjust: none !important;
-	font-weight: 400 !important;
-	line-height: 1.08;
-	letter-spacing: -0.012em;
-	-webkit-font-smoothing: auto;
 }
 .er-librairie-article .er-auteur-livres + .er-rayonnage { margin-top: 48px !important; }
 

@@ -2,7 +2,6 @@
    Les pages, le journal
    -------------------------------------------------------------------------- */
 
-.er-page-titre, .er-article-titre { letter-spacing: -0.025em; }
 .er-article-date { color: var(--wp--preset--color--discret); font-size: var(--wp--preset--font-size--small); }
 .er-articles .wp-block-post-title a { text-decoration: none; }
 .er-articles .wp-block-post-title a:hover { text-decoration: underline; }

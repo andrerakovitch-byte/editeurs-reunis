@@ -16,16 +16,14 @@
 
 .er-barre { font-size: 0.8125rem; }
 .er-barre-dedans { --er-ecart: 1.75rem; gap: var(--er-ecart); align-items: center; }
-.er-barre a { color: inherit; text-decoration: none; }
+.er-barre a { text-decoration: none; }
 
 /* Le nom sur deux lignes, en capitales très espacées (plus petit dans la barre que dans le pied). */
-.er-logo { margin: 0; line-height: 1.45; }
+.er-logo { margin: 0; }
 .er-logo a {
 	display: inline-block;
 	text-decoration: none;
-	font-size: 0.8125rem;
 	font-weight: 700;
-	letter-spacing: 0.95em;
 	text-transform: uppercase;
 	color: inherit;
 }
@@ -118,8 +116,6 @@
 	flex: none;
 	display: inline-grid;
 	place-items: center;
-	width: 2.25rem;
-	height: 2.25rem;
 	padding: 0;
 	border: 0;
 	border-radius: 50%;
@@ -216,9 +212,7 @@ html.er-panier-ouvert .wc-block-components-drawer__content { height: 100% !impor
 }
 .er-barre .er-compte, .er-barre .er-panier { margin-inline-start: calc(0.5rem - var(--er-ecart)); }
 @media (min-width: 1280px) {
-	.er-barre .er-loupe { margin-inline-start: var(--er-ecart); }
 	.er-barre .er-loupe::before {
-		content: "";
 		position: absolute;
 		inset-inline-start: calc(-1 * var(--er-ecart) - 1px);
 		top: 50%;
@@ -360,9 +354,6 @@ html.er-panier-ouvert .wc-block-components-drawer__content { height: 100% !impor
 	text-underline-offset: 0.45em;
 }
 
-@media (max-width: 1180px) {
-	.er-logo a { letter-spacing: 0.6em; }
-}
 /* Juste au-dessus du téléphone, le nom un peu moins espacé : la barre tient en russe. */
 @media (min-width: 782px) and (max-width: 919px) {
 	.er-barre .er-logo a { letter-spacing: 0.72em; }
@@ -375,7 +366,6 @@ html.er-panier-ouvert .wc-block-components-drawer__content { height: 100% !impor
 	/* Le nom espacé tient avec le menu : moins d'écart, et le rond du menu mord sur la marge (son picto reste dedans). */
 	.er-barre-dedans { --er-ecart: 0.5rem; }
 	.er-barre .er-menu { margin-inline-end: -7px; }
-	.er-logo a { font-size: 0.66rem; letter-spacing: 0.3em; }
 }
 
 /* --------------------------------------------------------------------------
@@ -390,10 +380,6 @@ header.er-haut {
 	position: sticky;
 	top: calc(var(--wp-admin--admin-bar--height, 0px) - var(--er-haut-cache, 128px));
 	z-index: 100;
-}
-@media (max-width: 600px) {
-	/* Au téléphone, la barre d'administration de WordPress part avec la page : elle ne compte pas. */
-	header.er-haut { top: calc(-1 * var(--er-haut-cache, 96px)); }
 }
 
 /* La barre d'informations (B3, 25 nov. 2026) : blanche, à l'encre douce ; un filet la sépare de la barre du nom. Le
@@ -459,14 +445,13 @@ header.er-haut {
 	text-decoration: none !important;
 }
 .er-choix-langue-lien:hover, .er-choix-langue-lien:focus-visible { background: var(--wp--preset--color--doux); }
-.er-choix-langue-lien.est-absente .er-choix-langue-nom { color: var(--wp--preset--color--discret); }
 .er-choix-langue-code { display: flex; align-items: center; gap: 8px; font-size: 0.6875rem; letter-spacing: 0.08em; color: var(--wp--preset--color--discret); }
 .er-choix-langue-code svg { color: var(--wp--preset--color--contrast); }
-.er-info { display: inline-block; color: inherit !important; text-decoration: none !important; }
+.er-info { display: inline-block; text-decoration: none !important; }
 .er-info-ouvert { display: inline-flex; align-items: center; gap: 0.6rem; }
 .er-info[hidden] { display: none; }
-.er-info strong { font-weight: 600; color: var(--wp--preset--color--contrast); }
-.er-info:hover strong, .er-info:focus-visible strong { text-decoration: underline; text-underline-offset: 0.3em; }
+.er-info strong { font-weight: 600; }
+.er-info:hover strong, .er-info:focus-visible strong { text-underline-offset: 0.3em; }
 /* Le point bleu : devant l'événement (25 nov. 2026), plus devant les horaires. */
 /* Au téléphone, des textes plus courts : la date d'abord pour l'événement, l'adresse seule. */
 .er-info-court { display: none; }

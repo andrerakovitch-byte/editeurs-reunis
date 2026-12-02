@@ -43,9 +43,9 @@
 /* Les morceaux d'un texte : surtitre, titres, chapô, ligne d'auteur, image */
 .er-j-sur { margin: 0; }
 .er-j-sur .er-j-genre { color: var(--wp--preset--color--contrast); }
-.er-j-t-module { margin: 0; font-size: 2.5rem; line-height: 1.08; font-weight: 600; letter-spacing: -0.02em; }
-.er-j-t-bloc { margin: 0; font-size: 1.25rem; line-height: 1.25; font-weight: 600; letter-spacing: -0.005em; }
-.er-j-t-fil { display: block; font-size: 1rem; line-height: 1.35; font-weight: 600; }
+.er-j-t-module { margin: 0; font-size: 2.5rem; }
+.er-j-t-bloc { margin: 0; font-size: 1.25rem; }
+.er-j-t-fil { display: block; font-size: 1rem; }
 .er-j-chapo-texte { display: block; margin: 0; font-size: 1.1875rem; line-height: 1.42; font-weight: 500; color: var(--wp--preset--color--encre-2); }
 .er-j-auteur { display: block; margin: 0; font-size: 0.8125rem; line-height: 1.45; color: var(--wp--preset--color--discret); }
 .er-j-nom { color: var(--wp--preset--color--contrast); font-weight: 600; }
@@ -60,7 +60,7 @@
 .er-j-fil a:hover .er-j-t-fil, .er-j-sujet li a:hover .er-j-t-fil, .er-j-ligne:hover .er-j-t-bloc { color: var(--wp--preset--color--accent-texte); }
 .er-j-trois { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
 .er-j-titre-sec { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 8px 16px; padding-bottom: 16px; border-bottom: 1px solid var(--wp--preset--color--contrast); }
-.er-j-titre-sec h1, .er-j-titre-sec h2 { margin: 0; font-size: 1.75rem; line-height: 1.15; font-weight: 600; letter-spacing: -0.015em; }
+.er-j-titre-sec h1, .er-j-titre-sec h2 { margin: 0; font-size: 1.75rem; }
 .er-j-titre-sec > span { font-size: 0.8125rem; color: var(--wp--preset--color--discret); }
 .er-j-g .er-j-sortie { display: inline-block; margin-top: 16px; font-size: 0.875rem; font-weight: 600; text-decoration: underline; text-underline-offset: 0.25em; text-decoration-thickness: 1px; }
 

@@ -4,10 +4,10 @@
    le noir de la barre, la couleur de la ligne, sa teinte, le papier. En défilant, elle s'accroche sous la ligne ; le
    nom de la page s'y glisse à gauche. 48 px, 44 au téléphone.
    -------------------------------------------------------------------------- */
-.er-bande-librairie { --er-teinte: var(--wp--preset--color--teinte-librairie); --er-trait: var(--wp--preset--color--maison-librairie); --er-point: var(--wp--preset--color--point-librairie); }
+.er-bande-librairie { --er-point: var(--wp--preset--color--point-librairie); }
 .er-bande-ymca { --er-teinte: var(--wp--preset--color--teinte-ymca); --er-trait: var(--wp--preset--color--maison-ymca); --er-point: var(--wp--preset--color--point-ymca); }
-.er-bande-centre { --er-teinte: var(--wp--preset--color--teinte-centre); --er-trait: var(--wp--preset--color--maison-centre); --er-point: var(--wp--preset--color--point-centre); }
-.er-bande-aucune { --er-teinte: var(--wp--preset--color--doux); --er-trait: var(--wp--preset--color--contrast); --er-point: var(--wp--preset--color--discret); }
+.er-bande-centre { --er-point: var(--wp--preset--color--point-centre); }
+.er-bande-aucune { --er-point: var(--wp--preset--color--discret); }
 .er-bande-repere { height: 0; margin: 0 !important; }
 .er-bande {
 	position: sticky;

@@ -71,7 +71,7 @@
 .er-x-entete .er-x-image .er-j-attente { aspect-ratio: 4 / 5; background: var(--wp--preset--color--pierre); }
 .er-x-cartel { grid-column: 7 / span 6; display: flex; flex-direction: column; gap: 16px; }
 .er-x-cartel .er-j-sur a:hover { text-decoration: underline; }
-.er-x-titre { margin: 0; font-size: 3.5rem; line-height: 1.04; font-weight: 600; letter-spacing: -0.025em; }
+.er-x-titre { margin: 0; font-size: 3.5rem; }
 .er-x-cartel .er-x-artistes { font-size: 1.25rem; line-height: 1.3; }
 
 /* Le texte et sa marge */

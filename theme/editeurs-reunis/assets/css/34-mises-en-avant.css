@@ -32,7 +32,7 @@
    autres. L'article : l'image sur les deux premières, le texte sur la troisième. */
 .er-pt-une-module { padding-block: 96px; }
 .er-pt-une { container-type: inline-size; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 12px; align-items: end; }
-.er-pt-une-image { display: block; height: calc((100cqw - 24px) / 3 * 1.25); }
+.er-pt-une-image { height: calc((100cqw - 24px) / 3 * 1.25); }
 .er-pt-une-livre .er-pt-une-image { grid-column: 1; display: flex; align-items: center; justify-content: center; background: #F3F2EE; }
 .er-pt-une-livre .er-pt-une-image img { display: block; max-width: 58%; max-height: 72%; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12), 0 10px 24px rgba(0, 0, 0, 0.14); }
 .er-pt-une-livre .er-pt-une-texte { grid-column: 2 / span 2; max-width: 34em; padding-left: 28px; }
@@ -40,7 +40,7 @@
 .er-pt-une-article .er-pt-une-image img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .er-pt-une-article .er-pt-une-texte { grid-column: 3; padding-left: 28px; }
 .er-pt-une-sur { margin: 0 0 16px; font-size: 0.8125rem; color: var(--wp--preset--color--discret); }
-.er-pt-une-titre { margin: 0; font-size: clamp(2rem, 3.4vw, 3rem); font-weight: 500; line-height: 1.05; letter-spacing: -0.03em; text-wrap: balance; }
+.er-pt-une-titre { margin: 0; font-size: clamp(2rem, 3.4vw, 3rem); text-wrap: balance; }
 .er-pt-une-article .er-pt-une-titre { font-size: clamp(1.625rem, 2.3vw, 2.125rem); line-height: 1.1; letter-spacing: -0.02em; }
 .er-pt-une-titre a { color: inherit; text-decoration: none; }
 .er-pt-une-titre a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.12em; }

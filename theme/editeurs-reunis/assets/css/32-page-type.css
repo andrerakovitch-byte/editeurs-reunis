@@ -33,12 +33,7 @@
 	padding: 0 var(--wp--style--root--padding-right, 5rem) 36px var(--wp--style--root--padding-left, 5rem);
 }
 .er-tete-texte > .er-tete-texte-titre {
-	max-width: 13em;
 	margin: 0;
-	font-size: clamp(2.75rem, 6.6vw, 6rem);
-	font-weight: 500;
-	line-height: 0.98;
-	letter-spacing: -0.04em;
 	text-wrap: balance;
 }
 .er-tete-texte + .wp-block-post-content { margin-block-start: 0 !important; }
@@ -49,10 +44,6 @@
 .er-pt-intro { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 12px; padding-block: 0 96px; }
 .er-pt-intro > .er-pt-chapo {
 	grid-column: 2 / span 2;
-	font-size: clamp(1.5rem, 2.35vw, 2.125rem);
-	font-weight: 500;
-	line-height: 1.18;
-	letter-spacing: -0.02em;
 	text-wrap: pretty;
 }
 .er-pt-chapo-suite { color: #8C8C87; }
@@ -62,7 +53,7 @@
 .er-pt .wp-block-image { margin: 0; }
 .er-pt .wp-block-image img { display: block; width: 100%; height: auto; object-fit: cover; }
 .er-pt .wp-block-image .wp-element-caption,
-.er-pt > .er-pt-legende { margin: 10px 0 0 !important; font-size: 0.8125rem; line-height: 1.45; color: var(--wp--preset--color--discret); text-align: start; }
+.er-pt > .er-pt-legende { margin: 10px 0 0 !important; color: var(--wp--preset--color--discret); text-align: start; }
 .er-pt-triptyque { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 12px; }
 .er-pt-triptyque .wp-block-image img { aspect-ratio: 4 / 5; }
 .er-pt-triptyque > .er-pt-legende { grid-column: 1 / -1; }
@@ -106,18 +97,15 @@
    cinquantaine de signes par ligne ; jamais plus de 28em, sur une tablette comme sur un très grand écran. */
 .er-pt-texte { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 12px; padding-block: 96px; }
 .er-pt-texte > * { grid-column: 2; max-width: 28em; }
-.er-pt-texte > * + * { margin-top: 1.25em !important; }
-.er-pt-texte p { font-size: 1.0625rem; line-height: 1.65; }
 .er-pt-texte > .er-pt-amorce { font-size: 1.25rem; font-weight: 500; line-height: 1.45; letter-spacing: -0.005em; }
 /* L'intertitre : un vrai titre, comme ceux des livres et du journal, pour que la page se lise en le parcourant. */
-.er-pt-texte > .er-pt-intertitre { font-size: clamp(1.75rem, 2.4vw, 2.25rem); font-weight: 500; line-height: 1.1; letter-spacing: -0.025em; text-wrap: balance; }
+.er-pt-texte > .er-pt-intertitre { text-wrap: balance; }
 .er-pt-texte > .er-pt-intertitre + * { margin-top: 32px !important; }
 /* Le texte et sa marge (D, retenu le 28 nov. 2026) : le corps sur la colonne du milieu, ses liens sur la dernière
    colonne, à 40 px, à la hauteur du début du texte. */
 .er-pt-texte > .er-pt-corps { grid-column: 2; }
 .er-pt-corps > * { margin-block: 0 !important; }
 .er-pt-corps > * + * { margin-top: 1.25em !important; }
-.er-pt-corps > .er-pt-amorce { font-size: 1.25rem; font-weight: 500; line-height: 1.45; letter-spacing: -0.005em; }
 .er-pt-texte > .er-pt-marge { grid-column: 3; grid-row: 1; align-self: start; max-width: 18em; margin: 0.35em 0 0 40px !important; }
 .er-pt-marge > * { margin-block: 0 !important; }
 
@@ -138,7 +126,7 @@
 .er-pt-lien-sur { font-size: 0.8125rem; line-height: 1.35; color: var(--wp--preset--color--discret); }
 .er-pt-lien-titre { font-size: 0.9375rem; font-weight: 500; line-height: 1.35; }
 /* Toutes les flèches à la même taille, la petite (15 px), dans les liens, les boutons et les lignes du journal. */
-.er-pt-lien-fleche { flex: none; font-size: 0.9375rem; line-height: 1.35; transition: transform 200ms ease; }
+.er-pt-lien-fleche { flex: none; line-height: 1.35; transition: transform 200ms ease; }
 .er-pt-lien:hover .er-pt-lien-fleche { transform: translateX(4px); }
 .er-pt-lien:hover .er-pt-lien-titre { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
 .er-pt-boutons { flex-direction: column; flex-wrap: nowrap; gap: 0; border-bottom: 1px solid var(--wp--preset--color--filet); }
@@ -194,10 +182,9 @@
 /* Le rendez-vous : l'aplat du centre, de bord à bord, la seule rupture de la page. Sans rendez-vous, rien. */
 .er-pt-rdv { padding-block: 96px; background: var(--wp--preset--color--maison-centre); color: var(--wp--preset--color--base); }
 .er-pt-rdv:not(:has(.er-pt-rdv-corps)) { display: none; }
-.er-pt-rdv-corps { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; align-items: center; }
-.er-pt-rdv-texte { grid-column: 1 / span 6; }
+.er-pt-rdv-corps { display: grid; }
 .er-pt-rdv-quand { margin: 0 0 20px; font-size: 0.9375rem; font-weight: 500; color: var(--wp--preset--color--accent); }
-.er-pt-rdv .er-pt-rdv-titre { margin: 0; color: var(--wp--preset--color--base); font-size: clamp(2rem, 3.2vw, 2.875rem); font-weight: 500; line-height: 1.1; letter-spacing: -0.025em; text-wrap: pretty; }
+.er-pt-rdv .er-pt-rdv-titre { margin: 0; color: var(--wp--preset--color--base); font-size: clamp(2rem, 3.2vw, 2.875rem); text-wrap: pretty; }
 .er-pt-rdv .er-pt-rdv-titre a { color: inherit; text-decoration: none; }
 .er-pt-rdv-titre a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.12em; }
 .er-pt-rdv-action { margin: 36px 0 0; }
@@ -227,12 +214,12 @@
 /* Les livres et le journal : le titre du module, son lien à droite, puis la rangée ou les lignes. */
 .er-pt-livres,
 .er-pt-journal { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; column-gap: 24px; padding-block: 96px; }
-.er-pt > .er-pt-module-titre { grid-column: 1; font-size: clamp(1.75rem, 2.8vw, 2.5rem); font-weight: 500; line-height: 1.08; letter-spacing: -0.025em; overflow-wrap: normal; }
+.er-pt > .er-pt-module-titre { grid-column: 1; overflow-wrap: normal; }
 .er-pt > .er-pt-lien-fleche { grid-column: 2; font-size: 0.9375rem; }
 .er-pt-lien-fleche a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
 
 /* Six cadres, deux par colonne du triptyque (principe 13 : le dessin de la recherche). */
-.er-pt-livres-grille { grid-column: 1 / -1; margin-top: 48px; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 32px 12px; }
+.er-pt-livres-grille { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 32px 12px; }
 .er-pt-livres-grille .er-r-vue-cadre { height: clamp(220px, 19vw, 300px); }
 /* L'écart sous le titre du module (la règle .er-pt > * le remettait à zéro). */
 .er-pt > .er-pt-livres-grille,
@@ -315,13 +302,13 @@
 /* Pour aller plus loin : les pages voisines, en grand ; au survol, les autres s'effacent en gris. */
 .er-pt-plus-loin { padding-block: 96px 120px; }
 .er-pt > .er-pt-plus-loin-titre { margin-bottom: 24px !important; font-size: 0.8125rem; color: var(--wp--preset--color--discret); }
-.er-pt-liens { margin: 0; padding: 0; list-style: none; font-size: clamp(1.75rem, 3.2vw, 2.875rem); font-weight: 500; line-height: 1.13; letter-spacing: -0.025em; }
+.er-pt-liens { margin: 0; padding: 0; list-style: none; }
 .er-pt-liens a { color: inherit; text-decoration: none; transition: color 300ms ease; }
 .er-pt-liens:has(a:hover, a:focus-visible) a:not(:hover):not(:focus-visible) { color: #8C8C87; }
 /* Les grands mots (B, retenu le 29 nov. 2026) : les liens à la suite, comme les mots des menus de l'en-tête, sur les
    deux premières colonnes du triptyque ; au téléphone, l'un sous l'autre. */
 @media (min-width: 782px) {
-	.er-pt-liens { display: flex; flex-wrap: wrap; column-gap: 0.55em; max-width: calc((100% - 24px) / 3 * 2 + 12px); }
+	.er-pt-liens { display: flex; flex-wrap: wrap; max-width: calc((100% - 24px) / 3 * 2 + 12px); }
 }
 /* En deux colonnes (C, gardé le 29 nov. 2026 pour finir une page de façon plus formelle ; pt-plus-loin-colonnes) : le
    titre à gauche, comme les modules de livres et de journal du même nom ; les liens plus petits, la moitié dans
@@ -404,7 +391,7 @@
 	.er-pt-rdv .er-pt-rdv-corps { grid-template-columns: minmax(0, 1fr); row-gap: 32px; }
 	.er-pt-rdv .er-pt-rdv-texte,
 	.er-pt-rdv-ambiance { grid-column: 1; padding-right: 0; }
-	.er-pt-livres-grille { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 12px; margin-top: 32px; }
+	.er-pt-livres-grille { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 12px; }
 	/* Le titre à gauche et la liste : le titre au-dessus, son lien à droite, comme les six cadres ; la liste sur une
 	   colonne. */
 	.er-pt.er-pt-livres-gauche,

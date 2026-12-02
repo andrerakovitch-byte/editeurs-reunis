@@ -72,12 +72,9 @@ html .er-en .er-en-tete .er-en-titre {
 html .er-en .er-en-partie .er-en-intertitre {
 	margin: 14px 0 0 !important;
 	text-align: center;
-	font-family: var(--er-en-gar) !important;
 	font-size: clamp(2.25rem, 3.2vw, 2.875rem) !important;
 	font-size-adjust: none !important;
-	font-weight: 400 !important;
 	line-height: 1.08 !important;
-	letter-spacing: -0.012em !important;
 	text-wrap: balance;
 	scroll-margin-top: 96px;
 }
@@ -247,7 +244,6 @@ html .er-en .er-en-partie .er-en-intertitre {
 .er-en-date-jour { margin-top: 24px !important; font-family: var(--er-en-gar); font-size: clamp(3.5rem, 9.2vw, 8.25rem); line-height: 0.97; letter-spacing: -0.015em; font-feature-settings: "liga", "onum"; }
 .er-en-date-texte { max-width: 760px; margin: 40px auto 0 !important; font-family: var(--er-en-gar); font-size: clamp(1.5rem, 2.4vw, 2.125rem); line-height: 1.18; text-wrap: pretty; }
 .er-en-date-texte span { color: #8C8C87; }
-.er-en-date + .er-en-partie { padding-top: 120px; }
 .er-en-rangee { box-sizing: border-box; width: min(1280px, calc(100vw - var(--wp--style--root--padding-left, 5rem) - var(--wp--style--root--padding-right, 5rem))); margin: 120px auto 0 !important; }
 .er-en-rangee-titre { margin: 0 0 28px !important; text-align: center; font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--wp--preset--color--discret); }
 .er-en-rangee-livres { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 12px; align-items: start; }
@@ -307,7 +303,7 @@ html .er-en .er-en-tete .er-en-titre-moyen { font-size: clamp(3.5rem, 9.2vw, 8.2
 .er-en-notions-item p { margin: 0; }
 .er-en-notions .er-en-notion-titre span { color: #8C8C87; }
 .er-en-index { margin: 144px var(--wp--style--root--padding-right, 5rem) 0 var(--wp--style--root--padding-left, 5rem) !important; padding-top: 72px; border-top: 1px solid var(--wp--preset--color--filet); text-align: center; }
-html .er-en .er-en-index .er-en-index-titre { margin: 0 !important; font-family: var(--er-en-gar) !important; font-size: clamp(2.25rem, 3.2vw, 2.875rem) !important; font-size-adjust: none !important; font-weight: 400 !important; line-height: 1.08 !important; }
+html .er-en .er-en-index .er-en-index-titre { margin: 0 !important; font-size: clamp(2.25rem, 3.2vw, 2.875rem) !important; font-size-adjust: none !important; line-height: 1.08 !important; }
 .er-en-index-lettres { margin: 28px 0 0 !important; font-family: var(--er-en-gar); font-size: 1.875rem; line-height: 1.33; letter-spacing: 0.08em; color: #8C8C87; }
 .er-en-index-lettres .est-pleine { color: var(--wp--preset--color--contrast); }
 .er-en-index-noms { box-sizing: border-box; width: var(--er-en-large); margin: 40px auto 0; columns: 2; column-gap: 40px; text-align: left; }
@@ -344,8 +340,7 @@ html .er-en .er-en-index .er-en-index-titre { margin: 0 !important; font-family:
 	.er-en-reperes { margin-top: 64px !important; }
 	.er-en-photo { margin-top: 64px !important; }
 	.er-en-photo-large, .er-en-photo-colonne { width: calc(100vw - 40px); }
-	.er-en-date { margin-top: 72px !important; padding: 64px 20px 72px; }
-	.er-en-date + .er-en-partie { padding-top: 64px; }
+	.er-en-date { padding: 64px 20px 72px; }
 	.er-en-rangee { width: calc(100vw - 40px); margin-top: 64px !important; }
 	.er-en-rangee-livres { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 12px; }
 	.er-en-rangee-livres > .er-en-rangee-livre:nth-child(n+3) { display: none; }

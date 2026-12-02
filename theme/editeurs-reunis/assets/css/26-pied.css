@@ -128,9 +128,7 @@
 	display: grid;
 	grid-template-columns: repeat(5, minmax(0, 1fr));
 	column-gap: 40px;
-	margin-top: var(--er-pd-air);
 	padding-top: 4rem;
-	border-top: 1px solid var(--wp--preset--color--filet);
 }
 .er-pd .er-pd-tete {
 	display: flex;

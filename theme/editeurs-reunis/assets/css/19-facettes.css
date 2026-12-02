@@ -62,7 +62,7 @@ html.er-facettes-charge .er-rayonnage__livres { opacity: 0.45; transition: opaci
 .er-facette__option input { width: 1rem; height: 1rem; margin: 0; flex: none; accent-color: var(--wp--preset--color--maison-librairie); }
 .er-facette__nom { flex: 1; min-width: 0; }
 .er-facette__n { font-size: 0.8125rem; color: var(--wp--preset--color--discret); font-variant-numeric: tabular-nums; }
-.is-vide { opacity: 0.4; cursor: default; }
+.is-vide { opacity: 0.4; }
 .er-facette__point { width: 0.5rem; height: 0.5rem; flex: none; border-radius: 50%; }
 .er-facette__point--ymca { background: var(--wp--preset--color--point-ymca); }
 .er-facette__plus > summary { display: inline-block; margin-top: 0.625rem; list-style: none; cursor: pointer; font-size: 0.8125rem; font-weight: 600; text-decoration: underline; text-underline-offset: 0.2em; }

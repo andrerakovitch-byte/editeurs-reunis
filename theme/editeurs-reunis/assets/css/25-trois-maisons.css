@@ -18,17 +18,10 @@
 }
 
 .er-tm-corps {
-	padding-top: 3.5rem;
-	font-size: clamp(1.6875rem, 3.2vw, 2.875rem); /* 46 px à 1440, 27 px au téléphone. */
-	max-width: 28em; /* Sa largeur à 1 440 px, au plus : dès 2 560 px, les lignes faisaient 96 signes (essais du 28 nov.). */
-	font-weight: 500;
-	line-height: 1.13;
-	letter-spacing: -0.025em;
 	text-wrap: pretty;
 	transition: color 0.3s ease;
 }
 .er-tm-corps p { margin: 0; }
-.er-tm-corps p + p { margin-top: 0.75em; }
 .er-tm-corps em { font-style: italic; }
 .er-tm-corps a {
 	color: inherit;
@@ -112,5 +105,4 @@
 
 @media (max-width: 781px) {
 	.er-trois-maisons { padding-block: 4.5rem 6rem; }
-	.er-tm-corps { padding-top: 2.25rem; }
 }

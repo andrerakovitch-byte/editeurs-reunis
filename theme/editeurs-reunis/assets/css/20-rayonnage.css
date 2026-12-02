@@ -49,7 +49,7 @@
 .er-livres > li:hover .er-carte__couv img,
 .er-livres > li:hover .er-carte__couv .er-couverture-typo { transform: translateY(-4px); box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08), 0 18px 30px -10px rgba(0, 0, 0, 0.32); }
 .er-carte__corps { display: flex; flex-direction: column; flex: 1; }
-.er-carte__mentions { flex-wrap: wrap; gap: 0.375rem; margin-top: 1rem; }
+.er-carte__mentions { flex-wrap: wrap; gap: 0.375rem; }
 .er-pastille {
 	display: inline-flex;
 	align-items: center;
@@ -68,7 +68,7 @@
 .er-pastille--tres-rare { background: var(--wp--preset--color--contrast); color: var(--wp--preset--color--base); }
 .er-pastille--occasion { background: var(--wp--preset--color--doux); box-shadow: inset 0 0 0 1px var(--wp--preset--color--filet); }
 .er-pastille--epuise { background: var(--wp--preset--color--pierre); }
-.er-carte__titre { margin: 0.625rem 0 0; font-size: 1.125rem; line-height: 1.28; font-weight: 600; letter-spacing: -0.005em; overflow-wrap: anywhere; }
+.er-carte__titre { margin: 0.625rem 0 0; font-size: 1.125rem; line-height: 1.28; overflow-wrap: anywhere; }
 .er-carte__titre a { color: inherit; text-decoration: none; }
 .er-carte__titre a:hover { text-decoration: underline; text-underline-offset: 0.2em; }
 .er-carte__glose { margin: 0.125rem 0 0; font-size: 0.8125rem; line-height: 1.4; font-style: italic; color: var(--wp--preset--color--discret); }
@@ -198,18 +198,15 @@
 }
 
 /* Les modules du fil du libraire. */
-.er-module { position: relative; overflow: hidden; display: flex; flex-direction: column; box-sizing: border-box; min-width: 0; padding: 1.75rem 1.5rem; }
+.er-module { position: relative; overflow: hidden; box-sizing: border-box; }
 .er-module > :not(.er-module__lettre) { position: relative; }
 .er-module :is(h2, h3) { color: inherit; }
 .er-module--large { grid-column: span 2; }
 .er-module--bande { grid-column: 1 / -1; }
-@media (max-width: 600px) { .er-module--large, .er-module--epoque, .er-module--auteur { grid-column: 1 / -1; } }
 .er-module__surtitre { margin: 0; display: flex; align-items: center; gap: 0.5rem; font-size: 0.6875rem; line-height: 1.4; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--wp--preset--color--discret); }
 .er-module__surtitre--librairie::before,
 .er-module__surtitre--ymca::before { content: ""; flex: none; width: 7px; height: 7px; border-radius: 50%; background: var(--wp--preset--color--point-librairie); }
 .er-module__surtitre--ymca::before { background: var(--wp--preset--color--point-ymca); }
-.er-module__titre { margin: 0.75rem 0 0; font-size: 1.5rem; line-height: 1.15; font-weight: 600; letter-spacing: -0.015em; }
-.er-module__titre a { color: inherit; text-decoration: none; }
 .er-module__titre--auteur { font-size: 1.625rem; line-height: 1.1; }
 .er-module__autre { margin: 0.375rem 0 0; font-size: 0.9375rem; color: var(--wp--preset--color--encre-2); }
 .er-module__texte { margin: 0.5rem 0 0; font-size: 0.875rem; line-height: 1.55; color: var(--wp--preset--color--encre-2); }
@@ -229,7 +226,7 @@
 	white-space: nowrap;
 }
 .er-module__pilule--contour { background: transparent; color: var(--wp--preset--color--contrast); box-shadow: inset 0 0 0 1px var(--wp--preset--color--contrast); }
-.er-module__lien { font-size: 0.8125rem; color: inherit; text-underline-offset: 0.2em; }
+.er-module__lien { text-underline-offset: 0.2em; }
 .er-module__lettre {
 	position: absolute;
 	right: -0.75rem;
@@ -245,16 +242,9 @@
 .er-point { display: inline-block; width: 6px; height: 6px; margin-right: 5px; border-radius: 50%; vertical-align: 1px; }
 .er-point--ymca { background: var(--wp--preset--color--point-ymca); }
 
-/* Sur les aplats : le vert de la librairie, le brun d'YMCA-Press. */
-.er-moment,
-.er-module--epoque { background: var(--wp--preset--color--maison-librairie); color: var(--wp--preset--color--base); }
-.er-ymca { background: var(--wp--preset--color--maison-ymca); color: var(--wp--preset--color--base); }
 :is(.er-moment, .er-module--epoque, .er-ymca) .er-module__surtitre { color: rgba(255, 255, 255, 0.64); }
 :is(.er-moment, .er-module--epoque, .er-ymca) .er-module__texte { color: rgba(255, 255, 255, 0.78); }
 :is(.er-moment, .er-module--epoque, .er-ymca) .er-module__pilule { background: var(--wp--preset--color--base); color: var(--wp--preset--color--contrast); }
-:is(.er-moment, .er-module--epoque, .er-ymca) a:not(.er-module__pilule):not(.er-carte__ajouter) { color: var(--wp--preset--color--base); }
-.er-deux-langues,
-.er-module--auteur { background: var(--wp--preset--color--doux); }
 
 /* Le livre du moment. */
 .er-moment__haut { display: grid; grid-template-columns: 8.25rem minmax(0, 1fr); gap: 1.5rem; align-items: end; }
@@ -282,37 +272,23 @@
 .er-mini-frise__point { position: relative; width: 0.4375rem; height: 0.4375rem; box-sizing: border-box; border: 1.5px solid var(--wp--preset--color--base); border-radius: 50%; background: var(--wp--preset--color--maison-librairie); }
 .er-mini-frise__point.is-actif { width: 0.6875rem; height: 0.6875rem; background: var(--wp--preset--color--base); }
 
-/* La bande d'YMCA-Press. */
-.er-ymca { padding: 2.5rem; }
 .er-ymca__tete { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 1rem 2rem; }
 .er-ymca__tete > div { flex: 1 1 22rem; min-width: 0; }
-.er-ymca__livres { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1.5rem; margin-top: 2rem; }
-.er-ymca__couv { display: flex; align-items: flex-end; aspect-ratio: 2 / 3; }
-.er-ymca__couv img { display: block; width: auto; height: auto; max-width: 100%; max-height: 100%; box-shadow: var(--er-ombre-livre); }
-.er-ymca__couv .er-couverture-typo { width: 100%; }
-.er-ymca__titre { margin: 0.875rem 0 0; font-size: 0.9375rem; line-height: 1.3; font-weight: 600; overflow-wrap: anywhere; }
+.er-ymca__couv img { display: block; }
 .er-ymca__titre a { text-decoration: none; }
 .er-ymca__glose { margin: 0.125rem 0 0; font-size: 0.75rem; line-height: 1.4; font-style: italic; color: rgba(255, 255, 255, 0.64); }
 .er-ymca__auteur { margin: 0.25rem 0 0; font-size: 0.8125rem; line-height: 1.45; color: rgba(255, 255, 255, 0.78); }
 .er-ymca__prix { margin: 0.5rem 0 0; font-size: 0.9375rem; font-weight: 600; }
 .er-ymca__prix ins { text-decoration: none; }
 @media (max-width: 781px) {
-	.er-ymca { padding: 1.5rem 1.25rem; }
-	.er-ymca__livres { display: flex; overflow-x: auto; gap: 1rem; padding-bottom: 0.25rem; }
 	.er-ymca__livre { flex: 0 0 8rem; }
 }
 
-/* Le même livre en deux langues. */
-.er-deux-langues { padding: 2rem; }
-.er-deux-langues__paire { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; margin-top: 1.25rem; }
-.er-deux-langues__couv { display: flex; align-items: flex-end; height: 12.5rem; }
-.er-deux-langues__couv img { display: block; width: auto; height: auto; max-width: 100%; max-height: 100%; box-shadow: var(--er-ombre-livre); }
-.er-deux-langues__couv .er-couverture-typo { height: 100%; width: auto; }
-.er-deux-langues__langue { margin: 0.875rem 0 0; font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--wp--preset--color--discret); }
+.er-deux-langues__paire { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.er-deux-langues__couv { align-items: flex-end; }
 .er-deux-langues__titre { margin: 0.25rem 0 0; font-size: 1rem; line-height: 1.3; font-weight: 600; overflow-wrap: anywhere; }
 .er-deux-langues__titre a { color: inherit; text-decoration: none; }
 .er-deux-langues__faits { margin: 0.25rem 0 0; font-size: 0.8125rem; line-height: 1.45; color: var(--wp--preset--color--discret); }
-@media (max-width: 600px) { .er-deux-langues { padding: 1.25rem; } .er-deux-langues__couv { height: 10.5rem; } }
 
 /* Par époque : le titre de chaque chapitre, sur toute la largeur. */
 .er-livres > .er-chapitre { grid-column: 1 / -1; display: flex; flex-direction: row; flex-wrap: wrap; align-items: baseline; justify-content: flex-start; gap: 0.25rem 1rem; margin-top: 1rem; padding-top: 1.5rem; border-top: 1px solid var(--wp--preset--color--contrast); text-align: left; }

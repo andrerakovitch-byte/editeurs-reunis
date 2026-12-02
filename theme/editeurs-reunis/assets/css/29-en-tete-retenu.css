@@ -111,15 +111,11 @@
 /* Les quatre noms en capitales espacées, comme le nom du centre (Z3, 27 nov., à l'essai) : 12 px, demi-gras,
    0,18 em entre les lettres, 36 px entre les noms. L'espace après la dernière lettre est repris, pour que le dernier
    nom tombe juste avant le filet des outils. */
-.er-mn { gap: 36px; font-size: 0.75rem; }
+.er-mn { font-size: 0.75rem; }
 .er-mn .er-em-bouton {
 	padding: 10px 0;
-	font-weight: 600;
-	letter-spacing: 0.18em;
-	text-transform: uppercase;
 	transition: color 200ms ease;
 }
-.er-mn .er-em-bouton > span { margin-inline-end: -0.18em; }
 .er-mn .er-em-bouton[aria-expanded="true"] { font-weight: 600; }
 /* Le focus au clavier : un trait fin sous le nom, de la largeur exacte des lettres, à la place du cadre noir
    (André, 27 nov.) ; le navigateur le montre à qui navigue au clavier, ou après un menu refermé par Échap. */
@@ -128,7 +124,6 @@
 	content: "";
 	position: absolute;
 	inset-inline: 0;
-	top: calc(50% + 0.7em); /* 4 px sous la ligne des capitales, quelle que soit la hauteur de ligne */
 	height: 1px;
 	background: currentColor;
 	opacity: 0;
@@ -214,8 +209,6 @@ html.er-recherche-ouverte .er-infos .er-choix-langue-bouton { color: #C6C6C1 !im
 	overflow: hidden;
 	padding: 48px var(--wp--style--root--padding-right) 48px var(--wp--style--root--padding-left);
 	display: grid;
-	grid-template-columns: repeat(12, minmax(0, 1fr));
-	column-gap: 24px;
 	align-items: start;
 }
 /* Les menus se calent sur les trois colonnes du triptyque (.er-grille-tpq, 01-bases.css ; André, 27 nov.) : bord à bord,
@@ -226,7 +219,7 @@ html.er-recherche-ouverte .er-infos .er-choix-langue-bouton { color: #C6C6C1 !im
 
 /* La Librairie, sur les trois colonnes du triptyque : les rayons, les sous-rayons du rayon survolé, le livre. */
 .er-mn-rayons-col { display: flex; flex-direction: column; gap: 24px; }
-.er-mn-rayons { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 14px; font-size: 1.25rem; font-weight: 500; line-height: 1.2; }
+.er-mn-rayons { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; font-size: 1.25rem; }
 .er-mn-rayons a { color: var(--er-gris-nom) !important; transition: color 200ms ease; }
 .er-mn-rayons a.est-actif { color: var(--wp--preset--color--contrast) !important; }
 .er-mn-toute { font-size: 0.9375rem; }
@@ -257,8 +250,8 @@ html.er-recherche-ouverte .er-infos .er-choix-langue-bouton { color: #C6C6C1 !im
 .er-mn-livre a:hover .er-mn-livre-cadre img,
 .er-mn-livre a:focus-visible .er-mn-livre-cadre img { transform: translateY(-4px); box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1), 0 18px 32px rgba(0, 0, 0, 0.2); }
 /* Le même dessin que les livres de la recherche (principe 13) : le titre en 15 px, la ligne grise en 13. */
-.er-mn-livre-texte { display: flex; flex-direction: column; gap: 3px; margin-top: 12px; }
-.er-mn-livre-titre { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; font-size: 0.9375rem; font-weight: 500; line-height: 1.3; }
+.er-mn-livre-texte { display: flex; flex-direction: column; margin-top: 12px; }
+.er-mn-livre-titre { -webkit-box-orient: vertical; }
 /* La ligne grise : la même règle que dans la recherche (05-recherche.css, .er-mn-livre-sous). */
 
 /* Les grands mots : 48 px, sur les deux premières colonnes du triptyque ; la photo de la page survolée remplit la
@@ -276,9 +269,6 @@ html.er-recherche-ouverte .er-infos .er-choix-langue-bouton { color: #C6C6C1 !im
 	gap: 18px 12px;
 	align-content: start;
 	font-size: 1.6875rem;
-	font-weight: 500;
-	line-height: 1.2;
-	letter-spacing: -0.02em;
 	white-space: nowrap;
 }
 .er-em-panneau .er-em-mots:has(> li:nth-child(7)) { grid-template-rows: repeat(5, auto); }
@@ -288,7 +278,7 @@ html.er-recherche-ouverte .er-infos .er-choix-langue-bouton { color: #C6C6C1 !im
 
 /* Le sac, sur le triptyque : le panier sur les deux premières colonnes, le compte sur la dernière. */
 .er-mn-panier-col { display: flex; flex-direction: column; min-height: 0; }
-.er-mn-titre { margin: 0 0 24px; font-size: 1.25rem; font-weight: 500; letter-spacing: -0.01em; }
+.er-mn-titre { margin: 0 0 24px; font-size: 1.25rem; }
 .er-mn-panier-attente, .er-mn-panier-vide { margin: 0; font-size: 1rem; color: #6B6B66; }
 /* Les livres sur deux colonnes de deux, qui se lisent de haut en bas : avec le titre, le sous-total et les boutons,
    quatre livres tiennent dans les 444 px du panneau (sur une colonne, dès trois, les boutons sortaient du cadre). */
@@ -475,10 +465,7 @@ html.er-em-plan-ouvert .er-mn-outils { border-inline-start-color: transparent; }
 .er-tete:has(+ script + .er-bande-repere),
 .er-tete:has(+ .wp-block-post-content > .er-bande-repere:first-child) { height: calc(446px - 50px); }
 .er-tete-corps { width: 100%; margin-top: 0; column-gap: 24px; align-items: end; }
-.er-tete-titres, .er-tete-avec-image .er-tete-titres { grid-column: 1 / span 7; }
-.er-tete-titre { font-weight: 500; line-height: 0.95; letter-spacing: -0.045em; text-wrap: balance; }
-.er-tete-titre-grand { font-size: clamp(3rem, 8.4vw, 7.5rem); }
-.er-tete-titre-moyen { font-size: clamp(2.5rem, 5.6vw, 5rem); }
+.er-tete-titre { text-wrap: balance; }
 .er-tete-titre-long { font-size: clamp(2.125rem, 4vw, 3.5rem); line-height: 1; }
 .er-tete-titre-tres-long { font-size: clamp(1.875rem, 3vw, 2.625rem); line-height: 1.05; letter-spacing: -0.03em; }
 .er-tete-sous-titre { margin: 16px 0 0; font-size: 0.9375rem; }
@@ -487,7 +474,6 @@ html.er-em-plan-ouvert .er-mn-outils { border-inline-start-color: transparent; }
 	display: grid;
 	grid-template-columns: repeat(3, minmax(0, 1fr));
 	gap: 12px;
-	height: clamp(288px, 20vw, 560px); /* 288 px jusqu'à 1 440 de large, puis avec l'écran : fixé, il devenait un bandeau (essais du 28 nov.). */
 }
 .er-tpq-image { position: relative; display: block; overflow: hidden; height: 100%; background: var(--wp--preset--color--doux); }
 .er-tpq-image img {
@@ -520,9 +506,6 @@ html.er-em-plan-ouvert .er-mn-outils { border-inline-start-color: transparent; }
 .er-bande-nom { font-size: 0.9375rem; letter-spacing: 0; text-transform: none; }
 .er-bande.est-accrochee .er-bande-nom { border-inline-end-color: var(--wp--preset--color--filet); }
 
-@media (max-width: 1100px) {
-	.er-tpq, .er-tete-image { height: 220px; }
-}
 @media (max-width: 781px) {
 	.er-tete, .er-tete:has(+ .er-bande-repere), .er-tete:has(+ script + .er-bande-repere), .er-tete:has(+ .wp-block-post-content > .er-bande-repere:first-child) { height: auto; padding: 40px var(--wp--style--root--padding-right, 1.25rem) 28px var(--wp--style--root--padding-left, 1.25rem); }
 	.er-tete-corps, .er-tete-avec-image .er-tete-corps { display: flex; flex-direction: column; align-items: stretch; gap: 24px; margin-top: 0; }
@@ -530,7 +513,6 @@ html.er-em-plan-ouvert .er-mn-outils { border-inline-start-color: transparent; }
 	.er-tete-titre-moyen { font-size: 2.5rem; }
 	.er-tete-titre-long { font-size: 2rem; }
 	.er-tete-titre-tres-long { font-size: 1.75rem; }
-	.er-tpq { height: 190px; gap: 8px; }
 	.er-tete-image { align-self: flex-start; height: 190px; }
 }
 @media (prefers-reduced-motion: reduce) {

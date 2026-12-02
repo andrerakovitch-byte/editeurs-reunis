@@ -84,13 +84,8 @@ html.er-em-plan-ouvert { background: var(--wp--preset--color--base); }
 		background: none;
 		text-align: left;
 		font: inherit;
-		font-size: 1.75rem;
-		font-weight: 500;
-		letter-spacing: -0.03em;
-		line-height: 1.15;
 		color: var(--wp--preset--color--contrast);
 		cursor: pointer;
-		-webkit-tap-highlight-color: transparent;
 	}
 	.er-mp-chevron { flex: none; color: #a3a39e; }
 
@@ -99,10 +94,10 @@ html.er-em-plan-ouvert { background: var(--wp--preset--color--base); }
 	/* Le nom de la maison au-dessus de ses pages ne se voit plus (André, 30 nov. : « pour mieux afficher le menu ») :
 	   « ‹ Le menu » dit déjà où l'on est. Il reste pour les lecteurs d'écran. */
 	.er-mp-surtitre { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-	.er-mp-pages { display: flex; flex-direction: column; gap: 4px; margin: 0; padding: 0; list-style: none; font-size: 1.5rem; font-weight: 600; letter-spacing: -0.025em; line-height: 1.25; }
+	.er-mp-pages { display: flex; flex-direction: column; margin: 0; padding: 0; list-style: none; }
 	.er-mp-pages a { color: var(--wp--preset--color--contrast); }
 	.er-mp-pages a[aria-current] { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.16em; }
-	.er-em-plan .er-mp-tout { display: inline-block; margin-top: 18px; font-size: 0.9375rem; font-weight: 500; color: var(--wp--preset--color--discret); }
+	.er-em-plan .er-mp-tout { display: inline-block; font-size: 0.9375rem; font-weight: 500; color: var(--wp--preset--color--discret); }
 
 	/* Le carrousel, collé au bas au-dessus de la recherche : une carte comme la rencontre de M4 (l'image, la ligne
 	   grise, le titre) ; la suivante dépasse à droite ; un trait par carte, le noir pour celle qu'on voit. */
@@ -119,7 +114,7 @@ html.er-em-plan-ouvert { background: var(--wp--preset--color--base); }
 		scrollbar-width: none;
 	}
 	.er-mp-cartes::-webkit-scrollbar { display: none; }
-	.er-mp-carte { flex: none; display: flex; gap: 14px; width: min(290px, calc(100vw - 100px)); scroll-snap-align: start; color: var(--wp--preset--color--contrast); }
+	.er-mp-carte { flex: none; display: flex; gap: 14px; width: min(290px, calc(100vw - 100px)); scroll-snap-align: start; }
 	.er-mp-carte-image { flex: none; width: 64px; height: 80px; overflow: hidden; background: var(--wp--preset--color--doux); }
 	.er-mp-carte-image img {
 		display: block;
@@ -148,7 +143,7 @@ html.er-em-plan-ouvert { background: var(--wp--preset--color--base); }
 		background: var(--wp--preset--color--base);
 	}
 	/* La recherche : l'air d'un champ, mais un lien ; on le touche, elle s'ouvre en plein écran (AF1, 05-recherche.css). */
-	.er-mp-recherche { display: flex; align-items: center; gap: 12px; height: 52px; margin: 0; padding: 0 16px; background: var(--wp--preset--color--doux); color: var(--wp--preset--color--discret); }
+	.er-mp-recherche { display: flex; align-items: center; gap: 12px; height: 52px; margin: 0; padding: 0 16px; background: var(--wp--preset--color--doux); }
 	.er-mp-recherche svg { flex: none; }
 	.er-mp-recherche:focus-visible { outline: 2px solid var(--wp--preset--color--contrast); }
 	.er-mp-recherche-texte { flex: 1; min-width: 0; overflow: hidden; font-size: 1rem; font-weight: 500; color: #8C8C87; white-space: nowrap; text-overflow: ellipsis; }

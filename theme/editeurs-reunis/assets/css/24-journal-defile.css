@@ -176,9 +176,6 @@
 	display: block;
 	margin-top: 14px;
 	font-size: clamp(1.625rem, 2.64vw, 2.375rem); /* 38 px à 1440. */
-	font-weight: 500;
-	line-height: 1.14;
-	letter-spacing: -0.015em;
 	text-wrap: pretty;
 }
 .er-jd-sig {

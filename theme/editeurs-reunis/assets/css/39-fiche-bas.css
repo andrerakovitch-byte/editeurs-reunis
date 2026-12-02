@@ -47,7 +47,7 @@
 .er-fiche-c .er-plus-loin { margin-top: 64px !important; }
 .er-fiche-c .er-plus-loin__ouverture { padding: 96px var(--wp--style--root--padding-right) 56px var(--wp--style--root--padding-left); max-width: none; border-top: 1px solid var(--wp--preset--color--filet); text-align: center; }
 .er-fiche-c .er-plus-loin__sur { letter-spacing: 0.18em; }
-.er-fiche-c .er-plus-loin__titre { margin: 16px 0 0; font-family: "EB Garamond", Garamond, "Times New Roman", serif; -webkit-font-smoothing: auto; -moz-osx-font-smoothing: auto; font-size: clamp(2.75rem, 5vw, 4.5rem); font-weight: 400 !important; font-size-adjust: none !important; line-height: 1 !important; letter-spacing: -0.015em !important; }
+.er-fiche-c .er-plus-loin__titre { margin: 16px 0 0; -moz-osx-font-smoothing: auto; font-size: clamp(2.75rem, 5vw, 4.5rem); font-size-adjust: none !important; line-height: 1 !important; }
 .er-fiche-c .er-plus-loin__resume { display: none; }
 
 /* Les modules : le triptyque, entre des filets ; ce qui relie le module au livre à gauche, le reste à droite. */

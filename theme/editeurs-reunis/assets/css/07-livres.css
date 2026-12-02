@@ -93,7 +93,7 @@
 }
 .er-mentions a[href*="tres-rare"] { background: var(--wp--preset--color--contrast); color: var(--wp--preset--color--base); }
 
-.er-livre-titre { font-size: 1rem !important; font-weight: 600 !important; line-height: 1.3 !important; margin: 0 0 0.2rem !important; letter-spacing: 0; }
+.er-livre-titre { font-size: 1rem !important; line-height: 1.3 !important; margin: 0 0 0.2rem !important; }
 .er-livre-titre a { text-decoration: none; }
 .er-livre-titre a:hover { text-decoration: underline; }
 .er-livre-auteur { font-size: var(--wp--preset--font-size--small); color: var(--wp--preset--color--encre-2); margin: 0 0 0.45rem !important; }
@@ -149,13 +149,12 @@
 .er-fiche-couverture .woocommerce-product-gallery__trigger { display: none; }
 
 .er-fiche-texte > * + * { margin-block-start: 1rem; }
-.er-fiche-titre { font-size: clamp(2rem, 4.2vw, 3.25rem); line-height: 1.04; letter-spacing: -0.02em; margin-block: 0.4rem 0 !important; }
-.er-fiche-auteur { font-size: var(--wp--preset--font-size--large); font-weight: 500; margin-block-start: 0.5rem !important; }
+.er-fiche-titre { margin-block: 0.4rem 0 !important; }
+.er-fiche-auteur { margin-block-start: 0.5rem !important; }
 .er-fiche-auteur a { text-decoration: none; }
 .er-fiche-auteur a:hover { text-decoration: underline; }
-.er-fiche-prix { margin-block-start: 1.5rem !important; font-weight: 600; }
-.er-fiche-resume { color: var(--wp--preset--color--encre-2); max-width: 36rem; margin-block-start: 1.5rem !important; }
-.er-fiche-resume > :first-child { margin-block-start: 0; }
+.er-fiche-prix { margin-block-start: 1.5rem !important; }
+.er-fiche-resume { margin-block-start: 1.5rem !important; }
 
 .er-fiche-panier form.cart { display: flex; gap: 0.75rem; align-items: stretch; flex-wrap: wrap; margin: 0; }
 .er-fiche-panier .quantity input {
@@ -181,22 +180,10 @@
 }
 .er-fiche-panier .single_add_to_cart_button:hover { background: var(--wp--preset--color--encre-2) !important; }
 
-.er-fiche-infos { border-top: var(--er-filet); padding-top: 1.1rem; margin-block-start: 1.75rem !important; display: grid; gap: 0.45rem; font-size: var(--wp--preset--font-size--small); }
+.er-fiche-infos { margin-block-start: 1.75rem !important; gap: 0.45rem; }
 .er-fiche-infos > * { margin: 0 !important; }
 .er-fiche-infos .wp-block-er-fiche-champs { display: contents; }
-.er-fiche-infos .er-fiche-champ { margin: 0; }
-.er-fiche-infos .wp-block-post-terms__prefix,
-.er-fiche-infos .er-fiche-champ__libelle,
-.er-fiche-infos .wc-block-components-product-sku strong,
-.er-fiche-infos .wp-block-woocommerce-product-sku > span:first-child {
-	display: inline-block;
-	width: 7rem;
-	color: var(--wp--preset--color--discret);
-	font-weight: 500;
-	text-transform: none;
-}
 .er-fiche-infos a { text-decoration: none; }
 .er-fiche-infos a:hover { text-decoration: underline; }
-.er-fiche-retrait { color: var(--wp--preset--color--discret); }
 
 .er-meme-rayon > h2 { margin-block-end: var(--wp--preset--spacing--40); }
