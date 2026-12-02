@@ -325,15 +325,44 @@
 		} );
 	} );
 
-	// L'arrivée : la page descend jusqu'au fil (sauf si l'on revient dans la page, déjà défilée) ; l'épisode demandé.
-	var depart = parseInt( scene.getAttribute( 'data-courant' ), 10 ) || 0;
-	if ( window.scrollY < 8 && ! window.location.hash ) {
-		var bande = document.querySelector( '.er-reels-page .er-bande' );
-		var dessus = bande ? bande.getBoundingClientRect().height : 48;
-		var ligne = parseFloat( getComputedStyle( document.documentElement ).getPropertyValue( '--er-ligne' ) ) || 48;
-		window.scrollTo( { top: scene.getBoundingClientRect().top + window.scrollY - dessus - ligne, behavior: 'instant' } );
+	// La hauteur du fil : l'écran sous le sous-menu accroché, mesuré (sa place et sa hauteur réelles, la ligne de
+	// l'en-tête au-dessus), pour que la vidéo tombe juste au milieu, 44 px dessus et dessous, quelle que soit la
+	// fenêtre. Recalculée quand la fenêtre change de taille ; le fil se recale sur l'épisode en vue.
+	var bande = document.querySelector( '.er-reels-page .er-bande' );
+	function dessus() {
+		if ( ! bande ) {
+			return 0;
+		}
+		var haut = parseFloat( getComputedStyle( bande ).top );
+		return ( isNaN( haut ) ? 0 : haut ) + bande.getBoundingClientRect().height;
 	}
+	function caler() {
+		var place = Math.round( fil.scrollTop / Math.max( 1, fil.clientHeight ) );
+		scene.style.setProperty( '--er-reels-haut', Math.max( 420, Math.round( window.innerHeight - dessus() ) ) + 'px' );
+		fil.scrollTop = place * fil.clientHeight;
+	}
+
+	// L'arrivée : le fil prend l'écran sous le sous-menu (sauf si l'on revient dans la page, déjà défilée) ; l'épisode
+	// demandé.
+	var depart = parseInt( scene.getAttribute( 'data-courant' ), 10 ) || 0;
+	caler();
 	fil.scrollTop = ( depart + decalage ) * fil.clientHeight;
+	function descendre() {
+		window.scrollTo( { top: scene.getBoundingClientRect().top + window.scrollY - dessus(), behavior: 'instant' } );
+	}
+	if ( window.scrollY < 8 ) {
+		descendre();
+		// L'en-tête s'accroche une fois la page défilée (assets/js/entete.js) : on remesure, puis on se recale.
+		window.requestAnimationFrame( function () {
+			caler();
+			descendre();
+		} );
+	}
+	var redim = null;
+	window.addEventListener( 'resize', function () {
+		window.clearTimeout( redim );
+		redim = window.setTimeout( caler, 120 );
+	} );
 	activer( depart );
 	majSon();
 }() );

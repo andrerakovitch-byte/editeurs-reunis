@@ -10,8 +10,9 @@
 
 .er-reels {
 	--er-reels-gar: "EB Garamond", Garamond, "Times New Roman", serif;
-	/* La hauteur de l'écran sous la ligne accrochée et le sous-menu ; la vidéo y tient avec 44 px dessus et dessous. */
-	--er-reels-haut: clamp(560px, calc(100svh - var(--wp-admin--admin-bar--height, 0px) - var(--er-ligne, 48px) - 48px), 980px);
+	/* La hauteur de l'écran sous la ligne accrochée et le sous-menu (le script la mesure et la pose au pixel) ; la vidéo y
+	   tient avec 44 px dessus et dessous. */
+	--er-reels-haut: max(420px, calc(100svh - var(--wp-admin--admin-bar--height, 0px) - var(--er-ligne, 48px) - 48px));
 	--er-reels-video: calc(var(--er-reels-haut) - 88px);
 	position: relative;
 	height: var(--er-reels-haut);
