@@ -16,16 +16,7 @@
    onglets ; puis les sujets sur le blanc */
 .er-j-faits { grid-column: 1 / -1; margin: 0; display: flex; align-items: center; gap: 8px; font-size: 0.6875rem; line-height: 1.4; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(255, 255, 255, 0.64); }
 .er-j-point { flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--wp--preset--color--point-centre); }
-.er-j-titre { grid-column: 1 / span 7; margin: 0; font-size: 3.5rem; line-height: 1.04; font-weight: 600; letter-spacing: -0.025em; }
-.er-j-chapo { grid-column: 8 / span 5; margin: 0; font-size: 1.1875rem; line-height: 1.42; font-weight: 500; color: rgba(255, 255, 255, 0.78); }
-.er-j-sujets { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 24px; padding-block: 14px; border-bottom: 1px solid var(--wp--preset--color--filet); }
-.er-j-sujets a, .er-j-autres summary { font-size: 0.875rem; font-weight: 600; }
-.er-j-sujets a:hover, .er-j-sujets a.est-actif { text-decoration: underline; text-underline-offset: 0.3em; text-decoration-thickness: 1px; }
 .er-j-sujets-titre, .er-j-sur { font-size: 0.6875rem; line-height: 1.4; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--wp--preset--color--discret); }
-.er-j-autres summary { cursor: pointer; list-style: none; text-decoration: underline; text-underline-offset: 0.3em; text-decoration-thickness: 1px; }
-.er-j-autres summary::-webkit-details-marker { display: none; }
-.er-j-autres[open] { flex-basis: 100%; }
-.er-j-autres > div { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-top: 12px; }
 /* La ligne de repères, sous le bandeau : ce qui dépend de l'onglet, sur une seule ligne (le reste défile de côté) */
 .er-j-contexte { grid-column: 1 / -1; display: flex; flex-wrap: nowrap; align-items: baseline; gap: 24px; padding-block: 14px; border-bottom: 1px solid var(--wp--preset--color--filet); overflow-x: auto; scrollbar-width: none; }
 .er-j-contexte::-webkit-scrollbar { display: none; }
@@ -127,7 +118,6 @@
 	.er-j-g > * { grid-column: 1 / -1; }
 	.er-j-module { padding-block: 72px; }
 	.er-j-une { padding-top: 40px; }
-	.er-j-titre { font-size: 2.875rem; }
 	.er-j-chapo, .er-j-chapo-texte { font-size: 1.125rem; }
 	.er-j-t-module { font-size: 2.125rem; }
 	.er-j-titre-sec h1, .er-j-titre-sec h2 { font-size: 1.5rem; }
@@ -145,13 +135,10 @@
 	.er-j-g { grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: 16px; }
 	.er-j-module { padding-block: 56px; }
 	.er-j-une { padding-top: 32px; }
-	.er-j-titre { font-size: 2.25rem; }
 	.er-j-chapo, .er-j-chapo-texte { font-size: 1.0625rem; }
 	.er-j-t-module { font-size: 1.75rem; }
 	.er-j-titre-sec h1, .er-j-titre-sec h2 { font-size: 1.375rem; }
 	.er-j-t-bloc { font-size: 1.125rem; }
-	.er-j-sujets { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
-	.er-j-sujets a, .er-j-sujets-titre { white-space: nowrap; }
 	.er-j-une-gauche, .er-j-chroniques { grid-template-columns: minmax(0, 1fr); }
 	.er-j-fil li a { grid-template-columns: 64px minmax(0, 1fr); }
 	.er-j-ligne { grid-template-columns: minmax(0, 1fr) 96px; column-gap: 16px; }

@@ -113,7 +113,6 @@ html { overflow-x: clip; }
 .er-evt-livre-couverture img { display: block; width: 100%; height: auto; box-shadow: var(--er-ombre-livre); }
 .er-evt-livre-auteur { font-size: var(--wp--preset--font-size--x-small); color: var(--wp--preset--color--discret); }
 .er-evt-livre-titre { font-size: var(--wp--preset--font-size--small); font-weight: 600; line-height: 1.35; }
-.er-evt-livre-prix { display: block; margin-top: 0.3rem; font-size: var(--wp--preset--font-size--x-small); }
 .er-evt-retour { margin-top: 3.5rem; }
 
 @media (max-width: 781px) {

@@ -183,7 +183,6 @@
 	transform: scale(1.05);
 	transition: transform 1.6s ease;
 }
-.er-index-panneau.est-actif .est-photo img { transform: none; }
 
 /* Un livre, une affiche : au centre, avec son ombre ; il monte un peu en arrivant. */
 .er-index-vue.est-livre img,
@@ -197,7 +196,6 @@
 	transform: translateY(14px);
 	transition: transform 0.6s ease;
 }
-.er-index-vue.est-typo .er-couverture-typo { width: min(16rem, 46%); max-height: none; }
 .er-index-panneau.est-actif .est-livre img,
 .er-index-panneau.est-actif .est-typo .er-couverture-typo { transform: none; }
 

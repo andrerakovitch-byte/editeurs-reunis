@@ -297,13 +297,6 @@ html.er-panier-ouvert .wc-block-components-drawer__content { height: 100% !impor
 }
 .er-ligne-badge[hidden] { display: none; }
 
-/* Entre 1280 et 1440 px, le nom court d'YMCA-Press ; ailleurs, et dans le menu (≡), le nom long. */
-.er-nom-court { display: none; }
-@media (min-width: 1280px) and (max-width: 1439px) {
-	.er-menu .wp-block-navigation__responsive-container:not(.is-menu-open) .er-nom-long { display: none; }
-	.er-menu .wp-block-navigation__responsive-container:not(.is-menu-open) .er-nom-court { display: inline; }
-}
-
 /* Au bas du menu (≡), la langue : seulement au téléphone (ailleurs, elle est dans la barre). */
 .er-menu-langues { display: flex; align-items: center; justify-content: space-between; gap: 1rem; width: 100%; margin-top: 0.4rem; padding-top: 1.1rem; border-top: 1px solid var(--wp--preset--color--filet); }
 .er-menu-langues-titre { font-size: 0.8125rem; color: var(--wp--preset--color--encre-2); }
@@ -405,7 +398,6 @@ header.er-haut {
 	overflow: hidden;
 }
 .er-infos-outils { flex: none; display: flex; align-items: center; gap: 1.25rem; padding-inline: 1.5rem var(--wp--style--root--padding-right); }
-.er-infos-filet { width: 1px; height: 14px; background: var(--wp--preset--color--filet); }
 .er-infos .er-compte { color: var(--wp--preset--color--encre-2) !important; }
 .er-infos .er-compte[aria-current] { color: var(--wp--preset--color--base) !important; }
 
@@ -445,8 +437,6 @@ header.er-haut {
 	text-decoration: none !important;
 }
 .er-choix-langue-lien:hover, .er-choix-langue-lien:focus-visible { background: var(--wp--preset--color--doux); }
-.er-choix-langue-code { display: flex; align-items: center; gap: 8px; font-size: 0.6875rem; letter-spacing: 0.08em; color: var(--wp--preset--color--discret); }
-.er-choix-langue-code svg { color: var(--wp--preset--color--contrast); }
 .er-info { display: inline-block; text-decoration: none !important; }
 .er-info-ouvert { display: inline-flex; align-items: center; gap: 0.6rem; }
 .er-info[hidden] { display: none; }

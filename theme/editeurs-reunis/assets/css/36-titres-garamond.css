@@ -21,21 +21,6 @@
    1,92). Dans la tête et la une, calées en bas, une marge négative reprend la moitié de l'interligne ajouté, pour que
    la ligne de base ne bouge pas.
 
-   Les titres : la tête de page, les titres du contenu, des cartes et des cases. Pas l'en-tête, le pied, le menu ni
-   les filtres, qui sont de l'interface, ni les petits titres en capitales (« Le journal du centre » de l'accueil, les
-   sections des pages du centre, les rubriques de l'index), qui restent en Montserrat (30 nov. 2026). Le Garamond a un œil plus petit que le Montserrat : font-size-adjust le
-   remonte (sinon, il paraît d'un corps plus petit). */
-html.er-titres-garamond :is(.er-tete-titre, main :is(h1, h2, h3, [class*="__titre"]), .wp-block-post-title):not(:is(header, footer, nav, .er-facettes, .er-rangee, .er-menu, .er-expo-moment) *):not(.er-facettes__titre, .er-jd-sur, .er-evt-section, .er-petit-titre, .er-index-rubrique-titre) {
-	font-family: "EB Garamond", Garamond, "Times New Roman", serif !important;
-	-webkit-font-smoothing: auto;
-	-moz-osx-font-smoothing: auto;
-	font-weight: 400 !important;
-	letter-spacing: -0.01em !important;
-	font-size-adjust: 0.46;
-	line-height: 1.24 !important;
-	font-feature-settings: "liga", "onum";
-}
-
 /* Deuxième essai (?titres=grands) : seuls les grands titres en Garamond, et agrandis. La tête de page, les titres
    des sections et des pages, les titres des cases du fil (l'époque, l'auteur, le livre du moment, Bilingue, et
    « Aux éditions YMCA-Press »). Les titres des livres dans les grilles et les petits titres restent en Montserrat.
@@ -61,14 +46,12 @@ html:is(.er-titres-grands, .er-titres-tres-grands) .er-tete-titres { margin-bott
    Iakhina » tient sur une ligne. Et sous le titre d'une personne, ses graphies et ses dates ne remontent plus dans les
    jambages : la marge négative, réglée pour un titre seul, est presque levée. */
 .er-tete.er-tete-seule .er-tete-titres { grid-column: 1 / -1; }
-html:is(.er-titres-grands, .er-titres-tres-grands) .er-tete-titre:has(+ .er-tete-sous-titre) { margin-bottom: -0.1em; }
 /* Sur les écrans d'ordinateur portable (un MacBook Pro affiche de 1 200 à 1 500 px de large), le titre restait petit
    dans les 446 px de la tête : il grandit plus vite avec la largeur et va plus loin (8 rem au lieu de 7,5 pour un
    titre court), en restant sur ses sept colonnes. */
 @media (min-width: 782px) {
 	html:is(.er-titres-grands, .er-titres-tres-grands) .er-tete-titre-grand { font-size: clamp(3rem, 11vw, 8rem); }
 	html:is(.er-titres-grands, .er-titres-tres-grands) .er-tete-titre-moyen { font-size: clamp(2.5rem, 6.6vw, 5.75rem); }
-	html:is(.er-titres-grands, .er-titres-tres-grands) .er-tete-titre-long { font-size: clamp(2.125rem, 4.6vw, 4rem); }
 }
 
 /* Les titres des cases du fil de la librairie, en très grand (planche « Garamond · A », retenue le 30 nov. 2026) :
@@ -85,10 +68,7 @@ html:is(.er-titres-grands, .er-titres-tres-grands) .er-livres > .er-deux-langues
 html:is(.er-titres-grands, .er-titres-tres-grands) .er-livres > .er-moment .er-carte__titre { margin-top: 20px; font-size: clamp(1.375rem, 1.81vw, 1.625rem); line-height: 1.05 !important; }
 html:is(.er-titres-grands, .er-titres-tres-grands) .er-ymca > .er-module__haut { font-size: clamp(2.375rem, 4.17vw, 3.75rem); line-height: 1.13 !important; color: var(--wp--preset--color--encre-2); }
 html:is(.er-titres-grands, .er-titres-tres-grands) .er-livres > :is(.er-module, .er-ymca, .er-deux-langues) { padding: 28px; }
-html:is(.er-titres-grands, .er-titres-tres-grands) .er-livres > .er-module .er-module__texte { margin-top: 13px; }
 html:is(.er-titres-grands, .er-titres-tres-grands) .er-livres > .er-module .er-module__lien { margin-top: 28px; }
-html:is(.er-titres-grands, .er-titres-tres-grands) .er-livres > .er-module .er-module__dates { margin-top: 6px; }
-html:is(.er-titres-grands, .er-titres-tres-grands) .er-livres > .er-module--auteur .er-module__portrait + .er-module__titre { margin-top: 20px; }
 html:is(.er-titres-grands, .er-titres-tres-grands) :is(.er-moment__livre, .er-moment__texte) { margin-top: 38px !important; }
 
 /* Les titres des mises en avant des pages types en très grand (la une, les rendez-vous, l'encart) : font-size-adjust à
@@ -193,16 +173,6 @@ html:is(.er-titres-grands, .er-titres-tres-grands) :is(.er-j-titre, .er-j-titre-
 	font-feature-settings: "liga", "onum";
 }
 html:is(.er-titres-grands, .er-titres-tres-grands) :is(.er-j-t-bloc, .er-j-t-fil) { font-size-adjust: 0.5 !important; line-height: 1.42 !important; }
-html.er-titres-garamond :is(.er-j-t-module, .er-j-t-bloc, .er-j-t-fil, .er-jd-titre) {
-	font-family: "EB Garamond", Garamond, "Times New Roman", serif !important;
-	-webkit-font-smoothing: auto;
-	-moz-osx-font-smoothing: auto;
-	font-weight: 400 !important;
-	letter-spacing: -0.01em !important;
-	font-size-adjust: 0.46;
-	line-height: 1.24;
-	font-feature-settings: "liga", "onum";
-}
 
 /* Les trois maisons de l'accueil, « Le Centre culturel Alexandre Soljenitsyne œuvre pour la liberté… »
    (25-trois-maisons.css), et leur copie blanche sur les photos : la planche « Les trois maisons · B » avec les

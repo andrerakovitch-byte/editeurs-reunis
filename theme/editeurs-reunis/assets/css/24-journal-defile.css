@@ -125,7 +125,6 @@
 	background: var(--wp--preset--color--contrast);
 }
 .er-jd-cadre.est-livre { background: var(--er-jd-livre); }
-.er-jd-cadre.est-aucune { background: var(--wp--preset--color--pierre); }
 .er-jd-cadre img {
 	display: block;
 	transition: transform 0.6s ease;

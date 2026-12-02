@@ -33,8 +33,6 @@
 @media (max-width: 600px) { .er-autour-livres { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .er-autour-pages { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.6rem; }
 .er-autour-auteur { padding-bottom: var(--wp--preset--spacing--60); }
-.er-sujet-surtitre { margin-bottom: 0.75rem !important; }
-.er-sujet-description { max-width: 42rem; color: var(--wp--preset--color--encre-2); }
 
 /* Une vidéo, un podcast : le titre, puis le lecteur sur toute la colonne. */
 .er-media-colonne { max-width: 52rem; }

@@ -50,24 +50,6 @@
 .er-livres > li:hover .er-carte__couv .er-couverture-typo { transform: translateY(-4px); box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08), 0 18px 30px -10px rgba(0, 0, 0, 0.32); }
 .er-carte__corps { display: flex; flex-direction: column; flex: 1; }
 .er-carte__mentions { flex-wrap: wrap; gap: 0.375rem; }
-.er-pastille {
-	display: inline-flex;
-	align-items: center;
-	min-height: 1.5rem;
-	box-sizing: border-box;
-	padding: 0.25rem 0.625rem;
-	border-radius: 999px;
-	font-size: 0.75rem;
-	font-weight: 600;
-	line-height: 1.25;
-	background: var(--wp--preset--color--accent);
-	color: var(--wp--preset--color--contrast);
-}
-.er-pastille--nouvelle-edition,
-.er-pastille--nouvelle-traduction { background: var(--wp--preset--color--accent-pale); }
-.er-pastille--tres-rare { background: var(--wp--preset--color--contrast); color: var(--wp--preset--color--base); }
-.er-pastille--occasion { background: var(--wp--preset--color--doux); box-shadow: inset 0 0 0 1px var(--wp--preset--color--filet); }
-.er-pastille--epuise { background: var(--wp--preset--color--pierre); }
 .er-carte__titre { margin: 0.625rem 0 0; font-size: 1.125rem; line-height: 1.28; overflow-wrap: anywhere; }
 .er-carte__titre a { color: inherit; text-decoration: none; }
 .er-carte__titre a:hover { text-decoration: underline; text-underline-offset: 0.2em; }
@@ -202,93 +184,23 @@
 .er-module > :not(.er-module__lettre) { position: relative; }
 .er-module :is(h2, h3) { color: inherit; }
 .er-module--large { grid-column: span 2; }
-.er-module--bande { grid-column: 1 / -1; }
-.er-module__surtitre { margin: 0; display: flex; align-items: center; gap: 0.5rem; font-size: 0.6875rem; line-height: 1.4; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--wp--preset--color--discret); }
-.er-module__surtitre--librairie::before,
-.er-module__surtitre--ymca::before { content: ""; flex: none; width: 7px; height: 7px; border-radius: 50%; background: var(--wp--preset--color--point-librairie); }
-.er-module__surtitre--ymca::before { background: var(--wp--preset--color--point-ymca); }
-.er-module__titre--auteur { font-size: 1.625rem; line-height: 1.1; }
-.er-module__autre { margin: 0.375rem 0 0; font-size: 0.9375rem; color: var(--wp--preset--color--encre-2); }
 .er-module__texte { margin: 0.5rem 0 0; font-size: 0.875rem; line-height: 1.55; color: var(--wp--preset--color--encre-2); }
-.er-module__annees { margin: 1.125rem 0 0; font-size: 1.375rem; line-height: 1.1; font-weight: 600; font-variant-numeric: tabular-nums; }
-.er-module__liens { display: flex; flex-direction: column; align-items: flex-start; gap: 0.75rem; margin-top: auto; padding-top: 1.25rem; }
-.er-module__pilule {
-	display: inline-flex;
-	align-items: center;
-	min-height: 2.5rem;
-	padding: 0 1.125rem;
-	border-radius: 999px;
-	background: var(--wp--preset--color--contrast);
-	color: var(--wp--preset--color--base);
-	font-size: 0.8125rem;
-	font-weight: 600;
-	text-decoration: none;
-	white-space: nowrap;
-}
-.er-module__pilule--contour { background: transparent; color: var(--wp--preset--color--contrast); box-shadow: inset 0 0 0 1px var(--wp--preset--color--contrast); }
 .er-module__lien { text-underline-offset: 0.2em; }
-.er-module__lettre {
-	position: absolute;
-	right: -0.75rem;
-	bottom: -1.75rem;
-	font-size: 7.5rem;
-	font-weight: 600;
-	letter-spacing: -0.03em;
-	line-height: 1;
-	white-space: nowrap;
-	color: rgba(255, 255, 255, 0.07);
-	pointer-events: none;
-}
 .er-point { display: inline-block; width: 6px; height: 6px; margin-right: 5px; border-radius: 50%; vertical-align: 1px; }
-.er-point--ymca { background: var(--wp--preset--color--point-ymca); }
 
-:is(.er-moment, .er-module--epoque, .er-ymca) .er-module__surtitre { color: rgba(255, 255, 255, 0.64); }
 :is(.er-moment, .er-module--epoque, .er-ymca) .er-module__texte { color: rgba(255, 255, 255, 0.78); }
-:is(.er-moment, .er-module--epoque, .er-ymca) .er-module__pilule { background: var(--wp--preset--color--base); color: var(--wp--preset--color--contrast); }
 
-/* Le livre du moment. */
-.er-moment__haut { display: grid; grid-template-columns: 8.25rem minmax(0, 1fr); gap: 1.5rem; align-items: end; }
-.er-moment__couv { display: block; }
-.er-moment__couv img { display: block; width: 100%; height: auto; box-shadow: var(--er-ombre-livre); }
-.er-moment__titre { margin: 0.75rem 0 0; font-size: 1.75rem; line-height: 1.1; font-weight: 600; letter-spacing: -0.015em; }
-.er-moment__titre a { text-decoration: none; }
-.er-moment__qui { margin: 0.375rem 0 0; font-size: 0.875rem; line-height: 1.5; color: rgba(255, 255, 255, 0.78); }
-.er-moment__faits { margin: 0.25rem 0 0; font-size: 0.8125rem; line-height: 1.45; color: rgba(255, 255, 255, 0.64); }
-.er-moment__prix-litteraire { margin: 1.25rem 0 0; }
-.er-moment__mot { margin: 0.875rem 0 0; font-size: 0.9375rem; line-height: 1.55; }
-.er-moment__autres { margin: 0.625rem 0 0; font-size: 0.8125rem; line-height: 1.45; color: rgba(255, 255, 255, 0.78); }
-.er-moment__autres a { text-underline-offset: 0.2em; }
-.er-moment__achat { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.125rem; margin-top: auto; padding-top: 1.25rem; }
-.er-moment__prix { font-size: 1.125rem; font-weight: 600; font-variant-numeric: tabular-nums; }
-.er-moment__prix del { font-size: 0.875rem; font-weight: 400; opacity: 0.7; }
-.er-moment__prix ins { text-decoration: none; }
 .er-moment .er-carte__ajouter { height: 2.5rem; width: auto; padding: 0 1.25rem; border-color: var(--wp--preset--color--base); background: var(--wp--preset--color--base); color: var(--wp--preset--color--contrast); font-size: 0.875rem; }
 .er-moment .er-carte__ajouter::before { content: none; }
-@media (max-width: 600px) { .er-moment__haut { grid-template-columns: 6.75rem minmax(0, 1fr); gap: 1rem; } .er-moment__titre { font-size: 1.5rem; } }
 
-/* Une époque : sa petite frise. */
-.er-mini-frise { position: relative; display: flex; justify-content: space-between; align-items: center; height: 0.875rem; margin-top: 1.25rem; }
-.er-mini-frise::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: rgba(255, 255, 255, 0.4); }
-.er-mini-frise__point { position: relative; width: 0.4375rem; height: 0.4375rem; box-sizing: border-box; border: 1.5px solid var(--wp--preset--color--base); border-radius: 50%; background: var(--wp--preset--color--maison-librairie); }
-.er-mini-frise__point.is-actif { width: 0.6875rem; height: 0.6875rem; background: var(--wp--preset--color--base); }
-
-.er-ymca__tete { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 1rem 2rem; }
-.er-ymca__tete > div { flex: 1 1 22rem; min-width: 0; }
 .er-ymca__couv img { display: block; }
 .er-ymca__titre a { text-decoration: none; }
-.er-ymca__glose { margin: 0.125rem 0 0; font-size: 0.75rem; line-height: 1.4; font-style: italic; color: rgba(255, 255, 255, 0.64); }
-.er-ymca__auteur { margin: 0.25rem 0 0; font-size: 0.8125rem; line-height: 1.45; color: rgba(255, 255, 255, 0.78); }
-.er-ymca__prix { margin: 0.5rem 0 0; font-size: 0.9375rem; font-weight: 600; }
-.er-ymca__prix ins { text-decoration: none; }
 @media (max-width: 781px) {
 	.er-ymca__livre { flex: 0 0 8rem; }
 }
 
 .er-deux-langues__paire { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .er-deux-langues__couv { align-items: flex-end; }
-.er-deux-langues__titre { margin: 0.25rem 0 0; font-size: 1rem; line-height: 1.3; font-weight: 600; overflow-wrap: anywhere; }
-.er-deux-langues__titre a { color: inherit; text-decoration: none; }
-.er-deux-langues__faits { margin: 0.25rem 0 0; font-size: 0.8125rem; line-height: 1.45; color: var(--wp--preset--color--discret); }
 
 /* Par époque : le titre de chaque chapitre, sur toute la largeur. */
 .er-livres > .er-chapitre { grid-column: 1 / -1; display: flex; flex-direction: row; flex-wrap: wrap; align-items: baseline; justify-content: flex-start; gap: 0.25rem 1rem; margin-top: 1rem; padding-top: 1.5rem; border-top: 1px solid var(--wp--preset--color--contrast); text-align: left; }

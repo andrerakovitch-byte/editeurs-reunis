@@ -107,10 +107,8 @@
 }
 .er-une [class*="er-points-"]::before { content: ""; flex: none; width: 8px; height: 8px; border-radius: 50%; }
 .er-une .er-points-librairie::before { background: var(--wp--preset--color--maison-librairie); }
-.er-une .er-points-ymca::before { background: var(--wp--preset--color--maison-ymca); }
 .er-une .er-points-centre::before { background: var(--wp--preset--color--maison-centre); }
 .er-une[class*="er-aplat-"] .er-points-librairie::before { background: var(--wp--preset--color--point-librairie); }
-.er-une[class*="er-aplat-"] .er-points-ymca::before { background: var(--wp--preset--color--point-ymca); }
 .er-une[class*="er-aplat-"] .er-points-centre::before { background: var(--wp--preset--color--point-centre); }
 .er-une .er-points-tous::before {
 	width: 32px;

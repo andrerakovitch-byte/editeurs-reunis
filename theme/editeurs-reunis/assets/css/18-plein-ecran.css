@@ -73,7 +73,6 @@
 }
 .er-ecran-rubrique::before { content: ""; flex: none; width: 8px; height: 8px; border-radius: 50%; }
 .er-ecran-rubrique.er-points-librairie::before { background: var(--wp--preset--color--point-librairie); }
-.er-ecran-rubrique.er-points-ymca::before { background: var(--wp--preset--color--point-ymca); }
 .er-ecran-rubrique.er-points-centre::before { background: var(--wp--preset--color--point-centre); }
 .er-ecran-rubrique.er-points-tous::before {
 	width: 32px;
@@ -196,43 +195,3 @@
 	.er-ecrans.est-defilant .er-ecrans-sommaire { width: auto; margin-inline: var(--wp--style--root--padding-left) var(--wp--style--root--padding-right); padding-bottom: 1.25rem; }
 }
 
-/* La fiche d'un livre, en deux moitiés (patterns/fiche-livre.php) : la couverture à gauche, sur le fond doux, collée
-   au bord de l'écran et accrochée sous la ligne de la maison pendant qu'on lit ; tout le reste à droite. */
-.er-fiche-moities {
-	display: grid;
-	grid-template-columns: repeat(2, minmax(0, 1fr));
-	margin-block: 0 !important;
-}
-.er-fiche-moities > * { margin-block: 0 !important; }
-.er-fiche-moities > .er-fiche-couverture {
-	max-width: none;
-	background: var(--wp--preset--color--doux);
-	padding: 96px 64px 96px var(--wp--style--root--padding-left);
-}
-.er-fiche-couverture-colle { position: sticky; top: calc(var(--wp-admin--admin-bar--height, 0px) + var(--er-ligne, 48px) + 48px); }
-.er-fiche-couverture-colle .woocommerce-product-gallery__image img { max-height: min(680px, calc(100svh - 240px)); width: auto !important; }
-.er-fiche-moities > .er-fiche-texte { padding: 48px var(--wp--style--root--padding-right) 96px 64px; }
-/* Sur un grand écran (essais du 28 nov.) : à 3 840 px, la couverture gardait ses 680 px dans une moitié de 1 920, un
-   timbre dans un champ gris. Elle grandit avec l'écran (30 % de la largeur, sans dépasser la fenêtre) et se centre. */
-@media (min-width: 1680px) {
-	/* Le bloc de la galerie se bornait à 512 px ; l'image, à sa taille d'origine : la hauteur la fixe désormais (quatre
-	   classes, pour passer devant « .woocommerce div.product div.images img { height: auto } » de WooCommerce). */
-	.er-fiche-couverture-colle .wp-block-woocommerce-product-image-gallery { max-width: none; }
-	.er-fiche-moities .er-fiche-couverture .er-fiche-couverture-colle .woocommerce-product-gallery__image img {
-		height: min(max(680px, 30vw), calc(100svh - 240px));
-		max-height: none;
-		max-width: 100%;
-		object-fit: contain;
-		margin-inline: auto;
-	}
-}
-.er-fiche-moities .er-fiche-texte > .wp-block-woocommerce-breadcrumbs { margin-bottom: 2rem; }
-.er-fiche-moities .er-fiche-titre { font-size: clamp(2.5rem, 4.2vw, 5rem); line-height: 1.02; letter-spacing: -0.03em; }
-.er-fiche-moities .er-fiche-resume { max-width: 42.5rem; }
-@media (max-width: 781px) {
-	.er-fiche-moities { grid-template-columns: minmax(0, 1fr); }
-	.er-fiche-moities > .er-fiche-couverture { padding: 40px var(--wp--style--root--padding-right) 40px var(--wp--style--root--padding-left); }
-	.er-fiche-couverture-colle { position: static; }
-	.er-fiche-couverture-colle .woocommerce-product-gallery__image img { max-height: 420px; }
-	.er-fiche-moities > .er-fiche-texte { padding: 32px var(--wp--style--root--padding-right) 64px var(--wp--style--root--padding-left); }
-}

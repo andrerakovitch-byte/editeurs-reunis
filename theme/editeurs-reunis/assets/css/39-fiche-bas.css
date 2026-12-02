@@ -118,11 +118,6 @@
 .er-fiche-c .er-pl-vedette__case img { max-width: 70%; max-height: 74%; }
 .er-fiche-c .er-pl-vedette__case .er-couverture-typo { height: 74%; max-width: 70%; }
 .er-fiche-c .er-pl-vedette__texte { gap: 0; padding-left: 28px; }
-.er-fiche-c .er-pl-vedette__titre { font-family: "EB Garamond", Garamond, "Times New Roman", serif; -webkit-font-smoothing: auto; -moz-osx-font-smoothing: auto; font-size: 1.875rem; font-style: italic; font-weight: 400; line-height: 1.05; }
-.er-fiche-c .er-pl-vedette__auteur { margin-top: 10px; font-size: 0.75rem; letter-spacing: 0.14em; }
-.er-fiche-c .er-pl-vedette__texte:not(:has(.er-pl-vedette__titre)) .er-pl-vedette__auteur { display: none; }
-.er-fiche-c .er-pl-vedette__phrase { margin-top: 24px; font-size: 1.1875rem; font-weight: 500; line-height: 1.35; letter-spacing: 0; }
-.er-fiche-c .er-pl-vedette__texte:not(:has(.er-pl-vedette__titre)) > :first-child { margin-top: 0; }
 .er-fiche-c .er-pl-vedette__achat { flex-direction: column; align-items: flex-start; gap: 14px; margin-top: 28px; }
 .er-fiche-c .er-pl-vedette__achat :is(.er-reco-prix, .er-reco-epuise) { font-size: 1.25rem; font-weight: 500; }
 .er-fiche-c .er-pl-vedette .er-carte__ajouter { height: auto; padding: 0.9em 2em; border-radius: 999px; font-size: 0.875rem; font-weight: 600; }
@@ -133,7 +128,6 @@
 .er-fiche-c .er-pl-ligne__case img { max-width: 70%; max-height: 74%; }
 .er-fiche-c .er-pl-ligne__case .er-couverture-typo { width: 62px; }
 .er-fiche-c .er-pl-ligne__texte { gap: 0; }
-.er-fiche-c .er-pl-ligne__titre { margin-top: 0; }
 
 /* Les deux langues : « En français », « По-русски » en petites capitales. */
 .er-fiche-c .er-pl-langues { column-gap: 12px; }
@@ -192,7 +186,6 @@
 	.er-fiche-c .er-pl-vedette__case img { max-height: 74%; }
 	.er-fiche-c .er-pl-vedette__case .er-couverture-typo { height: 74%; }
 	.er-fiche-c .er-pl-vedette__texte { padding-left: 0; margin-top: 20px; }
-	.er-fiche-c .er-pl-vedette__phrase { font-size: 1.0625rem; }
 	.er-fiche-c .er-pl-vignette__case { padding: 0; }
 	.er-fiche-c .er-pl-ligne { grid-template-columns: 72px minmax(0, 1fr); }
 	.er-fiche-c .er-pl-ligne__case { height: 96px; }

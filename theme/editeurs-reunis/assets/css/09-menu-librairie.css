@@ -50,9 +50,6 @@
 .er-a-tiroir.ouvert .er-rayon-ouvrir { color: var(--wp--preset--color--base); }
 .er-a-tiroir.ouvert .er-rayon-ouvrir svg { transform: rotate(180deg); }
 
-/* La devise, sous le titre de la librairie. */
-.er-devise { margin: 0.75rem 0 0; font-size: var(--wp--preset--font-size--medium); color: var(--wp--preset--color--encre-2); }
-
 /* Le tiroir : sur toute la largeur, cerné de noir ; trois tiers : les sous-rayons, puis deux tuiles (ou quatre
    couvertures, sur les deux tiers). */
 .er-tiroir {

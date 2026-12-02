@@ -74,9 +74,6 @@
 .er-livres > li:hover .er-couverture-typo { transform: translateY(-4px); box-shadow: 0 2px 4px rgba(0,0,0,.08), 0 18px 30px -10px rgba(0,0,0,.32); }
 .er-fiche-typo .er-couverture-typo { max-width: 28rem; }
 
-/* Une photo de taille passable n'est jamais agrandie sur la fiche : elle garde sa taille, dans la largeur. */
-.er-fiche-couverture .woocommerce-product-gallery__image img { width: auto !important; max-width: 100%; height: auto; }
-
 .er-mentions { display: flex; flex-wrap: wrap; gap: 0.3rem; margin: 0 0 0.45rem !important; font-size: 0; }
 .er-mentions .wp-block-post-terms__separator { display: none; }
 .er-mentions a {
@@ -99,7 +96,6 @@
 .er-livre-auteur { font-size: var(--wp--preset--font-size--small); color: var(--wp--preset--color--encre-2); margin: 0 0 0.45rem !important; }
 .er-livre-auteur a { text-decoration: none; }
 .er-livre-prix { font-size: 0.95rem !important; margin: 0 !important; }
-.er-livre-stock { margin: 0 !important; text-align: left !important; }
 
 .wc-block-components-product-stock-indicator--in-stock,
 .wc-block-components-product-stock-indicator--available-on-backorder { display: none !important; }
@@ -113,12 +109,6 @@
    La librairie
    -------------------------------------------------------------------------- */
 
-.er-librairie-tete .wp-block-query-title {
-	font-size: var(--wp--preset--font-size--xx-large);
-	margin-block: 0.6rem 0.5rem;
-	letter-spacing: -0.025em;
-}
-.er-librairie-tete .wp-block-term-description { max-width: 46rem; color: var(--wp--preset--color--encre-2); }
 .er-filtres { margin-block: var(--wp--preset--spacing--40); display: grid; gap: 0.6rem; }
 .er-pilules-langues li a { border-style: dashed; }
 .er-tri { border-top: var(--er-filet); padding-block: 1rem; margin-block-end: var(--wp--preset--spacing--40); align-items: center; }
@@ -143,12 +133,6 @@
    La fiche d'un livre
    -------------------------------------------------------------------------- */
 
-.er-fiche-haut { row-gap: var(--wp--preset--spacing--50); }
-.er-fiche-couverture .woocommerce-product-gallery { margin: 0; }
-.er-fiche-couverture img { box-shadow: var(--er-ombre-livre); background: var(--wp--preset--color--doux); }
-.er-fiche-couverture .woocommerce-product-gallery__trigger { display: none; }
-
-.er-fiche-texte > * + * { margin-block-start: 1rem; }
 .er-fiche-titre { margin-block: 0.4rem 0 !important; }
 .er-fiche-auteur { margin-block-start: 0.5rem !important; }
 .er-fiche-auteur a { text-decoration: none; }
@@ -186,4 +170,3 @@
 .er-fiche-infos a { text-decoration: none; }
 .er-fiche-infos a:hover { text-decoration: underline; }
 
-.er-meme-rayon > h2 { margin-block-end: var(--wp--preset--spacing--40); }

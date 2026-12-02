@@ -32,8 +32,6 @@
 .er-pied-liens { list-style: none; padding: 0; margin: 0; font-size: var(--wp--preset--font-size--small); line-height: 2; }
 .er-pied-liens a { text-decoration: none; }
 .er-pied-liens a:hover { text-decoration: underline; }
-.er-pied-bas { border-top: 1px solid #333; margin-block-start: var(--wp--preset--spacing--50) !important; padding-top: 1.25rem; gap: 0.5rem 2rem; }
-.er-pied-bas p { margin: 0; }
 
 /* --------------------------------------------------------------------------
    WooCommerce : panier, commande, avis
@@ -70,7 +68,6 @@
 	.er-nouveautes .er-livres > li { scroll-snap-align: start; }
 
 	.er-branche-image img { aspect-ratio: 3 / 2 !important; object-position: 50% 25%; }
-	.er-fiche-couverture { max-width: 70%; }
 }
 
 /* La rétractation en ligne (extension, inc/vente-a-distance.php) : le formulaire, dans la colonne du texte ; les
