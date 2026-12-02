@@ -1,0 +1,46 @@
+# Les déclarations des feuilles du thème qu'une autre bat toujours sur les pages de la bêta (outils/styles_battus.py),
+# à chaque largeur où les @media changent quelque chose. Le rapport va sur la branche « styles-<révision> » (des noms
+# de règles et de pages publiques, rien d'autre), que Claude lit par git avant d'élaguer, puis vérifie avec le workflow
+# « Comparer les captures ».
+name: Mesurer les styles battus
+
+on:
+  workflow_dispatch:
+    inputs:
+      revision:
+        description: "La révision des feuilles à mesurer (un commit, une branche)"
+        default: main
+
+permissions:
+  contents: write
+
+jobs:
+  mesurer:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - name: Les outils
+        run: |
+          pip install --quiet playwright==1.49.1
+          python3 -m playwright install --with-deps chromium
+      - name: Mesurer
+        env:
+          REVISION: ${{ inputs.revision }}
+        run: |
+          python3 outils/styles_battus.py "$REVISION" --sortie styles | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Sur la branche styles
+        env:
+          REVISION: ${{ inputs.revision }}
+        run: |
+          cd styles
+          git init -q -b styles
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add .
+          git commit -q -m "Styles battus : $REVISION"
+          BRANCHE="styles-$(printf '%s' "$REVISION" | tr -c 'a-zA-Z0-9-' '-' | cut -c1-40)"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" "HEAD:$BRANCHE"
+          echo "Sur la branche $BRANCHE" >> "$GITHUB_STEP_SUMMARY"
