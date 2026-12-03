@@ -42,6 +42,7 @@
 			c.querySelectorAll( 'video' ).forEach( function ( v ) {
 				v.removeAttribute( 'src' );
 				v.removeAttribute( 'data-src' );
+				v.removeAttribute( 'autoplay' );
 				v.preload = 'none';
 			} );
 			return c;
@@ -56,6 +57,9 @@
 	var ouverte = -1; // L'épisode dont la fiche « Partager » est ouverte.
 	var ouvreur = null; // Le bouton qui l'a ouverte (le focus y revient).
 	var tactile = window.matchMedia && window.matchMedia( '(pointer: coarse)' ).matches;
+	// La lecture est automatique, sans le son (André, 3 déc. 2026 : « sur téléphone, lance la lecture automatique,
+	// sans le son ») ; seule une pause demandée l'arrête, jusqu'au prochain épisode.
+	var pauseVoulue = false;
 
 	function video( i ) {
 		return diapos[ i ] ? diapos[ i ].querySelector( '.er-reels-lecteur' ) : null;
@@ -153,6 +157,7 @@
 		} );
 		courant = i;
 		phrase = -1;
+		pauseVoulue = false;
 		var v = video( i );
 		if ( v ) {
 			if ( ! v.getAttribute( 'src' ) && v.getAttribute( 'data-src' ) ) {
@@ -253,9 +258,17 @@
 				if ( i !== courant ) {
 					aller( i, true );
 				} else if ( v.paused ) {
+					pauseVoulue = false;
 					lire( v );
 				} else {
+					pauseVoulue = true;
 					v.pause();
+				}
+			} );
+			// La vidéo prête, ou revenue après une coupure : elle repart, sauf pause demandée.
+			v.addEventListener( 'canplay', function () {
+				if ( i === courant && v.paused && ! pauseVoulue ) {
+					lire( v );
 				}
 			} );
 		}
@@ -265,8 +278,10 @@
 				return;
 			}
 			if ( v.paused ) {
+				pauseVoulue = false;
 				lire( v );
 			} else {
+				pauseVoulue = true;
 				v.pause();
 			}
 		} );
@@ -588,6 +603,34 @@
 		} );
 	}
 
+	// Quand le navigateur refuse la lecture automatique (au téléphone, l'iPhone en mode économie d'énergie, par exemple),
+	// le premier geste dans la page la lance, toujours sans le son ; et la vidéo repart quand on revient dans la page.
+	function relancer( e ) {
+		var v = video( courant );
+		if ( ! v || ! v.paused || pauseVoulue ) {
+			return;
+		}
+		// La vidéo et ses boutons ont leur propre geste (lire, mettre en pause, le son) : on ne le double pas.
+		if ( e && e.target && e.target.closest && e.target.closest( '.er-reels-lecteur, .er-reels-lecture, .er-reels-son' ) ) {
+			return;
+		}
+		v.muted = ! avecSon;
+		lire( v );
+	}
+	[ 'touchend', 'pointerup', 'keydown' ].forEach( function ( type ) {
+		document.addEventListener( type, relancer, { capture: true, passive: true } );
+	} );
+	document.addEventListener( 'visibilitychange', function () {
+		if ( ! document.hidden ) {
+			relancer();
+		}
+	} );
+	window.addEventListener( 'pageshow', function ( e ) {
+		if ( e.persisted ) {
+			relancer();
+		}
+	} );
+
 	// Une phrase cliquée : la vidéo y revient.
 	textes.forEach( function ( bloc, i ) {
 		bloc.addEventListener( 'click', function ( e ) {
@@ -597,6 +640,7 @@
 				return;
 			}
 			v.currentTime = parseFloat( vers.getAttribute( 'data-a' ) ) || 0;
+			pauseVoulue = false;
 			lire( v );
 			suivre( i, v.currentTime, true );
 		} );

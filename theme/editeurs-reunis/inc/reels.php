@@ -380,7 +380,7 @@ function er_reels_page( $id ) {
 			. '</div>'
 			. '<div class="er-reels-video">'
 			. '<video class="er-reels-lecteur"' . ( $ici ? ' src="' . esc_url( $video ) . '" preload="metadata"' : ' data-src="' . esc_url( $video ) . '" preload="none"' )
-			. ( $affi ? ' poster="' . esc_url( $affi ) . '"' : '' ) . ' muted loop playsinline></video>'
+			. ( $affi ? ' poster="' . esc_url( $affi ) . '"' : '' ) . ' muted loop playsinline' . ( $ici ? ' autoplay' : '' ) . '></video>' // L'épisode demandé démarre seul, sans le son.
 			. '<span class="er-reels-voile er-reels-voile-haut" aria-hidden="true"></span><span class="er-reels-voile er-reels-voile-bas" aria-hidden="true"></span>'
 			. '<span class="er-reels-coin"><button type="button" class="er-reels-picto-bouton er-reels-partager-picto" aria-haspopup="dialog" aria-expanded="false" aria-label="' . esc_attr__( 'Partager', 'editeurs-reunis' ) . '">' . er_reels_picto( 'partager', 24 ) . '</button></span>'
 			. '<button type="button" class="er-reels-picto-bouton er-reels-lecture" aria-label="' . esc_attr__( 'Mettre en pause', 'editeurs-reunis' ) . '" data-pause="' . esc_attr__( 'Mettre en pause', 'editeurs-reunis' ) . '" data-lire="' . esc_attr__( 'Lire la vidéo', 'editeurs-reunis' ) . '">' . er_reels_picto( 'pause' ) . er_reels_picto( 'lire' ) . '</button>'
