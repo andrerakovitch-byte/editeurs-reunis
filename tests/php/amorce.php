@@ -316,9 +316,28 @@ function get_bloginfo( $quoi = '' ) {
 
 /* WooCommerce, au plus simple ---------------------------------------------------------------------------------- */
 
-function wp_date( $format, $quand = null ) {
-	return $GLOBALS['er_test_aujourdhui'] ?? gmdate( $format );
+function wp_date( $format, $quand = null, $fuseau = null ) {
+	if ( isset( $GLOBALS['er_test_aujourdhui'] ) ) {
+		return $GLOBALS['er_test_aujourdhui'];
+	}
+	// Une date en français, pour les formats des rencontres (jour, mois, année, jour de la semaine).
+	$d     = ( new DateTimeImmutable( '@' . ( $quand ?? time() ) ) )->setTimezone( $fuseau ? $fuseau : new DateTimeZone( 'Europe/Paris' ) );
+	$mois  = array( '', 'janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre' );
+	$jours = array( 'dimanche', 'lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi' );
+	$sortie = '';
+	foreach ( str_split( $format ) as $c ) {
+		$sortie .= 'F' === $c ? $mois[ (int) $d->format( 'n' ) ] : ( 'l' === $c ? $jours[ (int) $d->format( 'w' ) ] : ( ctype_alpha( $c ) ? $d->format( $c ) : $c ) );
+	}
+	return $sortie;
 }
+function get_permalink( $p ) {
+	return 'https://exemple.test/?p=' . ( is_object( $p ) ? $p->ID : (int) $p );
+}
+function get_the_post_thumbnail( $p, $taille = '', $attributs = array() ) {
+	$id = is_object( $p ) ? $p->ID : (int) $p;
+	return $GLOBALS['er_test_affiches'][ $id ] ?? '';
+}
+defined( 'DAY_IN_SECONDS' ) || define( 'DAY_IN_SECONDS', 86400 );
 function taxonomy_exists( $t ) {
 	return true;
 }

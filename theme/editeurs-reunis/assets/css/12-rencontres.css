@@ -124,10 +124,52 @@ html { overflow-x: clip; }
 	.er-evt-livres ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
-/* La liste : à venir, en lignes ; les rencontres passées, en affiches. */
-.er-evts { margin-block: var(--wp--preset--spacing--40) var(--wp--preset--spacing--60); }
+/* La page « Nos événements » (planche « N4 · Le programme et les affiches », 3 déc. 2026) : « À venir » en une phrase,
+   justifiée, en grand Garamond ; les rencontres passées en affiches, chacune dans son format et en noir et blanc. Les
+   lignes (er_evt_ligne) servent encore ailleurs (les pages des sujets). */
+.er-evts { --er-evts-gar: "EB Garamond", Garamond, "Times New Roman", serif; margin-block: var(--wp--preset--spacing--40) var(--wp--preset--spacing--60); }
 .er-evts-section + .er-evts-section { margin-top: var(--wp--preset--spacing--60); }
 .er-evts-titre { margin: 0 0 1.5rem; font-size: clamp(1.5rem, 2.6vw, 2rem); }
+.er-evts-sur {
+	margin: 0 0 28px;
+	font-family: inherit;
+	font-size: 0.6875rem;
+	font-weight: 600;
+	line-height: 1.4;
+	letter-spacing: 0.16em;
+	text-transform: uppercase;
+	color: var(--wp--preset--color--discret);
+}
+.er-evts-phrase {
+	margin: 0;
+	font-family: var(--er-evts-gar);
+	font-size: clamp(1.75rem, 4vw, 3.625rem); /* 58 px à 1 440. */
+	font-weight: 400;
+	font-feature-settings: "liga", "onum";
+	line-height: 1.1;
+	letter-spacing: -0.012em;
+	text-align: justify;
+	-webkit-hyphens: auto;
+	hyphens: auto;
+	color: var(--wp--preset--color--contrast);
+}
+.er-evts-quand { color: #8C8C87; hyphens: manual; -webkit-hyphens: manual; }
+.er-evts-phrase a { color: inherit; text-decoration: none; }
+.er-evts-phrase a:hover,
+.er-evts-phrase a:focus-visible { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.12em; }
+.er-evts-phrase.er-evts-vide { color: var(--wp--preset--color--contrast); }
+.er-evts-archive { padding-top: var(--wp--preset--spacing--60); border-top: 1px solid var(--wp--preset--color--filet); }
+.er-evts-tete { display: flex; justify-content: space-between; align-items: baseline; gap: 24px; margin-bottom: 32px; }
+.er-evts-archive .er-evts-titre {
+	margin: 0;
+	font-family: var(--er-evts-gar);
+	font-size: clamp(2rem, 3vw, 2.75rem);
+	font-weight: 400;
+	line-height: 1.02;
+	letter-spacing: -0.02em;
+}
+.er-evts-suite { margin: 56px 0 0; }
+.er-evts-suite a { font-size: 0.875rem; font-weight: 600; color: var(--wp--preset--color--contrast); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.35em; }
 .er-evts-groupe {
 	margin: 2.5rem 0 0;
 	padding-bottom: 0.8rem;
@@ -168,34 +210,70 @@ html { overflow-x: clip; }
 	.er-evt-entree { grid-column: 2; }
 }
 
-.er-evts-compte { margin: 0 0 1.75rem; font-size: var(--wp--preset--font-size--small); color: var(--wp--preset--color--discret); }
+.er-evts-compte { margin: 0; font-size: var(--wp--preset--font-size--small); color: var(--wp--preset--color--discret); white-space: nowrap; }
 .er-evts-grille {
 	list-style: none;
 	padding: 0;
 	margin: 0;
 	display: grid;
 	grid-template-columns: repeat(4, minmax(0, 1fr));
-	gap: 3rem clamp(1rem, 2.2vw, 1.75rem);
+	gap: 56px 12px;
+	align-items: start;
 }
 @media (max-width: 1100px) { .er-evts-grille { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-@media (max-width: 600px) { .er-evts-grille { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem 1rem; } }
-.er-evt-carte a { display: grid; gap: 0.4rem; color: inherit; text-decoration: none; }
-.er-evt-affiche { display: block; margin-bottom: 0.5rem; aspect-ratio: 4 / 5; overflow: hidden; background: var(--wp--preset--color--doux); }
-.er-evt-affiche img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 300ms ease; }
-.er-evt-carte a:hover .er-evt-affiche img { transform: scale(1.02); }
-.er-evt-affiche-vide { display: grid; place-items: center; height: 100%; background: var(--wp--preset--color--maison-centre); color: rgba(255, 255, 255, 0.14); font-size: 2rem; font-weight: 600; }
-.er-evt-carte-date { font-size: var(--wp--preset--font-size--x-small); color: var(--wp--preset--color--discret); }
-.er-evt-carte-titre {
-	display: -webkit-box;
-	overflow: hidden;
-	-webkit-box-orient: vertical;
-	-webkit-line-clamp: 3;
-	font-size: 0.9375rem;
-	font-weight: 600;
-	line-height: 1.35;
+@media (max-width: 781px) { .er-evts-grille { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 10px; } }
+.er-evt-carte a { display: block; color: inherit; text-decoration: none; }
+.er-evt-carte a:focus-visible { outline: 2px solid var(--wp--preset--color--accent-texte); outline-offset: 4px; }
+/* L'affiche dans son format (la largeur de la colonne, sa propre hauteur), en noir et blanc : la rencontre est passée. */
+.er-evt-affiche { display: block; }
+.er-evt-affiche img { display: block; width: 100%; height: auto; filter: grayscale(1) contrast(1.04); }
+.er-evt-affiche-date {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	aspect-ratio: 4 / 5;
+	background: #E8E8E8;
+	font-family: var(--er-evts-gar, "EB Garamond", Garamond, serif);
+	font-feature-settings: "liga", "onum";
+	letter-spacing: -0.02em;
 }
-.er-evt-carte a:hover .er-evt-carte-titre { text-decoration: underline; text-underline-offset: 0.2em; }
-.er-evt-marques { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.15rem; }
+.er-evt-affiche-jour { font-size: clamp(2.5rem, 4.4vw, 4rem); line-height: 0.95; }
+.er-evt-affiche-mois { font-size: clamp(1.1875rem, 2.1vw, 1.875rem); line-height: 1.1; }
+.er-evt-carte-sur {
+	display: flex;
+	justify-content: space-between;
+	gap: 8px;
+	margin-top: 16px;
+	font-size: 0.6875rem;
+	font-weight: 600;
+	line-height: 1.4;
+	letter-spacing: 0.16em;
+	text-transform: uppercase;
+	color: var(--wp--preset--color--discret);
+}
+.er-evt-carte-marque { display: inline-flex; align-items: center; gap: 6px; letter-spacing: 0.08em; white-space: nowrap; }
+.er-evt-carte-titre {
+	display: block;
+	margin-top: 8px;
+	font-family: var(--er-evts-gar, "EB Garamond", Garamond, serif);
+	font-size: clamp(1.125rem, 1.8vw, 1.625rem); /* 26 px à 1 440. */
+	font-weight: 400;
+	font-feature-settings: "liga", "onum";
+	line-height: 1.12;
+	letter-spacing: -0.01em;
+	text-wrap: pretty;
+}
+.er-evt-carte a:hover .er-evt-carte-titre { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+/* Au téléphone : la date sans l'année, « La vidéo » réduite à son triangle (le mot reste lu). */
+@media (max-width: 781px) {
+	.er-evts-sur { margin-bottom: 18px; font-size: 0.625rem; }
+	.er-evts-phrase { line-height: 1.14; letter-spacing: -0.01em; }
+	.er-evts-tete { margin-bottom: 24px; }
+	.er-evt-carte-sur { margin-top: 12px; font-size: 0.625rem; }
+	.er-evt-carte-annee { display: none; }
+	.er-evt-carte-marque-mot { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}
 .er-evt-marque {
 	padding: 0.25em 0.75em;
 	border: 1px solid var(--wp--preset--color--filet);
@@ -205,8 +283,5 @@ html { overflow-x: clip; }
 	letter-spacing: 0.06em;
 	text-transform: uppercase;
 }
-.er-evt-marque-video { background: var(--wp--preset--color--maison-centre); border-color: var(--wp--preset--color--maison-centre); color: var(--wp--preset--color--base); }
-.er-evt-marque-video::before { content: "▶\FE0E"; margin-inline-end: 0.45em; font-size: 0.8em; }
 .er-evt-marque-annule { border-color: currentColor; color: var(--wp--preset--color--reliure); }
-.er-evt-annulee .er-evt-affiche img { filter: grayscale(1); opacity: 0.5; }
-.er-evt-annulee .er-evt-carte-titre, .er-evt-annulee .er-evt-ligne-titre { color: var(--wp--preset--color--discret); }
+.er-evt-annulee .er-evt-ligne-titre { color: var(--wp--preset--color--discret); }

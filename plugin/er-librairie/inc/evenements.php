@@ -1025,22 +1025,140 @@ function er_evt_ligne( $p ) {
 }
 
 /**
- * Une rencontre passée, en carte : l'affiche, la date, le titre, et « vidéo » ou « annulée ».
+ * Le titre d'une rencontre, en HTML : les titres d'œuvres en italique quand le thème sait les reconnaître.
+ *
+ * @param int $id La rencontre.
+ */
+function er_evt_titre_html( $id ) {
+	$titre = esc_html( html_entity_decode( get_the_title( $id ), ENT_QUOTES, 'UTF-8' ) );
+	return er_evt_langue_ru( function_exists( 'er_titre_oeuvres' ) ? er_titre_oeuvres( $titre ) : $titre );
+}
+
+/**
+ * Le russe d'un titre dans lang="ru" : le navigateur le coupe en fin de ligne selon le russe (la phrase « À venir » est
+ * justifiée) et le lecteur d'écran le lit en russe. Les balises ne sont jamais traversées.
+ *
+ * @param string $html Le titre, déjà échappé.
+ */
+function er_evt_langue_ru( $html ) {
+	return preg_replace( '/\p{Cyrillic}(?:[^<>\p{Latin}]*\p{Cyrillic})?/u', '<span lang="ru">$0</span>', $html );
+}
+
+/**
+ * Une date en toutes lettres, « 1er » compris : « 28 septembre », « lundi 5 octobre ».
+ *
+ * @param DateTimeImmutable $d      La date.
+ * @param string            $format Le format de wp_date().
+ */
+function er_evt_en_lettres( $d, $format ) {
+	$texte = wp_date( $format, $d->getTimestamp(), er_evt_fuseau() );
+	if ( '1' === $d->format( 'j' ) && 'fr' === substr( determine_locale(), 0, 2 ) ) {
+		$texte = preg_replace( '/(^|\s)1(\s|$)/u', '${1}1er${2}', $texte );
+	}
+	return $texte;
+}
+
+/**
+ * Une rencontre passée, en carte (planche « N4 · Le programme et les affiches », 3 déc. 2026) : son affiche, celle de
+ * sa fiche, dans son format et en noir et blanc (« utilise l'affiche de l'événement à chaque fois, dans son format,
+ * pour que ce soit plus clair », André) ; sans affiche, la date en grand. Dessous, la date, « La vidéo » ou
+ * « Annulée », puis le titre en Garamond.
  *
  * @param WP_Post $p La rencontre.
  */
 function er_evt_carte( $p ) {
 	$annulee = 'annule' === get_post_meta( $p->ID, 'er_etat', true );
 	$video   = (bool) er_evt_videos( $p->ID );
-	$marques = ( $video ? '<span class="er-evt-marque er-evt-marque-video">' . esc_html__( 'Vidéo', 'er-librairie' ) . '</span>' : '' )
-		. ( $annulee ? '<span class="er-evt-marque er-evt-marque-annule">' . esc_html__( 'Annulée', 'er-librairie' ) . '</span>' : '' );
-	$image   = get_the_post_thumbnail( $p, 'medium_large', array( 'alt' => '', 'loading' => 'lazy' ) );
+	$debut   = er_evt_date( $p->ID );
+	$image   = get_the_post_thumbnail(
+		$p,
+		'medium_large',
+		array(
+			'alt'      => '',
+			'loading'  => 'lazy',
+			'decoding' => 'async',
+			'sizes'    => '(max-width: 781px) 46vw, (max-width: 1100px) 31vw, 23vw',
+		)
+	);
+	if ( ! $image ) {
+		$image = $debut
+			? '<span class="er-evt-affiche-date" aria-hidden="true"><span class="er-evt-affiche-jour">' . esc_html( er_evt_en_lettres( $debut, 'j' ) ) . '</span><span class="er-evt-affiche-mois">' . esc_html( wp_date( 'F', $debut->getTimestamp(), er_evt_fuseau() ) ) . '</span></span>'
+			: '<span class="er-evt-affiche-date" aria-hidden="true"></span>';
+	}
+	$date = $debut
+		? esc_html( er_evt_en_lettres( $debut, __( 'j F', 'er-librairie' ) ) ) . '<span class="er-evt-carte-annee"> ' . esc_html( $debut->format( 'Y' ) ) . '</span>'
+		: esc_html__( 'Date à venir', 'er-librairie' );
+	$marque = '';
+	if ( $annulee ) {
+		$marque = '<span class="er-evt-carte-marque">' . esc_html__( 'Annulée', 'er-librairie' ) . '</span>';
+	} elseif ( $video ) {
+		$marque = '<span class="er-evt-carte-marque"><svg width="9" height="9" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M7 4.5v15l12-7.5z"/></svg>'
+			. '<span class="er-evt-carte-marque-mot">' . esc_html__( 'La vidéo', 'er-librairie' ) . '</span></span>';
+	}
 	return '<li class="er-evt-carte' . ( $annulee ? ' er-evt-annulee' : '' ) . '"><a href="' . esc_url( get_permalink( $p ) ) . '">'
-		. '<span class="er-evt-affiche">' . ( $image ? $image : '<span class="er-evt-affiche-vide" aria-hidden="true" lang="ru">Встреча</span>' ) . '</span>'
-		. '<span class="er-evt-carte-date">' . esc_html( er_evt_quand( $p->ID, false ) ) . '</span>'
-		. '<span class="er-evt-carte-titre">' . esc_html( get_the_title( $p ) ) . '</span>'
-		. ( $marques ? '<span class="er-evt-marques">' . $marques . '</span>' : '' )
+		. '<span class="er-evt-affiche">' . $image . '</span>'
+		. '<span class="er-evt-carte-sur"><span class="er-evt-carte-date">' . $date . '</span>' . $marque . '</span>'
+		. '<span class="er-evt-carte-titre">' . er_evt_titre_html( $p->ID ) . '</span>'
 		. '</a></li>';
+}
+
+/**
+ * « À venir », en une phrase (planche « N2 · Le programme, en une phrase », reprise dans « N4 ») : chaque rencontre,
+ * sa date en gris puis son titre en lien, séparées par des points-virgules, comme sur l'affiche du programme ; puis
+ * l'exposition du moment. Justifiée, en grand Garamond (12-rencontres.css).
+ *
+ * @param WP_Post[] $liste Les rencontres à venir, de la plus proche à la plus lointaine.
+ */
+function er_evt_phrase( $liste ) {
+	$annee    = wp_date( 'Y', null, er_evt_fuseau() );
+	$communs  = array( 'Rencontre', 'Présentation', 'Soirée', 'Conférence', 'Lecture', 'Projection', 'Table', 'Concert', 'Hommage', 'Débat', 'Atelier', 'Signature', 'Inauguration', 'Vernissage', 'Cycle', 'Dialogue', 'Entretien' );
+	$morceaux = array();
+	foreach ( $liste as $p ) {
+		$d     = er_evt_date( $p->ID );
+		$quand = '';
+		if ( $d ) {
+			$quand = er_evt_en_lettres( $d, $d->format( 'Y' ) === $annee ? __( 'l j F', 'er-librairie' ) : __( 'l j F Y', 'er-librairie' ) );
+			if ( '00:00' !== $d->format( 'H:i' ) ) {
+				$quand .= ', ' . er_evt_heure( $d );
+			}
+			// Insécables : « 9 novembre » et « 18 h 30 » ne se coupent pas ; la ligne peut tourner après la virgule.
+			$quand = preg_replace( '/(\d)(er)? (?=\p{L})/u', "\$1\$2\u{00A0}", $quand );
+			$quand = preg_replace( '/ h( |$)/u', "\u{00A0}h\$1", $quand );
+			$quand = preg_replace( '/h (\d)/u', "h\u{00A0}\$1", $quand );
+		}
+		$titre = html_entity_decode( get_the_title( $p->ID ), ENT_QUOTES, 'UTF-8' );
+		$mot   = strtok( $titre, ' ' );
+		if ( in_array( $mot, $communs, true ) ) { // « …, rencontre avec » : en bas de casse au milieu de la phrase.
+			$titre = mb_strtolower( mb_substr( $titre, 0, 1 ) ) . mb_substr( $titre, 1 );
+		}
+		$titre      = esc_html( $titre );
+		$titre      = er_evt_langue_ru( function_exists( 'er_titre_oeuvres' ) ? er_titre_oeuvres( $titre ) : $titre );
+		$annulee    = 'annule' === get_post_meta( $p->ID, 'er_etat', true );
+		$morceaux[] = ( '' !== $quand ? '<span class="er-evts-quand">' . esc_html( $quand ) . '</span>, ' : '' )
+			. '<a href="' . esc_url( get_permalink( $p ) ) . '">' . $titre . '</a>'
+			. ( $annulee ? ' <span class="er-evts-quand">(' . esc_html__( 'annulée', 'er-librairie' ) . ')</span>' : '' );
+	}
+	$phrase = implode( "\u{202F}; ", $morceaux ); // l'espace fine insécable : le point-virgule ne commence jamais une ligne
+
+	// L'exposition du moment (inc/expo-du-moment.php du thème) : « et jusqu'au 30 novembre, l'exposition … de … ».
+	$expo = function_exists( 'er_expo_du_moment' ) ? er_expo_du_moment() : 0;
+	if ( $expo ) {
+		$fin      = er_evt_date( $expo, 'er_fin' );
+		$artistes = function_exists( 'er_expo_artistes' ) ? er_expo_artistes( $expo ) : '';
+		$titre    = '<em>' . esc_html( html_entity_decode( get_the_title( $expo ), ENT_QUOTES, 'UTF-8' ) ) . '</em>' . ( '' !== $artistes ? ' ' . esc_html__( 'de', 'er-librairie' ) . ' ' . esc_html( $artistes ) : '' );
+		$lien     = '<a href="' . esc_url( get_permalink( $expo ) ) . '">' . $titre . '</a>';
+		$quand    = $fin ? sprintf( /* translators: %s: le dernier jour (« 30 novembre ») */ __( 'jusqu’au %s', 'er-librairie' ), er_evt_en_lettres( $fin, $fin->format( 'Y' ) === $annee ? __( 'j F', 'er-librairie' ) : __( 'j F Y', 'er-librairie' ) ) ) : '';
+		/* translators: 1: jusqu'à quand (« jusqu'au 30 novembre »), 2: le titre de l'exposition et ses artistes, en lien. */
+		$suite  = sprintf( __( '%1$s, l’exposition %2$s', 'er-librairie' ), esc_html( $quand ), $lien );
+		$suite  = '' === $quand ? sprintf( /* translators: %s: le titre de l'exposition et ses artistes, en lien. */ __( 'l’exposition %s', 'er-librairie' ), $lien ) : $suite;
+		$phrase = '' !== $phrase ? $phrase . "\u{202F}; " . esc_html__( 'et', 'er-librairie' ) . ' ' . $suite : $suite;
+	}
+	if ( '' === $phrase ) {
+		return '';
+	}
+	// La première lettre en capitale, même dans la date grise.
+	$phrase = preg_replace_callback( '/^((?:<[^>]+>)*)(\p{Ll})/u', fn( $m ) => $m[1] . mb_strtoupper( $m[2] ), $phrase );
+	return $phrase . '.';
 }
 
 /**
@@ -1112,8 +1230,8 @@ function er_evt_bande( $criteres ) {
 }
 
 /**
- * La liste de la page « Nos événements » : les rencontres à venir (cette semaine, la semaine prochaine, plus tard),
- * puis les rencontres passées, par année, avec un cycle ou les vidéos seulement.
+ * La liste de la page « Nos événements » (planche « N4 · Le programme et les affiches », 3 déc. 2026) : les rencontres
+ * à venir en une phrase, puis les rencontres passées en affiches, par année, avec un cycle ou les vidéos seulement.
  */
 function er_evt_bloc_liste() {
 	// phpcs:disable WordPress.Security.NonceVerification
@@ -1125,35 +1243,21 @@ function er_evt_bloc_liste() {
 	// phpcs:enable
 	$html = er_evt_bande( $criteres ) . '<div class="er-evts alignwide">';
 
-	// À venir.
+	// À venir, en une phrase. Sur la bêta, sans rencontre à venir, la dernière passée (sa vitrine, inc/beta.php du thème).
 	$a_venir = er_evt_requete( true );
-	$html   .= '<section class="er-evts-section er-evts-a-venir" id="a-venir"><h2 class="er-evts-titre">' . esc_html__( 'À venir', 'er-librairie' ) . '</h2>';
+	if ( ! $a_venir && function_exists( 'er_beta_vitrine' ) && er_beta_vitrine( 'rencontre' ) ) {
+		$a_venir = array( get_post( er_beta_vitrine( 'rencontre' ) ) );
+	}
+	$phrase = er_evt_phrase( $a_venir );
+	$html  .= '<section class="er-evts-section er-evts-a-venir" id="a-venir"><h2 class="er-evts-sur">' . esc_html__( 'À venir', 'er-librairie' ) . '</h2>';
 	if ( $a_venir ) {
-		$maintenant = new DateTimeImmutable( 'now', er_evt_fuseau() );
-		$dimanche   = $maintenant->modify( 'sunday this week' )->setTime( 23, 59 );
-		$groupes    = array(
-			__( 'Cette semaine', 'er-librairie' )          => array(),
-			__( 'La semaine prochaine', 'er-librairie' )   => array(),
-			__( 'Plus tard', 'er-librairie' )              => array(),
-		);
-		$noms       = array_keys( $groupes );
-		foreach ( $a_venir as $p ) {
-			$d = er_evt_date( $p->ID );
-			$i = ! $d || $d > $dimanche->modify( '+7 days' ) ? 2 : ( $d > $dimanche ? 1 : 0 );
-			$groupes[ $noms[ $i ] ][] = $p;
-		}
-		foreach ( $groupes as $nom => $liste ) {
-			if ( ! $liste ) {
-				continue;
-			}
-			$html .= '<h3 class="er-evts-groupe">' . esc_html( $nom ) . '</h3><ol class="er-evts-lignes">' . implode( '', array_map( 'er_evt_ligne', $liste ) ) . '</ol>';
-		}
+		$html .= '<p class="er-evts-phrase">' . $phrase . '</p>';
 	} else {
-		$html .= '<p class="er-evts-vide">' . esc_html__( 'Pas de rencontre annoncée pour l’instant : les prochaines paraîtront ici.', 'er-librairie' ) . '</p>';
+		$html .= '<p class="er-evts-phrase er-evts-vide">' . esc_html__( 'Pas de rencontre annoncée pour l’instant : les prochaines paraîtront ici.', 'er-librairie' ) . ( '' !== $phrase ? ' ' . $phrase : '' ) . '</p>';
 	}
 	$html .= '</section>';
 
-	// L'archive.
+	// Les rencontres passées, en affiches.
 	$annees = er_evt_annees();
 	if ( ! $annees ) {
 		return $html . '</div>';
@@ -1170,10 +1274,16 @@ function er_evt_bloc_liste() {
 	} elseif ( $criteres['video'] ) {
 		$quoi = __( 'avec une vidéo', 'er-librairie' );
 	}
-	$html .= '<section class="er-evts-section er-evts-archive" id="archive"><h2 class="er-evts-titre">' . esc_html__( 'Les rencontres passées', 'er-librairie' ) . ( $quoi ? ' · ' . esc_html( $quoi ) : '' ) . '</h2>';
+	$html .= '<section class="er-evts-section er-evts-archive" id="archive"><div class="er-evts-tete"><h2 class="er-evts-titre">' . esc_html__( 'Les rencontres passées', 'er-librairie' ) . ( $quoi ? ' · ' . esc_html( $quoi ) : '' ) . '</h2>';
 	/* translators: %d: le nombre de rencontres */
-	$html .= '<p class="er-evts-compte">' . esc_html( sprintf( _n( '%d rencontre', '%d rencontres', count( $passees ), 'er-librairie' ), count( $passees ) ) ) . '</p>';
+	$html .= '<p class="er-evts-compte">' . esc_html( sprintf( _n( '%d rencontre', '%d rencontres', count( $passees ), 'er-librairie' ), count( $passees ) ) ) . '</p></div>';
 	$html .= $passees ? '<ul class="er-evts-grille">' . implode( '', array_map( 'er_evt_carte', $passees ) ) . '</ul>' : '';
+	// L'année d'avant, sous la grille (« Voir 2025 »), quand on regarde une année.
+	$rang = $criteres['annee'] && ! $criteres['cycle'] && ! $criteres['video'] ? array_search( $criteres['annee'], $annees, true ) : false;
+	if ( false !== $rang && isset( $annees[ $rang + 1 ] ) ) {
+		/* translators: %s: une année */
+		$html .= '<p class="er-evts-suite"><a href="' . esc_url( er_evt_page_liste( array( 'annee' => $annees[ $rang + 1 ] ) ) . '#archive' ) . '">' . esc_html( sprintf( __( 'Voir %s', 'er-librairie' ), $annees[ $rang + 1 ] ) ) . '</a></p>';
+	}
 	return $html . '</section></div>';
 }
 
