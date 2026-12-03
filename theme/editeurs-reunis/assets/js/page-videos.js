@@ -1,7 +1,8 @@
 /**
  * La page « Nos vidéos » (inc/page-videos.php) : au survol d'un Reel (à la souris), sa vidéo se lance sans le son,
  * par-dessus l'affiche, et s'arrête quand on le quitte ; elle n'est chargée qu'à ce moment, et rien ne se lance quand on
- * a demandé moins d'animations. « Voir les … » montre le reste d'une liste : sans ce script, tout est déjà affiché.
+ * a demandé moins d'animations. « Voir les … » montre le reste d'une liste (au téléphone, dès la quatrième rencontre) :
+ * sans ce script, tout est déjà affiché.
  */
 ( function () {
 	'use strict';
@@ -50,10 +51,17 @@
 		}
 		bouton.hidden = false;
 		bouton.addEventListener( 'click', function () {
-			var premiere = liste.querySelector( '.est-en-reserve' );
+			// La première carte cachée (au téléphone, dès la quatrième rencontre ; ailleurs, après six).
+			var premiere = null;
+			liste.querySelectorAll( ':scope > li' ).forEach( function ( li ) {
+				if ( ! premiere && 'none' === window.getComputedStyle( li ).display ) {
+					premiere = li;
+				}
+			} );
 			liste.querySelectorAll( '.est-en-reserve' ).forEach( function ( li ) {
 				li.classList.remove( 'est-en-reserve' );
 			} );
+			liste.classList.add( 'est-ouverte' );
 			bouton.setAttribute( 'aria-expanded', 'true' );
 			bouton.hidden = true;
 			// Le focus sur la première carte qu'on vient de montrer, pour qui navigue au clavier.

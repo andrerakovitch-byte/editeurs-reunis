@@ -12,6 +12,9 @@
  * - « Et aussi » : les autres vidéos, sur le fond doux, avec leur série.
  * Ni durée ni langue (André). Le titre d'une série : sa description, sinon son nom (la bande garde le nom).
  *
+ * Au téléphone, la planche « T1 · Le rail » corrigée par André (3 déc. 2026) : « Nos vidéos » sur une ligne, sans la
+ * bande ; les épisodes en rail, qu'on fait glisser ; les rencontres en lignes, trois d'abord ; « Et aussi » en rail.
+ *
  * Écrite sur la page par patterns/redige-videos.php (le code court [er_page_videos]) ; les styles :
  * assets/css/48-page-videos.css ; le survol et « Voir les … » : assets/js/page-videos.js.
  *
@@ -26,23 +29,30 @@ defined( 'ABSPATH' ) || exit;
 const ER_PV_D_ABORD = 6;
 
 /**
- * Le titre de la série des Reels, celui de la planche (André, 2 déc. 2026) : posé une fois dans sa description, qu'on
- * peut ensuite changer dans Vidéos et podcasts › Séries.
+ * Combien de rencontres avant « Voir les … », au téléphone (planche « T1 · Le rail », André, 3 déc. 2026).
+ */
+const ER_PV_D_ABORD_TEL = 3;
+
+/**
+ * Le titre de la série des Reels, celui de la planche (André, 2 déc. 2026 ; raccourci le 3 déc. : « L’histoire
+ * d’YMCA-Press ») : posé dans sa description, qu'on peut ensuite changer dans Vidéos et podcasts › Séries.
  */
 add_action(
 	'init',
 	function () {
-		if ( get_option( 'er_pv_titre_serie' ) || ! taxonomy_exists( 'er_serie' ) ) {
+		if ( (int) get_option( 'er_pv_titre_serie' ) >= 2 || ! taxonomy_exists( 'er_serie' ) ) {
 			return;
 		}
 		$terme = get_term_by( 'name', 'Histoires de YMCA-Press', 'er_serie' );
 		if ( ! $terme ) {
 			return; // Pas encore importée : on regardera au prochain passage.
 		}
-		if ( '' === trim( (string) $terme->description ) ) {
-			wp_update_term( $terme->term_id, 'er_serie', array( 'description' => 'L’histoire de la maison d’édition YMCA-Press' ) );
+		// Raccourci par André le 3 déc. 2026 (planche « T1 · Le rail ») ; un titre changé à la main reste tel quel.
+		$avant = array( '', 'L’histoire de la maison d’édition YMCA-Press' );
+		if ( in_array( trim( (string) $terme->description ), $avant, true ) ) {
+			wp_update_term( $terme->term_id, 'er_serie', array( 'description' => 'L’histoire d’YMCA-Press' ) );
 		}
-		update_option( 'er_pv_titre_serie', 1, false );
+		update_option( 'er_pv_titre_serie', 2, false );
 	},
 	50
 );
@@ -215,8 +225,8 @@ function er_pv_carte_couchee( $p, $surtitre, $ligne, $image, $cachee ) {
  * @param string $texte Le texte du bouton.
  * @param string $liste L'identifiant de la liste.
  */
-function er_pv_voir_tout( $texte, $liste ) {
-	return '<p class="er-pv-tout"><button type="button" class="er-pv-tout-bouton" aria-controls="' . esc_attr( $liste ) . '" aria-expanded="false" hidden>' . esc_html( $texte ) . '</button></p>';
+function er_pv_voir_tout( $texte, $liste, $telephone = false ) {
+	return '<p class="er-pv-tout' . ( $telephone ? ' est-pour-le-telephone' : '' ) . '"><button type="button" class="er-pv-tout-bouton" aria-controls="' . esc_attr( $liste ) . '" aria-expanded="false" hidden>' . esc_html( $texte ) . '</button></p>';
 }
 
 /**
@@ -279,7 +289,7 @@ function er_page_videos() {
 			. '<h2 class="er-pv-h2">' . esc_html__( 'Les rencontres, à revoir', 'editeurs-reunis' ) . '</h2>'
 			. '<ul class="er-pv-grille-couchee" id="er-pv-liste-rencontres">' . $cartes . '</ul>'
 			/* translators: %d: le nombre de rencontres filmées. */
-			. ( $n > ER_PV_D_ABORD ? er_pv_voir_tout( sprintf( _n( 'Voir la %d rencontre', 'Voir les %d rencontres', $n, 'editeurs-reunis' ), $n ), 'er-pv-liste-rencontres' ) : '' )
+			. ( $n > ER_PV_D_ABORD_TEL ? er_pv_voir_tout( sprintf( _n( 'Voir la %d rencontre', 'Voir les %d rencontres', $n, 'editeurs-reunis' ), $n ), 'er-pv-liste-rencontres', $n <= ER_PV_D_ABORD ) : '' )
 			. '</section>';
 	}
 

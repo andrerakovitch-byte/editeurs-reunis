@@ -146,10 +146,63 @@
 	.er-pv-grille-debout { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 	.er-pv-grille-couchee { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+/* Au téléphone : la planche « T1 · Le rail », corrigée par André (3 déc. 2026). « Nos vidéos » sur une ligne, sans la
+   bande ; les épisodes d'une série en rail, qu'on fait glisser du doigt (le suivant dépasse) ; les rencontres en
+   lignes, l'image à gauche, trois d'abord ; « Et aussi » en rail. */
 @media (max-width: 781px) {
+	html body:has(.er-page-videos) .er-tete-texte { min-height: 0; }
+	html body:has(.er-page-videos) .er-tete-texte > .er-tete-texte-titre { font-size: 3rem; line-height: 1 !important; }
+	.er-bande:has(+ .er-page-videos) { display: none; }
+
 	.er-page-videos > .er-pv-section,
-	.er-page-videos > .er-pv-rencontres { padding-block: 64px; }
+	.er-page-videos > .er-pv-rencontres { padding-block: 56px 64px; }
+	.er-page-videos > .er-pv-section:last-child { padding-bottom: 72px; }
 	.er-pv-h2 { margin-bottom: 28px; }
-	.er-pv-grille-debout { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 12px; }
-	.er-pv-grille-couchee { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+	.er-pv-serie .er-pv-h2 { margin-bottom: 14px; }
+
+	/* Les rails : jusqu'aux bords de l'écran, la première carte calée sur la marge. */
+	.er-pv-grille-debout,
+	.er-pv-aussi .er-pv-grille-couchee {
+		display: flex;
+		gap: 12px;
+		margin-inline: calc(-1 * var(--wp--style--root--padding-left, 20px)) calc(-1 * var(--wp--style--root--padding-right, 20px));
+		padding-inline: var(--wp--style--root--padding-left, 20px) 0;
+		overflow-x: auto;
+		overscroll-behavior-x: contain;
+		scroll-snap-type: x mandatory;
+		scroll-padding-inline: var(--wp--style--root--padding-left, 20px);
+		scrollbar-width: none;
+		-webkit-overflow-scrolling: touch;
+	}
+	.er-pv-grille-debout::-webkit-scrollbar,
+	.er-pv-aussi .er-pv-grille-couchee::-webkit-scrollbar { display: none; }
+	/* La marge de droite après la dernière carte (le rembourrage d'un rail ne compte pas partout). */
+	.er-pv-grille-debout::after,
+	.er-pv-aussi .er-pv-grille-couchee::after { content: ""; flex: none; width: calc(var(--wp--style--root--padding-right, 20px) - 12px); }
+	.er-pv-grille-debout > li { flex: none; width: 236px; scroll-snap-align: start; }
+	.er-pv-aussi .er-pv-grille-couchee > li { flex: none; width: 290px; scroll-snap-align: start; }
+	.er-pv-debout .er-pv-titre { margin-top: 14px; font-size: 1.3125rem; }
+	.er-pv-debout .er-pv-chapo { margin-top: 6px; }
+
+	/* Les rencontres en lignes, entre deux filets : l'image (148 px) à gauche ; la date, le titre, qui parlait. */
+	.er-pv-rencontres .er-pv-grille-couchee { display: block; border-bottom: 1px solid var(--wp--preset--color--filet); }
+	.er-pv-rencontres .er-pv-couchee > a {
+		display: grid;
+		grid-template-columns: 148px minmax(0, 1fr);
+		grid-template-rows: auto auto auto 1fr;
+		column-gap: 14px;
+		padding: 16px 0;
+		border-top: 1px solid var(--wp--preset--color--filet);
+	}
+	.er-pv-rencontres .er-pv-cadre { grid-column: 1; grid-row: 1 / span 4; align-self: start; }
+	.er-pv-rencontres .er-pv-couchee > a > :not(.er-pv-cadre) { grid-column: 2; }
+	.er-pv-rencontres .er-pv-surtitre { margin-top: 0; }
+	.er-pv-rencontres .er-pv-titre { margin-top: 6px; font-size: 1.1875rem; }
+	.er-pv-rencontres .er-pv-ligne { margin-top: 4px; font-size: 0.8125rem; }
+	.er-pv-js .er-pv-rencontres .er-pv-grille-couchee:not(.est-ouverte) > li:nth-child(n+4) { display: none; }
+	.er-pv-tout { margin-top: 32px; }
+}
+/* « Voir les … » : au téléphone dès la quatrième rencontre ; sur un écran plus grand, au-delà de six seulement. */
+@media (min-width: 782px) {
+	.er-pv-tout.est-pour-le-telephone { display: none; }
 }
