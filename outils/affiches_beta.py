@@ -3,13 +3,15 @@
 Tourne dans un workflow GitHub (`.github/workflows/affiches.yml`) : la bêta n'est pas joignable depuis l'espace de travail
 de Claude. Lit l'API publique de WordPress (/wp-json/wp/v2/er_evenement), garde les rencontres qui commencent à partir
 d'une date, et enregistre pour chacune son affiche (la taille « large », dans son format) et ses données dans
-sortie/affiches.json. Le résultat va sur la branche à part « affiches », jamais sur main. Ce ne sont que des images
-publiques de la bêta.
+sortie/affiches.json. Pour une rencontre filmée, l'image de chacune de ses vidéos YouTube (celle que YouTube montre avant
+la lecture) va dans sortie/videos. Le résultat va sur la branche à part « affiches », jamais sur main. Ce ne sont que des
+images publiques.
 
     python3 outils/affiches_beta.py 2026-01-01
 """
 import json
 import os
+import re
 import sys
 import time
 import urllib.error
@@ -46,8 +48,31 @@ def rencontres():
     return toutes
 
 
+YOUTUBE = re.compile(r'(?:youtu\.be/|youtube\.com/(?:watch\?(?:.*&)?v=|embed/|live/|shorts/))([A-Za-z0-9_-]{11})')
+
+
+def images_videos(slug, liens):
+    """Les images des vidéos YouTube d'une rencontre (la plus grande que YouTube ait), dans sortie/videos."""
+    images = []
+    for rang, ligne in enumerate(l for l in str(liens or '').splitlines() if l.strip()):
+        trouve = YOUTUBE.search(ligne)
+        if not trouve:
+            continue
+        for taille in ('maxresdefault', 'sddefault', 'hqdefault'):
+            try:
+                octets = lire(f'https://i.ytimg.com/vi/{trouve.group(1)}/{taille}.jpg')
+            except Exception:  # pas d'image de cette taille : la suivante
+                continue
+            fichier = f'{slug[:80]}-{rang + 1}.jpg'
+            open(os.path.join(SORTIE, 'videos', fichier), 'wb').write(octets)
+            images.append({'fichier': fichier, 'youtube': trouve.group(1), 'taille': taille})
+            break
+    return images
+
+
 def main(depuis):
     os.makedirs(os.path.join(SORTIE, 'affiches'), exist_ok=True)
+    os.makedirs(os.path.join(SORTIE, 'videos'), exist_ok=True)
     resultat = []
     for e in rencontres():
         meta = e.get('meta') or {}
@@ -69,10 +94,11 @@ def main(depuis):
             except Exception as erreur:  # une image manquante n'arrête pas les autres
                 image = {'erreur': str(erreur)}
         resultat.append({'id': e['id'], 'slug': e['slug'], 'titre': (e.get('title') or {}).get('rendered', ''),
-                         'lien': e.get('link'), 'debut': debut, 'image': image})
+                         'lien': e.get('link'), 'debut': debut, 'image': image,
+                         'videos': images_videos(e['slug'], meta.get('er_videos'))})
     resultat.sort(key=lambda x: x['debut'] or '', reverse=True)
     json.dump(resultat, open(os.path.join(SORTIE, 'affiches.json'), 'w'), ensure_ascii=False, indent=1)
-    print(len(resultat), 'rencontres depuis', depuis, ';', sum(1 for x in resultat if x['image'] and 'fichier' in x['image']), 'affiches')
+    print(len(resultat), 'rencontres depuis', depuis, ';', sum(1 for x in resultat if x['image'] and 'fichier' in x['image']), 'affiches', ';', sum(len(x['videos']) for x in resultat), 'images de vidéos')
 
 
 if __name__ == '__main__':
