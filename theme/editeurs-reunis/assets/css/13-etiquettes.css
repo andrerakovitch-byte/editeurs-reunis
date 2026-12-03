@@ -48,6 +48,14 @@
 	background: var(--wp--preset--color--contrast);
 	object-fit: contain;
 }
+/* Une vidéo couchée sous-titrée (un entretien, ses versions par langue) : sur toute la colonne. */
+.er-media-couchee video {
+	display: block;
+	width: 100%;
+	height: auto;
+	aspect-ratio: 16 / 9;
+	background: var(--wp--preset--color--contrast);
+}
 
 /* La page d'un auteur, comme une page d'encyclopédie : le portrait à gauche, le nom, ses graphies, ses dates et sa
    présentation à droite ; la biographie (la suite se déplie), les photos, les liens ; puis ses livres. */

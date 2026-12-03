@@ -166,6 +166,7 @@ class WP_Post {
 	public $post_title = '';
 	public $post_excerpt = '';
 	public $post_content = '';
+	public $post_type    = '';
 	public function __construct( $champs = array() ) {
 		foreach ( $champs as $k => $v ) {
 			$this->$k = $v;
@@ -194,6 +195,23 @@ function er_test_article( $id, $champs ) {
 		'post'  => new WP_Post( array_merge( array( 'ID' => $id ), $champs ) ),
 		'metas' => $metas,
 	);
+}
+
+function get_post_type( $id = 0 ) {
+	return $GLOBALS['er_test_articles'][ $id ]['post']->post_type ?? '';
+}
+function get_the_date( $format = '', $id = 0 ) {
+	return '3 décembre 2026';
+}
+function get_the_post_thumbnail_url( $id = 0, $taille = '' ) {
+	return $GLOBALS['er_test_articles'][ $id ]['metas']['_affiche'] ?? false;
+}
+function get_the_ID() {
+	return $GLOBALS['er_test_id'] ?? 0;
+}
+function is_singular( $type = '' ) {
+	$id = $GLOBALS['er_test_id'] ?? 0;
+	return $id && ( '' === $type || get_post_type( $id ) === $type );
 }
 
 /**

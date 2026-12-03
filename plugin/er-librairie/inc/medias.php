@@ -6,7 +6,9 @@
  * Ce qu'il garde : le lien (YouTube, SoundCloud, un fichier audio…), le genre (vidéo ou podcast), la durée. Une vidéo
  * verticale (les Reels du centre, la série « Histoires de YMCA-Press », 2 déc. 2026) a aussi le format « vertical » et
  * ses versions sous-titrées, une par langue (« er_versions ») : on voit celle de la langue du site, sans que la page dise
- * ni la langue ni la durée. On les choisit dans la médiathèque, un bouton par langue (la saisie, plus bas) ; pour
+ * ni la langue ni la durée. Une vidéo couchée peut avoir les siennes aussi (les entretiens, comme celui de Sergueï
+ * Gouriev, 3 déc. 2026) : la page la montre en grand, dans la langue du site, et son texte suit la même langue (le
+ * texte minuté, plus bas). On les choisit dans la médiathèque, un bouton par langue (la saisie, plus bas) ; pour
  * plusieurs d'un coup, « wp er videos importer <dossier> » les pose depuis un paquet (une publication du dépôt d'étiquette
  * videos-…, .github/workflows/videos.yml). L'accueil les fait défiler (le thème, inc/videos-defile.php).
  * L'enregistrement d'une rencontre reste sur la page de la rencontre (« Revoir, réécouter ») : ici, les vidéos et les
@@ -155,9 +157,10 @@ function er_media_vertical( $id ) {
 
 /**
  * Le texte minuté d'une vidéo (2 déc. 2026, la page d'un Reel) : ses sous-titres (le début en secondes, le texte en
- * fr, en, ru, *en italique* entre astérisques), les débuts de paragraphe, et les notes, les personnes et les livres
- * nommés, chacune accrochée au sous-titre qui la nomme. Depuis la méta er_texte_minute (le même JSON), sinon le fichier
- * de l'extension pour l'identifiant de la vidéo (donnees/reels/<ident>.json, tiré des sous-titres des Reels).
+ * fr, en, ru, *en italique* entre astérisques ; « q » pour une question, dans un entretien), les débuts de paragraphe,
+ * et les notes, les personnes et les livres nommés, chacune accrochée au sous-titre qui la nomme. Depuis la méta
+ * er_texte_minute (le même JSON), sinon le fichier de l'extension pour l'identifiant de la vidéo
+ * (donnees/reels/<ident>.json, tiré des sous-titres des Reels et des entretiens).
  *
  * @param int $id Le contenu.
  * @return array{cues:array,paragraphes:array,notes:array}|null
@@ -182,6 +185,49 @@ function er_media_texte_minute( $id ) {
 		'notes'       => isset( $texte['notes'] ) && is_array( $texte['notes'] ) ? $texte['notes'] : array(),
 	);
 }
+
+/**
+ * Le texte d'une vidéo couchée (un entretien), dans la langue voulue : un paragraphe par début de paragraphe, les
+ * questions en gras, les titres d'œuvres en italique. C'est le texte de sa page, dans les trois langues (le filtre
+ * plus bas) ; le texte enregistré, en français, sert à la recherche et aux étiquettes.
+ *
+ * @param array  $texte  Le texte minuté (er_media_texte_minute()).
+ * @param string $langue fr, en ou ru ; à défaut, le français.
+ */
+function er_media_texte_html( $texte, $langue ) {
+	$cues   = $texte['cues'];
+	$debuts = array_values( array_unique( array_merge( array( 0 ), $texte['paragraphes'] ) ) );
+	sort( $debuts );
+	$html = '';
+	foreach ( $debuts as $k => $debut ) {
+		$fin    = isset( $debuts[ $k + 1 ] ) ? $debuts[ $k + 1 ] : count( $cues );
+		$phrase = array();
+		for ( $i = $debut; $i < $fin && isset( $cues[ $i ] ); $i++ ) {
+			$cue      = $cues[ $i ];
+			$phrase[] = (string) ( ! empty( $cue[ $langue ] ) ? $cue[ $langue ] : ( $cue['fr'] ?? '' ) );
+		}
+		if ( ! $phrase ) {
+			continue;
+		}
+		$p     = preg_replace( '/\*([^*]+)\*/u', '<em>$1</em>', esc_html( implode( ' ', $phrase ) ) );
+		$html .= ! empty( $cues[ $debut ]['q'] ) ? '<p class="er-media-question"><strong>' . $p . '</strong></p>' : '<p>' . $p . '</p>';
+	}
+	return $html;
+}
+
+// La page d'une vidéo couchée qui a son texte minuté : ce texte, dans la langue du site, à la place du texte enregistré.
+add_filter(
+	'the_content',
+	function ( $contenu ) {
+		$id = (int) get_the_ID();
+		if ( ! $id || 'er_media' !== get_post_type( $id ) || er_media_vertical( $id ) || ! is_singular( 'er_media' ) ) {
+			return $contenu;
+		}
+		$texte = er_media_texte_minute( $id );
+		return $texte ? er_media_texte_html( $texte, function_exists( 'er_langue' ) ? er_langue() : substr( determine_locale(), 0, 2 ) ) : $contenu;
+	},
+	20
+);
 
 /**
  * Les langues d'une vidéo, dans l'ordre de la saisie : [ code => nom ].
@@ -365,12 +411,14 @@ function er_media_bloc_lecteur( $id ) {
 		$parties[] = sprintf( __( '%d min', 'er-librairie' ), $duree );
 	}
 	$html = '<p class="er-evt-surtitre er-points-centre">' . esc_html( implode( ' · ', $parties ) ) . '</p>';
-	$video = er_media_vertical( $id ) ? er_media_video( $id ) : '';
+	$debout = er_media_vertical( $id );
+	$video  = $debout || er_media_versions( $id ) ? er_media_video( $id ) : '';
 	if ( preg_match( '/\.(mp4|webm|m4v|mov)(\?|$)/i', $video ) ) {
-		// Un Reel : debout, dans la langue du site (ses sous-titres sont dans l'image), l'affiche avant qu'on le lance.
+		// Un Reel debout, ou un entretien couché : dans la langue du site (ses sous-titres sont dans l'image), l'affiche
+		// avant qu'on le lance.
 		$affiche = get_the_post_thumbnail_url( $id, 'full' );
-		return '<div class="er-media-tete">' . $html . '<figure class="er-evt-media er-media-principal er-media-vertical">'
-			. '<video src="' . esc_url( $video ) . '" controls playsinline preload="metadata" width="720" height="1280"' . ( $affiche ? ' poster="' . esc_url( $affiche ) . '"' : '' ) . '></video>'
+		return '<div class="er-media-tete">' . $html . '<figure class="er-evt-media er-media-principal ' . ( $debout ? 'er-media-vertical' : 'er-media-couchee' ) . '">'
+			. '<video src="' . esc_url( $video ) . '" controls playsinline preload="metadata" ' . ( $debout ? 'width="720" height="1280"' : 'width="1280" height="720"' ) . ( $affiche ? ' poster="' . esc_url( $affiche ) . '"' : '' ) . '></video>'
 			. '</figure></div>';
 	}
 	foreach ( $liens as $i => list( $titre, $url ) ) {
@@ -497,17 +545,18 @@ function er_media_bloc_liste( $genre ) {
 	return $bande . '<div class="er-autour alignwide">' . $html . '</div>';
 }
 
-/* Les vidéos verticales : l'import -----------------------------------------------------------------------------------
+/* Les vidéos sous-titrées : l'import ---------------------------------------------------------------------------------
  *
  * wp er videos importer <dossier> : le dossier du paquet (son manifeste.json, les fichiers vidéo et les affiches), que
  * le déploiement apporte depuis une publication du dépôt. Une vidéo se reconnaît à son identifiant (er_ident) :
- * relancé, l'import ne crée rien en double et ne touche pas à ce qu'on a modifié.
+ * relancé, l'import ne crée rien en double et ne touche pas à ce qu'on a modifié. Une vidéo est verticale (un Reel),
+ * sauf si le manifeste dit « format » : « horizontal » (un entretien filmé couché).
  */
 
 /**
- * Pose une vidéo verticale, ses versions sous-titrées et son affiche.
+ * Pose une vidéo sous-titrée (un Reel, ou une vidéo couchée), ses versions sous-titrées et son affiche.
  *
- * @param array  $v       { ident, titre, chapo, texte, serie, episode, affiche, versions : { fr : fichier, … } }.
+ * @param array  $v       { ident, titre, chapo, texte, serie, episode, format, affiche, versions : { fr : fichier, … } }.
  * @param string $dossier Le dossier des fichiers.
  * @param string $date    La date de publication (Y-m-d H:i:s), la même pour tout le paquet.
  * @return string|WP_Error Ce qui a été fait.
@@ -602,7 +651,7 @@ function er_media_poser_verticale( $v, $dossier, $date ) {
 
 	update_post_meta( $id, 'er_ident', $ident );
 	update_post_meta( $id, 'er_genre', 'video' );
-	update_post_meta( $id, 'er_format', 'vertical' );
+	update_post_meta( $id, 'er_format', er_media_format_du_manifeste( $v ) );
 	$lignes = array();
 	foreach ( $liens as $langue => $lien ) {
 		$lignes[] = $langue . ' | ' . $lien;
@@ -627,9 +676,18 @@ function er_media_poser_verticale( $v, $dossier, $date ) {
 	return 'créée (' . $id . '), ' . count( $liens ) . ' versions';
 }
 
+/**
+ * Le format d'une vidéo du manifeste : « vertical » (un Reel, par défaut), ou rien pour une vidéo couchée.
+ *
+ * @param array $v L'entrée du manifeste.
+ */
+function er_media_format_du_manifeste( $v ) {
+	return in_array( strtolower( (string) ( $v['format'] ?? '' ) ), array( 'horizontal', 'couchee', 'paysage' ), true ) ? '' : 'vertical';
+}
+
 if ( defined( 'WP_CLI' ) && WP_CLI ) {
 	/**
-	 * Pose les vidéos verticales d'un dossier : wp er videos importer <dossier> (son manifeste.json, les vidéos et les
+	 * Pose les vidéos sous-titrées d'un dossier : wp er videos importer <dossier> (son manifeste.json, les vidéos et les
 	 * affiches).
 	 *
 	 * @param array $args Le dossier.

@@ -525,6 +525,13 @@ d'une rencontre reste sur la page de la rencontre, et la liste le reprend aussi,
 revoir » (`er_media_rencontres()` : les rencontres dont un lien est une vidéo, ou un podcast pour « Nos podcasts ») ;
 ainsi la médiathèque n'oublie plus les vidéos que Wix ne rangeait que sur la page de l'événement.
 
+Une vidéo sous-titrée a une version par langue (les sous-titres dans l'image) : la page montre celle de la langue du
+site. Les Reels sont debout et ont leur page à eux (`inc/reels.php` du thème). Une vidéo couchée, comme l'entretien
+avec Sergueï Gouriev (3 déc. 2026), garde la page ordinaire : le lecteur sur toute la colonne, puis son texte, tiré de
+ses sous-titres (`donnees/reels/<ident>.json`), dans la langue du site, les questions en gras. Les deux arrivent par un
+paquet `videos-…` (une publication du dépôt, `wp er videos importer`) ; dans le manifeste, `"format": "horizontal"`
+marque une vidéo couchée.
+
 ## Le journal
 
 Un article garde sa signature (« Par Yves Hamant », qui mène à sa page d'auteur s'il en a une), ses rubriques (les
