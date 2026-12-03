@@ -129,12 +129,14 @@
 .er-pc-grille {
 	display: grid;
 	grid-template-columns: repeat(12, minmax(0, 1fr));
+	grid-template-rows: auto 1fr;
 	column-gap: 24px;
 	align-items: start;
 }
-.er-pc-gauche { grid-column: 1 / span 4; }
+.er-pc-gauche { grid-column: 1 / span 4; grid-row: 1; }
 .er-pc-tdm,
-.er-pc-droite { grid-column: 6 / span 7; }
+.er-pc-droite { grid-column: 6 / span 7; grid-row: 1 / span 2; }
+.er-pc-livres { grid-column: 1 / span 4; grid-row: 2; }
 .er-pc-droite > .er-pc-tdm { grid-column: auto; }
 .er-pc-sur {
 	margin: 0 0 18px;
@@ -283,9 +285,10 @@
 
 /* Un écran moyen : deux pochettes par rangée, la série en une colonne. */
 @media (max-width: 1100px) and (min-width: 782px) {
-	.er-pc-gauche { grid-column: 1 / -1; margin-bottom: 56px; }
+	.er-pc-gauche { grid-column: 1 / -1; grid-row: auto; margin-bottom: 56px; }
 	.er-pc-tdm,
-	.er-pc-droite { grid-column: 1 / -1; }
+	.er-pc-droite { grid-column: 1 / -1; grid-row: auto; }
+	.er-pc-livres { grid-column: 1 / -1; grid-row: auto; max-width: 32rem; }
 }
 
 /* Le téléphone : les pochettes défilent de côté ; la liste suit dessous. */
@@ -315,7 +318,7 @@
 	.er-pc-gauche { margin-bottom: 28px; }
 	.er-pc .er-pc-h2 { font-size: 2rem; }
 	.er-pc-phrase { font-size: 1.125rem; }
-	.er-pc-livres { margin-top: 32px; }
+	.er-pc-livres { margin-top: 36px; }
 	.er-pc-livre-couv img { height: 84px; }
 	.er-pc-livre-titre { font-size: 1.25rem; }
 	.er-pc-ligne { grid-template-columns: 44px minmax(0, 1fr) auto; column-gap: 12px; padding: 18px 0 20px; }

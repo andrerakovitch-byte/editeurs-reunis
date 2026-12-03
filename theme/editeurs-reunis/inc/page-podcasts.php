@@ -439,7 +439,6 @@ function er_pc_volet_serie( $s, $ancre ) {
 		. ( '' !== $desc['phrase'] ? '<p class="er-pc-phrase">' . esc_html( $desc['phrase'] ) . '</p>' : '' )
 		. ( '' !== $gen ? '<ul class="er-pc-generique">' . $gen . '</ul>' : '' )
 		. ( $eps ? '<p class="er-pc-liens"><a href="' . esc_url( get_permalink( $eps[0] ) ) . '">' . esc_html__( 'Écouter depuis le début', 'editeurs-reunis' ) . '</a></p>' : '' )
-		. ( '' !== $livres ? '<div class="er-pc-livres">' . $livres . '</div>' : '' )
 		. '</div>';
 
 	$lignes = '';
@@ -470,7 +469,10 @@ function er_pc_volet_serie( $s, $ancre ) {
 			. '</li>';
 	}
 	return '<section class="er-pc-volet" id="' . esc_attr( $ancre ) . '" aria-labelledby="er-pc-choix-' . esc_attr( $ancre ) . '"><div class="er-pc-grille">'
-		. $gauche . '<ol class="er-pc-tdm">' . $lignes . '</ol></div></section>';
+		. $gauche . '<ol class="er-pc-tdm">' . $lignes . '</ol>'
+		// Le livre : sous la colonne de gauche à l'ordinateur, après les épisodes au téléphone.
+		. ( '' !== $livres ? '<div class="er-pc-livres">' . $livres . '</div>' : '' )
+		. '</div></section>';
 }
 
 /**
