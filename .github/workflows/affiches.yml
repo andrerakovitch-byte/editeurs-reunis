@@ -1,0 +1,36 @@
+# Rapatrie les affiches des rencontres de la bêta (outils/affiches_beta.py), injoignable depuis l'espace de travail de
+# Claude, pour les canevas de travail. Le résultat (les images et affiches.json) va sur la branche à part « affiches »,
+# jamais sur main ; Claude la lit par git. Ce ne sont que des images publiques de la bêta.
+name: Rapatrier les affiches des rencontres
+
+on:
+  workflow_dispatch:
+    inputs:
+      depuis:
+        description: "Les rencontres à partir de cette date (AAAA-MM-JJ)"
+        default: "2026-01-01"
+
+permissions:
+  contents: write
+
+jobs:
+  rapatrier:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Rapatrier
+        # Les entrées passent par l'environnement, jamais écrites telles quelles dans le script (audit du 27 nov. 2026).
+        env:
+          DEPUIS: ${{ inputs.depuis }}
+        run: python3 outils/affiches_beta.py "$DEPUIS" | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Déposer sur la branche affiches
+        env:
+          DEPUIS: ${{ inputs.depuis }}
+        run: |
+          cd sortie
+          git init -q -b affiches
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add .
+          git commit -q -m "Les affiches des rencontres depuis $DEPUIS"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" HEAD:affiches
