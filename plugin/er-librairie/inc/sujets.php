@@ -424,7 +424,8 @@ function er_carte_contenu( $p ) {
 		. '<span class="er-carte-image">' . $image . '</span>'
 		. '<span class="er-carte-genre">' . esc_html( $genre ) . ' · ' . esc_html( $date ) . '</span>'
 		. '<span class="er-carte-titre">' . esc_html( get_the_title( $p ) ) . '</span>'
-		. ( ER_EVT === $p->post_type && er_evt_videos( $p->ID ) ? '<span class="er-evt-marques"><span class="er-evt-marque er-evt-marque-video">' . esc_html__( 'Vidéo', 'er-librairie' ) . '</span></span>' : '' )
+		// Une rencontre filmée : « Revoir », le rectangle noir des cartes de « Nos événements » (3 déc. 2026).
+		. ( ER_EVT === $p->post_type && er_evt_videos( $p->ID ) && er_evt_passee( $p->ID ) ? '<span class="er-evt-marques"><span class="er-evt-revoir"><svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M5 3v18l16-9z"/></svg>' . esc_html__( 'Revoir', 'er-librairie' ) . '</span></span>' : '' )
 		. '</a></li>';
 }
 

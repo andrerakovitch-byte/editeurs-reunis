@@ -2,6 +2,7 @@
  * La page d'une rencontre (les blocs er/rencontre-* de l'extension, inc/rencontre.php ; planches E3 et X1).
  *
  * - Le moins et le plus du nombre de places.
+ * - Sous l'affiche accrochée, la phrase de la rencontre quand on a défilé.
  * - La vidéo YouTube : l'image, puis, au clic, la vidéo (youtube-nocookie) à la place ; YouTube ne se charge pas avant.
  * - Quand la rencontre a son texte : les sous-titres sur la vidéo, le passage qu'on entend marqué (et la phrase,
  *   soulignée de pervenche), « Le texte suit la vidéo », un clic sur une minute ou un chapitre y mène la vidéo ; les six
@@ -26,6 +27,18 @@
 			champ.dispatchEvent( new Event( 'change', { bubbles: true } ) );
 		} );
 	} );
+
+	// Sous l'affiche accrochée, la phrase de la rencontre, une fois la grande phrase du haut sortie de l'écran.
+	var rappel = document.querySelector( '.er-rcn-rappel' );
+	var grande = document.querySelector( '.er-rcn-phrase' );
+	if ( rappel && grande && 'IntersectionObserver' in window ) {
+		new IntersectionObserver( function ( entrees ) {
+			var e = entrees[ 0 ];
+			rappel.classList.toggle( 'est-visible', ! e.isIntersecting && e.boundingClientRect.top < 0 );
+		} ).observe( grande );
+	} else if ( rappel ) {
+		rappel.classList.add( 'est-visible' );
+	}
 
 	var boite = document.querySelector( '.er-rcn-video[data-youtube]' );
 	var texte = document.querySelector( '.er-rcn-texte' );

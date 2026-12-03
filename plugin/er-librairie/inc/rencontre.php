@@ -192,7 +192,8 @@ function er_rcn_video( $id ) {
 }
 
 /**
- * L'affiche de la rencontre, dans son format : en couleur à venir, en noir et blanc une fois passée.
+ * L'affiche de la rencontre, dans son format : en couleur à venir, en noir et blanc une fois passée ; dessous, la phrase
+ * de la rencontre, qui reste à l'écran avec elle quand on défile.
  *
  * @param int $id La rencontre.
  */
@@ -209,7 +210,10 @@ function er_rcn_bloc_affiche( $id ) {
 			'sizes'    => '(max-width: 781px) 60vw, 30vw',
 		)
 	);
-	return $image ? '<figure class="er-rcn-affiche' . ( er_evt_passee( $id ) ? ' est-passee' : '' ) . '">' . $image . '</figure>' : '';
+	// Sous l'affiche accrochée, la phrase de la rencontre, quand celle du haut de la page est sortie de l'écran (André,
+	// 3 déc. 2026 : « accroche le titre sous la photo accrochée à gauche quand on défile la page ») ; le script la montre.
+	$rappel = '<p class="er-rcn-rappel" aria-hidden="true">' . er_rcn_phrase( $id ) . '</p>';
+	return ( $image ? '<figure class="er-rcn-affiche' . ( er_evt_passee( $id ) ? ' est-passee' : '' ) . '">' . $image . '</figure>' : '' ) . $rappel;
 }
 
 /**

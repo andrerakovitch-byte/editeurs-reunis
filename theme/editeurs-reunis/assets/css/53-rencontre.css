@@ -208,6 +208,80 @@
 	.er-rcn-texte-long { column-count: 2; column-gap: 48px; }
 }
 
+/* Sous l'affiche accrochée, la phrase de la rencontre, quand celle du haut est sortie de l'écran (le script). */
+.er-rcn-rappel {
+	margin: 1.25rem 0 0;
+	font-family: var(--er-rcn-gar);
+	font-size: clamp(1.125rem, 1.45vw, 1.375rem);
+	font-feature-settings: "liga", "onum";
+	line-height: 1.2;
+	letter-spacing: -0.005em;
+	text-wrap: pretty;
+	opacity: 0;
+	transform: translateY(6px);
+	transition: opacity 240ms ease, transform 240ms ease;
+}
+.er-rcn-rappel.est-visible { opacity: 1; transform: none; }
+.er-rcn-rappel .er-rcn-quand { display: block; margin-bottom: 0.2em; }
+
+/* Les auteurs et les sujets, sous le texte : un petit surtitre, puis les mots en Garamond, séparés d'un point. */
+.er-rcn-colonne .er-etiquettes { display: block; margin: 3rem 0 0; padding: 0; border: 0; }
+.er-rcn-colonne .er-etiquettes-ligne { display: block; }
+.er-rcn-colonne .er-etiquettes-ligne + .er-etiquettes-ligne { margin-top: 1.25rem; }
+.er-rcn-colonne .er-etiquettes-libelle { display: block; min-width: 0; margin-bottom: 0.625rem; font-size: 0.6875rem; letter-spacing: 0.16em; }
+.er-rcn-colonne .er-pilules { display: block; }
+.er-rcn-colonne .er-pilules li { display: inline; font-family: var(--er-rcn-gar); font-size: 1.3125rem; line-height: 1.4; color: var(--wp--preset--color--contrast); }
+.er-rcn-colonne .er-pilules li + li::before { content: "\00a0· "; color: #B5B3AE; }
+.er-rcn-colonne .er-pilules li a { display: inline; padding: 0; border: 0; border-radius: 0; background: none; font-weight: 400; color: inherit; }
+.er-rcn-colonne .er-pilules li a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+/* « Revoir, réécouter » (les autres vidéos d'une rencontre), dans la colonne : le titre en Garamond. */
+.er-rcn-colonne .er-evt-section { margin: 3rem 0 1.25rem; padding: 0; border: 0; font-family: var(--er-rcn-gar); font-size: clamp(1.625rem, 2.2vw, 2rem); font-weight: 400; line-height: 1.05; letter-spacing: -0.01em; text-transform: none; }
+
+/* Les modules du bas (les livres, l'exposition, « À lire, à revoir ») : sur la grille de la page, le titre en
+   Garamond dans la marge, le reste sur les deux autres colonnes ; comme les modules d'une page type. */
+.er-rcn-modules > section {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	column-gap: 12px;
+	align-items: start;
+	margin: 0;
+	padding-block: clamp(3rem, 6.1vw, 5.5rem);
+	border-top: var(--er-filet);
+}
+.er-rcn-modules > section > .er-evt-section {
+	grid-column: 1;
+	margin: 0;
+	padding: 0 clamp(1.5rem, 3.9vw, 3.5rem) 0 0;
+	border: 0;
+	font-family: var(--er-rcn-gar);
+	font-size: clamp(1.875rem, 2.8vw, 2.5rem);
+	font-weight: 400;
+	line-height: 1.02;
+	letter-spacing: -0.02em;
+	text-transform: none;
+}
+.er-rcn-modules > section > ul { grid-column: 2 / 4; min-width: 0; margin: 0; padding: 0; list-style: none; }
+/* Les livres : des cadres beiges, la couverture au milieu ; le titre en italique, l'auteur en capitales. Sans prix. */
+.er-rcn-modules .er-evt-livres ul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px 12px; }
+.er-rcn-modules .er-evt-livre a { display: flex; flex-direction: column; gap: 0; color: inherit; text-decoration: none; }
+.er-rcn-modules .er-evt-livre-couverture { display: flex; align-items: center; justify-content: center; height: clamp(200px, 17vw, 260px); margin: 0; background: #F3F2EE; }
+.er-rcn-modules .er-evt-livre-couverture img { width: auto; max-width: 70%; height: auto; max-height: 74%; }
+.er-rcn-modules .er-evt-livre-titre { order: 1; margin-top: 14px; font-family: var(--er-rcn-gar); font-size: 1.3125rem; font-style: italic; font-weight: 400; line-height: 1.12; text-wrap: balance; }
+.er-rcn-modules .er-evt-livre-auteur { order: 2; margin-top: 8px; font-size: 0.6875rem; font-weight: 600; line-height: 1.4; letter-spacing: 0.12em; text-transform: uppercase; color: var(--wp--preset--color--encre-2); }
+.er-rcn-modules .er-evt-livre a:hover .er-evt-livre-titre { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+/* « À lire, à revoir » : en lignes ; le genre et la date, le titre en Garamond, « Revoir » pour une rencontre filmée. */
+.er-rcn-modules .er-proches .er-cartes { display: block; border-bottom: var(--er-filet); }
+.er-rcn-modules .er-carte-contenu a { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 16px; align-items: baseline; padding-block: 18px; border-top: var(--er-filet); }
+.er-rcn-modules .er-carte-image { display: none; }
+.er-rcn-modules .er-carte-genre { grid-column: 1; font-size: 0.8125rem; color: var(--wp--preset--color--discret); }
+.er-rcn-modules .er-carte-titre { grid-column: 1; margin-top: 4px; font-family: var(--er-rcn-gar); font-size: 1.625rem; font-weight: 400; line-height: 1.2; text-wrap: pretty; }
+.er-rcn-modules .er-carte-contenu .er-evt-marques { grid-column: 1; display: block; }
+.er-rcn-modules .er-carte-contenu .er-evt-revoir { margin-top: 12px; }
+.er-rcn-modules .er-carte-contenu a::after { content: "→"; grid-column: 2; grid-row: 1 / span 3; align-self: center; font-size: 0.9375rem; transition: transform 200ms ease; }
+.er-rcn-modules .er-carte-contenu a:hover::after { transform: translateX(4px); }
+.er-rcn-modules .er-carte-contenu a:hover .er-carte-titre { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.er-rcn-modules .er-x-liee ul li a { color: inherit; }
+
 /* Le texte de la rencontre (planche X1) : la marge, puis les passages. */
 .er-rcn-texte {
 	display: grid;
@@ -308,4 +382,10 @@
 	.er-rcn-passage { grid-template-columns: 52px minmax(0, 1fr); column-gap: 12px; padding-block: 12px; }
 	.er-rcn-dit > p:last-child { font-size: 1.125rem; }
 	.er-rcn-revoir .er-evts-tete { flex-direction: column; align-items: flex-start; gap: 0.75rem; }
+	.er-rcn-rappel { display: none; }
+	.er-rcn-modules > section { grid-template-columns: minmax(0, 1fr); row-gap: 1.75rem; padding-block: 3rem; }
+	.er-rcn-modules > section > ul { grid-column: auto; }
+	.er-rcn-modules .er-evt-livres ul { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 12px; }
+	.er-rcn-modules .er-evt-livre-couverture { height: 190px; }
+	.er-rcn-modules .er-carte-titre { font-size: 1.375rem; }
 }

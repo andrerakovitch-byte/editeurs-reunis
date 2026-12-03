@@ -879,7 +879,7 @@ function er_evt_bloc_videos( $id ) {
 		return '';
 	}
 	$titre = er_evt_passee( $id ) ? __( 'Revoir, réécouter', 'er-librairie' ) : __( 'À voir, à écouter', 'er-librairie' );
-	$html  = '<section class="er-evt-revoir" id="revoir"><h2 class="er-evt-section">' . esc_html( $titre ) . '</h2>';
+	$html  = '<section class="er-evt-videos" id="revoir"><h2 class="er-evt-section">' . esc_html( $titre ) . '</h2>';
 	foreach ( $videos as list( $legende, $url ) ) {
 		$html .= '<figure class="er-evt-media">' . er_evt_lecteur( $url ) . ( $legende ? '<figcaption>' . esc_html( $legende ) . '</figcaption>' : '' ) . '</figure>';
 	}

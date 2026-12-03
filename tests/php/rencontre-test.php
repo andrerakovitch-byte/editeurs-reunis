@@ -146,6 +146,14 @@ function test_rencontre_l_import_du_texte_verifie_le_fichier() {
 	vrai( '1' === get_post_meta( 9307, 'er_texte_relu', true ), 'relu' );
 }
 
+function test_rencontre_la_phrase_suit_l_affiche() {
+	er_test_article( 9308, array( 'post_type' => 'er_evenement', 'post_title' => 'Rencontre avec l’historien Nicolas Werth', 'metas' => array( 'er_debut' => '2026-11-30 19:00' ) ) );
+	$GLOBALS['er_test_affiches'][9308] = '<img src="affiche.jpg" alt="">';
+	$bloc = er_rcn_bloc_affiche( 9308 );
+	vrai( false !== strpos( $bloc, 'er-rcn-affiche est-passee' ), 'passée : l’affiche en noir et blanc' );
+	vrai( false !== strpos( $bloc, '<p class="er-rcn-rappel" aria-hidden="true"><span class="er-rcn-quand">' ), 'la phrase sous l’affiche, pour quand on défile' );
+}
+
 function test_rencontre_la_minute() {
 	vrai( '0:00' === er_rcn_minute( 0 ) && '1:48' === er_rcn_minute( 108.9 ) && '58:40' === er_rcn_minute( 3520 ) && '1:02:07' === er_rcn_minute( 3727 ), 'les minutes comme on les lit' );
 }

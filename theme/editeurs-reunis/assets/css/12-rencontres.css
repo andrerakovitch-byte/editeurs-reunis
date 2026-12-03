@@ -266,7 +266,7 @@ html { overflow-x: clip; }
 }
 .er-evt-carte a:hover .er-evt-carte-titre { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
 /* « Revoir » : une rencontre filmée. Un rectangle noir, le triangle de lecture et le mot en blanc ; pas de bulle. */
-.er-evt-revoir {
+span.er-evt-revoir {
 	display: inline-flex;
 	align-items: center;
 	gap: 10px;
