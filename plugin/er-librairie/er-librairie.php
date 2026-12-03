@@ -47,6 +47,7 @@ require __DIR__ . '/inc/langues.php';
 require __DIR__ . '/inc/evenements.php';
 require __DIR__ . '/inc/medias.php';
 require __DIR__ . '/inc/rencontre.php';
+require __DIR__ . '/inc/medias-texte.php';
 require __DIR__ . '/inc/sujets.php';
 require __DIR__ . '/inc/auteurs.php';
 require __DIR__ . '/inc/auteurs-essai.php';

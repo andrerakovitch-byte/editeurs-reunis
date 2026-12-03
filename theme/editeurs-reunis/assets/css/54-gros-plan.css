@@ -1,0 +1,381 @@
+/* --------------------------------------------------------------------------
+   Le gros plan d'un épisode (3 déc. 2026, planches PE5 et PE7 ; PE4 au téléphone ; inc/gros-plan.php,
+   assets/js/gros-plan.js) : un aplat noir de la hauteur de l'écran, les ondes d'un bord à l'autre autour de
+   l'instant, la phrase qu'on entend en grand, en bas le titre, la frise et les commandes, les liens. « Lire tout le
+   texte » remonte les ondes en bandeau et ouvre le texte en colonne de lecture.
+   -------------------------------------------------------------------------- */
+
+.er-gp-page { margin: 0 !important; padding: 0 !important; }
+.er-gp-page > * { margin-block: 0 !important; }
+
+/* Le fil, dans sa bande de papier, au-dessus de l'aplat (la planche). */
+.er-gp-page > .er-fil-bande {
+	min-height: 64px;
+	padding-top: 22px;
+	padding-bottom: 22px;
+	border-bottom: 1px solid var(--wp--preset--color--filet);
+}
+.er-gp-page > .er-fil-bande + .er-gp { margin-block-start: 0 !important; }
+
+.er-gp {
+	--er-gp-blanc: var(--wp--preset--color--base);
+	--er-gp-noir: var(--wp--preset--color--contrast);
+	--er-gp-gar: "EB Garamond", Garamond, "Times New Roman", serif;
+	--er-reels-gar: var(--er-gp-gar);
+	--er-gp-voile: rgba(157, 181, 245, 0.2); /* le bleu pervenche, en voile sur le noir (comme les Reels) */
+	position: relative;
+	box-sizing: border-box;
+	width: calc(100vw - var(--er-barre-defilement, 0px));
+	max-width: none !important;
+	margin-inline: calc(50% - 50vw + var(--er-barre-defilement, 0px) / 2) !important;
+	/* À l'arrivée, tout tient à l'écran, sous l'en-tête et le fil (assets/js/entete.js mesure l'en-tête). */
+	height: clamp(600px, calc(100svh - var(--wp-admin--admin-bar--height, 0px) - var(--er-haut-cache, 128px) - var(--er-ligne, 48px) - 64px), 1000px);
+	display: grid;
+	grid-template-columns: 56px repeat(12, minmax(0, 1fr)) 56px;
+	grid-template-rows: minmax(44px, 0.55fr) minmax(130px, 1.75fr) minmax(0, 1.5fr) auto;
+	column-gap: 24px;
+	padding-bottom: 44px;
+	overflow: hidden;
+	background: var(--er-gp-noir);
+	color: var(--er-gp-blanc);
+	font-family: Montserrat, system-ui, sans-serif;
+	-webkit-font-smoothing: antialiased;
+	transition: grid-template-rows 420ms cubic-bezier(0.3, 0.7, 0.2, 1);
+}
+.er-gp * { box-sizing: border-box; }
+.er-gp :where(p, h1) { margin: 0; }
+.er-gp :where(button) { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+.er-gp :where(a) { color: inherit; }
+.er-gp :where(button, a, [tabindex]):focus-visible { outline: 2px solid var(--er-gp-blanc); outline-offset: 3px; }
+.er-gp-tete-tel { display: none; }
+
+/* La croix, en haut à droite ; le chevron du téléphone, caché. */
+.er-gp-fermer {
+	position: absolute;
+	top: 18px;
+	right: 24px;
+	z-index: 3;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 44px;
+	height: 44px;
+	color: rgba(254, 252, 248, 0.78);
+	transition: color 160ms ease;
+}
+.er-gp-fermer:hover { color: var(--er-gp-blanc); }
+.er-gp-fermer .er-gp-picto-bas { display: none; }
+
+/* Les ondes, d'un bord à l'autre : l'instant au milieu, sous le trait et le temps. */
+.er-gp-ondes {
+	position: relative;
+	grid-row: 2;
+	grid-column: 1 / -1;
+	align-self: end;
+	height: 100%;
+	max-height: 300px;
+	min-height: 0;
+}
+.er-gp-toile { display: block; width: 100%; height: 100%; }
+.er-gp-trait {
+	position: absolute;
+	left: 50%;
+	top: -10px;
+	bottom: -10px;
+	width: 2px;
+	margin-left: -1px;
+	background: var(--er-gp-blanc);
+	pointer-events: none;
+}
+.er-gp-instant {
+	position: absolute;
+	left: 50%;
+	top: -34px;
+	transform: translateX(-50%);
+	font-size: 0.875rem;
+	font-weight: 600;
+	line-height: 1;
+	font-variant-numeric: tabular-nums;
+	pointer-events: none;
+}
+.er-gp-curseur { position: absolute; inset: -12px 0; cursor: grab; touch-action: pan-y; }
+.er-gp.est-glisse .er-gp-curseur { cursor: grabbing; }
+.er-gp-curseur:focus-visible { outline-offset: -2px; }
+
+/* Le milieu : la phrase qu'on entend, en grand, la précédente au-dessus en gris. */
+.er-gp-milieu {
+	grid-row: 3;
+	grid-column: 4 / 12;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	min-height: 0;
+	padding: 24px 0;
+	overflow: hidden;
+	text-align: center;
+}
+.er-gp-sous p { font-family: var(--er-gp-gar); font-weight: 400; letter-spacing: -0.012em; font-feature-settings: "liga", "onum"; }
+.er-gp-sous-avant { min-height: 30px; font-size: 1.5rem; line-height: 1.25; color: rgba(254, 252, 248, 0.36); }
+.er-gp-sous-ici {
+	margin-top: 14px !important;
+	font-size: clamp(1.75rem, 2.7vw, 2.5rem);
+	line-height: 1.2;
+	letter-spacing: -0.015em !important;
+	text-wrap: balance;
+}
+.er-gp-sous-apres { display: none; }
+.er-gp-sous.est-avant .er-gp-sous-ici { color: rgba(254, 252, 248, 0.62); }
+.er-gp-chapo {
+	font-family: var(--er-gp-gar);
+	font-size: 1.625rem;
+	line-height: 1.3;
+	letter-spacing: -0.012em;
+	font-feature-settings: "liga", "onum";
+	color: rgba(254, 252, 248, 0.62);
+	text-wrap: balance;
+}
+
+/* En bas : la série et le titre ; la frise et les commandes ; les liens. */
+.er-gp-titre { grid-row: 4; grid-column: 2 / 6; align-self: end; }
+.er-gp-sur { margin-bottom: 12px !important; font-size: 0.8125rem; line-height: 1.35; color: rgba(254, 252, 248, 0.68); }
+.er-gp-h1 {
+	font-family: var(--er-gp-gar);
+	font-size: 2.125rem;
+	font-weight: 400;
+	line-height: 1.06;
+	letter-spacing: -0.012em;
+	font-feature-settings: "liga", "onum";
+	text-wrap: balance;
+}
+.er-gp-lecteur { grid-row: 4; grid-column: 6 / 10; align-self: end; }
+.er-gp-frise { position: relative; height: 34px; }
+.er-gp-frise-toile { display: block; width: 100%; height: 100%; }
+.er-gp-frise-trait {
+	position: absolute;
+	left: 0;
+	top: -4px;
+	bottom: -4px;
+	width: 2px;
+	margin-left: -1px;
+	background: var(--er-gp-blanc);
+	pointer-events: none;
+}
+.er-gp-temps {
+	display: flex;
+	justify-content: space-between;
+	margin-top: 10px;
+	font-size: 0.75rem;
+	font-weight: 500;
+	line-height: 1.4;
+	color: rgba(254, 252, 248, 0.62);
+	font-variant-numeric: tabular-nums;
+}
+.er-gp-commandes { display: flex; align-items: center; justify-content: space-between; margin-top: 26px; }
+.er-gp-trois { display: flex; align-items: center; gap: 34px; }
+.er-gp-vitesse {
+	min-width: 58px;
+	padding: 5px 10px !important;
+	border-radius: 999px;
+	box-shadow: inset 0 0 0 1px rgba(254, 252, 248, 0.3);
+	font-size: 0.8125rem !important;
+	font-weight: 600;
+	line-height: 1;
+	color: rgba(254, 252, 248, 0.78) !important;
+	font-variant-numeric: tabular-nums;
+	transition: box-shadow 160ms ease, color 160ms ease;
+}
+.er-gp-vitesse:hover { color: var(--er-gp-blanc) !important; box-shadow: inset 0 0 0 1px rgba(254, 252, 248, 0.6); }
+.er-gp-bouton { display: flex; align-items: center; justify-content: center; color: rgba(254, 252, 248, 0.78); transition: color 160ms ease, transform 160ms ease; }
+.er-gp-bouton:hover { color: var(--er-gp-blanc); }
+.er-gp-lecture {
+	flex: none;
+	width: 64px;
+	height: 64px;
+	border-radius: 999px;
+	background: var(--er-gp-blanc) !important;
+	color: var(--er-gp-noir) !important;
+}
+.er-gp-lecture:hover { transform: scale(1.04); }
+.er-gp-lecture:active { transform: scale(0.97); }
+.er-gp-fichier { text-decoration: none; }
+
+.er-gp-liens { grid-row: 4; grid-column: 11 / 14; align-self: end; font-size: 0.9375rem; font-weight: 500; line-height: 1.35; }
+.er-gp-lien {
+	display: flex !important;
+	justify-content: space-between;
+	align-items: baseline;
+	width: 100%;
+	padding: 14px 0 !important;
+	border-bottom: 1px solid rgba(254, 252, 248, 0.2) !important;
+	text-align: left;
+}
+.er-gp-lien:first-child { border-top: 1px solid rgba(254, 252, 248, 0.2) !important; }
+.er-gp-lien-fleche { flex: none; transition: transform 200ms ease; }
+.er-gp-lien:hover .er-gp-lien-mot { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.er-gp-lien:hover .er-gp-lien-fleche { transform: translateX(4px); }
+.er-gp-ouvrir[aria-expanded="true"]:hover .er-gp-lien-fleche { transform: translateY(-2px); }
+.er-gp-partage { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 0; border-bottom: 1px solid rgba(254, 252, 248, 0.2); }
+.er-gp-partage[hidden] { display: none; }
+.er-gp-reseaux { display: flex; gap: 6px; }
+.er-gp-reseau { display: flex; align-items: center; justify-content: center; width: 36px; height: 36px; color: rgba(254, 252, 248, 0.78); transition: color 160ms ease; }
+.er-gp-reseau:hover { color: var(--er-gp-blanc); }
+.er-gp-copier { font-size: 0.8125rem !important; font-weight: 600; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+
+/* Les épisodes voisins, au bord droit, centrés dans la hauteur (comme sur la page d'un Reel). */
+.er-gp-voisins {
+	position: absolute;
+	right: 20px;
+	top: 58%;
+	z-index: 2;
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+	transform: translateY(-50%);
+}
+.er-gp-voisin { display: flex; align-items: center; justify-content: center; width: 48px; height: 48px; color: var(--er-gp-blanc); transition: transform 180ms ease; }
+a.er-gp-voisin:first-child:hover { transform: translateY(-3px); }
+a.er-gp-voisin:last-child:hover { transform: translateY(3px); }
+.er-gp-voisin.est-absent { opacity: 0.25; }
+
+/* Le texte ouvert (PE7) : les ondes remontent en bandeau, le texte au milieu, en colonne de lecture. */
+.er-gp.est-texte-ouvert { grid-template-rows: 60px 96px minmax(0, 1fr) auto; }
+.er-gp.est-texte-ouvert .er-gp-instant { top: -24px; font-size: 0.8125rem; }
+.er-gp.est-texte-ouvert .er-gp-trait { top: -8px; bottom: -8px; }
+.er-gp.est-texte-ouvert .er-gp-milieu { display: block; padding: 0; overflow: visible; text-align: left; }
+.er-gp.est-texte-ouvert .er-gp-sous { display: none; }
+.er-gp-texte { display: flex; flex-direction: column; height: 100%; }
+.er-gp-texte[hidden] { display: none; }
+.er-gp-texte-tete {
+	display: flex;
+	justify-content: space-between;
+	align-items: baseline;
+	gap: 16px;
+	padding: 40px 0 20px;
+}
+.er-gp-texte-nom { font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(254, 252, 248, 0.56); }
+.er-gp-texte-source { font-size: 0.75rem; color: rgba(254, 252, 248, 0.42); }
+.er-gp-texte-defile {
+	flex: 1;
+	min-height: 0;
+	overflow-y: auto;
+	margin-left: -96px;
+	padding: 18px 0 40px 96px;
+	scrollbar-width: none;
+	-webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 9%, #000 86%, transparent 100%);
+	mask-image: linear-gradient(to bottom, transparent 0, #000 9%, #000 86%, transparent 100%);
+}
+.er-gp-texte-defile::-webkit-scrollbar { display: none; }
+.er-gp-texte-defile:focus-visible { outline: none; }
+.er-gp-para { position: relative; }
+.er-gp-para + .er-gp-para { margin-top: 34px; }
+.er-gp-minute {
+	position: absolute;
+	left: -96px;
+	top: 8px;
+	font-size: 0.75rem;
+	font-weight: 500;
+	line-height: 1.4;
+	color: rgba(254, 252, 248, 0.42);
+	font-variant-numeric: tabular-nums;
+}
+.er-gp-para > p {
+	font-family: var(--er-gp-gar);
+	font-size: 1.5rem;
+	line-height: 1.42;
+	letter-spacing: -0.012em;
+	font-feature-settings: "liga", "onum";
+	text-wrap: pretty;
+}
+/* La phrase qu'on entend reste allumée, sur un voile pervenche ; les autres en gris. Un clic y ramène l'écoute. */
+.er-gp-vers {
+	color: rgba(254, 252, 248, 0.62);
+	cursor: pointer;
+	transition: color 300ms ease, background-color 300ms ease;
+	-webkit-box-decoration-break: clone;
+	box-decoration-break: clone;
+}
+.er-gp-vers:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.14em; }
+.er-gp-vers.est-en-cours { color: var(--er-gp-blanc); background: var(--er-gp-voile); padding: 1px 4px; margin: 0 -4px; }
+.er-gp-notes { margin-top: 16px; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
+.er-gp-notes .er-reels-note { margin-top: 0; }
+
+/* La barre d'écoute s'efface tant que le gros plan montre l'épisode qui joue (assets/js/ecoute.js). */
+html.er-ec-cachee .er-ec { transform: translateY(calc(100% + 64px)); visibility: hidden; transition: transform 320ms ease, visibility 0s linear 320ms; }
+
+/* Sous l'aplat, le reste de la page de l'épisode. */
+.er-gp-suite { padding-top: 56px; }
+.er-gp-suite:not(:has(.er-media-colonne > *)) { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+	.er-gp, .er-gp-vers, .er-gp-lien-fleche, .er-gp-voisin, .er-gp-lecture, .er-gp-bouton { transition: none; }
+}
+
+/* Une fenêtre basse : la phrase prend moins de place. */
+@media (min-width: 782px) and (max-height: 860px) {
+	.er-gp-sous-avant { min-height: 0; font-size: 1.25rem; }
+	.er-gp-sous-ici { margin-top: 8px !important; font-size: 1.75rem; }
+	.er-gp-chapo { font-size: 1.375rem; }
+	.er-gp-texte-tete { padding-top: 24px; }
+}
+
+/* Une tablette : les colonnes se resserrent. */
+@media (min-width: 782px) and (max-width: 1180px) {
+	.er-gp { grid-template-columns: 8px repeat(12, minmax(0, 1fr)) 8px; column-gap: 16px; }
+	.er-gp-titre { grid-column: 2 / 7; }
+	.er-gp-lecteur { grid-column: 7 / 11; }
+	.er-gp-liens { grid-column: 11 / 14; }
+	.er-gp-trois { gap: 20px; }
+	.er-gp-milieu { grid-column: 3 / 13; }
+}
+
+/* Au téléphone (PE4) : « Épisode 1 » et le chevron qui referme, la carte des ondes et des commandes, le titre, puis
+   le texte qui suit la voix ; les liens en bas. */
+@media (max-width: 781px) {
+	.er-gp {
+		display: flex;
+		flex-direction: column;
+		height: auto;
+		min-height: calc(100svh - 64px);
+		padding: 0 20px 36px;
+	}
+	.er-gp-tete-tel {
+		display: flex;
+		align-items: center;
+		min-height: 56px;
+		font-size: 0.75rem;
+		line-height: 1.35;
+		color: rgba(254, 252, 248, 0.68);
+	}
+	.er-gp-fermer { top: 6px; right: 8px; color: rgba(254, 252, 248, 0.85); }
+	.er-gp-fermer .er-gp-picto-croix { display: none; }
+	.er-gp-fermer .er-gp-picto-bas { display: block; }
+	.er-gp-ondes { order: 1; align-self: stretch; height: 202px; flex: none; padding: 52px 22px 0; background: #26231F; }
+	.er-gp-ondes .er-gp-trait { left: calc(50%); top: 44px; bottom: -8px; }
+	.er-gp-ondes .er-gp-instant { top: 22px; font-size: 0.75rem; }
+	.er-gp-curseur { inset: 40px 0 -8px; }
+	.er-gp-titre, .er-gp-lecteur, .er-gp-liens { align-self: stretch; }
+	.er-gp-lecteur { order: 2; padding: 36px 22px 22px; background: #26231F; }
+	.er-gp-frise { height: 24px; }
+	.er-gp-commandes { margin-top: 22px; }
+	.er-gp-trois { gap: 28px; }
+	.er-gp-titre { order: 3; margin-top: 30px; }
+	.er-gp-sur { margin-bottom: 8px !important; font-size: 0.75rem; }
+	.er-gp-sur-ep { display: none; }
+	.er-gp-h1 { font-size: 1.875rem; line-height: 1.07; }
+	.er-gp-milieu { order: 4; display: block; padding: 0; overflow: visible; text-align: left; }
+	.er-gp-milieu:not(:empty) { margin-top: 22px; padding-top: 22px; border-top: 1px solid rgba(254, 252, 248, 0.2); }
+	.er-gp-sous { font-family: var(--er-gp-gar); font-size: 1.1875rem; line-height: 1.42; }
+	.er-gp-sous p { display: inline; font-size: inherit !important; line-height: inherit !important; letter-spacing: -0.01em !important; }
+	.er-gp-sous-avant, .er-gp-sous-apres { color: rgba(254, 252, 248, 0.42); min-height: 0; }
+	.er-gp-sous-ici { margin: 0 !important; color: var(--er-gp-blanc); }
+	.er-gp-chapo { font-size: 1.1875rem; line-height: 1.42; }
+	.er-gp-liens { order: 5; margin-top: 28px; }
+	.er-gp-voisins { display: none; }
+	.er-gp.est-texte-ouvert .er-gp-sous { display: none; }
+	.er-gp-texte { height: auto; }
+	.er-gp-texte-tete { flex-wrap: wrap; row-gap: 4px; padding: 0 0 14px; }
+	.er-gp-texte-defile { max-height: 70svh; margin-left: 0; padding: 12px 0 32px 0; }
+	.er-gp-minute { position: static; display: block; margin-bottom: 4px; }
+	.er-gp-para > p { font-size: 1.1875rem; }
+	.er-gp-para + .er-gp-para { margin-top: 24px; }
+}

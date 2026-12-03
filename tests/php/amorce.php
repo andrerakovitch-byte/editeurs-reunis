@@ -531,6 +531,7 @@ foreach ( array(
 	'plugin/er-librairie/inc/evenements.php',
 	'plugin/er-librairie/inc/medias.php',
 	'plugin/er-librairie/inc/rencontre.php',
+	'plugin/er-librairie/inc/medias-texte.php',
 	'theme/editeurs-reunis/inc/bande.php',
 	'theme/editeurs-reunis/inc/tete.php',
 	'theme/editeurs-reunis/inc/fil.php',

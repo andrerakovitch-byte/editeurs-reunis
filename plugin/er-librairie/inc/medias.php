@@ -318,6 +318,10 @@ add_filter(
 		if ( ! $id || 'er_media' !== get_post_type( $id ) || er_media_vertical( $id ) || ! is_singular( 'er_media' ) ) {
 			return $contenu;
 		}
+		// Un podcast garde son texte de page : sa transcription va dans son gros plan, une fois relue (medias-texte.php).
+		if ( 'podcast' === get_post_meta( $id, 'er_genre', true ) ) {
+			return $contenu;
+		}
 		$texte = er_media_texte_minute( $id );
 		return $texte ? er_media_texte_html( $texte, function_exists( 'er_langue' ) ? er_langue() : substr( determine_locale(), 0, 2 ) ) : $contenu;
 	},

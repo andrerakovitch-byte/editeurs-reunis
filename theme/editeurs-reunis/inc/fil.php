@@ -178,8 +178,17 @@ function er_fil_de_la_page() {
 	}
 	foreach ( $listes as $type => $chemin ) {
 		if ( is_singular( $type ) ) {
-			$page = er_fil_page( $chemin );
-			return array( 'centre', $page ? array( $page ) : array() );
+			$page   = er_fil_page( $chemin );
+			$etapes = $page ? array( $page ) : array();
+			// Un épisode de podcast : sa série, qui mène à son volet de la page des podcasts (PE5, 3 déc. 2026).
+			$series = 'er_media' === $type && $page ? wp_get_post_terms( get_queried_object_id(), 'er_serie' ) : array();
+			if ( $series && ! is_wp_error( $series ) ) {
+				$etapes[] = array(
+					'texte' => html_entity_decode( $series[0]->name, ENT_QUOTES, 'UTF-8' ),
+					'lien'  => $page['lien'] . '#serie-' . rawurlencode( $series[0]->slug ),
+				);
+			}
+			return array( 'centre', $etapes );
 		}
 	}
 

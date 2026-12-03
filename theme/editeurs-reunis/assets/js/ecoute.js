@@ -19,6 +19,7 @@
 	var CLE = 'er-ecoute';
 	var CLE_POS = 'er-ecoute-positions';
 	var CLE_REPLIE = 'er-ecoute-replie';
+	var CLE_VITESSE = 'er-ecoute-vitesse';
 
 	function lire( stockage, cle, defaut ) {
 		try {
@@ -257,6 +258,7 @@
 		icone();
 		session( ep, serie );
 		marquer();
+		annoncer();
 	}
 
 	function icone() {
@@ -313,6 +315,7 @@
 		etat.i = i;
 		var ep = episode();
 		audio.src = ep.src;
+		audio.defaultPlaybackRate = audio.playbackRate = parseFloat( lire( window.localStorage, CLE_VITESSE, 1 ) ) || 1;
 		etat.t = 'number' === typeof depuis ? depuis : ( positions[ ep.id ] || 0 );
 		var poser = function () {
 			if ( etat.t ) {
@@ -383,6 +386,7 @@
 			navigator.mediaSession.metadata = null;
 		}
 		marquer();
+		annoncer();
 	}
 
 	audio.addEventListener( 'play', function () {
@@ -407,6 +411,10 @@
 		sauver();
 	} );
 	audio.addEventListener( 'loadedmetadata', progres );
+	// Le gros plan d'un épisode (assets/js/gros-plan.js) suit l'écoute.
+	[ 'play', 'pause', 'timeupdate', 'loadedmetadata', 'seeked', 'ratechange', 'ended' ].forEach( function ( type ) {
+		audio.addEventListener( type, annoncer );
+	} );
 	audio.addEventListener( 'ended', function () {
 		var ep = episode();
 		if ( ep ) {
@@ -514,16 +522,14 @@
 		} );
 	}
 
-	document.addEventListener( 'click', function ( e ) {
-		var lien = e.target.closest && e.target.closest( 'a[data-ec]' );
-		if ( ! lien || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey ) {
-			return;
-		}
+	// Lance un épisode (« série|identifiant », les données de la page) ; le même épisode : pause ou reprise.
+	// depuis : la seconde où commencer (sinon là où on s'était arrêté). Faux si la page ne le connaît pas.
+	function lancerCle( cle, depuis ) {
 		var d = donnees();
-		var morceaux = lien.getAttribute( 'data-ec' ).split( '|' );
+		var morceaux = String( cle ).split( '|' );
 		var serie = d && d[ morceaux[ 0 ] ];
 		if ( ! serie ) {
-			return;
+			return false;
 		}
 		var i = -1;
 		serie.episodes.forEach( function ( ep, j ) {
@@ -532,17 +538,90 @@
 			}
 		} );
 		if ( i < 0 || ! serie.episodes[ i ].src ) {
-			return;
+			return false;
 		}
-		e.preventDefault();
 		var cur = episode();
 		if ( cur && cur.id === serie.episodes[ i ].id ) {
-			basculer(); // Le même épisode : le rond met en pause ou relance.
-			return;
+			if ( 'number' === typeof depuis ) {
+				aller( depuis );
+				jouer();
+			} else {
+				basculer(); // Le même épisode : le rond met en pause ou relance.
+			}
+			return true;
 		}
 		etat = { serie: { slug: morceaux[ 0 ], nom: serie.nom, pochette: serie.pochette }, episodes: serie.episodes, i: i, t: 0, joue: false };
-		charger( i, undefined, true );
+		charger( i, depuis, true );
+		return true;
+	}
+	function aller( t ) {
+		if ( ! isNaN( audio.duration ) && audio.duration ) {
+			audio.currentTime = Math.max( 0, Math.min( audio.duration - 0.5, t ) );
+		} else if ( etat ) {
+			etat.t = t;
+		}
+	}
+
+	document.addEventListener( 'click', function ( e ) {
+		var lien = e.target.closest && e.target.closest( 'a[data-ec]' );
+		if ( ! lien || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey ) {
+			return;
+		}
+		if ( lancerCle( lien.getAttribute( 'data-ec' ) ) ) {
+			e.preventDefault();
+		}
 	} );
+
+	/* Pour le gros plan d'un épisode (assets/js/gros-plan.js) : l'état de l'écoute, des commandes, et l'évènement
+	   « er:ecoute » sur le document à chaque changement. ------------------------------------------------------------ */
+
+	function etatPublic() {
+		var ep = episode();
+		if ( ! ep ) {
+			return null;
+		}
+		return {
+			id: ep.id,
+			t: audio.currentTime || etat.t || 0,
+			duree: audio.duration || ( ep.duree ? ep.duree * 60 : 0 ),
+			joue: ! audio.paused,
+			vitesse: audio.playbackRate || 1
+		};
+	}
+	function annoncer() {
+		var ev;
+		try {
+			ev = new CustomEvent( 'er:ecoute', { detail: etatPublic() } );
+		} catch ( e ) {
+			return;
+		}
+		document.dispatchEvent( ev );
+	}
+	window.erEcouteApi = {
+		etat: etatPublic,
+		position: function ( id ) {
+			return positions[ id ] || 0;
+		},
+		lancer: lancerCle,
+		basculer: basculer,
+		sauter: sauter,
+		aller: aller,
+		vitesse: function ( v ) {
+			ecrire( window.localStorage, CLE_VITESSE, v );
+			if ( episode() ) {
+				audio.defaultPlaybackRate = audio.playbackRate = v;
+			} else {
+				annoncer();
+			}
+		},
+		vitesseVoulue: function () {
+			return parseFloat( lire( window.localStorage, CLE_VITESSE, 1 ) ) || 1;
+		},
+		// Le gros plan montre l'épisode qui joue : la barre s'efface tant qu'il est à l'écran.
+		cacher: function ( oui ) {
+			document.documentElement.classList.toggle( 'er-ec-cachee', !! oui );
+		}
+	};
 
 	/* D'une page à l'autre sans couper le son ------------------------------------------------------------------- */
 
@@ -693,7 +772,7 @@
 			var v = doc.documentElement.getAttribute( a );
 			if ( 'class' === a ) {
 				var gardees = Array.prototype.filter.call( document.documentElement.classList, function ( c ) {
-					return 0 === c.indexOf( 'er-ec-' );
+					return 0 === c.indexOf( 'er-ec-' ) && 'er-ec-cachee' !== c; // La page neuve dira si elle cache la barre.
 				} );
 				document.documentElement.className = ( v || '' ) + ( gardees.length ? ' ' + gardees.join( ' ' ) : '' );
 			} else if ( null !== v ) {
