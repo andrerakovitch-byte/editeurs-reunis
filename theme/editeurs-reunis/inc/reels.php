@@ -364,7 +364,7 @@ function er_reels_page( $id ) {
 		$video  = function_exists( 'er_media_video' ) ? er_media_video( $p->ID ) : '';
 		$affi   = get_the_post_thumbnail_url( $p, 'large' );
 		$grande = get_the_post_thumbnail_url( $p, 'full' );
-		$lien   = get_permalink( $p );
+		$lien   = function_exists( 'er_media_adresse' ) ? er_media_adresse( $p ) : get_permalink( $p ); // dans la langue du site
 		$balise = $ici ? 'h1' : 'h2';
 		$texte  = wp_strip_all_tags( $titre );
 		// Le titre pour l'image de story : les titres d'œuvres entre astérisques (le script les met en italique).

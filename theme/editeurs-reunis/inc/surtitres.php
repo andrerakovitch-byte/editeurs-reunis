@@ -254,7 +254,7 @@ function er_surtitres_page( $id ) {
 		$chapo = er_surtitres_morceau( $texte['chapo'][ $langue ] );
 	}
 	$affiche = get_the_post_thumbnail_url( $id, 'full' );
-	$lien    = (string) get_permalink( $id );
+	$lien    = function_exists( 'er_media_adresse' ) ? er_media_adresse( $id ) : (string) get_permalink( $id ); // dans la langue du site
 	$donnees = er_surtitres_donnees( $texte, $langue );
 
 	// La série, vers sa place sur « Nos vidéos ».

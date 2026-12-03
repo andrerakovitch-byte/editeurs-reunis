@@ -540,6 +540,12 @@ sont écrits par la page sur des aplats laissés vides. Le texte minuté donne l
 `q` pour une question), les paragraphes, les encarts, les `chapitres`, les `cartons`, et le `titre` et le `chapo` en
 anglais et en russe. Sans vidéo seule ou sans texte minuté, la vidéo garde la page ordinaire.
 
+Une vidéo n'a qu'une adresse : en anglais ou en russe, on la regarde par « ?langue=en » ou « ?langue=ru » (le
+sélecteur de langue). Quand son texte minuté existe dans cette langue, la page n'a pas la mention « pas encore
+traduite » (le filtre `er_texte_dans_la_langue`, que lit `inc/entete.php`), et le titre de l'onglet, les balises de
+partage (`inc/image-partage.php`) et le lien de la fiche de partage suivent la langue (`er_media_en_langue()`,
+`er_media_adresse()`).
+
 Toutes arrivent par un paquet `videos-…` (une publication du dépôt, `wp er videos importer`). Dans le manifeste,
 `"format": "horizontal"` marque une vidéo couchée, `"versions"` donne les versions sous-titrées et `"video"` la vidéo
 seule d'une vidéo longue.

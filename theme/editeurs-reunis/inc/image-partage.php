@@ -312,6 +312,9 @@ function er_partage_image( $p ) {
 	$langue = function_exists( 'er_langue' ) ? er_langue() : 'fr';
 	$titre  = function_exists( 'er_pv_titre' ) ? er_pv_titre( $p ) : esc_html( get_the_title( $p ) );
 	$titre  = html_entity_decode( wp_strip_all_tags( str_replace( array( '<em>', '</em>' ), '*', $titre ) ), ENT_QUOTES, 'UTF-8' );
+	// En anglais et en russe, le titre du texte minuté, s'il le donne (medias.php de l'extension).
+	$local = function_exists( 'er_media_en_langue' ) ? er_media_en_langue( $p->ID, 'titre', $langue ) : '';
+	$titre = '' !== $local ? $local : $titre;
 	$termes = wp_get_post_terms( $p->ID, 'er_serie' );
 	$serie  = ( ! is_wp_error( $termes ) && $termes ) ? html_entity_decode( $termes[0]->name, ENT_QUOTES, 'UTF-8' ) : '';
 	$site   = __( 'Centre Soljenitsyne', 'editeurs-reunis' );
@@ -362,13 +365,19 @@ function er_partage_balises() {
 	);
 	$titre   = html_entity_decode( wp_strip_all_tags( get_the_title( $p ) ), ENT_QUOTES, 'UTF-8' );
 	$chapo   = has_excerpt( $p ) ? html_entity_decode( wp_strip_all_tags( $p->post_excerpt ), ENT_QUOTES, 'UTF-8' ) : '';
+	// En anglais et en russe, le titre et le chapô du texte minuté, s'il les donne, et l'adresse dans la même langue
+	// (medias.php de l'extension) : Facebook relit la page à l'adresse og:url.
+	$local_t = function_exists( 'er_media_en_langue' ) ? er_media_en_langue( $p->ID, 'titre', $langue ) : '';
+	$local_c = function_exists( 'er_media_en_langue' ) ? er_media_en_langue( $p->ID, 'chapo', $langue ) : '';
+	$titre   = '' !== $local_t ? str_replace( '*', '', $local_t ) : $titre;
+	$chapo   = '' !== $local_c ? str_replace( '*', '', $local_c ) : $chapo;
 	$image   = er_partage_image( $p );
 	$balises = array(
 		'og:type'      => 'video.other',
 		'og:site_name' => __( 'Centre Soljenitsyne', 'editeurs-reunis' ),
 		'og:locale'    => $locales[ $langue ] ?? 'fr_FR',
 		'og:title'     => $titre,
-		'og:url'       => get_permalink( $p ),
+		'og:url'       => function_exists( 'er_media_adresse' ) ? er_media_adresse( $p ) : get_permalink( $p ),
 	);
 	if ( '' !== $chapo ) {
 		$balises['og:description'] = $chapo;

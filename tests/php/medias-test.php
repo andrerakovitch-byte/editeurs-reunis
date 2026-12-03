@@ -128,3 +128,53 @@ function test_la_page_d_un_entretien_prend_son_texte_minute() {
 	egal( '<p>Un Reel.</p>', apply_filters( 'the_content', '<p>Un Reel.</p>' ), 'un Reel garde sa page' );
 	unset( $GLOBALS['er_test_id'] );
 }
+
+function test_le_titre_et_le_chapo_d_une_video_dans_une_autre_langue() {
+	er_test_article(
+		907,
+		array(
+			'post_type' => 'er_media',
+			'metas'     => array( 'er_ident' => 'entretien-gouriev' ),
+		)
+	);
+	egal( 'Sergei Guriev, a reader of Solzhenitsyn', er_media_en_langue( 907, 'titre', 'en' ) );
+	vrai( 0 === strpos( er_media_en_langue( 907, 'chapo', 'en' ), 'For the fiftieth anniversary of *The Gulag Archipelago*' ), 'le chapô, le titre d’œuvre entre astérisques' );
+	egal( '', er_media_en_langue( 907, 'titre', 'fr' ), 'en français, le titre du contenu' );
+	vrai( er_media_texte_en( 907, 'ru' ), 'le texte existe en russe' );
+	vrai( ! er_media_texte_en( 907, 'it' ), 'mais pas en italien' );
+}
+
+function test_une_video_dans_une_autre_langue_se_partage_dans_cette_langue() {
+	er_test_article(
+		908,
+		array(
+			'post_type' => 'er_media',
+			'metas'     => array( 'er_ident' => 'entretien-gouriev' ),
+		)
+	);
+	egal( 'https://exemple.test/?p=908', er_media_adresse( 908 ), 'en français, l’adresse seule' );
+	$GLOBALS['er_test_interface'] = 'en';
+	egal( 'https://exemple.test/?p=908&langue=en', er_media_adresse( 908 ) );
+	er_test_article( 909, array( 'post_type' => 'er_media' ) );
+	egal( 'https://exemple.test/?p=909', er_media_adresse( 909 ), 'sans texte en anglais, l’adresse seule' );
+	unset( $GLOBALS['er_test_interface'] );
+}
+
+function test_une_video_dont_le_texte_est_dans_la_langue_n_a_pas_la_mention() {
+	er_test_article(
+		910,
+		array(
+			'post_type' => 'er_media',
+			'metas'     => array( 'er_ident' => 'entretien-gouriev' ),
+		)
+	);
+	$GLOBALS['er_test_id']   = 910;
+	$GLOBALS['er_test_page'] = array( 'id' => 910 );
+	vrai( apply_filters( 'er_texte_dans_la_langue', false, 'ru' ), 'le texte existe en russe' );
+	vrai( ! apply_filters( 'er_texte_dans_la_langue', false, 'it' ), 'pas en italien' );
+	$GLOBALS['er_test_locale'] = 'en_GB';
+	$parties                   = apply_filters( 'document_title_parts', array( 'title' => 'Sergueï Gouriev, lecteur de Soljenitsyne' ) );
+	$GLOBALS['er_test_locale'] = 'fr_FR';
+	egal( 'Sergei Guriev, a reader of Solzhenitsyn', $parties['title'], 'le titre de l’onglet' );
+	unset( $GLOBALS['er_test_id'], $GLOBALS['er_test_page'] );
+}

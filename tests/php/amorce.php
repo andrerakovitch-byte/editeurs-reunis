@@ -453,6 +453,17 @@ if ( ! function_exists( 'esc_url_raw' ) ) {
 		return (string) $u;
 	}
 }
+// La langue de l'interface quand on reste sur une page sans sa traduction (er-librairie.php, avec Polylang).
+if ( ! function_exists( 'er_langue_interface' ) ) {
+	function er_langue_interface() {
+		return $GLOBALS['er_test_interface'] ?? null;
+	}
+}
+if ( ! function_exists( 'add_query_arg' ) ) {
+	function add_query_arg( $cle, $valeur, $adresse ) {
+		return $adresse . ( false === strpos( $adresse, '?' ) ? '?' : '&' ) . rawurlencode( $cle ) . '=' . rawurlencode( (string) $valeur );
+	}
+}
 if ( ! function_exists( 'determine_locale' ) ) {
 	function determine_locale() {
 		return $GLOBALS['er_test_locale'] ?? 'fr_FR';

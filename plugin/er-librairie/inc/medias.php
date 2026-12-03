@@ -194,6 +194,75 @@ function er_media_texte_minute( $id ) {
 }
 
 /**
+ * Le titre ou le chapô d'une vidéo dans une autre langue que le français, tel que le donne son texte minuté (*…* : un
+ * titre d'œuvre). Rien en français, ni s'il n'y est pas.
+ *
+ * @param int    $id     Le contenu.
+ * @param string $champ  « titre » ou « chapo ».
+ * @param string $langue en ou ru.
+ */
+function er_media_en_langue( $id, $champ, $langue ) {
+	if ( 'fr' === $langue ) {
+		return '';
+	}
+	$texte = er_media_texte_minute( $id );
+	return $texte && ! empty( $texte[ $champ ][ $langue ] ) ? (string) $texte[ $champ ][ $langue ] : '';
+}
+
+/**
+ * Le texte d'une vidéo existe-t-il dans cette langue ? Sa page (un Reel, une vidéo à surtitres) le montre alors dans la
+ * langue du site, bien que la vidéo n'ait pas de traduction dans Polylang.
+ *
+ * @param int    $id     Le contenu.
+ * @param string $langue fr, en ou ru.
+ */
+function er_media_texte_en( $id, $langue ) {
+	$texte = er_media_texte_minute( $id );
+	return $texte && ! empty( $texte['cues'][0][ $langue ] );
+}
+
+/**
+ * L'adresse d'une vidéo à partager : avec « ?langue=en » (ou ru) quand on la regarde dans une autre langue que le
+ * français et que son texte y existe, pour que le lien l'ouvre dans la même langue (la vidéo n'a qu'une adresse).
+ *
+ * @param WP_Post|int $p Le contenu.
+ */
+function er_media_adresse( $p ) {
+	$lien   = (string) get_permalink( $p );
+	$langue = function_exists( 'er_langue_interface' ) ? er_langue_interface() : null;
+	if ( $langue && er_media_texte_en( $p instanceof WP_Post ? $p->ID : (int) $p, $langue ) ) {
+		$lien = add_query_arg( 'langue', $langue, $lien );
+	}
+	return $lien;
+}
+
+// Le titre de l'onglet, dans la langue du site quand le texte minuté le donne.
+add_filter(
+	'document_title_parts',
+	function ( $parties ) {
+		if ( is_singular( 'er_media' ) ) {
+			$langue = function_exists( 'er_langue' ) ? er_langue() : substr( determine_locale(), 0, 2 );
+			$titre  = er_media_en_langue( (int) get_queried_object_id(), 'titre', $langue );
+			if ( '' !== $titre ) {
+				$parties['title'] = str_replace( '*', '', $titre );
+			}
+		}
+		return $parties;
+	}
+);
+
+// Une vidéo dont le texte existe dans la langue demandée n'a pas la mention « Cette page n'est pas encore traduite »
+// (inc/entete.php du thème).
+add_filter(
+	'er_texte_dans_la_langue',
+	function ( $oui, $langue ) {
+		return $oui || ( is_singular( 'er_media' ) && er_media_texte_en( (int) get_queried_object_id(), (string) $langue ) );
+	},
+	10,
+	2
+);
+
+/**
  * La vidéo seule d'une vidéo couchée : son lien principal, un fichier vidéo du site sans sous-titres dans l'image (il
  * n'est pas l'une de ses versions sous-titrées). Sa page écrit alors elle-même le texte sous l'image, dans la langue du
  * site (les surtitres, le thème : inc/surtitres.php). Rien pour un Reel ou une vidéo sans fichier.

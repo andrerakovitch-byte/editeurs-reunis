@@ -298,7 +298,9 @@ function er_choix_langue() {
  */
 function er_mention_pas_traduite() {
 	$interface = function_exists( 'er_langue_interface' ) ? er_langue_interface() : null;
-	if ( ! $interface ) {
+	// Ni sur une page dont le texte existe dans cette langue sans traduction dans Polylang (une vidéo et son texte
+	// minuté, medias.php de l'extension).
+	if ( ! $interface || apply_filters( 'er_texte_dans_la_langue', false, $interface ) ) {
 		return '';
 	}
 	$page    = function_exists( 'er_langue_contenu' ) ? er_langue_contenu() : 'fr';
