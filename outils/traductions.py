@@ -601,6 +601,7 @@ T = {
     (None, 'C’était %s.'): ('It ran %s.', 'Проходила %s.'),
     (None, 'Cette rencontre a eu lieu le %s.'): ('This event took place on %s.', 'Это событие прошло %s.'),
     (None, 'Revoir la rencontre'): ('Watch the event', 'Смотреть запись'),
+    (None, 'Revoir'): ('Watch', 'Смотреть'),
     (None, 'Complet.'): ('Sold out.', 'Мест нет.'),
     (None, 'S’inscrire'): ('Register', 'Записаться'),
     (None, 'Réserver'): ('Book', 'Забронировать'),

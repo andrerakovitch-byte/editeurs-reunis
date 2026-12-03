@@ -1921,3 +1921,7 @@ msgstr ""
 #: inc/traducteurs-editeurs.php:76
 msgid "Aucun éditeur"
 msgstr ""
+
+#: inc/evenements.php:1085
+msgid "Revoir"
+msgstr ""

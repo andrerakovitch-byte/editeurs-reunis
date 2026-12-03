@@ -265,14 +265,34 @@ html { overflow-x: clip; }
 	text-wrap: pretty;
 }
 .er-evt-carte a:hover .er-evt-carte-titre { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
-/* Au téléphone : la date sans l'année, « La vidéo » réduite à son triangle (le mot reste lu). */
+/* « Revoir » : une rencontre filmée. Un rectangle noir, le triangle de lecture et le mot en blanc ; pas de bulle. */
+.er-evt-revoir {
+	display: inline-flex;
+	align-items: center;
+	gap: 10px;
+	height: 40px;
+	margin-top: 18px;
+	padding: 0 20px 0 16px;
+	box-sizing: border-box;
+	background: var(--wp--preset--color--contrast);
+	color: var(--wp--preset--color--base);
+	font-size: 0.875rem;
+	font-weight: 600;
+	line-height: 1;
+	letter-spacing: 0.01em;
+	transition: background-color 150ms ease;
+}
+.er-evt-revoir svg { flex: none; }
+.er-evt-carte a:hover .er-evt-revoir { background: var(--wp--preset--color--encre-2); }
+/* Au téléphone : la date sans l'année, « Revoir » un peu plus petit. */
 @media (max-width: 781px) {
 	.er-evts-sur { margin-bottom: 18px; font-size: 0.625rem; }
 	.er-evts-phrase { line-height: 1.14; letter-spacing: -0.01em; }
 	.er-evts-tete { margin-bottom: 24px; }
 	.er-evt-carte-sur { margin-top: 12px; font-size: 0.625rem; }
 	.er-evt-carte-annee { display: none; }
-	.er-evt-carte-marque-mot { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+	.er-evt-revoir { gap: 7px; height: 32px; margin-top: 14px; padding: 0 16px 0 12px; font-size: 0.75rem; }
+	.er-evt-revoir svg { width: 9px; height: 9px; }
 }
 .er-evt-marque {
 	padding: 0.25em 0.75em;

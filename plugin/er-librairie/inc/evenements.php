@@ -1088,17 +1088,16 @@ function er_evt_carte( $p ) {
 	$date = $debut
 		? esc_html( er_evt_en_lettres( $debut, __( 'j F', 'er-librairie' ) ) ) . '<span class="er-evt-carte-annee"> ' . esc_html( $debut->format( 'Y' ) ) . '</span>'
 		: esc_html__( 'Date à venir', 'er-librairie' );
-	$marque = '';
-	if ( $annulee ) {
-		$marque = '<span class="er-evt-carte-marque">' . esc_html__( 'Annulée', 'er-librairie' ) . '</span>';
-	} elseif ( $video ) {
-		$marque = '<span class="er-evt-carte-marque"><svg width="9" height="9" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M7 4.5v15l12-7.5z"/></svg>'
-			. '<span class="er-evt-carte-marque-mot">' . esc_html__( 'La vidéo', 'er-librairie' ) . '</span></span>';
-	}
-	return '<li class="er-evt-carte' . ( $annulee ? ' er-evt-annulee' : '' ) . '"><a href="' . esc_url( get_permalink( $p ) ) . '">'
+	$marque = $annulee ? '<span class="er-evt-carte-marque">' . esc_html__( 'Annulée', 'er-librairie' ) . '</span>' : '';
+	// Filmée : « Revoir », avec le triangle de lecture, sous le titre (planche N4, 3 déc. 2026). Toute la carte est le lien.
+	$revoir = $video && ! $annulee
+		? '<span class="er-evt-revoir"><svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M5 3v18l16-9z"/></svg>' . esc_html__( 'Revoir', 'er-librairie' ) . '</span>'
+		: '';
+	return '<li class="er-evt-carte' . ( $annulee ? ' er-evt-annulee' : '' ) . ( $revoir ? ' er-evt-filmee' : '' ) . '"><a href="' . esc_url( get_permalink( $p ) ) . '">'
 		. '<span class="er-evt-affiche">' . $image . '</span>'
 		. '<span class="er-evt-carte-sur"><span class="er-evt-carte-date">' . $date . '</span>' . $marque . '</span>'
 		. '<span class="er-evt-carte-titre">' . er_evt_titre_html( $p->ID ) . '</span>'
+		. $revoir
 		. '</a></li>';
 }
 

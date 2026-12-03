@@ -1859,3 +1859,7 @@ msgstr "Separate publishers with commas"
 #: inc/traducteurs-editeurs.php:76
 msgid "Aucun éditeur"
 msgstr "No publishers found"
+
+#: inc/evenements.php:1085
+msgid "Revoir"
+msgstr "Watch"

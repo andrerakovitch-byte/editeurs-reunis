@@ -39,9 +39,10 @@ function test_evenements_la_carte_d_une_rencontre_passee() {
 	$carte = er_evt_carte( get_post( 9211 ) );
 	vrai( false !== strpos( $carte, '<span class="er-evt-affiche"><img src="affiche.jpg" width="819" height="1024"' ), 'l’affiche de la fiche, dans son format' );
 	vrai( false !== strpos( $carte, '8 juin<span class="er-evt-carte-annee"> 2026</span>' ), 'la date, l’année à part (cachée au téléphone)' );
-	vrai( false !== strpos( $carte, 'La vidéo' ), 'la vidéo signalée' );
+	vrai( false !== strpos( $carte, '<span class="er-evt-revoir">' ) && false !== strpos( $carte, 'Revoir</span></a>' ), 'filmée : « Revoir » sous le titre' );
+	vrai( false !== strpos( $carte, 'er-evt-filmee' ), 'la carte d’une rencontre filmée se reconnaît' );
 	er_test_article( 9212, array( 'post_title' => 'Cycle de conférences', 'metas' => array( 'er_debut' => '2026-04-01 19:00', 'er_etat' => 'annule' ) ) );
 	$carte = er_evt_carte( get_post( 9212 ) );
 	vrai( false !== strpos( $carte, 'er-evt-affiche-jour">1er</span>' ), 'sans affiche, la date en grand' );
-	vrai( false !== strpos( $carte, 'Annulée' ) && false === strpos( $carte, 'La vidéo' ), 'annulée' );
+	vrai( false !== strpos( $carte, 'Annulée' ) && false === strpos( $carte, 'er-evt-revoir' ), 'annulée, sans « Revoir »' );
 }

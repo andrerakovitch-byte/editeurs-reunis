@@ -1869,3 +1869,7 @@ msgstr "Разделяйте издательства запятыми"
 #: inc/traducteurs-editeurs.php:76
 msgid "Aucun éditeur"
 msgstr "Издательств нет"
+
+#: inc/evenements.php:1085
+msgid "Revoir"
+msgstr "Смотреть"
