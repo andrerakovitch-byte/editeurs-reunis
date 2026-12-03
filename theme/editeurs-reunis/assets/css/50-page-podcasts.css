@@ -1,0 +1,330 @@
+/* --------------------------------------------------------------------------
+   La page « Nos podcasts » (3 déc. 2026, planche « PC2 · Dans l'aplat, la suite dessous » du canevas, page « Les
+   podcasts sur le site » ; inc/page-podcasts.php, assets/js/page-podcasts.js, gabarit templates/page-ecoute.html).
+   Sous le sous-menu du centre, l'aplat noir : le fil, le titre, les pochettes en grand de ce qu'on peut écouter ; celle
+   qu'on a choisie reste pleine, soulignée d'un trait blanc, les autres pâlissent. Dessous, sur le fond doux, la série
+   en table des matières (ou les conférences, la date en grand). Au téléphone, les pochettes défilent de côté.
+   -------------------------------------------------------------------------- */
+
+.er-pc-page { margin: 0 !important; }
+.er-pc-page .wp-block-post-content { margin: 0 !important; }
+.er-pc-page .wp-block-post-content > * { margin-block: 0 !important; }
+
+.er-pc {
+	--er-pc-gar: "EB Garamond", Garamond, "Times New Roman", serif;
+	--er-pc-blanc: var(--wp--preset--color--base);
+	max-width: none !important;
+	margin: 0 !important;
+	color: var(--wp--preset--color--contrast);
+}
+
+/* L'aplat : le noir de la salle, comme les Reels. */
+.er-pc-aplat {
+	padding: 36px var(--wp--style--root--padding-right) 72px var(--wp--style--root--padding-left);
+	background: var(--wp--preset--color--contrast);
+	color: var(--er-pc-blanc);
+}
+.er-pc-aplat .er-fil { margin: 0; color: rgba(254, 252, 248, 0.56); }
+.er-pc-aplat .er-fil a:hover,
+.er-pc-aplat .er-fil a:focus-visible { color: var(--er-pc-blanc); }
+.er-pc-aplat .er-fil-sep { color: rgba(254, 252, 248, 0.3); }
+.er-pc-h1 {
+	margin: 104px 0 0;
+	color: var(--er-pc-blanc);
+	font-family: var(--er-pc-gar);
+	font-size: clamp(3rem, 7.2vw, 6.5rem);
+	font-weight: 400;
+	line-height: 0.96;
+	letter-spacing: -0.02em;
+	font-feature-settings: "liga", "onum";
+}
+
+/* Le pré-choix : les pochettes en grand, trois par rangée. */
+.er-pc-choix-liste {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 56px 24px;
+	margin: 72px 0 0;
+	padding: 0;
+	list-style: none;
+}
+.er-pc-choix { margin: 0; transition: opacity 260ms ease; }
+.er-pc-js .er-pc-choix:not(.est-choisi) { opacity: 0.42; }
+.er-pc-js .er-pc-choix:not(.est-choisi):hover,
+.er-pc-js .er-pc-choix:not(.est-choisi):focus-within { opacity: 0.8; }
+.er-pc-choix-lien {
+	display: flex;
+	flex-direction: column;
+	color: inherit;
+	text-decoration: none;
+}
+.er-pc-choix-lien:focus-visible { outline: 2px solid var(--er-pc-blanc); outline-offset: 6px; }
+.er-pc-pochette {
+	position: relative;
+	display: block;
+	width: 100%;
+	aspect-ratio: 1;
+	overflow: hidden;
+	background: #26231F;
+}
+.er-pc-pochette > img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; }
+.er-pc-choix-titre {
+	display: block;
+	margin-top: 26px;
+	font-family: var(--er-pc-gar);
+	font-size: clamp(1.5rem, 2.25vw, 2rem);
+	line-height: 1.12;
+	letter-spacing: -0.012em;
+	font-feature-settings: "liga", "onum";
+	text-wrap: balance;
+}
+.er-pc-choix-phrase {
+	display: block;
+	margin-top: 8px;
+	font-family: var(--er-pc-gar);
+	font-size: 1.25rem;
+	line-height: 1.35;
+	color: rgba(254, 252, 248, 0.72);
+	font-feature-settings: "liga", "onum";
+}
+.er-pc-choix-ecouter {
+	display: inline-block;
+	align-self: flex-start;
+	margin-top: 18px;
+	font-size: 0.875rem;
+	font-weight: 600;
+	text-decoration: underline;
+	text-decoration-thickness: 1px;
+	text-underline-offset: 0.35em;
+}
+/* Le trait blanc sous la pochette choisie. */
+.er-pc-js .er-pc-choix.est-choisi .er-pc-choix-lien::after {
+	content: "";
+	display: block;
+	height: 2px;
+	margin-top: 18px;
+	background: var(--er-pc-blanc);
+}
+
+/* La pochette typographique : le dessin des pochettes du centre, faute d'image. */
+.er-pc-pochette-texte { color: #FFFFFF; container-type: inline-size; }
+.er-pc-pt-noir { background: #26231F; }
+.er-pc-pt-nuit { background: var(--wp--preset--color--maison-centre); }
+.er-pc-ondes { position: absolute; left: 0; right: 0; top: 16%; width: 100%; height: 30%; fill: rgba(255, 255, 255, 0.2); }
+.er-pc-pt-bas { position: absolute; left: 6%; right: 6%; bottom: 6%; display: flex; flex-direction: column; font-family: Montserrat, system-ui, sans-serif; }
+.er-pc-pt-titre { font-size: 10.5cqw; font-weight: 700; line-height: 1.02; letter-spacing: -0.01em; }
+.er-pc-pt-ligne { margin-top: 2.2cqw; font-size: 3.1cqw; font-weight: 500; letter-spacing: 0.22em; text-transform: uppercase; }
+.er-pc-pt-logo { margin-top: 6cqw; font-family: var(--er-pc-gar); font-size: 6.8cqw; line-height: 1.05; letter-spacing: -0.01em; }
+.er-pc-pt-podcasts { margin-top: 0.8cqw; font-family: var(--er-pc-gar); font-size: 4.1cqw; line-height: 1.2; color: #D6D6D2; }
+
+/* Ce qu'on a choisi, sur le fond doux. Sans le script, tout se suit. */
+.er-pc-volet {
+	padding: 96px var(--wp--style--root--padding-right) 104px var(--wp--style--root--padding-left);
+	background: var(--wp--preset--color--doux);
+	scroll-margin-top: 60px;
+}
+.er-pc-volet + .er-pc-volet { border-top: 1px solid var(--wp--preset--color--filet); }
+.er-pc-js .er-pc-volet:not(.est-choisi) { display: none; }
+.er-pc-js .er-pc-volet + .er-pc-volet { border-top: 0; }
+.er-pc-grille {
+	display: grid;
+	grid-template-columns: repeat(12, minmax(0, 1fr));
+	column-gap: 24px;
+	align-items: start;
+}
+.er-pc-gauche { grid-column: 1 / span 4; }
+.er-pc-tdm,
+.er-pc-droite { grid-column: 6 / span 7; }
+.er-pc-droite > .er-pc-tdm { grid-column: auto; }
+.er-pc-sur {
+	margin: 0 0 18px;
+	font-size: 0.6875rem;
+	font-weight: 600;
+	letter-spacing: 0.16em;
+	text-transform: uppercase;
+	color: var(--wp--preset--color--discret);
+}
+.er-pc .er-pc-h2 {
+	margin: 0;
+	color: var(--wp--preset--color--contrast);
+	font-family: var(--er-pc-gar);
+	font-size: clamp(2.25rem, 3.6vw, 3.25rem);
+	font-weight: 400;
+	line-height: 1.04;
+	letter-spacing: -0.02em;
+	font-feature-settings: "liga", "onum";
+	text-wrap: balance;
+}
+.er-pc-phrase {
+	margin: 18px 0 0;
+	font-family: var(--er-pc-gar);
+	font-size: 1.375rem;
+	line-height: 1.36;
+	color: var(--wp--preset--color--encre-2);
+	font-feature-settings: "liga", "onum";
+}
+.er-pc-generique { margin: 20px 0 0; padding: 0; list-style: none; font-size: 0.8125rem; line-height: 1.5; }
+.er-pc-generique li { margin: 4px 0 0; }
+.er-pc-role { color: var(--wp--preset--color--discret); }
+.er-pc-nom { font-weight: 500; }
+.er-pc-liens { margin: 24px 0 0; }
+.er-pc-liens a,
+.er-pc-livre-voir a {
+	color: var(--wp--preset--color--contrast);
+	font-size: 0.875rem;
+	font-weight: 600;
+	text-decoration: underline;
+	text-decoration-thickness: 1px;
+	text-underline-offset: 0.35em;
+}
+.er-pc-livre-voir a { font-size: 0.8125rem; }
+
+/* Le livre dont parle la série : sans prix. */
+.er-pc-livres { margin-top: 56px; padding-top: 24px; border-top: 1px solid var(--wp--preset--color--filet); }
+.er-pc-livre { display: flex; gap: 22px; align-items: center; }
+.er-pc-livre-couv { flex: none; display: block; }
+.er-pc-livre-couv img { display: block; width: auto; height: 112px; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12), 0 10px 22px rgba(0, 0, 0, 0.16); }
+.er-pc-livre-sur,
+.er-pc-livre-auteur {
+	margin: 0;
+	font-size: 0.625rem;
+	font-weight: 600;
+	letter-spacing: 0.16em;
+	text-transform: uppercase;
+	color: var(--wp--preset--color--discret);
+}
+.er-pc-livre-titre { margin: 8px 0 6px; font-family: var(--er-pc-gar); font-size: 1.625rem; font-style: italic; line-height: 1.15; font-feature-settings: "liga", "onum"; }
+.er-pc-livre-titre a { color: inherit; text-decoration: none; }
+.er-pc-livre-titre a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+.er-pc-livre-voir { margin: 16px 0 0; }
+
+/* La table des matières : le numéro en grand chiffre Garamond, le titre, le rond « Écouter ». */
+.er-pc-tdm { margin: 0; padding: 0; list-style: none; }
+.er-pc-ligne {
+	display: grid;
+	grid-template-columns: 104px minmax(0, 1fr) auto;
+	column-gap: 24px;
+	align-items: start;
+	margin: 0;
+	padding: 30px 0 34px;
+	border-top: 1px solid var(--wp--preset--color--filet);
+}
+.er-pc-ligne:first-child { padding-top: 0; border-top: 0; }
+.er-pc-js .er-pc-ligne.est-en-reserve { display: none; }
+.er-pc-num {
+	margin-top: -4px;
+	font-family: var(--er-pc-gar);
+	font-size: 4rem;
+	line-height: 1;
+	letter-spacing: -0.02em;
+	color: #8C8C87;
+	font-feature-settings: "liga", "onum";
+}
+.er-pc-ligne-sur,
+.er-pc-ligne-avec { margin: 0 0 8px; color: var(--wp--preset--color--discret); }
+.er-pc-ligne-sur { font-size: 0.625rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; }
+.er-pc-ligne-avec { font-size: 0.8125rem; font-weight: 500; line-height: 1.4; }
+.er-pc .er-pc-ligne-titre {
+	margin: 0;
+	font-family: var(--er-pc-gar);
+	font-size: clamp(1.5rem, 2.5vw, 2.25rem);
+	font-weight: 400;
+	line-height: 1.12;
+	letter-spacing: -0.012em;
+	font-feature-settings: "liga", "onum";
+	text-wrap: balance;
+}
+.er-pc-ligne-titre a { color: var(--wp--preset--color--contrast); text-decoration: none; }
+.er-pc-ligne-titre a:hover,
+.er-pc-ligne-titre a:focus-visible { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
+.er-pc-ligne-chapo { max-width: 40rem; margin: 12px 0 0; font-family: var(--er-pc-gar); font-size: 1.3125rem; line-height: 1.4; color: var(--wp--preset--color--encre-2); font-feature-settings: "liga", "onum"; }
+.er-pc-rond {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 52px;
+	height: 52px;
+	margin-top: 10px;
+	border-radius: 999px;
+	box-shadow: inset 0 0 0 1px var(--wp--preset--color--contrast);
+	color: var(--wp--preset--color--contrast);
+	transition: background-color 180ms ease, color 180ms ease;
+}
+.er-pc-rond:hover,
+.er-pc-rond:focus-visible { background: var(--wp--preset--color--contrast); color: var(--er-pc-blanc); }
+.er-pc-rond:focus-visible { outline: 2px solid var(--wp--preset--color--accent-texte); outline-offset: 3px; }
+
+/* Les conférences : la date tient lieu de numéro. */
+.er-pc-ligne-conf { grid-template-columns: 150px minmax(0, 1fr) auto; padding: 28px 0 30px; }
+.er-pc-ligne-conf:first-child { padding-top: 0; }
+.er-pc-date { display: flex; flex-direction: column; }
+.er-pc-jour { font-family: var(--er-pc-gar); font-size: 3.5rem; line-height: 0.96; letter-spacing: -0.02em; color: #8C8C87; font-feature-settings: "liga", "onum"; }
+.er-pc-mois { margin-top: 6px; font-size: 0.625rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--wp--preset--color--discret); }
+.er-pc-ligne-conf .er-pc-rond { margin-top: 8px; }
+.er-pc-tout { margin: 28px 0 0 174px; }
+.er-pc-tout-bouton {
+	padding: 0;
+	border: 0;
+	background: none;
+	font: inherit;
+	font-size: 0.875rem;
+	font-weight: 600;
+	color: var(--wp--preset--color--contrast);
+	text-decoration: underline;
+	text-decoration-thickness: 1px;
+	text-underline-offset: 0.35em;
+	cursor: pointer;
+}
+.er-pc-tout-bouton:focus-visible { outline: 2px solid var(--wp--preset--color--accent-texte); outline-offset: 4px; }
+
+@media (prefers-reduced-motion: reduce) {
+	.er-pc-choix, .er-pc-rond { transition: none; }
+}
+
+/* Un écran moyen : deux pochettes par rangée, la série en une colonne. */
+@media (max-width: 1100px) and (min-width: 782px) {
+	.er-pc-gauche { grid-column: 1 / -1; margin-bottom: 56px; }
+	.er-pc-tdm,
+	.er-pc-droite { grid-column: 1 / -1; }
+}
+
+/* Le téléphone : les pochettes défilent de côté ; la liste suit dessous. */
+@media (max-width: 781px) {
+	.er-pc-aplat { padding: 24px 0 28px; }
+	.er-pc-aplat .er-fil,
+	.er-pc-h1 { margin-left: var(--wp--style--root--padding-left); margin-right: var(--wp--style--root--padding-right); }
+	.er-pc-h1 { margin-top: 40px; font-size: 3rem; }
+	.er-pc-choix-liste {
+		display: flex;
+		gap: 12px;
+		margin-top: 28px;
+		padding: 0 var(--wp--style--root--padding-right) 4px var(--wp--style--root--padding-left);
+		overflow-x: auto;
+		scroll-snap-type: x mandatory;
+		scroll-padding-left: var(--wp--style--root--padding-left);
+		scrollbar-width: none;
+	}
+	.er-pc-choix-liste::-webkit-scrollbar { display: none; }
+	.er-pc-choix { flex: none; width: min(260px, 72vw); scroll-snap-align: start; }
+	.er-pc-choix-titre { margin-top: 14px; font-size: 1.375rem; }
+	.er-pc-choix-phrase { margin-top: 4px; font-size: 1rem; }
+	.er-pc-choix-ecouter { display: none; }
+	.er-pc-js .er-pc-choix.est-choisi .er-pc-choix-lien::after { margin-top: 14px; }
+	.er-pc-volet { padding: 32px var(--wp--style--root--padding-right) 56px var(--wp--style--root--padding-left); }
+	.er-pc-grille { display: block; }
+	.er-pc-gauche { margin-bottom: 28px; }
+	.er-pc .er-pc-h2 { font-size: 2rem; }
+	.er-pc-phrase { font-size: 1.125rem; }
+	.er-pc-livres { margin-top: 32px; }
+	.er-pc-livre-couv img { height: 84px; }
+	.er-pc-livre-titre { font-size: 1.25rem; }
+	.er-pc-ligne { grid-template-columns: 44px minmax(0, 1fr) auto; column-gap: 12px; padding: 18px 0 20px; }
+	.er-pc-num { margin-top: -2px; font-size: 2.5rem; }
+	.er-pc .er-pc-ligne-titre { font-size: 1.4375rem; }
+	.er-pc-ligne-chapo { font-size: 1.0625rem; }
+	.er-pc-rond { width: 40px; height: 40px; margin-top: 4px; }
+	.er-pc-ligne-conf { grid-template-columns: 64px minmax(0, 1fr) auto; }
+	.er-pc-jour { font-size: 2.5rem; }
+	.er-pc-mois { font-size: 0.5625rem; }
+	.er-pc-tout { margin-left: 76px; }
+}

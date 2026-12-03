@@ -19,7 +19,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * La version des textes : on l'augmente pour récrire les pages qui n'ont pas été retouchées.
  */
-const ER_PAGES_REDIGEES_VERSION = 7;
+const ER_PAGES_REDIGEES_VERSION = 8;
 
 /**
  * Les pages rédigées : leur chemin, le pattern qui les écrit, leur gabarit.
@@ -28,7 +28,7 @@ function er_pages_redigees() {
 	return array(
 		'centre-culturel'               => array( 'redige-centre-culturel', 'page-texte' ),
 		'centre-culturel/videos'        => array( 'redige-videos', 'page-texte' ),
-		'centre-culturel/podcasts'      => array( 'redige-podcasts', 'page-texte' ),
+		'centre-culturel/podcasts'      => array( 'redige-podcasts', 'page-ecoute' ),
 		'ymca-press/catalogue'          => array( 'redige-catalogue', 'page-texte' ),
 		'ymca-press/amis-ymca-press'    => array( 'redige-amis', 'page-texte' ),
 		'faq'                           => array( 'redige-faq', 'page-texte' ),
