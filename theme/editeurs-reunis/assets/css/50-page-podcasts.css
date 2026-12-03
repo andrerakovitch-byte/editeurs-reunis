@@ -114,8 +114,7 @@
 .er-pc-pt-bas { position: absolute; left: 6%; right: 6%; bottom: 6%; display: flex; flex-direction: column; font-family: Montserrat, system-ui, sans-serif; }
 .er-pc-pt-titre { font-size: 10.5cqw; font-weight: 700; line-height: 1.02; letter-spacing: -0.01em; }
 .er-pc-pt-ligne { margin-top: 2.2cqw; font-size: 3.1cqw; font-weight: 500; letter-spacing: 0.22em; text-transform: uppercase; }
-.er-pc-pt-logo { margin-top: 6cqw; font-family: var(--er-pc-gar); font-size: 6.8cqw; line-height: 1.05; letter-spacing: -0.01em; }
-.er-pc-pt-podcasts { margin-top: 0.8cqw; font-family: var(--er-pc-gar); font-size: 4.1cqw; line-height: 1.2; color: #D6D6D2; }
+.er-pc-pt-logo { margin-top: 7cqw; font-family: var(--er-pc-gar); font-size: 9.8cqw; line-height: 1; letter-spacing: -0.01em; white-space: nowrap; }
 
 /* Ce qu'on a choisi, sur le fond doux. Sans le script, tout se suit. */
 .er-pc-volet {

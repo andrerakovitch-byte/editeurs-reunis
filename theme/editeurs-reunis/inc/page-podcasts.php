@@ -324,7 +324,7 @@ function er_pc_ondes( $graine, $n = 64 ) {
 
 /**
  * Une pochette : l'image de la série, sinon une pochette typographique (le titre en capitales grasses, une ligne en
- * capitales espacées, le nom du centre en Garamond).
+ * capitales espacées, le logo seul, en grand : pas de déclinaison « Podcasts », André, 3 déc. 2026).
  *
  * @param string $titre  Le titre.
  * @param string $ligne  La ligne sous le titre.
@@ -351,8 +351,7 @@ function er_pc_pochette( $titre, $ligne, $image, $classe, $graine ) {
 	return '<span class="er-pc-pochette er-pc-pochette-texte ' . esc_attr( $classe ) . '" aria-hidden="true">' . er_pc_ondes( $graine )
 		. '<span class="er-pc-pt-bas"><span class="er-pc-pt-titre">' . esc_html( $titre ) . '</span>'
 		. ( '' !== $ligne ? '<span class="er-pc-pt-ligne">' . esc_html( $ligne ) . '</span>' : '' )
-		. '<span class="er-pc-pt-logo">' . esc_html__( 'Centre Soljenitsyne', 'editeurs-reunis' ) . '</span>'
-		. '<span class="er-pc-pt-podcasts">' . esc_html__( 'Podcasts', 'editeurs-reunis' ) . '</span></span></span>';
+		. '<span class="er-pc-pt-logo">' . esc_html_x( 'Centre Soljenitsyne', 'logo en Garamond', 'editeurs-reunis' ) . '</span></span></span>';
 }
 
 /**
