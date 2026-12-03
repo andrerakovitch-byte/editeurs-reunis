@@ -721,3 +721,64 @@
 
 	mesurer();
 } )();
+
+/*
+ * La langue de l'interface suit la visite (« Rester, texte en français », André, 3 déc. 2026). Quand la page est en
+ * russe ou en anglais, ou qu'on garde une page sans sa traduction (« ?langue=ru », er_langue_interface), chaque lien
+ * vers une page du site sans préfixe de langue (une page française) emporte « langue » : la page suivante garde
+ * l'interface, ou mène à sa traduction si elle en a une. Les liens du choix de la langue (hreflang) restent tels quels.
+ */
+( function () {
+	var meta = document.querySelector( 'meta[name="er-langue"]' );
+	if ( ! meta || ! meta.content ) {
+		return;
+	}
+	var langue = meta.content;
+	var prefixe = /^\/(ru|en)(\/|$)/;
+	function garder( a ) {
+		if ( ! a || a.hasAttribute( 'hreflang' ) || a.hasAttribute( 'download' ) ) {
+			return;
+		}
+		var u;
+		try {
+			u = new URL( a.getAttribute( 'href' ), location.href );
+		} catch ( e ) {
+			return;
+		}
+		if ( u.origin !== location.origin || prefixe.test( u.pathname ) || /^\/wp-(admin|login)/.test( u.pathname ) || u.searchParams.has( 'langue' ) ) {
+			return;
+		}
+		if ( u.hash && u.pathname === location.pathname && u.search === location.search ) {
+			return; // Une ancre de la même page.
+		}
+		u.searchParams.set( 'langue', langue );
+		a.setAttribute( 'href', u.toString() );
+	}
+	Array.prototype.forEach.call( document.querySelectorAll( 'a[href]' ), garder );
+	var proche = function ( e ) {
+		return e.target && e.target.closest ? e.target.closest( 'a[href]' ) : null;
+	};
+	document.addEventListener( 'pointerdown', function ( e ) { garder( proche( e ) ); }, true );
+	document.addEventListener( 'keydown', function ( e ) { if ( 'Enter' === e.key ) { garder( proche( e ) ); } }, true );
+	document.addEventListener( 'submit', function ( e ) {
+		var f = e.target;
+		if ( ! f || 'get' !== ( f.getAttribute( 'method' ) || 'get' ).toLowerCase() || f.querySelector( 'input[name="langue"]' ) ) {
+			return;
+		}
+		var u;
+		try {
+			u = new URL( f.getAttribute( 'action' ) || location.href, location.href );
+		} catch ( er ) {
+			return;
+		}
+		if ( u.origin !== location.origin || prefixe.test( u.pathname ) ) {
+			return;
+		}
+		var champ = document.createElement( 'input' );
+		champ.type = 'hidden';
+		champ.name = 'langue';
+		champ.value = langue;
+		f.appendChild( champ );
+	}, true );
+}() );
+

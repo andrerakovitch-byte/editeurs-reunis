@@ -293,6 +293,55 @@ function er_choix_langue() {
 }
 
 /**
+ * La mention sous l'en-tête quand on reste sur une page sans sa traduction (« Rester, texte en français », André,
+ * 3 déc. 2026 ; er_langue_interface, extension) : dans la langue choisie, elle dit en quelle langue est le texte.
+ */
+function er_mention_pas_traduite() {
+	$interface = function_exists( 'er_langue_interface' ) ? er_langue_interface() : null;
+	if ( ! $interface ) {
+		return '';
+	}
+	$page    = function_exists( 'er_langue_contenu' ) ? er_langue_contenu() : 'fr';
+	$phrases = array(
+		'ru' => array(
+			'fr' => 'Эта страница пока не переведена на русский: текст на французском.',
+			'en' => 'Эта страница пока не переведена на русский: текст на английском.',
+		),
+		'en' => array(
+			'fr' => 'This page has not been translated into English yet: the text is in French.',
+			'ru' => 'This page has not been translated into English yet: the text is in Russian.',
+		),
+		'fr' => array(
+			'ru' => 'Cette page n’est pas encore traduite en français : le texte est en russe.',
+			'en' => 'Cette page n’est pas encore traduite en français : le texte est en anglais.',
+		),
+	);
+	$phrase  = $phrases[ $interface ][ $page ] ?? '';
+	return '' !== $phrase ? '<p class="er-pas-traduite" lang="' . esc_attr( $interface ) . '">' . esc_html( $phrase ) . '</p>' : '';
+}
+
+add_filter(
+	'render_block_core/template-part',
+	function ( $html, $bloc ) {
+		return 'header' === ( $bloc['attrs']['slug'] ?? '' ) ? $html . er_mention_pas_traduite() : $html;
+	},
+	10,
+	2
+);
+
+// La langue de l'interface, pour qu'elle suive la visite (assets/js/entete.js) : rien en français.
+add_action(
+	'wp_head',
+	function () {
+		$langue = function_exists( 'er_langue' ) ? er_langue() : 'fr';
+		if ( 'fr' !== $langue ) {
+			echo '<meta name="er-langue" content="' . esc_attr( $langue ) . '">' . "\n";
+		}
+	},
+	2
+);
+
+/**
  * Le dernier jour d'une exposition, « 1er décembre » en français (comme l'accueil : expo-du-moment.php).
  *
  * @param string $fin La fin (AAAA-MM-JJ).

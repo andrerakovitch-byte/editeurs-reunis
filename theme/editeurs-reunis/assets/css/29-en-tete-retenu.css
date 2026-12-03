@@ -579,3 +579,15 @@ html.er-em-plan-ouvert .er-mn-outils { border-inline-start-color: transparent; }
 
 /* Le <picture> d'une photo du triptyque de l'accueil (inc/triptyques.php) ne change rien au cadre. */
 .er-tpq-image picture { display: contents; }
+
+/* Une page sans sa traduction, gardée dans une autre langue (« ?langue=ru ») : une ligne sous l'en-tête dit en quelle
+   langue est le texte (inc/entete.php, er_mention_pas_traduite). */
+.er-pas-traduite {
+	margin: 0;
+	padding: 12px var(--wp--style--root--padding-right) 12px var(--wp--style--root--padding-left);
+	border-bottom: 1px solid var(--wp--preset--color--filet);
+	font-size: 0.8125rem;
+	line-height: 1.5;
+	color: var(--wp--preset--color--discret);
+}
+

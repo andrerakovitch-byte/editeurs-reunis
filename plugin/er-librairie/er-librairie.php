@@ -109,9 +109,79 @@ function er_langue_apercu() {
 }
 
 /**
- * La langue de la page : fr, ru ou en.
+ * La langue de l'interface quand on reste sur une page sans sa traduction (« Rester, texte en français », André,
+ * 3 déc. 2026) : « ?langue=ru » sur une page qui n'existe pas en russe la garde, son texte en français, mais les menus,
+ * les boutons et les dates passent en russe, avec une mention sous l'en-tête (inc/entete.php du thème). Null sans
+ * demande, ou si c'est déjà la langue de la page ; une page traduite, elle, mène à sa traduction
+ * (er_langue_interface_aller). Jamais dans l'administration.
+ */
+function er_langue_interface() {
+	static $memoire = null;
+	if ( null !== $memoire ) {
+		return $memoire ? $memoire : null;
+	}
+	if ( ! er_polylang() || is_admin() || wp_doing_ajax() || ( function_exists( 'wp_is_serving_rest_request' ) && wp_is_serving_rest_request() ) ) {
+		return null;
+	}
+	$page = pll_current_language( 'slug' );
+	if ( ! $page ) {
+		return null; // Polylang n'a pas encore choisi : on redemandera.
+	}
+	$demande                     = isset( $_GET['langue'] ) ? sanitize_key( wp_unslash( $_GET['langue'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification
+	$langues                     = er_langues_du_site();
+	$memoire                     = isset( $langues[ $demande ] ) && $demande !== $page ? $demande : '';
+	$GLOBALS['er_langue_contenu'] = $page;
+	return $memoire ? $memoire : null;
+}
+
+/**
+ * La langue du texte de la page (celle de Polylang, retenue avant qu'on change l'interface).
+ */
+function er_langue_contenu() {
+	er_langue_interface();
+	if ( ! empty( $GLOBALS['er_langue_contenu'] ) ) {
+		return $GLOBALS['er_langue_contenu'];
+	}
+	return er_polylang() && pll_current_language( 'slug' ) ? pll_current_language( 'slug' ) : 'fr';
+}
+
+/**
+ * L'adresse de la page, telle qu'on l'a demandée, sans « langue ».
+ */
+function er_adresse_ici() {
+	$chemin = isset( $_SERVER['REQUEST_URI'] ) ? esc_url_raw( wp_unslash( $_SERVER['REQUEST_URI'] ) ) : '/';
+	return remove_query_arg( 'langue', set_url_scheme( 'http://' . wp_parse_url( home_url(), PHP_URL_HOST ) . $chemin ) );
+}
+
+// La langue demandée : sa traduction si la page en a une, sinon l'interface dans cette langue, la page sans index.
+add_action(
+	'template_redirect',
+	function () {
+		$langue = er_langue_interface();
+		if ( ! $langue ) {
+			return;
+		}
+		foreach ( (array) pll_the_languages( array( 'raw' => 1, 'hide_if_empty' => 0, 'hide_if_no_translation' => 0 ) ) as $l ) {
+			if ( $l['slug'] === $langue && empty( $l['no_translation'] ) && ! empty( $l['url'] ) ) {
+				wp_safe_redirect( $l['url'], 302 );
+				exit;
+			}
+		}
+		$langues = er_langues_du_site();
+		switch_to_locale( $langues[ $langue ]['locale'] );
+	},
+	1
+);
+add_filter( 'wp_robots', fn( $robots ) => er_langue_interface() ? wp_robots_no_robots( $robots ) : $robots );
+
+/**
+ * La langue de la page : fr, ru ou en ; celle de l'interface quand on reste sur une page sans sa traduction.
  */
 function er_langue() {
+	$interface = er_langue_interface();
+	if ( $interface ) {
+		return $interface;
+	}
 	if ( er_polylang() ) {
 		$langue = pll_current_language( 'slug' );
 		if ( $langue ) {
@@ -160,13 +230,19 @@ function er_liens_langues() {
 				'hide_if_no_translation' => 0,
 			)
 		);
+		// Une langue sans traduction de la page : la même page, l'interface dans cette langue (er_langue_interface) ;
+		// la langue de la page : la page telle quelle. L'actuelle est celle de l'interface.
+		$interface = er_langue_interface();
+		$ici       = er_adresse_ici();
+		$contenu   = er_langue_contenu();
 		foreach ( (array) $langues as $l ) {
+			$page    = $l['slug'] === $contenu;
 			$liens[] = array(
 				'code'     => $l['slug'],
 				'nom'      => $l['name'],
-				'url'      => $l['url'],
-				'actuelle' => ! empty( $l['current_lang'] ),
-				'traduite' => empty( $l['no_translation'] ),
+				'url'      => $page ? $ici : ( empty( $l['no_translation'] ) ? $l['url'] : add_query_arg( 'langue', $l['slug'], $ici ) ),
+				'actuelle' => $interface ? $l['slug'] === $interface : $page,
+				'traduite' => true,
 			);
 		}
 		return $liens;
