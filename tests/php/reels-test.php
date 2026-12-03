@@ -64,3 +64,15 @@ function test_reels_valeur_dans_la_langue_du_site() {
 	egal( 'Cancer Ward', er_reels_en( array( 'fr' => 'Le Pavillon des cancéreux', 'en' => 'Cancer Ward' ), 'en' ) );
 	egal( 'Le Pavillon des cancéreux', er_reels_en( array( 'fr' => 'Le Pavillon des cancéreux' ), 'ru' ) );
 }
+
+function test_reels_la_fiche_partager() {
+	$f = er_reels_feuille( 'Le registre des employés', 'Le registre des employés', 'https://exemple.test/videos/registre/', '' );
+	vrai( false !== strpos( $f, 'role="dialog"' ) && false !== strpos( $f, ' hidden>' ), 'la fiche, fermée au départ' );
+	foreach ( array( 'whatsapp', 'instagram', 'facebook', 'courriel' ) as $r ) {
+		vrai( false !== strpos( $f, 'er-reels-reseau-' . $r ), $r );
+	}
+	vrai( false === strpos( $f, 'twitter' ) && false === strpos( $f, 'x.com' ) && false === strpos( $f, 't.me' ) && false === strpos( $f, 'vk.com' ), 'ni X, ni Telegram, ni VK' );
+	vrai( false === strpos( $f, '>WhatsApp<' ) && false === strpos( $f, '>Facebook<' ), 'les logos sans leur nom' );
+	vrai( false !== strpos( $f, rawurlencode( 'https://exemple.test/videos/registre/' ) ), 'le lien, dans les adresses de partage' );
+	vrai( false !== strpos( $f, 'Copier le lien' ) && false !== strpos( $f, 'Partager en story' ), 'le lien et la story' );
+}

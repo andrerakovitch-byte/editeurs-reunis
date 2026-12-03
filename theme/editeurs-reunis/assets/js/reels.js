@@ -9,7 +9,9 @@
  * - Les pictos de la vidéo : la lecture, le son (pour tous les épisodes) ; les flèches au bord : les épisodes voisins.
  * - Le texte suit la parole : la phrase qu'on entend à l'encre, à un tiers de la hauteur ; les personnes et les livres
  *   prennent leur couleur quand on les nomme. Une phrase cliquée y ramène la vidéo.
- * - « Partager » : le partage du téléphone, sinon le lien copié.
+ * - « Partager cette vidéo » : la fiche monte du bas de la vidéo ; les logos (WhatsApp, Instagram, Facebook, le
+ *   courriel), « Copier le lien », « Partager en story » (l'image verticale, dessinée ici : partagée au téléphone,
+ *   téléchargée ailleurs).
  * - À l'arrivée, la page descend jusqu'au fil, qui prend l'écran sous la ligne accrochée et le sous-menu.
  */
 ( function () {
@@ -51,6 +53,9 @@
 	var courant = -1;
 	var avecSon = false;
 	var phrase = -1;
+	var ouverte = -1; // L'épisode dont la fiche « Partager » est ouverte.
+	var ouvreur = null; // Le bouton qui l'a ouverte (le focus y revient).
+	var tactile = window.matchMedia && window.matchMedia( '(pointer: coarse)' ).matches;
 
 	function video( i ) {
 		return diapos[ i ] ? diapos[ i ].querySelector( '.er-reels-lecteur' ) : null;
@@ -135,6 +140,7 @@
 		if ( i === courant || ! diapos[ i ] ) {
 			return;
 		}
+		fermerFeuille( false );
 		diapos.forEach( function ( d, j ) {
 			var v = video( j );
 			d.classList.toggle( 'est-en-vue', j === i );
@@ -240,6 +246,10 @@
 				majLecture( i );
 			} );
 			v.addEventListener( 'click', function () {
+				if ( ouverte === i ) {
+					fermerFeuille( false );
+					return;
+				}
 				if ( i !== courant ) {
 					aller( i, true );
 				} else if ( v.paused ) {
@@ -273,37 +283,288 @@
 				lire( v );
 			}
 		} );
-		// « Partager » : le bouton à gauche, ou le picto sous les flèches (au téléphone).
+		// « Partager cette vidéo » (à gauche), ou le picto du coin (au téléphone) : la fiche monte du bas de la vidéo.
 		d.querySelectorAll( '.er-reels-partager, .er-reels-partager-picto' ).forEach( function ( bouton ) {
 			bouton.addEventListener( 'click', function () {
-				var lien = d.getAttribute( 'data-lien' );
-				if ( navigator.share ) {
-					navigator.share( { title: d.getAttribute( 'data-titre' ), url: lien } ).catch( function () {} );
+				if ( ouverte === i ) {
+					fermerFeuille( true );
 					return;
 				}
-				if ( ! navigator.clipboard || ! navigator.clipboard.writeText ) {
-					return;
+				if ( i !== courant ) {
+					aller( i, true );
 				}
-				navigator.clipboard.writeText( lien ).then( function () {
-					var mot = bouton.querySelector( '.er-reels-partager-mot' );
-					var copie = scene.getAttribute( 'data-copie' );
-					var avant = mot ? mot.textContent : bouton.getAttribute( 'aria-label' );
-					if ( mot ) {
-						mot.textContent = copie;
-					} else {
-						bouton.setAttribute( 'aria-label', copie );
-					}
-					window.setTimeout( function () {
-						if ( mot ) {
-							mot.textContent = avant;
-						} else {
-							bouton.setAttribute( 'aria-label', avant );
-						}
-					}, 2500 );
-				}, function () {} );
+				ouvrirFeuille( i, bouton );
 			} );
 		} );
+		var feuille = d.querySelector( '.er-reels-feuille' );
+		if ( ! feuille ) {
+			return;
+		}
+		feuille.querySelector( '.er-reels-fermer' ).addEventListener( 'click', function () {
+			fermerFeuille( true );
+		} );
+		var copier = feuille.querySelector( '.er-reels-copier' );
+		copier.addEventListener( 'click', function () {
+			copierLien( d, copier );
+		} );
+		// Instagram n'a pas de partage par adresse : le partage du téléphone, sinon le lien copié et Instagram ouvert.
+		var insta = feuille.querySelector( '.er-reels-reseau-instagram' );
+		if ( insta ) {
+			insta.addEventListener( 'click', function ( e ) {
+				if ( navigator.share && tactile ) {
+					e.preventDefault();
+					navigator.share( { title: d.getAttribute( 'data-titre' ), url: d.getAttribute( 'data-lien' ) } ).catch( function () {} );
+					return;
+				}
+				copierLien( d, copier );
+			} );
+		}
+		var story = feuille.querySelector( '.er-reels-story' );
+		story.addEventListener( 'click', function () {
+			partagerStory( d, story );
+		} );
 	} );
+
+	// La fiche « Partager » : une seule ouverte à la fois ; la croix, Échap, un clic ailleurs ou un autre épisode la
+	// referment.
+	function ouvrirFeuille( i, bouton ) {
+		fermerFeuille( false );
+		var f = diapos[ i ] && diapos[ i ].querySelector( '.er-reels-feuille' );
+		if ( ! f ) {
+			return;
+		}
+		ouverte = i;
+		ouvreur = bouton;
+		f.hidden = false;
+		void f.offsetHeight; // la fiche part d'en bas : on laisse le navigateur la poser avant de la faire monter
+		f.classList.add( 'est-ouverte' );
+		diapos[ i ].querySelectorAll( '.er-reels-partager, .er-reels-partager-picto' ).forEach( function ( b ) {
+			b.setAttribute( 'aria-expanded', 'true' );
+		} );
+		var premier = f.querySelector( '.er-reels-reseau' );
+		if ( premier ) {
+			premier.focus( { preventScroll: true } );
+		}
+	}
+	function fermerFeuille( rendre ) {
+		if ( ouverte < 0 ) {
+			return;
+		}
+		var d = diapos[ ouverte ];
+		var f = d.querySelector( '.er-reels-feuille' );
+		f.classList.remove( 'est-ouverte' );
+		window.setTimeout( function () {
+			if ( ! f.classList.contains( 'est-ouverte' ) ) {
+				f.hidden = true;
+			}
+		}, calme ? 0 : 280 );
+		d.querySelectorAll( '.er-reels-partager, .er-reels-partager-picto' ).forEach( function ( b ) {
+			b.setAttribute( 'aria-expanded', 'false' );
+		} );
+		if ( rendre && ouvreur ) {
+			ouvreur.focus( { preventScroll: true } );
+		}
+		ouverte = -1;
+		ouvreur = null;
+	}
+
+	document.addEventListener( 'keydown', function ( e ) {
+		if ( 'Escape' === e.key && ouverte >= 0 ) {
+			e.preventDefault();
+			fermerFeuille( true );
+		}
+	} );
+	document.addEventListener( 'click', function ( e ) {
+		// Les clics du script (le lien qui télécharge l'image de story) ne comptent pas.
+		if ( e.isTrusted && ouverte >= 0 && ! e.target.closest( '.er-reels-feuille, .er-reels-partager, .er-reels-partager-picto' ) ) {
+			fermerFeuille( false );
+		}
+	} );
+
+	// « Copier le lien » : le lien de l'épisode ; la ligne dit « Lien copié » un moment.
+	function copierLien( d, bouton ) {
+		if ( ! navigator.clipboard || ! navigator.clipboard.writeText ) {
+			return;
+		}
+		navigator.clipboard.writeText( d.getAttribute( 'data-lien' ) ).then( function () {
+			var mot = bouton.querySelector( '.er-reels-copier-mot' );
+			if ( ! mot ) {
+				return;
+			}
+			if ( ! mot.hasAttribute( 'data-avant' ) ) {
+				mot.setAttribute( 'data-avant', mot.textContent );
+			}
+			mot.textContent = scene.getAttribute( 'data-copie' );
+			window.clearTimeout( bouton.attente );
+			bouton.attente = window.setTimeout( function () {
+				mot.textContent = mot.getAttribute( 'data-avant' );
+			}, 2500 );
+		}, function () {} );
+	}
+
+	// « Partager en story » : l'image verticale (1 080 × 1 920, planche « S1 · L'affiche ») : l'affiche de la vidéo, un
+	// fondu noir en bas, la série, le titre en Garamond (les titres d'œuvres en italique), « Centre Soljenitsyne ».
+	// Au téléphone, son partage propose Instagram, WhatsApp ou Facebook ; ailleurs, l'image se télécharge.
+	function chargerImage( src ) {
+		return new Promise( function ( ok, ko ) {
+			var img = new Image();
+			img.crossOrigin = 'anonymous';
+			img.onload = function () {
+				ok( img );
+			};
+			img.onerror = ko;
+			img.src = src;
+		} );
+	}
+	function lignesTitre( ctx, texte, corps, large ) {
+		// Les mots, faits de morceaux chacun avec son style (*…* : italique ; « d’*Août* » reste un seul mot), puis les
+		// lignes qui tiennent dans la largeur. On ne coupe qu'aux espaces ordinaires : les insécables tiennent.
+		var mots = [];
+		var mot = null;
+		texte.split( '*' ).forEach( function ( morceau, k ) {
+			morceau.split( /([ \t\n]+)/ ).forEach( function ( bout ) {
+				if ( ! bout ) {
+					return;
+				}
+				if ( /^[ \t\n]+$/.test( bout ) ) {
+					mot = null;
+					return;
+				}
+				if ( ! mot ) {
+					mot = [];
+					mots.push( mot );
+				}
+				mot.push( { t: bout, em: 1 === k % 2 } );
+			} );
+		} );
+		var police = function ( em ) {
+			return ( em ? 'italic ' : '' ) + '400 ' + corps + 'px "EB Garamond", Garamond, serif';
+		};
+		var lignes = [];
+		var ligne = [];
+		var largeur = 0;
+		ctx.font = police( false );
+		var espace = ctx.measureText( ' ' ).width;
+		mots.forEach( function ( m ) {
+			var l = 0;
+			m.forEach( function ( r ) {
+				ctx.font = police( r.em );
+				r.l = ctx.measureText( r.t ).width;
+				l += r.l;
+			} );
+			if ( ligne.length && largeur + espace + l > large ) {
+				lignes.push( ligne );
+				ligne = [];
+				largeur = 0;
+			}
+			largeur += ( ligne.length ? espace : 0 ) + l;
+			ligne.push( m );
+		} );
+		if ( ligne.length ) {
+			lignes.push( ligne );
+		}
+		return { lignes: lignes, police: police, espace: espace };
+	}
+	function dessinerStory( d ) {
+		var W = 1080;
+		var H = 1920;
+		var c = document.createElement( 'canvas' );
+		c.width = W;
+		c.height = H;
+		var ctx = c.getContext( '2d' );
+		var creme = '#FEFCF8';
+		var polices = [ '400 100px "EB Garamond"', 'italic 400 100px "EB Garamond"', '400 36px Montserrat' ];
+		var charge = document.fonts && document.fonts.load ? Promise.all( polices.map( function ( p ) {
+			return document.fonts.load( p );
+		} ) ).catch( function () {} ) : Promise.resolve();
+		var affiche = d.getAttribute( 'data-affiche' );
+		return Promise.all( [ charge, affiche ? chargerImage( affiche ) : Promise.resolve( null ) ] ).then( function ( r ) {
+			var img = r[ 1 ];
+			ctx.fillStyle = '#000';
+			ctx.fillRect( 0, 0, W, H );
+			if ( img ) {
+				var k = Math.max( W / img.naturalWidth, H / img.naturalHeight );
+				var w = img.naturalWidth * k;
+				var h = img.naturalHeight * k;
+				ctx.drawImage( img, ( W - w ) / 2, ( H - h ) / 2, w, h );
+			}
+			var fondu = ctx.createLinearGradient( 0, H * 0.42, 0, H );
+			fondu.addColorStop( 0, 'rgba(0, 0, 0, 0)' );
+			fondu.addColorStop( 1, 'rgba(0, 0, 0, 0.85)' );
+			ctx.fillStyle = fondu;
+			ctx.fillRect( 0, H * 0.42, W, H * 0.58 );
+			// De bas en haut (la planche S1 au quadruple) : le nom du centre, 72 px, le titre, 32 px, la série.
+			var gauche = 80;
+			ctx.textBaseline = 'alphabetic';
+			ctx.fillStyle = creme;
+			ctx.font = '400 56px "EB Garamond", Garamond, serif';
+			ctx.fillText( scene.getAttribute( 'data-site' ) || '', gauche, H - 104 - 15 );
+			var t = lignesTitre( ctx, d.getAttribute( 'data-titre-story' ) || d.getAttribute( 'data-titre' ) || '', 100, W - 2 * gauche );
+			var interligne = 102;
+			var bas = H - 104 - 67 - 72; // le bas du titre
+			t.lignes.forEach( function ( ligne, n ) {
+				var x = gauche;
+				var base = bas - 28 - ( t.lignes.length - 1 - n ) * interligne;
+				ligne.forEach( function ( m ) {
+					m.forEach( function ( r ) {
+						ctx.font = t.police( r.em );
+						ctx.fillText( r.t, x, base );
+						x += r.l;
+					} );
+					x += t.espace;
+				} );
+			} );
+			var serie = scene.getAttribute( 'data-serie' );
+			if ( serie ) {
+				ctx.font = '400 36px Montserrat, "Helvetica Neue", Arial, sans-serif';
+				ctx.fillStyle = 'rgba(254, 252, 248, 0.72)';
+				if ( 'letterSpacing' in ctx ) {
+					ctx.letterSpacing = '2px';
+				}
+				ctx.fillText( serie.toLocaleUpperCase( document.documentElement.lang || 'fr' ), gauche, bas - t.lignes.length * interligne - 32 - 10 );
+			}
+			return new Promise( function ( ok, ko ) {
+				c.toBlob( function ( b ) {
+					if ( b ) {
+						ok( b );
+					} else {
+						ko( new Error( 'story' ) );
+					}
+				}, 'image/jpeg', 0.92 );
+			} );
+		} );
+	}
+	function partagerStory( d, bouton ) {
+		if ( bouton.classList.contains( 'est-en-cours' ) ) {
+			return;
+		}
+		bouton.classList.add( 'est-en-cours' );
+		var nom = ( d.getAttribute( 'data-nom' ) || 'video' ) + '-story.jpg';
+		var fin = function () {
+			bouton.classList.remove( 'est-en-cours' );
+		};
+		dessinerStory( d ).then( function ( blob ) {
+			var fichier = window.File ? new File( [ blob ], nom, { type: 'image/jpeg' } ) : null;
+			if ( fichier && navigator.canShare && navigator.canShare( { files: [ fichier ] } ) ) {
+				return navigator.share( { files: [ fichier ], title: d.getAttribute( 'data-titre' ) } ).catch( function () {} );
+			}
+			var a = document.createElement( 'a' );
+			a.href = URL.createObjectURL( blob );
+			a.download = nom;
+			document.body.appendChild( a );
+			a.click();
+			a.remove();
+			window.setTimeout( function () {
+				URL.revokeObjectURL( a.href );
+			}, 4000 );
+		} ).catch( function () {
+			// L'affiche refusée au dessin (une autre origine, sans permission) : on ouvre l'affiche elle-même.
+			var affiche = d.getAttribute( 'data-affiche' );
+			if ( affiche ) {
+				window.open( affiche, '_blank', 'noopener' );
+			}
+		} ).then( fin, fin );
+	}
 
 	// Les flèches, au bord de la page : l'épisode voisin de celui en vue (le fil tourne en boucle).
 	var avant = scene.querySelector( '.er-reels-nav .er-reels-avant' );
