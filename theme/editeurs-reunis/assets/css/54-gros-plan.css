@@ -302,9 +302,27 @@ a.er-gp-voisin:last-child:hover { transform: translateY(3px); }
 /* La barre d'écoute s'efface tant que le gros plan montre l'épisode qui joue (assets/js/ecoute.js). */
 html.er-ec-cachee .er-ec { transform: translateY(calc(100% + 64px)); visibility: hidden; transition: transform 320ms ease, visibility 0s linear 320ms; }
 
-/* Sous l'aplat, le reste de la page de l'épisode. */
-.er-gp-suite { padding-top: 56px; }
-.er-gp-suite:not(:has(.er-media-colonne > *)) { display: none; }
+/* Sous l'aplat, sur le papier, le reste de la page comme celle d'une rencontre (planche E3, 53-rencontre.css) : la
+   pochette de la série accrochée dans la marge, le texte de l'épisode sur une colonne, ses étiquettes ; puis les
+   modules, le titre en Garamond dans la marge. */
+.er-gp-dessous .er-rcn-grille { margin-top: clamp(3rem, 5.6vw, 5rem) !important; }
+.er-gp-dessous .er-rcn-grille:not(:has(.er-rcn-colonne > *)) { display: none; }
+.er-gp-dessous .er-rcn-modules { margin-top: clamp(3.5rem, 6.7vw, 6rem) !important; }
+.er-gp-pochette { max-width: 320px; }
+.er-gp-pochette a { display: block; }
+.er-gp-pochette img { display: block; width: 100%; height: auto; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12), 0 10px 24px rgba(0, 0, 0, 0.12); }
+.er-gp-pochette-nom {
+	margin: 1rem 0 0;
+	font-family: var(--er-rcn-gar, var(--er-gp-gar));
+	font-size: 1.375rem;
+	line-height: 1.15;
+	letter-spacing: -0.005em;
+	text-wrap: balance;
+}
+@media (max-width: 781px) {
+	.er-gp-dessous .er-rcn-grille { margin-top: 2.25rem !important; }
+	.er-gp-pochette { max-width: 200px; }
+}
 
 @media (prefers-reduced-motion: reduce) {
 	.er-gp, .er-gp-vers, .er-gp-lien-fleche, .er-gp-voisin, .er-gp-lecture, .er-gp-bouton { transition: none; }

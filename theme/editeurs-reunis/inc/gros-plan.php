@@ -17,7 +17,9 @@
  * Le son, c'est la barre d'écoute (inc/ecoute.php, assets/js/ecoute.js) : le gros plan la pilote et la suit, et elle
  * s'efface tant qu'il montre l'épisode qui joue. Le texte : la transcription collée dans la fiche de l'épisode,
  * montrée une fois relue (er-librairie/inc/medias-texte.php). Le script : assets/js/gros-plan.js ; les styles :
- * assets/css/54-gros-plan.css. Sous l'aplat, le reste de la page de l'épisode (son texte, ses étiquettes, ses voisins).
+ * assets/css/54-gros-plan.css. Sous l'aplat, sur le papier, le reste de la page à la manière d'une rencontre (planche E3) :
+ * la pochette de la série dans la marge, le texte de l'épisode et ses étiquettes, puis les modules (les livres de la
+ * série, « À lire, à revoir »).
  *
  * @package editeurs-reunis
  */
@@ -69,20 +71,87 @@ add_filter(
 add_action(
 	'init',
 	function () {
-		register_block_type(
-			'editeurs-reunis/gros-plan',
-			array(
-				'api_version'     => 3,
-				'title'           => __( 'Le gros plan d’un épisode', 'editeurs-reunis' ),
-				'uses_context'    => array( 'postId' ),
-				'render_callback' => function ( $attributs, $contenu, $bloc ) {
-					$id = isset( $bloc->context['postId'] ) ? (int) $bloc->context['postId'] : (int) get_the_ID();
-					return er_gp_html( $id );
-				},
-			)
-		);
+		// Le gros plan ; sous lui, sur le papier, la pochette de la série dans la marge et les livres dont elle parle
+		// (la page d'une rencontre, planche E3 : la même grille, les mêmes modules).
+		foreach ( array(
+			'editeurs-reunis/gros-plan'          => array( __( 'Le gros plan d’un épisode', 'editeurs-reunis' ), 'er_gp_html' ),
+			'editeurs-reunis/gros-plan-pochette' => array( __( 'La pochette de la série d’un épisode', 'editeurs-reunis' ), 'er_gp_pochette' ),
+			'editeurs-reunis/gros-plan-livres'   => array( __( 'Les livres de la série d’un épisode', 'editeurs-reunis' ), 'er_gp_livres' ),
+		) as $nom => list( $titre, $rendu ) ) {
+			register_block_type(
+				$nom,
+				array(
+					'api_version'     => 3,
+					'title'           => $titre,
+					'uses_context'    => array( 'postId' ),
+					'render_callback' => function ( $attributs, $contenu, $bloc ) use ( $rendu ) {
+						$id = isset( $bloc->context['postId'] ) ? (int) $bloc->context['postId'] : (int) get_the_ID();
+						return call_user_func( $rendu, $id );
+					},
+				)
+			);
+		}
 	}
 );
+
+/**
+ * Sous le gros plan, dans la marge : la pochette de la série, qui mène à son volet de la page des podcasts (comme
+ * l'affiche d'une rencontre).
+ *
+ * @param int $id L'épisode.
+ */
+function er_gp_pochette( $id ) {
+	$trouve = er_gp_serie( $id );
+	if ( ! $trouve ) {
+		return '';
+	}
+	$terme = $trouve[0]['terme'];
+	$image = (int) get_term_meta( $terme->term_id, 'er_pochette', true );
+	$img   = $image ? wp_get_attachment_image(
+		$image,
+		'medium_large',
+		false,
+		array(
+			'alt'     => '',
+			'loading' => 'lazy',
+		)
+	) : '';
+	if ( ! $img ) {
+		return '';
+	}
+	$nom = html_entity_decode( $terme->name, ENT_QUOTES, 'UTF-8' );
+	return '<figure class="er-rcn-affiche er-gp-pochette"><a href="' . esc_url( er_lien( 'centre-culturel/podcasts/' ) . '#serie-' . rawurlencode( $terme->slug ) ) . '" aria-label="' . esc_attr( $nom ) . '">' . $img . '</a>'
+		. '<figcaption class="er-gp-pochette-nom">' . esc_html( $nom ) . '</figcaption></figure>';
+}
+
+/**
+ * Sous le gros plan : les livres dont parle la série (ceux de sa fiche), en module « À la librairie », comme sur la page
+ * d'une rencontre. Sans prix ni panier, hors de la librairie.
+ *
+ * @param int $id L'épisode.
+ */
+function er_gp_livres( $id ) {
+	$trouve = er_gp_serie( $id );
+	if ( ! $trouve || ! function_exists( 'er_pc_livres' ) ) {
+		return '';
+	}
+	$html = '';
+	foreach ( er_pc_livres( $trouve[0]['terme'] ) as $pid ) {
+		$auteurs = wp_get_post_terms( $pid, 'auteur', array( 'fields' => 'names' ) );
+		$html   .= '<li class="er-evt-livre"><a href="' . esc_url( get_permalink( $pid ) ) . '">'
+			. '<span class="er-evt-livre-couverture">' . get_the_post_thumbnail(
+				$pid,
+				'woocommerce_thumbnail',
+				array(
+					'alt'     => '',
+					'loading' => 'lazy',
+				)
+			) . '</span>'
+			. '<span class="er-evt-livre-auteur">' . esc_html( implode( ', ', is_wp_error( $auteurs ) ? array() : $auteurs ) ) . '</span>'
+			. '<span class="er-evt-livre-titre">' . esc_html( html_entity_decode( get_the_title( $pid ), ENT_QUOTES, 'UTF-8' ) ) . '</span></a></li>';
+	}
+	return $html ? '<section class="er-evt-livres"><h2 class="er-evt-section">' . esc_html__( 'À la librairie', 'editeurs-reunis' ) . '</h2><ul>' . $html . '</ul></section>' : '';
+}
 
 /**
  * Un temps, en minutes et secondes (« 4:12 », « 1:02:05 »).
