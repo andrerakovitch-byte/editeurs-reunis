@@ -374,7 +374,16 @@ function er_media_bloc_lecteur( $id ) {
 			. '</figure></div>';
 	}
 	foreach ( $liens as $i => list( $titre, $url ) ) {
-		$html .= '<figure class="er-evt-media' . ( 0 === $i ? ' er-media-principal' : '' ) . '">' . er_evt_lecteur( $url ) . ( $titre ? '<figcaption>' . esc_html( $titre ) . '</figcaption>' : '' ) . '</figure>';
+		/**
+		 * Un autre lecteur pour ce lien (le thème : un bouton qui lance l'épisode dans sa barre d'écoute) ; '' garde
+		 * celui de WordPress.
+		 *
+		 * @param string $lecteur Le lecteur (HTML), '' d'abord.
+		 * @param string $url     Le lien.
+		 * @param int    $id      Le contenu.
+		 */
+		$lecteur = (string) apply_filters( 'er_media_lecteur', '', $url, $id );
+		$html   .= '<figure class="er-evt-media' . ( 0 === $i ? ' er-media-principal' : '' ) . '">' . ( '' !== $lecteur ? $lecteur : er_evt_lecteur( $url ) ) . ( $titre ? '<figcaption>' . esc_html( $titre ) . '</figcaption>' : '' ) . '</figure>';
 	}
 	return '<div class="er-media-tete">' . $html . '</div>';
 }

@@ -25,6 +25,7 @@ require get_template_directory() . '/inc/journal-defile.php';
 require get_template_directory() . '/inc/videos-defile.php';
 require get_template_directory() . '/inc/page-videos.php';
 require get_template_directory() . '/inc/page-podcasts.php';
+require get_template_directory() . '/inc/ecoute.php';
 require get_template_directory() . '/inc/reels.php';
 require get_template_directory() . '/inc/image-partage.php';
 require get_template_directory() . '/inc/trois-maisons.php';

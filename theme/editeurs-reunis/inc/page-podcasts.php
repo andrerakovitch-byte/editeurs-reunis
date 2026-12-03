@@ -357,11 +357,12 @@ function er_pc_pochette( $titre, $ligne, $image, $classe, $graine ) {
 /**
  * Le rond « Écouter ».
  *
- * @param string $lien  Où il mène.
- * @param string $titre Ce qu'on écoute (pour les lecteurs d'écran).
+ * @param string $lien   Où il mène.
+ * @param string $titre  Ce qu'on écoute (pour les lecteurs d'écran).
+ * @param string $ecoute « série|épisode » quand l'épisode se joue sur place (inc/ecoute.php) ; '' sinon.
  */
-function er_pc_rond( $lien, $titre ) {
-	return '<a class="er-pc-rond" href="' . esc_url( $lien ) . '" aria-label="' . esc_attr( sprintf( /* translators: %s: un titre. */ __( 'Écouter : %s', 'editeurs-reunis' ), $titre ) ) . '">'
+function er_pc_rond( $lien, $titre, $ecoute = '' ) {
+	return '<a class="er-pc-rond" href="' . esc_url( $lien ) . '"' . ( '' !== $ecoute ? ' data-ec="' . esc_attr( $ecoute ) . '"' : '' ) . ' aria-label="' . esc_attr( sprintf( /* translators: %s: un titre. */ __( 'Écouter : %s', 'editeurs-reunis' ), $titre ) ) . '">'
 		. '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></a>';
 }
 
@@ -437,7 +438,7 @@ function er_pc_volet_serie( $s, $ancre ) {
 		. '<h2 class="er-pc-h2">' . er_titre_oeuvres( esc_html( $terme->name ) ) . '</h2>'
 		. ( '' !== $desc['phrase'] ? '<p class="er-pc-phrase">' . esc_html( $desc['phrase'] ) . '</p>' : '' )
 		. ( '' !== $gen ? '<ul class="er-pc-generique">' . $gen . '</ul>' : '' )
-		. ( $eps ? '<p class="er-pc-liens"><a href="' . esc_url( get_permalink( $eps[0] ) ) . '">' . esc_html__( 'Écouter depuis le début', 'editeurs-reunis' ) . '</a></p>' : '' )
+		. ( $eps ? '<p class="er-pc-liens"><a href="' . esc_url( get_permalink( $eps[0] ) ) . '"' . ( function_exists( 'er_ec_source' ) && er_ec_source( $eps[0]->ID ) ? ' data-ec="' . esc_attr( $terme->slug . '|' . $eps[0]->ID ) . '"' : '' ) . '>' . esc_html__( 'Écouter depuis le début', 'editeurs-reunis' ) . '</a></p>' : '' )
 		. '</div>';
 
 	$lignes = '';
@@ -456,7 +457,8 @@ function er_pc_volet_serie( $s, $ancre ) {
 		$chapo   = has_excerpt( $p ) ? er_pv_fines( wp_kses( $p->post_excerpt, array( 'em' => array() ) ) ) : '';
 		$html_t  = er_pv_fines( er_titre_oeuvres( esc_html( $titre ) ) );
 		$lien    = get_permalink( $p );
-		$lignes .= '<li class="er-pc-ligne">'
+		$ecoute  = function_exists( 'er_ec_source' ) && er_ec_source( $p->ID ) ? $terme->slug . '|' . $p->ID : '';
+		$lignes .= '<li class="er-pc-ligne" data-ec-ligne="' . (int) $p->ID . '">'
 			. '<span class="er-pc-num" aria-hidden="true">' . (int) $n . '</span>'
 			. '<div class="er-pc-ligne-texte">'
 			. ( $sur ? '<p class="er-pc-ligne-sur">' . esc_html( implode( ' · ', $sur ) ) . '</p>' : '' )
@@ -464,7 +466,7 @@ function er_pc_volet_serie( $s, $ancre ) {
 			. '<h3 class="er-pc-ligne-titre"><a href="' . esc_url( $lien ) . '"><span class="screen-reader-text">' . esc_html( sprintf( __( 'Épisode %d : ', 'editeurs-reunis' ), $n ) ) . '</span>' . $html_t . '</a></h3>'
 			. ( '' !== $chapo ? '<p class="er-pc-ligne-chapo">' . $chapo . '</p>' : '' )
 			. '</div>'
-			. er_pc_rond( $lien, wp_strip_all_tags( $titre ) )
+			. er_pc_rond( $lien, wp_strip_all_tags( $titre ), $ecoute )
 			. '</li>';
 	}
 	return '<section class="er-pc-volet" id="' . esc_attr( $ancre ) . '" aria-labelledby="er-pc-choix-' . esc_attr( $ancre ) . '"><div class="er-pc-grille">'
@@ -565,6 +567,8 @@ function er_page_podcasts() {
 		. '<ul class="er-pc-choix-liste" aria-label="' . esc_attr__( 'Que voulez-vous écouter ?', 'editeurs-reunis' ) . '">' . $choix . '</ul>'
 		. '</section>'
 		. $volets
+		// Les épisodes, pour la barre d'écoute (inc/ecoute.php, assets/js/ecoute.js).
+		. ( function_exists( 'er_ec_donnees' ) && $series ? '<script type="application/json" id="er-ec-donnees">' . wp_json_encode( er_ec_donnees( $series ), JSON_HEX_TAG | JSON_HEX_AMP | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES ) . '</script>' : '' )
 		. '</div>';
 }
 add_shortcode( 'er_page_podcasts', 'er_page_podcasts' );

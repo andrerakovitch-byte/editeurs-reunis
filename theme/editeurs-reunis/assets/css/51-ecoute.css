@@ -1,0 +1,213 @@
+/* --------------------------------------------------------------------------
+   La barre d'écoute (3 déc. 2026, planche « PB5 · La pochette qui déborde, repliable en pastille » ; inc/ecoute.php,
+   assets/js/ecoute.js). À l'ordinateur : la barre noire en bas de l'écran, la pochette qui en dépasse, le titre en
+   Garamond, l'épisode précédent, la lecture, l'épisode suivant, les ondes et le temps, +30 s, le chevron qui la replie
+   en pastille dans le coin, la croix. Repliée : la pastille, la pochette en rond, le titre et les ondes, les trois
+   boutons ; au survol, −15 s, +30 s, la croix. Au téléphone : la pastille seule.
+   -------------------------------------------------------------------------- */
+
+.er-ec {
+	--er-ec-blanc: var(--wp--preset--color--base);
+	--er-ec-noir: var(--wp--preset--color--contrast);
+	--er-ec-p: 0%;
+	position: fixed;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	z-index: 1000;
+	box-sizing: border-box;
+	display: flex;
+	align-items: center;
+	gap: 22px;
+	height: 76px;
+	padding: 0 var(--wp--style--root--padding-right, 24px) 0 calc(var(--wp--style--root--padding-left, 24px) + 136px);
+	background: var(--er-ec-noir);
+	color: var(--er-ec-blanc);
+	font-family: Montserrat, system-ui, sans-serif;
+	-webkit-font-smoothing: antialiased;
+}
+.er-ec[hidden] { display: none; }
+.er-ec * { box-sizing: border-box; }
+
+/* La pochette qui dépasse de la barre, ombrée comme les couvertures. */
+.er-ec-pochette {
+	position: absolute;
+	left: var(--wp--style--root--padding-left, 24px);
+	bottom: 14px;
+	display: block;
+	width: 112px;
+	height: 112px;
+	overflow: hidden;
+	background: #26231F;
+	box-shadow: 0 14px 34px rgba(0, 0, 0, 0.35);
+}
+.er-ec-pochette img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.er-ec-pochette-vide { display: flex; align-items: center; width: 100%; height: 100%; padding: 0 16%; }
+.er-ec-pochette-vide svg { display: block; width: 100%; height: 36%; fill: rgba(255, 255, 255, 0.6); }
+
+.er-ec-texte { flex: 0 1 420px; min-width: 0; }
+.er-ec-sur,
+.er-ec-titre { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.er-ec-sur { margin: 0; font-size: 0.6875rem; line-height: 1.35; color: rgba(254, 252, 248, 0.6); }
+.er-ec-titre {
+	display: block;
+	margin-top: 3px;
+	color: var(--er-ec-blanc);
+	font-family: "EB Garamond", Garamond, "Times New Roman", serif;
+	font-size: 1.5rem;
+	line-height: 1.12;
+	letter-spacing: -0.01em;
+	font-feature-settings: "liga", "onum";
+	text-decoration: none;
+}
+.er-ec-titre:hover,
+.er-ec-titre:focus-visible { color: var(--er-ec-blanc); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
+
+.er-ec-boutons { flex: none; display: flex; align-items: center; gap: 10px; }
+.er-ec-bouton {
+	flex: none;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 40px;
+	height: 40px;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	border-radius: 999px;
+	background: none;
+	color: rgba(254, 252, 248, 0.86);
+	cursor: pointer;
+	transition: color 160ms ease, opacity 160ms ease;
+}
+.er-ec-bouton:hover { color: var(--er-ec-blanc); }
+.er-ec-bouton:focus-visible,
+.er-ec-ondes:focus-visible,
+.er-ec-titre:focus-visible { outline: 2px solid var(--er-ec-blanc); outline-offset: 2px; }
+.er-ec-bouton:disabled { opacity: 0.3; cursor: default; }
+.er-ec-bouton svg { display: block; }
+.er-ec .er-ec-lecture { width: 48px; height: 48px; background: var(--er-ec-blanc); color: var(--er-ec-noir); }
+.er-ec .er-ec-lecture:hover { color: var(--er-ec-noir); }
+/* Le navigateur a refusé de relancer le son seul : la lecture attend un toucher. */
+.er-ec.est-a-relancer .er-ec-lecture { animation: er-ec-appel 1.6s ease-in-out infinite; }
+@keyframes er-ec-appel {
+	0%, 100% { box-shadow: 0 0 0 0 rgba(254, 252, 248, 0.5); }
+	50% { box-shadow: 0 0 0 8px rgba(254, 252, 248, 0); }
+}
+
+/* Les ondes : le fond en gris, la part écoutée en blanc (une découpe sur la même onde). */
+.er-ec-frise { flex: 1 1 auto; min-width: 120px; padding-top: 16px; }
+.er-ec-ondes { position: relative; display: block; height: 20px; cursor: pointer; }
+.er-ec-ondes-fond,
+.er-ec-ondes-lu { position: absolute; inset: 0; display: block; }
+.er-ec-ondes-lu { clip-path: inset(0 calc(100% - var(--er-ec-p)) 0 0); }
+.er-ec-ondes svg { display: block; width: 100%; height: 100%; }
+.er-ec-ondes-fond svg { fill: rgba(254, 252, 248, 0.26); }
+.er-ec-ondes-lu svg { fill: var(--er-ec-blanc); }
+.er-ec-temps { display: flex; justify-content: space-between; margin-top: 6px; font-size: 0.6875rem; line-height: 1.4; color: rgba(254, 252, 248, 0.62); font-variant-numeric: tabular-nums; }
+.er-ec-recul { display: none; }
+
+/* La place de la barre, sous le contenu. */
+html.er-ec-ouverte body { padding-bottom: 76px; }
+html.er-ec-chargement body { cursor: progress; }
+html.er-ec-chargement main { opacity: 0.6; transition: opacity 200ms ease; }
+
+/* Repliée (à l'ordinateur) et au téléphone : la pastille. */
+@media (min-width: 782px) {
+	html.er-ec-ouverte.er-ec-repliee body { padding-bottom: 0; }
+	.er-ec.est-repliee {
+		left: auto;
+		right: 32px;
+		bottom: 32px;
+		display: grid;
+		grid-template-columns: 52px 210px auto auto auto auto auto;
+		grid-template-rows: auto auto;
+		column-gap: 12px;
+		row-gap: 0;
+		height: auto;
+		padding: 8px 12px 8px 8px;
+		border-radius: 999px;
+		box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+	}
+	.er-ec.est-repliee .er-ec-pochette { position: static; grid-row: 1 / span 2; width: 52px; height: 52px; border-radius: 999px; box-shadow: none; }
+	.er-ec.est-repliee .er-ec-texte { grid-column: 2; grid-row: 1; align-self: end; }
+	.er-ec.est-repliee .er-ec-sur { display: none; }
+	.er-ec.est-repliee .er-ec-titre { margin: 0; font-size: 1.0625rem; line-height: 1.2; }
+	.er-ec.est-repliee .er-ec-frise { grid-column: 2; grid-row: 2; min-width: 0; padding-top: 5px; align-self: start; }
+	.er-ec.est-repliee .er-ec-ondes { height: 14px; }
+	.er-ec.est-repliee .er-ec-temps { display: none; }
+	.er-ec.est-repliee .er-ec-boutons { grid-column: 3; grid-row: 1 / span 2; gap: 4px; }
+	.er-ec.est-repliee .er-ec-lecture { width: 40px; height: 40px; }
+	.er-ec.est-repliee .er-ec-recul { display: inline-flex; grid-column: 4; grid-row: 1 / span 2; }
+	.er-ec.est-repliee .er-ec-avance { grid-column: 5; grid-row: 1 / span 2; }
+	.er-ec.est-repliee .er-ec-fermer { grid-column: 6; grid-row: 1 / span 2; }
+	.er-ec.est-repliee .er-ec-replier { grid-column: 7; grid-row: 1 / span 2; }
+	/* Au survol (ou au clavier), elle montre aussi −15 s, +30 s et la croix. */
+	.er-ec.est-repliee:not(:hover):not(:has(:focus-visible)) .er-ec-recul,
+	.er-ec.est-repliee:not(:hover):not(:has(:focus-visible)) .er-ec-avance,
+	.er-ec.est-repliee:not(:hover):not(:has(:focus-visible)) .er-ec-fermer { display: none; }
+}
+
+@media (max-width: 781px) {
+	html.er-ec-ouverte body { padding-bottom: 84px; }
+	.er-ec,
+	.er-ec.est-repliee {
+		left: 12px;
+		right: 12px;
+		bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+		display: grid;
+		grid-template-columns: 44px minmax(0, 1fr) auto auto;
+		grid-template-rows: auto auto;
+		column-gap: 10px;
+		height: auto;
+		padding: 7px 8px 7px 7px;
+		border-radius: 999px;
+		box-shadow: 0 10px 26px rgba(0, 0, 0, 0.25);
+	}
+	.er-ec .er-ec-pochette { position: static; grid-row: 1 / span 2; width: 44px; height: 44px; border-radius: 999px; box-shadow: none; }
+	.er-ec .er-ec-texte { grid-column: 2; grid-row: 1; align-self: end; }
+	.er-ec .er-ec-sur { display: none; }
+	.er-ec .er-ec-titre { margin: 0; font-size: 1rem; line-height: 1.2; }
+	.er-ec .er-ec-frise { grid-column: 2; grid-row: 2; min-width: 0; padding-top: 4px; align-self: start; }
+	.er-ec .er-ec-ondes { height: 12px; }
+	.er-ec .er-ec-temps,
+	.er-ec .er-ec-recul,
+	.er-ec .er-ec-avance,
+	.er-ec .er-ec-replier { display: none; }
+	.er-ec .er-ec-boutons { grid-column: 3; grid-row: 1 / span 2; gap: 0; }
+	.er-ec .er-ec-bouton { width: 36px; height: 36px; }
+	.er-ec .er-ec-lecture { width: 38px; height: 38px; }
+	.er-ec .er-ec-fermer { grid-column: 4; grid-row: 1 / span 2; width: 32px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.er-ec.est-a-relancer .er-ec-lecture { animation: none; box-shadow: 0 0 0 2px rgba(254, 252, 248, 0.5); }
+	.er-ec-bouton, html.er-ec-chargement main { transition: none; }
+}
+@media print {
+	.er-ec { display: none !important; }
+}
+
+/* La page des podcasts : l'épisode qui joue, « Reprendre à … ». */
+.er-pc-ligne.est-en-cours .er-pc-num { color: var(--wp--preset--color--contrast); }
+.er-pc-rond.est-en-lecture { background: var(--wp--preset--color--contrast); color: var(--wp--preset--color--base); }
+.er-pc-reprise {
+	margin: 14px 0 0;
+	font-size: 0.75rem;
+	font-weight: 600;
+	letter-spacing: 0.02em;
+	color: var(--wp--preset--color--contrast);
+}
+
+/* La page d'un épisode : le rond qui lance l'épisode dans la barre, à la place du lecteur de WordPress. */
+.er-ec-ecouter { display: flex; align-items: center; gap: 16px; }
+.er-ec-ecouter .er-pc-rond { flex: none; margin-top: 0; }
+.er-ec-ecouter .er-pc-ligne-texte { min-width: 0; }
+.er-ec-ecouter-mot {
+	margin: 0;
+	font-size: 0.8125rem;
+	font-weight: 600;
+	letter-spacing: 0.02em;
+	color: var(--wp--preset--color--contrast);
+}
+.er-ec-ecouter .er-pc-reprise { margin-top: 4px; font-weight: 500; color: var(--wp--preset--color--discret); }
