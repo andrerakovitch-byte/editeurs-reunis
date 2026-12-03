@@ -33,8 +33,8 @@ def rencontres():
     """Toutes les rencontres, cent par page, avec leur image (_embed)."""
     toutes, page = [], 1
     while True:
-        url = (f'{BETA}/wp-json/wp/v2/er_evenement?per_page=100&page={page}&_embed=wp:featuredmedia'
-               '&_fields=id,slug,link,title,meta,featured_media,_links,_embedded')
+        url = (f'{BETA}/wp-json/wp/v2/er_evenement?per_page=100&page={page}&_embed=wp:featuredmedia,wp:term'
+               '&_fields=id,slug,link,title,excerpt,content,meta,featured_media,_links,_embedded')
         try:
             lot = json.loads(lire(url))
         except urllib.error.HTTPError as erreur:
@@ -70,6 +70,15 @@ def images_videos(slug, liens):
     return images
 
 
+def termes(e):
+    """Les classements d'une rencontre (intervenants, cycle, sujets…), par taxinomie : {'er_intervenant': ['…']}."""
+    par_taxinomie = {}
+    for groupe in (e.get('_embedded') or {}).get('wp:term') or []:
+        for terme in groupe:
+            par_taxinomie.setdefault(terme.get('taxonomy'), []).append(terme.get('name'))
+    return par_taxinomie
+
+
 def main(depuis):
     os.makedirs(os.path.join(SORTIE, 'affiches'), exist_ok=True)
     os.makedirs(os.path.join(SORTIE, 'videos'), exist_ok=True)
@@ -95,7 +104,12 @@ def main(depuis):
                 image = {'erreur': str(erreur)}
         resultat.append({'id': e['id'], 'slug': e['slug'], 'titre': (e.get('title') or {}).get('rendered', ''),
                          'lien': e.get('link'), 'debut': debut, 'image': image,
-                         'videos': images_videos(e['slug'], meta.get('er_videos'))})
+                         'videos': images_videos(e['slug'], meta.get('er_videos')),
+                         # Le texte de la fiche, ses métadonnées et ses classements (intervenants, cycle, sujets) : les
+                         # canevas montrent les vrais textes, pas des résumés.
+                         'chapo': (e.get('excerpt') or {}).get('rendered', ''), 'texte': (e.get('content') or {}).get('rendered', ''),
+                         'meta': {k: v for k, v in meta.items() if k.startswith('er_')},
+                         'termes': termes(e)})
     resultat.sort(key=lambda x: x['debut'] or '', reverse=True)
     json.dump(resultat, open(os.path.join(SORTIE, 'affiches.json'), 'w'), ensure_ascii=False, indent=1)
     print(len(resultat), 'rencontres depuis', depuis, ';', sum(1 for x in resultat if x['image'] and 'fichier' in x['image']), 'affiches', ';', sum(len(x['videos']) for x in resultat), 'images de vidéos')
