@@ -403,7 +403,8 @@
 	}
 
 	// « Partager en story » : l'image verticale (1 080 × 1 920, planche « S1 · L'affiche ») : l'affiche de la vidéo, un
-	// fondu noir en bas, la série, le titre en Garamond (les titres d'œuvres en italique), « Centre Soljenitsyne ».
+	// fondu noir en bas, la série, le titre en Garamond (les titres d'œuvres en italique), « Centre Soljenitsyne » en
+	// grand.
 	// Au téléphone, son partage propose Instagram, WhatsApp ou Facebook ; ailleurs, l'image se télécharge.
 	function chargerImage( src ) {
 		return new Promise( function ( ok, ko ) {
@@ -493,15 +494,22 @@
 			fondu.addColorStop( 1, 'rgba(0, 0, 0, 0.85)' );
 			ctx.fillStyle = fondu;
 			ctx.fillRect( 0, H * 0.42, W, H * 0.58 );
-			// De bas en haut (la planche S1 au quadruple) : le nom du centre, 72 px, le titre, 32 px, la série.
+			// De bas en haut (la planche S1 au quadruple) : le logo, « Centre Soljenitsyne », à 98 px (la taille qu'André
+			// lui a donnée, la même que dans l'image de partage, inc/image-partage.php), 72 px, le titre, 32 px, la série.
 			var gauche = 80;
 			ctx.textBaseline = 'alphabetic';
 			ctx.fillStyle = creme;
-			ctx.font = '400 56px "EB Garamond", Garamond, serif';
-			ctx.fillText( scene.getAttribute( 'data-site' ) || '', gauche, H - 104 - 15 );
+			ctx.font = '400 98px "EB Garamond", Garamond, serif';
+			if ( 'letterSpacing' in ctx ) {
+				ctx.letterSpacing = '-1.2px';
+			}
+			ctx.fillText( scene.getAttribute( 'data-site' ) || '', gauche, H - 104 - 22 );
+			if ( 'letterSpacing' in ctx ) {
+				ctx.letterSpacing = '0px';
+			}
 			var t = lignesTitre( ctx, d.getAttribute( 'data-titre-story' ) || d.getAttribute( 'data-titre' ) || '', 100, W - 2 * gauche );
 			var interligne = 102;
-			var bas = H - 104 - 67 - 72; // le bas du titre
+			var bas = H - 104 - 114 - 72; // le bas du titre
 			t.lignes.forEach( function ( ligne, n ) {
 				var x = gauche;
 				var base = bas - 28 - ( t.lignes.length - 1 - n ) * interligne;

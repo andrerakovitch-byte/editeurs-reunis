@@ -53,6 +53,9 @@ function sanitize_file_name( $t ) {
 	return preg_replace( '/[^A-Za-z0-9._-]/', '', (string) $t );
 }
 function add_post_type_support( ...$a ) {}
+function get_template_directory() {
+	return ER_RACINE . '/theme/editeurs-reunis';
+}
 function add_shortcode( ...$a ) {}
 
 /**
@@ -444,6 +447,7 @@ foreach ( array(
 	'theme/editeurs-reunis/inc/photos-triptyque.php',
 	'theme/editeurs-reunis/inc/personne-b2.php',
 	'theme/editeurs-reunis/inc/reels.php',
+	'theme/editeurs-reunis/inc/image-partage.php',
 ) as $fichier ) {
 	require_once ER_RACINE . '/' . $fichier;
 }
