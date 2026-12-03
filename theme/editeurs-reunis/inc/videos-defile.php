@@ -5,7 +5,9 @@
  * Retenu le 2 décembre 2026 (planche « B2 · Le grand titre » du canevas « Les vidéos sur le site — propositions » :
  * « B2 code stp ajoute l'accueil stp », André). Sur le fond doux, après le blanc du journal : un grand titre en
  * Garamond, puis, sur une seule ligne, les vidéos verticales (les Reels, la série « Histoires de YMCA-Press »), chacune
- * debout en 9:16 avec sa série, son titre et son chapô ; au bout, la dernière rencontre filmée, couchée en 16:9. Ni
+ * debout en 9:16 avec sa série, son titre et son chapô ; à leur suite, les entretiens (les vidéos à surtitres :
+ * « ajoute les vidéos que tu as traitées sur la page d'accueil directement stp, à la suite des réels », André, 3 déc.
+ * 2026), couchés en 16:9 ; au bout, la dernière rencontre filmée, couchée en 16:9. Ni
  * durée ni langue : la vidéo est celle de la langue du site (er_media_video, l'extension). Au survol, elle se lance sans
  * le son ; en bas, le trait qui avance et les deux flèches, à droite (assets/js/une-videos-defile.js). Sans JavaScript,
  * la ligne défile au doigt ou au pavé, et les affiches restent immobiles.
@@ -46,6 +48,44 @@ function er_videos_defile_rencontre() {
 		}
 	}
 	return null;
+}
+
+/**
+ * Les entretiens : les vidéos couchées qui ont leur page à surtitres (inc/surtitres.php), avec leur affiche, les plus
+ * récentes d'abord.
+ *
+ * @return WP_Post[]
+ */
+function er_videos_defile_entretiens() {
+	if ( ! function_exists( 'er_surtitres_video' ) ) {
+		return array();
+	}
+	$q = new WP_Query(
+		array(
+			'post_type'           => 'er_media',
+			'post_status'         => 'publish',
+			'posts_per_page'      => 40,
+			'no_found_rows'       => true,
+			'ignore_sticky_posts' => true,
+			'meta_query'          => array( // phpcs:ignore WordPress.DB.SlowDBQuery
+				array(
+					'key'     => 'er_format',
+					'value'   => 'vertical',
+					'compare' => '!=',
+				),
+			),
+			'orderby'             => 'date',
+			'order'               => 'DESC',
+		)
+	);
+	update_post_thumbnail_cache( $q );
+	$entretiens = array();
+	foreach ( $q->posts as $p ) {
+		if ( has_post_thumbnail( $p ) && '' !== er_surtitres_video( $p->ID ) ) {
+			$entretiens[] = $p;
+		}
+	}
+	return array_slice( $entretiens, 0, 4 );
 }
 
 /**
@@ -101,6 +141,29 @@ function er_videos_defile_html() {
 			. '<span class="er-vd-cadre">' . ( $image ? $image : ( function_exists( 'er_media_vignette' ) ? er_media_vignette( $id ) : '' ) ) . $apercu . '</span>'
 			. ( '' !== $serie ? '<span class="er-vd-serie">' . esc_html( $serie ) . '</span>' : '' )
 			. '<span class="er-vd-titre">' . er_titre_oeuvres( esc_html( $titre ) ) . '</span>'
+			. ( '' !== $chapo ? '<span class="er-vd-chapo">' . $chapo . '</span>' : '' )
+			. '</a></li>';
+	}
+
+	foreach ( er_videos_defile_entretiens() as $p ) {
+		$id      = $p->ID;
+		$series  = wp_get_post_terms( $id, 'er_serie', array( 'fields' => 'names' ) );
+		$serie   = $series && ! is_wp_error( $series ) ? $series[0] : __( 'Entretiens', 'editeurs-reunis' );
+		$titre   = function_exists( 'er_pv_titre' ) ? er_pv_titre( $p ) : er_titre_oeuvres( esc_html( html_entity_decode( get_the_title( $id ), ENT_QUOTES, 'UTF-8' ) ) );
+		$chapo   = function_exists( 'er_pv_chapo' ) ? er_pv_chapo( $p ) : ( has_excerpt( $id ) ? wp_kses( $p->post_excerpt, array( 'em' => array() ) ) : '' );
+		$cartes .= '<li class="er-vd-carte est-couchee"><a href="' . esc_url( get_permalink( $id ) ) . '">'
+			. '<span class="er-vd-cadre">' . get_the_post_thumbnail(
+				$id,
+				'large',
+				array(
+					'alt'      => '',
+					'sizes'    => '(max-width: 781px) 84vw, 760px',
+					'loading'  => 'lazy',
+					'decoding' => 'async',
+				)
+			) . '</span>'
+			. '<span class="er-vd-serie">' . esc_html( $serie ) . '</span>'
+			. '<span class="er-vd-titre">' . $titre . '</span>'
 			. ( '' !== $chapo ? '<span class="er-vd-chapo">' . $chapo . '</span>' : '' )
 			. '</a></li>';
 	}

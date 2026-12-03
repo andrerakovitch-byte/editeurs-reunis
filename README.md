@@ -546,9 +546,13 @@ traduite » (le filtre `er_texte_dans_la_langue`, que lit `inc/entete.php`), et 
 partage (`inc/image-partage.php`) et le lien de la fiche de partage suivent la langue (`er_media_en_langue()`,
 `er_media_adresse()`).
 
+Les vidéos à surtitres sont les entretiens. Sur « Nos vidéos », chaque série qui en a un a sa section, juste après les
+Reels, deux vidéos par rangée avec leur chapô (`er_pv_series_entretiens()`) ; sans série, ils vont dans
+« Entretiens ». Sur l'accueil, ils suivent les Reels dans la ligne des vidéos, couchés (`er_videos_defile_entretiens()`).
+
 Toutes arrivent par un paquet `videos-…` (une publication du dépôt, `wp er videos importer`). Dans le manifeste,
 `"format": "horizontal"` marque une vidéo couchée, `"versions"` donne les versions sous-titrées et `"video"` la vidéo
-seule d'une vidéo longue.
+seule d'une vidéo longue. `wp er videos retirer <slug>` met une vidéo à la corbeille (une ancienne, remplacée).
 
 ## Le journal
 

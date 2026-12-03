@@ -125,3 +125,38 @@ function test_surtitres_le_titre_et_le_chapo_dans_les_autres_langues() {
 	egal( 'Сергей Гуриев, читатель Солженицына', $t['titre']['ru'] );
 	vrai( false !== strpos( er_surtitres_morceau( $t['chapo']['en'] ), '<em>The Gulag Archipelago</em>' ), 'le titre d’œuvre en italique' );
 }
+
+function test_les_entretiens_ont_leur_section_sur_nos_videos() {
+	$serie = (object) array(
+		'term_id'     => 41,
+		'name'        => 'Entretiens',
+		'slug'        => 'entretiens',
+		'description' => '',
+	);
+	$autre = (object) array(
+		'term_id' => 42,
+		'name'    => 'Lectures',
+		'slug'    => 'lectures',
+	);
+	er_test_article(
+		931,
+		array(
+			'post_type' => 'er_media',
+			'metas'     => array(
+				'er_ident' => 'entretien-gouriev',
+				'er_lien'  => 'https://exemple.org/gouriev.mp4',
+			),
+		)
+	);
+	er_test_article( 932, array( 'post_type' => 'er_media', 'metas' => array( 'er_lien' => 'https://www.youtube.com/watch?v=a' ) ) );
+	er_test_article( 933, array( 'post_type' => 'er_media', 'metas' => array( 'er_lien' => 'https://www.youtube.com/watch?v=b' ) ) );
+	er_test_article( 934, array( 'post_type' => 'er_media', 'metas' => array( 'er_lien' => 'https://www.youtube.com/watch?v=c' ) ) );
+	$GLOBALS['er_test_termes_de'][931]['er_serie'] = array( $serie );
+	$GLOBALS['er_test_termes_de'][932]['er_serie'] = array( $serie );
+	$GLOBALS['er_test_termes_de'][933]['er_serie'] = array( $autre );
+	$posts  = array_map( 'get_post', array( 931, 932, 933, 934 ) );
+	$series = er_pv_series_entretiens( $posts );
+	egal( array( 41 ), array_keys( $series ), 'une section : la série qui a un entretien' );
+	egal( array( 931, 932 ), array_map( fn( $p ) => $p->ID, $series[41]['posts'] ), 'avec les autres vidéos de la série' );
+	unset( $GLOBALS['er_test_termes_de'][931], $GLOBALS['er_test_termes_de'][932], $GLOBALS['er_test_termes_de'][933] );
+}

@@ -1,7 +1,8 @@
 /* --------------------------------------------------------------------------
    La page « Nos vidéos » (2 déc. 2026, planche « L1 · Le sommaire » du canevas « Les vidéos sur le site —
    propositions » ; inc/page-videos.php). Sous la tête et la bande : les séries de Reels sur le fond doux, cinq épisodes
-   debout par rangée ; les rencontres filmées et les autres vidéos couchées en 16:9, trois par rangée, à 12 px.
+   debout par rangée ; les entretiens, deux par rangée ; les rencontres filmées et les autres vidéos couchées en 16:9,
+   trois par rangée, à 12 px.
    -------------------------------------------------------------------------- */
 
 .er-page-videos {
@@ -15,8 +16,8 @@
 	padding: 96px var(--wp--style--root--padding-right) 96px var(--wp--style--root--padding-left);
 	scroll-margin-top: 60px;
 }
-.er-page-videos > .er-pv-serie,
-.er-page-videos > .er-pv-aussi { background: var(--wp--preset--color--doux); }
+/* Les sections alternent le fond doux et le blanc : les Reels, les entretiens, les rencontres, « Et aussi ». */
+.er-page-videos > .er-pv-section:nth-child(odd) { background: var(--wp--preset--color--doux); }
 .er-page-videos > .er-pv-rencontres { padding-block: 104px; }
 .er-page-videos > .er-pv-section:last-child { padding-bottom: 120px; }
 
@@ -125,6 +126,11 @@
 	color: var(--wp--preset--color--discret);
 }
 
+/* Les entretiens (3 déc. 2026) : deux par rangée, le titre plus grand, le chapô dessous. */
+.er-pv-entretiens .er-pv-grille-couchee { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 56px 24px; }
+.er-pv-entretiens .er-pv-titre { margin-top: 20px; font-size: 1.75rem; line-height: 1.1; }
+.er-pv-entretiens .er-pv-chapo { margin-top: 10px; max-width: 34em; font-size: 0.9375rem; }
+
 /* « Voir les … » : un lien souligné, pas une bulle. */
 .er-pv-tout { margin: 48px 0 0; }
 .er-pv-tout-bouton {
@@ -201,6 +207,11 @@
 	.er-pv-rencontres .er-pv-ligne { margin-top: 4px; font-size: 0.8125rem; }
 	.er-pv-js .er-pv-rencontres .er-pv-grille-couchee:not(.est-ouverte) > li:nth-child(n+4) { display: none; }
 	.er-pv-tout { margin-top: 32px; }
+
+	/* Les entretiens, l'un sous l'autre. */
+	.er-pv-entretiens .er-pv-grille-couchee { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+	.er-pv-entretiens .er-pv-titre { margin-top: 14px; font-size: 1.5rem; }
+	.er-pv-entretiens .er-pv-chapo { margin-top: 8px; font-size: 0.875rem; }
 }
 /* « Voir les … » : au téléphone dès la quatrième rencontre ; sur un écran plus grand, au-delà de six seulement. */
 @media (min-width: 782px) {

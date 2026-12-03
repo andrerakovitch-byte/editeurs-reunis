@@ -827,4 +827,33 @@ if ( defined( 'WP_CLI' ) && WP_CLI ) {
 			WP_CLI::success( 'Vidéos posées.' );
 		}
 	);
+
+	/**
+	 * Met une vidéo à la corbeille, par son slug : wp er videos retirer <slug> (une vidéo en double, ou remplacée ; elle
+	 * se rétablit depuis la corbeille de Vidéos et podcasts).
+	 *
+	 * @param array $args Le slug.
+	 */
+	WP_CLI::add_command(
+		'er videos retirer',
+		function ( $args ) {
+			$slug   = sanitize_title( isset( $args[0] ) ? (string) $args[0] : '' );
+			$videos = '' !== $slug ? get_posts(
+				array(
+					'post_type'   => 'er_media',
+					'name'        => $slug,
+					'post_status' => array( 'publish', 'draft', 'pending', 'private' ),
+					'numberposts' => 2,
+				)
+			) : array();
+			if ( 1 !== count( $videos ) ) {
+				WP_CLI::error( 'Aucune vidéo, ou plusieurs, à ce slug : ' . $slug );
+			}
+			$v = $videos[0];
+			if ( ! wp_trash_post( $v->ID ) ) {
+				WP_CLI::error( 'La vidéo ' . $v->ID . ' n’a pas pu aller à la corbeille.' );
+			}
+			WP_CLI::success( 'À la corbeille : « ' . get_the_title( $v ) . ' » (' . $v->ID . ').' );
+		}
+	);
 }
