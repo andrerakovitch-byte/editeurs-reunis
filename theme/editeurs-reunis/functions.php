@@ -27,6 +27,7 @@ require get_template_directory() . '/inc/page-videos.php';
 require get_template_directory() . '/inc/page-podcasts.php';
 require get_template_directory() . '/inc/ecoute.php';
 require get_template_directory() . '/inc/reels.php';
+require get_template_directory() . '/inc/surtitres.php';
 require get_template_directory() . '/inc/image-partage.php';
 require get_template_directory() . '/inc/trois-maisons.php';
 require get_template_directory() . '/inc/pied.php';
@@ -229,6 +230,19 @@ add_action(
 				get_theme_file_uri( 'assets/js/reels.js' ),
 				array(),
 				$version . '.' . filemtime( get_theme_file_path( 'assets/js/reels.js' ) ),
+				array(
+					'strategy'  => 'defer',
+					'in_footer' => true,
+				)
+			);
+		}
+		// La page d'une vidéo longue : ses commandes, les surtitres, le texte qui suit la parole (inc/surtitres.php).
+		if ( function_exists( 'er_surtitres_ici' ) && er_surtitres_ici() ) {
+			wp_enqueue_script(
+				'editeurs-reunis-surtitres',
+				get_theme_file_uri( 'assets/js/surtitres.js' ),
+				array(),
+				$version . '.' . filemtime( get_theme_file_path( 'assets/js/surtitres.js' ) ),
 				array(
 					'strategy'  => 'defer',
 					'in_footer' => true,

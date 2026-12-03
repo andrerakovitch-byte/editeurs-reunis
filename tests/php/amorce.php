@@ -209,6 +209,9 @@ function get_the_post_thumbnail_url( $id = 0, $taille = '' ) {
 function get_the_ID() {
 	return $GLOBALS['er_test_id'] ?? 0;
 }
+function get_posts( $a = array() ) {
+	return $GLOBALS['er_test_get_posts'] ?? array();
+}
 function is_singular( $type = '' ) {
 	$id = $GLOBALS['er_test_id'] ?? 0;
 	return $id && ( '' === $type || get_post_type( $id ) === $type );
@@ -484,6 +487,7 @@ foreach ( array(
 	'theme/editeurs-reunis/inc/photos-triptyque.php',
 	'theme/editeurs-reunis/inc/personne-b2.php',
 	'theme/editeurs-reunis/inc/reels.php',
+	'theme/editeurs-reunis/inc/surtitres.php',
 	'theme/editeurs-reunis/inc/image-partage.php',
 ) as $fichier ) {
 	require_once ER_RACINE . '/' . $fichier;

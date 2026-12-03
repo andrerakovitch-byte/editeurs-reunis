@@ -6,407 +6,473 @@
    "fr": "Bonjour, Sergueï Maratovitch.",
    "en": "Hello, Sergei Maratovich.",
    "ru": "Добрый день, Сергей Маратович.",
-   "q": true
+   "q": true,
+   "b": 3.79
   },
   {
    "a": 3.85,
    "fr": "Je voulais d’abord vous remercier de nous recevoir dans votre bureau.",
    "en": "First, I wanted to thank you for welcoming us to your office.",
    "ru": "Сначала хотела поблагодарить вас за то, что вы приняли нас в вашем офисе.",
-   "q": true
+   "q": true,
+   "b": 7.79
   },
   {
    "a": 7.85,
    "fr": "Merci beaucoup.",
    "en": "Thank you very much.",
    "ru": "Спасибо большое.",
-   "q": true
+   "q": true,
+   "b": 9.44
   },
   {
    "a": 9.5,
    "fr": "Comme vous le savez, nous fêtons les cinquante ans de la parution de *L’Archipel du Goulag*",
    "en": "As you know, we are celebrating fifty years since *The Gulag Archipelago* was published",
    "ru": "Как вы знаете, мы сейчас отмечаем пятидесятилетие выхода книги «Архипелаг ГУЛАГ»",
-   "q": true
+   "q": true,
+   "b": 15.04
   },
   {
    "a": 15.1,
    "fr": "aux éditions YMCA-Press, ici, à Paris.",
    "en": "by YMCA-Press, here in Paris.",
    "ru": "в издательстве YMCA-Press здесь, в Париже.",
-   "q": true
+   "q": true,
+   "b": 18.32
   },
   {
    "a": 18.38,
    "fr": "Pourriez-vous nous dire quand vous avez lu *L’Archipel du Goulag* pour la première fois",
    "en": "Could you tell us when you first read *The Gulag Archipelago*",
    "ru": "Не могли бы вы рассказать, когда вы впервые прочитали «Архипелаг ГУЛАГ»",
-   "q": true
+   "q": true,
+   "b": 23.28
   },
   {
    "a": 23.34,
    "fr": "et quelle impression il vous a faite ?",
    "en": "and what impression it made on you?",
    "ru": "и какое впечатление он на вас произвёл?",
-   "q": true
+   "q": true,
+   "b": 25.63
   },
   {
    "a": 26.86,
    "fr": "Merci beaucoup, Mélanie, de m’avoir invité à participer à cette conversation.",
    "en": "Thank you very much, Mélanie, for inviting me to take part in this conversation.",
-   "ru": "Спасибо большое, Мелани, за то, что вы пригласили меня участвовать в этом разговоре."
+   "ru": "Спасибо большое, Мелани, за то, что вы пригласили меня участвовать в этом разговоре.",
+   "b": 33.64
   },
   {
    "a": 33.7,
    "fr": "J’ai lu *L’Archipel du Goulag* du temps de l’Union soviétique,",
    "en": "I read *The Gulag Archipelago* back in the Soviet Union,",
-   "ru": "Я прочитал «Архипелаг ГУЛАГ» уже в Советском Союзе,"
+   "ru": "Я прочитал «Архипелаг ГУЛАГ» уже в Советском Союзе,",
+   "b": 37.2
   },
   {
    "a": 37.26,
    "fr": "pendant la perestroïka de Gorbatchev, quand il a commencé à paraître en revue.",
    "en": "during Gorbachev’s perestroika, when it began to come out in a magazine.",
-   "ru": "во время горбачёвской перестройки, когда он начал выходить в журнальном варианте."
+   "ru": "во время горбачёвской перестройки, когда он начал выходить в журнальном варианте.",
+   "b": 42.02
   },
   {
    "a": 42.65,
    "fr": "Soljenitsyne avait choisi et approuvé quelques chapitres,",
    "en": "Solzhenitsyn selected a few chapters and approved them,",
-   "ru": "Солженицын отобрал несколько глав, одобрил их,"
+   "ru": "Солженицын отобрал несколько глав, одобрил их,",
+   "b": 45.83
   },
   {
    "a": 45.89,
    "fr": "et ils ont paru dans la revue *Novy Mir*.",
    "en": "and they were published in the journal *Novy Mir*.",
-   "ru": "и они были опубликованы в журнале «Новый мир»."
+   "ru": "и они были опубликованы в журнале «Новый мир».",
+   "b": 48.51
   },
   {
    "a": 48.57,
    "fr": "J’avais déjà entendu parler de ce livre, mais je ne l’avais pas lu :",
    "en": "I had heard of the book before, but I hadn’t read it:",
-   "ru": "До этого я слышал об этой книге, но не читал:"
+   "ru": "До этого я слышал об этой книге, но не читал:",
+   "b": 52.71
   },
   {
    "a": 52.77,
    "fr": "mes parents n’étaient pas dissidents, et moi non plus.",
    "en": "my parents weren’t dissidents, and neither was I.",
-   "ru": "мои родители не были диссидентами, я не был диссидентом."
+   "ru": "мои родители не были диссидентами, я не был диссидентом.",
+   "b": 55.63
   },
   {
    "a": 55.69,
    "fr": "Mais avec la perestroïka, beaucoup de ces livres se sont mis à paraître,",
    "en": "But when perestroika began, many books like that started to come out,",
-   "ru": "Но вот когда началась перестройка, многие такие книги начали выходить,"
+   "ru": "Но вот когда началась перестройка, многие такие книги начали выходить,",
+   "b": 59.47
   },
   {
    "a": 59.53,
    "fr": "et bien sûr, *L’Archipel du Goulag* était le livre numéro un,",
    "en": "and of course *The Gulag Archipelago* was book number one,",
-   "ru": "и, естественно, «Архипелаг ГУЛАГ» был книгой номер один,"
+   "ru": "и, естественно, «Архипелаг ГУЛАГ» был книгой номер один,",
+   "b": 63.01
   },
   {
    "a": 63.07,
    "fr": "celui qui avait été interdit et que l’on publiait enfin.",
    "en": "a book that had been banned and was now being published.",
-   "ru": "которая раньше была запрещена, а теперь стала выходить."
+   "ru": "которая раньше была запрещена, а теперь стала выходить.",
+   "b": 66.13
   },
   {
    "a": 66.19,
    "fr": "Et je l’ai d’abord lu dans cette version abrégée, parue en revue.",
    "en": "And at first I read it in that abridged magazine version.",
-   "ru": "И я прочитал её вначале именно в этом журнальном, сокращённом варианте."
+   "ru": "И я прочитал её вначале именно в этом журнальном, сокращённом варианте.",
+   "b": 71.07
   },
   {
    "a": 71.13,
    "fr": "Et quelle impression ce livre vous a-t-il faite ?",
    "en": "And what impression did the book make on you?",
    "ru": "И какое впечатление книга на вас произвела?",
-   "q": true
+   "q": true,
+   "b": 74.47
   },
   {
    "a": 74.53,
    "fr": "Il m’a fait une impression très forte, et voici pourquoi.",
    "en": "It made a very strong impression, and here is why.",
-   "ru": "Она произвела очень сильное впечатление, и вот почему."
+   "ru": "Она произвела очень сильное впечатление, и вот почему.",
+   "b": 77.95
   },
   {
    "a": 78.01,
    "fr": "La perestroïka de Gorbatchev a commencé par des discours dignes du Dégel,",
    "en": "Gorbachev’s perestroika began with Thaw-style talk",
-   "ru": "Горбачёвская перестройка началась с таких оттепельных разговоров"
+   "ru": "Горбачёвская перестройка началась с таких оттепельных разговоров",
+   "b": 82.63
   },
   {
    "a": 82.69,
    "fr": "selon lesquels Staline avait dévoyé l’œuvre de Lénine :",
    "en": "about how Stalin had perverted Lenin’s cause:",
-   "ru": "о том, что Сталин извратил дело Ленина:"
+   "ru": "о том, что Сталин извратил дело Ленина:",
+   "b": 85.63
   },
   {
    "a": 85.69,
    "fr": "Staline est mauvais, mais Lénine est bon.",
    "en": "Stalin bad, Lenin good.",
-   "ru": "Сталин плохой, но Ленин хороший."
+   "ru": "Сталин плохой, но Ленин хороший.",
+   "b": 87.83
   },
   {
    "a": 87.89,
    "fr": "Or *L’Archipel du Goulag* montre d’emblée",
    "en": "But *The Gulag Archipelago* shows straight away",
-   "ru": "И «Архипелаг ГУЛАГ» сразу рассказывает о том,"
+   "ru": "И «Архипелаг ГУЛАГ» сразу рассказывает о том,",
+   "b": 90.68
   },
   {
    "a": 90.74,
    "fr": "que tout le pouvoir bolchevique, dès le début, reposait sur la terreur.",
    "en": "that the entire Bolshevik regime was founded on terror from the very start.",
-   "ru": "что вся большевистская власть с самого начала была основана на терроре."
+   "ru": "что вся большевистская власть с самого начала была основана на терроре.",
+   "b": 95.08
   },
   {
    "a": 95.14,
    "fr": "Il n’y a jamais eu de bon Lénine.",
    "en": "There was no good Lenin.",
-   "ru": "Никакого хорошего Ленина не было."
+   "ru": "Никакого хорошего Ленина не было.",
+   "b": 97.57
   },
   {
    "a": 97.63,
    "fr": "Le projet du parti bolchevique, celui du Parti communiste de l’Union soviétique,",
    "en": "The project of the Bolshevik party, of the Communist Party of the Soviet Union,",
-   "ru": "Проект большевистской партии, проект Коммунистической партии Советского Союза —"
+   "ru": "Проект большевистской партии, проект Коммунистической партии Советского Союза —",
+   "b": 102.45
   },
   {
    "a": 102.51,
    "fr": "c’est la dictature, la terreur, le meurtre.",
    "en": "is dictatorship, terror, murder.",
-   "ru": "это диктатура, террор, убийство."
+   "ru": "это диктатура, террор, убийство.",
+   "b": 105.57
   },
   {
    "a": 105.63,
    "fr": "Et c’est précisément l’impression que ce livre m’a faite.",
    "en": "And that is exactly the impression this book made on me.",
-   "ru": "И именно эта книга произвела на меня это впечатление."
+   "ru": "И именно эта книга произвела на меня это впечатление.",
+   "b": 111.8
   },
   {
    "a": 111.86,
    "fr": "Ce livre m’a fait comprendre qu’il n’y avait plus rien à discuter.",
    "en": "This book made me realize there was nothing left to discuss.",
-   "ru": "Я понял из этой книги, что разговаривать больше не о чем."
+   "ru": "Я понял из этой книги, что разговаривать больше не о чем.",
+   "b": 115.88
   },
   {
    "a": 115.94,
    "fr": "Il n’y a pas de bon Lénine, il n’y a plus de ces discours.",
    "en": "There is no good Lenin, none of that talk.",
-   "ru": "Нет никакого хорошего Ленина, нет всех этих разговоров."
+   "ru": "Нет никакого хорошего Ленина, нет всех этих разговоров.",
+   "b": 119.08
   },
   {
    "a": 119.14,
    "fr": "Il y avait une pièce, *La Dictature de la conscience*, sur la bonté de Lénine,",
    "en": "There was a play, *Dictatorship of Conscience*, about how good Lenin was",
-   "ru": "Был такой спектакль, «Диктатура совести», о том, какой Ленин хороший"
+   "ru": "Был такой спектакль, «Диктатура совести», о том, какой Ленин хороший",
+   "b": 122.72
   },
   {
    "a": 122.78,
    "fr": "qui voulait que la conscience gouverne le pays.",
    "en": "and how he wanted conscience to rule the country.",
-   "ru": "и как он хочет, чтобы совесть руководила страной."
+   "ru": "и как он хочет, чтобы совесть руководила страной.",
+   "b": 127.72
   },
   {
    "a": 127.78,
    "fr": "Or *L’Archipel du Goulag* parle justement de cela.",
    "en": "This is what *The Gulag Archipelago* is about.",
-   "ru": "Именно об этом книга «Архипелаг ГУЛАГ»."
+   "ru": "Именно об этом книга «Архипелаг ГУЛАГ».",
+   "b": 130.12
   },
   {
    "a": 130.18,
    "fr": "Il ne dit pas que Staline était mauvais.",
    "en": "It doesn’t say Stalin was bad.",
-   "ru": "Она говорит не о том, что Сталин плохой."
+   "ru": "Она говорит не о том, что Сталин плохой.",
+   "b": 132.04
   },
   {
    "a": 132.1,
    "fr": "Il dit que tout ce pouvoir, dès le début, a bâti le Goulag,",
    "en": "It says that this whole regime was building the Gulag from the very start,",
-   "ru": "Она говорит о том, что вся эта власть с самого начала строила ГУЛАГ,"
+   "ru": "Она говорит о том, что вся эта власть с самого начала строила ГУЛАГ,",
+   "b": 136.96
   },
   {
    "a": 137.02,
    "fr": "et que le Goulag n’était pas un simple sous-produit,",
    "en": "and that the Gulag was not just some by-product,",
-   "ru": "и ГУЛАГ был не просто каким-то побочным продуктом,"
+   "ru": "и ГУЛАГ был не просто каким-то побочным продуктом,",
+   "b": 140.36
   },
   {
    "a": 140.42,
    "fr": "mais l’essence même de ce pouvoir.",
    "en": "but the very essence of this regime.",
-   "ru": "а сутью этой власти."
+   "ru": "а сутью этой власти.",
+   "b": 142.99
   },
   {
    "a": 143.93,
    "fr": "Et quelle influence ce livre a-t-il eue sur votre vie ?",
    "en": "And how did the book influence your life?",
    "ru": "А как книга повлияла на вашу жизнь?",
-   "q": true
+   "q": true,
+   "b": 149.15
   },
   {
    "a": 150.5,
    "fr": "En fait, c’est un livre qui montre vraiment",
    "en": "In fact, this is a book that really shows",
-   "ru": "На самом деле это книга, которая действительно рассказывает о том,"
+   "ru": "На самом деле это книга, которая действительно рассказывает о том,",
+   "b": 155.0
   },
   {
    "a": 155.06,
    "fr": "que ce projet n’est pas seulement voué à l’échec, mais criminel.",
    "en": "that this project is not just hopeless, but criminal.",
-   "ru": "что этот проект является не просто безнадёжным, но преступным."
+   "ru": "что этот проект является не просто безнадёжным, но преступным.",
+   "b": 159.95
   },
   {
    "a": 160.01,
    "fr": "Le projet de bâtir le communisme dans un seul pays ou dans le monde entier",
    "en": "The project of building communism in one country or across the whole world",
-   "ru": "Проект построения коммунизма в отдельно взятой стране или во всём мире"
+   "ru": "Проект построения коммунизма в отдельно взятой стране или во всём мире",
+   "b": 164.95
   },
   {
    "a": 165.01,
    "fr": "est un projet criminel.",
    "en": "is a criminal one.",
-   "ru": "является преступным."
+   "ru": "является преступным.",
+   "b": 166.51
   },
   {
    "a": 166.57,
    "fr": "Et pour moi, qui avais grandi en Union soviétique",
    "en": "And for me, as someone who had grown up in the Soviet Union",
-   "ru": "И для меня, как для человека, который до этого рос в Советском Союзе"
+   "ru": "И для меня, как для человека, который до этого рос в Советском Союзе",
+   "b": 170.43
   },
   {
    "a": 170.49,
    "fr": "(j’ai été pionnier, puis membre du Komsomol),",
    "en": "(I was a Young Pioneer and a Komsomol member),",
-   "ru": "(я был пионером и комсомольцем),"
+   "ru": "(я был пионером и комсомольцем),",
+   "b": 172.79
   },
   {
    "a": 172.85,
    "fr": "ce fut un vaccin très important : il ne faut pas croire à ces choses-là",
    "en": "it was a very important vaccine: you must not believe such things",
-   "ru": "это была очень важная прививка: не нужно верить в такие вещи,"
+   "ru": "это была очень важная прививка: не нужно верить в такие вещи,",
+   "b": 177.63
   },
   {
    "a": 177.69,
    "fr": "quand on essaie de vous imposer quelque chose, une propagande.",
    "en": "when someone tries to impose something on you, some propaganda.",
-   "ru": "когда вам пытаются что-то навязать, какую-то пропаганду."
+   "ru": "когда вам пытаются что-то навязать, какую-то пропаганду.",
+   "b": 180.95
   },
   {
    "a": 181.01,
    "fr": "Je me dis toujours : j’ai déjà vécu en Union soviétique,",
    "en": "I always remind myself: I have lived in the Soviet Union,",
-   "ru": "Нужно всегда вспоминать, что я уже жил в Советском Союзе,"
+   "ru": "Нужно всегда вспоминать, что я уже жил в Советском Союзе,",
+   "b": 184.15
   },
   {
    "a": 184.21,
    "fr": "un pays fondé sur la peur et sur le mensonge.",
    "en": "a country founded on fear and lies.",
-   "ru": "в стране, которая была основана на страхе и на лжи."
+   "ru": "в стране, которая была основана на страхе и на лжи.",
+   "b": 188.36
   },
   {
    "a": 188.42,
    "fr": "Et bien sûr, pour quelqu’un qui ne savait rien de tout cela,",
    "en": "And of course, for someone who knew nothing about it before,",
-   "ru": "И, конечно же, эта книга для человека, который раньше об этом не знал, —"
+   "ru": "И, конечно же, эта книга для человека, который раньше об этом не знал, —",
+   "b": 194.26
   },
   {
    "a": 194.32,
    "fr": "ce livre est un puissant vaccin contre tous les propagandistes et tous les dictateurs.",
    "en": "this book is a powerful vaccine against all kinds of propagandists and dictators.",
-   "ru": "это очень сильная прививка от того, чтобы верить всяким пропагандистам и диктаторам."
+   "ru": "это очень сильная прививка от того, чтобы верить всяким пропагандистам и диктаторам.",
+   "b": 200.37
   },
   {
    "a": 201.28,
    "fr": "Une dernière question.",
    "en": "One last question.",
    "ru": "И последний вопрос.",
-   "q": true
+   "q": true,
+   "b": 203.28
   },
   {
    "a": 203.34,
    "fr": "Le temps de *L’Archipel* est-il révolu ?",
    "en": "Is the time of *The Archipelago* over?",
    "ru": "Время «Архипелага» закончилось?",
-   "q": true
+   "q": true,
+   "b": 205.87
   },
   {
    "a": 207.15,
    "fr": "Je pense que ce livre est,",
    "en": "I think this book is,",
-   "ru": "Я думаю, что эта книга является,"
+   "ru": "Я думаю, что эта книга является,",
+   "b": 211.87
   },
   {
    "a": 211.93,
    "fr": "comme on dit parfois en russe avec ironie, *impérissable*,",
    "en": "as Russians sometimes say ironically, *imperishable*,",
-   "ru": "как по-русски иногда иронично говорят, нетленной,"
+   "ru": "как по-русски иногда иронично говорят, нетленной,",
+   "b": 214.91
   },
   {
    "a": 214.97,
    "fr": "en ce sens que c’est un ouvrage historique qui dénonce et qui montre",
    "en": "in the sense that it is a historical work that exposes and shows",
-   "ru": "в том смысле, что это историческая работа, которая обличает и показывает,"
+   "ru": "в том смысле, что это историческая работа, которая обличает и показывает,",
+   "b": 220.76
   },
   {
    "a": 220.82,
    "fr": "que cette dictature,",
    "en": "that this dictatorship,",
-   "ru": "что вот эта диктатура,"
+   "ru": "что вот эта диктатура,",
+   "b": 224.03
   },
   {
    "a": 224.09,
    "fr": "que Vladimir Poutine tente aujourd’hui, à bien des égards, de restaurer,",
    "en": "which Vladimir Putin is now trying in many ways to restore,",
-   "ru": "которую сейчас во многом пытается восстановить Владимир Путин,"
+   "ru": "которую сейчас во многом пытается восстановить Владимир Путин,",
+   "b": 227.71
   },
   {
    "a": 227.77,
    "fr": "est criminelle, qu’elle l’a toujours été,",
    "en": "is criminal, and has always been criminal",
-   "ru": "является преступной, и всегда была преступной"
+   "ru": "является преступной, и всегда была преступной",
+   "b": 230.75
   },
   {
    "a": 230.81,
    "fr": "et dangereuse pour son propre peuple.",
    "en": "and dangerous for its own people.",
-   "ru": "и опасной для собственного народа."
+   "ru": "и опасной для собственного народа.",
+   "b": 233.07
   },
   {
    "a": 233.13,
    "fr": "En ce sens, ce livre est plus actuel que jamais.",
    "en": "In that sense, this book is more relevant than ever.",
-   "ru": "И в этом смысле эта книга актуальна как никогда."
+   "ru": "И в этом смысле эта книга актуальна как никогда.",
+   "b": 236.37
   },
   {
    "a": 236.43,
    "fr": "C’est pourquoi, bien sûr, il faut continuer à le lire,",
    "en": "That is why, of course, this book must still be read,",
-   "ru": "В этом смысле, конечно, эту книгу нужно по-прежнему читать,"
+   "ru": "В этом смысле, конечно, эту книгу нужно по-прежнему читать,",
+   "b": 240.85
   },
   {
    "a": 240.91,
    "fr": "et certains chapitres devraient être enseignés à l’école.",
    "en": "and some chapters should be taught in schools.",
-   "ru": "и отдельные главы должны преподаваться в школе."
+   "ru": "и отдельные главы должны преподаваться в школе.",
+   "b": 244.05
   },
   {
    "a": 244.11,
    "fr": "Je pense que beaucoup de ceux qui soutiennent aujourd’hui Vladimir Poutine",
    "en": "I think many of the people who support Vladimir Putin today",
-   "ru": "Я думаю, что многие из тех людей, которые сегодня поддерживают Владимира Путина,"
+   "ru": "Я думаю, что многие из тех людей, которые сегодня поддерживают Владимира Путина,",
+   "b": 249.36
   },
   {
    "a": 249.42,
    "fr": "le soutiennent précisément parce qu’à un certain âge, ils n’ont pas lu ce livre.",
    "en": "support him precisely because they did not read this book at a certain age.",
-   "ru": "поддерживают его именно потому, что в определённом возрасте они не прочитали эту книгу."
+   "ru": "поддерживают его именно потому, что в определённом возрасте они не прочитали эту книгу.",
+   "b": 255.47
   },
   {
    "a": 256.28,
    "fr": "Merci beaucoup, Mélanie.",
    "en": "Thank you very much, Mélanie.",
-   "ru": "Спасибо большое, Мелани."
+   "ru": "Спасибо большое, Мелани.",
+   "b": 259.85
   }
  ],
  "paragraphes": [
@@ -448,5 +514,97 @@
     "ru": "Александр Солженицын"
    }
   }
- ]
+ ],
+ "chapitres": [
+  {
+   "cue": 0,
+   "fr": "La première lecture",
+   "en": "The first reading",
+   "ru": "Первое чтение"
+  },
+  {
+   "cue": 18,
+   "fr": "Pas de bon Lénine",
+   "en": "There was no good Lenin",
+   "ru": "Хорошего Ленина не было"
+  },
+  {
+   "cue": 38,
+   "fr": "Un vaccin",
+   "en": "A vaccine",
+   "ru": "Прививка"
+  },
+  {
+   "cue": 51,
+   "fr": "Un livre impérissable",
+   "en": "An imperishable book",
+   "ru": "Нетленная книга"
+  }
+ ],
+ "cartons": [
+  {
+   "de": 0.67,
+   "a": 9.3,
+   "forme": "bande",
+   "grand": [
+    {
+     "t": {
+      "fr": "Sergueï Gouriev",
+      "en": "Sergei Guriev",
+      "ru": "Сергей Гуриев"
+     },
+     "c": "pervenche"
+    },
+    {
+     "t": {
+      "fr": "*L’Archipel du Goulag* a cinquante ans",
+      "en": "*The Gulag Archipelago* at fifty",
+      "ru": "«Архипелагу ГУЛАГ» — пятьдесят лет"
+     },
+     "c": "blanc"
+    }
+   ],
+   "petit": {
+    "fr": "L’économiste, directeur de la formation et de la recherche à Sciences Po, répond à nos questions.",
+    "en": "The economist, Provost of Sciences Po, answers our questions.",
+    "ru": "Экономист, проректор Sciences Po, отвечает на наши вопросы."
+   }
+  },
+  {
+   "de": 256.32,
+   "a": 9999,
+   "forme": "plein",
+   "grand": [
+    {
+     "t": {
+      "fr": "Merci à",
+      "en": "Thanks to",
+      "ru": "Спасибо"
+     },
+     "c": "blanc"
+    },
+    {
+     "t": {
+      "fr": "Sergueï Gouriev",
+      "en": "Sergei Guriev",
+      "ru": "Сергею Гуриеву"
+     },
+     "c": "pervenche"
+    }
+   ],
+   "petit": {
+    "fr": "Centre Soljenitsyne",
+    "en": "Centre Soljenitsyne",
+    "ru": "Centre Soljenitsyne"
+   }
+  }
+ ],
+ "titre": {
+  "en": "Sergei Guriev, a reader of Solzhenitsyn",
+  "ru": "Сергей Гуриев, читатель Солженицына"
+ },
+ "chapo": {
+  "en": "For the fiftieth anniversary of *The Gulag Archipelago* at YMCA-Press, the economist recalls first reading the book under perestroika. A vaccine, he says, against propagandists and dictators.",
+  "ru": "К пятидесятилетию выхода «Архипелага ГУЛАГ» в YMCA-Press экономист вспоминает, как впервые прочитал книгу во время перестройки. По его словам, это прививка от пропагандистов и диктаторов."
+ }
 }

@@ -526,11 +526,23 @@ revoir » (`er_media_rencontres()` : les rencontres dont un lien est une vidéo,
 ainsi la médiathèque n'oublie plus les vidéos que Wix ne rangeait que sur la page de l'événement.
 
 Une vidéo sous-titrée a une version par langue (les sous-titres dans l'image) : la page montre celle de la langue du
-site. Les Reels sont debout et ont leur page à eux (`inc/reels.php` du thème). Une vidéo couchée, comme l'entretien
-avec Sergueï Gouriev (3 déc. 2026), garde la page ordinaire : le lecteur sur toute la colonne, puis son texte, tiré de
-ses sous-titres (`donnees/reels/<ident>.json`), dans la langue du site, les questions en gras. Les deux arrivent par un
-paquet `videos-…` (une publication du dépôt, `wp er videos importer`) ; dans le manifeste, `"format": "horizontal"`
-marque une vidéo couchée.
+site. Les Reels sont debout et ont leur page à eux (`inc/reels.php` du thème). Une vidéo couchée qui a des versions
+sous-titrées garde la page ordinaire : le lecteur sur toute la colonne, puis son texte, tiré de ses sous-titres
+(`donnees/reels/<ident>.json`), dans la langue du site, les questions en gras.
+
+**Les vidéos longues** (planche « H2 · Les surtitres », 3 déc. 2026 ; la première : l'entretien avec Sergueï
+Gouriev) n'ont qu'une vidéo, sans sous-titres dans l'image, quelle que soit la langue (`inc/surtitres.php`,
+`assets/js/surtitres.js`, `52-surtitres.css`). Sur la bande noire, sous l'image, la phrase qu'on entend, dans la langue
+du site, comme les surtitres à l'opéra ; en plein écran, elle passe en sous-titre sur l'image (sur l'iPhone, en piste
+de texte). En dessous, la série, le titre, le chapô, le sommaire (les chapitres) et le texte, la phrase en cours
+soulignée ; un clic sur une phrase ou un chapitre y mène la vidéo. Les cartons de la vidéo (le titre, le remerciement)
+sont écrits par la page sur des aplats laissés vides. Le texte minuté donne les répliques (`a`, `b`, `fr`, `en`, `ru`,
+`q` pour une question), les paragraphes, les encarts, les `chapitres`, les `cartons`, et le `titre` et le `chapo` en
+anglais et en russe. Sans vidéo seule ou sans texte minuté, la vidéo garde la page ordinaire.
+
+Toutes arrivent par un paquet `videos-…` (une publication du dépôt, `wp er videos importer`). Dans le manifeste,
+`"format": "horizontal"` marque une vidéo couchée, `"versions"` donne les versions sous-titrées et `"video"` la vidéo
+seule d'une vidéo longue.
 
 ## Le journal
 

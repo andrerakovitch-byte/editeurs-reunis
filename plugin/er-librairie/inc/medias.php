@@ -160,10 +160,13 @@ function er_media_vertical( $id ) {
  * fr, en, ru, *en italique* entre astérisques ; « q » pour une question, dans un entretien), les débuts de paragraphe,
  * et les notes, les personnes et les livres nommés, chacune accrochée au sous-titre qui la nomme. Depuis la méta
  * er_texte_minute (le même JSON), sinon le fichier de l'extension pour l'identifiant de la vidéo
- * (donnees/reels/<ident>.json, tiré des sous-titres des Reels et des entretiens).
+ * (donnees/reels/<ident>.json, tiré des sous-titres des Reels et des entretiens). Une vidéo longue a aussi ses
+ * chapitres (la réplique qui ouvre chacun, son titre en fr, en, ru) et ses cartons (le titre au début, le
+ * remerciement à la fin : de, à, la forme, les mots dans chaque langue), que sa page écrit sur la vidéo, et le titre
+ * et le chapô dans les autres langues que le français (la vidéo n'a pas de traduction dans Polylang).
  *
  * @param int $id Le contenu.
- * @return array{cues:array,paragraphes:array,notes:array}|null
+ * @return array{cues:array,paragraphes:array,notes:array,chapitres:array,cartons:array,titre:array,chapo:array}|null
  */
 function er_media_texte_minute( $id ) {
 	$json = (string) get_post_meta( $id, 'er_texte_minute', true );
@@ -183,7 +186,30 @@ function er_media_texte_minute( $id ) {
 		'cues'        => array_values( $texte['cues'] ),
 		'paragraphes' => isset( $texte['paragraphes'] ) && is_array( $texte['paragraphes'] ) ? array_map( 'intval', $texte['paragraphes'] ) : array( 0 ),
 		'notes'       => isset( $texte['notes'] ) && is_array( $texte['notes'] ) ? $texte['notes'] : array(),
+		'chapitres'   => isset( $texte['chapitres'] ) && is_array( $texte['chapitres'] ) ? array_values( $texte['chapitres'] ) : array(),
+		'cartons'     => isset( $texte['cartons'] ) && is_array( $texte['cartons'] ) ? array_values( $texte['cartons'] ) : array(),
+		'titre'       => isset( $texte['titre'] ) && is_array( $texte['titre'] ) ? $texte['titre'] : array(),
+		'chapo'       => isset( $texte['chapo'] ) && is_array( $texte['chapo'] ) ? $texte['chapo'] : array(),
 	);
+}
+
+/**
+ * La vidéo seule d'une vidéo couchée : son lien principal, un fichier vidéo du site sans sous-titres dans l'image (il
+ * n'est pas l'une de ses versions sous-titrées). Sa page écrit alors elle-même le texte sous l'image, dans la langue du
+ * site (les surtitres, le thème : inc/surtitres.php). Rien pour un Reel ou une vidéo sans fichier.
+ *
+ * @param int $id Le contenu.
+ */
+function er_media_video_seule( $id ) {
+	if ( er_media_vertical( $id ) ) {
+		return '';
+	}
+	$liens = er_media_liens( $id );
+	$lien  = $liens ? $liens[0][1] : '';
+	if ( ! preg_match( '/\.(mp4|webm|m4v|mov)(\?|$)/i', $lien ) || in_array( $lien, er_media_versions( $id ), true ) ) {
+		return '';
+	}
+	return $lien;
 }
 
 /**
@@ -550,20 +576,23 @@ function er_media_bloc_liste( $genre ) {
  * wp er videos importer <dossier> : le dossier du paquet (son manifeste.json, les fichiers vidéo et les affiches), que
  * le déploiement apporte depuis une publication du dépôt. Une vidéo se reconnaît à son identifiant (er_ident) :
  * relancé, l'import ne crée rien en double et ne touche pas à ce qu'on a modifié. Une vidéo est verticale (un Reel),
- * sauf si le manifeste dit « format » : « horizontal » (un entretien filmé couché).
+ * sauf si le manifeste dit « format » : « horizontal » (un entretien filmé couché). Elle arrive avec ses versions
+ * sous-titrées, une par langue (« versions »), ou seule et sans sous-titres (« video ») : sa page écrit alors le
+ * texte sous l'image (les surtitres).
  */
 
 /**
  * Pose une vidéo sous-titrée (un Reel, ou une vidéo couchée), ses versions sous-titrées et son affiche.
  *
- * @param array  $v       { ident, titre, chapo, texte, serie, episode, format, affiche, versions : { fr : fichier, … } }.
+ * @param array  $v       { ident, titre, chapo, texte, serie, episode, format, affiche, video, versions : { fr : fichier, … } }.
  * @param string $dossier Le dossier des fichiers.
  * @param string $date    La date de publication (Y-m-d H:i:s), la même pour tout le paquet.
  * @return string|WP_Error Ce qui a été fait.
  */
 function er_media_poser_verticale( $v, $dossier, $date ) {
 	$ident = sanitize_key( (string) ( $v['ident'] ?? '' ) );
-	if ( '' === $ident || empty( $v['titre'] ) || empty( $v['versions'] ) || ! is_array( $v['versions'] ) ) {
+	$seule = isset( $v['video'] ) ? (string) $v['video'] : '';
+	if ( '' === $ident || empty( $v['titre'] ) || ( '' === $seule && ( empty( $v['versions'] ) || ! is_array( $v['versions'] ) ) ) ) {
 		return new WP_Error( 'er_videos', 'Entrée incomplète : ' . $ident );
 	}
 	$deja = get_posts(
@@ -633,7 +662,15 @@ function er_media_poser_verticale( $v, $dossier, $date ) {
 	};
 
 	$liens = array();
-	foreach ( $v['versions'] as $langue => $fichier ) {
+	$lien  = '';
+	if ( '' !== $seule ) {
+		$piece = $poser( $seule, $ident, $titre );
+		if ( is_wp_error( $piece ) ) {
+			return $annuler( $piece );
+		}
+		$lien = (string) wp_get_attachment_url( $piece );
+	}
+	foreach ( (array) ( $v['versions'] ?? array() ) as $langue => $fichier ) {
 		$langue = sanitize_key( $langue );
 		$piece  = $poser( $fichier, $ident . '-' . $langue, $titre . ' (' . $langue . ')' );
 		if ( is_wp_error( $piece ) ) {
@@ -657,7 +694,7 @@ function er_media_poser_verticale( $v, $dossier, $date ) {
 		$lignes[] = $langue . ' | ' . $lien;
 	}
 	update_post_meta( $id, 'er_versions', implode( "\n", $lignes ) );
-	update_post_meta( $id, 'er_lien', $liens['fr'] ?? reset( $liens ) );
+	update_post_meta( $id, 'er_lien', '' !== $lien ? $lien : ( $liens['fr'] ?? reset( $liens ) ) );
 	if ( ! empty( $v['serie'] ) ) {
 		wp_set_object_terms( $id, (string) $v['serie'], 'er_serie' );
 	}
@@ -673,7 +710,7 @@ function er_media_poser_verticale( $v, $dossier, $date ) {
 			'post_status' => 'publish',
 		)
 	);
-	return 'créée (' . $id . '), ' . count( $liens ) . ' versions';
+	return 'créée (' . $id . '), ' . ( '' !== $lien ? 'une vidéo seule' : count( $liens ) . ' versions' );
 }
 
 /**

@@ -1,0 +1,127 @@
+<?php
+/**
+ * La page d'une vidéo longue (theme/editeurs-reunis/inc/surtitres.php) et la vidéo seule d'une vidéo couchée
+ * (er-librairie/inc/medias.php) : le texte, les données des surtitres, les chapitres, les cartons.
+ *
+ * @package editeurs-reunis
+ */
+
+function test_surtitres_la_video_seule_d_une_video_couchee() {
+	er_test_article(
+		911,
+		array(
+			'post_type' => 'er_media',
+			'metas'     => array( 'er_lien' => 'https://exemple.org/gouriev.mp4' ),
+		)
+	);
+	egal( 'https://exemple.org/gouriev.mp4', er_media_video_seule( 911 ) );
+	er_test_article(
+		912,
+		array(
+			'post_type' => 'er_media',
+			'metas'     => array(
+				'er_lien'     => 'https://exemple.org/gouriev-fr.mp4',
+				'er_versions' => "fr | https://exemple.org/gouriev-fr.mp4\nen | https://exemple.org/gouriev-en.mp4",
+			),
+		)
+	);
+	egal( '', er_media_video_seule( 912 ), 'une version sous-titrée n’est pas la vidéo seule' );
+	er_test_article(
+		913,
+		array(
+			'post_type' => 'er_media',
+			'metas'     => array(
+				'er_lien'   => 'https://exemple.org/reel.mp4',
+				'er_format' => 'vertical',
+			),
+		)
+	);
+	egal( '', er_media_video_seule( 913 ), 'un Reel n’a pas de page à surtitres' );
+	er_test_article(
+		914,
+		array(
+			'post_type' => 'er_media',
+			'metas'     => array( 'er_lien' => 'https://www.youtube.com/watch?v=abc' ),
+		)
+	);
+	egal( '', er_media_video_seule( 914 ), 'une vidéo YouTube non plus' );
+}
+
+function test_surtitres_la_page_s_il_y_a_la_video_seule_et_le_texte() {
+	er_test_article(
+		915,
+		array(
+			'post_type' => 'er_media',
+			'metas'     => array(
+				'er_lien'  => 'https://exemple.org/gouriev.mp4',
+				'er_ident' => 'entretien-gouriev',
+			),
+		)
+	);
+	egal( 'https://exemple.org/gouriev.mp4', er_surtitres_video( 915 ) );
+	er_test_article(
+		916,
+		array(
+			'post_type' => 'er_media',
+			'metas'     => array( 'er_lien' => 'https://exemple.org/sans-texte.mp4' ),
+		)
+	);
+	egal( '', er_surtitres_video( 916 ), 'sans texte minuté, la page ordinaire' );
+}
+
+function test_surtitres_le_texte_de_l_entretien() {
+	er_test_article( 917, array( 'metas' => array( 'er_ident' => 'entretien-gouriev' ) ) );
+	$t = er_media_texte_minute( 917 );
+	egal( 4, count( $t['chapitres'] ), 'quatre chapitres' );
+	egal( 2, count( $t['cartons'] ), 'le titre et la fin' );
+	$html = er_surtitres_texte( $t, 'fr' );
+	egal( 4, substr_count( $html, '<h3 class="er-st-chapitre"' ), 'un intertitre par chapitre' );
+	vrai( false !== strpos( $html, 'id="er-st-ch-1">La première lecture</h3>' ), 'le premier chapitre' );
+	egal( count( $t['cues'] ), substr_count( $html, 'class="er-st-vers"' ), 'chaque réplique, une fois' );
+	vrai( false !== strpos( $html, '<p class="er-st-question"><a class="er-st-vers" href="#er-salle" data-i="0" data-a="1.17">Bonjour, Sergueï Maratovitch.</a>' ), 'la question de Mélanie, en italique' );
+	vrai( false !== strpos( $html, '<em>L’Archipel du Goulag</em>' ), 'les titres d’œuvres en italique' );
+	vrai( false !== strpos( er_surtitres_texte( $t, 'ru' ), 'Добрый день, Сергей Маратович.' ), 'en russe' );
+	vrai( false !== strpos( $html, 'er-st-note-livre' ), 'l’encart du livre' );
+}
+
+function test_surtitres_les_donnees_du_script() {
+	er_test_article( 918, array( 'metas' => array( 'er_ident' => 'entretien-gouriev' ) ) );
+	$t = er_media_texte_minute( 918 );
+	$d = er_surtitres_donnees( $t, 'en' );
+	egal( count( $t['cues'] ), count( $d['cues'] ) );
+	egal( 'Hello, Sergei Maratovich.', $d['cues'][0]['t'] );
+	vrai( $d['cues'][0]['q'], 'une question' );
+	vrai( $d['cues'][0]['b'] > $d['cues'][0]['a'], 'une fin après le début' );
+	egal( 4, count( $d['chapitres'] ) );
+	egal( (float) $t['cues'][18]['a'], $d['chapitres'][1], 'le deuxième chapitre commence à sa question' );
+	egal( 'bande', $d['cartons'][0]['forme'] );
+	egal( 'Sergei Guriev', $d['cartons'][0]['grand'][0]['t'] );
+	egal( 'pervenche', $d['cartons'][0]['grand'][0]['c'] );
+	egal( 'plein', $d['cartons'][1]['forme'] );
+	egal( 'Спасибо', er_surtitres_donnees( $t, 'ru' )['cartons'][1]['grand'][0]['t'] );
+	$avant = -1;
+	foreach ( $d['cues'] as $c ) {
+		vrai( $c['a'] >= $avant, 'dans l’ordre du temps' );
+		$avant = $c['a'];
+	}
+}
+
+function test_surtitres_les_cartons_et_les_chapitres_se_tiennent() {
+	foreach ( glob( ER_RACINE . '/plugin/er-librairie/donnees/reels/*.json' ) as $fichier ) {
+		$t = json_decode( (string) file_get_contents( $fichier ), true );
+		$n = count( $t['cues'] );
+		foreach ( $t['chapitres'] ?? array() as $h ) {
+			vrai( $h['cue'] >= 0 && $h['cue'] < $n && '' !== $h['fr'] && '' !== $h['en'] && '' !== $h['ru'], basename( $fichier ) . ' : un chapitre accroché, en trois langues' );
+		}
+		foreach ( $t['cartons'] ?? array() as $c ) {
+			vrai( $c['a'] > $c['de'] && in_array( $c['forme'], array( 'bande', 'plein' ), true ), basename( $fichier ) . ' : un carton' );
+		}
+	}
+}
+
+function test_surtitres_le_titre_et_le_chapo_dans_les_autres_langues() {
+	er_test_article( 920, array( 'metas' => array( 'er_ident' => 'entretien-gouriev' ) ) );
+	$t = er_media_texte_minute( 920 );
+	egal( 'Сергей Гуриев, читатель Солженицына', $t['titre']['ru'] );
+	vrai( false !== strpos( er_surtitres_morceau( $t['chapo']['en'] ), '<em>The Gulag Archipelago</em>' ), 'le titre d’œuvre en italique' );
+}
