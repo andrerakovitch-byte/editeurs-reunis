@@ -228,6 +228,9 @@ function er_test_termes( $taxonomie, $noms ) {
 }
 
 function get_post( $id ) {
+	if ( is_object( $id ) ) {
+		return $id;
+	}
 	return $GLOBALS['er_test_articles'][ $id ]['post'] ?? null;
 }
 function get_the_title( $id ) {
@@ -366,9 +369,12 @@ function get_page_by_path( $chemin, $sortie = null, $type = 'page' ) {
 	return null;
 }
 function has_excerpt( $id = 0 ) {
-	return '' !== (string) ( $GLOBALS['er_test_articles'][ $id ]['post']->post_excerpt ?? '' );
+	return '' !== get_the_excerpt( $id );
 }
 function get_the_excerpt( $id = 0 ) {
+	if ( is_object( $id ) ) {
+		return (string) ( $id->post_excerpt ?? '' );
+	}
 	return (string) ( $GLOBALS['er_test_articles'][ $id ]['post']->post_excerpt ?? '' );
 }
 function add_query_arg( $cle, $valeur = null, $url = '' ) {

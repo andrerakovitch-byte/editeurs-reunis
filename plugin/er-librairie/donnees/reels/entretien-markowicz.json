@@ -1,0 +1,1724 @@
+{
+ "ident": "entretien-markowicz",
+ "titre": {
+  "en": "André Markowicz, alongside Pushkin",
+  "ru": "Андре Маркович: рядом с Пушкиным"
+ },
+ "chapo": {
+  "en": "The translator of Dostoevsky and Chekhov describes a working life built around Pushkin, declines to pick five books, and presents Éditions Mesures, the house he founded with Françoise Morvan.",
+  "ru": "Переводчик Достоевского и Чехова рассказывает о работе, выстроенной вокруг Пушкина, отказывается выбрать пять книг и представляет издательство Mesures, основанное вместе с Франсуазой Морван."
+ },
+ "cues": [
+  {
+   "a": 0.33,
+   "fr": "Bonsoir, André Markowicz.",
+   "en": "Good evening, André Markowicz.",
+   "ru": "Добрый вечер, Андре Маркович.",
+   "q": true,
+   "b": 2.11
+  },
+  {
+   "a": 2.17,
+   "fr": "Vous avez traduit de grands chefs-d’œuvre de la littérature russe,",
+   "en": "You have translated great masterpieces of Russian literature,",
+   "ru": "Вы перевели великие шедевры русской литературы:",
+   "q": true,
+   "b": 5.79
+  },
+  {
+   "a": 5.85,
+   "fr": "depuis *Le Dit d’Igor*, le chant épique du XIIe siècle,",
+   "en": "from *The Lay of Igor’s Campaign*, the twelfth-century epic,",
+   "ru": "от «Слова о полку Игореве», эпической песни XII века,",
+   "q": true,
+   "b": 10.03
+  },
+  {
+   "a": 10.09,
+   "fr": "et évidemment les grandes œuvres plus proches de nous, comme *Eugène Onéguine* de Pouchkine.",
+   "en": "and of course the great works closer to our time, such as Pushkin’s *Eugene Onegin*.",
+   "ru": "и, конечно, великие произведения, более близкие к нам, как «Евгений Онегин» Пушкина.",
+   "q": true,
+   "b": 15.91
+  },
+  {
+   "a": 15.97,
+   "fr": "Vous avez traduit l’intégralité du théâtre de Tchékhov, celui de Gogol,",
+   "en": "You have translated all of Chekhov’s plays, and Gogol’s,",
+   "ru": "Вы перевели весь театр Чехова, театр Гоголя",
+   "q": true,
+   "b": 21.26
+  },
+  {
+   "a": 22.93,
+   "fr": "et, on dirait presque, les œuvres complètes de Dostoïevski.",
+   "en": "and, one might almost say, the complete works of Dostoevsky.",
+   "ru": "и, можно сказать, почти полное собрание сочинений Достоевского.",
+   "q": true,
+   "b": 26.07
+  },
+  {
+   "a": 26.13,
+   "fr": "Pas les œuvres complètes. Je n’ai pas voulu traduire les lettres et les articles.",
+   "en": "Not the complete works. I didn’t want to translate the letters and the articles.",
+   "ru": "Не полное собрание. Я не захотел переводить письма и статьи.",
+   "b": 31.82
+  },
+  {
+   "a": 32.45,
+   "fr": "J’ai traduit toutes les œuvres de fiction.",
+   "en": "I translated all the fiction.",
+   "ru": "Я перевёл всю художественную прозу.",
+   "b": 37.24
+  },
+  {
+   "a": 37.3,
+   "fr": "Voilà, donc c’est votre choix.",
+   "en": "So that was your choice.",
+   "ru": "Значит, это ваш выбор.",
+   "q": true,
+   "b": 39.0
+  },
+  {
+   "a": 39.06,
+   "fr": "Et tout récemment, vous avez traduit *Le Maître et Marguerite*, toujours avec Françoise Morvan.",
+   "en": "And very recently you translated *The Master and Margarita*, again with Françoise Morvan.",
+   "ru": "А совсем недавно вы перевели «Мастера и Маргариту», снова вместе с Франсуазой Морван.",
+   "q": true,
+   "b": 44.12
+  },
+  {
+   "a": 44.18,
+   "fr": "Oui, absolument. C’est-à-dire qu’en fait, c’est un chemin.",
+   "en": "Yes, absolutely. What I mean is, in fact, it’s a path.",
+   "ru": "Да, совершенно верно. То есть на самом деле это путь.",
+   "b": 49.71
+  },
+  {
+   "a": 50.41,
+   "fr": "J’ai commencé à travailler quand j’avais seize ans, avec Efim Etkind, sur Pouchkine.",
+   "en": "I started working when I was sixteen, with Efim Etkind, on Pushkin.",
+   "ru": "Я начал работать в шестнадцать лет, с Ефимом Эткиндом, над Пушкиным.",
+   "b": 57.79
+  },
+  {
+   "a": 57.85,
+   "fr": "Et tout enfant – comment dire – de langue maternelle russe,",
+   "en": "And every child — how to put it — whose mother tongue is Russian,",
+   "ru": "И любой ребёнок — как бы сказать — с родным русским языком,",
+   "b": 65.47
+  },
+  {
+   "a": 65.53,
+   "fr": "qui s’intéresse un peu à la littérature ou qui veut écrire,",
+   "en": "who is a little interested in literature or wants to write,",
+   "ru": "который хоть немного интересуется литературой или хочет писать,",
+   "b": 69.79
+  },
+  {
+   "a": 69.85,
+   "fr": "sait que la seule chose qui compte, c’est *Eugène Onéguine*.",
+   "en": "knows that the only thing that matters is *Eugene Onegin*.",
+   "ru": "знает, что единственное, что имеет значение, — это «Евгений Онегин».",
+   "b": 73.5
+  },
+  {
+   "a": 73.56,
+   "fr": "De toute façon, il n’y a rien d’autre sur terre.",
+   "en": "There is nothing else on earth anyway.",
+   "ru": "Всё равно больше ничего на свете нет.",
+   "b": 76.38
+  },
+  {
+   "a": 77.24,
+   "fr": "Et donc mon but a toujours été de traduire *Eugène Onéguine*,",
+   "en": "And so my goal was always to translate *Eugene Onegin*,",
+   "ru": "И поэтому моей целью всегда было перевести «Евгения Онегина»,",
+   "b": 80.94
+  },
+  {
+   "a": 81.0,
+   "fr": "en tout cas de vivre à côté de Pouchkine, disons ça comme ça.",
+   "en": "or at any rate to live alongside Pushkin, let’s put it that way.",
+   "ru": "во всяком случае — жить рядом с Пушкиным, скажем так.",
+   "b": 85.41
+  },
+  {
+   "a": 86.04,
+   "fr": "Et en fait, voilà, c’est plus ou moins ce que j’ai fait.",
+   "en": "And in fact, that’s more or less what I did.",
+   "ru": "И, в общем, примерно это я и сделал.",
+   "b": 91.26
+  },
+  {
+   "a": 91.32,
+   "fr": "J’ai en fait essayé de travailler autour d’une bibliothèque.",
+   "en": "What I actually tried to do was to work around a library.",
+   "ru": "Я, по сути, старался работать вокруг одной библиотеки.",
+   "b": 98.16
+  },
+  {
+   "a": 98.22,
+   "fr": "Vous voyez, j’entre ici, je regarde ces livres…",
+   "en": "You see, I come in here, I look at these books…",
+   "ru": "Вот я вхожу сюда, смотрю на эти книги…",
+   "b": 100.98
+  },
+  {
+   "a": 105.78,
+   "fr": "En fait, c’est très étrange, parce que je me sens chez moi.",
+   "en": "It’s actually very strange, because I feel at home.",
+   "ru": "Это очень странно, потому что я чувствую себя дома.",
+   "b": 109.18
+  },
+  {
+   "a": 109.24,
+   "fr": "Mais pas chez moi au sens de chez moi :",
+   "en": "But not at home in the sense of my own home:",
+   "ru": "Но не дома в смысле «у себя»,",
+   "b": 112.32
+  },
+  {
+   "a": 112.38,
+   "fr": "là où c’est normal que je sois,",
+   "en": "but where it is natural for me to be,",
+   "ru": "а там, где мне естественно быть,",
+   "b": 116.22
+  },
+  {
+   "a": 116.28,
+   "fr": "c’est-à-dire dans cette atmosphère où les murs ne se voient pas,",
+   "en": "that is, in this atmosphere where you can’t see the walls,",
+   "ru": "то есть в той атмосфере, где не видно стен,",
+   "b": 122.93
+  },
+  {
+   "a": 124.18,
+   "fr": "où l’on voit partout, partout des livres.",
+   "en": "where you see books everywhere, everywhere.",
+   "ru": "где повсюду, повсюду книги.",
+   "b": 126.92
+  },
+  {
+   "a": 126.98,
+   "fr": "C’était comme ça chez Efim Etkind,",
+   "en": "That’s how it was at Efim Etkind’s,",
+   "ru": "Так было у Ефима Эткинда,",
+   "b": 128.52
+  },
+  {
+   "a": 128.58,
+   "fr": "et c’était comme ça aussi dans une chambre d’un appartement communautaire à Leningrad,",
+   "en": "and that’s how it was too in a room in a communal apartment in Leningrad,",
+   "ru": "и так было в комнате коммунальной квартиры в Ленинграде,",
+   "b": 134.12
+  },
+  {
+   "a": 134.18,
+   "fr": "où vivaient ma grand-tante et ma grand-mère,",
+   "en": "where my great-aunt and my grandmother lived,",
+   "ru": "где жили моя двоюродная бабушка и моя бабушка,",
+   "b": 137.8
+  },
+  {
+   "a": 137.86,
+   "fr": "et qui est en fait au centre de toute ma vie.",
+   "en": "and which is in fact at the heart of my whole life.",
+   "ru": "и эта комната, по сути, в центре всей моей жизни.",
+   "b": 143.78
+  },
+  {
+   "a": 146.62,
+   "fr": "Et donc je me suis rendu compte",
+   "en": "And so I realised",
+   "ru": "И вот я понял,",
+   "b": 148.76
+  },
+  {
+   "a": 148.82,
+   "fr": "que ce qui m’intéressait de traduire, ce n’était pas la littérature russe.",
+   "en": "that what I wanted to translate wasn’t Russian literature.",
+   "ru": "что меня интересует перевод не русской литературы вообще,",
+   "b": 153.82
+  },
+  {
+   "a": 153.88,
+   "fr": "C’était un certain nombre d’auteurs de Pétersbourg,",
+   "en": "It was a certain number of Petersburg authors,",
+   "ru": "а нескольких петербургских авторов",
+   "b": 157.5
+  },
+  {
+   "a": 157.56,
+   "fr": "et un certain nombre d’auteurs qui étaient dans la bibliothèque",
+   "en": "and a certain number of authors who were in the library",
+   "ru": "и нескольких авторов, стоявших в библиотеке",
+   "b": 160.7
+  },
+  {
+   "a": 160.76,
+   "fr": "de ma grand-tante, de ma grand-mère.",
+   "en": "of my great-aunt, of my grandmother.",
+   "ru": "моей двоюродной бабушки, моей бабушки.",
+   "b": 163.25
+  },
+  {
+   "a": 163.99,
+   "fr": "Et j’ai eu cette chance de pouvoir organiser mon travail d’une façon…",
+   "en": "And I was lucky enough to be able to organise my work in a way…",
+   "ru": "И мне повезло: я смог устроить свою работу так…",
+   "b": 170.27
+  },
+  {
+   "a": 170.33,
+   "fr": "c’est-à-dire que je n’ai pas pris de commandes.",
+   "en": "that is, I didn’t take commissions.",
+   "ru": "то есть я не брал заказов.",
+   "b": 174.35
+  },
+  {
+   "a": 176.25,
+   "fr": "Un traducteur, généralement, prend des commandes de tel éditeur, de telle chose :",
+   "en": "A translator usually takes commissions from this or that publisher, for this or that:",
+   "ru": "Обычно переводчик берёт заказы у того или иного издателя, на то или другое:",
+   "b": 179.15
+  },
+  {
+   "a": 179.21,
+   "fr": "« *Est-ce que vous voudriez traduire tel auteur, et puis tel autre ?* »",
+   "en": "“*Would you like to translate this author, and then that one?*”",
+   "ru": "«*Не хотите ли перевести такого-то автора, а потом такого-то?*»",
+   "b": 182.83
+  },
+  {
+   "a": 182.89,
+   "fr": "Et pour moi, ça ne s’est pas passé comme ça.",
+   "en": "It didn’t happen like that for me.",
+   "ru": "У меня так не было.",
+   "b": 185.5
+  },
+  {
+   "a": 185.56,
+   "fr": "C’est toujours moi qui, d’une façon ou d’une autre, ai proposé.",
+   "en": "It was always me who, one way or another, made the proposal.",
+   "ru": "Всегда я сам так или иначе предлагал.",
+   "b": 190.01
+  },
+  {
+   "a": 190.07,
+   "fr": "Et ça s’est construit petit à petit, par cercles concentriques, par spirales,",
+   "en": "And it was built little by little, in concentric circles, in spirals,",
+   "ru": "И всё складывалось понемногу, концентрическими кругами, спиралями",
+   "b": 196.81
+  },
+  {
+   "a": 196.87,
+   "fr": "autour de Pouchkine, en fait autour de Pétersbourg :",
+   "en": "around Pushkin, in fact around Petersburg:",
+   "ru": "вокруг Пушкина, а на самом деле вокруг Петербурга:",
+   "b": 201.05
+  },
+  {
+   "a": 201.11,
+   "fr": "autour de Gogol, de Lermontov, des romantiques russes, de Pouchkine et de Dostoïevski.",
+   "en": "around Gogol, Lermontov, the Russian Romantics, Pushkin and Dostoevsky.",
+   "ru": "вокруг Гоголя, Лермонтова, русских романтиков, Пушкина и Достоевского.",
+   "b": 207.04
+  },
+  {
+   "a": 208.15,
+   "fr": "Et cette spirale continue.",
+   "en": "And the spiral goes on.",
+   "ru": "И эта спираль продолжается.",
+   "b": 210.49
+  },
+  {
+   "a": 210.55,
+   "fr": "Le dernier livre que j’ai fait paraître, aux éditions Inculte,",
+   "en": "The last book I published, with Éditions Inculte,",
+   "ru": "Последняя книга, которую я выпустил в издательстве Inculte, —",
+   "b": 214.73
+  },
+  {
+   "a": 214.79,
+   "fr": "c’est une traduction de *Gilgamesh*, traduit du russe, traduit par Goumiliov.",
+   "en": "is a translation of *Gilgamesh*, from the Russian: Gumilyov’s translation.",
+   "ru": "это перевод «Гильгамеша» с русского, в переводе Гумилёва.",
+   "b": 221.76
+  },
+  {
+   "a": 228.07,
+   "fr": "C’est un tout petit recueil que je lisais dans mon enfance,",
+   "en": "It’s a tiny little volume that I read as a child,",
+   "ru": "Это совсем маленький сборник, который я читал в детстве,",
+   "b": 235.32
+  },
+  {
+   "a": 235.38,
+   "fr": "parce que ma grand-tante l’avait acheté en 1919, quand il est paru.",
+   "en": "because my great-aunt had bought it in 1919, when it came out.",
+   "ru": "потому что моя двоюродная бабушка купила его в 1919 году, когда он вышел.",
+   "b": 240.59
+  },
+  {
+   "a": 244.76,
+   "fr": "Voilà, c’est ce *Gilgamesh*-là qui m’intéressait.",
+   "en": "It was that *Gilgamesh* that interested me.",
+   "ru": "Меня интересовал именно этот «Гильгамеш».",
+   "b": 248.94
+  },
+  {
+   "a": 249.0,
+   "fr": "Et pour *Gilgamesh*, j’ai eu cette chance –",
+   "en": "And with *Gilgamesh* I was lucky —",
+   "ru": "И с «Гильгамешем» мне повезло —",
+   "b": 251.02
+  },
+  {
+   "a": 251.08,
+   "fr": "c’est une anecdote, mais une anecdote importante pour moi –",
+   "en": "it’s an anecdote, but an important one for me —",
+   "ru": "это частность, но для меня важная, —",
+   "b": 254.55
+  },
+  {
+   "a": 255.32,
+   "fr": "de pouvoir trouver le livre d’un érudit français, Paul-Édouard Dhorme,",
+   "en": "I managed to find the book by a French scholar, Paul-Édouard Dhorme,",
+   "ru": "я сумел найти книгу французского учёного Поля-Эдуара Дорма,",
+   "b": 260.86
+  },
+  {
+   "a": 260.92,
+   "fr": "qui a servi à Goumiliov pour faire sa traduction.",
+   "en": "which Gumilyov used for his translation.",
+   "ru": "по которой Гумилёв делал свой перевод.",
+   "b": 266.04
+  },
+  {
+   "a": 266.1,
+   "fr": "Et donc j’ai travaillé sur ces deux livres, l’un publié en 1907, l’autre en 1919.",
+   "en": "So I worked from those two books, one published in 1907, the other in 1919.",
+   "ru": "И я работал с этими двумя книгами: одна издана в 1907 году, другая в 1919-м.",
+   "b": 271.88
+  },
+  {
+   "a": 271.94,
+   "fr": "Et je remarque entre parenthèses que cette traduction de Goumiliov, parue en 1919,",
+   "en": "And I note in passing that Gumilyov’s translation, published in 1919,",
+   "ru": "Замечу в скобках, что этот перевод Гумилёва, вышедший в 1919 году,",
+   "b": 278.68
+  },
+  {
+   "a": 278.74,
+   "fr": "n’est reparue que l’année dernière, en 2019. Pour des raisons évidentes.",
+   "en": "was only reissued last year, in 2019. For obvious reasons.",
+   "ru": "был переиздан только в прошлом году, в 2019-м. По понятным причинам.",
+   "b": 283.48
+  },
+  {
+   "a": 283.54,
+   "fr": "Voilà. Et c’est quand même extraordinaire, ça.",
+   "en": "There. And that really is extraordinary.",
+   "ru": "Вот. И это всё-таки поразительно.",
+   "b": 286.11
+  },
+  {
+   "a": 286.17,
+   "fr": "Donc petit à petit, les cercles se sont, comment dire,",
+   "en": "So little by little the circles have, how to put it,",
+   "ru": "Так понемногу круги — как бы сказать —",
+   "b": 293.72
+  },
+  {
+   "a": 293.78,
+   "fr": "élargis, retrouvés, mêlés, redispersés.",
+   "en": "widened, met, mingled, scattered again.",
+   "ru": "расширялись, сходились, смешивались, снова расходились.",
+   "b": 298.36
+  },
+  {
+   "a": 298.42,
+   "fr": "Sachant qu’en plus, je ne distingue pas les genres :",
+   "en": "Bearing in mind that I don’t distinguish between genres:",
+   "ru": "Причём я не различаю жанры:",
+   "b": 302.44
+  },
+  {
+   "a": 302.5,
+   "fr": "je traduis de la prose, de la poésie et du théâtre indifféremment.",
+   "en": "I translate prose, poetry and drama alike.",
+   "ru": "я перевожу прозу, поэзию и драматургию без разбора.",
+   "b": 308.19
+  },
+  {
+   "a": 308.82,
+   "fr": "On voit que c’est très cohérent.",
+   "en": "One can see how coherent it is.",
+   "ru": "Видно, что всё очень последовательно.",
+   "q": true,
+   "b": 310.36
+  },
+  {
+   "a": 310.42,
+   "fr": "André Markowicz, vous êtes le mieux placé pour nous situer",
+   "en": "André Markowicz, you are the best placed to guide us",
+   "ru": "Андре Маркович, вам лучше всех под силу провести нас",
+   "q": true,
+   "b": 313.56
+  },
+  {
+   "a": 313.62,
+   "fr": "dans cet immense paysage de la littérature russe.",
+   "en": "through the vast landscape of Russian literature.",
+   "ru": "по огромному пространству русской литературы.",
+   "q": true,
+   "b": 316.04
+  },
+  {
+   "a": 316.1,
+   "fr": "Quels sont les cinq livres que vous recommanderiez à un lecteur francophone ?",
+   "en": "Which five books would you recommend to a French-speaking reader?",
+   "ru": "Какие пять книг вы посоветовали бы франкоязычному читателю?",
+   "q": true,
+   "b": 322.22
+  },
+  {
+   "a": 322.28,
+   "fr": "C’est peut-être une tâche impossible ?",
+   "en": "Perhaps it’s an impossible task?",
+   "ru": "Может быть, это невыполнимая задача?",
+   "q": true,
+   "b": 324.12
+  },
+  {
+   "a": 324.18,
+   "fr": "C’est une tâche impossible.",
+   "en": "It is an impossible task.",
+   "ru": "Это невыполнимая задача.",
+   "b": 326.05
+  },
+  {
+   "a": 330.38,
+   "fr": "Oui. Évidemment *Onéguine*. Évidemment *Onéguine*.",
+   "en": "Yes. *Onegin*, obviously. *Onegin*, obviously.",
+   "ru": "Да. Конечно, «Онегин». Конечно, «Онегин».",
+   "b": 337.92
+  },
+  {
+   "a": 337.98,
+   "fr": "Évidemment *Onéguine*. Et *Onéguine*. Et *Onéguine*.",
+   "en": "*Onegin*, obviously. And *Onegin*. And *Onegin*.",
+   "ru": "Конечно, «Онегин». И «Онегин». И «Онегин».",
+   "b": 344.82
+  },
+  {
+   "a": 344.88,
+   "fr": "Et vous avez cinq livres.",
+   "en": "And there you have five books.",
+   "ru": "Вот вам и пять книг.",
+   "b": 347.05
+  },
+  {
+   "a": 348.68,
+   "fr": "Au sens où c’est une encyclopédie de la vie russe… D’abord ça.",
+   "en": "In the sense that it’s an encyclopedia of Russian life… That, first of all.",
+   "ru": "В том смысле, что это энциклопедия русской жизни… Прежде всего это.",
+   "b": 353.79
+  },
+  {
+   "a": 353.85,
+   "fr": "Après, ce ne serait pas bien que je dise quels sont les cinq…",
+   "en": "Beyond that, it wouldn’t be right for me to say which five…",
+   "ru": "А дальше — нехорошо было бы называть пять…",
+   "b": 360.3
+  },
+  {
+   "a": 360.36,
+   "fr": "Je ne pourrais pas dire quels sont les cinq livres que je préfère. Ce ne serait pas possible.",
+   "en": "I couldn’t say which are my five favourite books. It wouldn’t be possible.",
+   "ru": "Я не смог бы назвать пять самых любимых книг. Это невозможно.",
+   "b": 365.83
+  },
+  {
+   "a": 367.74,
+   "fr": "Peut-être que ce serait… Enfin, j’en sais rien. Non, non, je ne pourrais pas dire ça.",
+   "en": "Perhaps it would be… Well, I don’t know. No, no, I couldn’t say that.",
+   "ru": "Может быть, это были бы… Не знаю. Нет-нет, я не смог бы так сказать.",
+   "b": 373.67
+  },
+  {
+   "a": 374.46,
+   "fr": "Alors, on change la question ?",
+   "en": "Shall we change the question, then?",
+   "ru": "Тогда изменим вопрос?",
+   "q": true,
+   "b": 375.92
+  },
+  {
+   "a": 375.98,
+   "fr": "Mais non… C’est-à-dire, en fait, si on regarde à l’inverse…",
+   "en": "No… I mean, in fact, if you look at it the other way round…",
+   "ru": "Да нет… То есть если посмотреть с другой стороны…",
+   "b": 381.35
+  },
+  {
+   "a": 383.38,
+   "fr": "*Vie et destin*. *Le Maître et Marguerite*.",
+   "en": "*Life and Fate*. *The Master and Margarita*.",
+   "ru": "«Жизнь и судьба». «Мастер и Маргарита».",
+   "b": 390.45
+  },
+  {
+   "a": 392.01,
+   "fr": "Mais donc on parle de la prose, enfin des romans.",
+   "en": "But then we’re talking about prose, about novels.",
+   "ru": "Но мы ведь говорим о прозе, о романах.",
+   "b": 396.11
+  },
+  {
+   "a": 398.78,
+   "fr": "*Les Karamazov*. *Guerre et Paix*. Voilà.",
+   "en": "*The Karamazovs*. *War and Peace*. There.",
+   "ru": "«Карамазовы». «Война и мир». Вот.",
+   "b": 409.15
+  },
+  {
+   "a": 409.21,
+   "fr": "Ça, c’est des livres qui pour moi sont… Vous comprenez, c’est absurde.",
+   "en": "Those are books that for me are… You see, it’s absurd.",
+   "ru": "Это книги, которые для меня… Понимаете, это абсурд.",
+   "b": 413.71
+  },
+  {
+   "a": 413.77,
+   "fr": "Bien sûr, bien sûr. Je comprends l’absurdité de la question.",
+   "en": "Of course, of course. I understand how absurd the question is.",
+   "ru": "Конечно, конечно. Я понимаю абсурдность вопроса.",
+   "q": true,
+   "b": 417.71
+  },
+  {
+   "a": 417.77,
+   "fr": "Mais c’est-à-dire que vraiment…",
+   "en": "But what I mean is, really…",
+   "ru": "Но, правда…",
+   "b": 420.82
+  },
+  {
+   "a": 422.14,
+   "fr": "ce ne sont pas des livres que tu peux lire, ce sont des livres que tu peux re-re-relire.",
+   "en": "these aren’t books you can read, they’re books you can re-re-reread.",
+   "ru": "это не книги, которые можно прочитать, это книги, которые можно пере-пере-перечитывать.",
+   "b": 429.99
+  },
+  {
+   "a": 431.42,
+   "fr": "C’est ce genre de livres que…",
+   "en": "They’re the kind of books that…",
+   "ru": "Это такие книги, которые…",
+   "b": 433.82
+  },
+  {
+   "a": 433.88,
+   "fr": "Enfin, bien sûr, on peut les relire tous les dix ans, je ne sais pas,",
+   "en": "Well, of course you can reread them every ten years, I don’t know,",
+   "ru": "Ну, конечно, их можно перечитывать каждые десять лет, не знаю,",
+   "b": 436.94
+  },
+  {
+   "a": 437.0,
+   "fr": "mais ce n’est pas ça : tu ouvres une page, et tu restes là, et puis voilà.",
+   "en": "but that’s not it: you open a page and you stay there, and that’s that.",
+   "ru": "но дело не в этом: открываешь страницу — и остаёшься там, вот и всё.",
+   "b": 440.8
+  },
+  {
+   "a": 440.86,
+   "fr": "Peut-être aussi une forme courte ? Pourquoi pas Lermontov ?",
+   "en": "Perhaps a short form too? Why not Lermontov?",
+   "ru": "Может быть, и малая форма? Почему бы не Лермонтов?",
+   "q": true,
+   "b": 444.56
+  },
+  {
+   "a": 444.62,
+   "fr": "Vous avez traduit *La Mort du poète* ?",
+   "en": "Did you translate *The Death of the Poet*?",
+   "ru": "Вы переводили «Смерть поэта»?",
+   "q": true,
+   "b": 446.48
+  },
+  {
+   "a": 446.54,
+   "fr": "Non… Sinon, bien sûr, mais…",
+   "en": "No… Otherwise, of course, but…",
+   "ru": "Нет… А так — конечно, но…",
+   "b": 448.79
+  },
+  {
+   "a": 452.06,
+   "fr": "Après, imaginez-vous, je n’ai pas cité Tchékhov. C’est invraisemblable.",
+   "en": "And then, just imagine, I haven’t mentioned Chekhov. It’s unbelievable.",
+   "ru": "И потом, представьте себе, я не назвал Чехова. Это невероятно.",
+   "b": 459.91
+  },
+  {
+   "a": 460.58,
+   "fr": "Et là aussi, il est impossible de choisir une pièce. Une pièce, une nouvelle…",
+   "en": "And there too it’s impossible to choose one play. One play, one story…",
+   "ru": "И тут тоже невозможно выбрать одну пьесу. Одну пьесу, один рассказ…",
+   "b": 466.82
+  },
+  {
+   "a": 466.88,
+   "fr": "C’est *L’Étudiant*.",
+   "en": "It’s *The Student*.",
+   "ru": "Это «Студент».",
+   "b": 470.12
+  },
+  {
+   "a": 470.18,
+   "fr": "*L’Étudiant* ?",
+   "en": "*The Student*?",
+   "ru": "«Студент»?",
+   "q": true,
+   "b": 471.22
+  },
+  {
+   "a": 471.28,
+   "fr": "Comme nouvelle, *L’Étudiant*.",
+   "en": "As a short story, *The Student*.",
+   "ru": "Из рассказов — «Студент».",
+   "b": 474.32
+  },
+  {
+   "a": 474.38,
+   "fr": "Et que pensez-vous du *Moine noir* ?",
+   "en": "And what do you think of *The Black Monk*?",
+   "ru": "А что вы скажете о «Чёрном монахе»?",
+   "q": true,
+   "b": 476.73
+  },
+  {
+   "a": 477.68,
+   "fr": "Bien sûr. On l’a traduit, Françoise et moi, vous savez. Voilà, bien sûr.",
+   "en": "Of course. Françoise and I translated it, you know. Yes, of course.",
+   "ru": "Конечно. Мы перевели его с Франсуазой, знаете. Да, конечно.",
+   "b": 482.22
+  },
+  {
+   "a": 482.28,
+   "fr": "Mais vous me dites une nouvelle : *L’Étudiant*. Voilà.",
+   "en": "But you ask me for one story: *The Student*. There.",
+   "ru": "Но вы просите один рассказ: «Студент». Вот.",
+   "b": 491.45
+  },
+  {
+   "a": 494.23,
+   "fr": "Et je pense que d’une certaine manière, vous répondez aussi à cette question",
+   "en": "And I think that in a way you also answer that question",
+   "ru": "Мне кажется, вы отчасти отвечаете на этот вопрос",
+   "q": true,
+   "b": 497.77
+  },
+  {
+   "a": 497.83,
+   "fr": "par le choix des auteurs russes dans vos propres éditions,",
+   "en": "through your choice of Russian authors in your own publishing house,",
+   "ru": "и выбором русских авторов в собственном издательстве:",
+   "q": true,
+   "b": 501.69
+  },
+  {
+   "a": 501.75,
+   "fr": "puisque vous dirigez aussi les éditions Mesures, que vous avez créées.",
+   "en": "since you also run Éditions Mesures, which you founded.",
+   "ru": "ведь вы руководите ещё и издательством Mesures, которое создали.",
+   "q": true,
+   "b": 504.97
+  },
+  {
+   "a": 505.03,
+   "fr": "Alors, c’est une chose un peu étrange qui nous est arrivée.",
+   "en": "Well, it’s a rather strange thing that happened to us.",
+   "ru": "Это довольно странная история, которая с нами случилась.",
+   "b": 508.72
+  },
+  {
+   "a": 509.88,
+   "fr": "Ce qui s’est passé, c’est qu’un jour, Françoise et moi…",
+   "en": "What happened is that one day, Françoise and I…",
+   "ru": "Случилось так, что однажды мы с Франсуазой…",
+   "b": 515.47
+  },
+  {
+   "a": 515.53,
+   "fr": "On travaille ensemble depuis longtemps, et on a cette chance de…",
+   "en": "We’ve been working together for a long time, and we’re lucky enough to…",
+   "ru": "Мы давно работаем вместе, и нам повезло…",
+   "b": 522.26
+  },
+  {
+   "a": 523.9,
+   "fr": "Elle relit ce que je fais, moi je relis ce qu’elle fait.",
+   "en": "She rereads what I do, I reread what she does.",
+   "ru": "Она перечитывает то, что делаю я, я перечитываю то, что делает она.",
+   "b": 527.12
+  },
+  {
+   "a": 527.18,
+   "fr": "Des fois on travaille ensemble – je veux dire qu’on signe ensemble –, des fois non.",
+   "en": "Sometimes we work together — I mean we sign together — sometimes not.",
+   "ru": "Иногда мы работаем вместе — то есть подписываем вместе, — иногда нет.",
+   "b": 531.77
+  },
+  {
+   "a": 531.83,
+   "fr": "Et on se posait la question : mais combien de livres on a faits dans notre vie ?",
+   "en": "And we were asking ourselves: how many books have we actually made in our lives?",
+   "ru": "И мы задались вопросом: сколько же книг мы сделали за свою жизнь?",
+   "b": 536.54
+  },
+  {
+   "a": 538.23,
+   "fr": "Ce genre de conversation, comme ça, sur le bilan d’une vie.",
+   "en": "That kind of conversation, taking stock of a life.",
+   "ru": "Такой разговор, знаете, об итогах жизни.",
+   "b": 541.7
+  },
+  {
+   "a": 543.14,
+   "fr": "On est arrivés à un certain nombre.",
+   "en": "We came to a certain number.",
+   "ru": "Насчитали какое-то число.",
+   "b": 544.84
+  },
+  {
+   "a": 544.9,
+   "fr": "Et après on s’est dit : et combien de livres sont épuisés, ou ne sont plus disponibles,",
+   "en": "And then we said: and how many books are out of print, or no longer available,",
+   "ru": "А потом спросили себя: а сколько книг распродано или недоступно",
+   "b": 550.92
+  },
+  {
+   "a": 550.98,
+   "fr": "et combien sont inédits ?",
+   "en": "and how many are unpublished?",
+   "ru": "и сколько не издано?",
+   "b": 552.91
+  },
+  {
+   "a": 553.7,
+   "fr": "On arrivait, et pour elle et pour moi, à quelque chose comme soixante-dix.",
+   "en": "For both her and me, it came to something like seventy.",
+   "ru": "И у неё, и у меня выходило что-то около семидесяти.",
+   "b": 558.05
+  },
+  {
+   "a": 559.8,
+   "fr": "Et on s’est dit : bon.",
+   "en": "And we said to ourselves: right.",
+   "ru": "И мы сказали себе: ладно.",
+   "b": 561.81
+  },
+  {
+   "a": 563.0,
+   "fr": "Et puis il s’est trouvé qu’il y a une chose qui est très importante,",
+   "en": "And then it turned out there is one thing that is very important,",
+   "ru": "А потом оказалось, что есть одна очень важная вещь",
+   "b": 565.82
+  },
+  {
+   "a": 565.88,
+   "fr": "et dans la culture russe, et pour nous.",
+   "en": "both in Russian culture and for us.",
+   "ru": "и в русской культуре, и для нас.",
+   "b": 568.06
+  },
+  {
+   "a": 568.12,
+   "fr": "Et c’est peut-être ça aussi qui, en profondeur, nous lie, Françoise Morvan et moi :",
+   "en": "And perhaps that’s also what, deep down, binds Françoise Morvan and me:",
+   "ru": "И, может быть, именно это глубоко связывает нас с Франсуазой Морван:",
+   "b": 574.19
+  },
+  {
+   "a": 574.25,
+   "fr": "c’est l’idée de maison. La notion de *dom* est fondamentale.",
+   "en": "the idea of home. The notion of *dom* is fundamental.",
+   "ru": "идея дома. Понятие «дом» — основополагающее.",
+   "b": 580.9
+  },
+  {
+   "a": 586.23,
+   "fr": "C’est encore Pouchkine qui l’a en quelque sorte énoncée,",
+   "en": "Once again it was Pushkin who, in a sense, put it into words,",
+   "ru": "Это опять-таки Пушкин в каком-то смысле сформулировал,",
+   "b": 590.88
+  },
+  {
+   "a": 591.66,
+   "fr": "en posant l’opposition entre les deux – comment dire en français ? ça n’existe pas –",
+   "en": "by setting up the opposition between the two — how do you say it in French? it doesn’t exist —",
+   "ru": "противопоставив две — как сказать по-французски? такого слова нет —",
+   "b": 603.39
+  },
+  {
+   "a": 603.45,
+   "fr": "entre les deux éléments premiers, ou moteurs, de la vie en Russie.",
+   "en": "between the two primary elements, or driving forces, of life in Russia.",
+   "ru": "две первостихии, или движущие силы, жизни в России.",
+   "b": 608.51
+  },
+  {
+   "a": 608.57,
+   "fr": "D’un côté, l’Empire, l’Histoire, qui peut être terrible, grandiose, monstrueuse,",
+   "en": "On one side, the Empire, History, which can be terrible, grandiose, monstrous,",
+   "ru": "С одной стороны — Империя, История, которая может быть страшной, грандиозной, чудовищной,",
+   "b": 616.28
+  },
+  {
+   "a": 616.34,
+   "fr": "mais qui n’est pas humaine, qui ne prend pas en compte la vie de la personne.",
+   "en": "but which is not human, which takes no account of the individual’s life.",
+   "ru": "но которая не человечна, которая не считается с жизнью человека.",
+   "b": 622.8
+  },
+  {
+   "a": 622.86,
+   "fr": "Et de l’autre côté, le foyer, *dom*, la maison.",
+   "en": "And on the other side, the hearth, *dom*, the home.",
+   "ru": "А с другой — очаг, дом.",
+   "b": 629.94
+  },
+  {
+   "a": 632.26,
+   "fr": "Et ça s’exprime dans le fait que la langue russe a deux mots opposés pour parler de la liberté.",
+   "en": "And this shows in the fact that Russian has two opposing words for freedom.",
+   "ru": "И это выражается в том, что в русском языке есть два противоположных слова для свободы.",
+   "b": 641.98
+  },
+  {
+   "a": 642.04,
+   "fr": "Le premier mot, ce serait *svoboda*, qui est la liberté politique,",
+   "en": "The first word would be *svoboda*, which is political freedom,",
+   "ru": "Первое слово — «свобода», это свобода политическая,",
+   "b": 645.98
+  },
+  {
+   "a": 646.04,
+   "fr": "et qui en fait n’a jamais existé en Russie. Jamais.",
+   "en": "and which in fact has never existed in Russia. Never.",
+   "ru": "которой в России на самом деле никогда не было. Никогда.",
+   "b": 651.01
+  },
+  {
+   "a": 652.02,
+   "fr": "Et il y a un autre mot, fondamental : *volia*.",
+   "en": "And there is another, fundamental word: *volia*.",
+   "ru": "И есть другое слово, основополагающее: «воля».",
+   "b": 656.35
+  },
+  {
+   "a": 659.61,
+   "fr": "*Volia*, c’est la liberté intérieure, c’est le principe vital, finalement,",
+   "en": "*Volia* is inner freedom, it’s the life principle, really,",
+   "ru": "Воля — это внутренняя свобода, в сущности, жизненное начало,",
+   "b": 663.39
+  },
+  {
+   "a": 663.45,
+   "fr": "qui se traduit aussi par « *volonté* ».",
+   "en": "and it also translates as “*will*”.",
+   "ru": "по-французски её переводят ещё и как volonté.",
+   "b": 666.34
+  },
+  {
+   "a": 669.14,
+   "fr": "C’est très important, cette notion, dans *La Mouette*… enfin, bon.",
+   "en": "That notion matters a great deal in *The Seagull*… anyway.",
+   "ru": "Это понятие очень важно в «Чайке»… ну ладно.",
+   "b": 673.79
+  },
+  {
+   "a": 676.88,
+   "fr": "Voilà, la maison.",
+   "en": "So, the house.",
+   "ru": "Так вот, дом.",
+   "b": 678.75
+  },
+  {
+   "a": 679.45,
+   "fr": "Et à partir d’un certain moment, on a voulu avoir notre maison.",
+   "en": "And at some point we wanted to have our own house.",
+   "ru": "И в какой-то момент нам захотелось иметь свой дом.",
+   "b": 683.86
+  },
+  {
+   "a": 685.43,
+   "fr": "Et donc on a créé une maison sur – comment dire, d’une façon anecdotique, mais pas anecdotique –",
+   "en": "And so we created a house on — how to put it, a side detail, but not a side detail —",
+   "ru": "И мы создали дом на — как бы сказать, это частность, но не частность —",
+   "b": 693.82
+  },
+  {
+   "a": 693.88,
+   "fr": "sur la vente de l’appartement que j’avais acheté à Pétersbourg,",
+   "en": "on the sale of the apartment I had bought in Petersburg,",
+   "ru": "на деньги от продажи квартиры, которую я купил в Петербурге,",
+   "b": 698.54
+  },
+  {
+   "a": 698.6,
+   "fr": "pour essayer de remplacer l’appartement communautaire qui avait disparu.",
+   "en": "to try to replace the communal apartment that had disappeared.",
+   "ru": "чтобы попытаться заменить исчезнувшую коммуналку.",
+   "b": 702.93
+  },
+  {
+   "a": 704.12,
+   "fr": "Un appartement dans lequel, pour plein de raisons, je n’ai finalement pas pu vivre.",
+   "en": "An apartment in which, for all sorts of reasons, I was ultimately unable to live.",
+   "ru": "Квартиры, в которой я по множеству причин так и не смог жить.",
+   "b": 712.06
+  },
+  {
+   "a": 712.12,
+   "fr": "J’en parle dans le livre qui s’appelle *L’Appartement*, chez Inculte.",
+   "en": "I talk about it in the book called *L’Appartement*, published by Inculte.",
+   "ru": "Я пишу об этом в книге «Квартира» (L’Appartement), вышедшей в Inculte.",
+   "b": 716.3
+  },
+  {
+   "a": 717.03,
+   "fr": "Voilà. Et bon, cet appartement a été vendu.",
+   "en": "So. Anyway, the apartment was sold.",
+   "ru": "Вот. Словом, квартиру продали.",
+   "b": 719.61
+  },
+  {
+   "a": 719.67,
+   "fr": "Et je me retrouvais avec des sous que – comment vous dire – que je n’aimais pas,",
+   "en": "And I found myself with money that — how can I put it — I didn’t like,",
+   "ru": "И у меня оказались деньги, которые — как вам сказать — мне не нравились,",
+   "b": 727.44
+  },
+  {
+   "a": 729.05,
+   "fr": "parce que c’était un argent qui était issu d’une rupture radicale :",
+   "en": "because it was money that came from a radical break:",
+   "ru": "потому что это были деньги, возникшие из радикального разрыва:",
+   "b": 737.56
+  },
+  {
+   "a": 737.62,
+   "fr": "après la vente de l’appartement, je me suis dit que je ne retournerais plus en Russie.",
+   "en": "after selling the apartment, I told myself I would never go back to Russia.",
+   "ru": "продав квартиру, я решил, что больше не вернусь в Россию.",
+   "b": 742.68
+  },
+  {
+   "a": 746.1,
+   "fr": "Voilà. Et donc j’ai voulu faire quelque chose de bien, j’allais dire.",
+   "en": "So. And so I wanted to do something good, I was going to say.",
+   "ru": "Вот. И мне захотелось сделать что-то хорошее, хотел я сказать.",
+   "b": 756.24
+  },
+  {
+   "a": 756.3,
+   "fr": "Après, il y a une autre chose : arrivé à l’âge qu’on a, on a envie d’être libre.",
+   "en": "Then there is something else: at our age, you want to be free.",
+   "ru": "И есть ещё одно: в нашем возрасте хочется быть свободным.",
+   "b": 762.99
+  },
+  {
+   "a": 764.41,
+   "fr": "Je pense que la vertu première de l’âge mûr, disons ça comme ça, c’est ça :",
+   "en": "I think the first virtue of maturity, let’s put it that way, is this:",
+   "ru": "Мне кажется, главное достоинство зрелого возраста, скажем так, вот в чём:",
+   "b": 770.82
+  },
+  {
+   "a": 774.12,
+   "fr": "on n’a rien à prouver à qui que ce soit. On ne veut rien.",
+   "en": "you have nothing to prove to anyone. You want nothing.",
+   "ru": "никому ничего не надо доказывать. Ничего не хочешь.",
+   "b": 779.98
+  },
+  {
+   "a": 780.04,
+   "fr": "On veut juste être libre, faire ce qu’on pense devoir faire,",
+   "en": "You just want to be free, to do what you think you ought to do,",
+   "ru": "Хочешь только быть свободным, делать то, что считаешь нужным,",
+   "b": 784.25
+  },
+  {
+   "a": 784.31,
+   "fr": "et le faire le mieux… pas le mieux, mais dans les conditions les plus… les moins pires possible.",
+   "en": "and do it as well as… not as well as possible, but in the best… the least bad conditions possible.",
+   "ru": "и делать это как можно лучше… не лучше всего, а в самых… в наименее плохих условиях.",
+   "b": 792.69
+  },
+  {
+   "a": 796.57,
+   "fr": "Et donc c’est ça qu’on a fait. On publie…",
+   "en": "And so that’s what we did. We publish…",
+   "ru": "Это мы и сделали. Мы издаём…",
+   "b": 800.8
+  },
+  {
+   "a": 800.86,
+   "fr": "Alors, nous sommes deux, nous sommes trois, parce que François Devers nous aide,",
+   "en": "Well, there are two of us, three of us, because François Devers helps us,",
+   "ru": "Нас двое, нас трое, потому что нам помогает Франсуа Девер,",
+   "b": 806.33
+  },
+  {
+   "a": 806.39,
+   "fr": "et Dieu sait que c’est essentiel :",
+   "en": "and God knows that’s essential:",
+   "ru": "и, видит Бог, это очень важно:",
+   "b": 808.33
+  },
+  {
+   "a": 808.39,
+   "fr": "il nous aide pour l’administration, pour le transport des choses, et tout.",
+   "en": "he helps us with the paperwork, with carrying things, everything.",
+   "ru": "он помогает нам с делами, с перевозкой и вообще со всем.",
+   "b": 812.96
+  },
+  {
+   "a": 813.99,
+   "fr": "Bref, c’est François Devers, qui avant s’occupait de la librairie du Globe.",
+   "en": "In short, it’s François Devers, who used to run the Librairie du Globe.",
+   "ru": "Словом, это Франсуа Девер, который раньше занимался книжным магазином «Глоб».",
+   "b": 818.06
+  },
+  {
+   "a": 818.12,
+   "fr": "Nous sommes deux, Françoise et moi, à initier les projets et à écrire.",
+   "en": "There are two of us, Françoise and I, who start the projects and write.",
+   "ru": "Нас двое, Франсуаза и я, — мы задумываем проекты и пишем.",
+   "b": 825.33
+  },
+  {
+   "a": 828.38,
+   "fr": "On fait des livres à 500 exemplaires, qui sont tous numérotés et signés.",
+   "en": "We make books in runs of 500 copies, all numbered and signed.",
+   "ru": "Мы выпускаем книги тиражом 500 экземпляров, все пронумерованы и подписаны.",
+   "b": 834.14
+  },
+  {
+   "a": 834.2,
+   "fr": "On les donne à quelques libraires, et on les vend. Je veux dire qu’on ne fait pas de dépôt.",
+   "en": "We give them to a few booksellers, and we sell them. I mean we don’t do sale or return.",
+   "ru": "Мы отдаём их нескольким книжным магазинам и продаём. То есть мы не даём на реализацию.",
+   "b": 842.49
+  },
+  {
+   "a": 842.55,
+   "fr": "C’est très important de ne pas faire de dépôt :",
+   "en": "Not doing sale or return is very important:",
+   "ru": "Очень важно не давать на реализацию:",
+   "b": 844.97
+  },
+  {
+   "a": 845.03,
+   "fr": "ça veut dire que le libraire est obligé de s’impliquer dans la vente du livre.",
+   "en": "it means the bookseller has to commit to selling the book.",
+   "ru": "это значит, что книготорговец должен сам заниматься продажей книги.",
+   "b": 849.62
+  },
+  {
+   "a": 850.23,
+   "fr": "Et on ne fait pas de dépôt pour plein de raisons, mais une des raisons,",
+   "en": "And we don’t do sale or return for all sorts of reasons, but one of them",
+   "ru": "Мы не даём на реализацию по многим причинам, но одна из них в том,",
+   "b": 853.37
+  },
+  {
+   "a": 853.43,
+   "fr": "c’est que, comme les livres sont numérotés, on ne peut pas se permettre qu’un livre soit abîmé,",
+   "en": "is that, since the books are numbered, we can’t afford for a book to be damaged,",
+   "ru": "что книги пронумерованы, и мы не можем допустить, чтобы книгу испортили,",
+   "b": 858.17
+  },
+  {
+   "a": 858.23,
+   "fr": "parce que du coup, le numéro… Du coup, ça change le rapport avec les libraires.",
+   "en": "because then the number… So it changes the relationship with booksellers.",
+   "ru": "потому что тогда номер… И от этого меняются отношения с книжными магазинами.",
+   "b": 864.51
+  },
+  {
+   "a": 864.57,
+   "fr": "Ça change le rapport avec les lecteurs.",
+   "en": "It changes the relationship with readers.",
+   "ru": "Меняются отношения с читателями.",
+   "b": 867.42
+  },
+  {
+   "a": 867.48,
+   "fr": "Et puis on a aussi imaginé une façon de diffuser les livres par abonnement,",
+   "en": "And then we also came up with a way of distributing the books by subscription,",
+   "ru": "А ещё мы придумали распространять книги по подписке,",
+   "b": 873.33
+  },
+  {
+   "a": 873.98,
+   "fr": "comme une espèce – je dis ça souvent – comme une espèce d’Amap :",
+   "en": "like a sort of — I often say this — like a sort of veg box scheme:",
+   "ru": "что-то вроде — я часто это говорю — фермерской корзины:",
+   "b": 877.86
+  },
+  {
+   "a": 879.02,
+   "fr": "tu ne sais pas ce que tu vas avoir, mais tu sais d’où ça vient.",
+   "en": "you don’t know what you’re going to get, but you know where it comes from.",
+   "ru": "ты не знаешь, что получишь, но знаешь, откуда это.",
+   "b": 884.35
+  },
+  {
+   "a": 884.41,
+   "fr": "Et les gens vendent comme ça des haricots ou des pommes de terre.",
+   "en": "People sell beans or potatoes that way.",
+   "ru": "Так продают фасоль или картошку.",
+   "b": 888.59
+  },
+  {
+   "a": 888.65,
+   "fr": "Eh bien, pourquoi ne vendraient-ils pas des livres ?",
+   "en": "So why shouldn’t they sell books?",
+   "ru": "Почему бы не продавать так и книги?",
+   "b": 891.92
+  },
+  {
+   "a": 891.98,
+   "fr": "On a réellement travaillé sur notre travail, sur nos quarante ans de travail.",
+   "en": "We really worked on our own work, on our forty years of work.",
+   "ru": "Мы по-настоящему пересмотрели свою работу, наши сорок лет работы.",
+   "b": 898.16
+  },
+  {
+   "a": 898.22,
+   "fr": "Et on se dit : voilà, vous avez lu dans notre traduction",
+   "en": "And we tell ourselves: right, you’ve read in our translation",
+   "ru": "И мы говорим: вот, вы читали в нашем переводе",
+   "b": 901.75
+  },
+  {
+   "a": 902.46,
+   "fr": "Tchékhov, ou *Le Maître et Marguerite*,",
+   "en": "Chekhov, or *The Master and Margarita*,",
+   "ru": "Чехова или «Мастера и Маргариту»,",
+   "b": 904.32
+  },
+  {
+   "a": 904.38,
+   "fr": "mais vous ne connaissez pas, par exemple, Ilia Zdanévitch.",
+   "en": "but you don’t know, for example, Ilia Zdanevich.",
+   "ru": "но вы не знаете, например, Илью Зданевича.",
+   "b": 909.05
+  },
+  {
+   "a": 909.98,
+   "fr": "Eh bien, lisez Ilia Zdanévitch.",
+   "en": "Well then, read Ilia Zdanevich.",
+   "ru": "Так прочтите Илью Зданевича.",
+   "b": 913.31
+  },
+  {
+   "a": 913.37,
+   "fr": "Ou bien le théâtre de Leonid Andreïev, vous ne le connaissez pas.",
+   "en": "Or Leonid Andreyev’s plays — you don’t know them.",
+   "ru": "Или театр Леонида Андреева — вы его не знаете.",
+   "b": 917.87
+  },
+  {
+   "a": 917.93,
+   "fr": "L’année prochaine, imaginez-vous, on va publier une pièce de théâtre d’Evgueni Tchirikov.",
+   "en": "Next year, just imagine, we are going to publish a play by Yevgeny Chirikov.",
+   "ru": "В следующем году, представьте себе, мы издадим пьесу Евгения Чирикова.",
+   "b": 925.66
+  },
+  {
+   "a": 925.72,
+   "fr": "Qui se souvient d’Evgueni Tchirikov ? Les spécialistes de l’âge d’argent, en Russie.",
+   "en": "Who remembers Yevgeny Chirikov? Specialists of the Silver Age, in Russia.",
+   "ru": "Кто помнит Евгения Чирикова? Специалисты по Серебряному веку, в России.",
+   "b": 930.46
+  },
+  {
+   "a": 930.52,
+   "fr": "Oui, voilà. Une pièce sublime, *Evreï* (*Les Juifs*), extraordinaire pièce.",
+   "en": "Yes, there. A sublime play, *Evrei* (*The Jews*), an extraordinary play.",
+   "ru": "Да, вот. Великолепная пьеса, «Евреи», необыкновенная пьеса.",
+   "b": 937.41
+  },
+  {
+   "a": 938.39,
+   "fr": "Là, en mai, on va publier les œuvres de Kari Unksova,",
+   "en": "And in May we are going to publish the works of Kari Unksova,",
+   "ru": "А в мае мы издадим стихи Кари Унксовой —",
+   "b": 943.45
+  },
+  {
+   "a": 943.51,
+   "fr": "qui est une poétesse sublime, qui n’a jamais rien publié de son vivant, naturellement,",
+   "en": "a sublime poet who never published anything in her lifetime, naturally,",
+   "ru": "великолепного поэта, которая, разумеется, ничего не опубликовала при жизни",
+   "b": 949.13
+  },
+  {
+   "a": 949.19,
+   "fr": "et qui a été assassinée en 1983 par le KGB,",
+   "en": "and who was murdered by the KGB in 1983,",
+   "ru": "и которую убил КГБ в 1983 году;",
+   "b": 952.33
+  },
+  {
+   "a": 952.39,
+   "fr": "et dont j’ai eu cette chance que le mari, à l’époque, m’a confié un manuscrit.",
+   "en": "and I had the good fortune that her husband, at the time, entrusted me with a manuscript.",
+   "ru": "мне посчастливилось: её муж тогда доверил мне рукопись.",
+   "b": 962.93
+  },
+  {
+   "a": 963.74,
+   "fr": "Et il a fallu tout ce temps-là – ce qui est tout à fait terrible,",
+   "en": "And it took all that time — which is quite terrible,",
+   "ru": "И понадобилось всё это время — что совершенно ужасно,",
+   "b": 967.62
+  },
+  {
+   "a": 967.68,
+   "fr": "c’est comme ça, la vie est comme ça –",
+   "en": "but that’s how it is, that’s life —",
+   "ru": "но так бывает, такова жизнь, —",
+   "b": 969.28
+  },
+  {
+   "a": 969.34,
+   "fr": "pour qu’on publie un recueil qui s’appelle *Rossia letom*.",
+   "en": "for us to publish a collection called *Rossiya letom*.",
+   "ru": "чтобы мы издали сборник «Россия летом».",
+   "b": 972.71
+  },
+  {
+   "a": 975.61,
+   "fr": "Et d’ailleurs ce titre est extraordinaire, parce que *Rossia letom*,",
+   "en": "And the title is extraordinary, by the way, because *Rossiya letom* —",
+   "ru": "И название это поразительное: «Россия летом» —",
+   "b": 979.79
+  },
+  {
+   "a": 979.85,
+   "fr": "est-ce que c’est la Russie en été, ou c’est la Russie dans l’été ?",
+   "en": "is it Russia in summer, or Russia within the summer?",
+   "ru": "это Россия в летнюю пору или Россия в лете?",
+   "b": 983.86
+  },
+  {
+   "a": 985.3,
+   "fr": "Et c’est pour ça qu’on a traduit *La Russie l’été*, pour qu’on ne puisse pas savoir.",
+   "en": "And that’s why we translated it as *La Russie l’été*, so that you can’t tell.",
+   "ru": "Поэтому мы и перевели «La Russie l’été» — чтобы нельзя было понять.",
+   "b": 991.55
+  },
+  {
+   "a": 991.61,
+   "fr": "Il y a peut-être aussi une connotation : le Léthé, comme le fleuve de l’oubli.",
+   "en": "Perhaps there’s also a connotation: Lethe, the river of forgetting.",
+   "ru": "Может быть, есть и ещё одна коннотация: Лета, река забвения.",
+   "q": true,
+   "b": 996.74
+  },
+  {
+   "a": 997.77,
+   "fr": "Exactement : le Léthé ou l’été, c’est exactement ça.",
+   "en": "Exactly: Lethe, or summer — *le Léthé*, *l’été* — that’s exactly it.",
+   "ru": "Именно: Лета или лето, именно так.",
+   "b": 1000.51
+  },
+  {
+   "a": 1000.57,
+   "fr": "Et donc c’est un livre sublime, extraordinaire, qui va paraître aux éditions Mesures en avril-mai,",
+   "en": "So it’s a sublime, extraordinary book, coming out from Éditions Mesures in April or May,",
+   "ru": "Это великолепная, необыкновенная книга, она выйдет в издательстве Mesures в апреле-мае,",
+   "b": 1007.71
+  },
+  {
+   "a": 1007.77,
+   "fr": "mais il existe déjà.",
+   "en": "but it already exists.",
+   "ru": "но она уже существует.",
+   "b": 1009.71
+  },
+  {
+   "a": 1009.77,
+   "fr": "Et donc là, on publie *Les Douze*.",
+   "en": "And right now we’re publishing *The Twelve*.",
+   "ru": "А сейчас мы издаём «Двенадцать».",
+   "b": 1013.54
+  },
+  {
+   "a": 1014.81,
+   "fr": "Tout d’un coup, je me suis vu capable de traduire *Les Douze*.",
+   "en": "All of a sudden I found myself able to translate *The Twelve*.",
+   "ru": "Я вдруг почувствовал, что могу перевести «Двенадцать».",
+   "b": 1019.39
+  },
+  {
+   "a": 1019.45,
+   "fr": "Voilà, des choses comme ça.",
+   "en": "That’s the sort of thing.",
+   "ru": "Вот такие вещи.",
+   "b": 1020.75
+  },
+  {
+   "a": 1020.81,
+   "fr": "Et puis en même temps, on publie le travail de Françoise, ses traductions,",
+   "en": "And at the same time we publish Françoise’s work, her translations,",
+   "ru": "И одновременно мы издаём работы Франсуазы: её переводы,",
+   "b": 1027.23
+  },
+  {
+   "a": 1027.29,
+   "fr": "son travail littéraire en prose, en poésie, et le mien aussi. Et voilà.",
+   "en": "her own writing in prose and poetry, and mine too. And there you are.",
+   "ru": "её прозу и стихи — и мои тоже. Вот.",
+   "b": 1034.26
+  },
+  {
+   "a": 1037.78,
+   "fr": "Et on essaie de voir comment ça marche. C’est très surprenant…",
+   "en": "And we’re trying to see how it goes. It’s very surprising…",
+   "ru": "И мы смотрим, как это работает. Это очень удивительно…",
+   "b": 1041.0
+  },
+  {
+   "a": 1041.06,
+   "fr": "Mais attendez, là, il y a du bois, on peut toucher du bois : ça marche. Enfin, ça marche…",
+   "en": "But wait, there’s wood here, let’s touch wood: it works. Well, it works…",
+   "ru": "Но подождите, тут есть дерево, постучим по дереву: получается. Ну, получается…",
+   "b": 1048.12
+  },
+  {
+   "a": 1048.18,
+   "fr": "Pour l’instant, le monde ne s’est pas écroulé.",
+   "en": "So far the world hasn’t collapsed.",
+   "ru": "Пока что мир не рухнул.",
+   "b": 1050.92
+  },
+  {
+   "a": 1050.98,
+   "fr": "Et finalement, vous avez remarquablement répondu à la question des cinq livres :",
+   "en": "And in the end you answered the five-books question remarkably well:",
+   "ru": "В итоге вы замечательно ответили на вопрос о пяти книгах:",
+   "q": true,
+   "b": 1055.96
+  },
+  {
+   "a": 1056.02,
+   "fr": "cinq livres qu’il faut lire, que vous envoyez vous-mêmes à vos abonnés.",
+   "en": "five books one must read, which you send to your subscribers yourselves.",
+   "ru": "пять книг, которые надо прочесть и которые вы сами рассылаете подписчикам.",
+   "q": true,
+   "b": 1060.68
+  },
+  {
+   "a": 1060.74,
+   "fr": "Exactement ! Cinq livres, absolument.",
+   "en": "Exactly! Five books, absolutely.",
+   "ru": "Именно! Пять книг, совершенно верно.",
+   "b": 1063.8
+  },
+  {
+   "a": 1063.86,
+   "fr": "Tu nous donnes 100 euros, et tu reçois dans l’année cinq livres.",
+   "en": "You give us 100 euros, and over the year you receive five books.",
+   "ru": "Ты даёшь нам сто евро и получаешь за год пять книг.",
+   "b": 1068.28
+  },
+  {
+   "a": 1068.34,
+   "fr": "Alors, en gros, au début, on dit les titres, mais ça ne vous dit rien,",
+   "en": "Basically, at the start, we give the titles, but they mean nothing to you,",
+   "ru": "В общем, вначале мы называем книги, но вам это ничего не говорит,",
+   "b": 1072.52
+  },
+  {
+   "a": 1072.58,
+   "fr": "parce que la plupart des lecteurs, ça ne leur dit strictement rien.",
+   "en": "because to most readers they mean absolutely nothing.",
+   "ru": "потому что большинству читателей они ровным счётом ничего не говорят.",
+   "b": 1075.96
+  },
+  {
+   "a": 1076.02,
+   "fr": "Mais chaque livre est fondamental pour nous,",
+   "en": "But every book is fundamental to us,",
+   "ru": "Но каждая книга для нас очень важна,",
+   "b": 1079.56
+  },
+  {
+   "a": 1079.62,
+   "fr": "et s’il est fondamental pour nous,",
+   "en": "and if it is fundamental to us,",
+   "ru": "а если она важна для нас,",
+   "b": 1082.2
+  },
+  {
+   "a": 1082.26,
+   "fr": "on est absolument persuadés qu’il peut être fondamental pour un lecteur.",
+   "en": "we are absolutely convinced it can be fundamental to a reader.",
+   "ru": "мы абсолютно уверены, что она может стать важной и для читателя.",
+   "b": 1087.79
+  },
+  {
+   "a": 1090.12,
+   "fr": "C’est aussi ça, cette espèce de chose :",
+   "en": "That’s also what it is, this sort of thing:",
+   "ru": "В этом тоже всё дело:",
+   "b": 1092.94
+  },
+  {
+   "a": 1093.0,
+   "fr": "si j’aime quelque chose, ça veut dire que quelqu’un d’autre peut…",
+   "en": "if I love something, it means someone else can…",
+   "ru": "если я что-то люблю, значит, и кто-то другой может…",
+   "b": 1096.86
+  },
+  {
+   "a": 1096.92,
+   "fr": "Et finalement, le travail du traducteur, c’est ça.",
+   "en": "And in the end, that’s what a translator’s work is.",
+   "ru": "И в конце концов, в этом и состоит работа переводчика.",
+   "b": 1100.62
+  },
+  {
+   "a": 1100.68,
+   "fr": "En gros, être traducteur, c’est dire ça :",
+   "en": "Basically, being a translator means saying this:",
+   "ru": "В сущности, быть переводчиком — значит говорить:",
+   "b": 1103.98
+  },
+  {
+   "a": 1104.04,
+   "fr": "« *J’aime quelque chose que tu ne connais pas. Tiens.* »",
+   "en": "“*I love something you don’t know. Here.*”",
+   "ru": "«*Я люблю то, чего ты не знаешь. Держи*».",
+   "b": 1107.14
+  }
+ ],
+ "paragraphes": [
+  0,
+  6,
+  8,
+  10,
+  20,
+  30,
+  45,
+  58,
+  62,
+  67,
+  87,
+  98,
+  101,
+  131,
+  147,
+  161,
+  175,
+  197,
+  199
+ ],
+ "notes": [
+  {
+   "cue": 3,
+   "type": "livre",
+   "titre": {
+    "fr": "Eugène Onéguine",
+    "en": "Eugene Onegin",
+    "ru": "Евгений Онегин"
+   },
+   "auteur": {
+    "fr": "Alexandre Pouchkine",
+    "en": "Alexander Pushkin",
+    "ru": "Александр Пушкин"
+   }
+  },
+  {
+   "cue": 9,
+   "type": "livre",
+   "titre": {
+    "fr": "Le Maître et Marguerite",
+    "en": "The Master and Margarita",
+    "ru": "Мастер и Маргарита"
+   },
+   "auteur": {
+    "fr": "Mikhaïl Boulgakov",
+    "en": "Mikhail Bulgakov",
+    "ru": "Михаил Булгаков"
+   }
+  },
+  {
+   "cue": 11,
+   "type": "personne",
+   "nom": {
+    "fr": "Efim Etkind",
+    "en": "Efim Etkind",
+    "ru": "Ефим Эткинд"
+   }
+  },
+  {
+   "cue": 46,
+   "type": "livre",
+   "titre": {
+    "fr": "Gilgamesh",
+    "en": "Gilgamesh",
+    "ru": "Гильгамеш"
+   },
+   "auteur": {
+    "fr": "Nikolaï Goumiliov",
+    "en": "Nikolai Gumilyov",
+    "ru": "Николай Гумилёв"
+   }
+  },
+  {
+   "cue": 77,
+   "type": "livre",
+   "titre": {
+    "fr": "Vie et destin",
+    "en": "Life and Fate",
+    "ru": "Жизнь и судьба"
+   },
+   "auteur": {
+    "fr": "Vassili Grossman",
+    "en": "Vasily Grossman",
+    "ru": "Василий Гроссман"
+   }
+  },
+  {
+   "cue": 79,
+   "type": "livre",
+   "titre": {
+    "fr": "Les Frères Karamazov",
+    "en": "The Brothers Karamazov",
+    "ru": "Братья Карамазовы"
+   },
+   "auteur": {
+    "fr": "Fiodor Dostoïevski",
+    "en": "Fyodor Dostoevsky",
+    "ru": "Фёдор Достоевский"
+   }
+  },
+  {
+   "cue": 79,
+   "type": "livre",
+   "titre": {
+    "fr": "Guerre et Paix",
+    "en": "War and Peace",
+    "ru": "Война и мир"
+   },
+   "auteur": {
+    "fr": "Léon Tolstoï",
+    "en": "Leo Tolstoy",
+    "ru": "Лев Толстой"
+   }
+  },
+  {
+   "cue": 115,
+   "type": "personne",
+   "nom": {
+    "fr": "Françoise Morvan",
+    "en": "Françoise Morvan",
+    "ru": "Франсуаза Морван"
+   }
+  },
+  {
+   "cue": 136,
+   "type": "livre",
+   "titre": {
+    "fr": "L’Appartement",
+    "en": "L’Appartement",
+    "ru": "L’Appartement"
+   },
+   "auteur": {
+    "fr": "André Markowicz",
+    "en": "André Markowicz",
+    "ru": "Андре Маркович"
+   }
+  },
+  {
+   "cue": 175,
+   "type": "personne",
+   "nom": {
+    "fr": "Kari Unksova",
+    "en": "Kari Unksova",
+    "ru": "Кари Унксова"
+   }
+  },
+  {
+   "cue": 184,
+   "type": "livre",
+   "titre": {
+    "fr": "La Russie l’été",
+    "en": "La Russie l’été",
+    "ru": "Россия летом"
+   },
+   "auteur": {
+    "fr": "Kari Unksova",
+    "en": "Kari Unksova",
+    "ru": "Кари Унксова"
+   }
+  },
+  {
+   "cue": 189,
+   "type": "livre",
+   "titre": {
+    "fr": "Les Douze",
+    "en": "The Twelve",
+    "ru": "Двенадцать"
+   },
+   "auteur": {
+    "fr": "Alexandre Blok",
+    "en": "Alexander Blok",
+    "ru": "Александр Блок"
+   }
+  }
+ ],
+ "chapitres": [
+  {
+   "cue": 0,
+   "fr": "Aux côtés de Pouchkine",
+   "en": "Alongside Pushkin",
+   "ru": "Рядом с Пушкиным"
+  },
+  {
+   "cue": 30,
+   "fr": "Des cercles autour de Pétersbourg",
+   "en": "Circles around Petersburg",
+   "ru": "Круги вокруг Петербурга"
+  },
+  {
+   "cue": 62,
+   "fr": "Cinq livres",
+   "en": "Five books",
+   "ru": "Пять книг"
+  },
+  {
+   "cue": 98,
+   "fr": "Une maison",
+   "en": "A house",
+   "ru": "Дом"
+  },
+  {
+   "cue": 147,
+   "fr": "Cinq livres par an",
+   "en": "Five books a year",
+   "ru": "Пять книг в год"
+  }
+ ],
+ "cartons": []
+}

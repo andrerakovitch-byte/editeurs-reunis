@@ -110,6 +110,13 @@ function test_surtitres_les_cartons_et_les_chapitres_se_tiennent() {
 	foreach ( glob( ER_RACINE . '/plugin/er-librairie/donnees/reels/*.json' ) as $fichier ) {
 		$t = json_decode( (string) file_get_contents( $fichier ), true );
 		$n = count( $t['cues'] );
+		$fin = 0;
+		foreach ( $t['cues'] as $i => $c ) {
+			if ( isset( $c['b'] ) ) {
+				vrai( $c['a'] >= $fin && $c['b'] > $c['a'], basename( $fichier ) . ' : la réplique ' . $i . ' suit la précédente' );
+				$fin = $c['b'];
+			}
+		}
 		foreach ( $t['chapitres'] ?? array() as $h ) {
 			vrai( $h['cue'] >= 0 && $h['cue'] < $n && '' !== $h['fr'] && '' !== $h['en'] && '' !== $h['ru'], basename( $fichier ) . ' : un chapitre accroché, en trois langues' );
 		}
