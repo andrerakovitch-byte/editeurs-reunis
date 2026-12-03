@@ -554,6 +554,10 @@ Toutes arrivent par un paquet `videos-…` (une publication du dépôt, `wp er v
 `"format": "horizontal"` marque une vidéo couchée, `"versions"` donne les versions sous-titrées et `"video"` la vidéo
 seule d'une vidéo longue. `wp er videos retirer <slug>` met une vidéo à la corbeille (une ancienne, remplacée).
 
+Pour YouTube et les réseaux, hors du site : les versions sous-titrées dans l'image (le cartouche nuit, en Garamond) et
+les vignettes. Une vignette, comme le carton de présentation au début d'une vidéo, porte toujours le logo
+« Centre Soljenitsyne » en grand, en Garamond, sous le titre, qui reste l'information principale (André, 3 déc. 2026).
+
 ## Le journal
 
 Un article garde sa signature (« Par Yves Hamant », qui mène à sa page d'auteur s'il en a une), ses rubriques (les
