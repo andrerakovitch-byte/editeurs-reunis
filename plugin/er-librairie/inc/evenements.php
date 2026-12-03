@@ -127,6 +127,7 @@ function er_evt_champs() {
 		'er_videos'      => array( __( 'Vidéos et enregistrements', 'er-librairie' ), 'liens', __( 'Un lien par ligne : YouTube, Vimeo, SoundCloud, Dailymotion, Spotify, Facebook, ou un fichier de la médiathèque. Pour un titre : « Titre | lien ».', 'er-librairie' ) ),
 		'er_animation'   => array( __( 'Animation', 'er-librairie' ), 'texte', __( 'Parmi les intervenants, ceux qui animent la rencontre : leurs noms, séparés par des virgules. Ils ont leur ligne à part, et leurs livres ne s’ajoutent pas d’eux-mêmes.', 'er-librairie' ) ),
 		'er_livres'      => array( __( 'Livres liés', 'er-librairie' ), 'texte', __( 'Leurs références (ou identifiants), séparées par des virgules. Les livres des intervenants qui sont aussi des auteurs s’y ajoutent (pas ceux de qui anime).', 'er-librairie' ) ),
+		'er_texte_relu'  => array( __( 'Texte relu', 'er-librairie' ), 'case', __( 'Le texte de la rencontre (la transcription du script, importée par « wp er evenements texte ») a été relu : la page le dit.', 'er-librairie' ) ),
 		'er_produit'     => array( __( 'Billet', 'er-librairie' ), 'interne', '' ),
 		'er_wix'         => array( __( 'Ancien site', 'er-librairie' ), 'interne', '' ),
 	);
@@ -509,6 +510,15 @@ function er_evt_boite( $post ) {
 			case 'liens':
 				echo '<textarea class="large-text code" rows="4" id="' . esc_attr( $cle ) . '" name="' . esc_attr( $cle ) . '">' . esc_textarea( $valeur ) . '</textarea>';
 				break;
+			case 'case':
+				$minute = function_exists( 'er_rcn_texte_minute' ) ? er_rcn_texte_minute( $post->ID ) : null;
+				echo '<input type="hidden" name="' . esc_attr( $cle ) . '" value=""><label><input type="checkbox" id="' . esc_attr( $cle ) . '" name="' . esc_attr( $cle ) . '" value="1"' . checked( '1', $valeur, false ) . '> '
+					. esc_html(
+						$minute
+							? sprintf( /* translators: %d: le nombre de phrases */ _n( 'La rencontre a son texte (%d phrase).', 'La rencontre a son texte (%d phrases).', count( $minute['cues'] ), 'er-librairie' ), count( $minute['cues'] ) )
+							: __( 'Pas encore de texte.', 'er-librairie' )
+					) . '</label>';
+				break;
 			case 'langue':
 			case 'inscription':
 			case 'etat':
@@ -549,6 +559,9 @@ add_action(
 					break;
 				case 'liens':
 					$valeur = sanitize_textarea_field( $valeur );
+					break;
+				case 'case':
+					$valeur = '1' === $valeur ? '1' : '';
 					break;
 				default:
 					$valeur = sanitize_text_field( $valeur );
@@ -786,23 +799,39 @@ function er_evt_bloc_infos( $id ) {
 			$html .= '<p class="er-evt-actions"><a class="er-evt-bouton" href="#revoir">' . esc_html__( 'Revoir la rencontre', 'er-librairie' ) . '</a></p>';
 		}
 	} else {
-		$inscription = (string) get_post_meta( $id, 'er_inscription', true );
-		$billet      = er_evt_billet( $id );
-		if ( 'complet' === $etat || ( $billet && ! $billet->is_in_stock() ) ) {
-			$html .= '<p class="er-evt-etat">' . esc_html__( 'Complet.', 'er-librairie' ) . '</p>';
-		} elseif ( $billet && $billet->is_purchasable() ) {
-			$max   = $billet->managing_stock() ? min( 10, (int) $billet->get_stock_quantity() ) : 10;
-			$texte = 'gratuite' === $inscription ? __( 'S’inscrire', 'er-librairie' ) : __( 'Réserver', 'er-librairie' );
-			$html .= '<form class="er-evt-actions er-evt-reserver" method="post" action="' . esc_url( get_permalink( $id ) ) . '">'
-				. '<label class="er-evt-nombre"><span>' . esc_html__( 'Places', 'er-librairie' ) . '</span>'
-				. '<input type="number" name="quantity" value="1" min="1" max="' . esc_attr( $max ) . '" inputmode="numeric"></label>'
-				. '<button type="submit" class="er-evt-bouton" name="add-to-cart" value="' . esc_attr( $billet->get_id() ) . '">' . esc_html( $texte ) . '</button>'
-				. '</form>';
-		} elseif ( in_array( $inscription, array( 'billetterie', 'gratuite' ), true ) ) {
-			$html .= '<p class="er-evt-etat">' . esc_html__( 'Les réservations ouvrent bientôt.', 'er-librairie' ) . '</p>';
-		}
+		$html .= er_evt_action( $id );
 	}
 	return '<div class="er-evt-tete">' . $html . '</div>';
+}
+
+/**
+ * Ce qu'on peut faire pour une rencontre à venir : le nombre de places et « Réserver » (ou « S'inscrire »), qui met le
+ * billet au panier ; ou « Complet. », ou « Les réservations ouvrent bientôt. » ; rien pour une entrée libre.
+ *
+ * @param int $id La rencontre.
+ */
+function er_evt_action( $id ) {
+	$etat        = (string) get_post_meta( $id, 'er_etat', true );
+	$html        = '';
+	$inscription = (string) get_post_meta( $id, 'er_inscription', true );
+	$billet      = er_evt_billet( $id );
+	if ( 'complet' === $etat || ( $billet && ! $billet->is_in_stock() ) ) {
+		$html .= '<p class="er-evt-etat">' . esc_html__( 'Complet.', 'er-librairie' ) . '</p>';
+	} elseif ( $billet && $billet->is_purchasable() ) {
+		$max   = $billet->managing_stock() ? min( 10, (int) $billet->get_stock_quantity() ) : 10;
+		$texte = 'gratuite' === $inscription ? __( 'S’inscrire', 'er-librairie' ) : __( 'Réserver', 'er-librairie' );
+		$html .= '<form class="er-evt-actions er-evt-reserver" method="post" action="' . esc_url( get_permalink( $id ) ) . '">'
+			. '<label class="er-evt-nombre"><span>' . esc_html__( 'Places', 'er-librairie' ) . '</span>'
+			// Le moins et le plus (le script les fait marcher ; sans lui, on tape le nombre).
+			. '<span class="er-evt-nombre-champ"><button type="button" class="er-evt-pas" data-pas="-1" aria-label="' . esc_attr__( 'Une place de moins', 'er-librairie' ) . '">−</button>'
+			. '<input type="number" name="quantity" value="1" min="1" max="' . esc_attr( $max ) . '" inputmode="numeric">'
+			. '<button type="button" class="er-evt-pas" data-pas="1" aria-label="' . esc_attr__( 'Une place de plus', 'er-librairie' ) . '">+</button></span></label>'
+			. '<button type="submit" class="er-evt-bouton" name="add-to-cart" value="' . esc_attr( $billet->get_id() ) . '">' . esc_html( $texte ) . ' <span aria-hidden="true">→</span></button>'
+			. '</form>';
+	} elseif ( in_array( $inscription, array( 'billetterie', 'gratuite' ), true ) ) {
+		$html .= '<p class="er-evt-etat">' . esc_html__( 'Les réservations ouvrent bientôt.', 'er-librairie' ) . '</p>';
+	}
+	return $html;
 }
 
 /**
@@ -842,6 +871,10 @@ function er_evt_lecteur( $url ) {
  */
 function er_evt_bloc_videos( $id ) {
 	$videos = ER_EVT === get_post_type( $id ) ? er_evt_videos( $id ) : array();
+	// Une rencontre passée montre sa première vidéo en tête de page (er_rcn_bloc_tete()) : ici, les autres.
+	if ( $videos && er_evt_passee( $id ) && 'annule' !== get_post_meta( $id, 'er_etat', true ) && function_exists( 'er_rcn_video' ) ) {
+		array_shift( $videos );
+	}
 	if ( ! $videos ) {
 		return '';
 	}
@@ -1102,6 +1135,33 @@ function er_evt_carte( $p ) {
 }
 
 /**
+ * Les espaces insécables d'une date et d'une heure : « 9 novembre » et « 18 h 30 » ne se coupent pas ; la ligne peut
+ * tourner après la virgule.
+ *
+ * @param string $quand « lundi 9 novembre, 18 h 30 ».
+ */
+function er_evt_insecables( $quand ) {
+	$quand = preg_replace( '/(\d)(er)? (?=\p{L})/u', "\$1\$2\u{00A0}", $quand );
+	$quand = preg_replace( '/ h( |$)/u', "\u{00A0}h\$1", $quand );
+	return preg_replace( '/h (\d)/u', "h\u{00A0}\$1", $quand );
+}
+
+/**
+ * Le titre d'une rencontre au milieu d'une phrase, en HTML : un premier mot commun en bas de casse (« …, rencontre
+ * avec »), les titres d'œuvres en italique, le russe dans lang="ru".
+ *
+ * @param string $titre Le titre, en texte.
+ */
+function er_evt_titre_phrase( $titre ) {
+	$communs = array( 'Rencontre', 'Présentation', 'Soirée', 'Conférence', 'Lecture', 'Projection', 'Table', 'Concert', 'Hommage', 'Débat', 'Atelier', 'Signature', 'Inauguration', 'Vernissage', 'Cycle', 'Dialogue', 'Entretien' );
+	if ( in_array( strtok( $titre, ' ' ), $communs, true ) ) {
+		$titre = mb_strtolower( mb_substr( $titre, 0, 1 ) ) . mb_substr( $titre, 1 );
+	}
+	$titre = esc_html( $titre );
+	return er_evt_langue_ru( function_exists( 'er_titre_oeuvres' ) ? er_titre_oeuvres( $titre ) : $titre );
+}
+
+/**
  * « À venir », en une phrase (planche « N2 · Le programme, en une phrase », reprise dans « N4 ») : chaque rencontre,
  * sa date en gris puis son titre en lien, séparées par des points-virgules, comme sur l'affiche du programme ; puis
  * l'exposition du moment. Justifiée, en grand Garamond (12-rencontres.css).
@@ -1110,7 +1170,6 @@ function er_evt_carte( $p ) {
  */
 function er_evt_phrase( $liste ) {
 	$annee    = wp_date( 'Y', null, er_evt_fuseau() );
-	$communs  = array( 'Rencontre', 'Présentation', 'Soirée', 'Conférence', 'Lecture', 'Projection', 'Table', 'Concert', 'Hommage', 'Débat', 'Atelier', 'Signature', 'Inauguration', 'Vernissage', 'Cycle', 'Dialogue', 'Entretien' );
 	$morceaux = array();
 	foreach ( $liste as $p ) {
 		$d     = er_evt_date( $p->ID );
@@ -1120,18 +1179,9 @@ function er_evt_phrase( $liste ) {
 			if ( '00:00' !== $d->format( 'H:i' ) ) {
 				$quand .= ', ' . er_evt_heure( $d );
 			}
-			// Insécables : « 9 novembre » et « 18 h 30 » ne se coupent pas ; la ligne peut tourner après la virgule.
-			$quand = preg_replace( '/(\d)(er)? (?=\p{L})/u', "\$1\$2\u{00A0}", $quand );
-			$quand = preg_replace( '/ h( |$)/u', "\u{00A0}h\$1", $quand );
-			$quand = preg_replace( '/h (\d)/u', "h\u{00A0}\$1", $quand );
+			$quand = er_evt_insecables( $quand );
 		}
-		$titre = html_entity_decode( get_the_title( $p->ID ), ENT_QUOTES, 'UTF-8' );
-		$mot   = strtok( $titre, ' ' );
-		if ( in_array( $mot, $communs, true ) ) { // « …, rencontre avec » : en bas de casse au milieu de la phrase.
-			$titre = mb_strtolower( mb_substr( $titre, 0, 1 ) ) . mb_substr( $titre, 1 );
-		}
-		$titre      = esc_html( $titre );
-		$titre      = er_evt_langue_ru( function_exists( 'er_titre_oeuvres' ) ? er_titre_oeuvres( $titre ) : $titre );
+		$titre      = er_evt_titre_phrase( html_entity_decode( get_the_title( $p->ID ), ENT_QUOTES, 'UTF-8' ) );
 		$annulee    = 'annule' === get_post_meta( $p->ID, 'er_etat', true );
 		$morceaux[] = ( '' !== $quand ? '<span class="er-evts-quand">' . esc_html( $quand ) . '</span>, ' : '' )
 			. '<a href="' . esc_url( get_permalink( $p ) ) . '">' . $titre . '</a>'

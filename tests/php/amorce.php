@@ -341,6 +341,44 @@ function get_the_post_thumbnail( $p, $taille = '', $attributs = array() ) {
 	return $GLOBALS['er_test_affiches'][ $id ] ?? '';
 }
 defined( 'DAY_IN_SECONDS' ) || define( 'DAY_IN_SECONDS', 86400 );
+// La page d'une rencontre (inc/rencontre.php) : les métas qu'on écrit, le chapô, les liens.
+if ( ! function_exists( 'get_transient' ) ) {
+	function get_transient( $cle ) {
+		return $GLOBALS['er_test_transients'][ $cle ] ?? false;
+	}
+	function set_transient( $cle, $valeur, $duree = 0 ) {
+		$GLOBALS['er_test_transients'][ $cle ] = $valeur;
+		return true;
+	}
+}
+function update_post_meta( $id, $cle, $valeur ) {
+	$GLOBALS['er_test_articles'][ $id ]['metas'][ $cle ] = is_string( $valeur ) ? stripslashes( $valeur ) : $valeur;
+	return true;
+}
+function delete_post_meta( $id, $cle ) {
+	unset( $GLOBALS['er_test_articles'][ $id ]['metas'][ $cle ] );
+	return true;
+}
+function wp_slash( $valeur ) {
+	return is_string( $valeur ) ? addslashes( $valeur ) : $valeur;
+}
+function get_page_by_path( $chemin, $sortie = null, $type = 'page' ) {
+	return null;
+}
+function has_excerpt( $id = 0 ) {
+	return '' !== (string) ( $GLOBALS['er_test_articles'][ $id ]['post']->post_excerpt ?? '' );
+}
+function get_the_excerpt( $id = 0 ) {
+	return (string) ( $GLOBALS['er_test_articles'][ $id ]['post']->post_excerpt ?? '' );
+}
+function add_query_arg( $cle, $valeur = null, $url = '' ) {
+	$args = is_array( $cle ) ? $cle : array( $cle => $valeur );
+	$url  = is_array( $cle ) ? (string) $valeur : (string) $url;
+	return $url . ( false === strpos( $url, '?' ) ? '?' : '&' ) . http_build_query( $args );
+}
+function get_term_link( $terme ) {
+	return 'https://exemple.test/auteur/' . ( is_object( $terme ) ? $terme->slug : $terme ) . '/';
+}
 function taxonomy_exists( $t ) {
 	return true;
 }
@@ -492,6 +530,7 @@ foreach ( array(
 	'plugin/er-bascule/inc/recoupement.php',
 	'plugin/er-librairie/inc/evenements.php',
 	'plugin/er-librairie/inc/medias.php',
+	'plugin/er-librairie/inc/rencontre.php',
 	'theme/editeurs-reunis/inc/bande.php',
 	'theme/editeurs-reunis/inc/tete.php',
 	'theme/editeurs-reunis/inc/fil.php',

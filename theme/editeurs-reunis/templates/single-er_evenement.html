@@ -1,32 +1,33 @@
 <!-- wp:template-part {"slug":"header","tagName":"header","className":"er-haut"} /-->
 
-<!-- wp:group {"tagName":"main","className":"er-evt","layout":{"type":"constrained"}} -->
-<main class="wp-block-group er-evt">
+<!-- wp:group {"tagName":"main","className":"er-rcn","layout":{"type":"constrained"}} -->
+<main class="wp-block-group er-rcn">
 	<!-- wp:editeurs-reunis/fil /-->
-	<!-- wp:group {"align":"wide","className":"er-evt-grille","layout":{"type":"default"}} -->
-	<div class="wp-block-group alignwide er-evt-grille">
-		<!-- wp:group {"className":"er-evt-affiche-colonne","layout":{"type":"default"}} -->
-		<div class="wp-block-group er-evt-affiche-colonne">
-			<!-- wp:post-featured-image {"sizeSlug":"large","className":"er-evt-affiche-grande"} /-->
+	<!-- wp:er/rencontre-tete /-->
+	<!-- wp:group {"align":"wide","className":"er-rcn-grille","layout":{"type":"default"}} -->
+	<div class="wp-block-group alignwide er-rcn-grille">
+		<!-- wp:group {"className":"er-rcn-affiche-colonne","layout":{"type":"default"}} -->
+		<div class="wp-block-group er-rcn-affiche-colonne">
+			<!-- wp:er/rencontre-affiche /-->
 		</div>
 		<!-- /wp:group -->
 
-		<!-- wp:group {"className":"er-evt-colonne","layout":{"type":"default"}} -->
-		<div class="wp-block-group er-evt-colonne">
-			<!-- wp:er/evenement-surtitre /-->
-			<!-- wp:post-title {"level":1,"className":"er-evt-titre"} /-->
-			<!-- wp:er/evenement-infos /-->
-			<!-- wp:post-content {"className":"er-evt-texte-long","layout":{"type":"default"}} /-->
+		<!-- wp:group {"className":"er-rcn-colonne","layout":{"type":"default"}} -->
+		<div class="wp-block-group er-rcn-colonne">
+			<!-- wp:er/rencontre-chapo /-->
+			<!-- wp:post-content {"className":"er-rcn-texte-long","layout":{"type":"default"}} /-->
 			<!-- wp:er/evenement-videos /-->
 			<!-- wp:er/evenement-livres /-->
 			<!-- wp:er/expo-liee /-->
 			<!-- wp:er/etiquettes /-->
 			<!-- wp:er/proches /-->
-			<!-- wp:er/evenement-retour /-->
 		</div>
 		<!-- /wp:group -->
 	</div>
 	<!-- /wp:group -->
+	<!-- wp:er/rencontre-texte /-->
+	<!-- wp:er/rencontre-revoir /-->
+	<!-- wp:er/evenement-retour /-->
 </main>
 <!-- /wp:group -->
 

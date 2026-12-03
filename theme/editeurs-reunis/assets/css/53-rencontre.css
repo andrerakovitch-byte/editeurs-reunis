@@ -1,0 +1,311 @@
+/* --------------------------------------------------------------------------
+   La page d'une rencontre (les blocs er/rencontre-* de l'extension, inc/rencontre.php ; planches « E3 · La phrase »
+   et « X1 · Le texte sous la salle », 3 déc. 2026). À venir : la phrase en grand Garamond, la barre de réservation,
+   l'affiche en couleur et le texte. Passée : la vidéo d'abord, la phrase, l'affiche en noir et blanc, le texte de la
+   rencontre (la transcription) et d'autres rencontres à revoir. Des rectangles, jamais de bulle.
+   -------------------------------------------------------------------------- */
+
+.er-rcn {
+	--er-rcn-gar: "EB Garamond", Garamond, "Times New Roman", serif;
+	--er-rcn-pale: #8C8C87;
+	padding-block: 0 var(--wp--preset--spacing--60);
+}
+
+/* Ce qui ne se lit qu'à voix haute (le nom du bouton de lecture, du champ de recherche). */
+.er-rcn .screen-reader-text { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* La tête : la forme et le cycle, puis la phrase. */
+.er-rcn-haut { margin-top: clamp(2.5rem, 6vw, 5.5rem); }
+.er-rcn-haut.est-passee { margin-top: clamp(1.5rem, 4.4vw, 4rem); }
+.er-rcn-sur {
+	margin: 0 0 1.75rem;
+	font-size: 0.6875rem;
+	font-weight: 600;
+	line-height: 1.4;
+	letter-spacing: 0.16em;
+	text-transform: uppercase;
+	color: var(--wp--preset--color--discret);
+}
+.er-rcn-sur a { color: inherit; text-decoration: none; }
+.er-rcn-sur a:hover { color: var(--wp--preset--color--contrast); text-decoration: underline; text-underline-offset: 0.2em; }
+.er-rcn-haut.est-passee .er-rcn-tete { margin-top: clamp(1.75rem, 3.4vw, 3rem); }
+.er-rcn-phrase {
+	margin: 0;
+	font-family: var(--er-rcn-gar);
+	font-size: clamp(1.75rem, 4.7vw, 4.25rem); /* 68 px à 1 440. */
+	font-weight: 400;
+	font-feature-settings: "liga", "onum";
+	line-height: 1.08;
+	letter-spacing: -0.012em;
+	text-align: justify;
+	hyphens: auto;
+	-webkit-hyphens: auto;
+}
+.er-rcn-haut.est-passee .er-rcn-phrase { font-size: clamp(1.625rem, 4vw, 3.625rem); }
+.er-rcn-quand { color: var(--er-rcn-pale); hyphens: manual; -webkit-hyphens: manual; }
+.er-rcn-phrase em { hyphens: manual; -webkit-hyphens: manual; } /* un titre de livre ne se coupe pas */
+
+/* La barre de réservation, entre un filet noir et un filet gris. */
+.er-rcn-barre {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: space-between;
+	align-items: flex-end;
+	gap: 1.5rem 2rem;
+	margin-top: clamp(2rem, 3.9vw, 3.5rem);
+	padding-block: 1.5rem;
+	border-top: 1px solid var(--wp--preset--color--contrast);
+	border-bottom: var(--er-filet);
+}
+.er-rcn-entree { margin: 0; font-size: 0.9375rem; line-height: 1.6; }
+.er-rcn-entree-mot { display: block; }
+.er-rcn-lieu { display: block; color: var(--wp--preset--color--discret); }
+.er-rcn-lieu a { color: inherit; text-underline-offset: 0.2em; }
+.er-rcn-lieu a:hover { color: var(--wp--preset--color--contrast); }
+.er-rcn-barre .er-evt-actions { flex-wrap: nowrap; gap: 12px; margin: 0; }
+.er-rcn-barre .er-evt-nombre { gap: 6px; font-size: 0.75rem; font-weight: 500; }
+.er-evt-nombre-champ { display: inline-flex; height: 50px; border: 1px solid var(--wp--preset--color--contrast); background: var(--wp--preset--color--base); }
+.er-evt-pas {
+	display: grid;
+	place-items: center;
+	width: 44px;
+	padding: 0;
+	border: 0;
+	background: transparent;
+	font: inherit;
+	font-size: 1.125rem;
+	color: var(--wp--preset--color--contrast);
+	cursor: pointer;
+}
+.er-evt-pas:hover { background: var(--wp--preset--color--doux); }
+.er-rcn-barre .er-evt-nombre input {
+	width: 46px;
+	padding: 0;
+	border: 0;
+	border-inline: 1px solid var(--wp--preset--color--contrast);
+	border-radius: 0;
+	background: transparent;
+	font-size: 1rem;
+	font-weight: 600;
+	text-align: center;
+	-moz-appearance: textfield;
+	appearance: textfield;
+}
+.er-rcn-barre .er-evt-nombre input::-webkit-inner-spin-button,
+.er-rcn-barre .er-evt-nombre input::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+.er-rcn-barre .er-evt-bouton {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 12px;
+	height: 50px;
+	padding: 0 30px;
+	border-radius: 0;
+	font-size: 0.9375rem;
+	font-weight: 600;
+	letter-spacing: 0.01em;
+}
+.er-rcn-barre .er-evt-etat { margin: 0; font-size: 0.9375rem; }
+.er-rcn-etat { margin: 2rem 0 0; font-size: 0.9375rem; font-weight: 600; }
+.er-rcn-annulee { color: var(--wp--preset--color--reliure); }
+
+/* La vidéo, sur toute la largeur : l'image de YouTube et le carré « Lire », puis la vidéo elle-même au clic. */
+.er-rcn-video { position: relative; aspect-ratio: 16 / 9; background: #000; container-type: inline-size; }
+.er-rcn-video-lire { position: absolute; inset: 0; display: block; color: var(--wp--preset--color--base); }
+.er-rcn-video-lire img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.er-rcn-jouer {
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	display: grid;
+	place-items: center;
+	width: clamp(56px, 6.7vw, 96px);
+	height: clamp(56px, 6.7vw, 96px);
+	background: var(--wp--preset--color--contrast);
+	transform: translate(-50%, -50%);
+	transition: background var(--er-transition);
+}
+.er-rcn-jouer svg { width: 42%; height: 42%; margin-left: 4%; }
+.er-rcn-video-lire:hover .er-rcn-jouer { background: var(--wp--preset--color--encre-2); }
+.er-rcn-video-lire:focus-visible { outline: 3px solid var(--wp--preset--color--base); outline-offset: -8px; }
+.er-rcn-video iframe,
+.er-rcn-video .er-evt-lecteur,
+.er-rcn-video .er-evt-lecteur iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+/* Les sous-titres, quand la rencontre a son texte : la phrase du moment, sur un rectangle sombre ; le choix dans le coin. */
+.er-rcn-sous-titre {
+	position: absolute;
+	left: 50%;
+	bottom: 12%;
+	max-width: 78%;
+	margin: 0;
+	padding: 0.25em 0.6em;
+	background: rgba(0, 0, 0, 0.66);
+	color: #FFFFFF;
+	font-size: clamp(0.8125rem, 1.9cqi, 1.375rem);
+	font-weight: 500;
+	line-height: 1.3;
+	text-align: center;
+	transform: translateX(-50%);
+	pointer-events: none;
+}
+.er-rcn-sous-titre[hidden], .er-rcn-st[hidden] { display: none; }
+.er-rcn-st {
+	position: absolute;
+	top: 14px;
+	right: 14px;
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	height: 32px;
+	padding: 0 12px;
+	border: 0;
+	background: rgba(0, 0, 0, 0.66);
+	color: #FFFFFF;
+	font: inherit;
+	font-size: 0.8125rem;
+	font-weight: 600;
+	cursor: pointer;
+}
+.er-rcn-st-marque { display: grid; place-items: center; height: 16px; padding: 0 3px; border: 1px solid currentColor; font-size: 0.5625rem; letter-spacing: 0.04em; }
+.er-rcn-st[aria-pressed="false"] { color: rgba(255, 255, 255, 0.6); }
+.er-rcn-st[aria-pressed="false"] .er-rcn-st-marque { text-decoration: line-through; }
+
+/* Dessous : l'affiche dans la marge, le chapô et le texte sur deux colonnes. */
+.er-rcn-grille {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	column-gap: 12px;
+	align-items: start;
+	margin-top: clamp(3rem, 5.6vw, 5rem);
+}
+.er-rcn-haut.est-passee + .er-rcn-grille { padding-top: clamp(2.5rem, 4.4vw, 4rem); border-top: var(--er-filet); }
+.er-rcn-affiche-colonne { position: sticky; top: calc(var(--wp-admin--admin-bar--height, 0px) + var(--er-ligne, 48px) + 2rem); padding-right: clamp(1.5rem, 3.9vw, 3.5rem); }
+.er-rcn-affiche { margin: 0; }
+.er-rcn-affiche img { display: block; width: 100%; height: auto; }
+.er-rcn-affiche.est-passee { max-width: 240px; }
+.er-rcn-affiche.est-passee img { filter: grayscale(1) contrast(1.04); }
+.er-rcn-colonne { grid-column: 2 / 4; min-width: 0; }
+.er-rcn-chapo {
+	margin: 0 0 2rem;
+	font-family: var(--er-rcn-gar);
+	font-size: clamp(1.375rem, 2.3vw, 2rem);
+	line-height: 1.16;
+	letter-spacing: -0.005em;
+	text-wrap: pretty;
+}
+.er-rcn-texte-long {
+	font-family: var(--er-rcn-gar);
+	font-size: 1.3125rem;
+	font-feature-settings: "liga", "onum";
+	line-height: 1.42;
+	hyphens: auto;
+	-webkit-hyphens: auto;
+	overflow-wrap: break-word;
+}
+.er-rcn-texte-long > * { max-width: none; margin-block: 0 0.9em; }
+.er-rcn-texte-long :is(figure, img, iframe, .wp-block-embed) { break-inside: avoid; }
+@media (min-width: 1100px) {
+	.er-rcn-texte-long { column-count: 2; column-gap: 48px; }
+}
+
+/* Le texte de la rencontre (planche X1) : la marge, puis les passages. */
+.er-rcn-texte {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	column-gap: 12px;
+	align-items: start;
+	margin-top: clamp(3.5rem, 6.7vw, 6rem);
+	padding-top: clamp(3rem, 6.1vw, 5.5rem);
+	border-top: var(--er-filet);
+}
+.er-rcn-texte-marge { position: sticky; top: calc(var(--wp-admin--admin-bar--height, 0px) + var(--er-ligne, 48px) + 2rem); padding-right: clamp(1.5rem, 3.9vw, 3.5rem); }
+.er-rcn-texte-titre { margin: 0; font-family: var(--er-rcn-gar); font-size: clamp(1.875rem, 2.8vw, 2.5rem); font-weight: 400; line-height: 1.02; letter-spacing: -0.02em; }
+.er-rcn-texte-note { margin: 0.875rem 0 0; font-size: 0.8125rem; line-height: 1.5; color: var(--wp--preset--color--discret); }
+.er-rcn-langues { margin: 1.125rem 0 0; font-size: 0.875rem; line-height: 1.6; color: var(--wp--preset--color--discret); }
+.er-rcn-langues a { color: var(--wp--preset--color--contrast); text-decoration: none; }
+.er-rcn-langues a:hover { text-decoration: underline; text-underline-offset: 0.2em; }
+.er-rcn-langues a[aria-current] { font-weight: 600; box-shadow: inset 0 -1px 0 currentColor; }
+.er-rcn-point { color: #B5B3AE; }
+.er-rcn-langues-note { display: block; font-size: 0.75rem; }
+.er-rcn-sommaire { margin-top: 2.25rem; }
+.er-rcn-sommaire-titre { margin: 0 0 0.75rem; font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--wp--preset--color--discret); }
+.er-rcn-sommaire ol { margin: 0; padding: 0; list-style: none; border-bottom: var(--er-filet); }
+.er-rcn-sommaire a { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 10px; padding-block: 10px; border-top: var(--er-filet); color: inherit; text-decoration: none; }
+.er-rcn-sommaire a:hover .er-rcn-chapitre { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.er-rcn-minute { font-size: 0.75rem; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--wp--preset--color--discret); text-decoration: none; }
+.er-rcn-sommaire .er-rcn-minute { padding-top: 3px; }
+.er-rcn-chapitre { font-family: var(--er-rcn-gar); font-size: 1.0625rem; line-height: 1.25; }
+.er-rcn-texte-corps { grid-column: 2 / 4; max-width: 47.5rem; min-width: 0; }
+.er-rcn-outils { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
+.er-rcn-chercher { display: flex; align-items: center; gap: 10px; flex: 1 1 18rem; min-width: 0; height: 42px; padding: 0 12px; border: var(--er-filet); color: var(--wp--preset--color--discret); }
+.er-rcn-chercher:focus-within { border-color: var(--wp--preset--color--contrast); }
+.er-rcn-chercher input { flex: 1; min-width: 0; padding: 0; border: 0; background: transparent; font: inherit; font-size: 0.875rem; color: var(--wp--preset--color--contrast); outline: none; }
+.er-rcn-suivre { display: inline-flex; align-items: center; gap: 9px; font-size: 0.8125rem; white-space: nowrap; cursor: pointer; }
+.er-rcn-suivre input { width: 15px; height: 15px; margin: 0; border-radius: 0; accent-color: var(--wp--preset--color--contrast); }
+.er-rcn-trouves { flex-basis: 100%; margin: 0; font-size: 0.8125rem; color: var(--wp--preset--color--discret); }
+.er-rcn-passages { margin-top: 1.25rem; }
+.er-rcn-passage { display: grid; grid-template-columns: 64px minmax(0, 1fr); column-gap: 16px; padding-block: 14px; scroll-margin-top: 6rem; }
+.er-rcn-passage > .er-rcn-minute { padding-top: 6px; }
+.er-rcn-passage > .er-rcn-minute:hover { color: var(--wp--preset--color--contrast); text-decoration: underline; }
+.er-rcn-qui { margin: 0 0 6px; font-size: 0.625rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--wp--preset--color--discret); }
+.er-rcn-dit > p:last-child { margin: 0; font-family: var(--er-rcn-gar); font-size: 1.25rem; font-feature-settings: "liga", "onum"; line-height: 1.5; text-wrap: pretty; }
+.er-rcn-passage.est-question .er-rcn-dit > p:last-child { font-style: italic; }
+.er-rcn-passage.est-en-cours { margin-left: -16px; padding-left: 14px; box-shadow: inset 2px 0 0 var(--wp--preset--color--contrast); }
+.er-rcn-phrase-dite.est-dite { text-decoration: underline; text-decoration-color: #9DB5F5; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.er-rcn-texte.est-replie .er-rcn-passage:nth-child(n+7) { display: none; }
+.er-rcn-texte.est-replie .er-rcn-passage:nth-child(6) { -webkit-mask-image: linear-gradient(to bottom, #000 25%, transparent); mask-image: linear-gradient(to bottom, #000 25%, transparent); }
+.er-rcn-texte.est-cherche .er-rcn-passage:not(.est-trouve) { display: none; }
+.er-rcn-texte.est-cherche .er-rcn-passage { -webkit-mask-image: none; mask-image: none; }
+.er-rcn-tout {
+	display: inline-flex;
+	align-items: center;
+	gap: 10px;
+	height: 44px;
+	margin-top: 1.75rem;
+	padding: 0 20px;
+	border: 1px solid var(--wp--preset--color--contrast);
+	background: transparent;
+	font: inherit;
+	font-size: 0.875rem;
+	font-weight: 600;
+	color: var(--wp--preset--color--contrast);
+	cursor: pointer;
+}
+.er-rcn-tout:hover { background: var(--wp--preset--color--doux); }
+.er-rcn-tout[hidden] { display: none; }
+
+/* D'autres rencontres à revoir : les cartes de « Nos événements », sur le gris doux, sur toute la largeur. */
+.er-rcn-revoir { margin-top: clamp(4rem, 7.2vw, 6.5rem); padding-block: clamp(3rem, 6.1vw, 5.5rem) clamp(3.5rem, 7.2vw, 6.5rem); background: var(--wp--preset--color--doux); }
+.er-rcn-revoir-dedans { padding-inline: var(--wp--style--root--padding-left, 1.25rem) var(--wp--style--root--padding-right, 1.25rem); }
+.er-rcn-revoir .er-evts-tete { margin-bottom: 2rem; }
+.er-rcn-revoir .er-evts-titre { margin: 0; font-family: var(--er-rcn-gar); font-size: clamp(1.875rem, 3vw, 2.75rem); font-weight: 400; line-height: 1.02; letter-spacing: -0.02em; }
+.er-rcn-revoir-tout { margin: 0; white-space: nowrap; }
+.er-rcn-revoir-tout a { font-size: 0.875rem; font-weight: 600; color: var(--wp--preset--color--contrast); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.35em; }
+.er-rcn .er-evt-retour { margin-top: 3.5rem; }
+
+/* Au téléphone : une colonne ; l'affiche plus petite ; la barre et le formulaire sur toute la largeur. */
+@media (max-width: 781px) {
+	.er-rcn-sur { margin-bottom: 1rem; font-size: 0.625rem; }
+	.er-rcn-phrase { line-height: 1.12; letter-spacing: -0.01em; }
+	.er-rcn-barre { flex-direction: column; align-items: stretch; gap: 1rem; margin-top: 1.75rem; padding-block: 1.125rem 1.25rem; }
+	.er-rcn-entree { font-size: 0.8125rem; }
+	.er-rcn-barre .er-evt-actions { width: 100%; }
+	.er-rcn-barre .er-evt-bouton { flex: 1; height: 48px; }
+	.er-evt-nombre-champ { height: 48px; }
+	.er-rcn-video { margin-inline: calc(-1 * var(--wp--style--root--padding-left, 1.25rem)) calc(-1 * var(--wp--style--root--padding-right, 1.25rem)); }
+	.er-rcn-st { top: 8px; right: 8px; height: 26px; padding: 0 8px; font-size: 0.6875rem; }
+	.er-rcn-grille, .er-rcn-texte { grid-template-columns: minmax(0, 1fr); }
+	.er-rcn-grille { row-gap: 2rem; margin-top: 2.25rem; }
+	.er-rcn-affiche-colonne, .er-rcn-texte-marge { position: static; padding-right: 0; }
+	.er-rcn-affiche { max-width: 200px; }
+	.er-rcn-affiche.est-passee { max-width: 140px; }
+	.er-rcn-colonne, .er-rcn-texte-corps { grid-column: auto; }
+	.er-rcn-chapo { font-size: 1.375rem; }
+	.er-rcn-texte-long { font-size: 1.125rem; }
+	.er-rcn-texte-corps { margin-top: 1.5rem; }
+	.er-rcn-outils { flex-direction: column; align-items: stretch; }
+	.er-rcn-chercher { flex: none; height: 40px; }
+	.er-rcn-passage { grid-template-columns: 52px minmax(0, 1fr); column-gap: 12px; padding-block: 12px; }
+	.er-rcn-dit > p:last-child { font-size: 1.125rem; }
+	.er-rcn-revoir .er-evts-tete { flex-direction: column; align-items: flex-start; gap: 0.75rem; }
+}

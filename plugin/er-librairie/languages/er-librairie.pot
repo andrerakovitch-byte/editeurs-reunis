@@ -1925,3 +1925,111 @@ msgstr ""
 #: inc/evenements.php:1085
 msgid "Revoir"
 msgstr ""
+
+#: inc/rencontre.php
+msgid "à venir"
+msgstr ""
+
+#: inc/rencontre.php
+msgid "avec %s"
+msgstr ""
+
+#: inc/rencontre.php
+msgid "Entrée : %s"
+msgstr ""
+
+#: inc/rencontre.php
+msgid "Sous-titres"
+msgstr ""
+
+#: inc/rencontre.php
+msgid "Lire la vidéo : %s"
+msgstr ""
+
+#: inc/rencontre.php
+msgid "Le texte de la rencontre"
+msgstr ""
+
+#: inc/rencontre.php
+msgid "Transcrit automatiquement, puis relu."
+msgstr ""
+
+#: inc/rencontre.php
+msgid "Transcrit automatiquement."
+msgstr ""
+
+#: inc/rencontre.php
+msgid "Lire en"
+msgstr ""
+
+#: inc/rencontre.php
+msgid "en français"
+msgstr ""
+
+#: inc/rencontre.php
+msgid "en anglais"
+msgstr ""
+
+#: inc/rencontre.php
+msgid "en russe"
+msgstr ""
+
+#: inc/rencontre.php
+msgid "le français"
+msgstr ""
+
+#: inc/rencontre.php
+msgid "l’anglais"
+msgstr ""
+
+#: inc/rencontre.php
+msgid "le russe"
+msgstr ""
+
+#: inc/rencontre.php
+msgid "La rencontre était %1$s ; %2$s et %3$s sont traduits."
+msgstr ""
+
+#: inc/rencontre.php
+msgid "Sommaire"
+msgstr ""
+
+#: inc/rencontre.php
+msgid "Chercher dans la rencontre"
+msgstr ""
+
+#: inc/rencontre.php
+msgid "Le texte suit la vidéo"
+msgstr ""
+
+#: inc/rencontre.php
+msgid "Aucun passage"
+msgstr ""
+
+#: inc/rencontre.php
+msgid "Un passage"
+msgstr ""
+
+#: inc/rencontre.php
+msgid "%d passages"
+msgstr ""
+
+#: inc/rencontre.php
+msgid "Lire tout le texte"
+msgstr ""
+
+#: inc/rencontre.php
+msgid "D’autres rencontres à revoir"
+msgstr ""
+
+#: inc/rencontre.php
+msgid "Toutes les rencontres filmées"
+msgstr ""
+
+#: inc/rencontre.php
+msgid "Une place de moins"
+msgstr ""
+
+#: inc/rencontre.php
+msgid "Une place de plus"
+msgstr ""

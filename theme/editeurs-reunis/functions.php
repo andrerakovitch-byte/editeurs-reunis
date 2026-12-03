@@ -236,6 +236,20 @@ add_action(
 				)
 			);
 		}
+		// La page d'une rencontre : le nombre de places, la vidéo au clic, le texte qui suit la vidéo (inc/rencontre.php
+		// de l'extension).
+		if ( is_singular( 'er_evenement' ) ) {
+			wp_enqueue_script(
+				'editeurs-reunis-rencontre',
+				get_theme_file_uri( 'assets/js/rencontre.js' ),
+				array(),
+				$version . '.' . filemtime( get_theme_file_path( 'assets/js/rencontre.js' ) ),
+				array(
+					'strategy'  => 'defer',
+					'in_footer' => true,
+				)
+			);
+		}
 		// La page d'une vidéo longue : ses commandes, les surtitres, le texte qui suit la parole (inc/surtitres.php).
 		if ( function_exists( 'er_surtitres_ici' ) && er_surtitres_ici() ) {
 			wp_enqueue_script(

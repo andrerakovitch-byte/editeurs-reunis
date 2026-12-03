@@ -1863,3 +1863,111 @@ msgstr "No publishers found"
 #: inc/evenements.php:1085
 msgid "Revoir"
 msgstr "Watch"
+
+#: inc/rencontre.php
+msgid "à venir"
+msgstr "upcoming"
+
+#: inc/rencontre.php
+msgid "avec %s"
+msgstr "with %s"
+
+#: inc/rencontre.php
+msgid "Entrée : %s"
+msgstr "Admission: %s"
+
+#: inc/rencontre.php
+msgid "Sous-titres"
+msgstr "Subtitles"
+
+#: inc/rencontre.php
+msgid "Lire la vidéo : %s"
+msgstr "Play the video: %s"
+
+#: inc/rencontre.php
+msgid "Le texte de la rencontre"
+msgstr "Transcript of the event"
+
+#: inc/rencontre.php
+msgid "Transcrit automatiquement, puis relu."
+msgstr "Transcribed automatically, then proofread."
+
+#: inc/rencontre.php
+msgid "Transcrit automatiquement."
+msgstr "Transcribed automatically."
+
+#: inc/rencontre.php
+msgid "Lire en"
+msgstr "Read in"
+
+#: inc/rencontre.php
+msgid "en français"
+msgstr "in French"
+
+#: inc/rencontre.php
+msgid "en anglais"
+msgstr "in English"
+
+#: inc/rencontre.php
+msgid "en russe"
+msgstr "in Russian"
+
+#: inc/rencontre.php
+msgid "le français"
+msgstr "French"
+
+#: inc/rencontre.php
+msgid "l’anglais"
+msgstr "English"
+
+#: inc/rencontre.php
+msgid "le russe"
+msgstr "Russian"
+
+#: inc/rencontre.php
+msgid "La rencontre était %1$s ; %2$s et %3$s sont traduits."
+msgstr "The event was %1$s; the %2$s and %3$s versions are translations."
+
+#: inc/rencontre.php
+msgid "Sommaire"
+msgstr "Contents"
+
+#: inc/rencontre.php
+msgid "Chercher dans la rencontre"
+msgstr "Search the event"
+
+#: inc/rencontre.php
+msgid "Le texte suit la vidéo"
+msgstr "The text follows the video"
+
+#: inc/rencontre.php
+msgid "Aucun passage"
+msgstr "No passage"
+
+#: inc/rencontre.php
+msgid "Un passage"
+msgstr "One passage"
+
+#: inc/rencontre.php
+msgid "%d passages"
+msgstr "%d passages"
+
+#: inc/rencontre.php
+msgid "Lire tout le texte"
+msgstr "Read the whole text"
+
+#: inc/rencontre.php
+msgid "D’autres rencontres à revoir"
+msgstr "More events to watch"
+
+#: inc/rencontre.php
+msgid "Toutes les rencontres filmées"
+msgstr "All filmed events"
+
+#: inc/rencontre.php
+msgid "Une place de moins"
+msgstr "One seat fewer"
+
+#: inc/rencontre.php
+msgid "Une place de plus"
+msgstr "One more seat"
