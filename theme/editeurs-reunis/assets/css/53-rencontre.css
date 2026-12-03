@@ -204,8 +204,11 @@
 }
 .er-rcn-texte-long > * { max-width: none; margin-block: 0 0.9em; }
 .er-rcn-texte-long :is(figure, img, iframe, .wp-block-embed) { break-inside: avoid; }
-/* Une seule colonne (André, 3 déc. 2026 : « plus lisible, on va scroller ») : la même taille, la ligne tenue à 36 em. */
-.er-rcn-texte-long { max-width: 36em; }
+/* Une seule colonne, de la largeur d'une colonne de la grille (André, 3 déc. 2026 : « plus lisible, on va scroller »,
+   puis « réduis la largeur à une colonne ») : la même taille de texte. Au téléphone, toute la largeur. */
+@media (min-width: 782px) {
+	.er-rcn-texte-long { max-width: calc((100% - 12px) / 2); }
+}
 
 /* Sous l'affiche accrochée, la phrase de la rencontre, quand celle du haut est sortie de l'écran (le script). */
 .er-rcn-rappel {
