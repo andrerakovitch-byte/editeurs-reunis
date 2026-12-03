@@ -19,7 +19,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * La version des textes : on l'augmente pour récrire les pages qui n'ont pas été retouchées.
  */
-const ER_PAGES_REDIGEES_VERSION = 8;
+const ER_PAGES_REDIGEES_VERSION = 9;
 
 /**
  * Les pages rédigées : leur chemin, le pattern qui les écrit, leur gabarit.
@@ -46,9 +46,9 @@ function er_pages_redigees() {
  * de la bêta, jamais dans le dépôt (inc/page-type.php, er_pt_photo()).
  */
 function er_pages_redigees_photos() {
+	// Pas la page des podcasts : elle a son aplat (PC2, 3 déc. 2026), et le triptyque s'y affichait en très grand.
 	return array(
 		'redige-centre-culturel' => array( array( 'bleu-nuit', 'visage', 'fenetre' ), array( 3, 'or-brun', '23' ) ),
-		'redige-podcasts'        => array( array( 'creme', 'bleu-nuit', 'or-brun' ) ),
 		'redige-catalogue'       => array( array( 'or-brun', 'creme', 'orange' ), array( 3, 'fenetre', '12' ) ),
 		'redige-amis'            => array( array( 'fenetre', 'ciel-pale', 'visage' ), array( 3, 'orange', '23' ) ),
 		'redige-faq'             => array( array( 'ciel-pale', 'or-brun', 'bleu-nuit' ), array( 3, 'creme', '12' ) ),
