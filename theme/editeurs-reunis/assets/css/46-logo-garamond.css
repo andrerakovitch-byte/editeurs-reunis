@@ -31,6 +31,19 @@ html .er-logo .er-logo-cs {
 	white-space: nowrap;
 }
 html:not(.er-logo-capitales) .er-barre .er-logo { line-height: 1; }
+
+/* Le carré du portrait devant le nom (R1a, 4 déc. 2026 ; canevas, page « Le logo du Centre Soljenitsyne », planche
+   CS2 ; inc/logo.php) : aussi haut que les capitales (0,65 em), son centre à 0,276 em au-dessus de la ligne de base,
+   à mi-chemin entre le milieu des capitales (0,325) et le centre de gravité du nom (0,228). Il passe donc de
+   0,049 em sous la ligne de base. Entre lui et le C, 0,21 em. Il suit la taille du nom (barre, barre compacte,
+   téléphone). */
+html .er-logo .er-logo-carre {
+	display: inline-block;
+	width: 0.65em;
+	height: 0.65em;
+	margin-inline-end: 0.21em;
+	vertical-align: -0.049em;
+}
 @media (min-width: 782px) {
 	html header.er-haut.est-compacte .er-barre .er-logo .er-logo-cs { font-size: 1.875rem; }
 }
