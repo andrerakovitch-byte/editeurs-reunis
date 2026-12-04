@@ -221,9 +221,11 @@ function er_menu_panneau_librairie_rendre( $m ) {
 		}
 		/* translators: %s: le nom d'un rayon */
 		$tout  = sprintf( __( 'Tout le rayon %s →', 'editeurs-reunis' ), $r['nom'] );
+		// Les titres des groupes en haut, sur la même ligne que « Au rayon … » du livre ; le lien du rayon en bas, comme
+		// « Toute la librairie » sous les rayons (André, 4 déc. : « les titres genre et époque ne sont pas alignés »).
 		$sous .= '<div class="er-mn-sous-rayon" data-rayon="' . esc_attr( $r['cle'] ) . '"' . ( 0 === $i ? '' : ' hidden' ) . '>'
-			. '<a class="er-mn-tout-rayon" href="' . esc_url( $r['lien'] ) . '">' . esc_html( $tout ) . '</a>'
-			. ( $groupes ? '<div class="er-mn-groupes">' . $groupes . '</div>' : '' ) . '</div>';
+			. ( $groupes ? '<div class="er-mn-groupes">' . $groupes . '</div>' : '' )
+			. '<a class="er-mn-tout-rayon" href="' . esc_url( $r['lien'] ) . '">' . esc_html( $tout ) . '</a></div>';
 	}
 	// Trois colonnes calées sur les trois photos du triptyque (.er-grille-tpq) : les rayons, les sous-rayons, le livre.
 	return '<div class="er-em-panneau er-mn-librairie" id="er-em-librairie" hidden><div class="er-mn-dedans er-grille-tpq">'

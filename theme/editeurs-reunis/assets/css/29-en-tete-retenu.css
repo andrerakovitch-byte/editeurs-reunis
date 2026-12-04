@@ -223,7 +223,8 @@ html.er-recherche-ouverte .er-infos .er-choix-langue-bouton { color: #C6C6C1 !im
 .er-mn-rayons a.est-actif { color: var(--wp--preset--color--contrast) !important; }
 .er-mn-toute { font-size: 0.9375rem; }
 .er-mn-sous-rayon[hidden], .er-mn-livre[hidden] { display: none; }
-.er-mn-tout-rayon { display: inline-block; margin-bottom: 20px; font-size: 1rem; font-weight: 600; }
+/* Le lien du rayon sous ses groupes, comme « Toute la librairie » sous les rayons : même taille, même écart (4 déc.). */
+.er-mn-tout-rayon { display: inline-block; margin-top: 24px; font-size: 0.9375rem; font-weight: 400; }
 .er-mn-groupes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
 .er-mn-groupe { display: flex; flex-direction: column; gap: 12px; }
 .er-mn-groupe-titre { margin: 0 0 4px; font-size: 0.8125rem; color: #6B6B66; }
