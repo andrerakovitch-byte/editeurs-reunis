@@ -23,11 +23,25 @@
 	-webkit-font-smoothing: auto;
 	-moz-osx-font-smoothing: auto;
 }
+/* Et dans les listes des pages de catégorie (les genres, un sujet, « En russe », tout le fil) : le chapeau sous chaque
+   titre, en Garamond 19 au lieu du Montserrat 14 (André, 4 déc. 2026 : « et les pages catégories »). */
+.er-j-ligne-chapo {
+	font-family: "EB Garamond", Garamond, "Times New Roman", serif;
+	font-size: 1.1875rem;
+	line-height: 1.42;
+	font-weight: 400;
+	letter-spacing: -0.01em;
+	font-size-adjust: none;
+	font-feature-settings: "liga", "onum";
+	-webkit-font-smoothing: auto;
+	-moz-osx-font-smoothing: auto;
+}
 @media (max-width: 1100px) {
 	.er-j-chapo-texte { font-size: 1.375rem; }
 }
 @media (max-width: 600px) {
 	.er-j-chapo-texte { font-size: 1.25rem; line-height: 1.35; }
+	.er-j-ligne-chapo { font-size: 1.125rem; }
 }
 
 /* Les chroniques de J3 (n° 7 et 8). Plus de bande grise : la section se tient sur le blanc, sous son filet noir,
