@@ -120,7 +120,7 @@ function er_menu_livres() {
 function er_menu_oublier() {
 	delete_transient( 'er_menu_livres_v1' );
 	foreach ( function_exists( 'er_langues_du_site' ) ? array_keys( (array) er_langues_du_site() ) : array( 'fr' ) as $langue ) {
-		delete_transient( 'er_menu_librairie_' . $langue );
+		delete_transient( 'er_menu_librairie_v2_' . $langue );
 	}
 }
 add_action( 'woocommerce_update_product', 'er_menu_oublier' );
@@ -172,7 +172,8 @@ function er_menu_livre( $id, $cle, $nom, $voir ) {
 function er_menu_panneau_librairie( $m ) {
 	// Rendu une fois par heure et par langue (58 livres cachés, chacun avec sa couverture, son auteur, son prix : plus
 	// de 400 requêtes à chaque page qui n'est pas en cache, un panier rempli par exemple ; audit du 27 nov. 2026).
-	$cle_cache = 'er_menu_librairie_' . ( function_exists( 'er_langue' ) ? er_langue() : 'fr' );
+	// La version dans la clé : à chaque changement du balisage du panneau, on la monte, pour ne pas servir l'ancien.
+	$cle_cache = 'er_menu_librairie_v2_' . ( function_exists( 'er_langue' ) ? er_langue() : 'fr' );
 	$garde     = get_transient( $cle_cache );
 	if ( is_string( $garde ) && '' !== $garde ) {
 		return $garde;
