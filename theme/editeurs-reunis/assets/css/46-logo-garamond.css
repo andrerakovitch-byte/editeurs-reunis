@@ -33,35 +33,21 @@ html .er-logo .er-logo-cs {
 html:not(.er-logo-capitales) .er-barre .er-logo { line-height: 1; }
 
 /* Le portrait devant le nom (4 déc. 2026 ; canevas, page « Le logo du Centre Soljenitsyne » ; inc/logo.php). Sur le
-   site, en fond clair, le dessin seul, sans carré (V5a) : dans une boîte aussi haute que les capitales (0,65 em),
-   0,21 em avant le C, le bas à 0,031 em sous la ligne de base ; le dessin la remplit en hauteur, centré. Il suit la
-   taille du nom (barre, barre compacte, téléphone).
-
-   est-tire : l'image est le carré ivoire (le dessin y occupe les quatre cinquièmes de la hauteur, centré en largeur,
-   à 7,76 % du haut). On l'agrandit d'un quart et on la décale pour que le dessin remplisse la boîte ; l'ivoire passe
-   au blanc (gris puis éclairci) et se fond dans le fond par multiplication : il ne reste que le trait. */
+   site, en fond clair, le dessin seul, sans carré (V5a), calé sur le C (version D) : le contour du crâne au haut du C
+   (0,663 em au-dessus de la ligne de base), le bas de la bande noire de droite au bas du C (−0,015 em). Dans l'image
+   (453 × 600), le crâne est à 35 px du haut et la bande s'arrête à 576 px : le dessin entier fait donc 0,752 em de
+   haut et descend à −0,045 em ; les hachures du haut de la bande et les traits du bas débordent un peu du C, comme
+   les lettres rondes de leurs lignes. Entre le dessin et le C, 0,29 em, comme avant. Il suit la taille du nom (barre,
+   barre compacte, téléphone). */
 html .er-logo .er-logo-carre {
 	/* !important : la barre compacte met les span du lien en ligne (29-en-tete-retenu.css). */
 	display: inline-block !important;
-	position: relative;
-	overflow: hidden;
-	width: 0.65em;
-	height: 0.65em;
-	margin-inline-end: 0.21em;
-	vertical-align: -0.031em;
+	width: 0.568em;
+	height: 0.752em;
+	margin-inline-end: 0.29em;
+	vertical-align: -0.045em;
 }
 html .er-logo .er-logo-carre img { display: block; width: 100%; height: 100%; object-fit: contain; }
-html .er-logo .er-logo-carre.est-tire img {
-	position: absolute;
-	left: -12.5%;
-	top: -9.7%;
-	width: 125%;
-	max-width: none;
-	height: 125%;
-	object-fit: fill;
-	filter: grayscale(1) brightness(1.09);
-	mix-blend-mode: multiply;
-}
 @media (min-width: 782px) {
 	html header.er-haut.est-compacte .er-barre .er-logo .er-logo-cs { font-size: 1.875rem; }
 }

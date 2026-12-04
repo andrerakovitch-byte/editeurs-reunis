@@ -26,24 +26,22 @@ function er_logo_contenu() {
 
 /**
  * Le portrait devant le nom en Garamond (4 déc. 2026, canevas « La librairie sur le système », page « Le logo du Centre
- * Soljenitsyne »). Sur le site, en fond clair, le dessin seul, sans carré (V5a : « V5a pour le site en fond clair ») :
- * aussi haut que les capitales, son centre de gravité là où était le centre du carré, remonté (« remonte légèrement le
- * logo de V1 et V2 comme pour V5a »). Sa place est dans assets/css/46-logo-garamond.css.
+ * Soljenitsyne »). Sur le site, en fond clair, le dessin seul, sans carré (V5a : « V5a pour le site en fond clair »),
+ * calé sur le C (version D : « agrandis-le encore un peu pour que le haut du crâne de Solje soit en haut du C et le bas
+ * de la bande noire sur le côté en bas du C », puis « ok D »). Sa place est dans assets/css/46-logo-garamond.css.
  *
- * L'image n'est pas dans le dépôt, qui est public, et le dessin n'est pas à nous : elle est dans la médiathèque. Le
- * site prend centre-soljenitsyne-dessin (le dessin détouré, fond transparent) s'il est là ; sinon le carré ivoire
- * centre-soljenitsyne-carre, dont la feuille de style tire le dessin (est-tire : agrandi, l'ivoire blanchi et fondu
- * dans le fond). Sans l'un ni l'autre, le nom reste seul.
+ * L'image n'est pas dans le dépôt, qui est public, et le dessin n'est pas à nous : c'est centre-soljenitsyne-dessin
+ * dans la médiathèque (le dessin détouré, fond transparent, 453 × 600). Sans elle, le nom reste seul.
  *
  * @return string Le dessin et sa boîte, ou une chaîne vide.
  */
 function er_logo_carre() {
-	list( $id, $tire ) = er_logo_image( array( 'centre-soljenitsyne-dessin' => false, 'centre-soljenitsyne-carre' => true ), 'er_logo_dessin' );
-	$url = $id ? wp_get_attachment_image_url( $id, $tire ? 'thumbnail' : 'medium' ) : '';
+	list( $id ) = er_logo_image( array( 'centre-soljenitsyne-dessin' => false ), 'er_logo_dessin' );
+	$url        = $id ? wp_get_attachment_image_url( $id, 'medium' ) : '';
 	if ( ! $url ) {
 		return '';
 	}
-	return '<span class="er-logo-carre' . ( $tire ? ' est-tire' : '' ) . '"><img src="' . esc_url( $url ) . '" alt="" decoding="async"></span>';
+	return '<span class="er-logo-carre"><img src="' . esc_url( $url ) . '" alt="" decoding="async"></span>';
 }
 
 /**
