@@ -26,45 +26,81 @@ function er_logo_contenu() {
 
 /**
  * Le carré du portrait, devant le nom en Garamond (4 déc. 2026, canevas « La librairie sur le système », page « Le
- * logo du Centre Soljenitsyne », planche CS2, version R1a ; André : « r1a je préfère je crois », puis « oui mets le en
- * ligne »). La vignette ivoire du portrait de Soljenitsyne au fusain, le cadre du dessin centré dans le carré (D2,
- * planche CS1 : « d2 stp » ; au centre de gravité de l'encre, il paraissait un peu à gauche).
+ * logo du Centre Soljenitsyne »). La vignette du portrait de Soljenitsyne au fusain, le cadre du dessin centré dans le
+ * carré (D2). Sur le clair, son fond est un parchemin (V2 : « Utilise V2 pour les communications en blanc style onglet
+ * carte lettres etc entête »), qui se détache du fond du site ; il est un peu remonté (« remonte légèrement le logo de
+ * V1 et V2 comme pour V5a »). Sa place est dans assets/css/46-logo-garamond.css.
  *
- * L'image n'est pas dans le dépôt, qui est public, et le dessin n'est pas à nous : elle est dans la médiathèque, sous
- * le nom de fichier centre-soljenitsyne-carre (PNG carré). Tant qu'elle n'y est pas, le nom reste seul, comme avant.
- * Sa place (0,65 em de côté, 0,049 em sous la ligne de base) est dans assets/css/46-logo-garamond.css.
+ * L'image n'est pas dans le dépôt, qui est public, et le dessin n'est pas à nous : elle est dans la médiathèque. Le
+ * site prend centre-soljenitsyne-carre-v2 (le carré parchemin) s'il est là ; sinon centre-soljenitsyne-carre (le carré
+ * ivoire), dont la feuille de style teint l'ivoire en parchemin (est-teinte). Sans l'un ni l'autre, le nom reste seul.
  *
- * @return string La balise de l'image, ou une chaîne vide.
+ * @return string Le carré et son image, ou une chaîne vide.
  */
 function er_logo_carre() {
-	$id = get_transient( 'er_logo_carre' );
-	if ( false === $id ) {
-		$trouve = get_posts(
-			array(
-				'post_type'      => 'attachment',
-				'post_status'    => 'inherit',
-				'name'           => 'centre-soljenitsyne-carre',
-				'posts_per_page' => 1,
-				'fields'         => 'ids',
-				'no_found_rows'  => true,
-			)
-		);
-		$id     = $trouve ? (int) $trouve[0] : 0;
-		set_transient( 'er_logo_carre', $id, $id ? DAY_IN_SECONDS : HOUR_IN_SECONDS );
-	}
-	$id  = (int) $id;
+	list( $id, $teinte ) = er_logo_carre_image();
 	$url = $id ? wp_get_attachment_image_url( $id, 'thumbnail' ) : '';
 	if ( ! $url ) {
 		return '';
 	}
-	return '<img class="er-logo-carre" src="' . esc_url( $url ) . '" width="150" height="150" alt="" decoding="async">';
+	return '<span class="er-logo-carre' . ( $teinte ? ' est-teinte' : '' ) . '"><img src="' . esc_url( $url ) . '" width="150" height="150" alt="" decoding="async"></span>';
 }
+
+/**
+ * L'image du carré dans la médiathèque : le parchemin d'abord, l'ivoire à défaut (à teindre).
+ *
+ * @return array L'identifiant de l'image (0 sans image) et s'il faut la teindre.
+ */
+function er_logo_carre_image() {
+	$trouve = get_transient( 'er_logo_carre_2' );
+	if ( false === $trouve || ! is_array( $trouve ) ) {
+		$trouve = array( 0, false );
+		foreach ( array( 'centre-soljenitsyne-carre-v2' => false, 'centre-soljenitsyne-carre' => true ) as $nom => $teinte ) {
+			$ids = get_posts(
+				array(
+					'post_type'      => 'attachment',
+					'post_status'    => 'inherit',
+					'name'           => $nom,
+					'posts_per_page' => 1,
+					'fields'         => 'ids',
+					'no_found_rows'  => true,
+				)
+			);
+			if ( $ids ) {
+				$trouve = array( (int) $ids[0], $teinte );
+				break;
+			}
+		}
+		set_transient( 'er_logo_carre_2', $trouve, $trouve[0] ? DAY_IN_SECONDS : HOUR_IN_SECONDS );
+	}
+	return array( (int) $trouve[0], (bool) $trouve[1] );
+}
+
+/**
+ * L'icône de l'onglet : le carré parchemin, tant que le site n'a pas d'icône réglée dans l'administration (Réglages,
+ * Général). Seulement l'image du parchemin : l'ivoire ne se teint pas dans un onglet.
+ */
+function er_logo_onglet() {
+	if ( has_site_icon() ) {
+		return;
+	}
+	list( $id, $teinte ) = er_logo_carre_image();
+	if ( ! $id || $teinte ) {
+		return;
+	}
+	$petit = wp_get_attachment_image_url( $id, 'thumbnail' );
+	if ( $petit ) {
+		printf( '<link rel="icon" href="%1$s" sizes="150x150">' . "\n" . '<link rel="apple-touch-icon" href="%1$s">' . "\n", esc_url( $petit ) );
+	}
+}
+add_action( 'wp_head', 'er_logo_onglet', 5 );
 
 /**
  * Une image ajoutée ou retirée de la médiathèque : le carré est cherché de nouveau à la page suivante.
  */
 function er_logo_carre_oublier() {
 	delete_transient( 'er_logo_carre' );
+	delete_transient( 'er_logo_carre_2' );
 }
 add_action( 'add_attachment', 'er_logo_carre_oublier' );
 add_action( 'delete_attachment', 'er_logo_carre_oublier' );
