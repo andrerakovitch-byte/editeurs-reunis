@@ -167,3 +167,27 @@ function test_les_entretiens_ont_leur_section_sur_nos_videos() {
 	egal( array( 931, 932 ), array_map( fn( $p ) => $p->ID, $series[41]['posts'] ), 'avec les autres vidéos de la série' );
 	unset( $GLOBALS['er_test_termes_de'][931], $GLOBALS['er_test_termes_de'][932], $GLOBALS['er_test_termes_de'][933] );
 }
+
+function test_surtitres_les_questions_de_l_entretien() {
+	$t = json_decode( file_get_contents( dirname( __DIR__, 2 ) . '/plugin/er-librairie/donnees/reels/entretien-gouriev.json' ), true );
+	$q = er_surtitres_questions( $t, 'fr' );
+	egal( array( 0, 18, 38, 51 ), array_column( $q, 'cue' ), 'les quatre questions, au début de leurs chapitres' );
+	egal( 'Pourriez-vous nous dire quand vous avez lu *L’Archipel du Goulag* pour la première fois et quelle impression il vous a faite ?', $q[0]['t'], 'la phrase qui demande, sans le bonjour' );
+	egal( 'Le temps de *L’Archipel* est-il révolu ?', $q[3]['t'], 'sans « Une dernière question. »' );
+	$ru = er_surtitres_questions( $t, 'ru' );
+	egal( 'Время «Архипелага» закончилось?', $ru[3]['t'], 'les guillemets d’un titre ne coupent pas la phrase' );
+
+	$m = json_decode( file_get_contents( dirname( __DIR__, 2 ) . '/plugin/er-librairie/donnees/reels/entretien-markowicz.json' ), true );
+	$qm = er_surtitres_questions( $m, 'fr' );
+	foreach ( $qm as $x ) {
+		vrai( ! empty( $m['cues'][ $x['cue'] ]['q'] ), 'chaque question est une réplique de l’intervieweuse' );
+	}
+	vrai( ! in_array( 'Alors, on change la question ?', array_column( $qm, 't' ), true ), 'pas les relances au fil d’une réponse' );
+	vrai( in_array( 'Quels sont les cinq livres que vous recommanderiez à un lecteur francophone ? C’est peut-être une tâche impossible ?', array_column( $qm, 't' ), true ), 'les cinq livres' );
+
+	$d = er_surtitres_donnees( $t, 'en' );
+	egal( 4, count( $d['questions'] ), 'les questions, pour la frise' );
+	egal( 'And how did the book influence your life?', $d['questions'][2]['t'] );
+	$html = er_surtitres_texte( $t, 'fr' );
+	vrai( false !== strpos( $html, '<div class="er-st-para" id="er-st-q-2">' ), 'chaque question a son ancre, pour le sommaire' );
+}

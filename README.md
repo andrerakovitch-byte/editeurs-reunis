@@ -530,15 +530,22 @@ site. Les Reels sont debout et ont leur page à eux (`inc/reels.php` du thème).
 sous-titrées garde la page ordinaire : le lecteur sur toute la colonne, puis son texte, tiré de ses sous-titres
 (`donnees/reels/<ident>.json`), dans la langue du site, les questions en gras.
 
-**Les vidéos longues** (planche « H2 · Les surtitres », 3 déc. 2026 ; la première : l'entretien avec Sergueï
-Gouriev) n'ont qu'une vidéo, sans sous-titres dans l'image, quelle que soit la langue (`inc/surtitres.php`,
-`assets/js/surtitres.js`, `52-surtitres.css`). Sur la bande noire, sous l'image, la phrase qu'on entend, dans la langue
-du site, comme les surtitres à l'opéra ; en plein écran, elle passe en sous-titre sur l'image (sur l'iPhone, en piste
-de texte). En dessous, la série, le titre, le chapô, le sommaire (les chapitres) et le texte, la phrase en cours
-soulignée ; un clic sur une phrase ou un chapitre y mène la vidéo. Les cartons de la vidéo (le titre, le remerciement)
-sont écrits par la page sur des aplats laissés vides. Le texte minuté donne les répliques (`a`, `b`, `fr`, `en`, `ru`,
-`q` pour une question), les paragraphes, les encarts, les `chapitres`, les `cartons`, et le `titre` et le `chapo` en
-anglais et en russe. Sans vidéo seule ou sans texte minuté, la vidéo garde la page ordinaire.
+**Les vidéos longues** (planche « H4 · Les sous-titres dans l'image », 4 déc. 2026, après la planche H2 des surtitres
+sous l'image ; les premières : les entretiens avec Sergueï Gouriev et André Markowicz) n'ont qu'une vidéo, sans
+sous-titres incrustés, quelle que soit la langue (`inc/surtitres.php`, `assets/js/surtitres.js`, `52-surtitres.css`).
+La page écrit sur l'image la phrase qu'on entend, en sous-titre, dans la langue du site, dans le cartouche bleu nuit des
+Reels ; un bouton les masque (le choix est gardé pour la visite suivante). Les commandes : lire, reculer de 10 s, passer
+à la question suivante, la frise, le son et son volume, les sous-titres, le plein écran. La frise a un segment par
+question ; au survol, comme les chapitres de YouTube, elle montre la question posée à ce moment et le minutage. Le
+plein écran prend l'image et ses commandes, qui s'effacent quand la souris ne bouge plus ; sur l'iPhone, c'est celui du
+téléphone, avec les sous-titres en piste de texte. En dessous, la série, le titre, le chapô, le sommaire (les
+questions) et le texte, les chapitres en intertitres, la phrase en cours soulignée ; un clic sur une phrase ou une
+question y mène la vidéo. Les questions sont les suites de répliques de l'intervieweuse qui ouvrent un paragraphe ; on
+en garde ce qu'elles demandent, leurs phrases à point d'interrogation (`er_surtitres_questions()`). Les cartons de la
+vidéo (le titre, le remerciement) sont écrits par la page sur des aplats laissés vides. Le texte minuté donne les
+répliques (`a`, `b`, `fr`, `en`, `ru`, `q` pour une question), les paragraphes, les encarts, les `chapitres`, les
+`cartons`, et le `titre` et le `chapo` en anglais et en russe. Sans vidéo seule ou sans texte minuté, la vidéo garde la
+page ordinaire.
 
 Une vidéo n'a qu'une adresse : en anglais ou en russe, on la regarde par « ?langue=en » ou « ?langue=ru » (le
 sélecteur de langue). Quand son texte minuté existe dans cette langue, la page n'a pas la mention « pas encore

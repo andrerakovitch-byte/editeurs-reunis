@@ -1,19 +1,22 @@
 <?php
 /**
- * La page d'une vidéo longue, couchée (3 déc. 2026, planche « H2 · Les surtitres » du canevas « Les vidéos sur le site
- * — propositions », retenue par André) : une seule vidéo, sans sous-titres dans l'image, quelle que soit la langue.
+ * La page d'une vidéo longue, couchée (planche « H4 · Les sous-titres dans l'image » du canevas « Les vidéos sur le
+ * site — propositions », retenue par André le 4 déc. 2026, après la planche H2 des surtitres, « perturbante ») : une
+ * seule vidéo, sans sous-titres incrustés, quelle que soit la langue.
  *
- * Sur la bande noire de la salle, la vidéo, ses commandes (lire, la frise avec les chapitres en repères, le son, le
- * plein écran), et dessous la phrase qu'on entend, dans la langue du site, comme les surtitres à l'opéra : la
- * précédente et la suivante en plus pâle. En plein écran, la phrase passe en sous-titre sur l'image, dans le cartouche
- * bleu nuit des Reels (André, 3 déc. 2026) ; sur l'iPhone, dont le plein écran est celui du téléphone, la vidéo reçoit
- * les mêmes sous-titres en piste de texte. Les cartons de la vidéo (son titre au début, le remerciement à la fin) sont
- * écrits par la page, dans la langue du site, sur les aplats que la vidéo garde vides.
+ * Sur la bande noire de la salle, la vidéo et, sur l'image, la phrase qu'on entend en sous-titre, dans la langue du
+ * site, dans le cartouche bleu nuit des Reels (un bouton les masque). Dessous, les commandes : lire, reculer de 10 s,
+ * passer à la question suivante, la frise (un segment par question ; au survol, comme les chapitres de YouTube, la
+ * question posée à ce moment et le minutage), le son et son volume, les sous-titres, le plein écran. Le plein écran
+ * prend l'image et ses commandes, posées sur l'image et effacées quand la souris ne bouge plus ; sur l'iPhone, dont le
+ * plein écran est celui du téléphone, la vidéo reçoit les sous-titres en piste de texte. Les cartons de la vidéo (son
+ * titre au début, le remerciement à la fin) sont écrits par la page, dans la langue du site, sur les aplats que la
+ * vidéo garde vides.
  *
  * En dessous, sur le papier : à gauche, accrochés, la série, le titre, « Partager cette vidéo → », le chapô et le
- * sommaire (les chapitres) ; à droite, le texte de la vidéo, les chapitres en intertitres, les questions en italique,
- * la phrase qu'on entend soulignée de pervenche, les personnes et les livres nommés en encarts. Un clic sur une phrase
- * ou un chapitre y mène la vidéo. Ni durée, ni langue, ni pastille.
+ * sommaire (les questions, « André, 4 déc. 2026 ») ; à droite, le texte de la vidéo, les chapitres en intertitres, les
+ * questions en italique, la phrase qu'on entend soulignée de pervenche, les personnes et les livres nommés en encarts.
+ * Un clic sur une phrase ou une question y mène la vidéo. Ni durée affichée, ni langue, ni pastille.
  *
  * Sans script : la vidéo garde les commandes du navigateur, le texte se lit tel quel.
  *
@@ -85,15 +88,61 @@ function er_surtitres_morceau( $texte ) {
 }
 
 /**
+ * Les questions de l'entretien : chaque suite de répliques de l'intervieweuse qui ouvre un paragraphe (pas les
+ * relances au fil d'une réponse). Pour chacune, sa première réplique, son début, et ce qu'elle demande : ses phrases
+ * à point d'interrogation, sinon sa dernière phrase (« André, 4 déc. 2026 : le titre, c'est la question en cours »).
+ *
+ * @param array  $texte  Le texte minuté.
+ * @param string $langue La langue.
+ * @return array[] [ 'cue' => int, 'a' => float, 't' => string (*…* : un titre d'œuvre) ]
+ */
+function er_surtitres_questions( $texte, $langue ) {
+	$cues   = $texte['cues'];
+	$ouvres = array_flip( array_map( 'intval', array_merge( array( 0 ), (array) ( $texte['paragraphes'] ?? array() ) ) ) );
+	foreach ( (array) ( $texte['chapitres'] ?? array() ) as $h ) {
+		$ouvres[ (int) ( $h['cue'] ?? 0 ) ] = true;
+	}
+	$questions = array();
+	foreach ( $cues as $i => $c ) {
+		if ( empty( $c['q'] ) || ! isset( $ouvres[ $i ] ) || ( $i > 0 && ! empty( $cues[ $i - 1 ]['q'] ) ) ) {
+			continue;
+		}
+		$bloc = array();
+		for ( $j = $i; isset( $cues[ $j ] ) && ! empty( $cues[ $j ]['q'] ); $j++ ) {
+			$bloc[] = er_reels_en( $cues[ $j ], $langue );
+		}
+		$phrases = preg_split( '/(?<=[.?!…])\s+|(?<=[.?!…] »)\s+|(?<=[.?!…]\x{a0}»)\s+/u', trim( implode( ' ', $bloc ) ), -1, PREG_SPLIT_NO_EMPTY );
+		$demande = array_values( array_filter( $phrases, fn( $p ) => (bool) preg_match( '/\?\*?\s*»?\*?$/u', trim( $p ) ) ) );
+		$questions[] = array(
+			'cue' => (int) $i,
+			'a'   => (float) $c['a'],
+			't'   => implode( ' ', $demande ? $demande : array_slice( $phrases, -1 ) ),
+		);
+	}
+	return $questions;
+}
+
+/**
+ * Les espaces insécables de la ponctuation française (avant ? ! : ; », après «), pour qu'un sous-titre ou l'aperçu de
+ * la frise ne commence jamais une ligne par un point d'interrogation. EB Garamond n'a pas l'espace fine : l'insécable.
+ *
+ * @param string $t Le texte.
+ */
+function er_surtitres_insecables( $t ) {
+	return preg_replace( array( '/ ([?!:;»])/u', '/« /u' ), array( "\u{a0}$1", "«\u{a0}" ), (string) $t );
+}
+
+/**
  * Les données du script : les répliques dans la langue voulue (le début, la fin, le texte, une question ?), les
- * débuts des chapitres et les cartons.
+ * questions (la frise et son aperçu), les débuts des chapitres et les cartons.
  *
  * @param array  $texte  Le texte minuté.
  * @param string $langue La langue.
  */
 function er_surtitres_donnees( $texte, $langue ) {
 	$en    = function ( $valeurs ) use ( $langue ) {
-		return function_exists( 'er_reels_en' ) ? er_reels_en( $valeurs, $langue ) : ( is_array( $valeurs ) ? (string) ( $valeurs[ $langue ] ?? $valeurs['fr'] ?? '' ) : (string) $valeurs );
+		$t = function_exists( 'er_reels_en' ) ? er_reels_en( $valeurs, $langue ) : ( is_array( $valeurs ) ? (string) ( $valeurs[ $langue ] ?? $valeurs['fr'] ?? '' ) : (string) $valeurs );
+		return er_surtitres_insecables( $t );
 	};
 	$cues  = array();
 	$suite = $texte['cues'];
@@ -132,6 +181,13 @@ function er_surtitres_donnees( $texte, $langue ) {
 	}
 	return array(
 		'cues'      => $cues,
+		'questions' => array_map(
+			fn( $q ) => array(
+				'a' => $q['a'],
+				't' => er_surtitres_insecables( $q['t'] ),
+			),
+			er_surtitres_questions( $texte, $langue )
+		),
 		'chapitres' => $chapitres,
 		'cartons'   => $cartons,
 	);
@@ -193,6 +249,10 @@ function er_surtitres_texte( $texte, $langue ) {
 	}
 	$debuts = array_values( array_unique( array_merge( array( 0 ), array_map( 'intval', $debuts ) ) ) );
 	sort( $debuts );
+	$ancres = array();
+	foreach ( er_surtitres_questions( $texte, $langue ) as $n => $q ) {
+		$ancres[ $q['cue'] ] = $n + 1;
+	}
 	$notes = array();
 	foreach ( $texte['notes'] as $n ) {
 		$notes[ (int) ( $n['cue'] ?? 0 ) ][] = $n;
@@ -217,7 +277,7 @@ function er_surtitres_texte( $texte, $langue ) {
 			}
 		}
 		$question = ! empty( $cues[ $debut ]['q'] );
-		$html    .= '<div class="er-st-para"><p' . ( $question ? ' class="er-st-question"' : '' ) . '>' . rtrim( $vers ) . '</p>'
+		$html    .= '<div class="er-st-para"' . ( isset( $ancres[ $debut ] ) ? ' id="er-st-q-' . (int) $ancres[ $debut ] . '"' : '' ) . '><p' . ( $question ? ' class="er-st-question"' : '' ) . '>' . rtrim( $vers ) . '</p>'
 			. ( '' !== $encart ? '<div class="er-st-notes">' . $encart . '</div>' : '' ) . '</div>';
 	}
 	return $html;
@@ -227,7 +287,24 @@ function er_surtitres_texte( $texte, $langue ) {
  * Le picto du plein écran (les autres viennent de er_reels_picto()).
  */
 function er_surtitres_picto_plein() {
-	return '<svg class="er-reels-picto" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M4 9V4h5"/><path d="M20 9V4h-5"/><path d="M4 15v5h5"/><path d="M20 15v5h-5"/></svg>';
+	return '<svg class="er-reels-picto er-st-picto-entrer" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M4 9V4h5"/><path d="M20 9V4h-5"/><path d="M4 15v5h5"/><path d="M20 15v5h-5"/></svg>';
+}
+
+/**
+ * Les pictos des commandes de la salle : le plein écran (y entrer, en sortir), reculer de 10 s, la question suivante,
+ * les sous-titres.
+ *
+ * @param string $nom Le picto.
+ */
+function er_surtitres_picto( $nom ) {
+	$traits = 'fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"';
+	$dedans = array(
+		'sortir'    => '<svg width="20" height="20" viewBox="0 0 24 24" ' . $traits . '><path d="M9 4v5H4"/><path d="M15 4v5h5"/><path d="M9 20v-5H4"/><path d="M15 20v-5h5"/></svg>',
+		'reculer'   => '<svg width="24" height="24" viewBox="0 0 24 24" ' . $traits . '><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3"/><path d="M4.5 3.5v3.7h3.7"/><text x="12.2" y="15.6" text-anchor="middle" font-family="Montserrat, Arial, sans-serif" font-size="7.5" font-weight="700" fill="currentColor" stroke="none">10</text></svg>',
+		'suivante'  => '<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M5 4.5v15l10-7.5z"/><rect x="16.5" y="4.5" width="2.5" height="15"/></svg>',
+		'sous-titres' => '<svg width="24" height="24" viewBox="0 0 24 24" ' . $traits . '><rect x="3" y="5.5" width="18" height="13"/><path d="M7 12.5h4"/><path d="M13.5 12.5h3.5"/><path d="M7 15.5h10"/></svg>',
+	);
+	return isset( $dedans[ $nom ] ) ? str_replace( '<svg ', '<svg class="er-reels-picto er-st-picto-' . $nom . '" aria-hidden="true" focusable="false" ', $dedans[ $nom ] ) : '';
 }
 
 /**
@@ -266,14 +343,10 @@ function er_surtitres_page( $id ) {
 		$serie = '<p class="er-st-serie"><a href="' . esc_url( $vers . '#er-serie-' . sanitize_title( remove_accents( $nom ) ) ) . '">' . esc_html( $nom ) . '</a></p>';
 	}
 
-	// Le sommaire : les chapitres.
+	// Le sommaire : les questions de l'entretien, en italique comme dans le texte.
 	$sommaire = '';
-	foreach ( $texte['chapitres'] as $n => $h ) {
-		$k = (int) ( $h['cue'] ?? 0 );
-		if ( ! isset( $texte['cues'][ $k ] ) ) {
-			continue;
-		}
-		$sommaire .= '<li><a href="#er-st-ch-' . (int) ( $n + 1 ) . '" data-a="' . esc_attr( (string) (float) $texte['cues'][ $k ]['a'] ) . '"><span>' . esc_html( er_reels_en( $h, $langue ) ) . '</span></a></li>';
+	foreach ( er_surtitres_questions( $texte, $langue ) as $n => $q ) {
+		$sommaire .= '<li><a href="#er-st-q-' . (int) ( $n + 1 ) . '" data-a="' . esc_attr( (string) $q['a'] ) . '"><span>' . er_surtitres_morceau( $q['t'] ) . '</span></a></li>';
 	}
 
 	$entrees = array();
@@ -296,9 +369,13 @@ function er_surtitres_page( $id ) {
 	$picto = function ( $nom, $taille = 22 ) {
 		return function_exists( 'er_reels_picto' ) ? er_reels_picto( $nom, $taille ) : '';
 	};
+	$bouton = function ( $classe, $mot, $dedans, $plus = '' ) {
+		return '<button type="button" class="er-st-bouton ' . $classe . '" aria-label="' . esc_attr( $mot ) . '"' . $plus . '>' . $dedans . '</button>';
+	};
 	$salle = '<section class="er-st-salle alignfull" id="er-salle" aria-label="' . esc_attr__( 'La vidéo', 'editeurs-reunis' ) . '"'
 		. ' data-lire="' . esc_attr__( 'Lire la vidéo', 'editeurs-reunis' ) . '" data-pause="' . esc_attr__( 'Mettre en pause', 'editeurs-reunis' ) . '"'
 		. ' data-son="' . esc_attr__( 'Mettre le son', 'editeurs-reunis' ) . '" data-muet="' . esc_attr__( 'Couper le son', 'editeurs-reunis' ) . '"'
+		. ' data-plein="' . esc_attr__( 'Plein écran', 'editeurs-reunis' ) . '" data-sortir="' . esc_attr__( 'Quitter le plein écran', 'editeurs-reunis' ) . '"'
 		. ' data-copie="' . esc_attr__( 'Lien copié', 'editeurs-reunis' ) . '" data-langue="' . esc_attr( $langue ) . '">'
 		. '<div class="er-st-ecran">'
 		. '<div class="er-st-cadre"><div class="er-st-image">'
@@ -308,12 +385,18 @@ function er_surtitres_page( $id ) {
 		. '<button type="button" class="er-st-lancer" aria-label="' . esc_attr__( 'Lire la vidéo', 'editeurs-reunis' ) . '" hidden><span class="er-st-lancer-carre"><svg width="34" height="34" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M6 3.5v17l14-8.5z"/></svg></span></button>'
 		. '</div></div>'
 		. '<div class="er-st-commandes" hidden>'
-		. '<button type="button" class="er-st-bouton er-st-lecture" aria-label="' . esc_attr__( 'Lire la vidéo', 'editeurs-reunis' ) . '">' . $picto( 'pause' ) . $picto( 'lire' ) . '</button>'
+		. $bouton( 'er-st-lecture', __( 'Lire la vidéo', 'editeurs-reunis' ), $picto( 'pause' ) . $picto( 'lire' ) )
+		. $bouton( 'er-st-reculer', __( 'Reculer de 10 secondes', 'editeurs-reunis' ), er_surtitres_picto( 'reculer' ) )
+		. $bouton( 'er-st-suivante', __( 'Passer à la question suivante', 'editeurs-reunis' ), er_surtitres_picto( 'suivante' ) )
+		. '<div class="er-st-frise-zone">'
 		. '<button type="button" class="er-st-frise" aria-label="' . esc_attr__( 'Aller à ce moment de la vidéo', 'editeurs-reunis' ) . '"><span class="er-st-frise-trait"></span><span class="er-st-frise-fait"></span></button>'
-		. '<button type="button" class="er-st-bouton er-st-son" aria-label="' . esc_attr__( 'Couper le son', 'editeurs-reunis' ) . '">' . $picto( 'son' ) . $picto( 'muet' ) . '</button>'
-		. '<button type="button" class="er-st-bouton er-st-plein" aria-label="' . esc_attr__( 'Plein écran', 'editeurs-reunis' ) . '">' . er_surtitres_picto_plein() . '</button>'
+		. '<div class="er-st-bulle" aria-hidden="true" hidden><p class="er-st-bulle-q"></p><p class="er-st-bulle-temps"></p></div>'
 		. '</div>'
-		. '<div class="er-st-surtitres" aria-hidden="true"><p class="er-st-avant"></p><p class="er-st-ici"></p><p class="er-st-apres"></p></div>'
+		. $bouton( 'er-st-son', __( 'Couper le son', 'editeurs-reunis' ), $picto( 'son' ) . $picto( 'muet' ) )
+		. '<input type="range" class="er-st-volume" min="0" max="1" step="0.05" value="1" aria-label="' . esc_attr__( 'Volume', 'editeurs-reunis' ) . '">'
+		. $bouton( 'er-st-st', __( 'Sous-titres', 'editeurs-reunis' ), er_surtitres_picto( 'sous-titres' ), ' aria-pressed="true"' )
+		. $bouton( 'er-st-plein', __( 'Plein écran', 'editeurs-reunis' ), er_surtitres_picto_plein() . er_surtitres_picto( 'sortir' ) )
+		. '</div>'
 		. '</div>'
 		. '<script type="application/json" class="er-st-donnees">' . wp_json_encode( $donnees, JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP ) . '</script>'
 		. '</section>';
