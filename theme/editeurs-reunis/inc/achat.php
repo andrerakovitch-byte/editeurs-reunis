@@ -156,7 +156,7 @@ add_shortcode( 'er_achat_entete_caisse', 'er_achat_entete_caisse' );
  */
 function er_commande_recue_commande() {
 	$id  = absint( get_query_var( 'order-received' ) );
-	$cle = isset( $_GET['key'] ) ? wc_clean( wp_unslash( $_GET['key'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification -- la clé de la commande, comparée à la sienne.
+	$cle = isset( $_GET['key'] ) ? sanitize_text_field( wp_unslash( $_GET['key'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification -- la clé de la commande, comparée à la sienne.
 	$o   = $id ? wc_get_order( $id ) : false;
 	if ( ! $o instanceof WC_Order || '' === $cle || ! hash_equals( $o->get_order_key(), $cle ) ) {
 		return null;
