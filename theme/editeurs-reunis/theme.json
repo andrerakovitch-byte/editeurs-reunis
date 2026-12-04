@@ -166,6 +166,7 @@
 	"templateParts": [
 		{ "name": "header", "title": "En-tête", "area": "header" },
 		{ "name": "header-essai", "title": "En-tête des pages d’essai", "area": "header" },
+		{ "name": "header-caisse", "title": "En-tête de la caisse", "area": "header" },
 		{ "name": "footer", "title": "Pied de page", "area": "footer" }
 	],
 	"customTemplates": [

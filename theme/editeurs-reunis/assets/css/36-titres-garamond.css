@@ -215,7 +215,7 @@ html:is(.er-titres-grands, .er-titres-tres-grands) .er-tm-corps p + p { margin-t
 /* Le menu : les rayons de la librairie (Littérature, Histoire…), les grands mots des panneaux de la maison d'édition et
    du centre (La maison d'édition, Un siècle d'histoire…), et les titres des panneaux, en Garamond, plus grands, dans
    les deux essais. « Toute la librairie → » et les sous-rayons restent en Montserrat. */
-html:is(.er-titres-grands, .er-titres-tres-grands) :is(.er-mn-rayons, .er-em-rayons, .er-mn-titre, .er-em-mots) {
+html:is(.er-titres-grands, .er-titres-tres-grands) :is(.er-mn-rayons, .er-em-rayons, .er-em-mots) {
 	font-family: "EB Garamond", Garamond, "Times New Roman", serif;
 	-webkit-font-smoothing: auto;
 	-moz-osx-font-smoothing: auto;

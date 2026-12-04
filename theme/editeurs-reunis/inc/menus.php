@@ -8,7 +8,8 @@
  *   loupe et le sac, à 20 px dans des ronds de 40 px ; un filet sous la barre, toujours ;
  * - les menus, de 446 px : la Librairie en panneau (ses rayons, les sous-rayons du rayon survolé, et le dernier livre
  *   arrivé du rayon ou du sous-rayon survolé), les trois autres en grands mots, avec la photo de la page survolée ;
- * - le sac ouvre le panier et le compte, comme chez Apple ; la loupe, la recherche (inc/recherche.php) ;
+ * - le sac ouvre et ferme le volet du panier (inc/volet-panier.php, 4 déc. 2026) ; la loupe, la recherche
+ *   (inc/recherche.php) ;
  * - au téléphone et jusqu'à 1 360 px, le menu (≡) ouvre le plan du site en plein écran (er_em_plan()).
  *
  * Les données des menus viennent d'inc/essai-menus.php (er_em_donnees()), écrit pour les pages d'essai.
@@ -233,41 +234,6 @@ function er_menu_panneau_librairie_rendre( $m ) {
 }
 
 /**
- * Le panneau du sac (J) : le panier (rempli par assets/js/menus.js, depuis l'API du magasin), et le compte.
- */
-function er_menu_panneau_panier() {
-	$compte = function_exists( 'wc_get_page_permalink' ) ? wc_get_page_permalink( 'myaccount' ) : home_url( '/mon-compte/' );
-	$panier = function_exists( 'wc_get_cart_url' ) ? wc_get_cart_url() : home_url( '/panier/' );
-	$caisse = function_exists( 'wc_get_checkout_url' ) ? wc_get_checkout_url() : home_url( '/commande/' );
-	if ( is_user_logged_in() ) {
-		$liens = array(
-			array( __( 'Mes commandes', 'editeurs-reunis' ), wc_get_account_endpoint_url( 'orders' ) ),
-			array( __( 'Mes adresses', 'editeurs-reunis' ), wc_get_account_endpoint_url( 'edit-address' ) ),
-			array( __( 'Mes informations', 'editeurs-reunis' ), wc_get_account_endpoint_url( 'edit-account' ) ),
-			array( __( 'Me déconnecter', 'editeurs-reunis' ), wp_logout_url( home_url( '/' ) ) ),
-		);
-	} else {
-		$liens = array(
-			array( __( 'Me connecter', 'editeurs-reunis' ), $compte ),
-			array( __( 'Créer un compte', 'editeurs-reunis' ), $compte ),
-			array( __( 'Suivre une commande', 'editeurs-reunis' ), $compte ),
-		);
-	}
-	$compte_html = '';
-	foreach ( $liens as $l ) {
-		$compte_html .= '<li><a href="' . esc_url( $l[1] ) . '">' . esc_html( $l[0] ) . '</a></li>';
-	}
-	// Deux colonnes sur le triptyque (.er-grille-tpq-2) : le panier sur les deux premières photos, le compte sur la dernière.
-	return '<div class="er-em-panneau er-mn-panier" id="er-em-panier" hidden><div class="er-mn-dedans er-grille-tpq er-grille-tpq-2">'
-		. '<div class="er-mn-panier-col"><p class="er-mn-titre">' . esc_html__( 'Votre panier', 'editeurs-reunis' ) . '</p>'
-		. '<div class="er-mn-panier-liste" data-vide="' . esc_attr__( 'Votre panier est vide.', 'editeurs-reunis' ) . '" data-autre="' . esc_attr__( 'et un autre livre', 'editeurs-reunis' ) . '" data-autres="' . esc_attr__( 'et %d autres livres', 'editeurs-reunis' ) . '" data-total="' . esc_attr__( 'Sous-total : %s', 'editeurs-reunis' ) . '"><p class="er-mn-panier-attente">' . esc_html__( 'Votre panier…', 'editeurs-reunis' ) . '</p></div>'
-		. '<p class="er-mn-panier-boutons"><a class="er-mn-bouton" href="' . esc_url( $panier ) . '">' . esc_html__( 'Voir le panier', 'editeurs-reunis' ) . '</a>'
-		. '<a class="er-mn-bouton er-mn-bouton-plein" href="' . esc_url( $caisse ) . '">' . esc_html__( 'Commander', 'editeurs-reunis' ) . '</a></p></div>'
-		. '<div class="er-mn-compte-col"><p class="er-mn-titre">' . esc_html__( 'Mon compte', 'editeurs-reunis' ) . '</p><ul class="er-mn-compte">' . $compte_html . '</ul></div>'
-		. '</div></div>';
-}
-
-/**
  * Les quatre noms de la barre : chacun ouvre son menu au survol.
  */
 function er_menu() {
@@ -281,13 +247,19 @@ function er_menu() {
 add_shortcode( 'er_menu', 'er_menu' );
 
 /**
- * Le sac : il ouvre le panier et le compte ; la pastille dit combien de livres il y a.
+ * Le sac : il ouvre et ferme le volet du panier (inc/volet-panier.php), à la même place : ouvert, il devient une croix.
+ * La pastille dit combien de livres il y a. Sur le panier et la caisse, il mène au panier.
  */
 function er_menu_sac() {
-	$n = function_exists( 'WC' ) && WC()->cart ? (int) WC()->cart->get_cart_contents_count() : 0;
-	return '<button type="button" class="er-sac er-picto" data-er-em="panier" aria-expanded="false" aria-controls="er-em-panier" aria-label="' . esc_attr__( 'Le panier et mon compte', 'editeurs-reunis' ) . '">'
-		. '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 8h14l-1.2 11.2a1.5 1.5 0 0 1-1.5 1.3H7.7a1.5 1.5 0 0 1-1.5-1.3L5 8z"/><path d="M9 10V6.5a3 3 0 0 1 6 0V10"/></svg>'
-		. '<span class="er-sac-nombre"' . ( $n ? '' : ' hidden' ) . '>' . esc_html( (string) $n ) . '</span></button>';
+	$n        = function_exists( 'WC' ) && WC()->cart ? (int) WC()->cart->get_cart_contents_count() : 0;
+	$sac      = '<svg class="er-sac-icone" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 8h14l-1.2 11.2a1.5 1.5 0 0 1-1.5 1.3H7.7a1.5 1.5 0 0 1-1.5-1.3L5 8z"/><path d="M9 10V6.5a3 3 0 0 1 6 0V10"/></svg>';
+	$pastille = '<span class="er-sac-nombre"' . ( $n ? '' : ' hidden' ) . '>' . esc_html( (string) $n ) . '</span>';
+	if ( ! function_exists( 'er_volet_ici' ) || ! er_volet_ici() ) {
+		$panier = function_exists( 'wc_get_cart_url' ) ? wc_get_cart_url() : home_url( '/panier/' );
+		return '<a class="er-sac er-picto" href="' . esc_url( $panier ) . '"' . ( function_exists( 'is_cart' ) && is_cart() ? ' aria-current="page"' : '' ) . ' aria-label="' . esc_attr__( 'Votre panier', 'editeurs-reunis' ) . '">' . $sac . $pastille . '</a>';
+	}
+	$croix = '<svg class="er-sac-croix" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+	return '<button type="button" class="er-sac er-picto" data-er-volet aria-expanded="false" aria-controls="er-volet" aria-label="' . esc_attr__( 'Votre panier', 'editeurs-reunis' ) . '">' . $sac . $croix . $pastille . '</button>';
 }
 add_shortcode( 'er_menu_sac', 'er_menu_sac' );
 
@@ -438,14 +410,14 @@ function er_menu_telephone() {
 }
 
 /**
- * Sous la barre du nom : le voile, les quatre menus, le panier, puis le plan du site.
+ * Sous la barre du nom : le voile, les quatre menus, puis le plan du site (le panier a son volet).
  */
 function er_menu_panneaux() {
 	$html = '<div class="er-em-voile" aria-hidden="true"></div>';
 	foreach ( er_em_donnees() as $cle => $m ) {
 		$html .= 'librairie' === $cle ? er_menu_panneau_librairie( $m ) : er_em_panneau_mots( $cle, $m );
 	}
-	return $html . er_menu_panneau_panier() . er_em_plan( er_menu_telephone() );
+	return $html . er_em_plan( er_menu_telephone() );
 }
 add_shortcode( 'er_menu_panneaux', 'er_menu_panneaux' );
 
@@ -462,11 +434,6 @@ add_action(
 				'strategy'  => 'defer',
 				'in_footer' => true,
 			)
-		);
-		wp_localize_script(
-			'editeurs-reunis-menus',
-			'erMenus',
-			array( 'panier' => esc_url_raw( rest_url( 'wc/store/v1/cart' ) ) )
 		);
 	}
 );

@@ -1,0 +1,277 @@
+/* Le parcours d'achat, après le volet (4 déc. 2026 ; inc/achat.php) : la page du panier (PA2), la caisse (PA3), la
+   commande reçue (PA4). Les blocs de WooCommerce, à la DA des pages types : le grand titre en Garamond, les livres en A
+   (le titre en Garamond italique, l'auteur en capitales), des filets, le récapitulatif sur le fond doux, les boutons
+   d'action noirs et carrés ; pas de bulles. */
+
+.er-achat { padding-bottom: var(--wp--preset--spacing--60); }
+.er-achat .er-achat-titre {
+	margin-block: 56px 36px;
+	font-family: "EB Garamond", Garamond, "Times New Roman", serif;
+	font-size: clamp(3.25rem, 2rem + 4vw, 5.5rem);
+	font-weight: 400;
+	line-height: 1;
+	letter-spacing: -0.02em;
+}
+.er-achat-caisse .er-achat-titre { margin-block: 64px 8px; font-size: clamp(2.75rem, 1.8rem + 3.2vw, 4.5rem); }
+
+/* Les blocs : rien d'arrondi, l'encre et les filets du site. */
+.er-achat :is(.wc-block-components-button, .wc-block-components-text-input input, .wc-block-components-textarea, .wc-block-components-combobox .components-combobox-control input, .wc-block-components-select select, .wc-block-components-radio-control__option, .wc-block-components-radio-control-accordion-option, .wc-block-components-totals-coupon__input input, .wc-block-components-quantity-selector, .wc-block-checkout__sidebar, .wc-block-cart__sidebar) { border-radius: 0 !important; }
+.er-achat :is(.wc-block-components-text-input input, .wc-block-components-textarea, .wc-block-components-combobox .components-combobox-control input, .wc-block-components-select select) {
+	border: 1px solid var(--wp--preset--color--filet) !important;
+	background: #FFFFFF;
+	box-shadow: none;
+}
+.er-achat :is(.wc-block-components-text-input input, .wc-block-components-combobox .components-combobox-control input, .wc-block-components-select select):focus { border-color: var(--wp--preset--color--contrast) !important; box-shadow: 0 0 0 1px var(--wp--preset--color--contrast) !important; }
+
+/* Le bouton d'action : noir, carré. */
+.er-achat :is(.wc-block-cart__submit-button, .wc-block-components-checkout-place-order-button, .wc-block-components-totals-coupon__button) {
+	background: var(--wp--preset--color--contrast) !important;
+	color: var(--wp--preset--color--base) !important;
+	border: 0 !important;
+	box-shadow: none !important;
+	font-family: inherit;
+	font-size: 0.9375rem;
+	font-weight: 600;
+	letter-spacing: 0;
+	text-transform: none;
+	min-height: 54px;
+	transition: background-color 200ms ease;
+}
+.er-achat :is(.wc-block-cart__submit-button, .wc-block-components-checkout-place-order-button):hover { background: var(--wp--preset--color--encre-2) !important; }
+.er-achat .wc-block-components-checkout-place-order-button { width: 100%; min-height: 60px; font-size: 1rem; }
+
+/* Les livres en A, partout (le panier, le récapitulatif de la caisse) : le titre en italique, l'auteur en capitales,
+   sans son libellé ; ni la description du livre ni le prix à l'unité en double. */
+.er-achat .wc-block-components-product-name {
+	font-family: "EB Garamond", Garamond, "Times New Roman", serif;
+	font-size: 1.625rem;
+	font-style: italic;
+	font-weight: 400;
+	line-height: 1.12;
+	color: var(--wp--preset--color--contrast);
+	text-decoration: none;
+}
+.er-achat .wc-block-components-order-summary .wc-block-components-product-name { font-size: 1.25rem; }
+.er-achat a.wc-block-components-product-name:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.er-achat .wc-block-components-product-metadata__description { display: none; }
+.er-achat .wc-block-components-product-details { margin: 8px 0 0; padding: 0; list-style: none; }
+.er-achat .wc-block-components-product-details__auteur .wc-block-components-product-details__name { display: none; }
+.er-achat .wc-block-components-product-details__auteur {
+	font-size: 0.6875rem;
+	font-weight: 500;
+	line-height: 1.4;
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+	color: var(--wp--preset--color--encre-2);
+}
+
+/* PA2 · Le panier ------------------------------------------------------------------------------------------- */
+
+.er-achat-panier .wc-block-cart-items__header { display: none; }
+.er-achat-panier .wc-block-cart-items { border-bottom: var(--er-filet); }
+.er-achat-panier .wc-block-cart-items__row { border-top: var(--er-filet); padding-block: 28px; }
+.er-achat-panier .wc-block-cart-item__image { width: 84px; padding-inline-end: 28px; }
+.er-achat-panier .wc-block-cart-item__image img { width: 84px; height: auto; box-shadow: var(--er-ombre-livre, none); }
+.er-achat-panier .wc-block-cart-item__prices { margin-top: 6px; font-size: 0.8125rem; color: var(--wp--preset--color--discret); }
+.er-achat-panier .wc-block-cart-item__total { font-size: 1rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+.er-achat-panier .wc-block-cart-item__quantity { margin-top: 16px; display: flex; align-items: center; gap: 22px; }
+.er-achat .wc-block-components-quantity-selector { border: 0 !important; width: auto; }
+.er-achat .wc-block-components-quantity-selector::after { display: none; }
+.er-achat .wc-block-components-quantity-selector input { width: 2.2em; min-width: 0; border: 0; background: none; font-weight: 500; font-variant-numeric: tabular-nums; }
+.er-achat .wc-block-components-quantity-selector button { color: var(--wp--preset--color--discret); opacity: 1; }
+.er-achat .wc-block-components-quantity-selector button:hover:not(:disabled) { color: var(--wp--preset--color--contrast); }
+.er-achat .wc-block-cart-item__remove-link {
+	font-size: 0.8125rem !important;
+	color: var(--wp--preset--color--discret) !important;
+	text-decoration: underline !important;
+	text-decoration-thickness: 1px !important;
+	text-underline-offset: 3px;
+}
+.er-achat .wc-block-cart-item__remove-link:hover { color: var(--wp--preset--color--contrast) !important; }
+
+/* Le récapitulatif, sur le fond doux, qui reste à l'écran. */
+.er-achat-panier .wc-block-cart__sidebar { padding: 32px !important; background: var(--wp--preset--color--doux); align-self: flex-start; }
+@media (min-width: 782px) {
+	.er-achat-panier .wc-block-cart__sidebar { position: sticky; top: calc(var(--er-ligne, 80px) + 24px); }
+}
+.er-achat .wc-block-cart__totals-title {
+	display: block;
+	margin: 0 0 12px;
+	padding: 0;
+	font-family: "EB Garamond", Garamond, "Times New Roman", serif;
+	font-size: 1.875rem;
+	font-weight: 400;
+	line-height: 1.1;
+	text-align: start;
+	text-transform: none;
+	letter-spacing: 0;
+}
+.er-achat .wc-block-components-totals-wrapper { padding-inline: 0; border-color: var(--wp--preset--color--filet); }
+.er-achat .wc-block-components-totals-item { font-size: 0.875rem; }
+.er-achat .wc-block-components-totals-footer-item { border-top: 1px solid var(--wp--preset--color--contrast); padding-top: 18px; }
+.er-achat .wc-block-components-totals-footer-item .wc-block-components-totals-item__label { font-family: "EB Garamond", Garamond, "Times New Roman", serif; font-size: 1.625rem; font-weight: 400; }
+.er-achat .wc-block-components-totals-footer-item .wc-block-components-totals-item__value { font-size: 1.125rem; font-weight: 600; }
+.er-achat .wc-block-components-totals-footer-item-tax { font-size: 0.8125rem; color: var(--wp--preset--color--discret); }
+
+/* Les trois lignes qui rassurent : sous le récapitulatif (assets/js/achat.js), cachées tant qu'elles n'y sont pas. */
+.er-achat-rassurer { display: none; margin: 26px 0 0; padding: 0; list-style: none; }
+.er-achat-rassurer.est-range { display: block; }
+.er-achat-rassurer li { margin: 10px 0 0; font-size: 0.8125rem; line-height: 1.5; color: var(--wp--preset--color--discret); }
+
+/* PA3 · La caisse ---------------------------------------------------------------------------------------------- */
+
+/* L'en-tête réduit : le nom, « Paiement sécurisé », « Retour au panier ». */
+.er-haut-caisse .er-caisse-barre { border-bottom: var(--er-filet); background: var(--wp--preset--color--base); }
+.er-caisse-dedans {
+	box-sizing: border-box;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 24px;
+	width: var(--er-contenu);
+	min-height: 92px;
+	margin-inline: auto;
+}
+.er-caisse-dedans .er-logo { margin: 0; }
+.er-caisse-outils { display: flex; align-items: center; gap: 32px; margin: 0; font-size: 0.8125rem; font-weight: 500; }
+.er-caisse-sur { display: inline-flex; align-items: center; gap: 8px; color: var(--wp--preset--color--discret); }
+.er-caisse-outils a { color: var(--wp--preset--color--contrast); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+@media (max-width: 781px) {
+	.er-caisse-dedans { min-height: 60px; }
+	.er-caisse-outils a { display: none; }
+}
+
+/* Les étapes, numérotées : le numéro en gris, le titre en Garamond. */
+.er-achat-caisse .wc-block-components-checkout-step { padding-block: 40px 44px; border-top: var(--er-filet); }
+.er-achat-caisse .wc-block-components-checkout-step:first-child { border-top: 0; padding-top: 32px; }
+.er-achat-caisse .wc-block-components-checkout-step__title {
+	font-family: "EB Garamond", Garamond, "Times New Roman", serif;
+	font-size: 2.125rem;
+	font-weight: 400;
+	line-height: 1.15;
+}
+.er-achat-caisse .wc-block-components-checkout-step--with-step-number .wc-block-components-checkout-step__title::before { color: var(--wp--preset--color--discret); }
+.er-achat-caisse .wc-block-components-checkout-step__description { font-size: 0.875rem; color: var(--wp--preset--color--discret); }
+.er-achat-caisse .wc-block-components-radio-control__option,
+.er-achat-caisse .wc-block-components-radio-control-accordion-option { box-shadow: inset 0 0 0 1px var(--wp--preset--color--filet); background: #FFFFFF; }
+.er-achat-caisse .wc-block-components-radio-control__option-checked,
+.er-achat-caisse .wc-block-components-radio-control-accordion-option.is-checked { box-shadow: inset 0 0 0 1.5px var(--wp--preset--color--contrast); }
+.er-achat-caisse .wc-block-components-checkout-return-to-cart-button { display: none; }
+.er-achat-caisse .wc-block-checkout__terms { font-size: 0.8125rem; color: var(--wp--preset--color--discret); }
+
+/* Le récapitulatif, à droite, sur le fond doux. */
+.er-achat-caisse .wc-block-checkout__sidebar { padding: 32px !important; background: var(--wp--preset--color--doux); }
+.er-achat-caisse .wc-block-components-order-summary-item { padding-block: 14px; border-top: var(--er-filet); }
+.er-achat-caisse .wc-block-components-order-summary-item__image img { box-shadow: var(--er-ombre-livre, none); }
+.er-achat-caisse .wc-block-components-checkout-order-summary__title-text {
+	font-family: "EB Garamond", Garamond, "Times New Roman", serif;
+	font-size: 1.75rem;
+	font-weight: 400;
+	text-transform: none;
+	letter-spacing: 0;
+}
+
+/* PA4 · La commande reçue -------------------------------------------------------------------------------------- */
+
+.er-recue {
+	display: grid;
+	grid-template-columns: repeat(12, minmax(0, 1fr));
+	column-gap: 24px;
+	align-items: start;
+	margin-block: 96px 96px;
+}
+.er-recue-gauche { grid-column: 1 / span 7; }
+.er-recue-droite { grid-column: 9 / span 4; padding-top: 24px; }
+.er-recue-titre {
+	margin: 0;
+	font-family: "EB Garamond", Garamond, "Times New Roman", serif;
+	font-size: clamp(4.5rem, 2rem + 7vw, 8.25rem);
+	font-weight: 400;
+	line-height: 0.94;
+	letter-spacing: -0.03em;
+}
+.er-recue-titre-moyen { font-size: clamp(2.75rem, 1.6rem + 3.6vw, 4.5rem); line-height: 1.02; }
+.er-recue-phrase {
+	margin: 36px 0 0;
+	font-family: "EB Garamond", Garamond, "Times New Roman", serif;
+	font-size: clamp(1.375rem, 1rem + 1vw, 1.875rem);
+	line-height: 1.33;
+	text-wrap: balance;
+}
+.er-recue-bouton {
+	display: inline-flex;
+	margin-top: 32px;
+	padding: 17px 28px;
+	background: var(--wp--preset--color--contrast);
+	color: var(--wp--preset--color--base) !important;
+	font-size: 0.9375rem;
+	font-weight: 600;
+	text-decoration: none;
+}
+.er-recue-sous-titre { margin: 64px 0 12px; font-family: "EB Garamond", Garamond, "Times New Roman", serif; font-size: 2.125rem; font-weight: 400; line-height: 1.15; }
+.er-recue-suite { margin: 0; padding: 0; list-style: none; }
+.er-recue-suite li { display: grid; grid-template-columns: 40px minmax(0, 1fr); padding-block: 20px; border-top: var(--er-filet); }
+.er-recue-n { font-family: "EB Garamond", Garamond, "Times New Roman", serif; font-size: 1.75rem; line-height: 1.1; color: var(--wp--preset--color--discret); }
+.er-recue-etape { display: block; font-family: "EB Garamond", Garamond, "Times New Roman", serif; font-size: 1.625rem; line-height: 1.2; }
+.er-recue-detail { display: block; margin-top: 6px; font-size: 0.875rem; line-height: 1.5; color: var(--wp--preset--color--discret); }
+.er-recue-detail a { color: var(--wp--preset--color--contrast); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+
+.er-recue-recap { padding: 32px; background: var(--wp--preset--color--doux); }
+.er-recue-recap h2 { margin: 0 0 14px; font-family: "EB Garamond", Garamond, "Times New Roman", serif; font-size: 1.875rem; font-weight: 400; line-height: 1.1; }
+.er-recue-livres { margin: 0; padding: 0; list-style: none; }
+.er-recue-livre { display: flex; gap: 16px; align-items: flex-start; padding-block: 16px; border-top: var(--er-filet); }
+.er-recue-couv { flex: none; width: 52px; line-height: 0; }
+.er-recue-couv img, .er-recue-sans { display: block; width: 52px; height: 76px; object-fit: cover; background: var(--wp--preset--color--pierre); box-shadow: var(--er-ombre-livre, none); }
+.er-recue-mots { flex: 1; min-width: 0; }
+.er-recue-ligne { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.er-recue-nom { font-family: "EB Garamond", Garamond, "Times New Roman", serif; font-size: 1.25rem; font-style: italic; line-height: 1.12; }
+.er-recue-prix { flex: none; font-size: 0.875rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+.er-recue-auteur { display: block; margin-top: 7px; font-size: 0.625rem; font-weight: 500; letter-spacing: 0.12em; line-height: 1.4; text-transform: uppercase; color: var(--wp--preset--color--encre-2); }
+.er-recue-q { display: block; margin-top: 6px; font-size: 0.75rem; color: var(--wp--preset--color--discret); }
+.er-recue-totaux { margin: 0; padding-top: 12px; border-top: var(--er-filet); }
+.er-recue-totaux > div { display: flex; justify-content: space-between; gap: 16px; padding-block: 7px; font-size: 0.875rem; }
+.er-recue-totaux dt, .er-recue-totaux dd { margin: 0; }
+.er-recue-totaux dd { text-align: end; font-variant-numeric: tabular-nums; }
+.er-recue-totaux .est-total { margin-top: 12px; padding-top: 18px; border-top: 1px solid var(--wp--preset--color--contrast); align-items: baseline; }
+.er-recue-totaux .est-total dt { font-family: "EB Garamond", Garamond, "Times New Roman", serif; font-size: 1.625rem; }
+.er-recue-totaux .est-total dd { font-size: 1.125rem; font-weight: 600; }
+.er-recue-totaux small { display: block; font-size: 0.75rem; font-weight: 400; color: var(--wp--preset--color--discret); }
+.er-recue-sur { margin: 22px 0 0; padding-top: 18px; border-top: var(--er-filet); font-size: 0.625rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--wp--preset--color--discret); }
+.er-recue-adresse { margin: 8px 0 0; font-size: 0.875rem; line-height: 1.55; }
+
+.er-recue-attente {
+	display: grid;
+	grid-template-columns: repeat(12, minmax(0, 1fr));
+	column-gap: 24px;
+	margin-block: 0 120px;
+	padding-top: 72px;
+	border-top: var(--er-filet);
+}
+.er-recue-attente h2 { grid-column: 1 / span 4; margin: 0; font-family: "EB Garamond", Garamond, "Times New Roman", serif; font-size: clamp(2.25rem, 1.6rem + 1.6vw, 2.875rem); font-weight: 400; line-height: 1.08; }
+.er-recue-attente ul { grid-column: 5 / span 8; margin: 0; padding: 0; list-style: none; border-top: var(--er-filet); }
+.er-recue-attente a {
+	display: flex;
+	justify-content: space-between;
+	padding-block: 20px;
+	border-bottom: var(--er-filet);
+	font-family: "EB Garamond", Garamond, "Times New Roman", serif;
+	font-size: clamp(1.5rem, 1.2rem + 0.8vw, 1.875rem);
+	color: var(--wp--preset--color--contrast);
+	text-decoration: none;
+}
+.er-recue-attente a span:last-child { transition: transform 200ms ease; }
+.er-recue-attente a:hover span:last-child { transform: translateX(6px); }
+
+@media (max-width: 781px) {
+	.er-recue { display: block; margin-block: 40px 56px; }
+	.er-recue-droite { margin-top: 40px; padding-top: 0; }
+	.er-recue-recap { padding: 24px 20px; }
+	.er-recue-sous-titre { margin-top: 40px; font-size: 1.75rem; }
+	.er-recue-suite li { grid-template-columns: 28px minmax(0, 1fr); padding-block: 16px; }
+	.er-recue-etape { font-size: 1.375rem; }
+	.er-recue-attente { display: block; padding-top: 36px; margin-bottom: 72px; }
+	.er-recue-attente h2 { margin-bottom: 14px; font-size: 1.75rem; }
+	.er-recue-attente a { padding-block: 14px; font-size: 1.375rem; }
+	.er-achat .er-achat-titre { margin-block: 32px 22px; }
+	.er-achat-panier .wc-block-cart__sidebar, .er-achat-caisse .wc-block-checkout__sidebar { padding: 24px 20px !important; }
+}

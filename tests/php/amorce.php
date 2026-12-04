@@ -547,6 +547,7 @@ foreach ( array(
 	'theme/editeurs-reunis/inc/surtitres.php',
 	'theme/editeurs-reunis/inc/image-partage.php',
 	'theme/editeurs-reunis/inc/page-videos.php',
+	'theme/editeurs-reunis/inc/achat.php',
 ) as $fichier ) {
 	require_once ER_RACINE . '/' . $fichier;
 }

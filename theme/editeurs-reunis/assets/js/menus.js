@@ -6,7 +6,7 @@
  *   menu se referme sur un clic sur son nom, sur un clic ailleurs ou sur Échap ;
  * - la Librairie : les sous-rayons du rayon survolé, et le livre du rayon ou du sous-rayon survolé ;
  * - les grands mots : le mot survolé reste à l'encre, les autres pâlissent, la photo change ;
- * - le sac : le panier, lu à l'ouverture dans l'API du magasin, et le compte ; sa pastille suit les ajouts ;
+ * - le sac n'est plus un menu : il ouvre le volet du panier (assets/js/volet-panier.js) ;
  * - le plan du site (≡, jusqu'à 1 360 px) : Fermer et Échap rendent la main au bouton ; Tab ne le quitte pas ;
  * - au téléphone, dans ce plan, le menu P1 : les maisons, leurs pages en tiroir, les informations du haut en carrousel.
  *
@@ -87,9 +87,6 @@
 				image.loading = 'eager';
 			}
 		} );
-		if ( 'panier' === bouton.getAttribute( 'data-er-em' ) ) {
-			lirePanier();
-		}
 		if ( menu === plan ) {
 			// Sous la barre du nom, qui reste : le bouton (≡, devenu ×) referme le plan à la même place. Si la barre
 			// est sortie de l'écran, le plan prend tout l'écran, avec sa propre barre et « Fermer ».
@@ -513,135 +510,4 @@
 			}
 		} );
 	} );
-
-	// Le sac : le panier, lu dans l'API du magasin ; la pastille.
-	var conf = window.erMenus || {};
-	var liste = document.querySelector( '.er-mn-panier-liste' );
-	var pastilles = Array.prototype.slice.call( document.querySelectorAll( '.er-sac-nombre' ) );
-	function texte( s ) {
-		var d = document.createElement( 'div' );
-		d.textContent = s;
-		return d.innerHTML;
-	}
-	// Pour une valeur d'attribut : les guillemets aussi.
-	function attribut( s ) {
-		return texte( s ).replace( /"/g, '&quot;' ).replace( /'/g, '&#39;' );
-	}
-	// Un nom du magasin, qui peut contenir du HTML : son texte seul (un <template> reste inerte, rien ne s'y charge).
-	function enTexte( html ) {
-		var t = document.createElement( 'template' );
-		t.innerHTML = String( html == null ? '' : html );
-		return t.content.textContent;
-	}
-	function prix( valeur, p ) {
-		var n = parseInt( valeur, 10 ) / Math.pow( 10, p.currency_minor_unit || 0 );
-		var chiffres = n.toFixed( p.currency_minor_unit || 0 ).replace( '.', p.currency_decimal_separator || ',' );
-		return ( p.currency_prefix || '' ) + chiffres + ( p.currency_suffix || '' );
-	}
-	function pastille( n ) {
-		pastilles.forEach( function ( el ) {
-			el.textContent = String( n );
-			el.hidden = ! n;
-		} );
-	}
-	function lirePanier() {
-		if ( ! conf.panier || ! window.fetch ) {
-			return;
-		}
-		window.fetch( conf.panier, { credentials: 'same-origin', headers: { Accept: 'application/json' } } )
-			.then( function ( r ) {
-				return r.ok ? r.json() : null;
-			} )
-			.then( function ( panier ) {
-				if ( ! panier ) {
-					return;
-				}
-				pastille( panier.items_count || 0 );
-				if ( ! liste ) {
-					return;
-				}
-				var articles = panier.items || [];
-				var colonne = liste.closest( '.er-mn-panier-col' );
-				if ( colonne ) {
-					colonne.classList.toggle( 'est-vide', ! articles.length );
-				}
-				if ( ! articles.length ) {
-					liste.innerHTML = '<p class="er-mn-panier-vide">' + texte( liste.getAttribute( 'data-vide' ) ) + '</p>';
-					// Ouvert au clavier, la main était sur « Voir le panier », qui vient de disparaître : au premier lien
-					// qu'on voit.
-					var sac = courant && 'panier' === courant.getAttribute( 'data-er-em' ) ? cible( courant ) : null;
-					if ( document.activeElement === document.body && sac && ! sac.hidden ) {
-						var visible = Array.prototype.slice.call( sac.querySelectorAll( 'a' ) ).filter( function ( a ) {
-							return a.getClientRects().length > 0;
-						} )[ 0 ];
-						if ( visible ) {
-							visible.focus();
-						}
-					}
-					return;
-				}
-				// Deux colonnes de deux : quatre livres au plus ; au-delà, trois, et la quatrième case dit combien d'autres.
-				var html = '<ul class="er-mn-panier-articles">';
-				var montres = articles.length > 4 ? articles.slice( 0, 3 ) : articles;
-				montres.forEach( function ( a ) {
-					// Tout est échappé ici, sans compter sur le nettoyage fait par WooCommerce : le nom réduit à son texte,
-					// les adresses avec leurs guillemets (audit du 27 nov. 2026). La petite image, prise dans le srcset.
-					var im = a.images && a.images[ 0 ];
-					var image = im ? '<img src="' + attribut( im.thumbnail ) + '"' + ( im.srcset ? ' srcset="' + attribut( im.srcset ) + '" sizes="44px"' : '' ) + ' alt="">' : '<span class="er-mn-panier-sans"></span>';
-					html += '<li><a href="' + attribut( a.permalink ) + '">' + image + '<span class="er-mn-panier-texte"><span class="er-mn-panier-nom">' + texte( enTexte( a.name ) ) + '</span>'
-						+ '<span class="er-mn-panier-prix">' + texte( String( a.quantity ) ) + ' × ' + texte( prix( a.prices.price, a.prices ) ) + '</span></span></a></li>';
-				} );
-				if ( articles.length > 4 ) {
-					var reste = articles.slice( 3 ).reduce( function ( somme, a ) {
-						return somme + ( parseInt( a.quantity, 10 ) || 1 );
-					}, 0 );
-					var modele = reste > 1 ? liste.getAttribute( 'data-autres' ) : liste.getAttribute( 'data-autre' );
-					var voir = colonne ? colonne.querySelector( '.er-mn-bouton' ) : null;
-					var dire = texte( modele.replace( '%d', reste ) );
-					html += '<li class="er-mn-panier-autres">' + ( voir ? '<a href="' + texte( voir.href ) + '">' + dire + '</a>' : dire ) + '</li>';
-				}
-				html += '</ul>';
-				if ( panier.totals ) {
-					html += '<p class="er-mn-panier-total">' + texte( liste.getAttribute( 'data-total' ).replace( '%s', prix( panier.totals.total_items, panier.totals ) ) ) + '</p>';
-				}
-				liste.innerHTML = html;
-				liste.classList.remove( 'est-survol' );
-			} )
-			.catch( function () {} );
-	}
-	// Le survol dans le sac, comme dans les autres menus : le livre ou le lien survolé reste à l'encre, les autres
-	// pâlissent, jusqu'à ce que la souris quitte la liste (pas d'éclipse en passant d'un livre à l'autre). Les livres
-	// arrivent après coup, d'où l'écoute de la liste entière.
-	document.querySelectorAll( '.er-mn-panier-liste, .er-mn-compte' ).forEach( function ( bloc ) {
-		var vider = function () {
-			bloc.classList.remove( 'est-survol' );
-			bloc.querySelectorAll( '.est-survole' ).forEach( function ( a ) {
-				a.classList.remove( 'est-survole' );
-			} );
-		};
-		var viser = function ( e ) {
-			var lien = e.target.closest ? e.target.closest( 'a' ) : null;
-			if ( ! lien || ! bloc.contains( lien ) ) {
-				return;
-			}
-			bloc.querySelectorAll( '.est-survole' ).forEach( function ( a ) {
-				if ( a !== lien ) {
-					a.classList.remove( 'est-survole' );
-				}
-			} );
-			lien.classList.add( 'est-survole' );
-			bloc.classList.add( 'est-survol' );
-		};
-		bloc.addEventListener( 'mouseover', viser );
-		bloc.addEventListener( 'focusin', viser );
-		bloc.addEventListener( 'mouseleave', vider );
-		bloc.addEventListener( 'focusout', function ( e ) {
-			if ( ! bloc.contains( e.relatedTarget ) ) {
-				vider();
-			}
-		} );
-	} );
-	// Après un ajout au panier (les blocs de WooCommerce le disent sur la page), la pastille suit.
-	document.body.addEventListener( 'wc-blocks_added_to_cart', lirePanier );
-	document.body.addEventListener( 'wc-blocks_removed_from_cart', lirePanier );
 }() );

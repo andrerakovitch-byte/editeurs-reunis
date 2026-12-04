@@ -35,6 +35,8 @@ require get_template_directory() . '/inc/pied.php';
 require get_template_directory() . '/inc/essai.php';
 require get_template_directory() . '/inc/essai-menus.php';
 require get_template_directory() . '/inc/menus.php';
+require get_template_directory() . '/inc/volet-panier.php';
+require get_template_directory() . '/inc/achat.php';
 require get_template_directory() . '/inc/page-type.php';
 require get_template_directory() . '/inc/pages-redigees.php';
 require get_template_directory() . '/inc/encyclopedie.php';

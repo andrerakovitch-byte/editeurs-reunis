@@ -1,0 +1,223 @@
+/* Le volet du panier (PA1, 4 déc. 2026 ; inc/volet-panier.php, assets/js/volet-panier.js).
+   À droite, sous la barre du nom, qui reste en vue : le sac devient une croix, à la même place, et referme le volet.
+   Au téléphone, une feuille qui monte du bas. Les livres en A : la couverture, le titre en Garamond italique,
+   l'auteur en capitales ; la quantité et « Retirer » dessous, le prix à droite ; le bouton d'action noir, carré. */
+
+/* Le sac, interrupteur : ouvert, la croix à la place du sac, sans sa pastille. */
+.er-sac .er-sac-croix { display: none; }
+html.er-volet-ouvert .er-sac[data-er-volet] .er-sac-icone { display: none; }
+html.er-volet-ouvert .er-sac[data-er-volet] .er-sac-croix { display: block; }
+html.er-volet-ouvert .er-sac[data-er-volet] .er-sac-nombre { visibility: hidden; }
+html.er-volet-ouvert { overflow: hidden; }
+
+.er-volet-voile {
+	position: fixed;
+	inset: var(--er-volet-haut, 0px) 0 0 0;
+	z-index: 90;
+	background: rgba(28, 28, 28, 0.28);
+	opacity: 0;
+	transition: opacity 320ms ease;
+}
+html.er-volet-ouvert .er-volet-voile { opacity: 1; }
+.er-volet-voile[hidden], .er-volet[hidden] { display: none; }
+
+.er-volet {
+	position: fixed;
+	z-index: 91;
+	box-sizing: border-box;
+	display: flex;
+	flex-direction: column;
+	background: var(--wp--preset--color--base);
+	color: var(--wp--preset--color--contrast);
+	outline: none;
+	transition: transform 320ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+/* À côté : sous la barre, toute la hauteur qui reste. */
+.er-volet.est-cote {
+	top: var(--er-volet-haut, 0px);
+	right: 0;
+	bottom: 0;
+	width: min(460px, 100vw);
+	padding: 28px 36px 32px;
+	border-inline-start: var(--er-filet);
+	box-shadow: -16px 0 48px rgba(0, 0, 0, 0.12);
+	clip-path: inset(0 0 0 -72px); /* l'ombre à gauche seulement, pas sur la barre du nom */
+	transform: translateX(100%);
+}
+html.er-volet-ouvert .er-volet.est-cote { transform: none; }
+/* En feuille : du bas de l'écran, jusqu'aux neuf dixièmes de sa hauteur ; la liste défile, le bas reste en vue. */
+.er-volet.est-feuille {
+	left: 0;
+	right: 0;
+	bottom: 0;
+	max-height: 90svh;
+	padding: 10px var(--wp--style--root--padding-right, 20px) calc(20px + env(safe-area-inset-bottom, 0px));
+	box-shadow: 0 -12px 40px rgba(0, 0, 0, 0.16);
+	transform: translateY(100%);
+}
+html.er-volet-ouvert .er-volet.est-feuille { transform: none; }
+.er-volet.est-tire { transition: none; }
+
+.er-volet-poignee { display: none; }
+.er-volet.est-feuille .er-volet-poignee { display: block; width: 40px; height: 4px; margin: 0 auto 14px; background: var(--wp--preset--color--filet); }
+
+.er-volet-tete { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 24px; }
+.er-volet-ajoute { display: flex; align-items: center; gap: 10px; margin: 0; font-size: 0.9375rem; font-weight: 600; }
+.er-volet-ajoute[hidden] { display: none; }
+.er-volet-ajoute svg { flex: none; }
+/* La croix du volet : seulement en feuille (à côté, c'est le sac qui referme). */
+.er-volet-fermer {
+	display: none;
+	flex: none;
+	align-items: center;
+	justify-content: center;
+	width: 44px;
+	height: 44px;
+	margin: -10px -12px -10px auto;
+	padding: 0;
+	border: 0;
+	background: none;
+	color: inherit;
+	cursor: pointer;
+}
+.er-volet.est-feuille .er-volet-fermer { display: inline-flex; }
+
+.er-volet-titre {
+	margin: 22px 0 10px;
+	font-family: "EB Garamond", Garamond, "Times New Roman", serif;
+	font-size: 2.125rem;
+	font-weight: 400;
+	line-height: 1.1;
+	letter-spacing: -0.01em;
+}
+.er-volet.est-feuille .er-volet-titre { margin-top: 10px; font-size: 1.875rem; }
+
+/* La liste défile seule ; le haut et le bas restent en place. */
+.er-volet > * { flex: none; }
+.er-volet > .er-volet-liste { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; margin-inline: -4px; padding-inline: 4px; }
+.er-volet-liste[hidden] { display: none; }
+.er-volet-liste ul { margin: 0; padding: 0; list-style: none; }
+.er-volet-attente { margin: 12px 0 0; color: var(--wp--preset--color--discret); }
+.er-volet-erreur { margin: 8px 0; padding: 10px 12px; background: var(--wp--preset--color--doux); font-size: 0.875rem; }
+
+.er-volet-livre {
+	display: flex;
+	gap: 16px;
+	align-items: flex-start;
+	padding: 18px 0;
+	border-top: var(--er-filet);
+	transition: opacity 200ms ease;
+}
+.er-volet-livre:first-child { border-top: 0; }
+.er-volet-livre.est-occupe { opacity: 0.5; }
+.er-volet-couv { flex: none; display: block; width: 58px; line-height: 0; }
+.er-volet-couv img, .er-volet-sans {
+	display: block;
+	width: 58px;
+	height: 84px;
+	object-fit: cover;
+	background: var(--wp--preset--color--doux);
+	box-shadow: var(--er-ombre-livre, none);
+}
+.er-volet-mots { flex: 1; min-width: 0; }
+.er-volet-ligne { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.er-volet-nom {
+	font-family: "EB Garamond", Garamond, "Times New Roman", serif;
+	font-size: 1.3125rem;
+	font-style: italic;
+	line-height: 1.12;
+	color: inherit;
+	text-decoration: none;
+}
+.er-volet-nom:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.er-volet-prix { flex: none; font-size: 0.9375rem; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.er-volet-auteur {
+	margin: 8px 0 0;
+	font-size: 0.6875rem;
+	font-weight: 500;
+	line-height: 1.4;
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+	color: var(--wp--preset--color--encre-2);
+}
+.er-volet-actions { display: flex; align-items: center; gap: 20px; margin-top: 12px; }
+.er-volet-qte { display: inline-flex; align-items: center; gap: 2px; font-size: 0.9375rem; font-weight: 500; }
+.er-volet-qte button {
+	width: 32px;
+	height: 32px;
+	padding: 0;
+	border: 0;
+	background: none;
+	color: var(--wp--preset--color--discret);
+	font: inherit;
+	font-size: 1.0625rem;
+	cursor: pointer;
+	transition: color 160ms ease;
+}
+.er-volet-qte button:first-child { margin-inline-start: -10px; }
+.er-volet-qte button:hover:not(:disabled) { color: var(--wp--preset--color--contrast); }
+.er-volet-qte button:disabled { opacity: 0.35; cursor: default; }
+.er-volet-n { min-width: 14px; text-align: center; font-variant-numeric: tabular-nums; }
+.er-volet-retirer {
+	padding: 0;
+	border: 0;
+	background: none;
+	color: var(--wp--preset--color--discret);
+	font: inherit;
+	font-size: 0.8125rem;
+	text-decoration: underline;
+	text-decoration-thickness: 1px;
+	text-underline-offset: 3px;
+	cursor: pointer;
+}
+.er-volet-retirer:hover { color: var(--wp--preset--color--contrast); }
+
+.er-volet-vide { padding: 8px 0 24px; }
+.er-volet-vide[hidden] { display: none; }
+.er-volet-vide p { margin: 0 0 14px; color: var(--wp--preset--color--discret); }
+.er-volet-vide a { font-weight: 500; }
+
+.er-volet-bas { padding-top: 16px; border-top: 1px solid var(--wp--preset--color--contrast); }
+.er-volet-bas[hidden] { display: none; }
+.er-volet-sous-total { display: flex; align-items: baseline; justify-content: space-between; margin: 0; }
+.er-volet-sous-total span:first-child { font-family: "EB Garamond", Garamond, "Times New Roman", serif; font-size: 1.5rem; }
+.er-volet-montant { font-size: 1.0625rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+.er-volet-note { margin: 6px 0 0; font-size: 0.8125rem; color: var(--wp--preset--color--discret); }
+.er-volet-commander {
+	display: flex;
+	justify-content: center;
+	margin-top: 20px;
+	padding: 17px 28px;
+	background: var(--wp--preset--color--contrast);
+	color: var(--wp--preset--color--base) !important;
+	font-size: 0.9375rem;
+	font-weight: 600;
+	text-decoration: none;
+	transition: background-color 200ms ease;
+}
+.er-volet-commander:hover, .er-volet-commander:focus-visible { background: var(--wp--preset--color--encre-2); }
+.er-volet-liens { display: flex; justify-content: space-between; gap: 16px; margin: 16px 0 0; font-size: 0.8125rem; }
+.er-volet-liens a, .er-volet-continuer {
+	padding: 0;
+	border: 0;
+	background: none;
+	color: var(--wp--preset--color--contrast);
+	font: inherit;
+	font-weight: 500;
+	text-decoration: underline;
+	text-decoration-thickness: 1px;
+	text-underline-offset: 3px;
+	cursor: pointer;
+}
+.er-volet-continuer { color: var(--wp--preset--color--discret); }
+.er-volet-compte { margin: 18px 0 0; padding-top: 14px; border-top: var(--er-filet); font-size: 0.8125rem; }
+.er-volet-compte a { color: var(--wp--preset--color--discret); }
+.er-volet-compte a:hover { color: var(--wp--preset--color--contrast); }
+
+/* Au téléphone, la feuille garde l'essentiel en vue : le compte passe au menu (≡), qui l'a déjà. */
+.er-volet.est-feuille .er-volet-compte { display: none; }
+.er-volet.est-feuille .er-volet-commander { margin-top: 14px; }
+
+@media (prefers-reduced-motion: reduce) {
+	.er-volet, .er-volet-voile { transition: none; }
+}
