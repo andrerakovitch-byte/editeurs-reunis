@@ -27,7 +27,8 @@ function er_logo_contenu() {
 /**
  * Le carré du portrait, devant le nom en Garamond (4 déc. 2026, canevas « La librairie sur le système », page « Le
  * logo du Centre Soljenitsyne », planche CS2, version R1a ; André : « r1a je préfère je crois », puis « oui mets le en
- * ligne »). La vignette ivoire du portrait de Soljenitsyne au fusain, le dessin placé au centre de gravité du carré.
+ * ligne »). La vignette ivoire du portrait de Soljenitsyne au fusain, le cadre du dessin centré dans le carré (D2,
+ * planche CS1 : « d2 stp » ; au centre de gravité de l'encre, il paraissait un peu à gauche).
  *
  * L'image n'est pas dans le dépôt, qui est public, et le dessin n'est pas à nous : elle est dans la médiathèque, sous
  * le nom de fichier centre-soljenitsyne-carre (PNG carré). Tant qu'elle n'y est pas, le nom reste seul, comme avant.
