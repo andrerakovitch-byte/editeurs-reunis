@@ -32,25 +32,36 @@ html .er-logo .er-logo-cs {
 }
 html:not(.er-logo-capitales) .er-barre .er-logo { line-height: 1; }
 
-/* Le carré du portrait devant le nom (4 déc. 2026 ; canevas, page « Le logo du Centre Soljenitsyne » ; inc/logo.php) :
-   aussi haut que les capitales (0,65 em), 0,21 em avant le C. D'abord R1a, son centre à 0,276 em au-dessus de la ligne
-   de base ; puis remonté comme V5a (« remonte légèrement le logo de V1 et V2 comme pour V5a ») : son bas à 0,031 em
-   sous la ligne de base, son centre à 0,294 em. Il suit la taille du nom (barre, barre compacte, téléphone).
+/* Le portrait devant le nom (4 déc. 2026 ; canevas, page « Le logo du Centre Soljenitsyne » ; inc/logo.php). Sur le
+   site, en fond clair, le dessin seul, sans carré (V5a) : dans une boîte aussi haute que les capitales (0,65 em),
+   0,21 em avant le C, le bas à 0,031 em sous la ligne de base ; le dessin la remplit en hauteur, centré. Il suit la
+   taille du nom (barre, barre compacte, téléphone).
 
-   Sur le clair, un fond parchemin (V2). L'image de la médiathèque est soit le carré parchemin, soit le carré ivoire :
-   celui-là, est-teinte le multiplie par un ton chaud qui ramène l'ivoire (#F3EADB) au parchemin (#E2CFAF). */
+   est-tire : l'image est le carré ivoire (le dessin y occupe les quatre cinquièmes de la hauteur, centré en largeur,
+   à 7,76 % du haut). On l'agrandit d'un quart et on la décale pour que le dessin remplisse la boîte ; l'ivoire passe
+   au blanc (gris puis éclairci) et se fond dans le fond par multiplication : il ne reste que le trait. */
 html .er-logo .er-logo-carre {
 	/* !important : la barre compacte met les span du lien en ligne (29-en-tete-retenu.css). */
 	display: inline-block !important;
+	position: relative;
+	overflow: hidden;
 	width: 0.65em;
 	height: 0.65em;
 	margin-inline-end: 0.21em;
 	vertical-align: -0.031em;
-	isolation: isolate;
 }
-html .er-logo .er-logo-carre img { display: block; width: 100%; height: 100%; }
-html .er-logo .er-logo-carre.est-teinte { background: #EDE2CC; }
-html .er-logo .er-logo-carre.est-teinte img { mix-blend-mode: multiply; }
+html .er-logo .er-logo-carre img { display: block; width: 100%; height: 100%; object-fit: contain; }
+html .er-logo .er-logo-carre.est-tire img {
+	position: absolute;
+	left: -12.5%;
+	top: -9.7%;
+	width: 125%;
+	max-width: none;
+	height: 125%;
+	object-fit: fill;
+	filter: grayscale(1) brightness(1.09);
+	mix-blend-mode: multiply;
+}
 @media (min-width: 782px) {
 	html header.er-haut.est-compacte .er-barre .er-logo .er-logo-cs { font-size: 1.875rem; }
 }

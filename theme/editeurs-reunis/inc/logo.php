@@ -25,37 +25,39 @@ function er_logo_contenu() {
 }
 
 /**
- * Le carré du portrait, devant le nom en Garamond (4 déc. 2026, canevas « La librairie sur le système », page « Le
- * logo du Centre Soljenitsyne »). La vignette du portrait de Soljenitsyne au fusain, le cadre du dessin centré dans le
- * carré (D2). Sur le clair, son fond est un parchemin (V2 : « Utilise V2 pour les communications en blanc style onglet
- * carte lettres etc entête »), qui se détache du fond du site ; il est un peu remonté (« remonte légèrement le logo de
- * V1 et V2 comme pour V5a »). Sa place est dans assets/css/46-logo-garamond.css.
+ * Le portrait devant le nom en Garamond (4 déc. 2026, canevas « La librairie sur le système », page « Le logo du Centre
+ * Soljenitsyne »). Sur le site, en fond clair, le dessin seul, sans carré (V5a : « V5a pour le site en fond clair ») :
+ * aussi haut que les capitales, son centre de gravité là où était le centre du carré, remonté (« remonte légèrement le
+ * logo de V1 et V2 comme pour V5a »). Sa place est dans assets/css/46-logo-garamond.css.
  *
  * L'image n'est pas dans le dépôt, qui est public, et le dessin n'est pas à nous : elle est dans la médiathèque. Le
- * site prend centre-soljenitsyne-carre-v2 (le carré parchemin) s'il est là ; sinon centre-soljenitsyne-carre (le carré
- * ivoire), dont la feuille de style teint l'ivoire en parchemin (est-teinte). Sans l'un ni l'autre, le nom reste seul.
+ * site prend centre-soljenitsyne-dessin (le dessin détouré, fond transparent) s'il est là ; sinon le carré ivoire
+ * centre-soljenitsyne-carre, dont la feuille de style tire le dessin (est-tire : agrandi, l'ivoire blanchi et fondu
+ * dans le fond). Sans l'un ni l'autre, le nom reste seul.
  *
- * @return string Le carré et son image, ou une chaîne vide.
+ * @return string Le dessin et sa boîte, ou une chaîne vide.
  */
 function er_logo_carre() {
-	list( $id, $teinte ) = er_logo_carre_image();
-	$url = $id ? wp_get_attachment_image_url( $id, 'thumbnail' ) : '';
+	list( $id, $tire ) = er_logo_image( array( 'centre-soljenitsyne-dessin' => false, 'centre-soljenitsyne-carre' => true ), 'er_logo_dessin' );
+	$url = $id ? wp_get_attachment_image_url( $id, $tire ? 'thumbnail' : 'medium' ) : '';
 	if ( ! $url ) {
 		return '';
 	}
-	return '<span class="er-logo-carre' . ( $teinte ? ' est-teinte' : '' ) . '"><img src="' . esc_url( $url ) . '" width="150" height="150" alt="" decoding="async"></span>';
+	return '<span class="er-logo-carre' . ( $tire ? ' est-tire' : '' ) . '"><img src="' . esc_url( $url ) . '" alt="" decoding="async"></span>';
 }
 
 /**
- * L'image du carré dans la médiathèque : le parchemin d'abord, l'ivoire à défaut (à teindre).
+ * La première image trouvée dans la médiathèque parmi des noms donnés, gardée un jour (une heure si rien).
  *
- * @return array L'identifiant de l'image (0 sans image) et s'il faut la teindre.
+ * @param array  $noms      Les noms (post_name) dans l'ordre de préférence, chacun avec une marque rendue telle quelle.
+ * @param string $transient Le nom du transient.
+ * @return array L'identifiant de l'image (0 sans image) et la marque de son nom.
  */
-function er_logo_carre_image() {
-	$trouve = get_transient( 'er_logo_carre_2' );
+function er_logo_image( $noms, $transient ) {
+	$trouve = get_transient( $transient );
 	if ( false === $trouve || ! is_array( $trouve ) ) {
 		$trouve = array( 0, false );
-		foreach ( array( 'centre-soljenitsyne-carre-v2' => false, 'centre-soljenitsyne-carre' => true ) as $nom => $teinte ) {
+		foreach ( $noms as $nom => $marque ) {
 			$ids = get_posts(
 				array(
 					'post_type'      => 'attachment',
@@ -67,28 +69,25 @@ function er_logo_carre_image() {
 				)
 			);
 			if ( $ids ) {
-				$trouve = array( (int) $ids[0], $teinte );
+				$trouve = array( (int) $ids[0], $marque );
 				break;
 			}
 		}
-		set_transient( 'er_logo_carre_2', $trouve, $trouve[0] ? DAY_IN_SECONDS : HOUR_IN_SECONDS );
+		set_transient( $transient, $trouve, $trouve[0] ? DAY_IN_SECONDS : HOUR_IN_SECONDS );
 	}
 	return array( (int) $trouve[0], (bool) $trouve[1] );
 }
 
 /**
- * L'icône de l'onglet : le carré parchemin, tant que le site n'a pas d'icône réglée dans l'administration (Réglages,
- * Général). Seulement l'image du parchemin : l'ivoire ne se teint pas dans un onglet.
+ * L'icône de l'onglet : le carré parchemin (V2, centre-soljenitsyne-carre-v2), tant que le site n'a pas d'icône réglée
+ * dans l'administration (Réglages, Général).
  */
 function er_logo_onglet() {
 	if ( has_site_icon() ) {
 		return;
 	}
-	list( $id, $teinte ) = er_logo_carre_image();
-	if ( ! $id || $teinte ) {
-		return;
-	}
-	$petit = wp_get_attachment_image_url( $id, 'thumbnail' );
+	list( $id ) = er_logo_image( array( 'centre-soljenitsyne-carre-v2' => false ), 'er_logo_onglet' );
+	$petit      = $id ? wp_get_attachment_image_url( $id, 'thumbnail' ) : '';
 	if ( $petit ) {
 		printf( '<link rel="icon" href="%1$s" sizes="150x150">' . "\n" . '<link rel="apple-touch-icon" href="%1$s">' . "\n", esc_url( $petit ) );
 	}
@@ -99,8 +98,9 @@ add_action( 'wp_head', 'er_logo_onglet', 5 );
  * Une image ajoutée ou retirée de la médiathèque : le carré est cherché de nouveau à la page suivante.
  */
 function er_logo_carre_oublier() {
-	delete_transient( 'er_logo_carre' );
-	delete_transient( 'er_logo_carre_2' );
+	foreach ( array( 'er_logo_carre', 'er_logo_carre_2', 'er_logo_dessin', 'er_logo_onglet' ) as $t ) {
+		delete_transient( $t );
+	}
 }
 add_action( 'add_attachment', 'er_logo_carre_oublier' );
 add_action( 'delete_attachment', 'er_logo_carre_oublier' );
