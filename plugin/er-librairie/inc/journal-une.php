@@ -772,17 +772,15 @@ function er_journal_chroniques( &$vus ) {
 		$auteur   = get_term_by( 'name', $nom, 'auteur' );
 		$portrait = $auteur ? (int) get_term_meta( $auteur->term_id, 'er_portrait', true ) : 0;
 		$portrait = $portrait ? wp_get_attachment_image( $portrait, 'thumbnail', false, array( 'alt' => '' ) ) : '';
-		if ( ! $portrait ) {
-			$initiales = implode( '', array_map( fn( $m ) => mb_substr( $m, 0, 1 ), array_slice( preg_split( '/[\s-]+/u', $nom ), 0, 2 ) ) );
-			$portrait  = '<span class="er-j-initiales" aria-hidden="true">' . esc_html( $initiales ) . '</span>';
-		}
+		// Sans portrait, plus de carré d'initiales : le nom seul, en capitales (planche J3, 4 déc. 2026).
+		$portrait = $portrait ? '<span class="er-j-portrait">' . $portrait . '</span>' : '';
 		$lien = $auteur ? get_term_link( $auteur ) : '';
 		$n    = count( $siens );
 		$an   = $premier ? get_the_date( 'Y', $premier[0] ) : '';
 		/* translators: 1: le nombre de chroniques, 2: l'année de la première */
 		$compte  = sprintf( _n( '%1$d chronique depuis %2$s', '%1$d chroniques depuis %2$s', $n, 'er-librairie' ), $n, $an );
 		$cartes .= '<li class="er-j-chroniqueur">'
-			. '<a class="er-j-qui" href="' . esc_url( $lien && ! is_wp_error( $lien ) ? $lien : get_permalink( $dernier[0] ) ) . '"><span class="er-j-portrait">' . $portrait . '</span><span><span class="er-j-qui-nom">' . esc_html( $nom ) . '</span><span class="er-j-qui-compte">' . esc_html( $compte ) . '</span></span></a>'
+			. '<a class="er-j-qui" href="' . esc_url( $lien && ! is_wp_error( $lien ) ? $lien : get_permalink( $dernier[0] ) ) . '">' . $portrait . '<span><span class="er-j-qui-nom">' . esc_html( $nom ) . '</span><span class="er-j-qui-compte">' . esc_html( $compte ) . '</span></span></a>'
 			. '<a class="er-j-histoire" href="' . esc_url( get_permalink( $dernier[0] ) ) . '">' . er_journal_titre( $dernier[0], 'span', 'er-j-t-bloc er-j-trois' ) . '<span class="er-j-auteur">' . esc_html( get_the_date( __( 'j F Y', 'er-librairie' ), $dernier[0] ) ) . '</span></a>'
 			. '</li>';
 	}

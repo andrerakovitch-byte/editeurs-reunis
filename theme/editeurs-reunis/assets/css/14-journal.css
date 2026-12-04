@@ -87,7 +87,6 @@
 .er-j-qui { display: flex; align-items: center; gap: 12px; }
 .er-j-portrait { flex: none; width: 64px; height: 64px; overflow: hidden; background: var(--wp--preset--color--pierre); }
 .er-j-portrait img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.er-j-initiales { display: block; padding: 8px 10px; font-size: 1.125rem; font-weight: 600; color: var(--wp--preset--color--encre-2); }
 .er-j-qui-nom { display: block; font-size: 0.875rem; font-weight: 600; }
 .er-j-qui-compte { display: block; font-size: 0.8125rem; color: var(--wp--preset--color--discret); }
 .er-j-chroniqueur .er-j-t-bloc { font-size: 1.125rem; }
