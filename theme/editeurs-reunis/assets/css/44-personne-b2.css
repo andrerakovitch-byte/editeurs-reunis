@@ -42,6 +42,9 @@ html .er-en.er-pb2 .er-en-tete .er-pb2-nom {
 .er-pb2-rangee-livres { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 12px; align-items: start; }
 .er-pb2-rangee + .er-pb2-rangee { margin-top: 0; }
 .er-pb2 .er-pb2-rangee .er-r-vue { text-align: center; }
+/* Une rangée d'un ou deux livres reste au milieu du triptyque (la fiche d'Ivan Bounine, 9 déc. 2026). */
+.er-pb2-rangee-livres > .er-pb2-livre:only-child { grid-column: 2; }
+.er-pb2-rangee-livres:has(> .er-pb2-livre:nth-child(2):last-child) { grid-template-columns: repeat(2, calc((100% - 24px) / 3)); justify-content: center; }
 .er-pb2 .er-pb2-rangee .er-r-vue-cadre { height: clamp(15rem, 27.6vw, 24.875rem); }
 .er-pb2 .er-pb2-rangee .er-r-vue-cadre img { max-width: 62%; max-height: 72%; }
 .er-pb2 .er-pb2-rangee .er-r-vue-cadre .er-r-couverture-vide { height: 72%; }
@@ -51,6 +54,28 @@ html .er-pb2 .er-pb2-rangee .er-r-vue-sous { align-items: center; max-width: 100
 /* L'auteur, dans une rangée : sur deux lignes plutôt que de déborder sur le livre voisin (« Alexandre Soljenitsyne »,
    sur le téléphone, André, 1er déc. 2026). La ligne grise ne dépasse jamais la carte. */
 html .er-pb2 .er-pb2-rangee .er-r-vue-coupe { max-width: 100%; overflow: visible; white-space: normal; text-overflow: clip; text-wrap: balance; overflow-wrap: anywhere; }
+
+/* Les citations de la biographie (la fiche d'Ivan Bounine, 9 déc. 2026) : en retrait sur la colonne, en Garamond,
+   les mots cités en italique entre guillemets romains, sans justification ; la source dessous, en Inter gris. */
+.er-pb2-partie > blockquote { margin: 2.2em 0 0 40px; padding: 0; border: 0; }
+.er-pb2-partie > blockquote p {
+	font-family: var(--er-en-gar);
+	font-size: 1.375rem;
+	line-height: 1.36;
+	letter-spacing: -0.01em;
+	text-align: left;
+	-webkit-font-smoothing: auto;
+}
+.er-pb2-partie > blockquote .er-pb2-citation-source {
+	margin-top: 14px !important;
+	font-family: var(--wp--preset--font-family--inter, Inter, sans-serif);
+	font-size: 0.8125rem;
+	line-height: 1.5;
+	letter-spacing: 0;
+	color: var(--wp--preset--color--discret);
+	-webkit-font-smoothing: antialiased;
+}
+.er-pb2-partie > blockquote + p { margin-top: 2.2em !important; }
 
 /* Ses livres, ses rôles (et « À la librairie », sous un article de l'encyclopédie, au rayon qu'il ouvre) : le titre
    au centre, en Garamond, sous un filet. */
@@ -103,6 +128,10 @@ html .er-pb2 .er-pb2-rangee .er-r-vue-coupe { max-width: 100%; overflow: visible
 	.er-pb2-rangee-titre { margin-bottom: 18px; font-size: 0.75rem; }
 	.er-pb2-rangee-livres { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 12px; }
 	.er-pb2-rangee-livres > .er-pb2-livre:nth-child(n+3) { display: none; }
+	.er-pb2-rangee-livres > .er-pb2-livre:only-child { grid-column: 1 / -1; justify-self: center; width: calc(50% - 6px); }
+	.er-pb2-rangee-livres:has(> .er-pb2-livre:nth-child(2):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+	.er-pb2-partie > blockquote { margin-left: 20px; }
+	.er-pb2-partie > blockquote p { font-size: 1.25rem; }
 	.er-pb2 .er-pb2-rangee .er-r-vue-cadre { height: 15rem; }
 	.er-pb2 .er-pb2-rangee .er-r-vue-texte { padding-inline: 4px; }
 	html .er-pb2 .er-pb2-rangee .er-r-vue-titre { font-size: 1.25rem; }
