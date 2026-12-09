@@ -202,7 +202,8 @@ function er_pb2_fin( $t ) {
  * Une rangée de livres, dans une biographie, entre deux parties : trois livres sur le triptyque, de marge à marge.
  * [er_rangee titre="Deux romans du camp" livres="В круге первом|Le premier cercle"] : les livres par leur titre, tels
  * qu'ils sont dans la librairie (les majuscules, les accents et la ponctuation comptent peu). Le titre seul, sans
- * « À la librairie » devant (André, 1er déc. 2026).
+ * « À la librairie » devant (André, 1er déc. 2026) Sans prix : le livre, son titre et son auteur, au fil du texte (André,
+ * 9 déc. 2026 : « enlève les prix stp dans le corps du texte »).
  *
  * @param array $att titre, livres.
  */
@@ -236,7 +237,7 @@ function er_rangee( $att = array() ) {
 		);
 		foreach ( $trouves as $l ) {
 			if ( $net( $l->get_name() ) === $net( $titre ) ) {
-				$cartes .= '<div class="er-pb2-livre">' . er_recherche_vue( $l, true ) . '</div>';
+				$cartes .= '<div class="er-pb2-livre">' . er_recherche_vue( $l, false ) . '</div>';
 				break;
 			}
 		}
