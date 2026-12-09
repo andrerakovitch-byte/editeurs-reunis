@@ -1,9 +1,10 @@
 <?php
 /**
  * La page d'une personne, notice A3 à la manière de l'encyclopédie B2, tête T1 (retenue par André le 1er déc. 2026,
- * avec un peu plus d'air, sa retouche sur la planche) : tout au centre, comme un livre de la maison. La qualité et
- * les années en surtitre, le nom en très grand, le nom russe en gris, la présentation en chapô (deux tons), les lieux
- * et dates de naissance et de mort ; le sommaire entre deux filets ; les repères ; la biographie partie par partie
+ * avec un peu plus d'air, sa retouche sur la planche) : tout au centre, comme un livre de la maison. La qualité en
+ * surtitre, le nom en très grand, le nom russe en gris, la présentation en chapô (deux tons), la signature de la biographie ; le sommaire entre deux
+ * filets ; les repères, seul endroit où sont les lieux et dates de naissance et de mort (ils étaient trois fois dans la
+ * tête : André, 9 déc. 2026, « simplifier parce que ya trois fois sa date de naissance et de mort ») ; la biographie partie par partie
  * (chaque intertitre de la fiche ouvre une partie numérotée), le texte resserré sur la colonne du milieu, en Garamond
  * 26 justifié ; entre deux parties, les rangées de livres que la biographie appelle ([er_rangee]). Puis, comme avant,
  * ses livres et leurs filtres, ses rôles, ce qui l'entoure ; « Pour aller plus loin » à la fin.
@@ -15,15 +16,6 @@
  */
 
 defined( 'ABSPATH' ) || exit;
-
-/**
- * L'année d'un lieu et d'une date (« Kislovodsk, 11 décembre 1918 » → 1918).
- *
- * @param string $texte Le lieu et la date.
- */
-function er_pb2_annee( $texte ) {
-	return preg_match( '/(\d{3,4})\s*$/u', trim( $texte ), $m ) ? $m[1] : '';
-}
 
 /**
  * Le nom sur deux lignes, comme sur la planche T1 : le prénom, puis le nom (le dernier mot).
@@ -77,8 +69,8 @@ function er_pb2_ouverture( $t, $livres = null ) {
 	}
 	$naissance = $meta( 'er_naissance' );
 	$deces     = $meta( 'er_deces' );
-	$annees    = implode( ' – ', array_filter( array( er_pb2_annee( $naissance ), er_pb2_annee( $deces ) ) ) );
-	$sur       = implode( ' · ', array_filter( array( $meta( 'er_qualite' ), $annees ) ) );
+	$sur       = $meta( 'er_qualite' );
+	$par       = $meta( 'er_biographie_par' );
 	$russe     = function_exists( 'er_nom_russe' ) && function_exists( 'er_autres_graphies' ) ? er_nom_russe( er_autres_graphies( $t->term_id ), $t->name, $meta( 'er_nom_russe' ) ) : '';
 	$presentation = preg_split( '/\R\s*\R/u', trim( (string) $t->description ), 2 );
 	$chapo        = '';
@@ -91,7 +83,8 @@ function er_pb2_ouverture( $t, $livres = null ) {
 		. '<h1 class="er-en-titre er-pb2-nom">' . er_pb2_nom( $t->name ) . '</h1>'
 		. ( '' !== $russe ? '<p class="er-en-ru"' . ( preg_match( '/\p{Cyrillic}/u', $russe ) ? ' lang="ru"' : '' ) . '>' . esc_html( $russe ) . '</p>' : '' )
 		. $chapo
-		. ( $naissance || $deces ? '<p class="er-en-sig">' . esc_html( implode( ' · ', array_filter( array( $naissance, $deces ) ) ) ) . '</p>' : '' )
+		// Qui a écrit la biographie, comme la signature d'un article de l'encyclopédie (André, 9 déc. 2026).
+		. ( '' !== $par ? '<p class="er-en-sig">' . esc_html( sprintf( /* translators: %s : qui a rédigé la biographie. */ __( 'Par %s', 'editeurs-reunis' ), $par ) ) . '</p>' : '' )
 		. '</header>';
 
 	// La biographie, partie par partie.

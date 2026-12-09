@@ -10,14 +10,15 @@
  * camp » (André, 1er déc. 2026). Version 4 : la fiche d'Ivan Bounine, d'après la biographie rédigée par l'équipe
  * (André, 9 déc. 2026 : « voici une bio de Bounine rédigée par l'équipe. Est-ce que tu peux faire une page auteur stp ») :
  * le texte remis en parties, dans l'ordre des dates, ses citations en retrait (.er-pb2-citation), trois rangées de
- * livres. Une nouvelle version du texte (ER_FICHES_ESSAI_VERSION) se pose au prochain passage, aux mêmes conditions.
+ * livres. Version 5 : la biographie de Bounine signée, « Par Tatiana Victoroff et Mélanie Struve » (André, 9 déc.
+ * 2026). Une nouvelle version du texte (ER_FICHES_ESSAI_VERSION) se pose au prochain passage, aux mêmes conditions.
  *
  * @package er-librairie
  */
 
 defined( 'ABSPATH' ) || exit;
 
-const ER_FICHES_ESSAI_VERSION = 4;
+const ER_FICHES_ESSAI_VERSION = 5;
 
 /**
  * Les fiches d'essai : le slug de l'auteur → ses champs (description, et les clés de er_auteur_champs()).
@@ -99,13 +100,14 @@ function er_fiches_essai() {
 			),
 		),
 		'ivan-bounine'           => array(
-			'description'   => "Le poète et conteur de la Russie des campagnes, exilé en France en 1920, premier écrivain russe couronné par le prix Nobel de littérature.\n\nYMCA-Press a publié en 1937 <em>La Délivrance de Tolstoï</em> ; Pierre Struve avait soutenu sa candidature au Nobel.",
-			'er_qualite'    => 'Écrivain',
-			'er_naissance'  => 'Voronej, 22 octobre 1870',
-			'er_deces'      => 'Paris, 8 novembre 1953',
-			'er_nom_russe'  => 'Иван Бунин',
-			'er_biographie' => implode( "\n\n", $bounine ),
-			'er_liens'      => 'Le prix Nobel de littérature 1933 | https://www.nobelprize.org/prizes/literature/1933/bunin/facts/',
+			'description'       => "Le poète et conteur de la Russie des campagnes, exilé en France en 1920, premier écrivain russe couronné par le prix Nobel de littérature.\n\nYMCA-Press a publié en 1937 <em>La Délivrance de Tolstoï</em> ; Pierre Struve avait soutenu sa candidature au Nobel.",
+			'er_qualite'        => 'Écrivain',
+			'er_naissance'      => 'Voronej, 22 octobre 1870',
+			'er_deces'          => 'Paris, 8 novembre 1953',
+			'er_nom_russe'      => 'Иван Бунин',
+			'er_biographie'     => implode( "\n\n", $bounine ),
+			'er_biographie_par' => 'Tatiana Victoroff et Mélanie Struve',
+			'er_liens'          => 'Le prix Nobel de littérature 1933 | https://www.nobelprize.org/prizes/literature/1933/bunin/facts/',
 		),
 	);
 }
