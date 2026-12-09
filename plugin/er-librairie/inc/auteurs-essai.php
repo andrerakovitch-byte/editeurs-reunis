@@ -11,14 +11,16 @@
  * (André, 9 déc. 2026 : « voici une bio de Bounine rédigée par l'équipe. Est-ce que tu peux faire une page auteur stp ») :
  * le texte remis en parties, dans l'ordre des dates, ses citations en retrait (.er-pb2-citation), trois rangées de
  * livres. Version 5 : la biographie de Bounine signée, « Par Tatiana Victoroff et Mélanie Struve » (André, 9 déc.
- * 2026). Une nouvelle version du texte (ER_FICHES_ESSAI_VERSION) se pose au prochain passage, aux mêmes conditions.
+ * 2026). Version 6 : la fiche de Pierre Struve, d'après la biographie que Mélanie Struve a écrite pour l'exposition
+ * « Pierre Struve et Ivan Bounine » (André, 9 déc. 2026) ; les deux pages se répondent (liens dans le texte et en fin
+ * de page). Une nouvelle version du texte (ER_FICHES_ESSAI_VERSION) se pose au prochain passage, aux mêmes conditions.
  *
  * @package er-librairie
  */
 
 defined( 'ABSPATH' ) || exit;
 
-const ER_FICHES_ESSAI_VERSION = 5;
+const ER_FICHES_ESSAI_VERSION = 6;
 
 /**
  * Les fiches d'essai : le slug de l'auteur → ses champs (description, et les clés de er_auteur_champs()).
@@ -68,13 +70,13 @@ function er_fiches_essai() {
 		'<p>Les premières traductions françaises paraissent dans les années 1920 : <em>Le Monsieur de San Francisco</em> (1921), <em>Le Village</em> (1922), <em>Le Calice de la vie</em> (1923). Ses récits paraissent aussi bien dans <em>L’Humanité</em> que dans <em>Le Figaro</em>. À l’été 1922, André Gide, grand admirateur du <em>Village</em>, l’invite aux Décades de Pontigny, où se retrouvent les intellectuels européens. Bounine correspond aussi avec Romain Rolland : le récit « Le Fol Artiste » paraît dans le premier numéro de la revue <em>Europe</em>.</p>',
 		'<p>En mars 1925, il rencontre Jerome K. Jerome à Londres ; en janvier 1926, Thomas Mann à Paris. Il polémique avec Romain Rolland à propos de son « Mot de bienvenue pour le dixième anniversaire de la révolution russe », dans <em>L’Avenir</em> du 12 janvier 1928.</p>',
 		'<h3>Le prix Nobel</h3>',
-		'<p>De 1931 à 1933, sa candidature au prix Nobel est proposée trois fois ; Pierre Struve l’appuie, en sa qualité d’académicien. Le 9 novembre 1933, le prix Nobel de littérature est attribué à Ivan Bounine, le premier écrivain russe à le recevoir. Il lui est remis à Stockholm le 10 décembre.</p>',
+		'<p>De 1931 à 1933, sa candidature au prix Nobel est proposée trois fois ; <a href="/auteur/pierre-struve/">Pierre Struve</a> l’appuie, en sa qualité d’académicien. Le 9 novembre 1933, le prix Nobel de littérature est attribué à Ivan Bounine, le premier écrivain russe à le recevoir. Il lui est remis à Stockholm le 10 décembre.</p>',
 		'<p>En 1937, à la demande de Pierre Struve, il se rend à Belgrade. Ensemble, ils se recueillent sur la tombe du roi Alexandre I<sup>er</sup>, assassiné à Marseille en 1934 par un terroriste croate. La rencontre est l’occasion de longues conversations sur Tolstoï : YMCA-Press publie la même année <em>La Délivrance de Tolstoï</em>, de Bounine.</p>',
 		'<p>En 1935 et en 1938 paraissent en français <em>À la source des jours</em> et <em>Elle</em>, traduits avec Ivan Bounine par Maurice Parijanine (pseudonyme de Maurice Donzel, écrivain français apparenté à la famille Zaïtsev). Ces deux livres donnent une nouvelle version française de <em>La Vie d’Arséniev</em>, son autobiographie spirituelle, que sa tentative ultime d’échapper au temps et à la finitude rapproche d’<em>À la recherche du temps perdu</em>.</p>',
 		'<h3>Grasse, la guerre</h3>',
 		'<p>Pendant toute la guerre, le couple vit à la villa Jeannette, en hauteur, à la sortie de Grasse. Il y accueille de nombreux amis qui cherchent un refuge, et y cache des Juifs d’origine russe : le pianiste Alexandre Libermann et sa femme, l’homme de lettres Alexandre Bakhrakh. La vie matérielle est très difficile.</p>',
 		'<p>Bounine y achève <em>Les Allées sombres</em> (1937-1944), où se mêlent Éros et Thanatos. Pierre Struve l’avait dit, dans son discours pour le prix Nobel :</p>',
-		'<blockquote class="er-pb2-citation"><p>« <em>Bounine est le chantre “du mystère de la mélancolie”. La lumière et les ténèbres, la vie et la mort lui sont tout autant accessibles.</em> »</p><p class="er-pb2-citation-source">Pierre Struve, à l’occasion du prix Nobel d’Ivan Bounine</p></blockquote>',
+		'<blockquote class="er-pb2-citation"><p>« <em>Bounine est le chantre “du mystère de la mélancolie”. La lumière et les ténèbres, la vie et la mort lui sont tout autant accessibles.</em> »</p><p class="er-pb2-citation-source">Pierre Struve, discours en l’honneur d’Ivan Bounine, Belgrade, 20 novembre 1933</p></blockquote>',
 		'<p>Bounine confie le recueil à son ami Andreï Sedykh, parti vivre aux États-Unis : <em>Les Allées sombres</em> y paraît en 1943. Le 15 février 1944, les Allemands réquisitionnent deux chambres de la villa Jeannette.</p>',
 		'[er_rangee titre="Les Allées sombres" livres="Les allées sombres"]',
 		'<h3>Les dernières années</h3>',
@@ -82,6 +84,33 @@ function er_fiches_essai() {
 		'<p>En 1950, Calmann-Lévy publie ses <em>Mémoires</em>. En octobre, peu de temps avant sa mort, André Gide lui rend hommage :</p>',
 		'<blockquote class="er-pb2-citation"><p>« <em>Cher Ivan Bounine, la France peut être fière d’avoir recueilli votre exil. Puisse celui-ci, dans la brume qui nous enveloppe de toutes parts, ne pas avoir été sans quelques lueurs ; puisse-t-il vous avoir apporté, vous apporter encore, quelques raisons de sourire parfois à la vie et de ne pas désespérer de tout […]</em> »</p><p class="er-pb2-citation-source">André Gide, « Pour les quatre-vingts ans d’un réfractaire », <em>Le Figaro</em>, 23 octobre 1950</p></blockquote>',
 		'<p>Ivan Bounine meurt à Paris d’une maladie de cœur le 8 novembre 1953. Il est enterré au cimetière russe de Sainte-Geneviève-des-Bois, où Vera Mouromtseva le rejoint en 1961. Dans son <em>Journal</em>, François Mauriac voyait en lui un « <em>métaphysicien travaillant sur le concret</em> ».</p>',
+	);
+	$struve  = array(
+		'<h3>1870 – 1900</h3>',
+		'<p>Pierre Struve naît le 7 février 1870 à Perm. Il est le petit-fils de l’astronome Wilhelm von Struve, fondateur de l’observatoire de Poulkovo, à Saint-Pétersbourg, l’un des plus importants de son temps, et le fils de Bernhard Struve, gouverneur d’Astrakhan puis de Perm, dont Alexandre Dumas parle dans son <em>Voyage en Russie</em>. Après une année de sciences, il se tourne vers le droit, à l’université de Saint-Pétersbourg, où il fonde en 1889 un cercle marxiste. Il dirige la première revue marxiste, <em>La Parole nouvelle</em>, publie le premier tome du <em>Capital</em> de Karl Marx en russe et rédige le « Manifeste du Parti ouvrier social-démocrate de Russie ». Ses <em>Notes critiques sur le développement économique de la Russie</em>, parues quand il a vingt-quatre ans, le placent parmi les économistes en vue du pays.</p>',
+		'<p>En 1897, il épouse Antonina Heard (1867-1943), fille du pédagogue Alexandre Heard. Naissent Gleb (1898-1985), critique littéraire ; Alexis (1899-1976), bibliographe et antiquaire ; Constantin (1900-1948), le futur archimandrite Savva, qui fondera en 1927 la Fraternité Saint-Serge à Paris.</p>',
+		'<h3>1900 – 1919</h3>',
+		'<p>Arrêté pour avoir pris part, en 1901, à la manifestation étudiante de la place de Kazan, à Saint-Pétersbourg, il est exilé à Tver. Autorisé à partir pour l’Allemagne, il s’installe près de Stuttgart et y fonde la revue <em>Libération</em>. Deux fils naissent à l’étranger : Lev (1902-1929), puis Arkadi (1905-1951), le 17 octobre 1905, le jour où le tsar octroie une constitution.</p>',
+		'<p>De retour en Russie en 1905, Struve devient l’un des principaux dirigeants du Parti constitutionnel-démocrate. Il le représente à la Douma de 1907, mais quitte son comité central en juin 1915. En 1906, il prend la direction de la revue <em>La Pensée russe</em>, à Saint-Pétersbourg, et la publie jusqu’à son interdiction par les bolcheviks, en 1918. Il est l’un des auteurs des <em>Jalons</em>, le recueil d’articles paru en 1909.</p>',
+		'<p>En décembre 1917, après Octobre, il quitte Moscou pour rejoindre l’Armée des volontaires, l’une des principales armées blanches. Revenu clandestinement à Moscou en mars 1918, il prend part à une organisation antibolchevique, le Centre national, et publie plusieurs livres et articles, dont l’ouvrage collectif <em>De profundis</em>. Se sentant menacé, il passe la frontière finlandaise le 9 décembre 1918 et s’installe à Londres, chez ses amis Ariadna Tyrkova et Harold Williams. Il y entre au Comité de libération de la Russie, avec Vladimir Nabokov, le père de l’écrivain, et Pavel Milioukov. Au printemps 1919, il est à Paris pour la Conférence politique russe. En octobre, il regagne le sud de la Russie, où il dirige le journal <em>La Grande Russie</em>. Il est condamné à mort par Lénine.</p>',
+		'<h3>1920 – 1925</h3>',
+		'<p>En 1920, il devient ministre des Affaires étrangères du gouvernement Wrangel. Au printemps, Struve et <a href="/auteur/ivan-bounine/">Ivan Bounine</a> se rencontrent pour la première fois, à Paris. Struve invite Bounine à prendre la tête de la Ligue nationale qu’il est en train de fonder, et lui propose de s’installer à Prague, qu’il tient, grâce au soutien du président Tomáš Masaryk, pour le centre de l’émigration russe en Europe. Bounine refuse et reste en France.</p>',
+		'<p>Après la défaite de Wrangel, Pierre Struve gagne la Bulgarie, où il tente de relancer <em>La Pensée russe</em>.</p>',
+		'<h3>1925 – 1933</h3>',
+		'<p>En 1925, Pierre Struve fonde à Paris le journal <em>Renaissance</em>, avec l’aide financière d’Abram Goukassov, un riche entrepreneur russe, et propose à Bounine d’en être le rédacteur littéraire. Dès ses premiers numéros, le 3 juin 1925, le journal publie <em>Jours maudits</em>, le journal de Bounine pendant la révolution et la guerre civile, puis ses poèmes, ses récits, ses critiques.</p>',
+		'<p>En avril 1926, Struve organise le Congrès de l’émigration russe, qui réunit des représentants de vingt-six pays. C’est un échec : l’émigration reste divisée sur la façon de combattre la Russie bolchevique.</p>',
+		'<p>À la mi-août 1927, il doit quitter le journal qu’il a fondé. En 1928, il part pour la Yougoslavie, où il enseigne la sociologie, à Belgrade puis à Subotica. Il dirige l’hebdomadaire <em>La Russie</em>, puis <em>La Russie et le Monde slave</em>, auquel il invite Bounine à collaborer.</p>',
+		'<p>Le 9 novembre 1933, le prix Nobel de littérature est attribué à Ivan Bounine. Le 20 novembre, à Belgrade, Pierre Struve prononce un discours en son honneur :</p>',
+		'<blockquote class="er-pb2-citation"><p>« <em>Un écrivain russe dit “émigré” est couronné du prix Nobel. Son œuvre permet de comprendre que “l’émigration” russe est, par la volonté de l’histoire, la représentante et le porte-parole non seulement de l’ancienne Russie, mais aussi de la Russie à venir, non seulement du passé de la Russie, mais aussi de son futur.</em> »</p><p class="er-pb2-citation-source">Pierre Struve, Belgrade, 20 novembre 1933</p></blockquote>',
+		'[er_rangee titre="Journal d’un homme politique" livres="Дневник политика (1925-1935)"]',
+		'<h3>1933 – 1944</h3>',
+		'<p>Dans les années 1930, la vie matérielle de Pierre Struve et de sa femme se dégrade. À Belgrade, il se sent aussi isolé : l’émigration, surtout monarchiste, lui reproche son passé marxiste. Il travaille au <em>Système de la philosophie critique</em>, dont le manuscrit a disparu, et à l’<em>Histoire socio-économique de la Russie</em>, dont les sept premiers chapitres, sauvés par Eliachevitch, paraîtront en 1952.</p>',
+		'<p>La Seconde Guerre mondiale le surprend à Belgrade, sous les bombes allemandes. Le 30 mars 1941, il écrit à Bounine, installé à la villa Jeannette, sur les hauteurs de Grasse :</p>',
+		'<blockquote class="er-pb2-citation"><p>« <em>Nous nous dirigeons vers des événements apparemment aussi effrayants que ceux qu’a traversés et traverse encore le pays qui vous a accueilli. Je vous écris, peut-être, dans les derniers moments de fonctionnement normal des communications postales.</em> »</p><p class="er-pb2-citation-source">Pierre Struve à Ivan Bounine, Belgrade, 30 mars 1941</p></blockquote>',
+		'<p>C’est en effet sa dernière lettre. Quelques jours plus tard, l’armée allemande envahit la Yougoslavie ; en avril, la Gestapo arrête Pierre Struve comme « <em>marxiste et ancien collaborateur de Lénine</em> » et le transfère à la prison de Graz, en Autriche. Au bout de trois mois, il est autorisé à quitter l’Allemagne, mais « <em>sans le droit de prendre ses manuscrits</em> ». Il s’installe à Paris, rue Fantin-Latour, avec sa femme et leur fils Arkadi. Malgré la gêne et une santé affaiblie par la prison, il va chaque jour à la bibliothèque et poursuit son histoire de la Russie.</p>',
+		'<p>Il meurt à Paris le 26 février 1944, quelques mois après sa femme, morte le 27 mai 1943. Le père Serge Boulgakov, dont il était proche, dira à son enterrement : « <em>Ton œuvre est achevée ; tu fus le croisé de la liberté russe.</em> » Le 4 mars 1944, Vera Bounine note dans le journal de la famille :</p>',
+		'<blockquote class="er-pb2-citation"><p>« <em>Nous avons appris le décès de Piotr Berngardovitch Struve. Je ne peux me calmer…</em> »</p><p class="er-pb2-citation-source">Vera Bounine, journal de la famille, 4 mars 1944</p></blockquote>',
+		'<p>Pierre Struve et Antonina Heard sont enterrés au cimetière russe de Sainte-Geneviève-des-Bois.</p>',
 	);
 	return array(
 		'alexandre-soljenitsyne' => array(
@@ -107,7 +136,23 @@ function er_fiches_essai() {
 			'er_nom_russe'      => 'Иван Бунин',
 			'er_biographie'     => implode( "\n\n", $bounine ),
 			'er_biographie_par' => 'Tatiana Victoroff et Mélanie Struve',
-			'er_liens'          => 'Le prix Nobel de littérature 1933 | https://www.nobelprize.org/prizes/literature/1933/bunin/facts/',
+			'er_liens'          => implode(
+				"\n",
+				array(
+					'Pierre Struve | ' . home_url( '/auteur/pierre-struve/' ),
+					'Le prix Nobel de littérature 1933 | https://www.nobelprize.org/prizes/literature/1933/bunin/facts/',
+				)
+			),
+		),
+		'pierre-struve'          => array(
+			'description'       => "D’abord marxiste, puis l’un des chefs du parti libéral, ministre de Wrangel, l’une des grandes voix de l’émigration russe et l’ami d’Ivan Bounine.\n\nYMCA-Press a publié en 2004 son <em>Journal d’un homme politique</em> ; le centre a consacré en 2022 une exposition à son amitié avec Bounine.",
+			'er_qualite'        => 'Économiste et homme politique',
+			'er_naissance'      => 'Perm, 7 février 1870',
+			'er_deces'          => 'Paris, 26 février 1944',
+			'er_nom_russe'      => 'Пётр Струве',
+			'er_biographie'     => implode( "\n\n", $struve ),
+			'er_biographie_par' => 'Mélanie Struve',
+			'er_liens'          => 'Ivan Bounine | ' . home_url( '/auteur/ivan-bounine/' ),
 		),
 	);
 }
