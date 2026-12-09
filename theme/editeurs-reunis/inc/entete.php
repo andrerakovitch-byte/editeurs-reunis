@@ -288,7 +288,7 @@ function er_choix_langue() {
 		/* translators: %s: la langue de la page, dans sa langue (« Français »). */
 		. '<button type="button" class="er-choix-langue-bouton" aria-expanded="false" aria-controls="' . esc_attr( $id ) . '" aria-label="' . esc_attr( sprintf( __( 'Langue du site : %s', 'editeurs-reunis' ), $ici['nom'] ) ) . '">'
 		// La bulle « Aя » devant le nom de la langue (P5, 26 nov. 2026), sans chevron.
-		. '<svg class="er-choix-langue-bulle" width="22" height="19" viewBox="0 0 26 22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3.5 1h19A2.5 2.5 0 0 1 25 3.5v10a2.5 2.5 0 0 1-2.5 2.5H11L6 21v-5H3.5A2.5 2.5 0 0 1 1 13.5v-10A2.5 2.5 0 0 1 3.5 1z"/><text x="13" y="12.7" text-anchor="middle" font-family="Montserrat, Arial, sans-serif" font-size="11.5" font-weight="700" letter-spacing="-0.3" fill="currentColor" stroke="none">Aя</text></svg>' . '<span lang="' . esc_attr( $ici['code'] ) . '">' . esc_html( $ici['nom'] ) . '</span></button>'
+		. '<svg class="er-choix-langue-bulle" width="22" height="19" viewBox="0 0 26 22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3.5 1h19A2.5 2.5 0 0 1 25 3.5v10a2.5 2.5 0 0 1-2.5 2.5H11L6 21v-5H3.5A2.5 2.5 0 0 1 1 13.5v-10A2.5 2.5 0 0 1 3.5 1z"/><text x="13" y="12.7" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="11.5" font-weight="700" letter-spacing="-0.3" fill="currentColor" stroke="none">Aя</text></svg>' . '<span lang="' . esc_attr( $ici['code'] ) . '">' . esc_html( $ici['nom'] ) . '</span></button>'
 		. '<ul class="er-choix-langue-liste" id="' . esc_attr( $id ) . '" hidden>' . $items . '</ul></div>';
 }
 
@@ -491,7 +491,7 @@ add_shortcode( 'er_lignes', 'er_lignes_maisons' );
 add_action(
 	'wp_head',
 	function () {
-		echo '<link rel="preload" href="' . esc_url( get_theme_file_uri( 'assets/fonts/montserrat.woff2' ) ) . '" as="font" type="font/woff2" crossorigin>' . "\n";
+		echo '<link rel="preload" href="' . esc_url( get_theme_file_uri( 'assets/fonts/inter-latin.woff2' ) ) . '" as="font" type="font/woff2" crossorigin>' . "\n";
 		echo "<script>(function(){var r=document.documentElement,d=document.createElement('div');d.style.cssText='position:absolute;top:-200px;width:100px;height:100px;overflow:scroll;visibility:hidden';r.appendChild(d);var l=d.offsetWidth-d.clientWidth;r.removeChild(d);if(l>0){r.style.setProperty('--er-barre-defilement',l+'px');}})();</script>\n";
 		echo "<script>(function(){try{var h=history,d=document.documentElement,c='er-defile:'+location.pathname+location.search;if(!('scrollRestoration' in h)||!window.sessionStorage){return;}h.scrollRestoration='manual';addEventListener('pagehide',function(){try{sessionStorage.setItem(c,String(Math.round(scrollY)));}catch(e){}});var n=performance.getEntriesByType?performance.getEntriesByType('navigation')[0]:null,t=n?n.type:'',y=parseInt(sessionStorage.getItem(c)||'0',10);if((t!=='reload'&&t!=='back_forward')||!(y>0)||location.hash){return;}d.classList.add('er-retour');var f=function(){d.classList.remove('er-retour');},r=function(){scrollTo(0,y);f();};document.addEventListener('DOMContentLoaded',r,{once:true});setTimeout(f,1500);}catch(e){}})();</script><style>html.er-retour body{visibility:hidden}</style>\n";
 	},

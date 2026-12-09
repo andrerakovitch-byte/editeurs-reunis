@@ -111,7 +111,7 @@
 .er-pc-pt-noir { background: #26231F; }
 .er-pc-pt-nuit { background: var(--wp--preset--color--maison-centre); }
 .er-pc-ondes { position: absolute; left: 0; right: 0; top: 16%; width: 100%; height: 30%; fill: rgba(255, 255, 255, 0.2); }
-.er-pc-pt-bas { position: absolute; left: 6%; right: 6%; bottom: 6%; display: flex; flex-direction: column; font-family: Montserrat, system-ui, sans-serif; }
+.er-pc-pt-bas { position: absolute; left: 6%; right: 6%; bottom: 6%; display: flex; flex-direction: column; font-family: Inter, system-ui, sans-serif; }
 .er-pc-pt-titre { font-size: 10.5cqw; font-weight: 700; line-height: 1.02; letter-spacing: -0.01em; }
 .er-pc-pt-ligne { margin-top: 2.2cqw; font-size: 3.1cqw; font-weight: 500; letter-spacing: 0.22em; text-transform: uppercase; }
 .er-pc-pt-logo { margin-top: 7cqw; font-family: var(--er-pc-gar); font-size: 9.8cqw; line-height: 1; letter-spacing: -0.01em; white-space: nowrap; }
@@ -139,10 +139,8 @@
 .er-pc-droite > .er-pc-tdm { grid-column: auto; }
 .er-pc-sur {
 	margin: 0 0 18px;
-	font-size: 0.6875rem;
-	font-weight: 600;
-	letter-spacing: 0.16em;
-	text-transform: uppercase;
+	font-size: 0.8125rem;
+	font-weight: 500;
 	color: var(--wp--preset--color--discret);
 }
 .er-pc .er-pc-h2 {
@@ -188,10 +186,8 @@
 .er-pc-livre-sur,
 .er-pc-livre-auteur {
 	margin: 0;
-	font-size: 0.625rem;
-	font-weight: 600;
-	letter-spacing: 0.16em;
-	text-transform: uppercase;
+	font-size: 0.75rem;
+	font-weight: 500;
 	color: var(--wp--preset--color--discret);
 }
 .er-pc-livre-titre { margin: 8px 0 6px; font-family: var(--er-pc-gar); font-size: 1.625rem; font-style: italic; line-height: 1.15; font-feature-settings: "liga", "onum"; }
@@ -223,7 +219,7 @@
 }
 .er-pc-ligne-sur,
 .er-pc-ligne-avec { margin: 0 0 8px; color: var(--wp--preset--color--discret); }
-.er-pc-ligne-sur { font-size: 0.625rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; }
+.er-pc-ligne-sur { font-size: 0.75rem; font-weight: 500; }
 .er-pc-ligne-avec { font-size: 0.8125rem; font-weight: 500; line-height: 1.4; }
 .er-pc .er-pc-ligne-titre {
 	margin: 0;
@@ -260,7 +256,7 @@
 .er-pc-ligne-conf:first-child { padding-top: 0; }
 .er-pc-date { display: flex; flex-direction: column; }
 .er-pc-jour { font-family: var(--er-pc-gar); font-size: 3.5rem; line-height: 0.96; letter-spacing: -0.02em; color: #8C8C87; font-feature-settings: "liga", "onum"; }
-.er-pc-mois { margin-top: 6px; font-size: 0.625rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--wp--preset--color--discret); }
+.er-pc-mois { margin-top: 6px; font-size: 0.75rem; font-weight: 500; color: var(--wp--preset--color--discret); }
 .er-pc-ligne-conf .er-pc-rond { margin-top: 8px; }
 .er-pc-tout { margin: 28px 0 0 174px; }
 .er-pc-tout-bouton {
@@ -327,6 +323,6 @@
 	.er-pc-rond { width: 40px; height: 40px; margin-top: 4px; }
 	.er-pc-ligne-conf { grid-template-columns: 64px minmax(0, 1fr) auto; }
 	.er-pc-jour { font-size: 2.5rem; }
-	.er-pc-mois { font-size: 0.5625rem; }
+	.er-pc-mois { font-size: 0.6875rem; }
 	.er-pc-tout { margin-left: 76px; }
 }

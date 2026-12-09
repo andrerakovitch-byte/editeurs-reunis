@@ -1,9 +1,9 @@
 /* --------------------------------------------------------------------------
    La page d'un livre, version C (canevas « La page d'un livre », retenue le 30 nov. 2026 ; patterns/fiche-livre.php).
-   Le livre au centre, sur une bande beige de marge à marge ; dessous, centrés, les mentions en capitales (sans
-   pastille), le titre en Garamond italique, l'auteur en capitales, le prix, puis « Ajouter au panier » ; après un
+   Le livre au centre, sur une bande beige de marge à marge ; dessous, centrés, les mentions en bas de casse (sans
+   pastille), le titre en Garamond italique, l'auteur en bas de casse, le prix, puis « Ajouter au panier » ; après un
    filet, le triptyque des pages types : le mot du libraire dans sa case bleu pâle, la présentation en Garamond
-   justifié comme le texte des pages types, la fiche aux libellés en petites capitales ; « Du même auteur » sous la
+   justifié comme le texte des pages types, la fiche aux libellés en bas de casse ; « Du même auteur » sous la
    présentation. Au téléphone (version 3) : plus d'air, et un filet de bord à bord entre l'achat, la présentation et
    le reste. Entre 782 et 1 099 px, le triptyque se replie en une colonne, comme au téléphone.
    -------------------------------------------------------------------------- */
@@ -61,9 +61,8 @@
 	padding: 0;
 	border-radius: 0;
 	background: none;
-	font-size: 0.6875rem;
+	font-size: 0.8125rem;
 	line-height: 1.4;
-	letter-spacing: 0.16em;
 	color: var(--wp--preset--color--discret);
 }
 .er-fiche-c .er-fiche-tete .er-mentions a:not(:first-of-type)::before { content: "·"; margin: 0 0.7em; }
@@ -81,11 +80,9 @@
 .er-fiche-c .er-fiche-tete .er-fiche-auteur {
 	display: block;
 	margin: 18px 0 0 !important;
-	font-size: 0.875rem;
-	font-weight: 600;
+	font-size: 1rem;
+	font-weight: 500;
 	line-height: 1.4;
-	letter-spacing: 0.14em;
-	text-transform: uppercase;
 	color: var(--wp--preset--color--encre-2);
 }
 .er-fiche-c .er-fiche-tete .er-fiche-auteur a { color: inherit; }
@@ -142,7 +139,7 @@
 	hyphenate-limit-chars: 7 3 3;
 }
 
-/* La fiche : une ligne par champ, entre deux filets ; les libellés en petites capitales. */
+/* La fiche : une ligne par champ, entre deux filets ; les libellés en bas de casse. */
 .er-fiche-c .er-fiche-infos { display: block; margin: 0 !important; padding-top: 0; border-top: 1px solid var(--wp--preset--color--filet); font-size: 0.875rem; }
 .er-fiche-c .er-fiche-infos > :not(.wp-block-er-fiche-champs),
 .er-fiche-c .er-fiche-infos .er-fiche-champ {
@@ -156,10 +153,8 @@
 	display: inline-block;
 	width: 120px;
 	text-indent: 0;
-	font-size: 0.6875rem;
-	font-weight: 600;
-	letter-spacing: 0.14em;
-	text-transform: uppercase;
+	font-size: 0.8125rem;
+	font-weight: 500;
 	color: var(--wp--preset--color--discret);
 }
 .er-fiche-c .er-fiche-retrait { margin: 20px 0 0 !important; font-size: 0.8125rem; color: var(--wp--preset--color--discret); }
@@ -186,7 +181,7 @@
 	.er-fiche-c .er-fiche-bande .woocommerce-product-gallery .woocommerce-product-gallery__image img { max-height: 345px; }
 	.er-fiche-bande .er-fiche-typo .er-couverture-typo { width: 230px; }
 	.er-fiche-c .er-fiche-tete .er-mentions { margin-bottom: 20px !important; }
-	.er-fiche-c .er-fiche-tete .er-fiche-auteur { margin-top: 26px !important; font-size: 0.75rem; }
+	.er-fiche-c .er-fiche-tete .er-fiche-auteur { margin-top: 26px !important; font-size: 0.875rem; }
 	.er-fiche-c .er-fiche-prix { margin-top: 44px !important; font-size: 1.375rem; }
 	.er-fiche-c .er-fiche-panier { margin-top: 20px !important; }
 	.er-fiche-c > .er-fiche-triptyque { margin-top: 56px !important; padding-bottom: 64px; }

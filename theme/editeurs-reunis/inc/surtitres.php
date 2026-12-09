@@ -300,7 +300,7 @@ function er_surtitres_picto( $nom ) {
 	$traits = 'fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"';
 	$dedans = array(
 		'sortir'    => '<svg width="20" height="20" viewBox="0 0 24 24" ' . $traits . '><path d="M9 4v5H4"/><path d="M15 4v5h5"/><path d="M9 20v-5H4"/><path d="M15 20v-5h5"/></svg>',
-		'reculer'   => '<svg width="24" height="24" viewBox="0 0 24 24" ' . $traits . '><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3"/><path d="M4.5 3.5v3.7h3.7"/><text x="12.2" y="15.6" text-anchor="middle" font-family="Montserrat, Arial, sans-serif" font-size="7.5" font-weight="700" fill="currentColor" stroke="none">10</text></svg>',
+		'reculer'   => '<svg width="24" height="24" viewBox="0 0 24 24" ' . $traits . '><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3"/><path d="M4.5 3.5v3.7h3.7"/><text x="12.2" y="15.6" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="7.5" font-weight="700" fill="currentColor" stroke="none">10</text></svg>',
 		'suivante'  => '<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M5 4.5v15l10-7.5z"/><rect x="16.5" y="4.5" width="2.5" height="15"/></svg>',
 		'sous-titres' => '<svg width="24" height="24" viewBox="0 0 24 24" ' . $traits . '><rect x="3" y="5.5" width="18" height="13"/><path d="M7 12.5h4"/><path d="M13.5 12.5h3.5"/><path d="M7 15.5h10"/></svg>',
 	);

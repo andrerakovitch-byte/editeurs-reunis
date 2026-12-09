@@ -26,11 +26,9 @@ html .er-en.er-pb2 .er-en-tete .er-pb2-nom {
 .er-pb2-rangee-titre,
 .er-pb2-fin-sur.er-pb2-fin-sur {
 	margin: 0;
-	font-size: 0.6875rem;
-	font-weight: 600;
-	letter-spacing: 0.16em;
+	font-size: 0.8125rem;
+	font-weight: 500;
 	line-height: 1.7;
-	text-transform: uppercase;
 	color: var(--wp--preset--color--discret);
 }
 .er-pb2-reperes dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 40px; margin: 20px 0 0; text-align: left; }
@@ -102,7 +100,7 @@ html .er-pb2 .er-pb2-rangee .er-r-vue-coupe { max-width: 100%; overflow: visible
 	.er-pb2-reperes { margin-top: 64px; }
 	.er-pb2-reperes dl { grid-template-columns: minmax(0, 1fr); }
 	.er-pb2-rangee { margin: 64px auto 56px; }
-	.er-pb2-rangee-titre { margin-bottom: 18px; font-size: 0.625rem; }
+	.er-pb2-rangee-titre { margin-bottom: 18px; font-size: 0.75rem; }
 	.er-pb2-rangee-livres { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 12px; }
 	.er-pb2-rangee-livres > .er-pb2-livre:nth-child(n+3) { display: none; }
 	.er-pb2 .er-pb2-rangee .er-r-vue-cadre { height: 15rem; }

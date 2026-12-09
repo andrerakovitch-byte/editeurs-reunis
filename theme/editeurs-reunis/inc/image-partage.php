@@ -5,7 +5,7 @@
  * le 3 déc. 2026).
  *
  * 1 200 × 630 px, sur le papier : l'affiche de la vidéo à gauche (354 px, toute la hauteur) ; à droite, la série en
- * capitales (Montserrat), le titre en Garamond (les titres d'œuvres en italique), et « Centre Soljenitsyne » en grand,
+ * bas de casse (Inter demi-gras léger, 26 px ; en capitales Montserrat jusqu'au 9 déc. 2026), le titre en Garamond (les titres d'œuvres en italique), et « Centre Soljenitsyne » en grand,
  * en bas : 98 px, la taille qu'André a donnée au logo (« mets le logo de cette taille partout », la même que dans
  * l'image de story, assets/js/reels.js).
  *
@@ -17,7 +17,7 @@
  * @package editeurs-reunis
  */
 
-const ER_PARTAGE_VERSION = 1;
+const ER_PARTAGE_VERSION = 2; // 2 : la série en Inter, en bas de casse (9 déc. 2026).
 
 /**
  * Les polices de l'image : leurs fichiers, leurs métriques et la chasse de chaque caractère.
@@ -37,7 +37,7 @@ function er_partage_polices() {
  * Un caractère : le fichier de police qui le porte et sa chasse, en em. Les espaces sans glyphe (l'espace fine
  * insécable, le gluon) prennent leur place sans rien dessiner ; un caractère que l'italique n'a pas est pris au romain.
  *
- * @param string $famille garamond, garamond-italique, montserrat.
+ * @param string $famille garamond, garamond-italique, inter.
  * @param string $car     Le caractère.
  * @return array{fichier:string|null,chasse:float}
  */
@@ -102,7 +102,7 @@ function er_partage_mots( $texte ) {
  * La largeur d'un morceau de texte, en px (l'interlettrage compté après chaque lettre, comme letter-spacing).
  *
  * @param string $texte   Le texte.
- * @param string $famille garamond, garamond-italique, montserrat.
+ * @param string $famille garamond, garamond-italique, inter.
  * @param float  $px      Le corps, en px.
  * @param float  $suivi   L'interlettrage, en px.
  */
@@ -247,13 +247,13 @@ function er_partage_dessiner( $a ) {
 	$haut  = 60;
 	$bas   = 574;
 	$gar   = $polices['garamond'];
-	$mon   = $polices['montserrat'];
+	$sans  = $polices['inter'];
 
-	// La série, en capitales espacées.
+	// La série, en bas de casse, comme les surtitres du site.
 	$debut = $haut;
 	if ( '' !== $a['serie'] ) {
-		er_partage_ecrire( $im, mb_strtoupper( $a['serie'], 'UTF-8' ), 'montserrat', $x, $haut + $mon['ascent'] * 22, 22, 0.06 * 22, $doux );
-		$debut = $haut + ( $mon['ascent'] + $mon['descent'] ) * 22 + 28;
+		er_partage_ecrire( $im, $a['serie'], 'inter', $x, $haut + $sans['ascent'] * 26, 26, 0, $doux );
+		$debut = $haut + ( $sans['ascent'] + $sans['descent'] ) * 26 + 28;
 	}
 
 	// Le logo, en bas : « Centre Soljenitsyne » à 98 px (resserré s'il ne tenait pas dans la colonne).

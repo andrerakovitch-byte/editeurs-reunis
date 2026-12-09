@@ -361,7 +361,7 @@ function er_index_details_podcast( $p ) {
 }
 
 /**
- * Le genre d'une vidéo ou d'un podcast et sa série, courte : « Podcast · à livre ouvert », « Vidéo · À voix haute ».
+ * Le genre d'une vidéo ou d'un podcast et sa série, courte : « Podcast · À livre ouvert », « Vidéo · À voix haute ».
  *
  * @param WP_Post $p Le contenu.
  */
@@ -371,7 +371,10 @@ function er_index_genre_media( $p ) {
 	$series  = wp_get_post_terms( $p->ID, 'er_serie', array( 'fields' => 'names' ) );
 	if ( $series && ! is_wp_error( $series ) ) {
 		$serie   = html_entity_decode( $series[0], ENT_QUOTES, 'UTF-8' );
-		$bouts[] = preg_replace( '/^(les|the)\s+(podcasts?|vidéos?|videos?)\s+/iu', '', $serie );
+		$court   = preg_replace( '/^(les|the)\s+(podcasts?|vidéos?|videos?)\s+/iu', '', $serie );
+		// « Podcast · À livre ouvert » : le nom de la série garde sa capitale une fois l'article ôté (les libellés ne sont
+		// plus en capitales depuis le passage à l'Inter, 9 déc. 2026).
+		$bouts[] = mb_strtoupper( mb_substr( $court, 0, 1 ) ) . mb_substr( $court, 1 );
 	}
 	return implode( ' · ', array_filter( $bouts ) );
 }

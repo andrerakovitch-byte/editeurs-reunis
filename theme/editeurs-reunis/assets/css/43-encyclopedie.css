@@ -23,7 +23,7 @@
 
 /* La tête : le chapitre, le grand titre, le nom russe, le chapô en deux tons, la signature. */
 .er-en-tete { padding: 72px var(--wp--style--root--padding-right, 5rem) 64px var(--wp--style--root--padding-left, 5rem); text-align: center; }
-.er-en-sur { font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.16em; line-height: 1.7; text-transform: uppercase; color: var(--wp--preset--color--discret); }
+.er-en-sur { font-size: 0.8125rem; font-weight: 500; line-height: 1.7; color: var(--wp--preset--color--discret); }
 html .er-en .er-en-tete .er-en-titre {
 	margin: 18px 0 0 !important;
 	font-family: var(--er-en-gar) !important;
@@ -101,7 +101,7 @@ html .er-en .er-en-partie .er-en-intertitre {
 	padding: 80px var(--wp--style--root--padding-right, 5rem) 88px var(--wp--style--root--padding-left, 5rem);
 	background: var(--wp--preset--color--fond-doux, #F3F2EE);
 }
-.er-en-bande-titre { margin: 0 0 32px !important; text-align: center; font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--wp--preset--color--discret); }
+.er-en-bande-titre { margin: 0 0 32px !important; text-align: center; font-size: 0.8125rem; font-weight: 500; color: var(--wp--preset--color--discret); }
 .er-en-figures { display: grid; grid-template-columns: repeat(auto-fit, minmax(0, 312px)); justify-content: center; gap: 32px; }
 .er-en-figure p { margin: 0; }
 .er-en-figure-portrait { position: relative; aspect-ratio: 312 / 220; background: linear-gradient(170deg, var(--er-en-teinte) 0%, color-mix(in srgb, var(--er-en-teinte) 88%, transparent) 60%, #3A3A38 170%); }
@@ -126,11 +126,11 @@ html .er-en .er-en-partie .er-en-intertitre {
 	line-height: 1.4;
 }
 .er-en-poeme-fr { font-style: italic; color: var(--wp--preset--color--contrast-2, #4A4A48); }
-.er-en-poeme figcaption { grid-column: 1 / -1; font-family: inherit; font-size: 0.8125rem; line-height: 1.5; color: var(--wp--preset--color--discret); font-family: Montserrat, system-ui, sans-serif; }
+.er-en-poeme figcaption { grid-column: 1 / -1; font-family: inherit; font-size: 0.8125rem; line-height: 1.5; color: var(--wp--preset--color--discret); font-family: Inter, system-ui, sans-serif; }
 
 /* Un encadré : une notion, un lieu, « Le saviez-vous ? », au centre. */
 .er-en-notion { width: var(--er-en-large); margin: 96px auto 0 !important; text-align: center; }
-.er-en-notion-sur { font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--wp--preset--color--discret); }
+.er-en-notion-sur { font-size: 0.8125rem; font-weight: 500; color: var(--wp--preset--color--discret); }
 .er-en-notion-titre { margin-top: 10px !important; font-family: var(--er-en-gar); font-size: 2.125rem; line-height: 1.12; }
 .er-en-notion-titre span { color: #8C8C87; }
 .er-en-notion-texte { max-width: 30em; margin: 10px auto 0 !important; font-size: 0.9375rem; line-height: 1.6; color: var(--wp--preset--color--contrast-2, #4A4A48); }
@@ -150,7 +150,7 @@ html .er-en .er-en-partie .er-en-intertitre {
 .er-en-encart-couv { display: block; line-height: 0; }
 .er-en-encart-couv img { display: block; width: 72px; height: auto; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12), 0 10px 22px rgba(0, 0, 0, 0.16); }
 .er-en-encart-couv .er-r-couverture-vide { width: 72px; height: 108px; }
-.er-en-encart-sur { font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--wp--preset--color--discret); }
+.er-en-encart-sur { font-size: 0.8125rem; font-weight: 500; color: var(--wp--preset--color--discret); }
 .er-en-encart-titre { margin-top: 8px !important; font-family: var(--er-en-gar); font-style: italic; font-size: 1.625rem; line-height: 1.12; }
 .er-en-encart-bouton {
 	display: inline-flex;
@@ -189,7 +189,7 @@ html .er-en .er-en-partie .er-en-intertitre {
 	color: var(--wp--preset--color--contrast-2, #4A4A48);
 }
 .er-en-notes p + p { margin-top: 10px !important; }
-.er-en-notes-titre { margin-bottom: 10px !important; font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--wp--preset--color--discret); }
+.er-en-notes-titre { margin-bottom: 10px !important; font-size: 0.8125rem; font-weight: 500; color: var(--wp--preset--color--discret); }
 .er-en-notes ol { margin: 0; padding-left: 1.2em; }
 .er-en-notes li + li { margin-top: 6px; }
 
@@ -216,9 +216,9 @@ html .er-en .er-en-partie .er-en-intertitre {
    numéro d'un chapitre en romain, ses années dessous ; les repères sur une seule colonne ; les photos d'archive à leur
    largeur, jamais rognées ; une date en très grand sur le beige ; les rangées de livres sur le triptyque. */
 .er-en-sommaire-romain li::before { content: counter(er-en, upper-roman); width: 2.2em; }
-.er-en-sommaire-dates { margin-left: 6px; font-family: Montserrat, system-ui, sans-serif; font-size: 0.8125rem; letter-spacing: 0; color: #8C8C87; white-space: nowrap; }
+.er-en-sommaire-dates { margin-left: 6px; font-family: Inter, system-ui, sans-serif; font-size: 0.8125rem; letter-spacing: 0; color: #8C8C87; white-space: nowrap; }
 .er-en-reperes { box-sizing: border-box; width: var(--er-en-col); margin: 96px auto 0 !important; text-align: center; }
-.er-en-reperes-titre { margin: 0 !important; font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--wp--preset--color--discret); }
+.er-en-reperes-titre { margin: 0 !important; font-size: 0.8125rem; font-weight: 500; color: var(--wp--preset--color--discret); }
 .er-en-reperes dl { margin: 20px 0 0; text-align: left; }
 .er-en-reperes dl > div { padding: 12px 0; border-top: 1px solid var(--wp--preset--color--filet); }
 .er-en-reperes dl > div:last-child { border-bottom: 1px solid var(--wp--preset--color--filet); }
@@ -240,12 +240,12 @@ html .er-en .er-en-partie .er-en-intertitre {
 	text-align: center;
 }
 .er-en-date p { margin: 0; }
-.er-en-date-sur { font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--wp--preset--color--discret); }
+.er-en-date-sur { font-size: 0.8125rem; font-weight: 500; color: var(--wp--preset--color--discret); }
 .er-en-date-jour { margin-top: 24px !important; font-family: var(--er-en-gar); font-size: clamp(3.5rem, 9.2vw, 8.25rem); line-height: 0.97; letter-spacing: -0.015em; font-feature-settings: "liga", "onum"; }
 .er-en-date-texte { max-width: 760px; margin: 40px auto 0 !important; font-family: var(--er-en-gar); font-size: clamp(1.5rem, 2.4vw, 2.125rem); line-height: 1.18; text-wrap: pretty; }
 .er-en-date-texte span { color: #8C8C87; }
 .er-en-rangee { box-sizing: border-box; width: min(1280px, calc(100vw - var(--wp--style--root--padding-left, 5rem) - var(--wp--style--root--padding-right, 5rem))); margin: 120px auto 0 !important; }
-.er-en-rangee-titre { margin: 0 0 28px !important; text-align: center; font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--wp--preset--color--discret); }
+.er-en-rangee-titre { margin: 0 0 28px !important; text-align: center; font-size: 0.8125rem; font-weight: 500; color: var(--wp--preset--color--discret); }
 .er-en-rangee-livres { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 12px; align-items: start; }
 .er-en .er-en-rangee .er-r-vue { text-align: center; }
 .er-en .er-en-rangee .er-r-vue-cadre { height: clamp(15rem, 27.6vw, 24.875rem); }
@@ -259,19 +259,19 @@ html .er-en .er-en-rangee .er-r-vue-coupe { max-width: 100%; overflow: visible; 
 .er-en-loin { margin-top: 144px !important; }
 
 /* Plus d'air entre le surtitre et le titre (l'encyclopédie, Un siècle d'histoire : la retouche d'André, 1er déc.). Les
-   années d'un chapitre, sous son numéro romain, en petites capitales. */
+   années d'un chapitre, sous son numéro romain, en bas de casse. */
 html .er-en .er-en-tete.er-en-tete-aere .er-en-titre { margin-top: 82px !important; }
 html .er-en .er-en-tete .er-en-titre-moyen { font-size: clamp(3.5rem, 9.2vw, 8.25rem) !important; line-height: 0.98 !important; }
-.er-en-num-annees { display: inline-block; margin-top: 4px; font-family: Montserrat, system-ui, sans-serif; font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.16em; line-height: 1.7; text-transform: uppercase; color: var(--wp--preset--color--discret); }
+.er-en-num-annees { display: inline-block; margin-top: 4px; font-family: Inter, system-ui, sans-serif; font-size: 0.8125rem; font-weight: 500; line-height: 1.7; color: var(--wp--preset--color--discret); }
 
 /* L'accueil de l'encyclopédie (1er déc. 2026, la planche avec les espaces d'André) : les douze chapitres, ceux qui
    ne sont pas écrits en gris ; l'article du jour, aéré ; les portails sur le beige ; « Le saviez-vous ? » et le mois ;
    les notions ; l'index ; une bibliographie raisonnée. */
 .er-en-sommaire .est-a-venir { color: #8C8C87; }
-.er-en-petit-titre { margin: 0 0 16px !important; font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--wp--preset--color--discret); }
+.er-en-petit-titre { margin: 0 0 16px !important; font-size: 0.8125rem; font-weight: 500; color: var(--wp--preset--color--discret); }
 .er-en-une { box-sizing: border-box; width: var(--er-en-large); margin: 120px auto 0 !important; padding-bottom: 140px; text-align: center; }
 .er-en-une p { margin: 0; }
-.er-en-une-sur { font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--wp--preset--color--discret); }
+.er-en-une-sur { font-size: 0.8125rem; font-weight: 500; color: var(--wp--preset--color--discret); }
 .er-en-une-titre { margin-top: 16px !important; font-family: var(--er-en-gar); font-size: clamp(2.75rem, 4.6vw, 4.125rem); line-height: 1.12; }
 .er-en-une-titre a, .er-en-portail-nom a, .er-en-index-noms a { color: inherit; text-decoration: none; }
 .er-en-une-titre a:hover, .er-en-portail-nom a:hover, .er-en-index-noms a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
@@ -308,14 +308,14 @@ html .er-en .er-en-index .er-en-index-titre { margin: 0 !important; font-size: c
 .er-en-index-lettres .est-pleine { color: var(--wp--preset--color--contrast); }
 .er-en-index-noms { box-sizing: border-box; width: var(--er-en-large); margin: 40px auto 0; columns: 2; column-gap: 40px; text-align: left; }
 .er-en-index-noms p { margin: 0; padding: 8px 0; break-inside: avoid; font-family: var(--er-en-gar); font-size: 1.3125rem; line-height: 1.24; }
-.er-en-index-noms span { margin-left: 4px; font-family: Montserrat, system-ui, sans-serif; font-size: 0.8125rem; font-weight: 500; color: #8C8C87; }
+.er-en-index-noms span { margin-left: 4px; font-family: Inter, system-ui, sans-serif; font-size: 0.8125rem; font-weight: 500; color: #8C8C87; }
 .er-en-index-note { margin: 28px 0 0 !important; font-size: 0.8125rem; color: var(--wp--preset--color--discret); }
 .er-en-biblio { box-sizing: border-box; width: var(--er-en-large); margin: 144px auto 0 !important; padding-bottom: 120px; text-align: center; }
 .er-en-biblio-titre { margin: 0 !important; font-family: var(--er-en-gar); font-size: clamp(2.25rem, 3.2vw, 2.875rem); line-height: 1.08; }
 .er-en-biblio-chapo { margin: 16px auto 0 !important; max-width: 34em; font-size: 0.9375rem; line-height: 1.6; color: var(--wp--preset--color--contrast-2, #4A4A48); }
 .er-en-biblio-ligne { display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; gap: 16px; margin-top: 24px; padding-top: 18px; border-top: 1px solid var(--wp--preset--color--filet); text-align: left; }
 .er-en-biblio-ligne p { margin: 0; font-family: var(--er-en-gar); font-size: 1.3125rem; line-height: 1.28; }
-.er-en-biblio-ligne .er-en-biblio-note { margin-top: 6px; font-family: Montserrat, system-ui, sans-serif; font-size: 0.875rem; line-height: 1.55; color: var(--wp--preset--color--contrast-2, #4A4A48); }
+.er-en-biblio-ligne .er-en-biblio-note { margin-top: 6px; font-family: Inter, system-ui, sans-serif; font-size: 0.875rem; line-height: 1.55; color: var(--wp--preset--color--contrast-2, #4A4A48); }
 .er-en-biblio-num { font-family: var(--er-en-gar); font-size: 1.3125rem; color: #8C8C87; }
 .er-en-biblio-etat { font-size: 0.75rem; font-weight: 600; color: var(--wp--preset--color--discret); white-space: nowrap; }
 

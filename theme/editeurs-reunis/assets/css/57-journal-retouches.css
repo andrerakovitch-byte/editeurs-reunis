@@ -49,7 +49,7 @@
    format reprend le fond doux, qu'il perdait sur la bande. */
 .er-journal .er-j-module.er-j-doux { padding-block: 0; background: none; }
 .er-journal .er-j-module.er-j-doux .er-j-couverture { background: var(--wp--preset--color--doux); }
-/* Les chroniqueurs sans carré d'initiales (journal-une.php ne l'écrit plus) : le nom en capitales espacées, comme les
+/* Les chroniqueurs sans carré d'initiales (journal-une.php ne l'écrit plus) : le nom en bas de casse, comme les
    auteurs des livres ; le nombre de chroniques dessous. Un vrai portrait, quand il y en a un, reste à côté. */
-.er-j-qui-nom { font-size: 0.6875rem; line-height: 1.4; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--wp--preset--color--contrast); }
+.er-j-qui-nom { font-size: 0.8125rem; line-height: 1.4; font-weight: 500; color: var(--wp--preset--color--contrast); }
 .er-j-qui-compte { margin-top: 4px; }

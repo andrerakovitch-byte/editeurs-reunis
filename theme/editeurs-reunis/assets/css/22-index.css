@@ -101,15 +101,13 @@
 	transition: color 0.25s ease;
 }
 .er-index-qui.est-oeuvre { font-style: italic; }
-/* L'auteur d'un livre des nouveautés, comme dans la librairie : en capitales Montserrat, espacées (D7, 2 déc. 2026). */
+/* L'auteur d'un livre des nouveautés, comme dans la librairie : en Inter, en bas de casse (D7, 2 déc. 2026). */
 .er-index-qui.est-auteur {
 	margin-top: 10px;
-	font-family: Montserrat, system-ui, sans-serif;
-	font-size: 0.75rem;
-	font-weight: 600;
+	font-family: Inter, system-ui, sans-serif;
+	font-size: 0.875rem;
+	font-weight: 500;
 	line-height: 1.4;
-	letter-spacing: 0.12em;
-	text-transform: uppercase;
 	color: var(--wp--preset--color--encre-2);
 }
 .er-index-titre a { color: inherit; text-decoration: none; }
@@ -220,7 +218,7 @@
 .er-index-panneau.est-actif .est-typo .er-couverture-typo { transform: none; }
 
 /* Rien à montrer : l'aplat de la maison, la ligne en Garamond (P1, 2 déc. 2026) : en haut, le genre et la série en
-   petites capitales ; en bas, « Épisode 1 » en italique, le titre, l'œuvre ou l'auteur en italique, en blanc adouci. */
+   bas de casse ; en bas, « Épisode 1 » en italique, le titre, l'œuvre ou l'auteur en italique, en blanc adouci. */
 .er-index-vue.est-aucune {
 	flex-direction: column;
 	align-items: flex-start;
@@ -231,11 +229,9 @@
 }
 .er-index-vue-sur {
 	margin: 0;
-	font-size: 0.6875rem;
-	font-weight: 600;
+	font-size: 0.8125rem;
+	font-weight: 500;
 	line-height: 1.5;
-	letter-spacing: 0.16em;
-	text-transform: uppercase;
 	color: rgba(255, 255, 255, 0.56);
 }
 .er-index-vue-bas { margin-top: auto; max-width: 34rem; }
@@ -331,7 +327,7 @@
 	.er-index-quand { grid-column: 1 / -1; margin-bottom: 0.25rem; font-size: 1.0625rem; }
 	.er-index-titre { font-size: 1.75rem; line-height: 1.1; }
 	.er-index-qui { margin-top: 6px; font-size: 1.0625rem; }
-	.er-index-qui.est-auteur { margin-top: 8px; font-size: 0.6875rem; }
+	.er-index-qui.est-auteur { margin-top: 8px; font-size: 0.8125rem; }
 	.er-index-vignette { display: block; width: 3.5rem; }
 	.er-index-vignette img,
 	.er-index-vignette .er-couverture-typo { display: block; width: 100%; height: auto; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12), 0 6px 14px rgba(0, 0, 0, 0.1); }

@@ -1,7 +1,7 @@
 /* Le volet du panier (PA1, 4 déc. 2026 ; inc/volet-panier.php, assets/js/volet-panier.js).
    À droite, sous la barre du nom, qui reste en vue : le sac devient une croix, à la même place, et referme le volet.
    Au téléphone, une feuille qui monte du bas. Les livres en A : la couverture, le titre en Garamond italique,
-   l'auteur en capitales ; la quantité et « Retirer » dessous, le prix à droite ; le bouton d'action noir, carré. */
+   l'auteur en bas de casse ; la quantité et « Retirer » dessous, le prix à droite ; le bouton d'action noir, carré. */
 
 /* Le sac, interrupteur : ouvert, la croix à la place du sac, sans sa pastille. */
 .er-sac .er-sac-croix { display: none; }
@@ -133,11 +133,9 @@ html.er-volet-ouvert .er-volet.est-feuille { transform: none; }
 .er-volet-prix { flex: none; font-size: 0.9375rem; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .er-volet-auteur {
 	margin: 8px 0 0;
-	font-size: 0.6875rem;
+	font-size: 0.8125rem;
 	font-weight: 500;
 	line-height: 1.4;
-	letter-spacing: 0.12em;
-	text-transform: uppercase;
 	color: var(--wp--preset--color--encre-2);
 }
 .er-volet-actions { display: flex; align-items: center; gap: 20px; margin-top: 12px; }

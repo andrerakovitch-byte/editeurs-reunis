@@ -96,7 +96,7 @@
 	border-radius: 999px;
 	background: var(--wp--preset--color--contrast);
 	color: var(--wp--preset--color--base);
-	font-family: Montserrat, system-ui, sans-serif;
+	font-family: Inter, system-ui, sans-serif;
 	cursor: pointer;
 	transition: background-color 0.2s ease;
 }

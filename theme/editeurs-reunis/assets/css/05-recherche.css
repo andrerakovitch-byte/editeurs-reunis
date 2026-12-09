@@ -1,7 +1,7 @@
 /* --------------------------------------------------------------------------
    La recherche : le panneau qu'ouvre la loupe (inc/recherche.php, assets/js/recherche.js), AB1a (27 nov. 2026).
    Il s'ouvre sous la barre comme un menu, sur le voile blanc des menus, 446 px quoi qu'on montre. Au-dessus du
-   champ, les maisons en capitales, comme les noms de la barre. Sous le champ, trois colonnes calées sur les trois
+   champ, les maisons en bas de casse, comme les noms de la barre. Sous le champ, trois colonnes calées sur les trois
    photos du triptyque de l'accueil (.er-grille-tpq, 01-bases.css) ; en tapant, AE2a : des noms sur la première,
    quatre livres sur les deux autres, deux par colonne.
    -------------------------------------------------------------------------- */
@@ -51,9 +51,9 @@ html.er-panier-ouvert body { overflow: visible !important; }
 .er-recherche-recentes[hidden], .er-recherche-rayons[hidden], .er-recherche-corps[hidden],
 .er-recherche-maisons[hidden], .er-recherche-effacer[hidden] { display: none; }
 
-/* La tête : les maisons, en capitales comme les noms de la barre (Z3a) ; à droite, la recherche détaillée. */
+/* La tête : les maisons, en bas de casse comme les noms de la barre (Z3a) ; à droite, la recherche détaillée. */
 .er-recherche-tete { display: flex; align-items: center; gap: 24px; line-height: 1.3; padding-inline: var(--wp--style--root--padding-left) var(--wp--style--root--padding-right); }
-.er-recherche-maisons { display: flex; align-items: center; gap: 28px; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; }
+.er-recherche-maisons { display: flex; align-items: center; gap: 28px; font-size: 0.875rem; font-weight: 500; }
 .er-recherche-maisons .er-choix {
 	padding: 6px 0;
 	border: 0;
@@ -66,7 +66,6 @@ html.er-panier-ouvert body { overflow: visible !important; }
 	cursor: pointer;
 	transition: color 200ms ease;
 }
-.er-recherche-maisons .er-choix > span { margin-inline-end: -0.18em; }
 .er-recherche-maisons .er-choix:hover,
 .er-recherche-maisons .er-choix.est-active { color: var(--wp--preset--color--contrast); }
 .er-recherche-bascule {
@@ -212,10 +211,10 @@ a.er-r-vue:hover .er-r-vue-titre, a.er-r-vue:focus-visible .er-r-vue-titre { tex
 .er-r-aucun { grid-column: 1 / -1; margin: 0; font-size: 1rem; color: var(--wp--preset--color--encre-2); }
 
 /* La recherche détaillée (André, 27 nov.) : le panneau s'agrandit jusqu'au bas de l'écran, sous l'en-tête, qui reste.
-   À gauche de la tête, « Recherche détaillée » en capitales ; à droite, au même endroit, le bouton qui la referme. Le
+   À gauche de la tête, « Recherche détaillée » en bas de casse ; à droite, au même endroit, le bouton qui la referme. Le
    champ simple s'efface ; les champs sur les trois colonnes du triptyque, soulignés d'un filet ; en bas, collés au
    bord, les critères choisis et le bouton qui compte les livres. */
-.er-recherche-mode { display: none; margin: 0; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; }
+.er-recherche-mode { display: none; margin: 0; font-size: 0.875rem; font-weight: 500; }
 html.er-rd-ouverte .er-recherche-mode { display: block; padding: 6px 0; }
 html.er-rd-ouverte .er-recherche-panneau,
 html.er-rd-ouverte .er-recherche-dedans { height: 100%; }

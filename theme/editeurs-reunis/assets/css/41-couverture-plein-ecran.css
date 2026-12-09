@@ -45,7 +45,7 @@ html:has(.er-plein[open]) { overflow: hidden; }
 .er-plein__fermer,
 .er-plein__fleche,
 .er-plein__mot { margin: 0; padding: 0; border: 0; background: none; font: inherit; color: inherit; cursor: pointer; }
-.er-plein__fermer { position: absolute; top: 34px; right: 40px; font-family: Montserrat, system-ui, sans-serif; font-size: 0.8125rem; font-weight: 600; }
+.er-plein__fermer { position: absolute; top: 34px; right: 40px; font-family: Inter, system-ui, sans-serif; font-size: 0.8125rem; font-weight: 600; }
 .er-plein__fermer:hover { text-decoration: underline; text-underline-offset: 0.2em; }
 .er-plein__fleche { position: absolute; top: 50%; padding: 8px; font-size: 1.75rem; line-height: 1; transform: translateY(-50%); }
 .er-plein__fleche:disabled { opacity: 0.25; cursor: default; }
@@ -55,11 +55,9 @@ html:has(.er-plein[open]) { overflow: hidden; }
 .er-plein__mot {
 	padding-bottom: 4px;
 	border-bottom: 1px solid transparent;
-	font-family: Montserrat, system-ui, sans-serif;
-	font-size: 0.6875rem;
-	font-weight: 600;
-	letter-spacing: 0.14em;
-	text-transform: uppercase;
+	font-family: Inter, system-ui, sans-serif;
+	font-size: 0.8125rem;
+	font-weight: 500;
 	color: var(--wp--preset--color--discret);
 }
 .er-plein__mot.est-actif { border-bottom-color: var(--wp--preset--color--contrast); color: var(--wp--preset--color--contrast); }

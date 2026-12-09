@@ -323,7 +323,7 @@ h2 { font-size: 24px !important; }
 .td { border-color: #E4E0D8 !important; }
 a { color: #1C1C1C !important; text-decoration: underline; }
 .wc-item-meta { margin: 6px 0 0 !important; padding: 0 !important; list-style: none !important; }
-.wc-item-meta li { margin: 0 !important; font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: #4A4A48; }
+.wc-item-meta li { margin: 0 !important; font-size: 12px; color: #4A4A48; }
 .wc-item-meta-label { display: none !important; }
 .wc-item-meta p { display: inline !important; margin: 0 !important; }
 #template_footer #credit { color: #6B6B66 !important; font-family: Helvetica, Arial, sans-serif !important; font-size: 12px; line-height: 1.6; }

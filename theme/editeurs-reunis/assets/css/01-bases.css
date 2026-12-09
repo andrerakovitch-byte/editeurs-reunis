@@ -13,7 +13,7 @@
 body {
 	--er-contenu: min(100% - var(--wp--style--root--padding-left) - var(--wp--style--root--padding-right), var(--wp--style--global--wide-size));
 	--er-bande: calc((100% - var(--er-contenu)) / 2 + 0.22 * var(--er-contenu));
-	/* Le Montserrat reste fin ; le Garamond reprend le lissage par défaut, comme sur le canevas (« antialiased »
+	/* L'Inter reste fin ; le Garamond reprend le lissage par défaut, comme sur le canevas (« antialiased »
 	   l'amincissait sur Mac : chaque règle qui le pose a aussi « -webkit-font-smoothing: auto », André, 1er déc. 2026). */
 	-webkit-font-smoothing: antialiased;
 	-moz-osx-font-smoothing: grayscale;
@@ -45,14 +45,15 @@ sup { font-size: 0.62em; line-height: 0; }
 }
 .wp-element-button, .wp-block-button__link { transition: background var(--er-transition), color var(--er-transition); }
 
-/* Le surtitre : petites capitales espacées, comme « Communiqué de presse » sur la maquette. */
+/* Le surtitre : en bas de casse, la première lettre seule en capitale, 13 px, en demi-gras léger (500). Les capitales
+   espacées sont parties avec la Montserrat : l'Inter y rendait moins bien (André, 9 déc. 2026 : « ça rend mieux en
+   écriture normale (Première lettre majuscule uniquement) »). Les autres libellés suivent la même règle : 11 px en
+   capitales deviennent 13 px, 10 px deviennent 12, 12 deviennent 14 ; sans interlettre ; le demi-gras (600) passe à 500. */
 .er-surtitre,
 .er-surtitre a,
 .er-petit-titre {
-	font-size: var(--wp--preset--font-size--x-small);
-	font-weight: 600;
-	letter-spacing: 0.24em;
-	text-transform: uppercase;
+	font-size: 0.8125rem;
+	font-weight: 500;
 	text-decoration: none;
 }
 .er-petit-titre { margin-block: 0 0.75rem; }

@@ -27,11 +27,9 @@
 }
 .er-jd-sur {
 	margin: 0;
-	font-size: 0.6875rem;
-	font-weight: 600;
+	font-size: 0.8125rem;
+	font-weight: 500;
 	line-height: 1.4;
-	letter-spacing: 0.16em;
-	text-transform: uppercase;
 }
 .er-jd-outils {
 	display: flex;
@@ -165,10 +163,8 @@
 	background: var(--wp--preset--color--point-centre);
 }
 .er-jd-genre {
-	font-size: 0.625rem;
-	font-weight: 600;
-	letter-spacing: 0.16em;
-	text-transform: uppercase;
+	font-size: 0.75rem;
+	font-weight: 500;
 	color: var(--wp--preset--color--discret);
 }
 .er-jd-titre {

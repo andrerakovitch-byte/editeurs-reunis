@@ -1,5 +1,6 @@
 /* --------------------------------------------------------------------------
-   Les titres du site en EB Garamond (licence OFL, assets/fonts/), le texte et l'interface en Montserrat. Essayés
+   Les titres du site en EB Garamond (licence OFL, assets/fonts/), le texte et l'interface en Inter (la Montserrat jusqu'au
+   9 décembre 2026). Essayés
    le 30 novembre 2026, retenus le soir même pour tout le monde (« garamond pour tous, avec la taille actuelle pour
    l'accueil et la version très grande pour les pages types et les titres de la librairie (mais pas partout) ») :
    la classe er-titres-grands est posée sur la balise html (functions.php). ?titres=montserrat dans l'adresse
@@ -31,7 +32,7 @@
 
 /* Deuxième essai (?titres=grands) : seuls les grands titres en Garamond, et agrandis. La tête de page, les titres
    des sections et des pages, les titres des cases du fil (l'époque, l'auteur, le livre du moment, Bilingue, et
-   « Aux éditions YMCA-Press »). Les titres des livres dans les grilles et les petits titres restent en Montserrat.
+   « Aux éditions YMCA-Press »). Les titres des livres dans les grilles et les petits titres restent en sans-serif.
    font-size-adjust à 0,56 : l'œil du Garamond un peu plus haut que celui du Montserrat, ses capitales et ses
    hampes nettement plus grandes, soit des titres d'un bon quart plus grands à l'œil. */
 html:is(.er-titres-grands, .er-titres-tres-grands) :is(.er-tete-titre, main :is(h1, h2), .wp-block-post-title, .er-module__titre, .er-moment .er-carte__titre, .er-ymca > .er-module__haut):not(:is(header, footer, nav, .er-facettes, .er-rangee, .er-menu, .er-expo-moment) *):not(.er-facettes__titre, .er-jd-sur, .er-evt-section, .er-petit-titre, .er-index-rubrique-titre) {
@@ -102,7 +103,7 @@ html:is(.er-titres-grands, .er-titres-tres-grands) :is(.er-pt-une-titre, .er-pt-
    retouche d'André : l'amorce en romain) : tout ce qui se lit en Garamond, sauf l'interface et les livres. Le titre de
    la page en 200 px, le chapô en 42, l'intertitre et le titre d'un module en 46, l'amorce et le texte en 26, justifiés,
    les légendes en italique, les liens de « Pour aller plus loin » en grands mots ; au téléphone, 84, 27, 36, 23, 23. Les tailles sont celles qu'on voit, sans font-size-adjust. « Pour aller plus
-   loin », le petit titre gris, reste en Montserrat. */
+   loin », le petit titre gris, reste en Inter. */
 html:is(.er-titres-grands, .er-titres-tres-grands) :is(.er-tete-texte-titre, .er-pt-chapo, .er-pt-intertitre, .er-pt > .er-pt-module-titre, .er-pt-amorce, .er-pt-texte p, .er-pt-colonnes p, .er-pt .wp-element-caption, .er-pt > .er-pt-legende, .er-pt-liens) {
 	font-family: "EB Garamond", Garamond, "Times New Roman", serif !important;
 	-webkit-font-smoothing: auto;
@@ -214,7 +215,7 @@ html:is(.er-titres-grands, .er-titres-tres-grands) .er-tm-corps p + p { margin-t
 
 /* Le menu : les rayons de la librairie (Littérature, Histoire…), les grands mots des panneaux de la maison d'édition et
    du centre (La maison d'édition, Un siècle d'histoire…), et les titres des panneaux, en Garamond, plus grands, dans
-   les deux essais. « Toute la librairie → » et les sous-rayons restent en Montserrat. */
+   les deux essais. « Toute la librairie → » et les sous-rayons restent en Inter. */
 html:is(.er-titres-grands, .er-titres-tres-grands) :is(.er-mn-rayons, .er-em-rayons, .er-em-mots) {
 	font-family: "EB Garamond", Garamond, "Times New Roman", serif;
 	-webkit-font-smoothing: auto;
@@ -260,7 +261,7 @@ html:is(.er-titres-grands, .er-titres-tres-grands) .er-mp-maison { padding-block
 html:is(.er-titres-grands, .er-titres-tres-grands) .er-mp-pages { gap: 8px; font-size: 1.75rem; font-size-adjust: none; line-height: 31px; }
 html:is(.er-titres-grands, .er-titres-tres-grands) .er-em-plan .er-mp-tout { margin-top: 16px; }
 
-/* Les livres : le titre en Garamond italique, l'auteur en capitales Montserrat (planches « Les livres », A, retenue
+/* Les livres : le titre en Garamond italique, l'auteur en Inter, en bas de casse (planches « Les livres », A, retenue
    le 30 nov. 2026). Partout où paraît un livre : la grille et la liste de la librairie, les cases de son fil (le livre
    du moment, Bilingue, YMCA-Press), la recherche, le menu Librairie, les livres des pages types, l'aperçu au survol.
    L'auteur passe sur sa propre ligne, le prix dessous ; le point qui les séparait s'efface (.er-r-vue-point, posé par
@@ -281,11 +282,9 @@ html:is(.er-titres-grands, .er-titres-tres-grands) .er-livres:not(.er-livres--li
 html:is(.er-titres-grands, .er-titres-tres-grands) .er-livres:not(.er-livres--liste) .er-carte__ligne { margin-top: 8px; }
 html:is(.er-titres-grands, .er-titres-tres-grands) .er-livres .er-carte__qui {
 	display: block;
-	font-size: 0.6875rem;
-	font-weight: 600;
+	font-size: 0.8125rem;
+	font-weight: 500;
 	line-height: 1.4;
-	letter-spacing: 0.12em;
-	text-transform: uppercase;
 	color: var(--wp--preset--color--encre-2);
 }
 html:is(.er-titres-grands, .er-titres-tres-grands) .er-livres .er-carte__qui::after { content: none; }
@@ -309,10 +308,8 @@ html:is(.er-titres-grands, .er-titres-tres-grands) :is(.er-r-vue-sous, .er-mn-li
 html:is(.er-titres-grands, .er-titres-tres-grands) .er-r-vue-coupe {
 	max-width: 100%;
 	margin-inline-end: 0;
-	font-size: 0.6875rem;
-	font-weight: 600;
-	letter-spacing: 0.12em;
-	text-transform: uppercase;
+	font-size: 0.8125rem;
+	font-weight: 500;
 	color: var(--wp--preset--color--encre-2);
 }
 html:is(.er-titres-grands, .er-titres-tres-grands) .er-r-vue-point { display: none; }
@@ -320,7 +317,7 @@ html:is(.er-titres-grands, .er-titres-tres-grands) .er-r-vue-coupe + .er-r-vue-p
 
 /* Le journal qui défile, sur l'accueil : les titres des articles en Garamond (André, 1er déc. 2026), grossis comme
    les autres titres (font-size-adjust : 0,56) pour garder la taille de la planche (38 px à 1 440) ; l'interligne
-   desserré d'autant. La date, le genre et la signature restent en Montserrat. */
+   desserré d'autant. La date, le genre et la signature restent en Inter. */
 html:is(.er-titres-garamond, .er-titres-grands, .er-titres-tres-grands) .er-jd-titre {
 	-moz-osx-font-smoothing: auto;
 }

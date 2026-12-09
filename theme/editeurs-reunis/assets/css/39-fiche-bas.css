@@ -4,22 +4,20 @@
    « Du même auteur » sans boîte, sous un filet : le nom en Garamond, « Sa page », ses livres comme dans la grille.
    « Pour aller plus loin » : le grand titre centré en Garamond, sans la phrase d'ouverture ; chaque module sur le
    triptyque, entre des filets, sans surtitre ni ligne sous le titre (les modules du centre prennent « Au centre
-   culturel » pour titre, continuer.php) ; les livres comme dans la grille (le cadre beige, la mention en capitales, le titre en Garamond
-   italique, l'auteur en capitales, le prix, la phrase) ; la vedette en grand, le bouton noir sous le prix ; les cartes
+   culturel » pour titre, continuer.php) ; les livres comme dans la grille (le cadre beige, la mention en bas de casse, le titre en Garamond
+   italique, l'auteur en bas de casse, le prix, la phrase) ; la vedette en grand, le bouton noir sous le prix ; les cartes
    du centre en lignes entre des filets. « Feuilleter » en B : un lien, le nombre de pages dessous.
    -------------------------------------------------------------------------- */
 
-/* Les livres, partout dans le bas de la page : la mention en capitales, sans pastille. */
+/* Les livres, partout dans le bas de la page : la mention en bas de casse, sans pastille. */
 .er-fiche-c :is(.er-plus-loin, .er-reco-auteur-bloc) .er-reco-mention {
 	position: static;
 	padding: 0;
 	border-radius: 0;
 	background: none;
-	font-size: 0.6875rem;
-	font-weight: 600;
+	font-size: 0.8125rem;
+	font-weight: 500;
 	line-height: 1.4;
-	letter-spacing: 0.16em;
-	text-transform: uppercase;
 	color: var(--wp--preset--color--discret);
 }
 .er-fiche-c :is(.er-plus-loin, .er-reco-auteur-bloc) .er-reco-mention--nouveaute { color: var(--wp--preset--color--accent-texte); }
@@ -29,11 +27,11 @@
 .er-fiche-c .er-reco-initiale { display: none; }
 .er-fiche-c .er-reco-auteur-tete { flex-wrap: wrap; align-items: baseline; gap: 12px 16px; }
 .er-fiche-c .er-reco-auteur-tete > div { flex: 1 1 auto; min-width: 0; }
-.er-fiche-c .er-reco-auteur-tete .er-petit-titre { font-size: 0.6875rem; letter-spacing: 0.18em; color: var(--wp--preset--color--discret); }
+.er-fiche-c .er-reco-auteur-tete .er-petit-titre { font-size: 0.8125rem; color: var(--wp--preset--color--discret); }
 .er-fiche-c .er-reco-auteur-nom { margin: 12px 0 0; font-family: "EB Garamond", Garamond, "Times New Roman", serif; -webkit-font-smoothing: auto; -moz-osx-font-smoothing: auto; font-size: 2.25rem; font-weight: 400; line-height: 1; letter-spacing: -0.01em; }
 /* Le nom dans l'autre alphabet en gris pâle, comme tous les textes en deux couleurs du site (André, 1er déc. 2026). */
 .er-fiche-c .er-reco-auteur-nom > span:not(.er-reco-dates) { font-weight: 400; color: #8C8C87; }
-.er-fiche-c .er-reco-dates { margin-top: 8px; font-family: Montserrat, system-ui, sans-serif; font-size: 0.8125rem; letter-spacing: 0; color: var(--wp--preset--color--discret); }
+.er-fiche-c .er-reco-dates { margin-top: 8px; font-family: Inter, system-ui, sans-serif; font-size: 0.8125rem; letter-spacing: 0; color: var(--wp--preset--color--discret); }
 .er-fiche-c .er-reco-auteur-tete .er-lien-fleche { margin: 0 0 0 auto; align-self: flex-end; font-size: 0.8125rem; font-weight: 600; }
 .er-fiche-c .er-reco-courts { margin-top: 28px; gap: 32px 12px; }
 .er-fiche-c .er-reco-court a { display: block; }
@@ -46,7 +44,6 @@
 /* « Pour aller plus loin » : l'ouverture --------------------------------------------------------------------- */
 .er-fiche-c .er-plus-loin { margin-top: 64px !important; }
 .er-fiche-c .er-plus-loin__ouverture { padding: 96px var(--wp--style--root--padding-right) 56px var(--wp--style--root--padding-left); max-width: none; border-top: 1px solid var(--wp--preset--color--filet); text-align: center; }
-.er-fiche-c .er-plus-loin__sur { letter-spacing: 0.18em; }
 .er-fiche-c .er-plus-loin__titre { margin: 16px 0 0; -moz-osx-font-smoothing: auto; font-size: clamp(2.75rem, 5vw, 4.5rem); font-size-adjust: none !important; line-height: 1 !important; }
 .er-fiche-c .er-plus-loin__resume { display: none; }
 
@@ -98,11 +95,9 @@
 .er-fiche-c :is(.er-pl-vignette__auteur, .er-pl-ligne__auteur, .er-pl-vedette__auteur) {
 	order: 3;
 	margin-top: 8px;
-	font-size: 0.6875rem;
-	font-weight: 600;
+	font-size: 0.8125rem;
+	font-weight: 500;
 	line-height: 1.4;
-	letter-spacing: 0.12em;
-	text-transform: uppercase;
 	color: var(--wp--preset--color--encre-2);
 }
 .er-fiche-c :is(.er-pl-vignette__achat, .er-pl-ligne__achat) { order: 4; margin-top: 2px; }
@@ -129,9 +124,9 @@
 .er-fiche-c .er-pl-ligne__case .er-couverture-typo { width: 62px; }
 .er-fiche-c .er-pl-ligne__texte { gap: 0; }
 
-/* Les deux langues : « En français », « По-русски » en petites capitales. */
+/* Les deux langues : « En français », « По-русски » en bas de casse. */
 .er-fiche-c .er-pl-langues { column-gap: 12px; }
-.er-fiche-c .er-pl-langues__titre { margin-bottom: 16px; font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--wp--preset--color--discret); }
+.er-fiche-c .er-pl-langues__titre { margin-bottom: 16px; font-size: 0.8125rem; font-weight: 500; color: var(--wp--preset--color--discret); }
 
 /* Les cartes du centre : des lignes entre des filets ; le genre, le titre en Garamond, la date et le lien à droite. */
 .er-fiche-c .er-pl-cartes { display: block; border-top: 1px solid var(--wp--preset--color--filet); }
@@ -150,7 +145,7 @@
 	color: var(--wp--preset--color--contrast);
 	border-bottom: 1px solid var(--wp--preset--color--filet);
 }
-.er-fiche-c .er-pl-carte__genre { grid-area: genre; letter-spacing: 0.16em; color: var(--wp--preset--color--discret); }
+.er-fiche-c .er-pl-carte__genre { grid-area: genre; color: var(--wp--preset--color--discret); }
 .er-fiche-c .er-pl-carte .er-reco-point,
 .er-fiche-c .er-pl-carte__lettre { display: none; }
 .er-fiche-c .er-pl-carte__titre { grid-area: titre; font-family: "EB Garamond", Garamond, "Times New Roman", serif; -webkit-font-smoothing: auto; -moz-osx-font-smoothing: auto; font-size: 1.875rem; font-weight: 400; line-height: 1.08; }

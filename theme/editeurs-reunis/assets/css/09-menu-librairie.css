@@ -75,10 +75,8 @@
 .er-tiroir-groupes { display: grid; grid-template-columns: repeat(var(--er-groupes, 1), minmax(0, 1fr)); gap: 1.5rem; }
 .er-tiroir-groupe-titre {
 	margin: 0 0 0.5rem;
-	font-size: 0.6875rem;
-	font-weight: 600;
-	letter-spacing: 0.22em;
-	text-transform: uppercase;
+	font-size: 0.8125rem;
+	font-weight: 500;
 	color: var(--wp--preset--color--discret);
 }
 .er-tiroir-liens { list-style: none; margin: 0; padding: 0; }
@@ -127,7 +125,7 @@
 	background: #1E1C1A;
 }
 .er-tuile p { margin: 0; }
-.er-tuile-sur { position: relative; font-size: clamp(1rem, 1.25vw, 1.15rem); font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; line-height: 1; margin-bottom: 0.45rem !important; }
+.er-tuile-sur { position: relative; font-size: clamp(1rem, 1.25vw, 1.15rem); font-weight: 500; line-height: 1; margin-bottom: 0.45rem !important; }
 .er-tuile-nom { position: relative; font-size: clamp(1.85rem, 2.6vw, 2.35rem); font-weight: 600; line-height: 1.02; letter-spacing: -0.02em; max-width: 9.5em; }
 .er-tuile-bouton { position: relative; margin-top: auto !important; }
 .er-tuile-bouton a {

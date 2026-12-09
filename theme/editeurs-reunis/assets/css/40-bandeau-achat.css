@@ -38,7 +38,7 @@
 	white-space: nowrap;
 	text-overflow: ellipsis;
 }
-.er-fiche-bandeau__auteur { overflow: hidden; font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; white-space: nowrap; text-overflow: ellipsis; color: var(--wp--preset--color--encre-2); }
+.er-fiche-bandeau__auteur { overflow: hidden; font-size: 0.8125rem; font-weight: 500; white-space: nowrap; text-overflow: ellipsis; color: var(--wp--preset--color--encre-2); }
 .er-fiche-bandeau__achat { flex: none; display: flex; align-items: center; gap: 18px; }
 .er-fiche-bandeau__achat .er-reco-prix { font-size: 1.25rem; font-weight: 500; }
 .er-fiche-bandeau__achat .er-carte__ajouter {

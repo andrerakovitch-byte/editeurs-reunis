@@ -489,7 +489,7 @@
 		c.height = H;
 		var ctx = c.getContext( '2d' );
 		var creme = '#FEFCF8';
-		var polices = [ '400 100px "EB Garamond"', 'italic 400 100px "EB Garamond"', '400 36px Montserrat' ];
+		var polices = [ '400 100px "EB Garamond"', 'italic 400 100px "EB Garamond"', '500 42px Inter' ];
 		var charge = document.fonts && document.fonts.load ? Promise.all( polices.map( function ( p ) {
 			return document.fonts.load( p );
 		} ) ).catch( function () {} ) : Promise.resolve();
@@ -539,12 +539,10 @@
 			} );
 			var serie = scene.getAttribute( 'data-serie' );
 			if ( serie ) {
-				ctx.font = '400 36px Montserrat, "Helvetica Neue", Arial, sans-serif';
+				ctx.font = '500 42px Inter, "Helvetica Neue", Arial, sans-serif';
 				ctx.fillStyle = 'rgba(254, 252, 248, 0.72)';
-				if ( 'letterSpacing' in ctx ) {
-					ctx.letterSpacing = '2px';
-				}
-				ctx.fillText( serie.toLocaleUpperCase( document.documentElement.lang || 'fr' ), gauche, bas - t.lignes.length * interligne - 32 - 10 );
+				// En bas de casse, comme les surtitres du site (l'Inter, 9 déc. 2026).
+				ctx.fillText( serie, gauche, bas - t.lignes.length * interligne - 32 - 10 );
 			}
 			return new Promise( function ( ok, ko ) {
 				c.toBlob( function ( b ) {

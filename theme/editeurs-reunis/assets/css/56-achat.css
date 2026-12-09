@@ -1,6 +1,6 @@
 /* Le parcours d'achat, après le volet (4 déc. 2026 ; inc/achat.php) : la page du panier (PA2), la caisse (PA3), la
    commande reçue (PA4). Les blocs de WooCommerce, à la DA des pages types : le grand titre en Garamond, les livres en A
-   (le titre en Garamond italique, l'auteur en capitales), des filets, le récapitulatif sur le fond doux, les boutons
+   (le titre en Garamond italique, l'auteur en bas de casse), des filets, le récapitulatif sur le fond doux, les boutons
    d'action noirs et carrés ; pas de bulles. */
 
 .er-achat { padding-bottom: var(--wp--preset--spacing--60); }
@@ -40,7 +40,7 @@
 .er-achat :is(.wc-block-cart__submit-button, .wc-block-components-checkout-place-order-button):hover { background: var(--wp--preset--color--encre-2) !important; }
 .er-achat .wc-block-components-checkout-place-order-button { width: 100%; min-height: 60px; font-size: 1rem; }
 
-/* Les livres en A, partout (le panier, le récapitulatif de la caisse) : le titre en italique, l'auteur en capitales,
+/* Les livres en A, partout (le panier, le récapitulatif de la caisse) : le titre en italique, l'auteur en bas de casse,
    sans son libellé ; ni la description du livre ni le prix à l'unité en double. */
 .er-achat .wc-block-components-product-name {
 	font-family: "EB Garamond", Garamond, "Times New Roman", serif;
@@ -57,11 +57,9 @@
 .er-achat .wc-block-components-product-details { margin: 8px 0 0; padding: 0; list-style: none; }
 .er-achat .wc-block-components-product-details__auteur .wc-block-components-product-details__name { display: none; }
 .er-achat .wc-block-components-product-details__auteur {
-	font-size: 0.6875rem;
+	font-size: 0.8125rem;
 	font-weight: 500;
 	line-height: 1.4;
-	letter-spacing: 0.12em;
-	text-transform: uppercase;
 	color: var(--wp--preset--color--encre-2);
 }
 
@@ -226,7 +224,7 @@
 .er-recue-ligne { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
 .er-recue-nom { font-family: "EB Garamond", Garamond, "Times New Roman", serif; font-size: 1.25rem; font-style: italic; line-height: 1.12; }
 .er-recue-prix { flex: none; font-size: 0.875rem; font-weight: 600; font-variant-numeric: tabular-nums; }
-.er-recue-auteur { display: block; margin-top: 7px; font-size: 0.625rem; font-weight: 500; letter-spacing: 0.12em; line-height: 1.4; text-transform: uppercase; color: var(--wp--preset--color--encre-2); }
+.er-recue-auteur { display: block; margin-top: 7px; font-size: 0.75rem; font-weight: 500; line-height: 1.4; color: var(--wp--preset--color--encre-2); }
 .er-recue-q { display: block; margin-top: 6px; font-size: 0.75rem; color: var(--wp--preset--color--discret); }
 .er-recue-totaux { margin: 0; padding-top: 12px; border-top: var(--er-filet); }
 .er-recue-totaux > div { display: flex; justify-content: space-between; gap: 16px; padding-block: 7px; font-size: 0.875rem; }
@@ -236,7 +234,7 @@
 .er-recue-totaux .est-total dt { font-family: "EB Garamond", Garamond, "Times New Roman", serif; font-size: 1.625rem; }
 .er-recue-totaux .est-total dd { font-size: 1.125rem; font-weight: 600; }
 .er-recue-totaux small { display: block; font-size: 0.75rem; font-weight: 400; color: var(--wp--preset--color--discret); }
-.er-recue-sur { margin: 22px 0 0; padding-top: 18px; border-top: var(--er-filet); font-size: 0.625rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--wp--preset--color--discret); }
+.er-recue-sur { margin: 22px 0 0; padding-top: 18px; border-top: var(--er-filet); font-size: 0.75rem; font-weight: 500; color: var(--wp--preset--color--discret); }
 .er-recue-adresse { margin: 8px 0 0; font-size: 0.875rem; line-height: 1.55; }
 
 .er-recue-attente {

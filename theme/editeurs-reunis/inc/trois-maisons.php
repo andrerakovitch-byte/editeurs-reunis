@@ -149,7 +149,7 @@ function er_trois_maisons_html() {
 		),
 	);
 
-	// Les espaces insécables : avant « ; » (une insécable entière : Montserrat n'a pas d'espace fine), entre « prix » et
+	// Les espaces insécables : avant « ; » (une insécable entière : l'Inter, comme la Montserrat avant elle, n'a pas d'espace fine), entre « prix » et
 	// « Nobel ».
 	// Les lignes coupées au sens, à l'ordinateur (planche « Les trois maisons · B », retouches d'André, 30 nov. 2026) :
 	// les sauts ne se montrent qu'au-dessus de 1 000 px, en Garamond (36-titres-garamond.css). Le texte français

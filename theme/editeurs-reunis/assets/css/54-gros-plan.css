@@ -38,7 +38,7 @@
 	overflow: hidden;
 	background: var(--er-gp-noir);
 	color: var(--er-gp-blanc);
-	font-family: Montserrat, system-ui, sans-serif;
+	font-family: Inter, system-ui, sans-serif;
 	-webkit-font-smoothing: antialiased;
 	transition: grid-template-rows 420ms cubic-bezier(0.3, 0.7, 0.2, 1);
 }
@@ -252,7 +252,7 @@ a.er-gp-voisin:last-child:hover { transform: translateY(3px); }
 	gap: 16px;
 	padding: 40px 0 20px;
 }
-.er-gp-texte-nom { font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(254, 252, 248, 0.56); }
+.er-gp-texte-nom { font-size: 0.8125rem; font-weight: 500; color: rgba(254, 252, 248, 0.56); }
 .er-gp-texte-source { font-size: 0.75rem; color: rgba(254, 252, 248, 0.42); }
 .er-gp-texte-defile {
 	flex: 1;

@@ -1,6 +1,6 @@
 /* --------------------------------------------------------------------------
-   Le fil d'Ariane A, le même sur tout le site (retenu le 1er déc. 2026 ; inc/fil.php) : le chemin en petites
-   capitales, comme les surtitres du site, ses étapes séparées par des barres obliques couleur de filet. Toujours à la
+   Le fil d'Ariane A, le même sur tout le site (retenu le 1er déc. 2026 ; inc/fil.php) : le chemin en bas de
+   casse, comme les surtitres du site, ses étapes séparées par des barres obliques couleur de filet. Toujours à la
    même place : en haut à gauche, 32 px sous l'en-tête (20 au téléphone), au bord de la marge. Dans la tête des pages,
    en haut de la page d'un livre, d'un article, d'une rencontre, d'une exposition, d'une vidéo et d'une page de texte.
    -------------------------------------------------------------------------- */
@@ -8,11 +8,9 @@
 .er-fil {
 	display: block;
 	margin: 0;
-	font-size: 0.6875rem;
-	font-weight: 600;
-	letter-spacing: 0.16em;
+	font-size: 0.8125rem;
+	font-weight: 500;
 	line-height: 1.7;
-	text-transform: uppercase;
 	color: var(--wp--preset--color--discret);
 }
 .er-fil a { color: inherit; text-decoration: none; transition: color 160ms ease; }

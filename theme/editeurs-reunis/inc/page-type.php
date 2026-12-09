@@ -471,7 +471,7 @@ function er_pt_essai( $cle, $libelle, $dessins ) {
 			s.setAttribute('role', 'group');
 			s.setAttribute('data-er-essai', P);
 			s.setAttribute('aria-label', <?php echo wp_json_encode( $libelle ); ?>);
-			s.style.cssText = 'position:fixed;left:16px;bottom:16px;z-index:99999;display:flex;align-items:center;gap:2px;padding:6px;border-radius:999px;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.08),0 6px 18px rgba(0,0,0,.14);font:500 12px/1 Montserrat,system-ui,sans-serif;color:#1C1C1C';
+			s.style.cssText = 'position:fixed;left:16px;bottom:16px;z-index:99999;display:flex;align-items:center;gap:2px;padding:6px;border-radius:999px;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.08),0 6px 18px rgba(0,0,0,.14);font:500 12px/1 Inter,system-ui,sans-serif;color:#1C1C1C';
 			Object.keys(D).forEach(function (k) {
 				h += '<button type="button" data-dessin="' + k + '" style="height:30px;padding:0 12px;border:0;border-radius:999px;background:transparent;font:inherit;color:inherit;cursor:pointer">' + k.toUpperCase() + ' · ' + D[k] + '</button>';
 			});

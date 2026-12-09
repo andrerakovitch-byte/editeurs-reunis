@@ -14,9 +14,9 @@
 
 /* L'en-tête du journal : le bandeau sur l'aplat du centre, sous son menu ; « Журнал » en décor ; les genres en
    onglets ; puis les sujets sur le blanc */
-.er-j-faits { grid-column: 1 / -1; margin: 0; display: flex; align-items: center; gap: 8px; font-size: 0.6875rem; line-height: 1.4; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(255, 255, 255, 0.64); }
+.er-j-faits { grid-column: 1 / -1; margin: 0; display: flex; align-items: center; gap: 8px; font-size: 0.8125rem; line-height: 1.4; font-weight: 500; color: rgba(255, 255, 255, 0.64); }
 .er-j-point { flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--wp--preset--color--point-centre); }
-.er-j-sujets-titre, .er-j-sur { font-size: 0.6875rem; line-height: 1.4; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--wp--preset--color--discret); }
+.er-j-sujets-titre, .er-j-sur { font-size: 0.8125rem; line-height: 1.4; font-weight: 500; color: var(--wp--preset--color--discret); }
 /* La ligne de repères, sous le bandeau : ce qui dépend de l'onglet, sur une seule ligne (le reste défile de côté) */
 .er-j-contexte { grid-column: 1 / -1; display: flex; flex-wrap: nowrap; align-items: baseline; gap: 24px; padding-block: 14px; border-bottom: 1px solid var(--wp--preset--color--filet); overflow-x: auto; scrollbar-width: none; }
 .er-j-contexte::-webkit-scrollbar { display: none; }
@@ -24,7 +24,7 @@
 .er-j-contexte a, .er-j-contexte > span:not(.er-j-contexte-titre):not(.er-j-sep) { font-size: 0.875rem; font-weight: 600; }
 .er-j-contexte a:hover { text-decoration: underline; text-underline-offset: 0.3em; text-decoration-thickness: 1px; }
 .er-j-contexte a.est-actif { text-decoration: underline; text-underline-offset: 0.3em; text-decoration-thickness: 1px; }
-.er-j-contexte-titre { font-size: 0.6875rem; line-height: 1.4; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--wp--preset--color--discret); }
+.er-j-contexte-titre { font-size: 0.8125rem; line-height: 1.4; font-weight: 500; color: var(--wp--preset--color--discret); }
 .er-j-contexte .er-j-n { margin-left: 6px; font-weight: 400; color: var(--wp--preset--color--discret); }
 .er-j-contexte .er-j-oeuvre { font-style: italic; }
 .er-j-contexte .er-j-souligne { text-decoration: underline; text-underline-offset: 0.3em; text-decoration-thickness: 1px; }

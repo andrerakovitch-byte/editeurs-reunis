@@ -1,7 +1,7 @@
 /* --------------------------------------------------------------------------
    L'aperçu d'un livre au survol de son lien dans un texte (inc/apercu-livre.php, assets/js/apercu-livre.js ; retenu
    le 28 nov. 2026, redessiné le 30 nov. : C3). Le cadre beige fait toute la carte, sans bord blanc, avec de l'air :
-   300 px, la couverture au large, le titre en Garamond italique et l'auteur en capitales, centrés dessous. Sans prix,
+   300 px, la couverture au large, le titre en Garamond italique et l'auteur en bas de casse, centrés dessous. Sans prix,
    au-dessus du lien. Avec une souris seulement. Les sélecteurs passent par .er-r-vue pour l'emporter sur
    le dessin des livres (36-titres-garamond.css), aligné à gauche.
    -------------------------------------------------------------------------- */
@@ -39,8 +39,8 @@
 	letter-spacing: -0.005em;
 	text-wrap: balance;
 }
-.er-apercu .er-r-vue .er-r-vue-sous { align-items: center; justify-content: center; max-width: 100%; margin-top: 8px; font-size: 0.75rem; font-weight: 600; line-height: 1.4; letter-spacing: 0.12em; text-transform: uppercase; color: var(--wp--preset--color--encre-2); }
-.er-apercu .er-r-vue .er-r-vue-coupe { margin-inline-end: 0; font-size: 0.75rem; }
+.er-apercu .er-r-vue .er-r-vue-sous { align-items: center; justify-content: center; max-width: 100%; margin-top: 8px; font-size: 0.875rem; font-weight: 500; line-height: 1.4; color: var(--wp--preset--color--encre-2); }
+.er-apercu .er-r-vue .er-r-vue-coupe { margin-inline-end: 0; font-size: 0.875rem; }
 @media (prefers-reduced-motion: reduce) {
 	.er-apercu, .er-apercu.est-dessous { transition: opacity 120ms ease; transform: none; }
 }

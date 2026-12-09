@@ -108,9 +108,7 @@
 	header.er-haut.est-compacte .er-barre .er-logo span { display: inline; }
 }
 .er-mn-droite { display: flex; align-items: center; gap: 30px; }
-/* Les quatre noms en capitales espacées, comme le nom du centre (Z3, 27 nov., à l'essai) : 12 px, demi-gras,
-   0,18 em entre les lettres, 36 px entre les noms. L'espace après la dernière lettre est repris, pour que le dernier
-   nom tombe juste avant le filet des outils. */
+/* Les quatre noms (Z3, 27 nov.) : 12 px, en bas de casse, 36 px entre les noms. */
 .er-mn { font-size: 0.75rem; }
 .er-mn .er-em-bouton {
 	padding: 10px 0;
@@ -134,7 +132,7 @@ html.er-em-ouvert .er-mn .er-em-bouton[aria-expanded]:focus-visible { color: var
 .er-mn .er-em-bouton:focus-visible::after { opacity: 1; }
 /* Au survol d'un nom, comme partout : il reste à l'encre, les autres passent en gris, en fondu (André, 26 nov.) ;
    celui dont le menu est ouvert reste à l'encre. Un gris bien plus pâle que celui des noms, presque celui des filets,
-   pour que le nom survolé ressorte seul en capitales (Z3a, 27 nov.) ; de même quand un menu est ouvert. */
+   pour que le nom survolé ressorte seul (Z3a, 27 nov.) ; de même quand un menu est ouvert. */
 html.er-em-ouvert .er-mn .er-em-bouton[aria-expanded="false"] { color: #C6C6C1; }
 /* Seulement avec une souris : au doigt, le survol reste collé après avoir refermé un menu, et les autres noms
    restaient gris (iPad à l'horizontale ; audit du 27 nov. 2026). */

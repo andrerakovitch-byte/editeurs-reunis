@@ -99,10 +99,8 @@
 	display: flex;
 	align-items: center;
 	gap: 0.5rem;
-	font-size: 0.6875rem;
-	font-weight: 600;
-	letter-spacing: 0.2em;
-	text-transform: uppercase;
+	font-size: 0.8125rem;
+	font-weight: 500;
 	color: var(--er-une-pale);
 }
 .er-une [class*="er-points-"]::before { content: ""; flex: none; width: 8px; height: 8px; border-radius: 50%; }
@@ -176,7 +174,7 @@
 .er-une-outils-petits .wp-block-button__link { padding: 0.5em 0.95em !important; font-size: 0.8125rem !important; }
 
 .er-une-plus-loin { gap: 0 !important; padding-top: 1.6rem; }
-.er-une-plus-titre { margin-bottom: 0.4rem !important; font-size: 0.78rem; font-weight: 600; letter-spacing: 0.07em; text-transform: uppercase; color: var(--er-une-pale); }
+.er-une-plus-titre { margin-bottom: 0.4rem !important; font-size: 0.875rem; font-weight: 500; color: var(--er-une-pale); }
 .er-une-plus { padding-block: 0.75rem; border-top: 1px solid var(--er-une-filet); }
 .er-une-plus:last-child { border-bottom: 1px solid var(--er-une-filet); }
 .er-une-plus-quoi { font-size: 0.97rem; line-height: 1.4; }

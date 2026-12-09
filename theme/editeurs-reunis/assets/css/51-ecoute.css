@@ -23,7 +23,7 @@
 	padding: 0 var(--wp--style--root--padding-right, 24px) 0 calc(var(--wp--style--root--padding-left, 24px) + 136px);
 	background: var(--er-ec-noir);
 	color: var(--er-ec-blanc);
-	font-family: Montserrat, system-ui, sans-serif;
+	font-family: Inter, system-ui, sans-serif;
 	-webkit-font-smoothing: antialiased;
 }
 .er-ec[hidden] { display: none; }

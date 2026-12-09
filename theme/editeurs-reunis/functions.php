@@ -2,7 +2,7 @@
 /**
  * Les Éditeurs réunis — thème.
  *
- * La direction artistique est provisoire (celle de la maquette Wix, en Montserrat) : toutes ses valeurs sont dans
+ * La direction artistique est provisoire (celle de la maquette Wix ; le texte en Inter, les titres en EB Garamond) : toutes ses valeurs sont dans
  * theme.json (couleurs, police, tailles, espacements) et dans style.css (le reste). La changer, c'est changer ces deux
  * fichiers ; les gabarits et les compositions n'ont aucune couleur ni taille écrite en dur.
  *
@@ -49,7 +49,6 @@ require get_template_directory() . '/inc/mises-en-avant.php';
 require get_template_directory() . '/inc/apercu-livre.php';
 require get_template_directory() . '/inc/logo.php';
 require get_template_directory() . '/inc/titres-oeuvres.php';
-require get_template_directory() . '/inc/essai-police.php';
 
 /**
  * La typographie française de nos textes, en un seul endroit : une espace insécable avant « ; : ! ? » et dans les

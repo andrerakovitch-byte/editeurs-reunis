@@ -21,10 +21,8 @@
 .er-pied-copyright { margin-block-start: 2.5rem !important; }
 .er-pied-discret { color: #BDBDB8; }
 .er-pied-titre {
-	font-size: var(--wp--preset--font-size--x-small) !important;
-	font-weight: 600;
-	letter-spacing: 0.22em;
-	text-transform: uppercase;
+	font-size: 0.8125rem !important;
+	font-weight: 500;
 	color: #9C9C96 !important;
 	margin-block: 0 1rem;
 }

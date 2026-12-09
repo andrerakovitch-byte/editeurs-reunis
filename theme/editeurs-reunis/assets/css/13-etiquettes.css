@@ -6,7 +6,7 @@
 
 .er-etiquettes { display: grid; gap: 0.75rem; margin-block: 3rem 0; padding-top: 1.25rem; border-top: var(--er-filet); }
 .er-etiquettes-ligne { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1rem; }
-.er-etiquettes-libelle { min-width: 5.5rem; font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--wp--preset--color--discret); }
+.er-etiquettes-libelle { min-width: 5.5rem; font-size: 0.8125rem; font-weight: 500; color: var(--wp--preset--color--discret); }
 .er-etiquettes .er-pilules li a:hover { border-color: var(--wp--preset--color--contrast); }
 
 /* Les cartes : un article, une rencontre, une vidéo, un podcast, côte à côte. */

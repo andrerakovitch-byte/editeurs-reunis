@@ -258,6 +258,16 @@ function er_pc_titre_coupe( $p ) {
 }
 
 /**
+ * La première lettre en capitale : « Décembre 2026 » (les libellés ne sont plus en capitales depuis le passage à
+ * l'Inter, 9 déc. 2026).
+ *
+ * @param string $t Le texte.
+ */
+function er_pc_majuscule( $t ) {
+	return mb_strtoupper( mb_substr( $t, 0, 1 ) ) . mb_substr( $t, 1 );
+}
+
+/**
  * Le numéro d'un épisode (0 sans numéro).
  *
  * @param WP_Post $p L'épisode.
@@ -494,7 +504,7 @@ function er_pc_volet_conferences( $rencontres, $ancre ) {
 		if ( $debut ) {
 			$fuseau = function_exists( 'er_evt_fuseau' ) ? er_evt_fuseau() : null;
 			$date   = '<span class="er-pc-date"><span class="er-pc-jour">' . esc_html( wp_date( 'j', $debut->getTimestamp(), $fuseau ) ) . '</span>'
-				. '<span class="er-pc-mois">' . esc_html( wp_date( 'F Y', $debut->getTimestamp(), $fuseau ) ) . '</span></span>';
+				. '<span class="er-pc-mois">' . esc_html( er_pc_majuscule( wp_date( 'F Y', $debut->getTimestamp(), $fuseau ) ) ) . '</span></span>';
 		}
 		$lignes .= '<li class="er-pc-ligne er-pc-ligne-conf' . ( $i >= ER_PC_D_ABORD ? ' est-en-reserve' : '' ) . '">'
 			. ( '' !== $date ? $date : '<span class="er-pc-date"></span>' )

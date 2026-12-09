@@ -19,11 +19,9 @@
 .er-rcn-haut.est-passee { margin-top: clamp(1.5rem, 4.4vw, 4rem); }
 .er-rcn-sur {
 	margin: 0 0 1.75rem;
-	font-size: 0.6875rem;
-	font-weight: 600;
+	font-size: 0.8125rem;
+	font-weight: 500;
 	line-height: 1.4;
-	letter-spacing: 0.16em;
-	text-transform: uppercase;
 	color: var(--wp--preset--color--discret);
 }
 .er-rcn-sur a { color: inherit; text-decoration: none; }
@@ -230,7 +228,7 @@
 .er-rcn-colonne .er-etiquettes { display: block; margin: 3rem 0 0; padding: 0; border: 0; }
 .er-rcn-colonne .er-etiquettes-ligne { display: block; }
 .er-rcn-colonne .er-etiquettes-ligne + .er-etiquettes-ligne { margin-top: 1.25rem; }
-.er-rcn-colonne .er-etiquettes-libelle { display: block; min-width: 0; margin-bottom: 0.625rem; font-size: 0.6875rem; letter-spacing: 0.16em; }
+.er-rcn-colonne .er-etiquettes-libelle { display: block; min-width: 0; margin-bottom: 0.625rem; font-size: 0.8125rem; }
 .er-rcn-colonne .er-pilules { display: block; }
 .er-rcn-colonne .er-pilules li { display: inline; font-family: var(--er-rcn-gar); font-size: 1.3125rem; line-height: 1.4; color: var(--wp--preset--color--contrast); }
 .er-rcn-colonne .er-pilules li + li::before { content: "\00a0· "; color: #B5B3AE; }
@@ -263,13 +261,13 @@
 	text-transform: none;
 }
 .er-rcn-modules > section > ul { grid-column: 2 / 4; min-width: 0; margin: 0; padding: 0; list-style: none; }
-/* Les livres : des cadres beiges, la couverture au milieu ; le titre en italique, l'auteur en capitales. Sans prix. */
+/* Les livres : des cadres beiges, la couverture au milieu ; le titre en italique, l'auteur en bas de casse. Sans prix. */
 .er-rcn-modules .er-evt-livres ul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px 12px; }
 .er-rcn-modules .er-evt-livre a { display: flex; flex-direction: column; gap: 0; color: inherit; text-decoration: none; }
 .er-rcn-modules .er-evt-livre-couverture { display: flex; align-items: center; justify-content: center; height: clamp(200px, 17vw, 260px); margin: 0; background: #F3F2EE; }
 .er-rcn-modules .er-evt-livre-couverture img { width: auto; max-width: 70%; height: auto; max-height: 74%; }
 .er-rcn-modules .er-evt-livre-titre { order: 1; margin-top: 14px; font-family: var(--er-rcn-gar); font-size: 1.3125rem; font-style: italic; font-weight: 400; line-height: 1.12; text-wrap: balance; }
-.er-rcn-modules .er-evt-livre-auteur { order: 2; margin-top: 8px; font-size: 0.6875rem; font-weight: 600; line-height: 1.4; letter-spacing: 0.12em; text-transform: uppercase; color: var(--wp--preset--color--encre-2); }
+.er-rcn-modules .er-evt-livre-auteur { order: 2; margin-top: 8px; font-size: 0.8125rem; font-weight: 500; line-height: 1.4; color: var(--wp--preset--color--encre-2); }
 .er-rcn-modules .er-evt-livre a:hover .er-evt-livre-titre { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
 /* « À lire, à revoir » : en lignes ; le genre et la date, le titre en Garamond, « Revoir » pour une rencontre filmée. */
 .er-rcn-modules .er-proches .er-cartes { display: block; border-bottom: var(--er-filet); }
@@ -304,7 +302,7 @@
 .er-rcn-point { color: #B5B3AE; }
 .er-rcn-langues-note { display: block; font-size: 0.75rem; }
 .er-rcn-sommaire { margin-top: 2.25rem; }
-.er-rcn-sommaire-titre { margin: 0 0 0.75rem; font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--wp--preset--color--discret); }
+.er-rcn-sommaire-titre { margin: 0 0 0.75rem; font-size: 0.8125rem; font-weight: 500; color: var(--wp--preset--color--discret); }
 .er-rcn-sommaire ol { margin: 0; padding: 0; list-style: none; border-bottom: var(--er-filet); }
 .er-rcn-sommaire a { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 10px; padding-block: 10px; border-top: var(--er-filet); color: inherit; text-decoration: none; }
 .er-rcn-sommaire a:hover .er-rcn-chapitre { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
@@ -323,7 +321,7 @@
 .er-rcn-passage { display: grid; grid-template-columns: 64px minmax(0, 1fr); column-gap: 16px; padding-block: 14px; scroll-margin-top: 6rem; }
 .er-rcn-passage > .er-rcn-minute { padding-top: 6px; }
 .er-rcn-passage > .er-rcn-minute:hover { color: var(--wp--preset--color--contrast); text-decoration: underline; }
-.er-rcn-qui { margin: 0 0 6px; font-size: 0.625rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--wp--preset--color--discret); }
+.er-rcn-qui { margin: 0 0 6px; font-size: 0.75rem; font-weight: 500; color: var(--wp--preset--color--discret); }
 .er-rcn-dit > p:last-child { margin: 0; font-family: var(--er-rcn-gar); font-size: 1.25rem; font-feature-settings: "liga", "onum"; line-height: 1.5; text-wrap: pretty; }
 .er-rcn-passage.est-question .er-rcn-dit > p:last-child { font-style: italic; }
 .er-rcn-passage.est-en-cours { margin-left: -16px; padding-left: 14px; box-shadow: inset 2px 0 0 var(--wp--preset--color--contrast); }
@@ -361,7 +359,7 @@
 
 /* Au téléphone : une colonne ; l'affiche plus petite ; la barre et le formulaire sur toute la largeur. */
 @media (max-width: 781px) {
-	.er-rcn-sur { margin-bottom: 1rem; font-size: 0.625rem; }
+	.er-rcn-sur { margin-bottom: 1rem; font-size: 0.75rem; }
 	.er-rcn-phrase { line-height: 1.12; letter-spacing: -0.01em; }
 	.er-rcn-barre { flex-direction: column; align-items: stretch; gap: 1rem; margin-top: 1.75rem; padding-block: 1.125rem 1.25rem; }
 	.er-rcn-entree { font-size: 0.8125rem; }
