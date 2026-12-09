@@ -229,7 +229,9 @@ function er_rangee( $att = array() ) {
 			array(
 				'status' => 'publish',
 				's'      => $titre,
-				'limit'  => 8,
+				// Assez large pour un titre d'un mot : « Nouvelles » d'Ivan Bounine venait après huit livres qui ont le
+				// mot dans leur titre (9 déc. 2026).
+				'limit'  => 60,
 			)
 		);
 		foreach ( $trouves as $l ) {
