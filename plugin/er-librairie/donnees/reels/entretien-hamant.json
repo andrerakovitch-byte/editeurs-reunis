@@ -1,0 +1,324 @@
+{
+ "ident": "entretien-hamant",
+ "titre": {
+  "en": "Yves Hamant, reading *The Archipelago* in secret",
+  "ru": "Ив Аман: «Архипелаг», прочитанный тайно"
+ },
+ "chapo": {
+  "en": "For the fiftieth anniversary of *The Gulag Archipelago* at YMCA-Press, the Slavist recalls reading the book in secret in 1973, starting to translate it, and Solzhenitsyn’s appeal to live not by lies.",
+  "ru": "К пятидесятилетию выхода «Архипелага ГУЛАГ» в YMCA-Press славист вспоминает, как тайно читал книгу в 1973 году, как начал её переводить, и призыв Солженицына жить не по лжи."
+ },
+ "cues": [
+  {
+   "a": 0.46,
+   "fr": "Bonjour, Yves.",
+   "en": "Hello, Yves.",
+   "ru": "Добрый день, Ив.",
+   "q": true,
+   "b": 1.6
+  },
+  {
+   "a": 1.66,
+   "fr": "Pourriez-vous nous raconter quand vous avez lu *L’Archipel du Goulag*",
+   "en": "Could you tell us when you read *The Gulag Archipelago*",
+   "ru": "Не могли бы вы рассказать, когда вы прочитали «Архипелаг ГУЛАГ»",
+   "q": true,
+   "b": 5.12
+  },
+  {
+   "a": 5.18,
+   "fr": "et quelle impression cette lecture a produite sur vous ?",
+   "en": "and what impression reading it made on you?",
+   "ru": "и какое впечатление на вас произвело это чтение?",
+   "q": true,
+   "b": 7.92
+  },
+  {
+   "a": 7.98,
+   "fr": "Alors, j’ai commencé à lire *L’Archipel du Goulag* en grand secret,",
+   "en": "Well, I started reading *The Gulag Archipelago* in great secrecy,",
+   "ru": "Я начал читать «Архипелаг ГУЛАГ» в строжайшей тайне —",
+   "b": 11.92
+  },
+  {
+   "a": 11.98,
+   "fr": "c’était à partir, je pense, d’avril 1973.",
+   "en": "from April 1973, I think.",
+   "ru": "кажется, с апреля 1973 года.",
+   "b": 16.67
+  },
+  {
+   "a": 16.73,
+   "fr": "C’était évidemment un choc.",
+   "en": "It was a shock, of course.",
+   "ru": "Конечно, это было потрясение.",
+   "b": 19.51
+  },
+  {
+   "a": 19.57,
+   "fr": "D’une certaine manière, j’étais quand même un peu préparé,",
+   "en": "In a way, I was somewhat prepared,",
+   "ru": "В каком-то смысле я всё же был немного подготовлен,",
+   "b": 21.67
+  },
+  {
+   "a": 21.73,
+   "fr": "parce que je connaissais les œuvres antérieures de Soljenitsyne,",
+   "en": "because I knew Solzhenitsyn’s earlier works,",
+   "ru": "потому что знал более ранние произведения Солженицына:",
+   "b": 25.92
+  },
+  {
+   "a": 25.98,
+   "fr": "*Ivan Denissovitch*, *Le Premier Cercle*.",
+   "en": "*Ivan Denisovich*, *The First Circle*.",
+   "ru": "«Ивана Денисовича», «В круге первом».",
+   "b": 28.95
+  },
+  {
+   "a": 29.01,
+   "fr": "Mais là, c’était évidemment d’une force extrême, et très violente.",
+   "en": "But this was, of course, extraordinarily powerful, and very violent.",
+   "ru": "Но здесь, конечно, была огромная сила, очень жестокая.",
+   "b": 34.46
+  },
+  {
+   "a": 35.32,
+   "fr": "En particulier, j’ai en mémoire une scène que je conserve jusqu’à présent :",
+   "en": "In particular, one scene has stayed in my memory to this day:",
+   "ru": "Особенно мне запомнилась одна сцена, я помню её до сих пор:",
+   "b": 39.34
+  },
+  {
+   "a": 39.4,
+   "fr": "c’est une scène de torture, c’est dans le troisième chapitre. C’est épouvantable.",
+   "en": "a torture scene, in the third chapter. It is appalling.",
+   "ru": "сцена пыток, в третьей главе. Это ужасно.",
+   "b": 44.85
+  },
+  {
+   "a": 45.58,
+   "fr": "Et quelle influence ce livre a-t-il eue sur votre vie ?",
+   "en": "And how did the book influence your life?",
+   "ru": "А как книга повлияла на вашу жизнь?",
+   "q": true,
+   "b": 49.15
+  },
+  {
+   "a": 50.19,
+   "fr": "Alors, d’une certaine manière, tout se télescope un petit peu,",
+   "en": "Well, in a way, everything runs together a little,",
+   "ru": "В каком-то смысле всё немного наслаивается одно на другое,",
+   "b": 52.93
+  },
+  {
+   "a": 52.99,
+   "fr": "parce que les choses ont été très vite.",
+   "en": "because things moved very fast.",
+   "ru": "потому что всё произошло очень быстро.",
+   "b": 55.92
+  },
+  {
+   "a": 55.98,
+   "fr": "Donc j’ai commencé à traduire en avril 1973,",
+   "en": "So I started translating in April 1973,",
+   "ru": "Я начал переводить в апреле 1973 года,",
+   "b": 59.97
+  },
+  {
+   "a": 60.03,
+   "fr": "et puis en septembre 1973, Soljenitsyne a donné le signal qu’il fallait maintenant publier,",
+   "en": "and then in September 1973 Solzhenitsyn gave the signal that it was time to publish,",
+   "ru": "а в сентябре 1973 года Солженицын дал знак, что пора печатать,",
+   "b": 66.13
+  },
+  {
+   "a": 66.19,
+   "fr": "donc publier les traductions, etc.",
+   "en": "to publish the translations, and so on.",
+   "ru": "то есть печатать переводы и так далее.",
+   "b": 68.61
+  },
+  {
+   "a": 68.67,
+   "fr": "Puis très vite est survenue l’expulsion.",
+   "en": "Then, very soon, came the expulsion.",
+   "ru": "Потом очень скоро последовала высылка.",
+   "b": 73.41
+  },
+  {
+   "a": 73.47,
+   "fr": "Et au moment de l’expulsion, Soljenitsyne a lancé un peu son testament,",
+   "en": "And at the time of the expulsion, Solzhenitsyn issued something like his testament,",
+   "ru": "И в момент высылки Солженицын обнародовал что-то вроде своего завещания —",
+   "b": 79.57
+  },
+  {
+   "a": 79.63,
+   "fr": "son appel à ne pas vivre selon le mensonge.",
+   "en": "his appeal to live not by lies.",
+   "ru": "свой призыв «Жить не по лжи».",
+   "b": 82.89
+  },
+  {
+   "a": 82.95,
+   "fr": "Et j’ai reçu *L’Archipel* et ce texte en même temps, sous l’angle de la vérité :",
+   "en": "And I took in *The Archipelago* and that text together, in the light of truth:",
+   "ru": "И я воспринял «Архипелаг» и этот текст вместе, через призму правды:",
+   "b": 89.69
+  },
+  {
+   "a": 89.75,
+   "fr": "la vérité, et au moins ne pas vivre selon le mensonge.",
+   "en": "the truth, and at the very least not living by lies.",
+   "ru": "правда — и хотя бы жить не по лжи.",
+   "b": 92.57
+  },
+  {
+   "a": 92.63,
+   "fr": "Et ça, c’est ce qui m’a beaucoup frappé, et qui m’habite jusqu’à présent.",
+   "en": "That is what struck me deeply, and it has stayed with me ever since.",
+   "ru": "Именно это меня глубоко поразило и живёт во мне до сих пор.",
+   "b": 97.29
+  },
+  {
+   "a": 97.35,
+   "fr": "Je ne sais pas si j’ai été fidèle, mais j’ai essayé un petit peu.",
+   "en": "I don’t know whether I have been true to it, but I have tried a little.",
+   "ru": "Не знаю, остался ли я этому верен, но я немного старался.",
+   "b": 101.53
+  },
+  {
+   "a": 102.24,
+   "fr": "Et pour vous, le temps de *L’Archipel* est-il révolu ?",
+   "en": "And for you, is the time of *The Archipelago* over?",
+   "ru": "А для вас время «Архипелага» закончилось?",
+   "q": true,
+   "b": 105.61
+  },
+  {
+   "a": 106.24,
+   "fr": "Malheureusement non, malheureusement non.",
+   "en": "Unfortunately not, unfortunately not.",
+   "ru": "К сожалению, нет, к сожалению, нет.",
+   "b": 108.26
+  },
+  {
+   "a": 108.32,
+   "fr": "Parce qu’on a pu dire que *L’Archipel*, c’était un mémorial des victimes du Goulag.",
+   "en": "Because it has been said that *The Archipelago* was a memorial to the victims of the Gulag.",
+   "ru": "Ведь об «Архипелаге» говорили, что это мемориал жертв ГУЛАГа.",
+   "b": 115.75
+  },
+  {
+   "a": 115.81,
+   "fr": "Et ce mémorial, il a un prolongement dans cette association, Memorial,",
+   "en": "And that memorial lives on in the association Memorial,",
+   "ru": "И у этого мемориала есть продолжение — общество «Мемориал»,",
+   "b": 121.67
+  },
+  {
+   "a": 121.73,
+   "fr": "qui s’est fondée en Russie, un peu avec la même aspiration que Soljenitsyne.",
+   "en": "founded in Russia with something of the same aspiration as Solzhenitsyn.",
+   "ru": "созданное в России отчасти с тем же стремлением, что и у Солженицына.",
+   "b": 128.95
+  },
+  {
+   "a": 129.01,
+   "fr": "Et on sait qu’en ce moment, tout est fait pour fermer cette association, Memorial.",
+   "en": "And we know that right now everything is being done to shut Memorial down.",
+   "ru": "И мы знаем, что сейчас делается всё, чтобы закрыть «Мемориал».",
+   "b": 136.84
+  },
+  {
+   "a": 138.88,
+   "fr": "Donc l’archipel du Goulag continue jusqu’à aujourd’hui.",
+   "en": "So the Gulag archipelago goes on to this day.",
+   "ru": "Так что архипелаг ГУЛАГ существует и сегодня.",
+   "b": 141.51
+  },
+  {
+   "a": 141.57,
+   "fr": "Merci beaucoup, Yves.",
+   "en": "Thank you very much, Yves.",
+   "ru": "Большое спасибо, Ив.",
+   "q": true,
+   "b": 143.99
+  }
+ ],
+ "paragraphes": [
+  0,
+  3,
+  12,
+  13,
+  25,
+  26,
+  32
+ ],
+ "notes": [
+  {
+   "cue": 1,
+   "type": "livre",
+   "titre": {
+    "fr": "L’Archipel du Goulag",
+    "en": "The Gulag Archipelago",
+    "ru": "Архипелаг ГУЛАГ"
+   },
+   "auteur": {
+    "fr": "Alexandre Soljenitsyne",
+    "en": "Aleksandr Solzhenitsyn",
+    "ru": "Александр Солженицын"
+   }
+  },
+  {
+   "cue": 8,
+   "type": "livre",
+   "titre": {
+    "fr": "Une journée d’Ivan Denissovitch",
+    "en": "One Day in the Life of Ivan Denisovich",
+    "ru": "Один день Ивана Денисовича"
+   },
+   "auteur": {
+    "fr": "Alexandre Soljenitsyne",
+    "en": "Aleksandr Solzhenitsyn",
+    "ru": "Александр Солженицын"
+   }
+  },
+  {
+   "cue": 8,
+   "type": "livre",
+   "titre": {
+    "fr": "Le Premier Cercle",
+    "en": "In the First Circle",
+    "ru": "В круге первом"
+   },
+   "auteur": {
+    "fr": "Alexandre Soljenitsyne",
+    "en": "Aleksandr Solzhenitsyn",
+    "ru": "Александр Солженицын"
+   }
+  }
+ ],
+ "chapitres": [
+  {
+   "cue": 0,
+   "fr": "Lu en grand secret",
+   "en": "Read in great secrecy",
+   "ru": "Тайное чтение"
+  },
+  {
+   "cue": 12,
+   "fr": "Ne pas vivre selon le mensonge",
+   "en": "Living not by lies",
+   "ru": "Жить не по лжи"
+  },
+  {
+   "cue": 25,
+   "fr": "Memorial",
+   "en": "Memorial",
+   "ru": "«Мемориал»"
+  }
+ ],
+ "cartons": []
+}

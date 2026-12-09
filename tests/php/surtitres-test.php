@@ -190,4 +190,8 @@ function test_surtitres_les_questions_de_l_entretien() {
 	egal( 'And how did the book influence your life?', $d['questions'][2]['t'] );
 	$html = er_surtitres_texte( $t, 'fr' );
 	vrai( false !== strpos( $html, '<div class="er-st-para" id="er-st-q-2">' ), 'chaque question a son ancre, pour le sommaire' );
+	$h  = json_decode( file_get_contents( dirname( __DIR__, 2 ) . '/plugin/er-librairie/donnees/reels/entretien-hamant.json' ), true );
+	$qh = er_surtitres_questions( $h, 'fr' );
+	egal( array( 0, 12, 25 ), array_column( $qh, 'cue' ), 'trois questions, sans le « Merci beaucoup » de la fin' );
+	egal( 'Pourriez-vous nous raconter quand vous avez lu *L’Archipel du Goulag* et quelle impression cette lecture a produite sur vous ?', $qh[0]['t'] );
 }

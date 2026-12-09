@@ -88,8 +88,8 @@ function er_surtitres_morceau( $texte ) {
 }
 
 /**
- * Les questions de l'entretien : chaque suite de répliques de l'intervieweuse qui ouvre un paragraphe (pas les
- * relances au fil d'une réponse). Pour chacune, sa première réplique, son début, et ce qu'elle demande : ses phrases
+ * Les questions de l'entretien : chaque suite de répliques de l'intervieweuse qui ouvre un paragraphe et à laquelle on
+ * répond (ni les relances au fil d'une réponse, ni le remerciement de la fin). Pour chacune, sa première réplique, son début, et ce qu'elle demande : ses phrases
  * à point d'interrogation, sinon sa dernière phrase (« André, 4 déc. 2026 : le titre, c'est la question en cours »).
  *
  * @param array  $texte  Le texte minuté.
@@ -110,6 +110,9 @@ function er_surtitres_questions( $texte, $langue ) {
 		$bloc = array();
 		for ( $j = $i; isset( $cues[ $j ] ) && ! empty( $cues[ $j ]['q'] ); $j++ ) {
 			$bloc[] = er_reels_en( $cues[ $j ], $langue );
+		}
+		if ( ! isset( $cues[ $j ] ) ) {
+			continue; // le remerciement de la fin : personne n'y répond
 		}
 		$phrases = preg_split( '/(?<=[.?!…])\s+|(?<=[.?!…] »)\s+|(?<=[.?!…]\x{a0}»)\s+/u', trim( implode( ' ', $bloc ) ), -1, PREG_SPLIT_NO_EMPTY );
 		$demande = array_values( array_filter( $phrases, fn( $p ) => (bool) preg_match( '/\?\*?\s*»?\*?$/u', trim( $p ) ) ) );
