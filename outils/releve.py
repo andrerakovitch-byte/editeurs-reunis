@@ -106,6 +106,24 @@ FIGER = r"""(H) => {
     // Les ::before et ::after deviennent des éléments : leurs styles calculés posés sur un <span>.
     const masque = document.createElement('style');
     masque.textContent = '[data-er-av]::before{content:none!important}[data-er-ap]::after{content:none!important}';
+    // Le texte d'un ::before ou d'un ::after : ses chaînes, ses attr(), et ses compteurs, numérotés dans l'ordre de la
+    // page pour chaque nom (le sommaire d'un article, ses parties), en chiffres arabes ou romains.
+    const compteurs = {};
+    const romain = (n) => { let r = ''; for (const [v, l] of [[1000, 'M'], [900, 'CM'], [500, 'D'], [400, 'CD'], [100, 'C'], [90, 'XC'], [50, 'L'], [40, 'XL'], [10, 'X'], [9, 'IX'], [5, 'V'], [4, 'IV'], [1, 'I']]) while (n >= v) { r += l; n -= v; } return r; };
+    const contenu = (c, el) => {
+        let out = '';
+        const re = /"((?:[^"\\]|\\.)*)"|counters?\(\s*([\w-]+)\s*(?:,\s*(?:"[^"]*"\s*,\s*)?([\w-]+))?\s*\)|attr\(\s*([\w-]+)\s*\)/g;
+        let m;
+        while ((m = re.exec(c))) {
+            if (m[1] !== undefined) out += m[1].replace(/\\([0-9a-f]{1,6}) ?/gi, (_, h) => String.fromCodePoint(parseInt(h, 16))).replace(/\\(.)/g, '$1');
+            else if (m[2]) {
+                const n = compteurs[m[2]] = (compteurs[m[2]] || 0) + 1;
+                const st = m[3] || 'decimal';
+                out += st === 'upper-roman' ? romain(n) : st === 'lower-roman' ? romain(n).toLowerCase() : st === 'decimal-leading-zero' ? String(n).padStart(2, '0') : String(n);
+            } else if (m[4]) out += el.getAttribute(m[4]) || '';
+        }
+        return out;
+    };
     const pseudos = [];
     for (const el of document.querySelectorAll('body *')) {
         if (el.closest('svg') || ['SCRIPT', 'STYLE', 'IFRAME', 'SELECT', 'INPUT', 'TEXTAREA', 'IMG', 'BR'].includes(el.tagName)) continue;
@@ -119,8 +137,7 @@ FIGER = r"""(H) => {
             let decl = '';
             for (let i = 0; i < cs.length; i++) { const p = cs[i]; if (p !== 'content') decl += p + ':' + cs.getPropertyValue(p) + ';'; }
             span.style.cssText = decl;
-            const m = c.match(/^"(.*)"$/s);
-            span.textContent = m ? m[1].replace(/\\([0-9a-f]{1,6}) ?/gi, (_, h) => String.fromCodePoint(parseInt(h, 16))).replace(/\\(.)/g, '$1') : '';
+            span.textContent = contenu(c, el);
             pseudos.push([el, qui, span, attr]);
         }
     }
