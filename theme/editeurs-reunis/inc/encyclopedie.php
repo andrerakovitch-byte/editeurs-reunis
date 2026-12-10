@@ -84,7 +84,8 @@ function er_en_notion( $sur, $titre, $russe, $texte ) {
 
 /**
  * Un livre en encadré, au fil du texte : « À la librairie », la couverture, le titre, « Voir le livre ». Sans prix ni
- * auteur (la retouche d'André sur B2). [er_en_livre slug="les-douze"], ou [er_en_livre id="1306"].
+ * auteur (la retouche d'André sur B2). [er_en_livre slug="les-douze"], ou [er_en_livre id="1306"]. Un livre épuisé laisse
+ * la place à une autre édition du même titre, en stock.
  *
  * @param array $att slug : le livre.
  */
@@ -103,6 +104,29 @@ function er_en_livre( $att = array() ) {
 		return '';
 	}
 	$titre = html_entity_decode( $l->get_name(), ENT_QUOTES, 'UTF-8' );
+	// Épuisé, alors qu'une autre édition du même titre est en stock : l'encadré montre celle-ci, comme le lien du titre
+	// dans le texte (liens-livres.php) ; l'Âge d'argent menait à deux fiches des Douze (André, 10 déc. 2026).
+	if ( ! $l->is_in_stock() ) {
+		$autres = get_posts(
+			array(
+				'post_type'      => 'product',
+				'post_status'    => 'publish',
+				'title'          => $l->get_name(),
+				'posts_per_page' => 10,
+				'orderby'        => 'date',
+				'order'          => 'DESC',
+				'fields'         => 'ids',
+				'post__not_in'   => array( $l->get_id() ),
+			)
+		);
+		foreach ( $autres as $autre ) {
+			$edition = wc_get_product( $autre );
+			if ( $edition && $edition->is_in_stock() ) {
+				$l = $edition;
+				break;
+			}
+		}
+	}
 	$lien  = get_permalink( $l->get_id() );
 	$image = $l->get_image_id() ? wp_get_attachment_image_url( $l->get_image_id(), 'medium' ) : '';
 	$lang  = preg_match( '/\p{Cyrillic}/u', $titre ) ? ' lang="ru"' : '';

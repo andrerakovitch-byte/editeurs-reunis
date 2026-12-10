@@ -53,6 +53,7 @@ require __DIR__ . '/inc/sujets.php';
 require __DIR__ . '/inc/auteurs.php';
 require __DIR__ . '/inc/auteurs-essai.php';
 require __DIR__ . '/inc/pages-remplacees.php';
+require __DIR__ . '/inc/corrections.php';
 require __DIR__ . '/inc/journal.php';
 require __DIR__ . '/inc/journal-une.php';
 require __DIR__ . '/inc/lettre.php';
