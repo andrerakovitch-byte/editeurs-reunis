@@ -71,7 +71,7 @@ SQUELETTE = """(hauteur) => {
 # éléments, les images à leur adresse sur la bêta. Coupée à la hauteur relevée.
 FIGER = r"""(H) => {
     const t0 = performance.now();
-    const SAUTER = /^(transition|animation|will-change|cursor|pointer-events|user-select|touch-action|scroll-|overscroll|content-visibility|contain|view-transition|caret-color|outline|resize|speak|math-|ruby-|perspective-origin|transform-origin|inset-|block-size|inline-size|min-block|min-inline|max-block|max-inline|margin-block|margin-inline|padding-block|padding-inline|border-block|border-inline|border-start|border-end|overflow-block|overflow-inline|x$|y$|r$|rx$|ry$|cx$|cy$|d$|fill|stroke|marker|stop-|flood-|lighting-color|color-interpolation|shape-rendering|vector-effect|paint-order|buffered-rendering|dominant-baseline|alignment-baseline|baseline-shift|text-anchor|clip-rule|mask-type|-webkit-(?!line-clamp|box-orient))/;
+    const SAUTER = /^(transition|animation|will-change|cursor|pointer-events|user-select|touch-action|scroll-|overscroll|content-visibility|contain|view-transition|caret-color|outline|resize|speak|math-|ruby-|perspective-origin|transform-origin|inset-|block-size|inline-size|min-block|min-inline|max-block|max-inline|margin-block|margin-inline|padding-block|padding-inline|border-block|border-inline|border-start|border-end|overflow-block|overflow-inline|x$|y$|r$|rx$|ry$|cx$|cy$|d$|fill|stroke|marker|stop-|flood-|lighting-color|color-interpolation|shape-rendering|vector-effect|paint-order|buffered-rendering|dominant-baseline|alignment-baseline|baseline-shift|text-anchor|clip-rule|mask-type|-webkit-(?!line-clamp|box-orient|mask))/;
     const HERITEES = new Set(['color', 'font-family', 'font-size', 'font-style', 'font-weight', 'font-stretch', 'line-height',
         'letter-spacing', 'word-spacing', 'text-align', 'text-transform', 'text-indent', 'white-space', 'white-space-collapse',
         'text-wrap', 'text-wrap-mode', 'text-wrap-style', 'visibility', 'font-feature-settings', 'font-variant',
@@ -194,11 +194,11 @@ FIGER = r"""(H) => {
         }
         const carteCs = carte(cs);
         let attrs = '';
-        for (const a of ['href', 'lang', 'type', 'value', 'placeholder', 'colspan', 'rowspan', 'alt', 'selected', 'checked', 'disabled']) {
+        for (const a of ['href', 'lang', 'type', 'value', 'placeholder', 'colspan', 'rowspan', 'alt', 'selected', 'checked', 'disabled', 'open']) {
             if (el.hasAttribute(a)) attrs += ' ' + a + '="' + escA(a === 'href' ? abs(el.getAttribute(a)) : el.getAttribute(a)) + '"';
         }
         const vide = ['br', 'hr', 'input', 'wbr'].includes(tag);
-        const balise = ['html', 'body', 'main', 'header', 'footer', 'nav', 'section', 'article', 'aside', 'figure', 'picture'].includes(tag) ? 'div' : tag;
+        const balise = ['html', 'body', 'main', 'header', 'footer', 'nav', 'section', 'article', 'aside', 'figure'].includes(tag) ? 'div' : (tag === 'picture' ? 'span' : tag);
         let dedans = '';
         if (!vide) for (const n of el.childNodes) dedans += figer(n, carteCs);
         return '<' + balise + attrs + (st ? ' style="' + escA(st) + '"' : '') + '>' + (vide ? '' : dedans + '</' + balise + '>');
@@ -237,6 +237,11 @@ def main():
                 except Exception:  # une image qui ne vient pas : la page se relève quand même
                     pass
                 page.evaluate('document.fonts.ready.then(() => true)')
+                # Les blocs qui apparaissent au défilement : la page parcourue jusqu'à la hauteur relevée, puis remontée.
+                for y in range(0, args.hauteur, 700):
+                    page.evaluate(f'window.scrollTo(0, {y})')
+                    page.wait_for_timeout(120)
+                page.evaluate('window.scrollTo(0, 0)')
                 page.wait_for_timeout(800)
                 total = page.evaluate('document.documentElement.scrollHeight')
                 hauteur = min(args.hauteur, total)
