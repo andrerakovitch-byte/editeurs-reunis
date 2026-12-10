@@ -369,7 +369,13 @@ function er_tete_personne( $t ) {
 	$dates    = array_filter( array( (string) get_term_meta( $t->term_id, 'er_naissance', true ), (string) get_term_meta( $t->term_id, 'er_deces', true ) ) );
 	$livres   = function_exists( 'er_personne_livres' ) ? er_personne_livres( $t ) : array();
 	$n        = count( array_unique( array_merge( isset( $livres['auteur'] ) ? $livres['auteur'] : array(), isset( $livres['tous'] ) ? $livres['tous'] : array() ) ) );
-	$sous     = array_filter( array( implode( ' · ', array_slice( $graphies, 0, 2 ) ), implode( ' – ', $dates ) ) );
+
+	// Sous le nom, une seule autre écriture (le russe d'un nom latin, le latin d'un nom russe) et les années : les deux
+	// premières graphies redisaient parfois le nom lui-même (« Лев Толстой · Léon Tolstoï », 10 déc. 2026), et la
+	// naissance et la mort entières (« Voronej, 1899 ») allongeaient la ligne.
+	$russe  = function_exists( 'er_nom_russe' ) ? er_nom_russe( $graphies, $t->name, (string) get_term_meta( $t->term_id, 'er_nom_russe', true ) ) : '';
+	$annees = function_exists( 'er_annees_auteur' ) ? er_annees_auteur( $t->term_id ) : implode( ' – ', $dates );
+	$sous   = array_filter( array( $russe, $annees ) );
 	return er_tete_page(
 		array(
 			'maison'     => 'librairie',
