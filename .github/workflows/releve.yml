@@ -1,0 +1,43 @@
+# Relève des pages de la bêta telles qu'elles sont en ligne (outils/releve.py) : une image du haut de chaque page et son
+# squelette (boîtes, typographie, couleurs, textes), pour les redessiner sur le canevas. Le résultat va dans un artefact
+# du workflow, gardé un jour, jamais dans le dépôt : les pages montrent des photos de la médiathèque.
+name: Relever les pages
+
+on:
+  workflow_dispatch:
+    inputs:
+      chemins:
+        description: "Les pages, séparées par des espaces (vide : la liste de outils/releve.py)"
+        default: ""
+      largeur:
+        description: "La largeur d'écran, en pixels"
+        default: "1440"
+      hauteur:
+        description: "La hauteur relevée au plus, en pixels"
+        default: "6000"
+
+permissions:
+  contents: read
+
+jobs:
+  relever:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+      - name: Les outils
+        run: |
+          pip install --quiet playwright==1.49.1 pillow==11.0.0
+          python3 -m playwright install --with-deps chromium
+      - name: Relever
+        env:
+          CHEMINS: ${{ inputs.chemins }}
+          LARGEUR: ${{ inputs.largeur }}
+          HAUTEUR: ${{ inputs.hauteur }}
+        run: |
+          # shellcheck disable=SC2086
+          python3 outils/releve.py --largeur "$LARGEUR" --hauteur "$HAUTEUR" --sortie releve $CHEMINS | tee -a "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: releve
+          path: releve/
+          retention-days: 1
