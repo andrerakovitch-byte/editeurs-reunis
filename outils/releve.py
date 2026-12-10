@@ -154,6 +154,8 @@ FIGER = r"""(H) => {
     const styles = (el, cs, parent, tag) => {
         const d = defaut(tag), dDiv = defaut('div');
         const serre = cs.getPropertyValue('-webkit-line-clamp');
+        const texteDirect = [...el.childNodes].some(n => n.nodeType === 3 && n.textContent.trim());
+        const fluxParent = el.parentElement && /flex|grid/.test(getComputedStyle(el.parentElement).display);
         const remplace = ['IMG', 'VIDEO', 'CANVAS', 'IFRAME', 'INPUT', 'SELECT', 'TEXTAREA', 'BUTTON'].includes(el.tagName);
         const inline = cs.display === 'inline';
         let out = '';
@@ -173,6 +175,9 @@ FIGER = r"""(H) => {
             // Les lignes comptées (« … ») : Chrome calcule display: flow-root, il faut redire -webkit-box.
             if (serre !== 'none' && (p === 'display' || p === '-webkit-line-clamp' || p === '-webkit-box-orient')) continue;
             if (inline && (p === 'width' || p === 'height')) continue;
+            // Un texte dans une rangée flex ou une grille garde sa largeur naturelle : sa largeur relevée, arrondie au
+            // pixel, le faisait passer à la ligne (« Le poète et le / conteur », dans le sommaire).
+            if (p === 'width' && texteDirect && fluxParent && !/absolute|fixed/.test(cs.position)) continue;
             if (p === 'position' && (v === 'fixed')) v = 'absolute';
             if (p === 'height' && !remplace && aDuTexte(el) && !/hidden|clip/.test(cs.overflow)) { out += 'min-height:' + v + ';'; continue; }
             out += p + ':' + v + ';';
