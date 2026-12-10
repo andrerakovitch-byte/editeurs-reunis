@@ -26,6 +26,7 @@
  *     @type string $maison   librairie, ymca, centre ; par défaut la maison de la page (aucune : le fond doux).
  *     @type string $nom      Le nom de la page, qui se glisse à gauche quand la bande est accrochée.
  *     @type bool   $sommaire Des ancres dans la page : le trait suit la lecture.
+ *     @type bool   $centree  Les entrées au centre, sous une tête au centre (la page d'une personne).
  *     @type array  $entrees  Les entrées, dans l'ordre : array( 'texte', 'lien', 'courant', 'avant' ) ; array( 'groupe' )
  *                            pour un titre de groupe ; array( 'separateur' => true ) ; array( 'menu', 'entrees' ) pour un
  *                            groupe replié.
@@ -41,6 +42,7 @@ function er_bande_page( $a ) {
 			'maison'   => function_exists( 'er_maison' ) ? er_maison() : '',
 			'nom'      => '',
 			'sommaire' => false,
+			'centree'  => false,
 			'entrees'  => array(),
 			'action'   => null,
 			'libelle'  => '',
@@ -92,7 +94,7 @@ function er_bande_page( $a ) {
 	$action = ! empty( $a['action']['lien'] ) ? '<a class="er-bande-action" href="' . esc_url( $a['action']['lien'] ) . '">' . esc_html( $a['action']['texte'] ) . '</a>' : '';
 	$libelle = '' !== $a['libelle'] ? $a['libelle'] : ( '' !== $a['nom'] ? $a['nom'] : __( 'Dans cette page', 'editeurs-reunis' ) );
 	return '<div class="er-bande-repere" aria-hidden="true"></div>'
-		. '<nav class="er-bande er-bande-' . $maison . ( $a['sommaire'] ? ' er-bande-sommaire' : '' ) . '" aria-label="' . esc_attr( $libelle ) . '">'
+		. '<nav class="er-bande er-bande-' . $maison . ( $a['sommaire'] ? ' er-bande-sommaire' : '' ) . ( $a['centree'] ? ' er-bande-centree' : '' ) . '" aria-label="' . esc_attr( $libelle ) . '">'
 		. '<div class="er-bande-dedans">' . $nom . '<ul class="er-bande-liste">' . $lis . '</ul>' . $action . '</div>' . $menus . '</nav>';
 }
 

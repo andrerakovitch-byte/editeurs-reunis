@@ -16,6 +16,9 @@ on:
       hauteur:
         description: "La hauteur relevée au plus, en pixels"
         default: "6000"
+      defile:
+        description: "Des hauteurs où défiler, séparées par des virgules : une image de l'écran à chacune"
+        default: ""
 
 permissions:
   contents: read
@@ -59,8 +62,9 @@ jobs:
           CHEMIN: ${{ matrix.chemin }}
           LARGEUR: ${{ inputs.largeur }}
           HAUTEUR: ${{ inputs.hauteur }}
+          DEFILE: ${{ inputs.defile }}
         run: |
-          python3 -u outils/releve.py --largeur "$LARGEUR" --hauteur "$HAUTEUR" --sortie releve "$CHEMIN" | tee -a "$GITHUB_STEP_SUMMARY"
+          python3 -u outils/releve.py --largeur "$LARGEUR" --hauteur "$HAUTEUR" --defile "$DEFILE" --sortie releve "$CHEMIN" | tee -a "$GITHUB_STEP_SUMMARY"
           echo "NOM=$(printf '%s' "$CHEMIN" | tr -c 'a-zA-Z0-9-' '_' | cut -c1-80)" >> "$GITHUB_ENV"
       - uses: actions/upload-artifact@v4
         with:

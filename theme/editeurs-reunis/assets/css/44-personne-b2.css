@@ -20,6 +20,16 @@ html .er-en.er-pb2 .er-en-tete .er-pb2-nom {
 .er-pb2 .er-en-ru { margin-top: 72px !important; }
 .er-pb2 .er-en-chapo { margin-top: 80px !important; }
 
+/* Une personne sans biographie (P3, retenue le 10 déc. 2026) : la même tête, sans chapô ; ses années sous son nom
+   russe, en Inter. Le nom tient sur une ligne s'il le peut. */
+.er-pb2-annees { margin-top: 18px !important; font-size: 0.8125rem; font-weight: 500; line-height: 1.7; color: var(--wp--preset--color--discret); }
+
+/* Sous la tête, la bande de la page (inc/bande.php), au centre : Biographie, Ses livres, Ses contributions, Autour,
+   Dans le journal ; elle s'accroche en haut de l'écran quand on descend. La biographie reprend 72 px plus bas. */
+.er-bande-centree .er-bande-liste > li:first-child { margin-inline-start: auto; }
+.er-bande-centree .er-bande-liste > li:last-child { margin-inline-end: auto; }
+.er-pb2-suite { padding-top: 72px !important; }
+
 /* Les repères : la naissance, la mort, ses livres à la librairie ; deux colonnes sous un filet. */
 .er-pb2-reperes { width: var(--er-en-large); margin: 96px auto 0; text-align: center; }
 .er-pb2-reperes-titre,

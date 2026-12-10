@@ -44,19 +44,7 @@ if ( is_tax( 'auteur' ) && function_exists( 'er_personne_livres' ) ) {
 $er_pb2     = '';
 $er_pb2_fin = '';
 if ( is_tax( 'auteur' ) && function_exists( 'er_pb2_ouverture' ) ) {
-	$er_pb2_livres = $er_ecrivain ? array(
-		array(
-			'texte' => __( 'Ses livres', 'editeurs-reunis' ),
-			'lien'  => '#ses-livres',
-		),
-	) : array();
-	foreach ( array_keys( $er_roles ) as $er_titre ) {
-		$er_pb2_livres[] = array(
-			'texte' => $er_titre,
-			'lien'  => '#' . sanitize_title( remove_accents( $er_titre ) ),
-		);
-	}
-	$er_pb2 = er_pb2_ouverture( get_queried_object(), $er_pb2_livres );
+	$er_pb2 = er_pb2_ouverture( get_queried_object() );
 	if ( $er_pb2 ) {
 		$er_pb2_fin = er_pb2_fin( get_queried_object() );
 	}
@@ -69,24 +57,33 @@ if ( is_tax( 'product_cat' ) && function_exists( 'er_en_rayon_morceaux' ) ) {
 	$er_en_rayon = er_en_rayon_morceaux( get_queried_object() );
 }
 $er_ouverture = $er_pb2 ? $er_pb2 : $er_en_rayon[0];
+$er_article   = '' !== $er_ouverture;
+// Une personne sans biographie : la même tête au centre, sans le chapô (P3, retenue par André le 10 déc. 2026).
+if ( ! $er_article && is_tax( 'auteur' ) && function_exists( 'er_pb2_tete_seule' ) ) {
+	$er_ouverture = er_pb2_tete_seule( get_queried_object() );
+}
 ?>
 <!-- wp:group {"tagName":"main","className":"er-librairie","style":{"spacing":{"padding":{"bottom":"var:preset|spacing|60"}}},"layout":{"type":"constrained"}} -->
-<main class="wp-block-group er-librairie<?php echo $er_ouverture ? ' er-librairie-article' : ''; ?>" style="padding-bottom:var(--wp--preset--spacing--60)">
+<main class="wp-block-group er-librairie<?php echo $er_article ? ' er-librairie-article' : ''; ?>" style="padding-bottom:var(--wp--preset--spacing--60)">
 <?php if ( $er_ouverture ) : ?>
 	<!-- wp:editeurs-reunis/fil /-->
+	<?php if ( ! $er_pb2 ) : // L'ouverture d'une biographie vient plus bas, avec sa bande. ?>
 
 	<!-- wp:html -->
 	<?php echo $er_ouverture; // phpcs:ignore WordPress.Security.EscapeOutput ?>
 	<!-- /wp:html -->
+	<?php endif; ?>
 <?php else : ?>
 	<!-- wp:editeurs-reunis/tete /-->
 <?php endif; ?>
 <?php
 // La bande de page, sous la tête : le sommaire d'une personne (sa biographie, ses livres, ses traductions…, ce qui
-// l'entoure au centre et au journal), les sous-rayons d'un rayon, ou les rayons de la librairie (inc/bande.php).
+// l'entoure au centre et au journal), les sous-rayons d'un rayon, ou les rayons de la librairie (inc/bande.php). Une
+// personne, avec ou sans biographie, a la même, au centre sous sa tête au centre ; elle s'accroche en haut de l'écran
+// quand on descend (André, 10 déc. 2026).
 $er_bande = '';
-if ( $er_ouverture ) {
-	$er_bande = ''; // Le sommaire est dans l'ouverture.
+if ( $er_en_rayon[0] ) {
+	$er_bande = ''; // Le sommaire est dans l'article.
 } elseif ( is_tax( 'auteur' ) && function_exists( 'er_bande_page' ) ) {
 	$er_personne = get_queried_object();
 	$er_entrees  = array();
@@ -119,6 +116,7 @@ if ( $er_ouverture ) {
 			'maison'   => 'librairie',
 			'nom'      => $er_personne->name,
 			'sommaire' => true,
+			'centree'  => true,
 			'entrees'  => $er_entrees,
 		)
 	);
@@ -127,7 +125,14 @@ if ( $er_ouverture ) {
 } elseif ( function_exists( 'is_shop' ) && is_shop() && ! is_search() && function_exists( 'er_bande_librairie' ) ) {
 	$er_bande = er_bande_librairie(); // Toute la librairie, puis ses rayons (S1, 2 déc. 2026).
 }
-if ( $er_bande ) :
+// Chez une personne qui a sa biographie, la bande prend sa place dans l'ouverture, entre la tête et la biographie.
+if ( $er_pb2 ) :
+	?>
+	<!-- wp:html -->
+	<?php echo str_replace( ER_PB2_BANDE, $er_bande, $er_pb2 ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
+	<!-- /wp:html -->
+	<?php
+elseif ( $er_bande ) :
 	?>
 	<!-- wp:html -->
 	<?php echo $er_bande; // phpcs:ignore WordPress.Security.EscapeOutput ?>

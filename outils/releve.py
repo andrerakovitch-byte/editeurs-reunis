@@ -242,6 +242,8 @@ def main():
     ap.add_argument('--largeur', type=int, default=1440)
     ap.add_argument('--hauteur', type=int, default=6000)
     ap.add_argument('--sortie', default='releve')
+    ap.add_argument('--defile', default='', help='des hauteurs, séparées par des virgules : la page défilée jusque-là, '
+                    'en une image de l’écran (ce qui reste accroché en haut)')
     args = ap.parse_args()
     os.makedirs(args.sortie, exist_ok=True)
     chemins = args.chemins or PAGES
@@ -282,6 +284,11 @@ def main():
                     f.write(f'<div style="position:relative;width:{args.largeur}px;height:{hauteur}px;overflow:hidden;'
                             f'background:{fige["fond"]};color:{fige["couleur"]};font-family:{fige["police"].replace(chr(34), chr(39))};'
                             f'font-size:{fige["taille"]};line-height:{fige["interligne"]}">{fige["html"]}</div>\n')
+                for y in [int(v) for v in args.defile.split(',') if v.strip()]:
+                    page.evaluate(f'window.scrollTo(0, {y})')
+                    page.wait_for_timeout(600)
+                    ecran = page.screenshot()
+                    Image.open(io.BytesIO(ecran)).convert('RGB').save(os.path.join(args.sortie, f'{nom}-defile-{y}.jpg'), quality=82)
                 print(f'{chemin} : {total} px de haut, {len(squelette)} éléments, copie figée de {len(fige["html"]) // 1024} Ko, '
                       f'en {time.time() - debut:.0f} s (copie {fige["duree"] / 1000:.0f} s{", coupée" if fige["coupe"] else ""})', flush=True)
             except Exception as erreur:  # une page qui ne répond pas n'arrête pas les autres

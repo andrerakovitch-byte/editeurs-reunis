@@ -17,6 +17,9 @@
 
 defined( 'ABSPATH' ) || exit;
 
+// Où la bande de la page se glisse, dans l'ouverture d'une personne (remplacée par patterns/librairie.php).
+const ER_PB2_BANDE = '<!--er-bande-->';
+
 /**
  * Le nom sur deux lignes, comme sur la planche T1 : le prénom, puis le nom (le dernier mot).
  *
@@ -52,13 +55,12 @@ function er_pb2_parties( $html ) {
 }
 
 /**
- * L'ouverture d'une personne (tête, sommaire, repères, biographie), ou '' si elle n'a pas de biographie.
+ * L'ouverture d'une personne (tête, sommaire, repères, biographie), ou '' si elle n'a pas de biographie. Entre la
+ * tête et le reste, la marque ER_PB2_BANDE, où la page glisse sa bande.
  *
- * @param WP_Term    $t       La personne.
- * @param array|null $livres  Les entrées du sommaire pour ses livres (« Ses livres », « Ses traductions »… : texte,
- *                            lien), telles que la page les montre ; null : « Ses livres » seulement.
+ * @param WP_Term $t La personne.
  */
-function er_pb2_ouverture( $t, $livres = null ) {
+function er_pb2_ouverture( $t ) {
 	if ( ! $t instanceof WP_Term ) {
 		return '';
 	}
@@ -69,25 +71,7 @@ function er_pb2_ouverture( $t, $livres = null ) {
 	}
 	$naissance = $meta( 'er_naissance' );
 	$deces     = $meta( 'er_deces' );
-	$sur       = $meta( 'er_qualite' );
-	$par       = $meta( 'er_biographie_par' );
-	$russe     = function_exists( 'er_nom_russe' ) && function_exists( 'er_autres_graphies' ) ? er_nom_russe( er_autres_graphies( $t->term_id ), $t->name, $meta( 'er_nom_russe' ) ) : '';
-	$presentation = preg_split( '/\R\s*\R/u', trim( (string) $t->description ), 2 );
-	$chapo        = '';
-	if ( '' !== trim( (string) $presentation[0] ) ) {
-		$chapo = '<p class="er-en-chapo">' . wp_kses_post( $presentation[0] )
-			. ( isset( $presentation[1] ) && '' !== trim( $presentation[1] ) ? ' <span class="er-en-chapo-suite">' . wp_kses_post( trim( $presentation[1] ) ) . '</span>' : '' ) . '</p>';
-		// Les titres des livres et les noms des personnes s'y lient d'eux-mêmes, comme dans tous les textes du site.
-		$chapo = apply_filters( 'er_lier_titres', $chapo ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals
-	}
-	$tete = '<header class="er-en-tete er-pb2-tete">'
-		. ( '' !== $sur ? '<p class="er-en-sur">' . esc_html( $sur ) . '</p>' : '' )
-		. '<h1 class="er-en-titre er-pb2-nom">' . er_pb2_nom( $t->name ) . '</h1>'
-		. ( '' !== $russe ? '<p class="er-en-ru"' . ( preg_match( '/\p{Cyrillic}/u', $russe ) ? ' lang="ru"' : '' ) . '>' . esc_html( $russe ) . '</p>' : '' )
-		. $chapo
-		// Qui a écrit la biographie, comme la signature d'un article de l'encyclopédie (André, 9 déc. 2026).
-		. ( '' !== $par ? '<p class="er-en-sig">' . esc_html( sprintf( /* translators: %s : qui a rédigé la biographie. */ __( 'Par %s', 'editeurs-reunis' ), $par ) ) . '</p>' : '' )
-		. '</header>';
+	$tete      = er_pb2_tete( $t, true );
 
 	// La biographie, partie par partie.
 	// Les codes courts après les paragraphes : une rangée reste entière, hors des <p>.
@@ -113,25 +97,15 @@ function er_pb2_ouverture( $t, $livres = null ) {
 			. $html . '</section>' . $rangees;
 	}
 
-	// Le sommaire : les parties, puis ses livres et ce qui l'entoure.
+	// Le sommaire : les parties de la biographie. Ses livres, ses rôles et ce qui l'entoure sont dans la bande de la
+	// page, accrochée sous la tête, la même que chez une personne sans fiche (André, 10 déc. 2026).
 	$entrees = array();
 	foreach ( $parties as list( $titre, $ancre ) ) {
 		if ( '' !== $titre ) {
 			$entrees[] = '<li><a href="#' . esc_attr( $ancre ) . '">' . esc_html( $titre ) . '</a></li>';
 		}
 	}
-	if ( null === $livres ) {
-		$livres = array(
-			array(
-				'texte' => __( 'Ses livres', 'editeurs-reunis' ),
-				'lien'  => '#ses-livres',
-			),
-		);
-	}
-	foreach ( array_merge( $livres, function_exists( 'er_autour_sommaire' ) ? er_autour_sommaire( $t ) : array() ) as $e ) {
-		$entrees[] = '<li><a href="' . esc_attr( $e['lien'] ) . '">' . esc_html( $e['texte'] ) . '</a></li>';
-	}
-	$sommaire = '<ul class="er-en-sommaire er-pb2-sommaire">' . implode( '', $entrees ) . '</ul>';
+	$sommaire = count( $entrees ) > 1 ? '<ul class="er-en-sommaire er-pb2-sommaire">' . implode( '', $entrees ) . '</ul>' : '';
 
 	// Les repères : la naissance, la mort, ses livres à la librairie.
 	$livres  = function_exists( 'er_personne_livres' ) ? er_personne_livres( $t ) : array();
@@ -149,7 +123,60 @@ function er_pb2_ouverture( $t, $livres = null ) {
 	}
 	$reperes = $dl ? '<aside class="er-pb2-reperes"><p class="er-pb2-reperes-titre">' . esc_html__( 'Repères', 'editeurs-reunis' ) . '</p><dl>' . $dl . '</dl></aside>' : '';
 
-	return '<div class="er-en er-pb2 alignfull">' . $tete . $sommaire . $reperes . $corps . '</div>';
+	// La bande de la page (patterns/librairie.php) se glisse entre la tête et la biographie, hors des deux : accrochée en
+	// haut de l'écran, elle reste là jusqu'au bas de la page, pas seulement le long de la biographie.
+	return '<div class="er-en er-pb2 alignfull">' . $tete . '</div>' . ER_PB2_BANDE
+		. '<div class="er-en er-pb2 er-pb2-suite alignfull" id="biographie">' . $sommaire . $reperes . $corps . '</div>';
+}
+
+/**
+ * La tête de la page d'une personne, au centre, à la manière d'un article de l'encyclopédie : sa qualité, son nom,
+ * son nom dans l'autre écriture. Avec sa biographie : le chapô (sa présentation) et qui l'a rédigée, le nom sur deux
+ * lignes ; sans biographie (la tête P3, retenue par André le 10 déc. 2026) : le nom tel qu'il tient, puis ses années.
+ * Une personne qui reçoit sa fiche garde ainsi sa tête : la biographie vient dessous.
+ *
+ * @param WP_Term $t       La personne.
+ * @param bool    $complet Avec sa biographie.
+ */
+function er_pb2_tete( $t, $complet ) {
+	$meta  = fn( $cle ) => trim( (string) get_term_meta( $t->term_id, $cle, true ) );
+	$sur   = $meta( 'er_qualite' );
+	$russe = function_exists( 'er_nom_russe' ) && function_exists( 'er_autres_graphies' ) ? er_nom_russe( er_autres_graphies( $t->term_id ), $t->name, $meta( 'er_nom_russe' ) ) : '';
+	$chapo = '';
+	$par   = '';
+	$apres = '';
+	if ( $complet ) {
+		$par          = $meta( 'er_biographie_par' );
+		$presentation = preg_split( '/\R\s*\R/u', trim( (string) $t->description ), 2 );
+		if ( '' !== trim( (string) $presentation[0] ) ) {
+			$chapo = '<p class="er-en-chapo">' . wp_kses_post( $presentation[0] )
+				. ( isset( $presentation[1] ) && '' !== trim( $presentation[1] ) ? ' <span class="er-en-chapo-suite">' . wp_kses_post( trim( $presentation[1] ) ) . '</span>' : '' ) . '</p>';
+			// Les titres des livres et les noms des personnes s'y lient d'eux-mêmes, comme dans tous les textes du site.
+			$chapo = apply_filters( 'er_lier_titres', $chapo ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals
+		}
+	} else {
+		$annees = function_exists( 'er_annees_auteur' ) ? er_annees_auteur( $t->term_id ) : '';
+		$apres  = '' !== $annees ? '<p class="er-pb2-annees">' . esc_html( $annees ) . '</p>' : '';
+	}
+	return '<header class="er-en-tete er-pb2-tete">'
+		. ( '' !== $sur ? '<p class="er-en-sur">' . esc_html( $sur ) . '</p>' : '' )
+		. '<h1 class="er-en-titre er-pb2-nom"' . ( preg_match( '/\p{Cyrillic}/u', $t->name ) ? ' lang="ru"' : '' ) . '>' . ( $complet ? er_pb2_nom( $t->name ) : esc_html( $t->name ) ) . '</h1>'
+		. ( '' !== $russe ? '<p class="er-en-ru"' . ( preg_match( '/\p{Cyrillic}/u', $russe ) ? ' lang="ru"' : '' ) . '>' . esc_html( $russe ) . '</p>' : '' )
+		. $apres
+		. $chapo
+		// Qui a écrit la biographie, comme la signature d'un article de l'encyclopédie (André, 9 déc. 2026).
+		. ( '' !== $par ? '<p class="er-en-sig">' . esc_html( sprintf( /* translators: %s : qui a rédigé la biographie. */ __( 'Par %s', 'editeurs-reunis' ), $par ) ) . '</p>' : '' )
+		. '</header>';
+}
+
+/**
+ * La tête d'une personne sans biographie (P3, 10 déc. 2026) : la même que celle d'une personne qui a sa fiche, sans le
+ * chapô ; la bande et ses livres viennent dessous (patterns/librairie.php).
+ *
+ * @param WP_Term $t La personne.
+ */
+function er_pb2_tete_seule( $t ) {
+	return $t instanceof WP_Term ? '<div class="er-en er-pb2 er-pb2-sans-fiche alignfull">' . er_pb2_tete( $t, false ) . '</div>' : '';
 }
 
 /**
