@@ -70,6 +70,7 @@ SQUELETTE = """(hauteur) => {
 # diffèrent de son défaut, ou de son parent pour les propriétés héritées), ses ::before et ::after devenus de vrais
 # éléments, les images à leur adresse sur la bêta. Coupée à la hauteur relevée.
 FIGER = r"""(H) => {
+    const t0 = performance.now();
     const SAUTER = /^(transition|animation|will-change|cursor|pointer-events|user-select|touch-action|scroll-|overscroll|content-visibility|contain|view-transition|caret-color|outline|resize|speak|math-|ruby-|perspective-origin|transform-origin|inset-|block-size|inline-size|min-block|min-inline|max-block|max-inline|margin-block|margin-inline|padding-block|padding-inline|border-block|border-inline|border-start|border-end|overflow-block|overflow-inline|x$|y$|r$|rx$|ry$|cx$|cy$|d$|fill|stroke|marker|stop-|flood-|lighting-color|color-interpolation|shape-rendering|vector-effect|paint-order|buffered-rendering|dominant-baseline|alignment-baseline|baseline-shift|text-anchor|clip-rule|mask-type|-webkit-(?!line-clamp|box-orient))/;
     const HERITEES = new Set(['color', 'font-family', 'font-size', 'font-style', 'font-weight', 'font-stretch', 'line-height',
         'letter-spacing', 'word-spacing', 'text-align', 'text-transform', 'text-indent', 'white-space', 'white-space-collapse',
@@ -108,6 +109,8 @@ FIGER = r"""(H) => {
     const pseudos = [];
     for (const el of document.querySelectorAll('body *')) {
         if (el.closest('svg') || ['SCRIPT', 'STYLE', 'IFRAME', 'SELECT', 'INPUT', 'TEXTAREA', 'IMG', 'BR'].includes(el.tagName)) continue;
+        // Seulement dans la hauteur relevée : une longue page (l'Âge d'argent, 19 000 px) y passait des minutes.
+        if (el.getBoundingClientRect().top + window.scrollY > H + 40) continue;
         for (const [qui, attr] of [['::before', 'data-er-av'], ['::after', 'data-er-ap']]) {
             const cs = getComputedStyle(el, qui);
             const c = cs.getPropertyValue('content');
@@ -160,7 +163,10 @@ FIGER = r"""(H) => {
         if (serre !== 'none') out += 'display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:' + serre + ';';
         return out;
     };
+    let coupe = false;
     const figer = (node, parent) => {
+        // Au-delà de deux minutes, la copie s'arrête là où elle en est (et le dit) plutôt que de bloquer la tâche.
+        if (performance.now() - t0 > 120000) { coupe = true; return ''; }
         if (node.nodeType === 3) return esc(node.textContent);
         if (node.nodeType !== 1) return '';
         const el = node, tag = el.tagName.toLowerCase();
@@ -202,7 +208,7 @@ FIGER = r"""(H) => {
     let html = '';
     for (const n of document.body.childNodes) html += figer(n, racine);
     const fond = corps.backgroundColor;
-    return {html, fond, couleur: corps.color, police: corps.fontFamily, taille: corps.fontSize, interligne: corps.lineHeight};
+    return {html, fond, coupe, duree: Math.round(performance.now() - t0), couleur: corps.color, police: corps.fontFamily, taille: corps.fontSize, interligne: corps.lineHeight};
 }"""
 
 
@@ -236,7 +242,9 @@ def main():
                 hauteur = min(args.hauteur, total)
                 png = page.screenshot(full_page=True, clip={'x': 0, 'y': 0, 'width': args.largeur, 'height': hauteur})
                 Image.open(io.BytesIO(png)).convert('RGB').save(os.path.join(args.sortie, f'{nom}.jpg'), quality=82)
+                print(f'{chemin} : image prise en {time.time() - debut:.0f} s', flush=True)
                 squelette = page.evaluate(SQUELETTE, hauteur)
+                print(f'{chemin} : squelette en {time.time() - debut:.0f} s', flush=True)
                 with open(os.path.join(args.sortie, f'{nom}.json'), 'w', encoding='utf-8') as f:
                     json.dump({'chemin': chemin, 'largeur': args.largeur, 'hauteur_totale': total, 'elements': squelette},
                               f, ensure_ascii=False)
@@ -247,7 +255,7 @@ def main():
                             f'background:{fige["fond"]};color:{fige["couleur"]};font-family:{fige["police"].replace(chr(34), chr(39))};'
                             f'font-size:{fige["taille"]};line-height:{fige["interligne"]}">{fige["html"]}</div>\n')
                 print(f'{chemin} : {total} px de haut, {len(squelette)} éléments, copie figée de {len(fige["html"]) // 1024} Ko, '
-                      f'en {time.time() - debut:.0f} s', flush=True)
+                      f'en {time.time() - debut:.0f} s (copie {fige["duree"] / 1000:.0f} s{", coupée" if fige["coupe"] else ""})', flush=True)
             except Exception as erreur:  # une page qui ne répond pas n'arrête pas les autres
                 print(f'{chemin} : erreur, {str(erreur).splitlines()[0][:160]}', flush=True)
         nav.close()
