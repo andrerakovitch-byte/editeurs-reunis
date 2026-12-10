@@ -1,5 +1,6 @@
-"""Relève des pages de la bêta telles qu'elles sont en ligne : pour chaque page, une image du haut de la page et son
-squelette (chaque élément visible : sa boîte, sa typographie, ses couleurs, son texte), à une largeur d'écran. Lancé
+"""Relève des pages de la bêta telles qu'elles sont en ligne : pour chaque page, une image du haut de la page, son
+squelette (chaque élément visible : sa boîte, sa typographie, ses couleurs, son texte) et sa copie figée (le HTML de la
+page, chaque élément avec ses styles calculés écrits sur lui, sans feuille ni script), à une largeur d'écran. Lancé
 par le workflow « Relever les pages » (.github/workflows/releve.yml) ; le résultat va dans un artefact du workflow,
 gardé un jour, jamais dans le dépôt : les pages montrent des photos de la médiathèque.
 
@@ -64,6 +65,146 @@ SQUELETTE = """(hauteur) => {
 }"""
 
 
+# La copie figée : le corps de la page, chaque élément avec les styles que le navigateur lui calcule (seulement ceux qui
+# diffèrent de son défaut, ou de son parent pour les propriétés héritées), ses ::before et ::after devenus de vrais
+# éléments, les images à leur adresse sur la bêta. Coupée à la hauteur relevée.
+FIGER = r"""async (H) => {
+    const SAUTER = /^(transition|animation|will-change|cursor|pointer-events|user-select|touch-action|scroll-|overscroll|content-visibility|contain|view-transition|caret-color|outline|resize|speak|math-|ruby-|perspective-origin|transform-origin|inset-|block-size|inline-size|min-block|min-inline|max-block|max-inline|margin-block|margin-inline|padding-block|padding-inline|border-block|border-inline|border-start|border-end|overflow-block|overflow-inline|x$|y$|r$|rx$|ry$|cx$|cy$|d$|fill|stroke|marker|stop-|flood-|lighting-color|color-interpolation|shape-rendering|vector-effect|paint-order|buffered-rendering|dominant-baseline|alignment-baseline|baseline-shift|text-anchor|clip-rule|mask-type|-webkit-(?!line-clamp|box-orient))/;
+    const HERITEES = new Set(['color', 'font-family', 'font-size', 'font-style', 'font-weight', 'font-stretch', 'line-height',
+        'letter-spacing', 'word-spacing', 'text-align', 'text-transform', 'text-indent', 'white-space', 'white-space-collapse',
+        'text-wrap', 'text-wrap-mode', 'text-wrap-style', 'visibility', 'font-feature-settings', 'font-variant',
+        'font-variant-ligatures', 'font-variant-numeric', 'font-variant-caps', 'font-variant-east-asian',
+        'font-variant-alternates', 'font-variant-position', 'font-kerning', 'font-optical-sizing', 'font-size-adjust',
+        'font-synthesis', 'font-synthesis-weight', 'font-synthesis-style', 'font-synthesis-small-caps', 'font-palette',
+        'font-variation-settings', 'list-style-type', 'list-style-position', 'list-style-image', 'hyphens',
+        'overflow-wrap', 'word-break', 'line-break', 'text-rendering', 'quotes', 'orphans', 'widows', 'tab-size',
+        'direction', 'writing-mode', 'text-orientation', 'text-underline-position', 'text-underline-offset',
+        'text-decoration-skip-ink', 'text-emphasis-style', 'text-emphasis-position', 'text-shadow', 'border-collapse',
+        'border-spacing', 'empty-cells', 'caption-side', 'image-rendering', 'color-scheme', 'forced-color-adjust',
+        'hanging-punctuation', 'text-align-last', 'text-justify', 'text-size-adjust', 'accent-color', 'print-color-adjust',
+        'dynamic-range-limit', 'interpolate-size', 'text-autospace', 'text-spacing-trim', 'text-box-trim', 'text-box-edge',
+        'font-language-override', 'hyphenate-character', 'hyphenate-limit-chars', 'word-boundary-detection',
+        'paint-order', 'pointer-events', 'cursor', 'speak', 'user-select']);
+    const ifr = document.createElement('iframe');
+    ifr.style.cssText = 'position:absolute;width:0;height:0;border:0;left:-9999px';
+    document.body.appendChild(ifr);
+    const idoc = ifr.contentDocument;
+    idoc.open(); idoc.write('<!doctype html><html><head></head><body></body></html>'); idoc.close();
+    const defauts = {};
+    const carte = (cs) => { const o = {}; for (let i = 0; i < cs.length; i++) { const p = cs[i]; o[p] = cs.getPropertyValue(p); } return o; };
+    const defaut = (tag) => {
+        if (!defauts[tag]) {
+            const e = idoc.createElement(tag);
+            if (tag === 'a') e.setAttribute('href', '#');
+            idoc.body.appendChild(e);
+            defauts[tag] = carte(ifr.contentWindow.getComputedStyle(e)); e.remove();
+        }
+        return defauts[tag];
+    };
+    // Les ::before et ::after deviennent des éléments : leurs styles calculés posés sur un <span>.
+    const masque = document.createElement('style');
+    masque.textContent = '[data-er-av]::before{content:none!important}[data-er-ap]::after{content:none!important}';
+    const pseudos = [];
+    for (const el of document.querySelectorAll('body *')) {
+        if (el.closest('svg') || ['SCRIPT', 'STYLE', 'IFRAME', 'SELECT', 'INPUT', 'TEXTAREA', 'IMG', 'BR'].includes(el.tagName)) continue;
+        for (const [qui, attr] of [['::before', 'data-er-av'], ['::after', 'data-er-ap']]) {
+            const cs = getComputedStyle(el, qui);
+            const c = cs.getPropertyValue('content');
+            if (!c || c === 'none' || c === 'normal' || cs.display === 'none') continue;
+            const span = document.createElement('span');
+            let decl = '';
+            for (let i = 0; i < cs.length; i++) { const p = cs[i]; if (p !== 'content') decl += p + ':' + cs.getPropertyValue(p) + ';'; }
+            span.style.cssText = decl;
+            const m = c.match(/^"(.*)"$/s);
+            span.textContent = m ? m[1].replace(/\\([0-9a-f]{1,6}) ?/gi, (_, h) => String.fromCodePoint(parseInt(h, 16))).replace(/\\(.)/g, '$1') : '';
+            pseudos.push([el, qui, span, attr]);
+        }
+    }
+    for (const [el, qui, span, attr] of pseudos) {
+        el.setAttribute(attr, '');
+        if (qui === '::before') el.prepend(span); else el.append(span);
+    }
+    document.head.appendChild(masque);
+    await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+    const abs = (u) => { try { return new URL(u, location.href).href; } catch (e) { return u; } };
+    const esc = (t) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    const escA = (t) => esc(t).replace(/"/g, '&quot;');
+    const aDuTexte = (el) => [...el.childNodes].some(n => (n.nodeType === 3 && n.textContent.trim()) || (n.nodeType === 1 && n.textContent.trim()));
+    const styles = (el, cs, parent, tag) => {
+        const d = defaut(tag), dDiv = defaut('div');
+        const serre = cs.getPropertyValue('-webkit-line-clamp');
+        const remplace = ['IMG', 'VIDEO', 'CANVAS', 'IFRAME', 'INPUT', 'SELECT', 'TEXTAREA', 'BUTTON'].includes(el.tagName);
+        const inline = cs.display === 'inline';
+        let out = '';
+        for (let i = 0; i < cs.length; i++) {
+            const p = cs[i];
+            if (SAUTER.test(p)) continue;
+            let v = cs.getPropertyValue(p);
+            // Une propriété héritée s'écrit si elle change de celle du parent, ou si le navigateur la donne à cette balise
+            // (la couleur d'un lien, la graisse d'un titre, l'italique d'un <em>).
+            if (HERITEES.has(p)) { if (v === parent[p] && d[p] === dDiv[p]) continue; }
+            else if (v === d[p]) continue;
+            const bord = p.match(/^border-(top|right|bottom|left)-(style|color)$/);
+            if (bord && cs.getPropertyValue('border-' + bord[1] + '-width') === '0px') continue;
+            if (p.startsWith('column-rule') && cs.getPropertyValue('column-rule-width') === '0px') continue;
+            if (p.startsWith('text-decoration') && p !== 'text-decoration-line' && cs.getPropertyValue('text-decoration-line') === 'none') continue;
+            if (p === 'text-decoration') continue;
+            // Les lignes comptées (« … ») : Chrome calcule display: flow-root, il faut redire -webkit-box.
+            if (serre !== 'none' && (p === 'display' || p === '-webkit-line-clamp' || p === '-webkit-box-orient')) continue;
+            if (inline && (p === 'width' || p === 'height')) continue;
+            if (p === 'position' && (v === 'fixed')) v = 'absolute';
+            if (p === 'height' && !remplace && aDuTexte(el) && !/hidden|clip/.test(cs.overflow)) { out += 'min-height:' + v + ';'; continue; }
+            out += p + ':' + v + ';';
+        }
+        if (serre !== 'none') out += 'display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:' + serre + ';';
+        return out;
+    };
+    const figer = (node, parent) => {
+        if (node.nodeType === 3) return esc(node.textContent);
+        if (node.nodeType !== 1) return '';
+        const el = node, tag = el.tagName.toLowerCase();
+        if (['script', 'style', 'noscript', 'template', 'link', 'meta', 'head'].includes(tag) || el === ifr || el === masque) return '';
+        const cs = getComputedStyle(el);
+        if (cs.display === 'none') return '';
+        const r = el.getBoundingClientRect();
+        const haut = r.top + window.scrollY;
+        if (haut > H + 40) return '';
+        if (el instanceof SVGElement) {
+            if (tag !== 'svg') return '';
+            const c = el.cloneNode(true);
+            c.setAttribute('width', Math.round(r.width)); c.setAttribute('height', Math.round(r.height));
+            c.setAttribute('style', 'color:' + cs.color + ';display:' + cs.display + ';vertical-align:' + cs.verticalAlign + ';flex:none;' + (cs.position === 'absolute' ? 'position:absolute;top:' + cs.top + ';left:' + cs.left + ';' : '') + (cs.margin !== '0px' ? 'margin:' + cs.margin + ';' : ''));
+            c.removeAttribute('class');
+            return c.outerHTML;
+        }
+        const st = styles(el, cs, parent, ['video', 'iframe', 'canvas', 'picture', 'source'].includes(tag) ? 'div' : tag);
+        if (tag === 'img') {
+            return '<img src="' + escA(abs(el.currentSrc || el.getAttribute('src') || '')) + '" alt="' + escA(el.alt || '') + '" style="' + escA(st) + 'width:' + r.width + 'px;height:' + r.height + 'px;">';
+        }
+        if (['video', 'iframe', 'canvas'].includes(tag)) {
+            const affiche = tag === 'video' && el.poster ? '<img src="' + escA(abs(el.poster)) + '" alt="" style="width:100%;height:100%;object-fit:cover;display:block">' : '';
+            return '<div style="' + escA(st) + 'width:' + r.width + 'px;height:' + r.height + 'px;background:#1C1C1C;">' + affiche + '</div>';
+        }
+        const carteCs = carte(cs);
+        let attrs = '';
+        for (const a of ['href', 'lang', 'type', 'value', 'placeholder', 'colspan', 'rowspan', 'alt', 'selected', 'checked', 'disabled']) {
+            if (el.hasAttribute(a)) attrs += ' ' + a + '="' + escA(a === 'href' ? abs(el.getAttribute(a)) : el.getAttribute(a)) + '"';
+        }
+        const vide = ['br', 'hr', 'input', 'wbr'].includes(tag);
+        const balise = ['html', 'body', 'main', 'header', 'footer', 'nav', 'section', 'article', 'aside', 'figure', 'picture'].includes(tag) ? 'div' : tag;
+        let dedans = '';
+        if (!vide) for (const n of el.childNodes) dedans += figer(n, carteCs);
+        return '<' + balise + attrs + (st ? ' style="' + escA(st) + '"' : '') + '>' + (vide ? '' : dedans + '</' + balise + '>');
+    };
+    const corps = getComputedStyle(document.body);
+    const racine = carte(corps);
+    let html = '';
+    for (const n of document.body.childNodes) html += figer(n, racine);
+    const fond = corps.backgroundColor;
+    return {html, fond, couleur: corps.color, police: corps.fontFamily, taille: corps.fontSize, interligne: corps.lineHeight};
+}"""
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('chemins', nargs='*')
@@ -97,7 +238,13 @@ def main():
                 with open(os.path.join(args.sortie, f'{nom}.json'), 'w', encoding='utf-8') as f:
                     json.dump({'chemin': chemin, 'largeur': args.largeur, 'hauteur_totale': total, 'elements': squelette},
                               f, ensure_ascii=False)
-                print(f'{chemin} : {total} px de haut, {len(squelette)} éléments')
+                fige = page.evaluate(FIGER, hauteur)
+                with open(os.path.join(args.sortie, f'{nom}.html'), 'w', encoding='utf-8') as f:
+                    f.write(f'<!-- {chemin}, {args.largeur} px, {hauteur} px sur {total} -->\n')
+                    f.write(f'<div style="position:relative;width:{args.largeur}px;height:{hauteur}px;overflow:hidden;'
+                            f'background:{fige["fond"]};color:{fige["couleur"]};font-family:{fige["police"].replace(chr(34), chr(39))};'
+                            f'font-size:{fige["taille"]};line-height:{fige["interligne"]}">{fige["html"]}</div>\n')
+                print(f'{chemin} : {total} px de haut, {len(squelette)} éléments, copie figée de {len(fige["html"]) // 1024} Ko')
             except Exception as erreur:  # une page qui ne répond pas n'arrête pas les autres
                 print(f'{chemin} : erreur, {str(erreur).splitlines()[0][:160]}')
         nav.close()
