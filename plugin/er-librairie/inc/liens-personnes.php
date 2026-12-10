@@ -38,6 +38,11 @@ function er_noms_mots( $texte ) {
 	$mots = array();
 	if ( preg_match_all( '/(?<![&#\p{L}\p{N}])[\p{L}\p{N}]+(?:[’\'\-][\p{L}\p{N}]+)*(?!;)/u', $texte, $m, PREG_OFFSET_CAPTURE ) ) {
 		foreach ( $m[0] as list( $mot, $debut ) ) {
+			// L'élision n'est pas du nom : « d’Anton Tchekhov », « l’abbé ».
+			if ( preg_match( '/^(?:qu|[dljnscmt])[’\']\K(?=\p{L})/iu', $mot, $e, PREG_OFFSET_CAPTURE ) ) {
+				$debut += $e[0][1];
+				$mot    = substr( $mot, $e[0][1] );
+			}
 			$mots[] = array( $mot, $debut, $debut + strlen( $mot ) );
 		}
 	}

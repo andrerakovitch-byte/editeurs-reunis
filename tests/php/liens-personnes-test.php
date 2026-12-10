@@ -54,6 +54,7 @@ function test_noms_le_nom_entier_une_seule_fois() {
 function test_noms_le_nom_de_famille_seul_s_il_est_a_un_seul() {
 	egal( 'Puis <a class="er-lien-nom" href="https://exemple.test/p/1/">Bounine</a> refuse.', er_test_noms( 'Puis Bounine refuse.' ) );
 	egal( 'Puis Struve invite Boulgakov.', er_test_noms( 'Puis Struve invite Boulgakov.' ), 'deux Struve, deux Boulgakov : ni l’un ni l’autre seul' );
+	egal( 'et d’<a class="er-lien-nom" href="https://exemple.test/p/1/">Ivan Bounine</a>', er_test_noms( 'et d’Ivan Bounine' ), 'l’élision n’est pas du nom' );
 }
 
 function test_noms_pas_le_morceau_d_un_autre_nom() {
