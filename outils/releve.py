@@ -12,6 +12,7 @@ import argparse
 import io
 import json
 import os
+import time
 
 from PIL import Image
 from playwright.sync_api import sync_playwright
@@ -68,7 +69,7 @@ SQUELETTE = """(hauteur) => {
 # La copie figée : le corps de la page, chaque élément avec les styles que le navigateur lui calcule (seulement ceux qui
 # diffèrent de son défaut, ou de son parent pour les propriétés héritées), ses ::before et ::after devenus de vrais
 # éléments, les images à leur adresse sur la bêta. Coupée à la hauteur relevée.
-FIGER = r"""async (H) => {
+FIGER = r"""(H) => {
     const SAUTER = /^(transition|animation|will-change|cursor|pointer-events|user-select|touch-action|scroll-|overscroll|content-visibility|contain|view-transition|caret-color|outline|resize|speak|math-|ruby-|perspective-origin|transform-origin|inset-|block-size|inline-size|min-block|min-inline|max-block|max-inline|margin-block|margin-inline|padding-block|padding-inline|border-block|border-inline|border-start|border-end|overflow-block|overflow-inline|x$|y$|r$|rx$|ry$|cx$|cy$|d$|fill|stroke|marker|stop-|flood-|lighting-color|color-interpolation|shape-rendering|vector-effect|paint-order|buffered-rendering|dominant-baseline|alignment-baseline|baseline-shift|text-anchor|clip-rule|mask-type|-webkit-(?!line-clamp|box-orient))/;
     const HERITEES = new Set(['color', 'font-family', 'font-size', 'font-style', 'font-weight', 'font-stretch', 'line-height',
         'letter-spacing', 'word-spacing', 'text-align', 'text-transform', 'text-indent', 'white-space', 'white-space-collapse',
@@ -125,7 +126,7 @@ FIGER = r"""async (H) => {
         if (qui === '::before') el.prepend(span); else el.append(span);
     }
     document.head.appendChild(masque);
-    await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+    void document.body.offsetHeight;
     const abs = (u) => { try { return new URL(u, location.href).href; } catch (e) { return u; } };
     const esc = (t) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
     const escA = (t) => esc(t).replace(/"/g, '&quot;');
@@ -220,6 +221,7 @@ def main():
         page = nav.new_page(device_scale_factor=1, viewport={'width': args.largeur, 'height': 900})
         for chemin in chemins:
             nom = (chemin.strip('/').replace('/', '_') or 'accueil')[:80]
+            debut = time.time()
             try:
                 page.goto(args.site + chemin, wait_until='load', timeout=90000)
                 page.evaluate("document.querySelectorAll('img').forEach(i => { i.loading = 'eager'; i.decoding = 'sync'; })")
@@ -244,9 +246,10 @@ def main():
                     f.write(f'<div style="position:relative;width:{args.largeur}px;height:{hauteur}px;overflow:hidden;'
                             f'background:{fige["fond"]};color:{fige["couleur"]};font-family:{fige["police"].replace(chr(34), chr(39))};'
                             f'font-size:{fige["taille"]};line-height:{fige["interligne"]}">{fige["html"]}</div>\n')
-                print(f'{chemin} : {total} px de haut, {len(squelette)} éléments, copie figée de {len(fige["html"]) // 1024} Ko')
+                print(f'{chemin} : {total} px de haut, {len(squelette)} éléments, copie figée de {len(fige["html"]) // 1024} Ko, '
+                      f'en {time.time() - debut:.0f} s', flush=True)
             except Exception as erreur:  # une page qui ne répond pas n'arrête pas les autres
-                print(f'{chemin} : erreur, {str(erreur).splitlines()[0][:160]}')
+                print(f'{chemin} : erreur, {str(erreur).splitlines()[0][:160]}', flush=True)
         nav.close()
 
 

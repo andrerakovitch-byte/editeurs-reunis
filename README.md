@@ -835,9 +835,11 @@ et les images avant | après | différence vont sur une branche `captures-<avant
 seule (un carrousel, la fiche d'un livre) est signalée par son « bruit », mesuré sur deux images sans changement.
 
 Pour redessiner les pages sur le canevas telles qu'elles sont en ligne, le workflow « Relever les pages »
-(`outils/releve.py`) photographie le haut de chaque page à une largeur donnée et en tire le squelette : chaque élément
-visible, sa boîte, sa typographie, ses couleurs, son texte. Le tout va dans un artefact du workflow, gardé un jour, et
-jamais dans le dépôt, puisque les pages montrent des photos de la médiathèque.
+(`outils/releve.py`) photographie le haut de chaque page à une largeur donnée, en tire le squelette (chaque élément
+visible, sa boîte, sa typographie, ses couleurs, son texte) et une copie figée : le HTML de la page avec les styles
+calculés écrits sur chaque élément, sans feuille ni script, prête à poser sur une planche. Une tâche par page, en
+parallèle ; le tout va dans des artefacts du workflow, gardés un jour, et jamais dans le dépôt, puisque les pages
+montrent des photos de la médiathèque.
 
 Une règle : chaque bogue corrigé arrive avec le test qui l'aurait vu ; chaque mauvais nom trouvé dans le catalogue
 devient un cas dans `tests/php/roles-test.php`. Une fonction qui rend du HTML ou une adresse déjà échappés se déclare

@@ -1,6 +1,7 @@
-# Relève des pages de la bêta telles qu'elles sont en ligne (outils/releve.py) : une image du haut de chaque page et son
-# squelette (boîtes, typographie, couleurs, textes), pour les redessiner sur le canevas. Le résultat va dans un artefact
-# du workflow, gardé un jour, jamais dans le dépôt : les pages montrent des photos de la médiathèque.
+# Relève des pages de la bêta telles qu'elles sont en ligne (outils/releve.py) : une image du haut de chaque page, son
+# squelette (boîtes, typographie, couleurs, textes) et sa copie figée, pour les redessiner sur le canevas. Une tâche par
+# page, en parallèle. Le résultat va dans des artefacts du workflow, gardés un jour, jamais dans le dépôt : les pages
+# montrent des photos de la médiathèque.
 name: Relever les pages
 
 on:
@@ -20,8 +21,33 @@ permissions:
   contents: read
 
 jobs:
-  relever:
+  pages:
     runs-on: ubuntu-24.04
+    outputs:
+      liste: ${{ steps.liste.outputs.liste }}
+    steps:
+      - uses: actions/checkout@v5
+      - id: liste
+        env:
+          CHEMINS: ${{ inputs.chemins }}
+        run: |
+          python3 -c "
+          import json, os, re, sys
+          sys.path.insert(0, 'outils')
+          texte = open('outils/releve.py', encoding='utf-8').read()
+          defaut = re.findall(r\"^    '(/[^']*)',\", texte.split('PAGES = [')[1].split(']')[0], re.M)
+          chemins = os.environ['CHEMINS'].split() or defaut
+          print('liste=' + json.dumps(chemins))
+          " >> "$GITHUB_OUTPUT"
+
+  relever:
+    needs: pages
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        chemin: ${{ fromJSON(needs.pages.outputs.liste) }}
     steps:
       - uses: actions/checkout@v5
       - name: Les outils
@@ -30,14 +56,14 @@ jobs:
           python3 -m playwright install --with-deps chromium
       - name: Relever
         env:
-          CHEMINS: ${{ inputs.chemins }}
+          CHEMIN: ${{ matrix.chemin }}
           LARGEUR: ${{ inputs.largeur }}
           HAUTEUR: ${{ inputs.hauteur }}
         run: |
-          # shellcheck disable=SC2086
-          python3 outils/releve.py --largeur "$LARGEUR" --hauteur "$HAUTEUR" --sortie releve $CHEMINS | tee -a "$GITHUB_STEP_SUMMARY"
+          python3 -u outils/releve.py --largeur "$LARGEUR" --hauteur "$HAUTEUR" --sortie releve "$CHEMIN" | tee -a "$GITHUB_STEP_SUMMARY"
+          echo "NOM=$(printf '%s' "$CHEMIN" | tr -c 'a-zA-Z0-9-' '_' | cut -c1-80)" >> "$GITHUB_ENV"
       - uses: actions/upload-artifact@v4
         with:
-          name: releve
+          name: releve${{ env.NOM }}
           path: releve/
           retention-days: 1
