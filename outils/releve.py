@@ -175,9 +175,10 @@ FIGER = r"""(H) => {
             // Les lignes comptées (« … ») : Chrome calcule display: flow-root, il faut redire -webkit-box.
             if (serre !== 'none' && (p === 'display' || p === '-webkit-line-clamp' || p === '-webkit-box-orient')) continue;
             if (inline && (p === 'width' || p === 'height')) continue;
-            // Un texte dans une rangée flex ou une grille garde sa largeur naturelle : sa largeur relevée, arrondie au
-            // pixel, le faisait passer à la ligne (« Le poète et le / conteur », dans le sommaire).
-            if (p === 'width' && texteDirect && fluxParent && !/absolute|fixed/.test(cs.position)) continue;
+            // Un texte dans une rangée flex ou une grille garde sa largeur naturelle, sa largeur relevée devenant un
+            // minimum : arrondie au pixel, elle le faisait passer à la ligne (« Le poète et le / conteur », sommaire).
+            if (p === 'width' && texteDirect && fluxParent && !/absolute|fixed/.test(cs.position)) { out += 'min-width:' + v + ';'; continue; }
+            if (p === 'min-width' && v === 'auto' && texteDirect && fluxParent) continue;
             if (p === 'position' && (v === 'fixed')) v = 'absolute';
             if (p === 'height' && !remplace && aDuTexte(el) && !/hidden|clip/.test(cs.overflow)) { out += 'min-height:' + v + ';'; continue; }
             out += p + ':' + v + ';';
