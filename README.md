@@ -244,13 +244,25 @@ refaites en blocs. Deux gabarits les accueillent : `page-exemple`, et `page-exem
 librairie). Au-dessus de 1 100 px elles s'étirent ; au-dessous, la maquette entière est réduite à l'écran
 (`assets/js/exemple.js`).
 
-- `/librairie/encyclopedie/`, et dessous `age-d-argent/`, `soljenitsyne/`, `platonov/` : l'encyclopédie, un chapitre,
-  deux pages d'auteur ;
+- `/librairie/encyclopedie/`, et dessous `age-d-argent/` : l'encyclopédie et un chapitre, depuis refaits en
+  articles de l'encyclopédie (`theme/…/inc/encyclopedie.php`, `patterns/essai-*.php`). Les deux pages d'auteur
+  (`soljenitsyne/`, `platonov/`) ont laissé la place, le 10 déc. 2026, à la page de l'auteur, faite de sa fiche
+  (« Les fiches des personnes », plus bas) : leur adresse y mène (`inc/pages-remplacees.php`) ;
 - `/ymca-press/histoire/` : Un siècle d'histoire, dans la version retenue : « en pages » (dix chapitres en quatorze
   pages de même hauteur), dans la variante chaude, celle du patrimoine (décidé le 21 nov.). La barre noire de chaque
   page reste en bas de l'écran pendant qu'on la lit, ses flèches mènent à la page d'avant et à celle d'après, et la
   fiche d'un auteur souligné s'ouvre au survol ou au clavier (`style.css`, « Notre histoire, en pages ») ;
-- `/centre-culturel/videos/`, et dessous `une-video/` ; `/centre-culturel/paris-emigration/`.
+- `/centre-culturel/videos/` (depuis remplacée par les vraies vidéos ; `une-video/` y mène, depuis le 10 déc.) ;
+  `/centre-culturel/paris-emigration/`, refaite le 10 déc. en article de l'encyclopédie
+  (`patterns/essai-paris-emigration.php`), sans ce que la maquette annonçait sans l'avoir (la carte, la série vidéo).
+
+**Les fiches des personnes, en données** (10 déc. 2026, « les mettre en données », André) : la présentation, les
+dates, la biographie d'une personne sont dans un fichier, `plugin/er-librairie/donnees/personnes/<identifiant>.txt`,
+que le code lit et pose dans sa fiche (`inc/auteurs-essai.php`) — jamais à la place de ce que l'équipe y a saisi. Les
+champs en tête (« qualité : », « naissance : », « mort : », « nom russe : », « biographie rédigée par : », « pour aller
+plus loin : » et un lien par ligne) ; puis « == présentation == » et « == biographie == » : « ### » ouvre une partie,
+*l'italique*, une citation en lignes « > » avec sa source en dernière ligne « > — … », les rangées en `[er_rangee …]`.
+Un fichier qui change se pose au passage suivant.
 
 ## Les livres
 
@@ -302,7 +314,16 @@ l'auteur, le prix ; au clavier aussi ; au toucher, le lien suffit). `plugin/…/
 - Les blocs de texte y passent d'eux-mêmes (paragraphe, élément de liste, vers, citation en exergue, tableau, extrait,
   contenu classique), dans les pages, les articles, les modèles et les compositions. **Un texte rendu hors des blocs
   y passe par le filtre** `apply_filters( 'er_lier_titres', $html )` : côté centre, la biographie d'une personne, une
-  présentation, un chapô. Un endroit à laisser tel quel porte la classe `er-sans-liens`.
+  présentation, un chapô. Un endroit à laisser tel quel porte la classe `er-sans-liens`. Les encadrés de
+  l'encyclopédie écrits en HTML (repères, notion, bande de portraits, date) y passent aussi.
+
+**Les noms liés** (10 déc. 2026 : « des livres qui ne renvoient à rien etc alors que ça devrait être automatique ») :
+dans les mêmes textes, juste après les titres, le nom d'une personne qui a sa page devient un lien vers elle, à sa
+première mention (`plugin/…/inc/liens-personnes.php`, souligné d'un filet gris : `.er-lien-nom`). Le nom entier, sous
+toutes les graphies de la fiche, sans « Père », « Mère »… devant ; le nom de famille seul quand une seule personne le
+porte, qu'on la connaît bien ici (deux livres au moins, ou une biographie), que le nom n'est pas très répandu
+(« Ivanov ») et qu'aucun autre mot à majuscule ne le touche (« Nikita Struve » n'est pas Pierre). Jamais dans le nom
+d'une institution (« Centre culturel Alexandre Soljenitsyne », « prix Bounine »), ni sur la page de la personne.
 - `wp er liens` (le sommier, les titres qui se disputent) et `wp er liens <slug>` (les titres liés d'une page).
 
 **Les traducteurs, les directeurs d'ouvrage et les éditeurs ont leur page** (décision du 24 nov. 2026 ;

@@ -310,6 +310,8 @@ function er_en_pages_essai() {
 	return array(
 		'hist'    => array( 'ymca-press/histoire', 'essai-histoire', 4 ),
 		'encyclo' => array( 'librairie/encyclopedie', 'essai-encyclopedie', 1 ),
+		// Le Paris de l'émigration russe, à la place de sa maquette (10 déc. 2026 : « toutes les pages … en données »).
+		'paris'   => array( 'centre-culturel/paris-emigration', 'essai-paris-emigration', 1 ),
 	);
 }
 

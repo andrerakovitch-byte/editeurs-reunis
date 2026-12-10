@@ -610,8 +610,8 @@ $parent_lib    = (int) get_option( 'woocommerce_shop_page_id' );
 $encyclopedie = er_semer_exemple( 'L’encyclopédie', 'encyclopedie', $parent_lib, 'page-exemple-librairie' );
 if ( $encyclopedie ) {
 	er_semer_exemple( 'L’Âge d’argent', 'age-d-argent', $encyclopedie, 'page-exemple-librairie', 1 );
-	er_semer_exemple( 'Alexandre Soljenitsyne', 'soljenitsyne', $encyclopedie, 'page-exemple-librairie', 2 );
-	er_semer_exemple( 'Andreï Platonov', 'platonov', $encyclopedie, 'page-exemple-librairie', 3 );
+	// Soljenitsyne et Platonov : leur page d'auteur, faite de leur fiche (er-librairie, donnees/personnes/), depuis le
+	// 10 déc. 2026 ; plus de maquette.
 }
 if ( $parent_ymca ) {
 	er_semer_exemple( 'Un siècle d’histoire', 'histoire', $parent_ymca->ID, 'page-exemple', 1 );
@@ -630,10 +630,8 @@ if ( $selections && ! is_wp_error( $selections ) ) {
 	update_post_meta( $selections, '_wp_page_template', 'page-modules' );
 }
 if ( $parent_centre ) {
-	$videos = er_semer_exemple( 'Nos vidéos', 'videos', $parent_centre->ID, 'page-exemple', 4 );
-	if ( $videos ) {
-		er_semer_exemple( 'Une vidéo', 'une-video', $videos, 'page-exemple', 1 );
-	}
+	er_semer_exemple( 'Nos vidéos', 'videos', $parent_centre->ID, 'page-exemple', 4 );
+	// « Une vidéo » : les vraies vidéos l'ont remplacée (10 déc. 2026).
 	er_semer_exemple( 'Le Paris de l’émigration russe', 'paris-emigration', $parent_centre->ID, 'page-exemple', 6 );
 }
 kses_init();

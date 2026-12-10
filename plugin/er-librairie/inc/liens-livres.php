@@ -19,7 +19,8 @@
  *   récent.
  * - Les blocs de texte (paragraphe, élément de liste, citation en exergue, vers, tableau, extrait, contenu classique) y
  *   passent d'eux-mêmes ; un texte rendu hors des blocs (la biographie d'une personne, une description) y passe par
- *   le filtre « er_lier_titres » : apply_filters( 'er_lier_titres', $html ).
+ *   le filtre « er_lier_titres » : apply_filters( 'er_lier_titres', $html ). Les noms des personnes s'y lient aussi,
+ *   juste après les titres (liens-personnes.php).
  * - wp er liens [<slug>] : le sommier (combien de titres, lesquels se disputent un même titre), ou les titres liés dans
  *   une page, un article, un livre.
  *
@@ -442,10 +443,14 @@ add_filter(
 	'render_block',
 	function ( $html, $bloc ) {
 		$textes = array( 'core/paragraph', 'core/list-item', 'core/verse', 'core/pullquote', 'core/table', 'core/post-excerpt', 'core/term-description', 'core/freeform', null );
-		if ( ! in_array( isset( $bloc['blockName'] ) ? $bloc['blockName'] : null, $textes, true ) || ! er_liens_actifs() ) {
+		$nom    = isset( $bloc['blockName'] ) ? $bloc['blockName'] : null;
+		// Les encadrés de l'encyclopédie, écrits en HTML (les repères, une notion, une bande de portraits, une date : inc/
+		// encyclopedie.php du thème) y passent aussi (10 déc. 2026) ; pas les autres blocs HTML, ni les maquettes.
+		$encadre = 'core/html' === $nom && preg_match( '/^\s*<(?:aside|section|figure)\s+class="er-en-/', (string) $html );
+		if ( ( ! in_array( $nom, $textes, true ) && ! $encadre ) || ! er_liens_actifs() ) {
 			return $html;
 		}
-		return er_lier_titres( $html );
+		return function_exists( 'er_lier_textes' ) ? er_lier_textes( $html ) : er_lier_titres( $html );
 	},
 	20,
 	2
@@ -457,7 +462,11 @@ foreach ( array( 'woocommerce_short_description', 'term_description', 'er_lier_t
 	add_filter(
 		$filtre,
 		function ( $html ) {
-			return er_liens_actifs() ? er_lier_titres( $html ) : $html;
+			if ( ! er_liens_actifs() ) {
+				return $html;
+			}
+			// Les titres, puis les noms des personnes (liens-personnes.php).
+			return function_exists( 'er_lier_textes' ) ? er_lier_textes( $html ) : er_lier_titres( $html );
 		},
 		20
 	);

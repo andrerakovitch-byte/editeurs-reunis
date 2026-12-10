@@ -382,6 +382,11 @@ function add_query_arg( $cle, $valeur = null, $url = '' ) {
 	$url  = is_array( $cle ) ? (string) $valeur : (string) $url;
 	return $url . ( false === strpos( $url, '?' ) ? '?' : '&' ) . http_build_query( $args );
 }
+if ( ! function_exists( 'home_url' ) ) {
+	function home_url( $chemin = '' ) {
+		return 'https://exemple.test' . $chemin;
+	}
+}
 function get_term_link( $terme ) {
 	return 'https://exemple.test/auteur/' . ( is_object( $terme ) ? $terme->slug : $terme ) . '/';
 }
@@ -527,6 +532,8 @@ foreach ( array(
 	'plugin/er-librairie/inc/bascule.php',
 	'plugin/er-librairie/inc/donnees-structurees.php',
 	'plugin/er-librairie/inc/personnes.php',
+	'plugin/er-librairie/inc/liens-personnes.php',
+	'plugin/er-librairie/inc/auteurs-essai.php',
 	'plugin/er-librairie/inc/epoques.php',
 	'plugin/er-librairie/inc/facettes.php',
 	'plugin/er-librairie/inc/rayonnage.php',

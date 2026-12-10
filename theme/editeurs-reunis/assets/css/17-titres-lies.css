@@ -7,6 +7,11 @@
 .er-lien-livre { text-decoration: underline; text-decoration-color: var(--wp--preset--color--accent); text-decoration-thickness: 2px; text-underline-offset: 0.18em; }
 .er-lien-livre:hover, .er-lien-livre:focus-visible { text-decoration-color: currentColor; }
 
+/* Les noms liés (liens-personnes.php) : le nom d'une personne qui a sa page, souligné d'un filet gris, plus discret
+   que le livre. */
+.er-lien-nom { color: inherit; text-decoration: underline; text-decoration-color: var(--wp--preset--color--filet); text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
+.er-lien-nom:hover, .er-lien-nom:focus-visible { text-decoration-color: currentColor; }
+
 .er-vignette { position: absolute; z-index: 1000; width: 320px; max-width: calc(100vw - 24px); background: var(--wp--preset--color--base); border-radius: 2px; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08), 0 18px 40px -12px rgba(0, 0, 0, 0.35); }
 .er-vignette[hidden] { display: none; }
 .er-vignette__lien { display: flex; gap: 1rem; padding: 1rem; color: var(--wp--preset--color--contrast); text-decoration: none; }

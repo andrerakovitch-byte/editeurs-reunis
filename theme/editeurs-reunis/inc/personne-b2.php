@@ -77,6 +77,8 @@ function er_pb2_ouverture( $t, $livres = null ) {
 	if ( '' !== trim( (string) $presentation[0] ) ) {
 		$chapo = '<p class="er-en-chapo">' . wp_kses_post( $presentation[0] )
 			. ( isset( $presentation[1] ) && '' !== trim( $presentation[1] ) ? ' <span class="er-en-chapo-suite">' . wp_kses_post( trim( $presentation[1] ) ) . '</span>' : '' ) . '</p>';
+		// Les titres des livres et les noms des personnes s'y lient d'eux-mêmes, comme dans tous les textes du site.
+		$chapo = apply_filters( 'er_lier_titres', $chapo ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals
 	}
 	$tete = '<header class="er-en-tete er-pb2-tete">'
 		. ( '' !== $sur ? '<p class="er-en-sur">' . esc_html( $sur ) . '</p>' : '' )
@@ -89,7 +91,9 @@ function er_pb2_ouverture( $t, $livres = null ) {
 
 	// La biographie, partie par partie.
 	// Les codes courts après les paragraphes : une rangée reste entière, hors des <p>.
-	$parties = er_pb2_parties( do_shortcode( shortcode_unautop( wpautop( $bio ) ) ) );
+	// Les titres des livres de la librairie et les noms des personnes qui ont leur page y deviennent des liens, d'eux-mêmes
+	// (liens-livres.php, liens-personnes.php ; André, 10 déc. 2026 : « des livres qui ne renvoient à rien »).
+	$parties = er_pb2_parties( apply_filters( 'er_lier_titres', do_shortcode( shortcode_unautop( wpautop( $bio ) ) ) ) ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals
 	$corps   = '';
 	$n       = 0;
 	foreach ( $parties as list( $titre, $ancre, $html ) ) {
