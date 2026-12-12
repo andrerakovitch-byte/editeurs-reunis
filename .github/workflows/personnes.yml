@@ -1,0 +1,32 @@
+# L'état des biographies (outils/personnes.py) : pour chaque personne du site, si elle a sa biographie, et combien de
+# fois elle revient (ses livres, ses traductions et contributions, les rencontres, le journal). Lu depuis l'API publique
+# et les pages, comme un visiteur. Le résultat va dans un artefact gardé un jour, jamais dans le dépôt.
+name: Recenser les personnes
+
+on:
+  workflow_dispatch:
+    inputs:
+      site:
+        description: "Le site"
+        default: "https://editeursreunis.kinsta.cloud"
+
+permissions:
+  contents: read
+
+jobs:
+  recenser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v5
+      - name: Les outils
+        run: pip install --quiet beautifulsoup4==4.12.3
+      - name: Recenser
+        env:
+          SITE: ${{ inputs.site }}
+        run: python3 -u outils/personnes.py --site "$SITE" --sortie personnes | tee -a "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: personnes
+          path: personnes.json
+          retention-days: 1
