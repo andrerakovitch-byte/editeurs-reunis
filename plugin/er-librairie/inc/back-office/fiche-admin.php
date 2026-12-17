@@ -88,7 +88,8 @@ add_action(
 	'load-post.php',
 	function () {
 		$id = isset( $_GET['post'] ) ? absint( $_GET['post'] ) : 0; // phpcs:ignore WordPress.Security.NonceVerification
-		if ( $id && 'product' === get_post_type( $id ) && empty( $_GET['complet'] ) && ( $_GET['action'] ?? '' ) === 'edit' ) { // phpcs:ignore WordPress.Security.NonceVerification
+		$action = isset( $_GET['action'] ) ? sanitize_key( wp_unslash( $_GET['action'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification
+		if ( $id && 'product' === get_post_type( $id ) && empty( $_GET['complet'] ) && 'edit' === $action ) { // phpcs:ignore WordPress.Security.NonceVerification
 			wp_safe_redirect( er_fiche_adresse( $id ) );
 			exit;
 		}
@@ -98,7 +99,8 @@ add_action(
 	'load-post-new.php',
 	function () {
 		// Une traduction (Polylang : from_post, new_lang) passe par le formulaire de WooCommerce, qui sait les relier.
-		if ( 'product' === ( $_GET['post_type'] ?? '' ) && empty( $_GET['complet'] ) && empty( $_GET['new_lang'] ) && empty( $_GET['from_post'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification
+		$type = isset( $_GET['post_type'] ) ? sanitize_key( wp_unslash( $_GET['post_type'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification
+		if ( 'product' === $type && empty( $_GET['complet'] ) && empty( $_GET['new_lang'] ) && empty( $_GET['from_post'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification
 			wp_safe_redirect( er_fiche_adresse( 0 ) );
 			exit;
 		}

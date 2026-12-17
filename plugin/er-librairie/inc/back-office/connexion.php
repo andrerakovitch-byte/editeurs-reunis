@@ -39,9 +39,8 @@ add_action(
 	'login_header',
 	function () {
 		$dessin = er_connexion_dessin();
-		$style  = $dessin ? ' style="--er-dessin: url(\'' . esc_url( $dessin ) . '\')"' : '';
 		echo '<div class="er-connexion-logo" aria-hidden="true">'
-			. ( $dessin ? '<span class="er-connexion-dessin"' . $style . '></span>' : '' )
+			. ( $dessin ? '<span class="er-connexion-dessin" style="' . esc_attr( "--er-dessin: url('" . esc_url( $dessin ) . "')" ) . '"></span>' : '' )
 			. esc_html_x( 'Centre Soljenitsyne', 'logo en Garamond', 'er-librairie' ) . '</div>';
 	}
 );

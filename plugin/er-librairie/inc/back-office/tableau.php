@@ -121,6 +121,8 @@ function er_tableau_manques() {
 		return $manques;
 	}
 	global $wpdb;
+	// Des requêtes sans valeur venue de l'extérieur : les noms des tables et des clés sont écrits ici.
+	// phpcs:disable WordPress.DB
 	$livres  = "SELECT p.ID FROM {$wpdb->posts} p WHERE p.post_type = 'product' AND p.post_status = 'publish'
 		AND NOT EXISTS ( SELECT 1 FROM {$wpdb->postmeta} e WHERE e.post_id = p.ID AND e.meta_key = 'er_evenement' AND e.meta_value <> '' )";
 	$sans    = fn( $cles ) => "SELECT COUNT(*) FROM ( $livres ) l WHERE NOT EXISTS ( SELECT 1 FROM {$wpdb->postmeta} m WHERE m.post_id = l.ID AND m.meta_key IN ( $cles ) AND m.meta_value <> '' )";
@@ -134,12 +136,13 @@ function er_tableau_manques() {
 	);
 	$couvertures = 0;
 	if ( function_exists( 'er_couverture_qualite' ) ) {
-		$ids = array_map( 'intval', $wpdb->get_col( $livres ) ); // phpcs:ignore WordPress.DB
+		$ids = array_map( 'intval', $wpdb->get_col( $livres ) );
 		update_meta_cache( 'post', $ids );
 		foreach ( $ids as $id ) {
 			$couvertures += in_array( er_couverture_qualite( $id ), array( 'petite', 'absente' ), true ) ? 1 : 0;
 		}
 	}
+	// phpcs:enable WordPress.DB
 	$manques['couverture'] = $couvertures;
 	set_transient( 'er_tableau_manques', $manques, HOUR_IN_SECONDS );
 	return $manques;
