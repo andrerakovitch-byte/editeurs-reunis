@@ -78,7 +78,7 @@ function er_fiche_champs( $produit ) {
 		_x( 'Pages', 'fiche d’un livre', 'er-librairie' )                => $pages ? $texte( number_format_i18n( $pages ) ) : '',
 		_x( 'Format', 'fiche d’un livre', 'er-librairie' )               => $texte( $produit->get_meta( 'er_format' ) ),
 		_x( 'ISBN', 'fiche d’un livre', 'er-librairie' )                 => $texte( er_isbn( $produit ) ),
-		_x( 'Autres éditions', 'fiche d’un livre', 'er-librairie' )      => $editions( $autres['editions'] ),
+		// « Autres éditions » : un module sous le bouton d'achat (er/fiche-editions, editions.php), plus une ligne ici.
 		_x( 'Les autres volumes', 'fiche d’un livre', 'er-librairie' )   => $editions( $autres['volumes'] ),
 	);
 }

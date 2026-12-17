@@ -1,0 +1,146 @@
+<?php
+/**
+ * « Autres éditions » sur la page d'un livre (17 déc. 2026, « intègre un module autre édition pour un même livre à la
+ * page produit », André) : sous « Ajouter au panier », là où l'on choisit, les autres fiches du même livre, chacune
+ * avec sa couverture, son éditeur et son année, ce qui la distingue (collection, format, langue, occasion) et son prix.
+ *
+ * Le même livre : mêmes auteurs et même titre (er_autres_editions, fiche.php), et la même œuvre dans l'autre langue
+ * (er_continuer_editions, l'index de « Pour aller plus loin », qui rapproche « Патриот » de « Patriote »). La ligne
+ * « Autres éditions » de la fiche et le module « Dans une autre édition » de « Pour aller plus loin » disparaissent :
+ * le module les remplace. Le bloc : er/fiche-editions ; le dessin : 58-fiche-editions.css du thème.
+ *
+ * @package er-librairie
+ */
+
+defined( 'ABSPATH' ) || exit;
+
+/**
+ * Les autres éditions d'un livre, dans l'ordre du module : la même langue d'abord, puis celles en stock, puis les plus
+ * récentes.
+ *
+ * @param int $id Le livre.
+ * @return int[]
+ */
+function er_editions_du_livre( $id ) {
+	$ids = er_autres_editions( $id )['editions'];
+	if ( function_exists( 'er_continuer_index' ) && function_exists( 'er_continuer_editions' ) ) {
+		$ix = er_continuer_index();
+		if ( isset( $ix['livres'][ $id ] ) ) {
+			$ids = array_merge( $ids, er_continuer_editions( $id, $ix )['editions'] );
+		}
+	}
+	$langue = wp_get_post_terms( $id, 'langue', array( 'fields' => 'ids' ) );
+	$langue = is_wp_error( $langue ) ? array() : array_map( 'intval', $langue );
+	$rangs  = array();
+	foreach ( array_unique( array_map( 'intval', $ids ) ) as $autre ) {
+		$p = $autre !== (int) $id ? wc_get_product( $autre ) : null;
+		if ( ! $p || 'publish' !== $p->get_status() || ! $p->is_visible() ) {
+			continue;
+		}
+		$sienne         = wp_get_post_terms( $autre, 'langue', array( 'fields' => 'ids' ) );
+		$sienne         = is_wp_error( $sienne ) ? array() : array_map( 'intval', $sienne );
+		$annee          = function_exists( 'er_nouveaute_annee' ) ? er_nouveaute_annee( $autre ) : 0;
+		$rangs[ $autre ] = array( $sienne === $langue ? 0 : 1, $p->is_in_stock() ? 0 : 1, -$annee, $autre );
+	}
+	uasort( $rangs, fn( $a, $b ) => $a <=> $b );
+	return array_keys( $rangs );
+}
+
+/**
+ * Ce qui décrit une édition : sa parution (« Folio, 2023 ») et ce qui la distingue (collection, format, langue quand
+ * elle diffère du livre de la page, occasion).
+ *
+ * @param int   $autre  L'édition.
+ * @param int[] $langue Les langues du livre de la page.
+ * @return array{parution: string, details: string[]}
+ */
+function er_editions_description( $autre, $langue ) {
+	$ed      = function_exists( 'er_editeur_du_livre' ) ? er_editeur_du_livre( $autre ) : array( 'termes' => array(), 'texte' => (string) get_post_meta( $autre, 'er_editeur', true ) );
+	$editeur = $ed['termes'] ? html_entity_decode( $ed['termes'][0]->name, ENT_QUOTES, 'UTF-8' ) : trim( (string) $ed['texte'] );
+	$co      = function_exists( 'er_collection_du_livre' ) ? er_collection_du_livre( $autre ) : array( 'termes' => array(), 'texte' => (string) get_post_meta( $autre, 'er_collection', true ) );
+	$coll    = $co['termes'] ? html_entity_decode( $co['termes'][0]->name, ENT_QUOTES, 'UTF-8' ) : trim( (string) $co['texte'] );
+	$annee   = function_exists( 'er_nouveaute_annee' ) ? er_nouveaute_annee( $autre ) : 0;
+	$annee   = $annee ? (string) $annee : trim( (string) get_post_meta( $autre, 'er_annee', true ) );
+
+	$details = array();
+	if ( '' !== $coll && mb_strtolower( $coll, 'UTF-8' ) !== mb_strtolower( $editeur, 'UTF-8' ) ) {
+		$details[] = $coll;
+	}
+	$format = trim( (string) get_post_meta( $autre, 'er_format', true ) );
+	if ( '' !== $format && mb_strlen( $format, 'UTF-8' ) <= 24 ) {
+		$details[] = $format;
+	}
+	$sienne = wp_get_post_terms( $autre, 'langue' );
+	if ( $sienne && ! is_wp_error( $sienne ) && ! in_array( (int) $sienne[0]->term_id, $langue, true ) ) {
+		$details[] = mb_strtolower( mb_substr( $sienne[0]->name, 0, 1, 'UTF-8' ), 'UTF-8' ) . mb_substr( $sienne[0]->name, 1, null, 'UTF-8' );
+	}
+	if ( has_term( 'occasion', 'product_tag', $autre ) ) {
+		$details[] = __( 'd’occasion', 'er-librairie' );
+	}
+	$parution = implode( ', ', array_filter( array( $editeur, $annee ), 'strlen' ) );
+	if ( '' === $parution ) {
+		$parution = $details ? array_shift( $details ) : __( 'Une autre édition', 'er-librairie' );
+	}
+	return array(
+		'parution' => $parution,
+		'details'  => $details,
+	);
+}
+
+/**
+ * Le module : rien s'il n'y a pas d'autre édition.
+ *
+ * @param int $id Le livre de la page.
+ */
+function er_fiche_editions( $id ) {
+	$editions = array_slice( er_editions_du_livre( $id ), 0, 6 );
+	if ( ! $editions ) {
+		return '';
+	}
+	$langue = wp_get_post_terms( $id, 'langue', array( 'fields' => 'ids' ) );
+	$langue = is_wp_error( $langue ) ? array() : array_map( 'intval', $langue );
+	$lang   = function ( $texte ) {
+		return preg_match( '/\p{Cyrillic}/u', $texte ) ? ' lang="ru"' : '';
+	};
+	$livres = '';
+	foreach ( $editions as $autre ) {
+		$p = wc_get_product( $autre );
+		if ( function_exists( 'er_couverture_a_remplacer' ) && er_couverture_a_remplacer( $p ) && function_exists( 'er_couverture_typo' ) ) {
+			$couv = er_couverture_typo( $p );
+		} else {
+			$couv = $p->get_image_id() ? wp_get_attachment_image( $p->get_image_id(), 'medium', false, array( 'alt' => '' ) ) : '';
+		}
+		$d       = er_editions_description( $autre, $langue );
+		$details = implode( ' · ', $d['details'] );
+		$prix    = function_exists( 'er_reco_prix' ) ? er_reco_prix( $p ) : esc_html( wp_strip_all_tags( wc_price( wc_get_price_to_display( $p ) ) ) );
+		$livres .= '<li class="er-editions__livre"><a class="er-editions__lien" href="' . esc_url( $p->get_permalink() ) . '">'
+			. ( '' !== $couv ? '<span class="er-editions__couv" aria-hidden="true">' . $couv . '</span>' : '' )
+			. '<span class="er-editions__mots">'
+			. '<span class="er-editions__parution"' . $lang( $d['parution'] ) . '>' . esc_html( $d['parution'] ) . '</span>'
+			. ( '' !== $details ? '<span class="er-editions__details"' . $lang( $details ) . '>' . esc_html( $details ) . '</span>' : '' )
+			. '<span class="er-editions__prix">' . $prix . '</span>'
+			. '</span></a></li>';
+	}
+	$titre = 1 === count( $editions ) ? __( 'Une autre édition', 'er-librairie' ) : __( 'Autres éditions', 'er-librairie' );
+	return '<section class="er-editions" aria-labelledby="er-editions-titre">'
+		. '<h2 class="er-editions__titre" id="er-editions-titre">' . esc_html( $titre ) . '</h2>'
+		. '<ul class="er-editions__liste">' . $livres . '</ul></section>';
+}
+
+add_action(
+	'init',
+	function () {
+		register_block_type(
+			'er/fiche-editions',
+			array(
+				'api_version'     => 3,
+				'uses_context'    => array( 'postId' ),
+				'render_callback' => function ( $attributs, $contenu, $bloc ) {
+					unset( $attributs, $contenu );
+					$id = isset( $bloc->context['postId'] ) ? (int) $bloc->context['postId'] : get_the_ID();
+					return $id && 'product' === get_post_type( $id ) ? er_fiche_editions( $id ) : '';
+				},
+			)
+		);
+	}
+);

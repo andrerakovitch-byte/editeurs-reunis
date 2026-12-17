@@ -1,0 +1,59 @@
+/* --------------------------------------------------------------------------
+   Les autres éditions d'un livre, sous « Ajouter au panier » (er/fiche-editions, inc/editions.php de l'extension ;
+   17 déc. 2026) : un filet court, « Autres éditions » en petit, puis une rangée centrée. Chaque édition : sa
+   couverture en petit, l'éditeur et l'année, ce qui la distingue en gris, le prix. Au téléphone, l'une sous l'autre.
+   -------------------------------------------------------------------------- */
+
+.er-fiche-c .er-editions {
+	max-width: 820px;
+	margin: 44px auto 0;
+	padding-top: 24px;
+	border-top: 1px solid var(--wp--preset--color--filet);
+}
+.er-fiche-c .er-editions__titre {
+	margin: 0 0 20px;
+	font-family: var(--wp--preset--font-family--inter);
+	font-size: 0.8125rem;
+	font-style: normal;
+	font-weight: 500;
+	line-height: 1.4;
+	letter-spacing: normal;
+	text-transform: none;
+	text-align: center;
+	color: var(--wp--preset--color--discret);
+}
+.er-fiche-c .er-editions__liste {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 24px 48px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+.er-fiche-c .er-editions__livre { margin: 0; }
+.er-fiche-c .er-editions__lien {
+	display: flex;
+	align-items: flex-start;
+	gap: 14px;
+	max-width: 260px;
+	color: inherit;
+	text-align: left;
+	text-decoration: none;
+}
+.er-fiche-c .er-editions__couv { flex: none; display: block; width: 46px; }
+.er-fiche-c .er-editions__couv img { display: block; width: 100%; height: auto; box-shadow: var(--er-ombre-livre); }
+.er-fiche-c .er-editions__couv .er-couverture-typo { width: 46px; }
+.er-fiche-c .er-editions__mots { display: flex; flex-direction: column; gap: 2px; min-width: 0; font-size: 0.875rem; line-height: 1.4; }
+.er-fiche-c .er-editions__parution { font-weight: 500; color: var(--wp--preset--color--contrast); }
+.er-fiche-c .er-editions__lien:is(:hover, :focus-visible) .er-editions__parution { text-decoration: underline; text-underline-offset: 3px; }
+.er-fiche-c .er-editions__details { font-size: 0.8125rem; color: var(--wp--preset--color--discret); }
+.er-fiche-c .er-editions__prix { margin-top: 6px; }
+.er-fiche-c .er-editions__prix .er-reco-prix { font-weight: 500; color: var(--wp--preset--color--contrast); }
+.er-fiche-c .er-editions__prix .er-reco-epuise { font-size: 0.8125rem; color: var(--wp--preset--color--discret); }
+
+@media (max-width: 781px) {
+	.er-fiche-c .er-editions { margin-top: 36px; }
+	.er-fiche-c .er-editions__liste { flex-direction: column; align-items: center; gap: 18px; }
+	.er-fiche-c .er-editions__lien { width: 260px; }
+}

@@ -56,6 +56,7 @@ require __DIR__ . '/inc/pages-remplacees.php';
 require __DIR__ . '/inc/corrections.php';
 require __DIR__ . '/inc/nouveautes.php';
 require __DIR__ . '/inc/doublons.php';
+require __DIR__ . '/inc/editions.php';
 require __DIR__ . '/inc/journal.php';
 require __DIR__ . '/inc/journal-une.php';
 require __DIR__ . '/inc/lettre.php';

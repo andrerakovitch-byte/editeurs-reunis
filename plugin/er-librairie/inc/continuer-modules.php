@@ -2118,23 +2118,8 @@ function er_continuer_choisir( $id, $ix, $ctx = array() ) {
 		}
 	}
 
-	// Secondaires : les autres éditions dans la même langue.
-	$memes = array_slice( er_continuer_ranger( $memes, $ix, $id ), 0, 2 );
-	if ( $memes ) {
-		$chez = array_values( array_filter( array_map( $parution, $memes ) ) );
-		$ajouter(
-			array(
-				'type'     => 'editions',
-				'sur'      => 'Le même livre',
-				'titre'    => 1 === count( $memes ) ? 'Dans une autre édition' : 'Dans d’autres éditions',
-				'ligne'    => $chez ? er_continuer_phrase( ( 1 === count( $memes ) ? 'paru ' : '' ) . er_continuer_liste( $chez ) ) : '',
-				'fragment' => 1 === count( $memes ) ? 'une autre édition' : 'd’autres éditions',
-				'livres'   => $memes,
-				'forme'    => 'ligne',
-			),
-			true
-		);
-	}
+	// Les autres éditions dans la même langue ne font plus de module ici : elles sont sous le bouton d'achat
+	// (er/fiche-editions, editions.php, 17 déc. 2026).
 
 	// Secondaires : le traducteur ; à défaut le préfacier, celui qui a établi l'édition ou dirigé l'ouvrage ; pour une
 	// revue, l'un de ceux qui y écrivent.

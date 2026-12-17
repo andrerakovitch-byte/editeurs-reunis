@@ -8,7 +8,8 @@
  * Version C (canevas « La page d'un livre », retenue le 30 nov. 2026) : en haut, le fil d'Ariane (inc/fil.php) ; le livre au centre, sur une bande beige de
  * marge à marge, avec « Feuilleter » dessous quand le livre a des pages à montrer (er/fiche-feuilleter,
  * inc/extraits.php) ; dessous, centrés, les mentions, le titre en Garamond italique, l'auteur en capitales, le prix,
- * puis « Ajouter au panier » ; après un filet, le triptyque des pages types : le mot du libraire à gauche
+ * puis « Ajouter au panier », et sous le bouton les autres éditions du même livre (er/fiche-editions, 17 déc. 2026,
+ * inc/editions.php de l'extension) ; après un filet, le triptyque des pages types : le mot du libraire à gauche
  * (er/fiche-libraire), la présentation au milieu, en Garamond comme le texte des pages types, la fiche à droite
  * (rayon, langue, auteur, référence…) ; « Du même auteur » sous la présentation (er/fiche-auteur). Dessous, de marge
  * à marge, « Pour aller plus loin » : les modules choisis pour ce livre (er/fiche-continuer, inc/continuer.php de
@@ -49,6 +50,8 @@
 		<!-- wp:woocommerce/product-stock-indicator {"className":"er-fiche-stock"} /-->
 
 		<!-- wp:woocommerce/add-to-cart-form {"className":"er-fiche-panier"} /-->
+
+		<!-- wp:er/fiche-editions /-->
 	</div>
 	<!-- /wp:group -->
 
