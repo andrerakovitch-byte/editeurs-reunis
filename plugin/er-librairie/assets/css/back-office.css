@@ -51,9 +51,11 @@ body.wp-admin a:focus { box-shadow: 0 0 0 2px var(--er-pervenche); outline: none
 #adminmenu li.current div.wp-menu-image::before, #adminmenu li.wp-has-current-submenu div.wp-menu-image::before { color: var(--er-encre); }
 #adminmenu .wp-menu-arrow, #adminmenu li.wp-has-current-submenu .wp-menu-arrow { display: none; }
 #adminmenu li.wp-has-current-submenu a.wp-has-current-submenu::after, #adminmenu li.current a.menu-top::after { display: none; }
-#adminmenu .wp-submenu, #adminmenu .wp-has-current-submenu .wp-submenu, #adminmenu .wp-has-current-submenu.opensub .wp-submenu {
+#adminmenu .wp-submenu, #adminmenu .wp-has-current-submenu .wp-submenu, #adminmenu .wp-has-current-submenu.opensub .wp-submenu,
+#adminmenu li.wp-has-current-submenu, #adminmenu li.current {
 	background: var(--er-beige);
 }
+#adminmenu li.wp-has-current-submenu .wp-submenu { width: auto; }
 #adminmenu .wp-submenu a { color: var(--er-discret); font-size: 13px; }
 #adminmenu .wp-submenu a:hover, #adminmenu .wp-submenu a:focus { color: var(--er-encre); background: transparent; box-shadow: none; }
 #adminmenu .wp-submenu li.current a, #adminmenu .wp-submenu li.current a:hover { color: var(--er-encre); font-weight: 600; }
@@ -73,7 +75,8 @@ body.wp-admin a:focus { box-shadow: 0 0 0 2px var(--er-pervenche); outline: none
 
 /* Sur un écran large, le menu s'élargit et perd ses icônes : des mots seuls, comme la barre du site. */
 @media screen and (min-width: 961px) {
-	body:not(.folded) #adminmenuback, body:not(.folded) #adminmenuwrap, body:not(.folded) #adminmenu { width: var(--er-menu); }
+	body:not(.folded) #adminmenuback, body:not(.folded) #adminmenuwrap, body:not(.folded) #adminmenu,
+	body:not(.folded) #adminmenu .wp-submenu { width: var(--er-menu); }
 	body:not(.folded) #wpcontent, body:not(.folded) #wpfooter { margin-left: var(--er-menu); }
 	body:not(.folded) #adminmenu .wp-submenu { left: var(--er-menu); }
 	body:not(.folded) #adminmenu .wp-has-current-submenu .wp-submenu { left: auto; }
@@ -83,7 +86,7 @@ body.wp-admin a:focus { box-shadow: 0 0 0 2px var(--er-pervenche); outline: none
 	body:not(.folded) #adminmenu .wp-submenu-head { padding-left: 22px; }
 	/* Ce qui se cale sur les 160 px du menu de WordPress : l'éditeur de blocs, l'en-tête de WooCommerce. */
 	body:not(.folded):not(.is-fullscreen-mode) .interface-interface-skeleton { left: var(--er-menu); }
-	body:not(.folded) .woocommerce-layout__header { width: calc(100% - var(--er-menu)); }
+	body:not(.folded) .woocommerce-layout__header { left: var(--er-menu); right: 0; width: auto; }
 }
 #adminmenu { margin-top: 12px; }
 #collapse-button { color: var(--er-discret); }
@@ -212,3 +215,12 @@ body.wp-admin input[type="checkbox"]:checked::before { filter: grayscale(1) brig
 
 /* Le pied, vide. */
 #wpfooter { color: var(--er-discret); }
+
+/* L'en-tête des pages de WooCommerce (les commandes) : le papier et un filet, pas le gris. */
+.woocommerce-layout__header {
+	background: var(--er-papier);
+	border-bottom: 1px solid var(--er-filet);
+	box-shadow: none;
+}
+.woocommerce-layout__header-wrapper, .woocommerce-layout__activity-panel-tabs { background: transparent; }
+.woocommerce-layout__header .woocommerce-layout__header-heading { font-family: var(--er-garamond); font-size: 24px; font-weight: 400; }

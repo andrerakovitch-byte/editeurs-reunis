@@ -79,6 +79,11 @@ add_filter(
 	99
 );
 
+// Un seul jeu de couleurs pour tous (celui de WordPress, que la feuille recouvre) : un compte réglé sur « Moderne »
+// gardait des bandes bleues. Le choix disparaît de la page du profil.
+add_filter( 'get_user_option_admin_color', fn() => 'fresh' );
+remove_action( 'admin_color_scheme_picker', 'admin_color_scheme_picker' );
+
 // Le pied du back-office : rien (« Merci de faire de WordPress votre outil de création »).
 add_filter( 'admin_footer_text', '__return_empty_string' );
 add_filter( 'update_footer', fn( $texte ) => current_user_can( 'update_core' ) ? $texte : '', 99 );
