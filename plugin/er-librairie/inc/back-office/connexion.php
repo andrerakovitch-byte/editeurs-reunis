@@ -79,8 +79,9 @@ add_filter( 'login_display_language_dropdown', '__return_false' );
 function er_connexion_langues() {
 	$noms    = array( 'fr_FR' => 'Français', 'ru_RU' => 'Русский', 'en_GB' => 'English', 'en_US' => 'English' );
 	$langues = array();
-	foreach ( array_merge( array( 'fr_FR' ), get_available_languages(), array( 'en_US' ) ) as $code ) {
-		if ( isset( $noms[ $code ] ) && ! in_array( $noms[ $code ], $langues, true ) ) {
+	$installees = array_merge( array( 'fr_FR', 'en_US' ), get_available_languages() );
+	foreach ( array_keys( $noms ) as $code ) { // L'ordre de la planche : français, russe, anglais.
+		if ( in_array( $code, $installees, true ) && ! in_array( $noms[ $code ], $langues, true ) ) {
 			$langues[ $code ] = $noms[ $code ];
 		}
 	}

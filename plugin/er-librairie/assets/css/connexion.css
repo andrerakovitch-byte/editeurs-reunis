@@ -162,10 +162,13 @@ body.login:not(.interim-login) #loginform .forgetmenot {
 	position: fixed;
 	left: var(--er-marge);
 	bottom: 24px;
+	height: 19px;
 	margin: 0;
+	padding: 0;
 	display: flex;
 	align-items: center;
 	gap: 9px;
+	line-height: 19px;
 }
 body.login:not(.interim-login) #loginform .forgetmenot label { font-size: 13px; }
 body.login:not(.interim-login) input[type="checkbox"] {
@@ -192,8 +195,9 @@ body.login:not(.interim-login) .er-connexion-pied {
 	display: flex;
 	align-items: center;
 	gap: 26px;
+	height: 19px;
 	font-size: 13px;
-	line-height: 1.4;
+	line-height: 19px;
 }
 body.login:not(.interim-login) .er-connexion-pied a { color: #9DB5F5; text-decoration: none; }
 body.login:not(.interim-login) .er-connexion-pied a:hover, body.login:not(.interim-login) .er-connexion-pied a:focus { color: var(--er-papier); }
