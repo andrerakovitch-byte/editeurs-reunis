@@ -47,15 +47,57 @@ add_action(
 add_filter( 'login_headerurl', fn() => home_url( '/' ) );
 add_filter( 'login_headertext', fn() => get_bloginfo( 'name' ) );
 
-// « Se souvenir de moi » : « Rester connecté », sur cette page seulement.
+// Les mots de la planche, sur cette page seulement : « Rester connecté », « Adresse e-mail ou identifiant ».
 add_filter(
 	'gettext',
 	function ( $traduction, $texte, $domaine ) {
-		if ( 'default' === $domaine && 'Remember Me' === $texte && isset( $GLOBALS['pagenow'] ) && 'wp-login.php' === $GLOBALS['pagenow'] ) {
-			return __( 'Rester connecté', 'er-librairie' );
+		if ( 'default' !== $domaine || ! isset( $GLOBALS['pagenow'] ) || 'wp-login.php' !== $GLOBALS['pagenow'] ) {
+			return $traduction;
 		}
-		return $traduction;
+		$mots = array(
+			'Remember Me'               => __( 'Rester connecté', 'er-librairie' ),
+			'Username or Email Address' => __( 'Adresse e-mail ou identifiant', 'er-librairie' ),
+		);
+		return $mots[ $texte ] ?? $traduction;
 	},
 	10,
 	3
+);
+
+// Les langues : en mots, en bas à droite, à côté de « Mot de passe oublié ? » (la liste déroulante de WordPress est
+// remplacée ; wp-login.php retient la langue choisie par ?wp_lang=).
+add_filter( 'login_display_language_dropdown', '__return_false' );
+
+/**
+ * Les langues du back-office installées sur le site, dans leur propre langue.
+ *
+ * @return array<string, string> Code de la langue => son nom.
+ */
+function er_connexion_langues() {
+	$noms    = array( 'fr_FR' => 'Français', 'ru_RU' => 'Русский', 'en_GB' => 'English', 'en_US' => 'English' );
+	$langues = array();
+	foreach ( array_merge( array( 'fr_FR' ), get_available_languages(), array( 'en_US' ) ) as $code ) {
+		if ( isset( $noms[ $code ] ) && ! in_array( $noms[ $code ], $langues, true ) ) {
+			$langues[ $code ] = $noms[ $code ];
+		}
+	}
+	return $langues;
+}
+
+add_action(
+	'login_footer',
+	function () {
+		$action = isset( $_REQUEST['action'] ) ? sanitize_key( wp_unslash( $_REQUEST['action'] ) ) : 'login'; // phpcs:ignore WordPress.Security.NonceVerification
+		$lien   = 'login' === $action
+			? '<a class="er-connexion-oubli" href="' . esc_url( wp_lostpassword_url() ) . '">' . esc_html__( 'Mot de passe oublié ?', 'er-librairie' ) . '</a>'
+			: '<a class="er-connexion-oubli" href="' . esc_url( wp_login_url() ) . '">' . esc_html__( 'Revenir à la connexion', 'er-librairie' ) . '</a>';
+		$ici    = determine_locale();
+		$mots   = array();
+		foreach ( er_connexion_langues() as $code => $nom ) {
+			$mots[] = $code === $ici
+				? '<span aria-current="true">' . esc_html( $nom ) . '</span>'
+				: '<a href="' . esc_url( add_query_arg( 'wp_lang', $code, wp_login_url() ) ) . '" lang="' . esc_attr( substr( $code, 0, 2 ) ) . '">' . esc_html( $nom ) . '</a>';
+		}
+		echo '<div class="er-connexion-pied">' . $lien . ( count( $mots ) > 1 ? '<span class="er-connexion-langues">' . implode( ' · ', $mots ) . '</span>' : '' ) . '</div>'; // phpcs:ignore WordPress.Security.EscapeOutput
+	}
 );

@@ -30,7 +30,8 @@ body.login:not(.interim-login) .er-connexion-logo {
 	top: max(96px, 24vh);
 	font-family: "EB Garamond", Garamond, "Times New Roman", serif;
 	font-weight: 400;
-	font-size: clamp(40px, calc((100vw - 2 * var(--er-marge)) / 8.09), 158px);
+	/* Toute la largeur, sans dépasser le quart de la hauteur (un écran large et bas). */
+	font-size: clamp(40px, min(calc((100vw - 2 * var(--er-marge)) / 8.09), 26vh), 400px);
 	line-height: 1;
 	letter-spacing: -0.01em;
 	font-feature-settings: "liga", "onum";
@@ -178,42 +179,26 @@ body.login:not(.interim-login) input[type="checkbox"] {
 	box-shadow: none;
 }
 body.login:not(.interim-login) input[type="checkbox"]:checked::before { filter: invert(1) brightness(2); margin: -4px 0 0 -4px; }
-body.login:not(.interim-login) #nav {
+/* L'aide de WordPress à côté de « Rester connecté » : pas sur la planche. */
+body.login:not(.interim-login) #loginform .forgetmenot button, body.login:not(.interim-login) #loginform .forgetmenot .dashicons { display: none; }
+body.login:not(.interim-login) #nav, body.login:not(.interim-login) #backtoblog,
+body.login:not(.interim-login) .privacy-policy-page-link, body.login:not(.interim-login) .language-switcher { display: none; }
+
+/* À droite de la même ligne : « Mot de passe oublié ? » puis les langues, en mots. */
+body.login:not(.interim-login) .er-connexion-pied {
 	position: fixed;
 	right: var(--er-marge);
 	bottom: 24px;
-	margin: 0;
-	padding: 0;
+	display: flex;
+	align-items: center;
+	gap: 26px;
 	font-size: 13px;
+	line-height: 1.4;
 }
-body.login:not(.interim-login) #nav a, body.login:not(.interim-login) #nav { color: #9DB5F5; }
-body.login:not(.interim-login) #nav a:hover { color: var(--er-papier); }
-body.login:not(.interim-login) #backtoblog, body.login:not(.interim-login) .privacy-policy-page-link { display: none; }
-
-/* La langue du back-office, discrète, en haut à droite. */
-body.login:not(.interim-login) .language-switcher {
-	position: fixed;
-	top: 22px;
-	right: 32px;
-	padding: 0;
-}
-body.login:not(.interim-login) .language-switcher label .dashicons { color: var(--er-gris); }
-body.login:not(.interim-login) .language-switcher select {
-	background-color: transparent;
-	border: 1px solid var(--er-trait);
-	border-radius: 0;
-	color: var(--er-gris);
-	font-size: 12px;
-	min-height: 28px;
-}
-body.login:not(.interim-login) .language-switcher .button {
-	background: none;
-	border: 1px solid var(--er-trait);
-	border-radius: 0;
-	color: var(--er-gris);
-	min-height: 28px;
-	font-size: 12px;
-}
+body.login:not(.interim-login) .er-connexion-pied a { color: #9DB5F5; text-decoration: none; }
+body.login:not(.interim-login) .er-connexion-pied a:hover, body.login:not(.interim-login) .er-connexion-pied a:focus { color: var(--er-papier); }
+body.login:not(.interim-login) .er-connexion-langues, body.login:not(.interim-login) .er-connexion-langues a { color: var(--er-gris); }
+body.login:not(.interim-login) .er-connexion-langues [aria-current] { color: var(--er-papier); }
 
 /* Les messages (erreur, mot de passe envoyé) : au-dessus du formulaire. */
 body.login:not(.interim-login) #login_error, body.login:not(.interim-login) .message,
@@ -260,7 +245,8 @@ body.login:not(.interim-login) #resetpassform .description, body.login:not(.inte
 		gap: 22px;
 	}
 	body.login:not(.interim-login) form .submit { align-self: flex-start; }
-	body.login:not(.interim-login) #loginform .forgetmenot, body.login:not(.interim-login) #nav { bottom: 40px; }
+	body.login:not(.interim-login) #loginform .forgetmenot { bottom: 52px; }
+	body.login:not(.interim-login) .er-connexion-pied { left: var(--er-marge); right: auto; bottom: 20px; flex-wrap: wrap; gap: 6px 18px; }
 	body.login:not(.interim-login) #login_error, body.login:not(.interim-login) .message { bottom: auto; top: calc(14vh + 72px); left: 24px; right: 24px; }
 	body.login-action-rp:not(.interim-login) #resetpassform { width: auto; right: 24px; }
 }
