@@ -11,7 +11,7 @@ fiche l'ISBN, l'éditeur, la collection, la parution et le nombre de pages. Puis
 - le même titre avec des auteurs différents ou absents ;
 - la même image de couverture.
 Un groupe de même titre et mêmes auteurs est « identique » quand rien ne distingue les fiches (ISBN, éditeur, année,
-langue, pages : égaux ou absents), sinon ce sont peut-être d'autres éditions, à regarder.
+langue, pages, neuf ou d'occasion : égaux ou absents), sinon ce sont peut-être d'autres éditions, à regarder.
 
     python3 outils/doublons.py --site https://editeursreunis.kinsta.cloud --sortie doublons
 """
@@ -157,6 +157,7 @@ def main():
                 'prix': int(prix['price']) / 10**unite if prix.get('price') else None,
                 'en_stock': v.get('is_in_stock'),
                 'image': (v.get('images') or [{}])[0].get('src', ''),
+                'mentions': sorted(html.unescape(t.get('name') or '') for t in v.get('tags') or []),
                 'auteurs': sorted(noms.get(('auteur', i), str(i)) for i in c.get('auteur') or []),
                 'auteurs_ids': sorted(c.get('auteur') or []),
                 'langues': sorted(noms.get(('langue', i), str(i)) for i in c.get('langue') or []),
@@ -193,7 +194,7 @@ def main():
             {
                 k: x.get(k)
                 for k in (
-                    'id', 'titre', 'auteurs', 'langues', 'editeurs', 'parution', 'isbn', 'sku', 'pages', 'prix',
+                    'id', 'titre', 'auteurs', 'langues', 'editeurs', 'parution', 'isbn', 'sku', 'pages', 'prix', 'mentions',
                     'en_stock', 'image', 'lien',
                 )
             }
@@ -218,6 +219,7 @@ def main():
                 ('parution', distinct(g, 'parution', cle)),
                 ('pages', distinct(g, 'pages', cle)),
                 ('langue', {','.join(x['langues']) for x in g if x['langues']}),
+                ('état', {'occasion' if any(cle(m) == 'occasion' for m in x['mentions']) else 'neuf' for x in g}),
             )
             if len(valeurs) > 1
         ]
