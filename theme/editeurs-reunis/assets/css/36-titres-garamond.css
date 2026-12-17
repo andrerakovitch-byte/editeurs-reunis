@@ -280,10 +280,12 @@ html:is(.er-titres-grands, .er-titres-tres-grands) :is(.er-livres .er-carte__tit
 	letter-spacing: -0.005em !important;
 	font-feature-settings: "liga", "onum";
 }
-/* La grille : 21 px à 1 440 px, 19 au téléphone. */
+/* La grille : 21 px à 1 440 px, 19 au téléphone. Le nom à un œil du titre (case 1b de la planche « Les titres de
+   liste », 17 déc. 2026) : du bas des jambages du titre au haut des capitales du nom, l'œil du nom (7 px) ; le prix
+   s'écarte au moins d'autant. */
 html:is(.er-titres-grands, .er-titres-tres-grands) .er-livres:not(.er-livres--liste) .er-carte .er-carte__titre { margin: 14px 8px 0 0; font-size: clamp(1.1875rem, 1.46vw, 1.3125rem); line-height: 1.12; text-wrap: balance; }
 html:is(.er-titres-grands, .er-titres-tres-grands) .er-livres:not(.er-livres--liste) .er-carte .er-carte__mentions:not(:empty) + .er-carte__titre { margin-top: 6px; }
-html:is(.er-titres-grands, .er-titres-tres-grands) .er-livres:not(.er-livres--liste) .er-carte__ligne { margin-top: 8px; }
+html:is(.er-titres-grands, .er-titres-tres-grands) .er-livres:not(.er-livres--liste) .er-carte__ligne { margin-top: 4px; }
 html:is(.er-titres-grands, .er-titres-tres-grands) .er-livres .er-carte__qui {
 	display: block;
 	font-size: 0.8125rem;
@@ -292,7 +294,7 @@ html:is(.er-titres-grands, .er-titres-tres-grands) .er-livres .er-carte__qui {
 	color: var(--wp--preset--color--encre-2);
 }
 html:is(.er-titres-grands, .er-titres-tres-grands) .er-livres .er-carte__qui::after { content: none; }
-html:is(.er-titres-grands, .er-titres-tres-grands) .er-livres:not(.er-livres--liste) .er-carte__combien { display: block; margin-top: 2px; }
+html:is(.er-titres-grands, .er-titres-tres-grands) .er-livres:not(.er-livres--liste) .er-carte__combien { display: block; margin-top: 4px; }
 html:is(.er-titres-grands, .er-titres-tres-grands) .er-livres:not(.er-livres--liste) .er-carte__phrase { margin-top: 12px; }
 /* La liste : le titre en 19 px, l'auteur dessous. */
 html:is(.er-titres-grands, .er-titres-tres-grands) .er-livres--liste .er-carte__titre { font-size: 1.1875rem; line-height: 1.15; }

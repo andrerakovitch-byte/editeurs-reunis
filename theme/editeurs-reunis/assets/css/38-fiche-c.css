@@ -98,10 +98,13 @@
 	text-align: center;
 	text-wrap: balance;
 }
+/* Case 2a de la planche « La tête de la page d'un livre » (17 déc. 2026) : l'œil du nom au quart de celui du titre
+   (20,5 px sous 104, 14 au moins), à un demi-œil du titre (du bas de ses jambages au haut des capitales du nom : la
+   marge suit la taille du titre). Le téléphone garde sa version 3, plus aérée (plus bas). */
 .er-fiche-c .er-fiche-tete .er-fiche-auteur {
 	display: block;
-	margin: 18px 0 0 !important;
-	font-size: 1rem;
+	margin: clamp(6px, calc(1.08vw - 2px), 14px) 0 0 !important;
+	font-size: clamp(0.875rem, 1.42vw, 1.28125rem);
 	font-weight: 500;
 	line-height: 1.4;
 	color: var(--wp--preset--color--encre-2);

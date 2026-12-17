@@ -101,11 +101,14 @@
 	transition: color 0.25s ease;
 }
 .er-index-qui.est-oeuvre { font-style: italic; }
-/* L'auteur d'un livre des nouveautés, comme dans la librairie : en Inter, en bas de casse (D7, 2 déc. 2026). */
+/* L'auteur d'un livre des nouveautés, comme dans la librairie : en Inter, en bas de casse (D7, 2 déc. 2026). Case 2a
+   de la planche « Les titres de liste » (17 déc. 2026) : le nom dans le rapport de la quarte (4:3) entre l'œil du
+   titre et le sien, soit 0,6 fois le titre (24 px sous 40, 18 sous 30, 16 sous 28 au téléphone) ; à un demi-œil du
+   titre (du bas de ses jambages au haut des capitales du nom). */
 .er-index-qui.est-auteur {
-	margin-top: 10px;
+	margin-top: 2px;
 	font-family: Inter, system-ui, sans-serif;
-	font-size: 0.875rem;
+	font-size: clamp(1.125rem, 1.668vw, 1.5rem);
 	font-weight: 500;
 	line-height: 1.4;
 	color: var(--wp--preset--color--encre-2);
@@ -327,7 +330,7 @@
 	.er-index-quand { grid-column: 1 / -1; margin-bottom: 0.25rem; font-size: 1.0625rem; }
 	.er-index-titre { font-size: 1.75rem; line-height: 1.1; }
 	.er-index-qui { margin-top: 6px; font-size: 1.0625rem; }
-	.er-index-qui.est-auteur { margin-top: 8px; font-size: 0.8125rem; }
+	.er-index-qui.est-auteur { margin-top: 2px; font-size: 1rem; }
 	.er-index-vignette { display: block; width: 3.5rem; }
 	.er-index-vignette img,
 	.er-index-vignette .er-couverture-typo { display: block; width: 100%; height: auto; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12), 0 6px 14px rgba(0, 0, 0, 0.1); }

@@ -27,7 +27,8 @@
 .er-fiche-bandeau__couv { flex: none; display: block; width: 36px; }
 .er-fiche-bandeau__couv img { display: block; width: 100%; height: auto; box-shadow: var(--er-ombre-livre); }
 .er-fiche-bandeau__couv .er-couverture-typo { width: 36px; }
-.er-fiche-bandeau__mots { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+/* Le nom à un œil du titre, comme dans la grille (1b, 17 déc. 2026). */
+.er-fiche-bandeau__mots { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 5px; }
 .er-fiche-bandeau__titre {
 	overflow: hidden;
 	font-family: "EB Garamond", Garamond, "Times New Roman", serif;

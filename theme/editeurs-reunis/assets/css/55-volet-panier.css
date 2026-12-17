@@ -131,8 +131,9 @@ html.er-volet-ouvert .er-volet.est-feuille { transform: none; }
 }
 .er-volet-nom:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
 .er-volet-prix { flex: none; font-size: 0.9375rem; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+/* Le nom à un œil du titre, comme dans la grille (1b, 17 déc. 2026). */
 .er-volet-auteur {
-	margin: 8px 0 0;
+	margin: 4px 0 0;
 	font-size: 0.8125rem;
 	font-weight: 500;
 	line-height: 1.4;
