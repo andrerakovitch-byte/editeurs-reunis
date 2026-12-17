@@ -51,14 +51,17 @@ add_filter( 'login_headertext', fn() => get_bloginfo( 'name' ) );
 add_filter(
 	'gettext',
 	function ( $traduction, $texte, $domaine ) {
-		if ( 'default' !== $domaine || ! isset( $GLOBALS['pagenow'] ) || 'wp-login.php' !== $GLOBALS['pagenow'] ) {
+		// On ne traduit qu'au besoin, et jamais depuis soi-même : une traduction chargée trop tôt fait écrire un
+		// avertissement, traduit à son tour, qui repasserait ici sans fin (la page ne répondait plus).
+		static $dedans = false;
+		if ( $dedans || 'default' !== $domaine || ! in_array( $texte, array( 'Remember Me', 'Username or Email Address' ), true )
+			|| ! isset( $GLOBALS['pagenow'] ) || 'wp-login.php' !== $GLOBALS['pagenow'] ) {
 			return $traduction;
 		}
-		$mots = array(
-			'Remember Me'               => __( 'Rester connecté', 'er-librairie' ),
-			'Username or Email Address' => __( 'Adresse e-mail ou identifiant', 'er-librairie' ),
-		);
-		return $mots[ $texte ] ?? $traduction;
+		$dedans     = true;
+		$traduction = 'Remember Me' === $texte ? __( 'Rester connecté', 'er-librairie' ) : __( 'Adresse e-mail ou identifiant', 'er-librairie' );
+		$dedans     = false;
+		return $traduction;
 	},
 	10,
 	3
