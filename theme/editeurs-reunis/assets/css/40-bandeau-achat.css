@@ -15,7 +15,8 @@
 	box-sizing: border-box;
 	min-height: 76px;
 	padding: 12px var(--wp--style--root--padding-right) 12px var(--wp--style--root--padding-left);
-	background: rgba(254, 252, 248, 0.97);
+	/* Opaque : à 97 %, le grand titre du livre, juste sous le bas de l'écran, se voyait au travers (17 déc. 2026). */
+	background: var(--wp--preset--color--base);
 	border-top: 1px solid var(--wp--preset--color--filet);
 	box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.06);
 	transform: translateY(100%);
