@@ -100,7 +100,7 @@
 }
 /* Case 2a de la planche « La tête de la page d'un livre » (17 déc. 2026) : l'œil du nom au quart de celui du titre
    (20,5 px sous 104, 14 au moins), à un demi-œil du titre (du bas de ses jambages au haut des capitales du nom : la
-   marge suit la taille du titre). Le téléphone garde sa version 3, plus aérée (plus bas). */
+   marge suit la taille du titre). Le téléphone aussi (plus bas). */
 .er-fiche-c .er-fiche-tete .er-fiche-auteur {
 	display: block;
 	margin: clamp(6px, calc(1.08vw - 2px), 14px) 0 0 !important;
@@ -205,7 +205,8 @@
 	.er-fiche-c .er-fiche-bande .woocommerce-product-gallery .woocommerce-product-gallery__image img { max-height: 345px; }
 	.er-fiche-bande .er-fiche-typo .er-couverture-typo { width: 230px; }
 	.er-fiche-c .er-fiche-tete .er-mentions { margin-bottom: 20px !important; }
-	.er-fiche-c .er-fiche-tete .er-fiche-auteur { margin-top: 26px !important; font-size: 0.875rem; }
+	/* Le nom à un demi-œil du titre, comme sur ordinateur (2a, André, 17 déc. 2026) : 14 px sous 46. */
+	.er-fiche-c .er-fiche-tete .er-fiche-auteur { margin-top: 5px !important; font-size: 0.875rem; }
 	.er-fiche-c .er-fiche-prix { margin-top: 44px !important; font-size: 1.375rem; }
 	.er-fiche-c .er-fiche-panier { margin-top: 20px !important; }
 	.er-fiche-c > .er-fiche-triptyque { margin-top: 56px !important; padding-bottom: 64px; }
