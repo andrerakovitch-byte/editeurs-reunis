@@ -54,6 +54,27 @@
 .er-fiche-c .er-fiche-bande .woocommerce-product-gallery .flex-control-thumbs li img:hover { opacity: 1; }
 .er-fiche-bande .er-feuilleter { margin-top: 32px !important; }
 
+/* Le livre à toute la hauteur de l'écran (17 déc. 2026, inc/couverture-ecran.php) : la bande va du fil d'Ariane au
+   bas de l'écran, moins le bandeau d'achat ; la couverture prend la hauteur qui reste (moins les vignettes et
+   « Feuilleter »), sans dépasser la largeur ni 115 % de la hauteur de sa photo. Les mesures viennent du script posé
+   après la bande : --er-bande-haut (où elle commence), --er-bande-bas (le bandeau), --er-bande-extra (ce qui tient sous
+   la couverture), --er-couv-ratio et --er-couv-max (la photo). */
+.er-fiche-c > .er-fiche-bande.a-l-ecran {
+	--er-bande-marge: 48px;
+	--er-couv-h: min(var(--er-couv-max, 2400px), calc(100svh - var(--er-bande-haut, 0px) - 2 * var(--er-bande-marge) - var(--er-bande-bas, 0px) - var(--er-bande-extra, 0px)));
+	box-sizing: border-box;
+	min-height: calc(100svh - var(--er-bande-haut, 0px));
+	justify-content: center;
+	padding-top: var(--er-bande-marge);
+	padding-bottom: calc(var(--er-bande-marge) + var(--er-bande-bas, 0px));
+}
+.er-fiche-c .er-fiche-bande.a-l-ecran .woocommerce-product-gallery { width: min(100%, calc(var(--er-couv-h) * var(--er-couv-ratio, 0.68))) !important; }
+.er-fiche-c .er-fiche-bande.a-l-ecran .woocommerce-product-gallery .woocommerce-product-gallery__image img { width: 100% !important; max-height: none; }
+.er-fiche-c .er-fiche-bande.a-l-ecran .er-fiche-typo .er-couverture-typo { width: min(100%, calc(var(--er-couv-h) * 2 / 3)); max-width: none; }
+@media (max-width: 781px) {
+	.er-fiche-c > .er-fiche-bande.a-l-ecran { --er-bande-marge: 28px; }
+}
+
 /* La tête, centrée : les mentions, le titre, l'auteur, le prix, puis le bouton. */
 .er-fiche-c > .er-fiche-tete { padding: 56px var(--wp--style--root--padding-right) 0 var(--wp--style--root--padding-left); text-align: center; }
 .er-fiche-c .er-fiche-tete .er-mentions { justify-content: center; gap: 0; margin: 0 0 12px !important; }
