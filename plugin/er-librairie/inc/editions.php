@@ -123,7 +123,7 @@ function er_fiche_editions( $id ) {
 	}
 	$titre = 1 === count( $editions ) ? __( 'Une autre édition', 'er-librairie' ) : __( 'Autres éditions', 'er-librairie' );
 	return '<section class="er-editions" aria-labelledby="er-editions-titre">'
-		. '<h2 class="er-editions__titre" id="er-editions-titre">' . esc_html( $titre ) . '</h2>'
+		. '<h2 class="er-editions__titre er-petit-titre" id="er-editions-titre">' . esc_html( $titre ) . '</h2>'
 		. '<ul class="er-editions__liste">' . $livres . '</ul></section>';
 }
 

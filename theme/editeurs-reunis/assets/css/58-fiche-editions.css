@@ -2,6 +2,7 @@
    Les autres éditions d'un livre, sous « Ajouter au panier » (er/fiche-editions, inc/editions.php de l'extension ;
    17 déc. 2026) : un filet court, « Autres éditions » en petit, puis une rangée centrée. Chaque édition : sa
    couverture en petit, l'éditeur et l'année, ce qui la distingue en gris, le prix. Au téléphone, l'une sous l'autre.
+   Le titre porte er-petit-titre : il reste en Inter, comme les libellés, hors des titres en Garamond.
    -------------------------------------------------------------------------- */
 
 .er-fiche-c .er-editions {
