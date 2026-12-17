@@ -161,7 +161,7 @@ body.login:not(.interim-login) form .submit .button-primary:focus { box-shadow: 
 body.login:not(.interim-login) #loginform .forgetmenot {
 	position: fixed;
 	left: var(--er-marge);
-	bottom: 24px;
+	bottom: 13px; /* Mesuré sur la bêta : à la hauteur de « Mot de passe oublié ? ». */
 	height: 19px;
 	margin: 0;
 	padding: 0;
