@@ -1,0 +1,214 @@
+/*
+ * Le back-office, habillage B « le papier » (17 déc. 2026, canevas « Le site au propre », page « Le back-office »).
+ * Encre #1C1C1C, encre secondaire #4A4A48, discret #6B6B66, filet #DBD9D4, papier #FEFCF8, bande beige #F3F2EE,
+ * pervenche foncée #4F6AD8 pour les liens. Inter pour tout, EB Garamond pour les titres des pages et des livres.
+ * Les faces des caractères sont ajoutées par inc/back-office/habillage.php.
+ */
+
+:root {
+	--er-encre: #1C1C1C;
+	--er-encre-2: #4A4A48;
+	--er-discret: #6B6B66;
+	--er-filet: #DBD9D4;
+	--er-papier: #FEFCF8;
+	--er-beige: #F3F2EE;
+	--er-beige-fonce: #ECEAE4;
+	--er-pervenche: #4F6AD8;
+	--er-pervenche-pale: #E4EBFD;
+	--er-garamond: "EB Garamond", Garamond, "Times New Roman", serif;
+	--er-inter: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+	--er-menu: 200px;
+}
+
+/* Le fond et les caractères. */
+html.wp-toolbar, body.wp-admin, #wpwrap, #wpcontent, #wpbody, #wpbody-content { background: var(--er-papier); }
+body.wp-admin, body.wp-admin input, body.wp-admin select, body.wp-admin textarea, body.wp-admin button,
+body.wp-admin .wp-core-ui .button, #wpadminbar, #wpadminbar .ab-item, #wpadminbar a.ab-item, #wpadminbar .ab-label,
+#adminmenu, #adminmenu a, #adminmenu .wp-submenu a {
+	font-family: var(--er-inter);
+}
+body.wp-admin { color: var(--er-encre); font-size: 14px; }
+body.wp-admin a { color: var(--er-pervenche); }
+body.wp-admin a:hover, body.wp-admin a:active { color: var(--er-encre); }
+body.wp-admin a:focus { box-shadow: 0 0 0 2px var(--er-pervenche); outline: none; }
+
+/* Le menu, sur la bande beige ; la page en cours, en gras, marquée d'un trait d'encre. */
+#adminmenuback, #adminmenuwrap, #adminmenu { background: var(--er-beige); }
+#adminmenu a { color: var(--er-encre); }
+#adminmenu div.wp-menu-image::before { color: var(--er-discret); }
+#adminmenu li.menu-top:hover > a, #adminmenu li.opensub > a.menu-top, #adminmenu li > a.menu-top:focus {
+	background: var(--er-beige-fonce);
+	color: var(--er-encre);
+}
+#adminmenu li.menu-top:hover div.wp-menu-image::before, #adminmenu li.opensub div.wp-menu-image::before { color: var(--er-encre); }
+#adminmenu li.current a.menu-top, #adminmenu li.wp-has-current-submenu a.wp-has-current-submenu,
+#adminmenu li.wp-has-current-submenu .wp-submenu .wp-submenu-head, .folded #adminmenu li.current.menu-top {
+	background: var(--er-beige);
+	color: var(--er-encre);
+	font-weight: 600;
+	box-shadow: inset 3px 0 0 var(--er-encre);
+}
+#adminmenu li.current div.wp-menu-image::before, #adminmenu li.wp-has-current-submenu div.wp-menu-image::before { color: var(--er-encre); }
+#adminmenu .wp-menu-arrow, #adminmenu li.wp-has-current-submenu .wp-menu-arrow { display: none; }
+#adminmenu li.wp-has-current-submenu a.wp-has-current-submenu::after, #adminmenu li.current a.menu-top::after { display: none; }
+#adminmenu .wp-submenu, #adminmenu .wp-has-current-submenu .wp-submenu, #adminmenu .wp-has-current-submenu.opensub .wp-submenu {
+	background: var(--er-beige);
+}
+#adminmenu .wp-submenu a { color: var(--er-discret); font-size: 13px; }
+#adminmenu .wp-submenu a:hover, #adminmenu .wp-submenu a:focus { color: var(--er-encre); background: transparent; box-shadow: none; }
+#adminmenu .wp-submenu li.current a, #adminmenu .wp-submenu li.current a:hover { color: var(--er-encre); font-weight: 600; }
+/* Les sous-menus qui s'ouvrent au survol d'une autre entrée : une case blanche bordée d'un filet. */
+#adminmenu .wp-not-current-submenu .wp-submenu, .folded #adminmenu .wp-has-current-submenu .wp-submenu {
+	background: #FFFFFF;
+	border: 1px solid var(--er-filet);
+	box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+}
+#adminmenu .wp-not-current-submenu li > a { color: var(--er-encre-2); }
+#adminmenu .awaiting-mod, #adminmenu .update-plugins { background: var(--er-encre); color: var(--er-papier); }
+
+/* Les filets entre les parties : la librairie, la rédaction, le reste. */
+#adminmenu li.wp-menu-separator { height: auto; margin: 0; padding: 12px 0; }
+#adminmenu div.separator { height: 1px; margin: 0 22px; padding: 0; background: var(--er-filet); }
+.folded #adminmenu div.separator { margin: 0 8px; }
+
+/* Sur un écran large, le menu s'élargit et perd ses icônes : des mots seuls, comme la barre du site. */
+@media screen and (min-width: 961px) {
+	body:not(.folded) #adminmenuback, body:not(.folded) #adminmenuwrap, body:not(.folded) #adminmenu { width: var(--er-menu); }
+	body:not(.folded) #wpcontent, body:not(.folded) #wpfooter { margin-left: var(--er-menu); }
+	body:not(.folded) #adminmenu .wp-submenu { left: var(--er-menu); }
+	body:not(.folded) #adminmenu .wp-has-current-submenu .wp-submenu { left: auto; }
+	body:not(.folded) #adminmenu div.wp-menu-image { display: none; }
+	body:not(.folded) #adminmenu div.wp-menu-name { padding: 9px 12px 9px 22px; font-size: 14px; }
+	body:not(.folded) #adminmenu .wp-submenu a { padding-left: 24px; }
+	body:not(.folded) #adminmenu .wp-submenu-head { padding-left: 22px; }
+	/* Ce qui se cale sur les 160 px du menu de WordPress : l'éditeur de blocs, l'en-tête de WooCommerce. */
+	body:not(.folded):not(.is-fullscreen-mode) .interface-interface-skeleton { left: var(--er-menu); }
+	body:not(.folded) .woocommerce-layout__header { width: calc(100% - var(--er-menu)); }
+}
+#adminmenu { margin-top: 12px; }
+#collapse-button { color: var(--er-discret); }
+
+/* La barre du haut : le papier, le nom du site en Garamond. */
+#wpadminbar {
+	background: var(--er-papier);
+	border-bottom: 1px solid var(--er-filet);
+	color: var(--er-encre-2);
+}
+#wpadminbar .ab-item, #wpadminbar a.ab-item, #wpadminbar > #wp-toolbar span.ab-label, #wpadminbar > #wp-toolbar span.noticon {
+	color: var(--er-encre-2);
+}
+#wpadminbar .ab-icon::before, #wpadminbar .ab-item::before, #wpadminbar #adminbarsearch::before { color: var(--er-discret); }
+#wpadminbar .ab-top-menu > li:hover > .ab-item, #wpadminbar .ab-top-menu > li.hover > .ab-item,
+#wpadminbar:not(.mobile) .ab-top-menu > li > .ab-item:focus, #wpadminbar.nojq .quicklinks .ab-top-menu > li > .ab-item:focus {
+	background: var(--er-beige);
+	color: var(--er-encre);
+}
+#wpadminbar .menupop .ab-sub-wrapper, #wpadminbar .shortlink-input {
+	background: #FFFFFF;
+	border: 1px solid var(--er-filet);
+	box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+}
+#wpadminbar .quicklinks .menupop ul li a, #wpadminbar .quicklinks .menupop ul li .ab-item { color: var(--er-encre-2); }
+#wpadminbar .quicklinks .menupop ul li a:hover, #wpadminbar .quicklinks .menupop ul li a:focus { color: var(--er-encre); background: transparent; }
+#wpadminbar #wp-admin-bar-site-name > .ab-item {
+	font-family: var(--er-garamond);
+	font-size: 17px;
+	font-weight: 400;
+	color: var(--er-encre);
+}
+#wpadminbar #wp-admin-bar-site-name > .ab-item::before { display: none; }
+#wpadminbar #wp-admin-bar-my-account.with-avatar > a img { border-color: var(--er-filet); background: var(--er-beige); }
+
+/* Les titres des pages, en Garamond. */
+.wrap h1, .wrap h1.wp-heading-inline {
+	font-family: var(--er-garamond);
+	font-size: 38px;
+	font-weight: 400;
+	line-height: 1.05;
+	letter-spacing: -0.012em;
+	color: var(--er-encre);
+	padding: 18px 0 6px;
+}
+.wrap h1.wp-heading-inline { margin-right: 18px; }
+.wrap h2, .wrap .postbox .hndle, .wrap .postbox-header h2 { color: var(--er-encre); }
+
+/* Les boutons, carrés, à l'encre. */
+.wp-core-ui .button-primary, .wp-core-ui .button-primary:visited {
+	background: var(--er-encre);
+	border-color: var(--er-encre);
+	color: var(--er-papier);
+	border-radius: 2px;
+	box-shadow: none;
+	text-shadow: none;
+}
+.wp-core-ui .button-primary:hover, .wp-core-ui .button-primary:focus { background: #000000; border-color: #000000; color: #FFFFFF; }
+.wp-core-ui .button-primary:focus { box-shadow: 0 0 0 1px var(--er-papier), 0 0 0 3px var(--er-pervenche); }
+.wp-core-ui .button, .wp-core-ui .button-secondary, .wrap .page-title-action, .wrap .add-new-h2 {
+	color: var(--er-encre);
+	border-color: var(--er-encre);
+	background: transparent;
+	border-radius: 2px;
+}
+.wp-core-ui .button:hover, .wp-core-ui .button-secondary:hover, .wrap .page-title-action:hover {
+	background: var(--er-beige);
+	border-color: var(--er-encre);
+	color: var(--er-encre);
+}
+.wp-core-ui .button:focus, .wrap .page-title-action:focus { box-shadow: 0 0 0 2px var(--er-pervenche); border-color: var(--er-encre); }
+.wrap .page-title-action { top: -6px; padding: 5px 12px; font-size: 13px; font-weight: 500; }
+
+/* Les champs. */
+body.wp-admin input[type="text"], body.wp-admin input[type="search"], body.wp-admin input[type="number"],
+body.wp-admin input[type="email"], body.wp-admin input[type="url"], body.wp-admin input[type="password"],
+body.wp-admin input[type="date"], body.wp-admin input[type="datetime-local"], body.wp-admin textarea, body.wp-admin select {
+	border-color: #C9C6BF;
+	border-radius: 2px;
+}
+body.wp-admin input:focus, body.wp-admin textarea:focus, body.wp-admin select:focus {
+	border-color: var(--er-encre);
+	box-shadow: 0 0 0 1px var(--er-pervenche);
+	outline: none;
+}
+body.wp-admin input[type="checkbox"]:checked::before { filter: grayscale(1) brightness(0.3); }
+
+/* Les listes : pas de zébrures, des filets ; l'en-tête au trait d'encre. */
+.wp-list-table, .widefat { border: 0; background: transparent; box-shadow: none; }
+.wp-list-table thead th, .wp-list-table thead td, .wp-list-table tfoot th, .wp-list-table tfoot td {
+	font-size: 12px;
+	font-weight: 500;
+	color: var(--er-discret);
+	border-bottom: 1px solid var(--er-encre);
+}
+.wp-list-table thead th a, .wp-list-table tfoot th a { color: var(--er-discret); }
+.striped > tbody > :nth-child(odd), ul.striped > :nth-child(odd), .alternate { background: transparent; }
+.wp-list-table tbody tr td, .wp-list-table tbody tr th { border-bottom: 1px solid var(--er-filet); }
+.wp-list-table tbody tr:hover { background: #FFFFFF; }
+.wp-list-table .row-title { color: var(--er-encre); }
+/* Les titres des livres, en Garamond italique, comme sur le site. */
+.post-type-product .wp-list-table .column-name .row-title {
+	font-family: var(--er-garamond);
+	font-style: italic;
+	font-size: 20px;
+	font-weight: 400;
+	line-height: 1.12;
+}
+.post-type-product .wp-list-table .column-thumb img { box-shadow: 0 1px 2px rgba(0, 0, 0, 0.18); }
+.post-type-product .wp-list-table .column-is_in_stock mark.instock { color: #2F6B4F; background: none; font-weight: 400; }
+.post-type-product .wp-list-table .column-is_in_stock mark.outofstock { color: var(--er-discret); background: none; font-weight: 400; }
+.subsubsub { color: var(--er-encre-2); }
+.subsubsub a .count, .subsubsub a.current .count { color: var(--er-discret); }
+.subsubsub a.current { color: var(--er-encre); font-weight: 600; }
+.tablenav .tablenav-pages a, .tablenav-pages-navspan { border-radius: 2px; }
+
+/* Les boîtes. */
+.postbox, .stuffbox, .wp-editor-container, #poststuff .postbox, .woocommerce_options_panel, .card {
+	background: #FFFFFF;
+	border-color: var(--er-filet);
+	box-shadow: none;
+}
+.postbox .postbox-header { border-bottom-color: var(--er-filet); }
+.postbox .hndle, .postbox-header h2 { font-size: 14px; font-weight: 600; }
+.notice, div.updated, div.error { box-shadow: none; border-top: 1px solid var(--er-filet); border-right: 1px solid var(--er-filet); border-bottom: 1px solid var(--er-filet); }
+
+/* Le pied, vide. */
+#wpfooter { color: var(--er-discret); }

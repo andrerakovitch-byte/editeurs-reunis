@@ -1,0 +1,32 @@
+/*
+ * La barre d'administration, sur le site : l'habillage B du back-office (17 déc. 2026). Les caractères sont ceux du
+ * thème, déjà chargés par la page.
+ */
+#wpadminbar {
+	background: #FEFCF8;
+	border-bottom: 1px solid #DBD9D4;
+	color: #4A4A48;
+}
+#wpadminbar, #wpadminbar .ab-item, #wpadminbar a.ab-item, #wpadminbar > #wp-toolbar span.ab-label {
+	font-family: Inter, system-ui, sans-serif;
+	color: #4A4A48;
+}
+#wpadminbar .ab-icon::before, #wpadminbar .ab-item::before { color: #6B6B66; }
+#wpadminbar .ab-top-menu > li:hover > .ab-item, #wpadminbar .ab-top-menu > li.hover > .ab-item,
+#wpadminbar:not(.mobile) .ab-top-menu > li > .ab-item:focus {
+	background: #F3F2EE;
+	color: #1C1C1C;
+}
+#wpadminbar .menupop .ab-sub-wrapper {
+	background: #FFFFFF;
+	border: 1px solid #DBD9D4;
+	box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+}
+#wpadminbar .quicklinks .menupop ul li a, #wpadminbar .quicklinks .menupop ul li .ab-item { color: #4A4A48; }
+#wpadminbar .quicklinks .menupop ul li a:hover { color: #1C1C1C; background: transparent; }
+#wpadminbar #wp-admin-bar-site-name > .ab-item {
+	font-family: "EB Garamond", Garamond, "Times New Roman", serif;
+	font-size: 17px;
+	color: #1C1C1C;
+}
+#wpadminbar #wp-admin-bar-site-name > .ab-item::before { display: none; }

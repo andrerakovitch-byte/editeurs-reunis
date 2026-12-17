@@ -64,6 +64,13 @@ require __DIR__ . '/inc/expositions.php';
 require __DIR__ . '/inc/collections.php';
 require __DIR__ . '/inc/personnes.php';
 require __DIR__ . '/inc/audit.php';
+// Le back-office (17 déc. 2026) : les profils, le menu, l'habillage, la connexion, le tableau de bord, la fiche d'un livre.
+require __DIR__ . '/inc/back-office/profils.php';
+require __DIR__ . '/inc/back-office/menus.php';
+require __DIR__ . '/inc/back-office/habillage.php';
+require __DIR__ . '/inc/back-office/connexion.php';
+require __DIR__ . '/inc/back-office/tableau.php';
+require __DIR__ . '/inc/back-office/fiche-admin.php';
 
 /* Les langues --------------------------------------------------------------------------------------------------
  *

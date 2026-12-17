@@ -1,0 +1,192 @@
+/*
+ * La fiche d'un livre, « comme sur le site » (C, 17 déc. 2026) : la bande de la couverture, le titre en grand, l'auteur,
+ * le prix ; le mot du libraire, la présentation, le tableau des détails. Les champs n'ont pas de cadre : un trait
+ * pointillé dit qu'on peut y écrire, un trait d'encre qu'on y écrit.
+ */
+
+.er-fiche-ecran { margin: 0 20px 0 0; padding: 0; }
+.er-fiche-ecran > .notice { margin: 14px 0 0; }
+.er-fiche { margin: 0 -20px 0 -20px; }
+.er-fiche input, .er-fiche select, .er-fiche textarea { font-family: inherit; }
+
+/* Les champs sans cadre. */
+.er-fiche input[type="text"], .er-fiche input:not([type]), .er-fiche input[type="number"], .er-fiche textarea, .er-fiche select {
+	background: transparent;
+	border: 0;
+	border-bottom: 1px dashed #8C8C87;
+	border-radius: 0;
+	box-shadow: none;
+	color: var(--er-encre);
+	padding: 2px 0;
+	min-height: 0;
+}
+.er-fiche input:focus, .er-fiche textarea:focus, .er-fiche select:focus {
+	border-bottom: 1px solid var(--er-encre);
+	box-shadow: none;
+	outline: none;
+	background: #FFFFFF;
+}
+.er-fiche ::placeholder { color: #8C8C87; opacity: 1; }
+
+/* La barre : ce qu'on fait, et les boutons. */
+.er-fiche__barre {
+	position: sticky;
+	top: 32px;
+	z-index: 20;
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	gap: 20px;
+	padding: 10px 20px;
+	background: var(--er-encre);
+	color: var(--er-papier);
+	font-size: 13px;
+}
+.er-fiche__boutons { display: flex; align-items: center; gap: 18px; }
+.er-fiche__boutons a { color: #DBD9D4; text-decoration: none; }
+.er-fiche__boutons a:hover { color: #FFFFFF; }
+.er-fiche__boutons a.er-fiche__annuler { padding: 6px 12px; border: 1px solid #6B6B66; }
+.er-fiche__enregistrer {
+	padding: 7px 14px;
+	background: var(--er-papier);
+	border: 0;
+	color: var(--er-encre);
+	font-size: 13px;
+	font-weight: 500;
+	cursor: pointer;
+}
+.er-fiche__enregistrer:hover { background: #FFFFFF; }
+.er-fiche__enregistrer:focus { outline: 2px solid #9DB5F5; outline-offset: 2px; }
+@media (max-width: 782px) { .er-fiche__barre { top: 46px; flex-wrap: wrap; } }
+
+/* La bande de la couverture. */
+.er-fiche__bande {
+	position: relative;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	min-height: 320px;
+	padding: 34px 20px;
+	background: var(--er-beige);
+}
+.er-fiche__couverture { cursor: pointer; }
+.er-fiche__couverture img {
+	display: block;
+	width: auto;
+	max-width: 260px;
+	height: auto;
+	max-height: 360px;
+	box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12), 0 10px 22px rgba(0, 0, 0, 0.16);
+}
+.er-fiche__sans {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	width: 200px;
+	height: 300px;
+	border: 1px dashed #8C8C87;
+	font-size: 13px;
+	color: var(--er-discret);
+}
+.er-fiche__changer {
+	position: absolute;
+	right: 24px;
+	bottom: 16px;
+	padding: 6px 12px;
+	background: var(--er-papier);
+	border: 0;
+	color: var(--er-pervenche);
+	font-size: 13px;
+	cursor: pointer;
+}
+
+/* La tête : le titre, l'auteur, la vente. */
+.er-fiche__tete {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	padding: 34px 40px 30px;
+	border-bottom: 1px solid var(--er-filet);
+	text-align: center;
+}
+.er-fiche .er-fiche__titre {
+	width: 100%;
+	max-width: 1100px;
+	font-family: var(--er-garamond);
+	font-style: italic;
+	font-size: clamp(2.875rem, 5.4vw, 4.75rem);
+	font-weight: 400;
+	line-height: 1.1;
+	letter-spacing: -0.012em;
+	text-align: center;
+}
+/* Le nom à un demi-œil du titre, comme sur la page (2a, 17 déc. 2026). */
+.er-fiche .er-fiche__auteurs {
+	width: min(100%, 640px);
+	margin-top: 8px;
+	font-size: 18px;
+	font-weight: 500;
+	color: var(--er-encre-2);
+	text-align: center;
+}
+.er-fiche__vente { display: flex; align-items: baseline; gap: 12px; margin-top: 22px; font-size: 22px; font-weight: 500; }
+.er-fiche__prix input { width: 4.2em; font-size: 22px; font-weight: 500; text-align: right; }
+.er-fiche__stock { font-size: 13px; font-weight: 400; color: var(--er-discret); }
+.er-fiche__stock input { width: 3.4em; font-size: 13px; text-align: right; }
+.er-fiche__point { font-size: 13px; color: var(--er-discret); }
+.er-fiche .er-fiche__statut { font-size: 13px; font-weight: 400; color: var(--er-discret); }
+
+/* Le corps : le mot du libraire, la présentation, les détails. */
+.er-fiche__corps {
+	display: grid;
+	grid-template-columns: 240px minmax(0, 1fr) 340px;
+	gap: 40px;
+	align-items: start;
+	padding: 30px 40px 60px;
+}
+@media (max-width: 1200px) {
+	.er-fiche__corps { grid-template-columns: minmax(0, 1fr); }
+}
+.er-fiche__libraire { padding: 18px; background: var(--er-pervenche-pale); }
+.er-fiche__libraire label { display: block; font-size: 12px; color: var(--er-encre-2); }
+.er-fiche .er-fiche__libraire textarea {
+	width: 100%;
+	margin-top: 10px;
+	font-size: 14px;
+	font-weight: 500;
+	line-height: 1.45;
+	resize: none;
+	overflow: hidden;
+}
+.er-fiche__texte .wp-editor-container { border: 0; }
+.er-fiche__texte .mce-toolbar-grp, .er-fiche__texte div.mce-toolbar-grp { background: var(--er-papier); border-bottom: 1px solid var(--er-filet); }
+.er-fiche__texte .mce-panel { background: var(--er-papier); border: 0; }
+.er-fiche__texte .mce-tinymce { box-shadow: none; border: 0; }
+.er-fiche__texte .wp-editor-area { font-family: var(--er-garamond); font-size: 19px; line-height: 1.5; }
+
+.er-fiche__champ {
+	display: flex;
+	align-items: baseline;
+	gap: 12px;
+	padding: 9px 0;
+	border-top: 1px solid var(--er-filet);
+	font-size: 13px;
+}
+.er-fiche__champ:last-child { border-bottom: 1px solid var(--er-filet); }
+.er-fiche__libelle { flex: none; width: 110px; color: var(--er-discret); }
+.er-fiche__valeur { flex: 1; min-width: 0; }
+.er-fiche__valeur input, .er-fiche__valeur select { width: 100%; font-size: 13px; }
+.er-fiche__valeur small { display: block; margin-top: 4px; font-size: 11px; color: var(--er-discret); }
+.er-fiche__choix summary { cursor: pointer; list-style: none; border-bottom: 1px dashed #8C8C87; padding: 2px 0; }
+.er-fiche__choix summary::-webkit-details-marker { display: none; }
+.er-fiche__choix summary::after { content: " ▾"; color: var(--er-discret); }
+.er-fiche__choix[open] summary { border-bottom-color: var(--er-encre); }
+.er-fiche__cases {
+	max-height: 260px;
+	overflow: auto;
+	margin-top: 8px;
+	padding: 8px 10px;
+	background: #FFFFFF;
+	border: 1px solid var(--er-filet);
+}
+.er-fiche__case { display: block; padding: 3px 0 3px calc(var(--niveau, 0) * 16px); }

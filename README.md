@@ -790,6 +790,32 @@ La boutique applique elle-même les lois du livre (`plugin/er-librairie/inc/prix
 
 `wp er prix` relève les remises : permises, ignorées, et pourquoi.
 
+## Le back-office
+
+Dessiné sur le canevas « Le site au propre », page « Le back-office » (17 déc. 2026), et codé dans
+`plugin/er-librairie/inc/back-office/` :
+
+- **Les profils** (`profils.php`) : *Libraire* (les commandes, les livres, les médias ; ni les pages, ni le journal, ni
+  les réglages), *Rédaction* (les rencontres, les expositions, le journal, les vidéos, les pages ; ni les commandes ni
+  les livres), et l'administrateur, qui a tout. On donne un profil à un compte dans Utilisateurs. Les classements des
+  livres (auteurs, éditeurs, sujets…) demandent `er_classer` et `er_gerer_classements`, que l'on a dès qu'on peut écrire
+  un livre ou un article : rien n'a changé pour les autres comptes.
+- **Le menu** (`menus.php`) : Livres, Commandes, Journal ; en trois parties séparées d'un filet (la librairie, la
+  rédaction, le reste). La barre du haut ne garde que le nom du site.
+- **L'habillage** B, « le papier » (`habillage.php`, `assets/css/back-office.css`) : le menu sur le beige, la page en
+  cours marquée d'un trait d'encre, l'Inter et l'EB Garamond du thème, les boutons à l'encre, carrés.
+- **La page de connexion** 2 (`connexion.php`, `assets/css/connexion.css`) : sur l'encre, le logo à toute la largeur
+  (le dessin de la médiathèque sert de masque, son trait est le papier), le formulaire sur une ligne en bas.
+- **Le tableau de bord** B, « la file du jour » (`tableau.php`) : le jour en grand, les commandes à préparer avec leurs
+  livres et un bouton pour les terminer (« Marquer comme expédiée », ou « retirée » pour un retrait à la librairie :
+  la commande passe à « Terminée » et le client reçoit le courriel de WooCommerce) ; à droite, les livres épuisés
+  depuis peu, les fiches à compléter (sans ISBN, sans éditeur, sans année, couverture trop petite : chaque ligne ouvre
+  la liste des livres concernés), les commandes en attente de paiement. La rédaction y voit les prochaines rencontres
+  et les brouillons. Celui de WordPress reste à l'administrateur, sous « Tableau de bord ».
+- **La fiche d'un livre** C, « comme sur le site » (`fiche-admin.php`) : la page du livre, où l'on clique sur un texte
+  pour le changer ; elle remplace le formulaire de WooCommerce pour ouvrir et créer un livre. Le formulaire reste à
+  l'administrateur (« Formulaire complet »), et sert pour ajouter une traduction avec Polylang.
+
 ## Déployer chez Kinsta
 
 Le site est hébergé chez Kinsta (formule Single 20GB, centre de données de Paris). Chaque poussée sur `main` qui

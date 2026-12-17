@@ -1,0 +1,136 @@
+/*
+ * Le tableau de bord B, « la file du jour » (17 déc. 2026) : le jour en grand, les commandes à préparer avec leurs
+ * livres, et à droite ce qu'il faut surveiller.
+ */
+
+.er-tableau { max-width: 1240px; padding-top: 18px; }
+.er-tableau .er-tableau__sur { margin: 0; font-size: 13px; font-weight: 500; color: var(--er-discret); }
+.wrap.er-tableau h1.er-tableau__jour {
+	margin: 8px 0 0;
+	padding: 0;
+	font-size: 46px;
+	line-height: 1;
+}
+.er-tableau .er-tableau__phrase { margin: 12px 0 0; font-size: 15px; color: var(--er-encre-2); }
+.er-tableau .notice { margin: 18px 0 0; }
+
+.er-tableau__colonnes {
+	display: grid;
+	grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr);
+	gap: 36px;
+	align-items: start;
+	margin-top: 28px;
+}
+@media (max-width: 1100px) {
+	.er-tableau__colonnes { grid-template-columns: minmax(0, 1fr); }
+}
+.er-tableau .er-tableau__vide {
+	margin: 0;
+	font-family: var(--er-garamond);
+	font-style: italic;
+	font-size: 22px;
+	color: var(--er-discret);
+}
+
+/* Une commande. */
+.er-commande {
+	margin: 0 0 16px;
+	padding: 20px 24px 16px;
+	background: #FFFFFF;
+	border: 1px solid var(--er-filet);
+}
+.er-commande__tete {
+	display: flex;
+	justify-content: space-between;
+	align-items: baseline;
+	gap: 18px;
+	margin-bottom: 12px;
+}
+.er-commande__numero { font-family: var(--er-garamond); font-size: 24px; line-height: 1.1; color: var(--er-encre); }
+.er-commande__infos { margin-left: 14px; font-size: 13px; color: var(--er-discret); }
+.er-commande__total { flex: none; font-size: 15px; font-weight: 600; }
+.er-commande__livre {
+	display: flex;
+	gap: 14px;
+	align-items: center;
+	padding: 10px 0;
+	border-top: 1px solid var(--er-filet);
+}
+.er-commande__couverture {
+	flex: none;
+	width: 32px;
+	height: 48px;
+	object-fit: contain;
+	box-shadow: 0 1px 2px rgba(0, 0, 0, 0.18);
+}
+.er-commande__couverture--vide { display: block; background: var(--er-beige); box-shadow: none; }
+.er-commande__mots { flex: 1; min-width: 0; }
+/* Le titre puis le nom, à un œil l'un de l'autre (1b, 17 déc. 2026). */
+.er-commande__titre {
+	display: block;
+	font-family: var(--er-garamond);
+	font-style: italic;
+	font-size: 19px;
+	line-height: 1.12;
+	color: var(--er-encre);
+}
+.er-commande__auteur { display: block; margin-top: 4px; font-size: 13px; font-weight: 500; line-height: 1.4; color: var(--er-encre-2); }
+.er-commande__quantite { flex: none; font-size: 14px; }
+.er-commande__note { margin: 8px 0 0; font-family: var(--er-garamond); font-style: italic; font-size: 17px; color: var(--er-encre-2); }
+.er-commande__actions { display: flex; gap: 10px; margin-top: 12px; }
+
+/* À surveiller. */
+.er-tableau h2.er-tableau__intertitre {
+	margin: 0 0 14px;
+	font-family: var(--er-garamond);
+	font-size: 26px;
+	font-weight: 400;
+	line-height: 1.1;
+}
+.er-surveiller {
+	margin: 0 0 14px;
+	padding: 14px 18px;
+	background: #FFFFFF;
+	border: 1px solid var(--er-filet);
+}
+.er-surveiller--pervenche { background: var(--er-pervenche-pale); border-color: var(--er-pervenche-pale); }
+.er-tableau .er-surveiller__titre { margin: 0 0 6px; font-size: 13px; font-weight: 600; }
+.er-tableau a.er-surveiller__livre {
+	display: block;
+	margin-top: 8px;
+	font-family: var(--er-garamond);
+	font-style: italic;
+	font-size: 18px;
+	line-height: 1.2;
+	color: var(--er-encre);
+	text-decoration: none;
+}
+.er-tableau a.er-surveiller__lien { display: inline-block; margin-top: 10px; font-size: 13px; text-decoration: none; }
+.er-tableau a.er-surveiller__ligne {
+	display: flex;
+	justify-content: space-between;
+	gap: 12px;
+	padding: 8px 0;
+	border-top: 1px solid var(--er-filet);
+	font-size: 14px;
+	color: var(--er-encre-2);
+	text-decoration: none;
+}
+.er-tableau a.er-surveiller__ligne:first-of-type { border-top: 0; }
+.er-tableau a.er-surveiller__ligne span:last-child { color: var(--er-pervenche); }
+.er-tableau a.er-surveiller__ligne:hover { color: var(--er-encre); }
+.er-tableau a.er-surveiller__ligne small { display: block; font-size: 12px; color: var(--er-discret); }
+
+/* La rédaction. */
+.er-tableau__redaction { margin-top: 28px; }
+.er-tableau__redaction.est-apres { margin-top: 44px; padding-top: 4px; border-top: 1px solid var(--er-encre); }
+.er-tableau a.er-tableau__rendez-vous {
+	display: block;
+	padding: 12px 0;
+	border-top: 1px solid var(--er-filet);
+	text-decoration: none;
+	color: var(--er-encre);
+}
+.er-tableau__date { display: block; font-size: 13px; color: var(--er-discret); }
+.er-tableau__nom { display: block; margin-top: 4px; font-family: var(--er-garamond); font-size: 22px; line-height: 1.15; }
+.er-tableau__etat { display: inline-block; margin-top: 4px; font-size: 12px; color: var(--er-discret); }

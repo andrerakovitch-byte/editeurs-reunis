@@ -191,7 +191,7 @@ add_action(
 			'woocommerce',
 			__( 'Recherches sans résultat', 'er-librairie' ),
 			__( 'Recherches sans résultat', 'er-librairie' ),
-			'manage_woocommerce',
+			'edit_products', // La libraire aussi (17 déc. 2026, profils du back-office).
 			'er-recherches-vides',
 			'er_recherches_vides_page'
 		);
@@ -232,7 +232,7 @@ function er_recherches_vides_page() {
 add_action(
 	'admin_post_er_recherches_vides_vider',
 	function () {
-		if ( ! current_user_can( 'manage_woocommerce' ) ) {
+		if ( ! current_user_can( 'edit_products' ) ) {
 			wp_die( esc_html__( 'Accès refusé.', 'er-librairie' ) );
 		}
 		check_admin_referer( 'er_recherches_vides_vider' );
