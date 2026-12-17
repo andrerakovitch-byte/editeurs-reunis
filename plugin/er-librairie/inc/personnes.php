@@ -68,6 +68,8 @@ function er_personnes_fusions() {
 		array( 'garder' => 'Андрей Звягинцев', 'nom' => 'Andreï Zviaguintsev', 'fondre' => array( 'Звягинцев' ) ),
 		array( 'garder' => 'Nicolas Berdiaev', 'fondre' => array( 'Nicolas Berdiaeff' ) ),
 		array( 'garder' => 'Anne Hogenhuis', 'fondre' => array( 'Hogenhuis Anne' ) ),
+		// Relevé par la recherche des doublons (17 déc. 2026) ; réuni par inc/doublons.php.
+		array( 'garder' => 'Евгения Каннак', 'fondre' => array( 'Е. Каннак' ) ),
 	);
 }
 
