@@ -807,6 +807,11 @@ Dessiné sur le canevas « Le site au propre », page « Le back-office » (17 d
   de la page (« Livres › *Le Maître et Marguerite* ») ; à droite, une seule recherche (livres, auteurs, commandes ; pour
   la rédaction, ses articles, événements et pages), où mène la touche « / », ce qui attend (les commandes à préparer,
   ou les brouillons), qui mène au tableau de bord, et le prénom. Sur le site, la barre garde le logo et le prénom.
+  Le logo mène au tableau de bord ; « Voir le site » est le gros bouton du bas du menu.
+- **Le menu au téléphone** B, « la pleine page » (`menu-mobile.php`) : sous 782 px, la barre montre le logo et
+  « Menu ≡ », qui ouvre une page entière : la recherche, la librairie en grand en Garamond, la rédaction un cran
+  dessous, le reste sur une ligne ; une entrée qui a des pages s'ouvre sur la sienne (« ‹ Menu » pour revenir) ; au
+  pied, « Voir le site » et le compte.
 - **L'habillage** B, « le papier » (`habillage.php`, `assets/css/back-office.css`) : le menu sur le beige, la page en
   cours marquée d'un trait d'encre, l'Inter et l'EB Garamond du thème, les boutons à l'encre, carrés.
 - **La page de connexion** 2 (`connexion.php`, `assets/css/connexion.css`) : sur l'encre, le logo à toute la largeur
