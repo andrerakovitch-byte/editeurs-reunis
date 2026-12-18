@@ -1,7 +1,8 @@
 /*
  * Le tableau de bord E, « les cartes » (18 déc. 2026) : « Bonjour » et le jour, puis une grille de cartes blanches sur
- * le papier, sur douze colonnes. Le Garamond pour les chiffres et les titres, l'Inter pour le reste ; la pervenche
- * pour ce qui demande d'agir.
+ * le papier, sur douze colonnes. Au back-office, le Garamond est gardé pour les grands titres (« Bonjour », et
+ * l'éphéméride) ; tout le reste en Inter, les titres de livres en italique, les chiffres mis en valeur en Inter moyen
+ * (André, 18 déc.). La pervenche pour ce qui demande d'agir.
  */
 
 .er-tableau { max-width: 1240px; padding-top: 18px; }
@@ -128,7 +129,7 @@
 .er-tableau a.er-carte__suite { display: inline-block; margin-top: 12px; }
 .er-tableau a.er-carte__lien:hover,
 .er-tableau a.er-carte__suite:hover { text-decoration: underline; }
-.er-tableau .er-carte__vide { margin: 0; font-family: var(--er-garamond); font-style: italic; font-size: 19px; line-height: 1.3; color: var(--er-discret); }
+.er-tableau .er-carte__vide { margin: 0; font-size: 14px; line-height: 1.45; color: var(--er-discret); }
 .er-tableau .er-carte__legende { margin: 8px 0 0; font-size: 12px; color: var(--er-discret); }
 .er-tableau .er-carte__sous-titre { margin: 12px 0 2px; font-size: 12px; color: var(--er-discret); }
 .er-tableau .er-carte__sous-titre:first-child { margin-top: 0; }
@@ -156,7 +157,16 @@
 .er-carte__bouton:focus-visible { border-color: var(--er-encre); }
 
 /* Les chiffres. */
-.er-tableau p.er-chiffre { margin: 0; font-family: var(--er-garamond); font-size: 44px; line-height: 0.95; color: var(--er-encre); white-space: nowrap; }
+.er-tableau p.er-chiffre {
+	margin: 0;
+	font-size: 34px;
+	font-weight: 500;
+	line-height: 1;
+	letter-spacing: -0.02em;
+	font-variant-numeric: lining-nums tabular-nums;
+	color: var(--er-encre);
+	white-space: nowrap;
+}
 .er-tableau p.er-chiffre__sous { margin: 8px 0 0; font-size: 13px; color: var(--er-encre-2); }
 .er-tableau p.er-chiffre__plus { margin: 3px 0 0; font-size: 12px; color: var(--er-discret); }
 
@@ -200,10 +210,10 @@
 .er-couvertures .er-couv { width: 27px; height: 40px; }
 .er-titre-livre {
 	display: block;
-	font-family: var(--er-garamond);
 	font-style: italic;
-	font-size: 18px;
-	line-height: 1.15;
+	font-size: 14px;
+	font-weight: 500;
+	line-height: 1.3;
 	color: var(--er-encre);
 }
 .er-auteur { display: block; margin-top: 3px; font-size: 12px; font-weight: 500; color: var(--er-encre-2); }
@@ -235,7 +245,7 @@
 	gap: 18px;
 	margin-bottom: 8px;
 }
-.er-commande__numero { display: block; font-family: var(--er-garamond); font-size: 22px; line-height: 1.1; color: var(--er-encre); }
+.er-commande__numero { display: block; font-size: 15px; font-weight: 600; line-height: 1.3; color: var(--er-encre); }
 .er-commande__infos { display: block; margin-top: 3px; font-size: 13px; color: var(--er-discret); }
 .er-commande__total { flex: none; font-size: 14px; font-weight: 600; }
 .er-commande__livre {
@@ -256,15 +266,15 @@
 .er-commande__mots { flex: 1; min-width: 0; }
 .er-commande__titre {
 	display: block;
-	font-family: var(--er-garamond);
 	font-style: italic;
-	font-size: 18px;
-	line-height: 1.12;
+	font-size: 14px;
+	font-weight: 500;
+	line-height: 1.3;
 	color: var(--er-encre);
 }
 .er-commande__auteur { display: block; margin-top: 3px; font-size: 12px; font-weight: 500; line-height: 1.4; color: var(--er-encre-2); }
 .er-commande__quantite { flex: none; font-size: 13px; color: var(--er-encre-2); }
-.er-commande__note { margin: 8px 0 0; font-family: var(--er-garamond); font-style: italic; font-size: 17px; color: var(--er-encre-2); }
+.er-commande__note { margin: 8px 0 0; font-style: italic; font-size: 13px; color: var(--er-encre-2); }
 .er-commande__actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
 @media (max-width: 782px) {
 	.er-commande__tete { flex-wrap: wrap; gap: 6px 14px; }
@@ -284,16 +294,17 @@
 .er-tableau a.er-livre:first-child { border-top: 0; padding-top: 0; }
 .er-livre__rang {
 	flex: none;
-	width: 20px;
-	font-family: var(--er-garamond);
-	font-size: 28px;
+	width: 18px;
+	font-size: 16px;
+	font-weight: 500;
 	line-height: 1;
+	font-variant-numeric: tabular-nums;
 	color: var(--er-gris);
 	text-align: right;
 }
 .er-livre__mots { flex: 1; min-width: 0; }
 .er-livre__nombre { flex: none; font-size: 13px; color: var(--er-encre-2); }
-.er-livre .er-couv { width: 33px; height: 50px; }
+.er-livre .er-couv { width: 30px; height: 45px; }
 
 /* Épuisés, fiches, recherches. */
 .er-tableau a.er-carte__titre-lien { display: block; padding: 5px 0; text-decoration: none; }
@@ -320,7 +331,7 @@
 	padding: 8px 0;
 	border-bottom: 1px solid var(--er-filet);
 }
-.er-recherche__texte { font-family: var(--er-garamond); font-style: italic; font-size: 18px; line-height: 1.2; }
+.er-recherche__texte { font-size: 14px; line-height: 1.35; color: var(--er-encre); }
 .er-recherche__fois { flex: none; font-size: 13px; color: var(--er-discret); }
 
 /* Les rencontres. */
@@ -334,17 +345,17 @@
 }
 .er-tableau a.er-rencontre:first-child { border-top: 0; padding-top: 0; }
 .er-rencontre__date { flex: none; width: 52px; text-align: center; }
-.er-rencontre__jour { display: block; font-family: var(--er-garamond); font-size: 38px; line-height: 0.95; }
+.er-rencontre__jour { display: block; font-size: 26px; font-weight: 500; line-height: 1; letter-spacing: -0.02em; font-variant-numeric: lining-nums; }
 .er-rencontre__mois { display: block; margin-top: 3px; font-size: 12px; color: var(--er-discret); }
 .er-rencontre__mots { flex: 1; min-width: 0; }
 .er-rencontre__quand { display: block; font-size: 12px; font-weight: 600; color: var(--er-pervenche); }
-.er-rencontre__titre { display: block; margin: 5px 0 9px; font-family: var(--er-garamond); font-size: 19px; line-height: 1.2; }
+.er-rencontre__titre { display: block; margin: 5px 0 9px; font-size: 15px; font-weight: 500; line-height: 1.35; }
 .er-rencontre__places { display: block; margin-top: 6px; font-size: 12px; color: var(--er-encre-2); }
 .er-tableau a.er-rencontre:hover .er-rencontre__titre { color: var(--er-pervenche); }
 
 /* L'exposition. */
 .er-tableau a.er-expo { display: block; text-decoration: none; color: var(--er-encre); }
-.er-expo__titre { display: block; font-family: var(--er-garamond); font-size: 21px; line-height: 1.18; }
+.er-expo__titre { display: block; font-size: 16px; font-weight: 500; line-height: 1.35; }
 .er-expo__quand { display: block; margin: 6px 0 10px; font-size: 13px; color: var(--er-encre-2); }
 .er-expo__image { display: block; width: 100%; height: auto; max-height: 180px; margin-top: 16px; object-fit: cover; }
 
@@ -363,7 +374,7 @@
 	border-bottom: 1px solid var(--er-filet);
 	text-decoration: none;
 }
-.er-paru__titre { display: block; font-family: var(--er-garamond); font-size: 17px; line-height: 1.2; color: var(--er-encre); }
+.er-paru__titre { display: block; font-size: 14px; line-height: 1.35; color: var(--er-encre); }
 .er-tableau a.er-video {
 	display: flex;
 	align-items: center;
@@ -384,7 +395,7 @@
 	border-bottom: 6px solid transparent;
 	border-left: 10px solid var(--er-papier);
 }
-.er-video__titre { font-family: var(--er-garamond); font-size: 16px; line-height: 1.2; }
+.er-video__titre { font-size: 14px; line-height: 1.35; }
 .er-tableau p.er-fait {
 	margin: 0;
 	padding: 8px 0;
@@ -394,7 +405,7 @@
 	color: var(--er-encre);
 }
 .er-fait b { font-weight: 600; }
-.er-fait .er-titre-livre { display: inline; font-size: 15px; }
+.er-fait .er-titre-livre { display: inline; font-size: 13px; }
 .er-fait__quand { display: block; margin-top: 2px; font-size: 12px; color: var(--er-discret); }
 
 /* Les pays, les langues. */

@@ -160,7 +160,7 @@
 #wpadminbar #wp-admin-bar-er-chemin .er-chemin a:hover, #wpadminbar #wp-admin-bar-er-chemin .er-chemin a:focus { color: var(--er-encre); text-decoration: underline; }
 #wpadminbar #wp-admin-bar-er-chemin .er-chemin .er-chemin-sep { color: #8C8C87; }
 #wpadminbar #wp-admin-bar-er-chemin .er-chemin .er-chemin-ici { min-width: 0; overflow: hidden; text-overflow: ellipsis; color: var(--er-encre); }
-#wpadminbar #wp-admin-bar-er-chemin .er-chemin .est-livre { font-family: var(--er-garamond); font-style: italic; font-size: 16px; }
+#wpadminbar #wp-admin-bar-er-chemin .er-chemin .est-livre { font-family: var(--er-inter); font-style: italic; font-size: 13px; }
 @media screen and (max-width: 1100px) {
 	#wpadminbar #wp-admin-bar-er-chemin { display: none; }
 }
@@ -312,7 +312,7 @@
 	white-space: nowrap;
 	text-overflow: ellipsis;
 }
-#wpadminbar #wp-admin-bar-er-chercher .er-chercher-titre.est-livre { font-family: var(--er-garamond); font-style: italic; font-size: 17px; line-height: 1.15; }
+#wpadminbar #wp-admin-bar-er-chercher .er-chercher-titre.est-livre { font-family: var(--er-inter); font-style: italic; font-weight: 500; font-size: 14px; line-height: 1.3; }
 #wpadminbar #wp-admin-bar-er-chercher .er-chercher-sous {
 	display: block;
 	margin-top: 3px;
