@@ -202,6 +202,16 @@ add_action(
 			// L'aperçu « wp-login.php?fond=photos » : les grandes photos du site plutôt que les couvertures d'YMCA-Press.
 			$photos = isset( $_GET['fond'] ) && 'photos' === sanitize_key( wp_unslash( $_GET['fond'] ) ); // phpcs:ignore WordPress.Security.NonceVerification
 			echo $photos ? er_connexion_fond_photos( er_connexion_photos() ) : er_connexion_fond( er_connexion_images() ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- échappé dans ces fonctions.
+			if ( $photos ) {
+				// Provisoire (18 déc.) : ce que trouve l'aperçu, pour comprendre une page sans photo.
+				$essai = get_posts( array( 'post_type' => array( 'er_evenement', 'er_exposition', 'post' ), 'post_status' => 'publish', 'posts_per_page' => 5, 'fields' => 'ids', 'lang' => '', 'meta_key' => '_thumbnail_id' ) ); // phpcs:ignore WordPress.DB.SlowDBQuery
+				$vu    = array();
+				foreach ( $essai as $e ) {
+					$m    = wp_get_attachment_metadata( (int) get_post_thumbnail_id( $e ) );
+					$vu[] = get_post_type( $e ) . ':' . (int) ( $m['width'] ?? 0 ) . 'x' . (int) ( $m['height'] ?? 0 );
+				}
+				echo '<!-- er-photos ' . esc_html( count( er_connexion_photos() ) . ' ; ' . implode( ', ', $vu ) ) . ' -->';
+			}
 		}
 		$dessin = er_connexion_dessin();
 		echo '<div class="er-connexion-logo" aria-hidden="true">'
