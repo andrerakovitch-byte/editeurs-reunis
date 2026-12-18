@@ -48,3 +48,32 @@
 	padding: 0;
 	object-fit: contain;
 }
+
+/* Le coin de la personne connectée (18 déc. 2026) : « Bonjour, [prénom] » sans portrait, comme sur la planche B ;
+   dessous, « Mon profil » et « Se déconnecter », à l'encre. */
+#wpadminbar #wp-admin-bar-my-account > .ab-item { font-size: 13px; color: #4A4A48; }
+#wpadminbar #wp-admin-bar-my-account > .ab-item img.avatar,
+#wpadminbar #wp-admin-bar-my-account > .ab-item .ab-icon { display: none; }
+#wpadminbar #wp-admin-bar-my-account > .ab-sub-wrapper { min-width: 190px; }
+#wpadminbar #wp-admin-bar-user-actions.ab-submenu { padding: 6px 0; }
+#wpadminbar #wp-admin-bar-user-actions > li { margin: 0; }
+#wpadminbar #wp-admin-bar-user-actions .ab-item {
+	height: auto;
+	padding: 0 18px;
+	font-size: 14px;
+	line-height: 34px;
+	color: #1C1C1C;
+}
+#wpadminbar #wp-admin-bar-user-actions .ab-item:hover,
+#wpadminbar #wp-admin-bar-user-actions .ab-item:focus { color: #1C1C1C; background: #F3F2EE; }
+#wpadminbar #wp-admin-bar-user-actions #wp-admin-bar-logout { margin-top: 6px; padding-top: 6px; border-top: 1px solid #DBD9D4; }
+@media screen and (max-width: 782px) {
+	#wpadminbar #wp-admin-bar-my-account > a.ab-item {
+		width: auto;
+		padding: 0 14px;
+		text-indent: 0;
+		font-size: 14px;
+	}
+	#wpadminbar #wp-admin-bar-my-account .er-bonjour { display: none; }
+	#wpadminbar #wp-admin-bar-user-actions .ab-item { font-size: 16px; line-height: 44px; }
+}

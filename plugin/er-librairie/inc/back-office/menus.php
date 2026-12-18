@@ -254,6 +254,50 @@ add_action(
 	1000
 );
 
+// À droite de la barre, « Bonjour, [prénom] » sans portrait, comme sur la planche B ; dessous, « Mon profil » et
+// « Se déconnecter ». Le bloc de WordPress (grand portrait, nom, « Modifier le profil ») s'écrivait en blanc sur le
+// papier : on ne voyait plus que le portrait gris (André, 18 déc.).
+add_action(
+	'admin_bar_menu',
+	function ( $barre ) {
+		if ( ! $barre->get_node( 'my-account' ) ) {
+			return;
+		}
+		$moi    = wp_get_current_user();
+		$prenom = trim( (string) $moi->first_name );
+		if ( '' === $prenom ) {
+			$prenom = '' !== trim( (string) $moi->display_name ) ? (string) $moi->display_name : (string) $moi->user_login;
+		}
+		$barre->add_node(
+			array(
+				'id'    => 'my-account',
+				'title' => '<span class="er-bonjour">' . esc_html__( 'Bonjour,', 'er-librairie' ) . ' </span><span class="er-prenom">' . esc_html( $prenom ) . '</span>',
+				'meta'  => array(
+					'class'      => 'er-compte',
+					'menu_title' => $prenom,
+				),
+			)
+		);
+		$sortie = $barre->get_node( 'logout' );
+		$barre->remove_node( 'user-info' );
+		$barre->remove_node( 'logout' );
+		if ( current_user_can( 'read' ) ) {
+			$barre->add_node(
+				array(
+					'parent' => 'user-actions',
+					'id'     => 'er-mon-profil',
+					'title'  => esc_html__( 'Mon profil', 'er-librairie' ),
+					'href'   => get_edit_profile_url( $moi->ID ),
+				)
+			);
+		}
+		if ( $sortie ) {
+			$barre->add_node( (array) $sortie );
+		}
+	},
+	1001
+);
+
 // Sans le filtre des langues dans la barre, les listes montrent toutes les langues (Polylang garde le dernier choix).
 add_action(
 	'admin_init',
