@@ -32,7 +32,18 @@
 #wpadminbar #wp-admin-bar-site-name > .ab-item::before { display: none; }
 
 /* Le logo du Centre Soljenitsyne dans la barre (18 déc. 2026) : le dessin calé sur le C, comme dans l'en-tête du site. */
-#wpadminbar #wp-admin-bar-site-name .er-barre-logo { display: inline-block; white-space: nowrap; letter-spacing: -0.01em; }
+#wpadminbar #wp-admin-bar-site-name .er-barre-logo {
+	display: inline-block;
+	white-space: nowrap;
+	/* La remise à zéro de la barre donne 13 px et la police du système à chaque élément : le logo redit les siens. */
+	font-family: "EB Garamond", Garamond, "Times New Roman", serif;
+	font-size: 17px;
+	font-weight: 400;
+	line-height: inherit;
+	letter-spacing: -0.01em;
+	font-feature-settings: "liga", "onum";
+	color: #1C1C1C;
+}
 #wpadminbar #wp-admin-bar-site-name .er-barre-logo .er-logo-carre {
 	display: inline-block;
 	width: 0.568em;

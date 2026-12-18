@@ -306,3 +306,241 @@ body.product_page_er-fiche.woocommerce-embed-page #wpbody { margin-top: 0; paddi
 	#wpadminbar #wp-admin-bar-my-account .er-bonjour { display: none; }
 	#wpadminbar #wp-admin-bar-user-actions .ab-item { font-size: 16px; line-height: 44px; }
 }
+
+/*
+ * La barre du haut : le chemin et le comptoir (18 déc. 2026, planches « La barre du haut 6 » ; inc/back-office/barre.php).
+ * 46 px, comme au téléphone. Le logo coiffe la colonne du menu ; un filet tombe sur le bord du menu ; le chemin commence
+ * à l'aplomb du titre de la page (200 + 20 + 2 px). À droite : la recherche, ce qui attend, un filet, le prénom.
+ */
+@media screen and (min-width: 783px) {
+	html.wp-toolbar { --wp-admin--admin-bar--height: 46px; padding-top: 46px; }
+	#wpadminbar { height: 46px; }
+	#wpadminbar .quicklinks > ul > li > .ab-item { height: 46px; line-height: 46px; }
+	.woocommerce-layout__header { top: 46px; }
+	body:not(.is-fullscreen-mode) .interface-interface-skeleton { top: 46px; }
+}
+#wpadminbar #wp-admin-bar-site-name > .ab-item { padding: 0 12px 0 22px; font-size: 19px; }
+/* La remise à zéro de la barre (« #wpadminbar * ») donne 13 px et la police du système à chaque élément : le logo
+   redit son Garamond et sa taille. */
+#wpadminbar #wp-admin-bar-site-name .er-barre-logo {
+	font-family: var(--er-garamond);
+	font-size: 19px;
+	font-weight: 400;
+	line-height: inherit;
+	letter-spacing: -0.01em;
+	font-feature-settings: "liga", "onum";
+	color: var(--er-encre);
+}
+@media screen and (min-width: 961px) {
+	body:not(.folded) #wpadminbar #wp-admin-bar-site-name { width: var(--er-menu); }
+}
+
+/* Le chemin. */
+#wpadminbar #wp-admin-bar-er-chemin { position: relative; max-width: calc(100vw - var(--er-menu) - 760px); overflow: hidden; }
+#wpadminbar #wp-admin-bar-er-chemin::before {
+	content: "";
+	position: absolute;
+	left: 0;
+	top: 14px;
+	width: 1px;
+	height: 18px;
+	background: var(--er-filet);
+}
+#wpadminbar #wp-admin-bar-er-chemin > .ab-item,
+#wpadminbar #wp-admin-bar-er-chemin:hover > .ab-item { display: flex; align-items: center; padding: 0 0 0 22px; background: transparent; }
+#wpadminbar #wp-admin-bar-er-chemin .er-chemin { display: flex; align-items: baseline; gap: 10px; min-width: 0; white-space: nowrap; }
+#wpadminbar #wp-admin-bar-er-chemin .er-chemin a,
+#wpadminbar #wp-admin-bar-er-chemin .er-chemin span {
+	display: inline;
+	height: auto;
+	padding: 0;
+	font-family: var(--er-inter);
+	font-size: 13px;
+	line-height: 46px;
+	color: var(--er-discret);
+	background: transparent;
+}
+#wpadminbar #wp-admin-bar-er-chemin .er-chemin a:hover, #wpadminbar #wp-admin-bar-er-chemin .er-chemin a:focus { color: var(--er-encre); text-decoration: underline; }
+#wpadminbar #wp-admin-bar-er-chemin .er-chemin .er-chemin-sep { color: #8C8C87; }
+#wpadminbar #wp-admin-bar-er-chemin .er-chemin .er-chemin-ici { min-width: 0; overflow: hidden; text-overflow: ellipsis; color: var(--er-encre); }
+#wpadminbar #wp-admin-bar-er-chemin .er-chemin .est-livre { font-family: var(--er-garamond); font-style: italic; font-size: 16px; }
+@media screen and (max-width: 1100px) {
+	#wpadminbar #wp-admin-bar-er-chemin { display: none; }
+}
+
+/* Ce qui attend, puis le filet avant le prénom. */
+#wpadminbar #wp-admin-bar-er-attente { position: relative; }
+#wpadminbar #wp-admin-bar-er-attente::after {
+	content: "";
+	position: absolute;
+	right: 0;
+	top: 14px;
+	width: 1px;
+	height: 18px;
+	background: var(--er-filet);
+}
+#wpadminbar #wp-admin-bar-er-attente > .ab-item,
+#wpadminbar #wp-admin-bar-er-attente:hover > .ab-item { padding: 0 18px; font-size: 13px; color: var(--er-encre); background: transparent; }
+#wpadminbar #wp-admin-bar-er-attente:hover > .ab-item { text-decoration: underline; }
+#wpadminbar #wp-admin-bar-er-attente .er-attente-point {
+	display: inline-block;
+	width: 6px;
+	height: 6px;
+	margin: 0 8px 0 0;
+	border-radius: 50%;
+	background: var(--er-pervenche);
+	vertical-align: 1px;
+}
+
+/* Le prénom, sans « Bonjour », et son chevron. */
+@media screen and (min-width: 783px) {
+	#wpadminbar #wp-admin-bar-my-account .er-bonjour { display: none; }
+	#wpadminbar #wp-admin-bar-my-account > .ab-item { padding: 0 22px 0 18px; color: var(--er-encre); }
+}
+#wpadminbar #wp-admin-bar-my-account .er-prenom::after {
+	content: "";
+	display: inline-block;
+	width: 6px;
+	height: 6px;
+	margin-left: 9px;
+	border-right: 1.3px solid var(--er-discret);
+	border-bottom: 1.3px solid var(--er-discret);
+	transform: translateY(-3px) rotate(45deg);
+}
+
+/* La recherche. */
+#wpadminbar #wp-admin-bar-er-chercher { position: relative; }
+#wpadminbar #wp-admin-bar-er-chercher > .ab-item,
+#wpadminbar #wp-admin-bar-er-chercher:hover > .ab-item { display: flex; align-items: center; padding: 0; background: transparent; }
+#wpadminbar #wp-admin-bar-er-chercher .er-chercher {
+	position: relative;
+	display: flex;
+	align-items: center;
+	width: clamp(220px, 24vw, 340px);
+	height: 30px;
+	box-sizing: border-box;
+	padding: 0 8px 0 11px;
+	background: #FFFFFF;
+	border: 1px solid #C9C6BF;
+}
+#wpadminbar #wp-admin-bar-er-chercher .er-chercher:focus-within { border-color: var(--er-encre); }
+#wpadminbar #wp-admin-bar-er-chercher .er-chercher-champ,
+#wpadminbar #wp-admin-bar-er-chercher .er-chercher-champ:focus {
+	flex: 1;
+	min-width: 0;
+	width: auto;
+	height: 28px;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	background: transparent;
+	box-shadow: none;
+	outline: none;
+	font-family: var(--er-inter);
+	font-size: 13px;
+	line-height: 28px;
+	color: var(--er-encre);
+}
+#wpadminbar #wp-admin-bar-er-chercher .er-chercher-champ::placeholder { color: #8C8C87; opacity: 1; }
+#wpadminbar #wp-admin-bar-er-chercher .er-chercher-touche {
+	flex: none;
+	padding: 0 6px;
+	border: 1px solid var(--er-filet);
+	font-family: var(--er-inter);
+	font-size: 11px;
+	line-height: 16px;
+	color: var(--er-discret);
+	background: transparent;
+}
+#wpadminbar #wp-admin-bar-er-chercher .er-chercher:focus-within .er-chercher-touche { display: none; }
+#wpadminbar #wp-admin-bar-er-chercher .er-chercher-resultats {
+	position: absolute;
+	top: 34px;
+	right: -1px;
+	z-index: 100000;
+	display: block;
+	width: 460px;
+	max-height: calc(100vh - 90px);
+	overflow-y: auto;
+	padding: 4px 0 8px;
+	background: #FFFFFF;
+	border: 1px solid var(--er-filet);
+	box-shadow: 0 10px 26px rgba(0, 0, 0, 0.12);
+	text-align: left;
+}
+#wpadminbar #wp-admin-bar-er-chercher .er-chercher-resultats[hidden] { display: none; }
+#wpadminbar #wp-admin-bar-er-chercher .er-chercher-groupe {
+	margin: 0;
+	padding: 10px 16px 4px;
+	font-family: var(--er-inter);
+	font-size: 11px;
+	font-weight: 600;
+	line-height: 1.4;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+	color: var(--er-discret);
+}
+#wpadminbar #wp-admin-bar-er-chercher .er-chercher-ligne {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	height: auto;
+	padding: 7px 16px;
+	color: var(--er-encre);
+	text-decoration: none;
+	background: transparent;
+}
+#wpadminbar #wp-admin-bar-er-chercher .er-chercher-ligne.est-choisi,
+#wpadminbar #wp-admin-bar-er-chercher .er-chercher-ligne:focus { background: var(--er-beige); color: var(--er-encre); box-shadow: none; }
+#wpadminbar #wp-admin-bar-er-chercher .er-chercher-couv {
+	flex: none;
+	display: block;
+	width: 24px;
+	height: 36px;
+	overflow: hidden;
+	background: var(--er-beige-fonce);
+	box-shadow: 0 1px 2px rgba(0, 0, 0, 0.18);
+}
+#wpadminbar #wp-admin-bar-er-chercher .er-chercher-couv img { display: block; width: 100%; height: 100%; object-fit: cover; }
+#wpadminbar #wp-admin-bar-er-chercher .er-chercher-textes { display: block; min-width: 0; }
+#wpadminbar #wp-admin-bar-er-chercher .er-chercher-titre {
+	display: block;
+	overflow: hidden;
+	font-family: var(--er-inter);
+	font-size: 14px;
+	line-height: 1.3;
+	color: var(--er-encre);
+	white-space: nowrap;
+	text-overflow: ellipsis;
+}
+#wpadminbar #wp-admin-bar-er-chercher .er-chercher-titre.est-livre { font-family: var(--er-garamond); font-style: italic; font-size: 17px; line-height: 1.15; }
+#wpadminbar #wp-admin-bar-er-chercher .er-chercher-sous {
+	display: block;
+	margin-top: 3px;
+	overflow: hidden;
+	font-family: var(--er-inter);
+	font-size: 12px;
+	line-height: 1.35;
+	color: var(--er-encre-2);
+	white-space: nowrap;
+	text-overflow: ellipsis;
+}
+#wpadminbar #wp-admin-bar-er-chercher .er-chercher-rien { margin: 0; padding: 12px 16px 6px; font-family: var(--er-inter); font-size: 13px; line-height: 1.4; color: var(--er-discret); }
+#wpadminbar #wp-admin-bar-er-chercher .er-chercher-tout {
+	display: block;
+	width: 100%;
+	height: auto;
+	margin: 6px 0 0;
+	padding: 10px 16px 2px;
+	border: 0;
+	border-top: 1px solid var(--er-filet);
+	background: none;
+	box-shadow: none;
+	text-align: left;
+	font-family: var(--er-inter);
+	font-size: 13px;
+	line-height: 1.4;
+	color: var(--er-pervenche);
+	cursor: pointer;
+}
+#wpadminbar #wp-admin-bar-er-chercher .er-chercher-tout:hover { color: var(--er-encre); }

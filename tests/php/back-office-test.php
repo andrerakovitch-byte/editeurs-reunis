@@ -70,3 +70,49 @@ function test_back_office_le_sous_menu_des_livres() {
 			'edit-tags.php?taxonomy=er_editeur&amp;post_type=product', 'er-couvertures', 'product-reviews' ) )
 	);
 }
+
+function test_back_office_la_barre_libelle_sans_pastille() {
+	egal( 'Commandes', er_barre_libelle( 'Commandes <span class="awaiting-mod count-3"><span class="pending-count">3</span></span>' ) );
+	egal( 'L’Art de disparaître', er_barre_libelle( 'L&rsquo;Art de disparaître' ) );
+}
+
+function test_back_office_la_barre_le_chemin() {
+	$menu = array(
+		array( 'Livres', 'edit_products', 'edit.php?post_type=product' ),
+		array( 'Commandes <span class="awaiting-mod">2</span>', 'edit_shop_orders', 'woocommerce' ),
+	);
+	$sous = array(
+		'edit.php?post_type=product' => array(
+			array( 'Tous les livres', 'edit_products', 'edit.php?post_type=product' ),
+			array( 'Auteurs', 'manage_product_terms', 'edit-tags.php?taxonomy=auteur&amp;post_type=product' ),
+			array( 'Couvertures', 'edit_products', 'er-couvertures' ),
+		),
+		'woocommerce'                => array( array( 'Toutes les commandes', 'edit_shop_orders', 'wc-orders' ) ),
+	);
+	$livres = 'edit.php?post_type=product';
+
+	// La liste des livres : « Livres » seul, la première entrée du sous-menu ne se répète pas.
+	egal( array( 'Livres' ), array_column( er_barre_etapes( $menu, $sous, $livres, $livres ), 'libelle' ) );
+
+	// La fiche d'un livre : son titre en dernier, sans lien, en Garamond italique.
+	$fiche = er_barre_etapes( $menu, $sous, $livres, $livres, array( 'Le Maître et Marguerite', 'livre' ) );
+	egal( array( 'Livres', 'Le Maître et Marguerite' ), array_column( $fiche, 'libelle' ) );
+	egal( 'https://exemple.test/wp-admin/edit.php?post_type=product', $fiche[0]['adresse'] );
+	vrai( $fiche[1]['livre'] && '' === $fiche[1]['adresse'], 'le titre du livre est la dernière étape, sans lien' );
+
+	// Un auteur : la liste des auteurs entre les deux.
+	$auteur = er_barre_etapes( $menu, $sous, $livres, 'edit-tags.php?taxonomy=auteur&amp;post_type=product', array( 'Ossip Mandelstam', '' ) );
+	egal( array( 'Livres', 'Auteurs', 'Ossip Mandelstam' ), array_column( $auteur, 'libelle' ) );
+	egal( 'https://exemple.test/wp-admin/edit-tags.php?taxonomy=auteur&post_type=product', $auteur[1]['adresse'] );
+
+	// Une page de l'extension sous la liste des livres.
+	egal( 'https://exemple.test/wp-admin/edit.php?post_type=product&page=er-couvertures', er_barre_etapes( $menu, $sous, $livres, 'er-couvertures' )[1]['adresse'] );
+
+	// Une commande : la pastille ôtée, l'adresse de la première entrée du sous-menu.
+	$commande = er_barre_etapes( $menu, $sous, 'woocommerce', 'wc-orders', array( 'Commande n° 1042', '' ) );
+	egal( array( 'Commandes', 'Commande n° 1042' ), array_column( $commande, 'libelle' ) );
+	egal( 'https://exemple.test/wp-admin/admin.php?page=wc-orders', $commande[0]['adresse'] );
+
+	// Une page hors du menu : pas de chemin.
+	egal( array(), er_barre_etapes( $menu, $sous, 'options-general.php', '' ) );
+}

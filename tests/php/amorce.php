@@ -382,6 +382,11 @@ function add_query_arg( $cle, $valeur = null, $url = '' ) {
 	$url  = is_array( $cle ) ? (string) $valeur : (string) $url;
 	return $url . ( false === strpos( $url, '?' ) ? '?' : '&' ) . http_build_query( $args );
 }
+if ( ! function_exists( 'admin_url' ) ) {
+	function admin_url( $chemin = '' ) {
+		return 'https://exemple.test/wp-admin/' . ltrim( $chemin, '/' );
+	}
+}
 if ( ! function_exists( 'home_url' ) ) {
 	function home_url( $chemin = '' ) {
 		return 'https://exemple.test' . $chemin;
@@ -548,6 +553,7 @@ foreach ( array(
 	'plugin/er-librairie/inc/nouveautes.php',
 	'plugin/er-librairie/inc/back-office/profils.php',
 	'plugin/er-librairie/inc/back-office/menus.php',
+	'plugin/er-librairie/inc/back-office/barre.php',
 	'plugin/er-librairie/inc/back-office/tableau.php',
 	'theme/editeurs-reunis/inc/bande.php',
 	'theme/editeurs-reunis/inc/tete.php',

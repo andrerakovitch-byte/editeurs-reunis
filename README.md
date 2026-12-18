@@ -801,7 +801,12 @@ Dessiné sur le canevas « Le site au propre », page « Le back-office » (17 d
   livres (auteurs, éditeurs, sujets…) demandent `er_classer` et `er_gerer_classements`, que l'on a dès qu'on peut écrire
   un livre ou un article : rien n'a changé pour les autres comptes.
 - **Le menu** (`menus.php`) : Livres, Commandes, Journal ; en trois parties séparées d'un filet (la librairie, la
-  rédaction, le reste). La barre du haut ne garde que le nom du site.
+  rédaction, le reste).
+- **La barre du haut** 6, « le chemin et le comptoir » (`barre.php`, `assets/js/back-office-barre.js`) : 46 px ; le
+  logo au-dessus de la colonne du menu, un filet sur le bord du menu, puis l'endroit où l'on est, à l'aplomb du titre
+  de la page (« Livres › *Le Maître et Marguerite* ») ; à droite, une seule recherche (livres, auteurs, commandes ; pour
+  la rédaction, ses articles, événements et pages), où mène la touche « / », ce qui attend (les commandes à préparer,
+  ou les brouillons), qui mène au tableau de bord, et le prénom. Sur le site, la barre garde le logo et le prénom.
 - **L'habillage** B, « le papier » (`habillage.php`, `assets/css/back-office.css`) : le menu sur le beige, la page en
   cours marquée d'un trait d'encre, l'Inter et l'EB Garamond du thème, les boutons à l'encre, carrés.
 - **La page de connexion** 2 (`connexion.php`, `assets/css/connexion.css`) : sur l'encre, le logo à toute la largeur
