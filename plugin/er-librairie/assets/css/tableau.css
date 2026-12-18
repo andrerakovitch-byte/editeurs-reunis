@@ -32,7 +32,7 @@
 	right: 0;
 	width: 300px;
 	padding: 8px 0;
-	background: #FFFFFF;
+	background: var(--er-blanc);
 	border: 1px solid var(--er-filet);
 	box-shadow: 0 6px 18px rgba(28, 28, 28, 0.1);
 }
@@ -74,7 +74,7 @@
 	box-sizing: border-box;
 	min-width: 0;
 	padding: 18px 20px 20px;
-	background: #FFFFFF;
+	background: var(--er-blanc);
 	border: 1px solid var(--er-filet);
 }
 .er-carte--3 { grid-column: span 3; }
@@ -144,7 +144,7 @@
 	width: 26px;
 	height: 26px;
 	padding: 0;
-	background: #FFFFFF;
+	background: var(--er-blanc);
 	border: 1px solid var(--er-filet);
 	font: inherit;
 	font-size: 14px;
@@ -288,7 +288,7 @@
 	font-family: var(--er-garamond);
 	font-size: 28px;
 	line-height: 1;
-	color: #8C8C87;
+	color: var(--er-gris);
 	text-align: right;
 }
 .er-livre__mots { flex: 1; min-width: 0; }
@@ -415,6 +415,6 @@
 .er-langue { display: inline-flex; align-items: center; gap: 7px; font-size: 13px; color: var(--er-encre); }
 .er-langue__pastille { width: 8px; height: 8px; }
 .er-langue--0 { background: var(--er-encre); }
-.er-langue--1 { background: #8C8C87; }
+.er-langue--1 { background: var(--er-gris); }
 .er-langue--2 { background: var(--er-filet); }
 .er-langue--3 { background: var(--er-beige-fonce); }

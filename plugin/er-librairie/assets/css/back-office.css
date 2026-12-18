@@ -9,12 +9,14 @@
 	--er-encre: #1C1C1C;
 	--er-encre-2: #4A4A48;
 	--er-discret: #6B6B66;
+	--er-gris: #8C8C87;
 	--er-filet: #DBD9D4;
 	--er-papier: #FEFCF8;
 	--er-beige: #F3F2EE;
 	--er-beige-fonce: #ECEAE4;
 	--er-pervenche: #4F6AD8;
 	--er-pervenche-pale: #E4EBFD;
+	--er-blanc: #FFFFFF; /* Le fond des cartes : la charte de Figma les nomme ainsi (18 déc. 2026). */
 	--er-garamond: "EB Garamond", Garamond, "Times New Roman", serif;
 	--er-inter: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
 	--er-menu: 200px;
