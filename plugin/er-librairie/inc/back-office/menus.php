@@ -249,7 +249,8 @@ add_action(
 	PHP_INT_MAX
 );
 // À gauche de la barre, le logo du Centre Soljenitsyne (le dessin calé sur le C, puis le nom en Garamond) plutôt que le
-// nom du site, « Les Éditeurs réunis » (André, 18 déc.). Le dessin vient de la médiathèque, par le thème.
+// nom du site, « Les Éditeurs réunis » (André, 18 déc.). Le dessin vient de la médiathèque, par le thème. Partout, il
+// mène au tableau de bord, l'accueil du back-office ; le site, c'est le bouton « Voir le site » en bas du menu.
 add_action(
 	'admin_bar_menu',
 	function ( $barre ) {
@@ -261,10 +262,24 @@ add_action(
 			array(
 				'id'    => 'site-name',
 				'title' => '<span class="er-barre-logo">' . $dessin . esc_html_x( 'Centre Soljenitsyne', 'logo en Garamond', 'er-librairie' ) . '</span>',
+				'href'  => admin_url( 'admin.php?page=er-tableau' ),
+				'meta'  => array( 'title' => __( 'Tableau de bord', 'er-librairie' ) ),
 			)
 		);
 	},
 	1000
+);
+
+// En bas du menu, un gros bouton « Voir le site » (André, 18 déc.) : le logo mène désormais au tableau de bord. Il
+// reste au bas de l'écran ; menu replié, il ne garde que sa flèche. Il ouvre le site dans un nouvel onglet.
+add_action(
+	'adminmenu',
+	function () {
+		echo '<li id="er-voir-le-site"><a href="' . esc_url( home_url( '/' ) ) . '" target="_blank" rel="noopener">'
+			. '<span class="er-voir-le-site-mots">' . esc_html__( 'Voir le site', 'er-librairie' ) . '</span>'
+			. '<span class="er-voir-le-site-fleche" aria-hidden="true">↗</span>'
+			. '<span class="screen-reader-text">' . esc_html__( '(nouvel onglet)', 'er-librairie' ) . '</span></a></li>';
+	}
 );
 
 // À droite de la barre, « Bonjour, [prénom] » sans portrait, comme sur la planche B (dans le back-office, le prénom

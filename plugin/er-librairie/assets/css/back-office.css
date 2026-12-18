@@ -567,3 +567,54 @@ html #wpadminbar .ab-top-menu > li.hover { background: var(--er-beige); }
 #wpadminbar #wp-admin-bar-er-attente, #wpadminbar #wp-admin-bar-er-attente:hover, #wpadminbar #wp-admin-bar-er-attente.hover { background: transparent; }
 #wpadminbar #wp-admin-bar-site-name > .ab-item .ab-icon { display: none; }
 #wpadminbar a:focus, #wpadminbar .ab-item[tabindex="0"]:focus { outline-color: var(--er-encre); }
+
+/* « Voir le site », le gros bouton du bas du menu (18 déc. 2026) : à l'encre, sur toute la largeur de la colonne,
+   toujours au bas de l'écran ; le menu garde de quoi passer au-dessus. Menu replié : la flèche seule. Au téléphone,
+   il suit le menu. */
+#adminmenu { padding-bottom: 92px; }
+#adminmenu #er-voir-le-site {
+	position: fixed;
+	left: 0;
+	bottom: 0;
+	z-index: 10;
+	width: var(--er-menu);
+	margin: 0;
+	padding: 16px 22px 22px;
+	box-sizing: border-box;
+	background: var(--er-beige);
+}
+#adminmenu #er-voir-le-site a {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	height: 46px;
+	padding: 0 16px;
+	box-sizing: border-box;
+	background: var(--er-encre);
+	color: var(--er-papier);
+	font-family: var(--er-inter);
+	font-size: 15px;
+	font-weight: 500;
+	line-height: 1;
+	text-decoration: none;
+	box-shadow: none;
+}
+#adminmenu #er-voir-le-site a:hover, #adminmenu #er-voir-le-site a:focus { background: var(--er-encre-2); color: var(--er-papier); }
+#adminmenu #er-voir-le-site a:focus { outline: 2px solid var(--er-pervenche); outline-offset: 2px; }
+#adminmenu #er-voir-le-site .er-voir-le-site-fleche { font-size: 17px; }
+@media screen and (max-width: 960px) {
+	#adminmenu #er-voir-le-site { width: 36px; padding: 8px 0; }
+	#adminmenu #er-voir-le-site a { justify-content: center; padding: 0; }
+	#adminmenu #er-voir-le-site .er-voir-le-site-mots { display: none; }
+}
+@media screen and (min-width: 961px) {
+	.folded #adminmenu #er-voir-le-site { width: 36px; padding: 8px 0; }
+	.folded #adminmenu #er-voir-le-site a { justify-content: center; padding: 0; }
+	.folded #adminmenu #er-voir-le-site .er-voir-le-site-mots { display: none; }
+}
+@media screen and (max-width: 782px) {
+	#adminmenu { padding-bottom: 0; }
+	#adminmenu #er-voir-le-site, .auto-fold #adminmenu #er-voir-le-site { position: static; width: auto; padding: 16px 22px; }
+	#adminmenu #er-voir-le-site a { justify-content: space-between; padding: 0 16px; }
+	#adminmenu #er-voir-le-site .er-voir-le-site-mots { display: inline; }
+}
