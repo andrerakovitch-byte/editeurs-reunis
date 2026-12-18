@@ -136,7 +136,7 @@ function er_connexion_fond( $images ) {
  * @return array[] Des array( 'adresse' => …, 'legende' => …, 'lien' => l'article ou la page d'où vient la photo ).
  */
 function er_connexion_photos() {
-	$cache = get_transient( 'er_connexion_photos_3' );
+	$cache = get_transient( 'er_connexion_photos_4' );
 	if ( is_array( $cache ) ) {
 		return $cache;
 	}
@@ -155,7 +155,7 @@ function er_connexion_photos() {
 		)
 	);
 	update_meta_cache( 'post', $images );
-	$photos = array();
+	$photos = er_connexion_photos_maisons();
 	foreach ( $images as $image ) {
 		$mesure = wp_get_attachment_metadata( $image );
 		if ( empty( $mesure['width'] ) || empty( $mesure['height'] ) || $mesure['width'] < 1200 || $mesure['width'] < 1.33 * $mesure['height'] ) {
@@ -176,18 +176,86 @@ function er_connexion_photos() {
 		}
 		$adresse = wp_get_attachment_image_url( $image, '1536x1536' );
 		$adresse = $adresse ? $adresse : wp_get_attachment_image_url( $image, 'full' );
-		if ( $adresse ) {
+		if ( $adresse && ! in_array( $adresse, wp_list_pluck( $photos, 'adresse' ), true ) ) {
 			$photos[] = array(
 				'adresse' => $adresse,
 				'legende' => $legende,
 				'lien'    => $lien,
 			);
 		}
-		if ( count( $photos ) >= 60 ) {
+		if ( count( $photos ) >= 70 ) {
 			break;
 		}
 	}
-	set_transient( 'er_connexion_photos_3', $photos, 12 * HOUR_IN_SECONDS );
+	set_transient( 'er_connexion_photos_4', $photos, 12 * HOUR_IN_SECONDS );
+	return $photos;
+}
+
+/**
+ * Les photos des pages d'YMCA-Press et de son histoire (« Un siècle d'histoire », l'ancienne « Notre histoire ») :
+ * celles du thème que ces pages montrent (leurs triptyques ; pas les filés de la Comédie-Française, qui ne sont que des
+ * références), et les photos en largeur de leur texte et de leurs sous-pages, prises dans la médiathèque. La légende
+ * mène à la page (André, 18 déc.).
+ *
+ * @return array[] Des array( 'adresse', 'legende', 'lien', 'maison' => true ).
+ */
+function er_connexion_photos_maisons() {
+	$theme  = array(
+		'ymca-press'          => array( 'triptyques/vermont.jpg', 'une-imprimerie.jpg' ),
+		'ymca-press/histoire' => array( 'triptyques/groupe.jpg' ),
+	);
+	$photos = array();
+	$vues   = array();
+	foreach ( array( 'ymca-press', 'ymca-press/histoire', 'ymca-press/catalogue' ) as $chemin ) {
+		$page = get_page_by_path( $chemin );
+		if ( ! $page || 'publish' !== $page->post_status ) {
+			continue;
+		}
+		$titre   = html_entity_decode( get_the_title( $page ), ENT_QUOTES, 'UTF-8' );
+		$legende = false === stripos( $titre, 'YMCA' ) ? 'YMCA-Press · ' . $titre : $titre;
+		$lien    = (string) get_permalink( $page );
+		foreach ( $theme[ $chemin ] ?? array() as $nom ) {
+			$fichier = get_theme_file_path( 'assets/images/' . $nom );
+			$taille  = is_readable( $fichier ) ? wp_getimagesize( $fichier ) : false;
+			if ( $taille && $taille[0] >= 1000 && ! isset( $vues[ $nom ] ) ) {
+				$vues[ $nom ] = true;
+				$photos[]     = array(
+					'adresse' => get_theme_file_uri( 'assets/images/' . $nom ),
+					'legende' => $legende,
+					'lien'    => $lien,
+					'maison'  => true,
+				);
+			}
+		}
+		// Les photos du texte de la page et de ses sous-pages.
+		$textes = array( $page );
+		foreach ( get_pages( array( 'child_of' => $page->ID, 'post_status' => 'publish' ) ) as $sous ) {
+			$textes[] = $sous;
+		}
+		foreach ( $textes as $texte ) {
+			if ( ! preg_match_all( '/wp-image-(\d+)/', (string) $texte->post_content, $m ) ) {
+				continue;
+			}
+			$sous_legende = $texte->ID === $page->ID ? $legende : 'YMCA-Press · ' . html_entity_decode( get_the_title( $texte ), ENT_QUOTES, 'UTF-8' );
+			foreach ( array_unique( array_map( 'intval', $m[1] ) ) as $image ) {
+				$mesure = wp_get_attachment_metadata( $image );
+				if ( isset( $vues[ 'media-' . $image ] ) || empty( $mesure['width'] ) || empty( $mesure['height'] ) || $mesure['width'] < 1000 || $mesure['width'] < 1.2 * $mesure['height'] ) {
+					continue;
+				}
+				$adresse = wp_get_attachment_image_url( $image, '1536x1536' );
+				$adresse = $adresse ? $adresse : wp_get_attachment_image_url( $image, 'full' );
+				if ( $adresse ) {
+					$vues[ 'media-' . $image ] = true;
+					$photos[]                  = array(
+						'adresse' => $adresse,
+						'legende' => $sous_legende,
+						'lien'    => (string) get_permalink( $texte ),
+						'maison'  => true,
+					);
+				}
+			}
+		}
+	}
 	return $photos;
 }
 
@@ -202,9 +270,19 @@ function er_connexion_fond_photos( $photos ) {
 	if ( count( $photos ) < 2 ) {
 		return '';
 	}
-	shuffle( $photos );
+	// Jusqu'à trois photos d'YMCA-Press et de son histoire, le reste d'ailleurs ; puis on mêle.
+	$maisons = array_values( array_filter( $photos, fn( $p ) => ! empty( $p['maison'] ) ) );
+	$autres  = array_values( array_filter( $photos, fn( $p ) => empty( $p['maison'] ) ) );
+	shuffle( $maisons );
+	shuffle( $autres );
+	$tirage = array_slice( $maisons, 0, 3 );
+	$tirage = array_merge( $tirage, array_slice( $autres, 0, 6 - count( $tirage ) ) );
+	if ( count( $tirage ) < 6 ) {
+		$tirage = array_merge( $tirage, array_slice( $maisons, 3, 6 - count( $tirage ) ) );
+	}
+	shuffle( $tirage );
 	$html = '';
-	foreach ( array_slice( $photos, 0, 6 ) as $i => $photo ) {
+	foreach ( $tirage as $i => $photo ) {
 		$legende = '';
 		if ( '' !== $photo['legende'] ) {
 			// La légende mène à l'article ou à la page d'où vient la photo (André, 18 déc.).
