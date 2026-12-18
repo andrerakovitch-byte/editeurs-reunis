@@ -1,8 +1,8 @@
 /*
  * Le tableau de bord E, « les cartes » (18 déc. 2026) : « Bonjour » et le jour, puis une grille de cartes blanches sur
  * le papier, sur douze colonnes. Au back-office, le Garamond est gardé pour les grands titres (« Bonjour », et
- * l'éphéméride) ; tout le reste en Inter, les titres de livres en italique, les chiffres mis en valeur en Inter moyen
- * (André, 18 déc.). La pervenche pour ce qui demande d'agir.
+ * l'éphéméride) ; tout le reste en Inter, jamais en italique : les titres de livres en Inter moyen, les chiffres mis
+ * en valeur aussi (André, 18 déc.). La pervenche pour ce qui demande d'agir.
  */
 
 .er-tableau { max-width: 1240px; padding-top: 18px; }
@@ -210,7 +210,6 @@
 .er-couvertures .er-couv { width: 27px; height: 40px; }
 .er-titre-livre {
 	display: block;
-	font-style: italic;
 	font-size: 14px;
 	font-weight: 500;
 	line-height: 1.3;
@@ -266,7 +265,6 @@
 .er-commande__mots { flex: 1; min-width: 0; }
 .er-commande__titre {
 	display: block;
-	font-style: italic;
 	font-size: 14px;
 	font-weight: 500;
 	line-height: 1.3;
@@ -274,7 +272,7 @@
 }
 .er-commande__auteur { display: block; margin-top: 3px; font-size: 12px; font-weight: 500; line-height: 1.4; color: var(--er-encre-2); }
 .er-commande__quantite { flex: none; font-size: 13px; color: var(--er-encre-2); }
-.er-commande__note { margin: 8px 0 0; font-style: italic; font-size: 13px; color: var(--er-encre-2); }
+.er-commande__note { margin: 8px 0 0; font-size: 13px; color: var(--er-encre-2); }
 .er-commande__actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
 @media (max-width: 782px) {
 	.er-commande__tete { flex-wrap: wrap; gap: 6px 14px; }

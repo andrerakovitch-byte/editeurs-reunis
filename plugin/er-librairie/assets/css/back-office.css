@@ -163,12 +163,11 @@ body.wp-admin input[type="checkbox"]:checked::before { filter: grayscale(1) brig
 .wp-list-table tbody tr td, .wp-list-table tbody tr th { border-bottom: 1px solid var(--er-filet); }
 .wp-list-table tbody tr:hover { background: #FFFFFF; }
 .wp-list-table .row-title { color: var(--er-encre); }
-/* Les titres des livres, en Inter italique : au back-office, le Garamond est gardé pour les grands titres (18 déc.
-   2026) ; l'auteur dessous, à un œil du titre (1b). WordPress impose 14 px aux titres des listes avec !important : il
+/* Les titres des livres, en Inter moyen, jamais en italique : au back-office, le Garamond est gardé pour les grands
+   titres (18 déc. 2026) ; l'auteur dessous, à un œil du titre (1b). WordPress impose 14 px aux titres des listes avec !important : il
    faut le même poids pour passer devant. */
 .post-type-product .wp-list-table .column-name .row-title {
 	font-family: var(--er-inter);
-	font-style: italic;
 	font-size: 15px !important;
 	font-weight: 500;
 	line-height: 1.3;
@@ -460,7 +459,7 @@ body.product_page_er-fiche.woocommerce-embed-page #wpbody { margin-top: 0; paddi
 	#er-mm .er-chercher-couv img { display: block; width: 100%; height: 100%; object-fit: cover; }
 	#er-mm .er-chercher-textes { display: block; min-width: 0; }
 	#er-mm .er-chercher-titre { display: block; overflow: hidden; font-size: 15px; line-height: 1.3; white-space: nowrap; text-overflow: ellipsis; }
-	#er-mm .er-chercher-titre.est-livre { font-family: var(--er-inter); font-style: italic; font-weight: 500; font-size: 15px; line-height: 1.3; }
+	#er-mm .er-chercher-titre.est-livre { font-family: var(--er-inter); font-weight: 500; font-size: 15px; line-height: 1.3; }
 	#er-mm .er-chercher-sous { display: block; margin-top: 3px; overflow: hidden; font-size: 12px; line-height: 1.35; color: var(--er-encre-2); white-space: nowrap; text-overflow: ellipsis; }
 	#er-mm .er-chercher-rien { margin: 0; padding: 12px 14px 6px; font-size: 14px; color: var(--er-discret); }
 	#er-mm .er-chercher-tout {
