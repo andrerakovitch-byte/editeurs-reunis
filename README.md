@@ -835,6 +835,19 @@ Dessiné sur le canevas « Le site au propre », page « Le back-office » (17 d
 - **La fiche d'un livre** C, « comme sur le site » (`fiche-admin.php`) : la page du livre, où l'on clique sur un texte
   pour le changer ; elle remplace le formulaire de WooCommerce pour ouvrir et créer un livre. Le formulaire reste à
   l'administrateur (« Formulaire complet »), et sert pour ajouter une traduction avec Polylang.
+- **Les événements** M1, « l'agenda et le mois à côté » (`evenements-liste.php`, `assets/css/evenements.css`) : les
+  rencontres à venir en cartes (la date, la forme et le cycle, les intervenants, l'horaire, l'entrée et la jauge des
+  places réservées ; modifier, voir sur le site, les inscrits, dupliquer), les brouillons sans date à part (« Fixer la
+  date »), les dix dernières rencontres passées par mois ; à droite, le mois en cours et le suivant, les jours de
+  rencontre en pervenche, un jour libre qui mène à l'ajout, la date remplie. Une recherche (titre, texte,
+  intervenants) et un cycle. La liste de WordPress reste derrière « Toutes les rencontres passées ».
+- **Annoncer une rencontre** C2, « pas à pas » (`evenements-annoncer.php`, `assets/js/evenements.js`) : l'essentiel
+  (titre, date, heures, lieu, forme, langue), qui (les intervenants en étiquettes, qui anime, le cycle), l'entrée
+  (libre, gratuite sur inscription, billetterie : prix et places ; l'état, une fois en ligne), le texte et l'image
+  (chapô, texte, image de la médiathèque, livres liés), vérifier et publier ; à droite, ce qui est déjà rempli. Chaque
+  pas enregistre : la rencontre est un brouillon dès qu'elle a un titre, et son billet suit. Le même pas à pas modifie
+  une rencontre qui vient ; un texte avec des images ou des vidéos, les vidéos d'une rencontre passée et le texte relu
+  restent à l'éditeur complet. « Ajouter » de WordPress y mène (l'éditeur reste à `post-new.php?…&classique=1`).
 
 ## Déployer chez Kinsta
 
