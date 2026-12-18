@@ -35,53 +35,69 @@ add_action(
 );
 
 /**
- * Les images du site pour le fond de la page (« 3 · Les colonnes », 18 déc. 2026) : des couvertures (2:3) et des
- * photos des événements et des expositions (3:2), déjà publiées sur le site, tirées au hasard. Gardées une
- * demi-journée.
+ * Les couvertures du fond de la page (« 3 · Les colonnes », 18 déc. 2026) : celles des livres d'YMCA-Press seulement
+ * (André), publiés, tirées au hasard ; l'éditeur sous ses trois noms (YMCA-Press, ИМКА-Пресс, IMKA-Press). Gardées
+ * une demi-journée.
  *
- * @return array array( 'couvertures' => adresses, 'photos' => adresses ).
+ * @return array array( 'couvertures' => adresses, 'photos' => array() ).
  */
 function er_connexion_images() {
-	$cache = get_transient( 'er_connexion_images' );
+	$cache = get_transient( 'er_connexion_images_ymca' );
 	if ( is_array( $cache ) ) {
 		return $cache;
 	}
-	$prendre = function ( $types, $n ) {
-		if ( ! $types ) {
-			return array();
+	$images = array(
+		'couvertures' => array(),
+		'photos'      => array(),
+	);
+	$maisons = array( 'ymcapress', 'имкапресс', 'imkapress' );
+	$termes  = get_terms(
+		array(
+			'taxonomy'   => 'er_editeur',
+			'hide_empty' => true,
+			'lang'       => '',
+		)
+	);
+	$ids_maison = array();
+	foreach ( is_array( $termes ) ? $termes : array() as $terme ) {
+		$cle = function_exists( 'er_editeur_cle' ) ? er_editeur_cle( $terme->name ) : strtolower( preg_replace( '/[^\p{L}\p{N}]+/u', '', $terme->name ) );
+		if ( in_array( $cle, $maisons, true ) ) {
+			$ids_maison[] = (int) $terme->term_id;
 		}
-		$ids     = get_posts(
+	}
+	if ( $ids_maison ) {
+		$ids = get_posts(
 			array(
-				'post_type'      => $types,
+				'post_type'      => 'product',
 				'post_status'    => 'publish',
-				'posts_per_page' => $n,
+				'posts_per_page' => 36,
 				'orderby'        => 'rand',
 				'fields'         => 'ids',
 				'no_found_rows'  => true,
 				'lang'           => '',
 				'meta_key'       => '_thumbnail_id', // phpcs:ignore WordPress.DB.SlowDBQuery
+				'tax_query'      => array( // phpcs:ignore WordPress.DB.SlowDBQuery
+					array(
+						'taxonomy' => 'er_editeur',
+						'terms'    => $ids_maison,
+					),
+				),
 			)
 		);
-		$adresses = array();
 		foreach ( $ids as $id ) {
 			$adresse = get_the_post_thumbnail_url( $id, 'medium' );
 			if ( $adresse ) {
-				$adresses[] = $adresse;
+				$images['couvertures'][] = $adresse;
 			}
 		}
-		return $adresses;
-	};
-	$images = array(
-		'couvertures' => $prendre( array( 'product' ), 30 ),
-		'photos'      => $prendre( array_values( array_filter( array( 'er_evenement', 'er_exposition' ), 'post_type_exists' ) ), 12 ),
-	);
-	set_transient( 'er_connexion_images', $images, 12 * HOUR_IN_SECONDS );
+	}
+	set_transient( 'er_connexion_images_ymca', $images, 12 * HOUR_IN_SECONDS );
 	return $images;
 }
 
 /**
- * Le fond : six colonnes d'images, chacune écrite deux fois pour défiler sans fin ; une photo toutes les trois images.
- * Rien s'il y a trop peu de couvertures.
+ * Le fond : six colonnes de couvertures, chacune écrite deux fois pour défiler sans fin (une photo toutes les trois
+ * images, s'il y en avait). Rien s'il y a trop peu de couvertures.
  *
  * @param array $images Les images (er_connexion_images()).
  */

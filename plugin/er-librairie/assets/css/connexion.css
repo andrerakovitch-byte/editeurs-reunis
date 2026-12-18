@@ -239,7 +239,7 @@ body.login-action-rp:not(.interim-login) #resetpassform, body.login-action-reset
 body.login:not(.interim-login) #resetpassform .description, body.login:not(.interim-login) #pass-strength-result { color: var(--er-gris); background: transparent; border-color: var(--er-trait); }
 
 /*
- * Les images du site derrière (« 3 · Les colonnes », 18 déc. 2026) : six colonnes de couvertures et de photos qui
+ * Les images du site derrière (« 3 · Les colonnes », 18 déc. 2026) : six colonnes de couvertures d'YMCA-Press qui
  * montent et descendent à contresens, sous un voile d'encre qui se ferme vers le bas ; le formulaire reste sur l'encre.
  * Qui demande moins de mouvement (réglage du système) les voit immobiles.
  */
