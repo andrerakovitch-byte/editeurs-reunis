@@ -879,3 +879,12 @@ html #wpadminbar .ab-top-menu > li.hover { background: var(--er-beige); }
 	#er-mm .er-mm-compte strong { font-weight: 500; color: var(--er-encre); }
 	#er-mm .er-mm-compte a { color: var(--er-encre-2); }
 }
+
+/* Les menus qui se déroulent de la barre : à l'encre sur le blanc. WordPress 7.2 éclaircit le texte d'un menu ouvert
+   (« .menupop.hover ») au point de l'effacer ; « html » devant, pour passer. */
+html #wpadminbar .quicklinks .menupop ul li a, html #wpadminbar .quicklinks .menupop ul li .ab-item,
+html #wpadminbar .quicklinks .menupop.hover ul li a, html #wpadminbar .quicklinks .menupop.hover ul li .ab-item,
+html #wpadminbar.nojs .quicklinks .menupop:hover ul li a { color: var(--er-encre-2); }
+html #wpadminbar .quicklinks .menupop ul li a:hover, html #wpadminbar .quicklinks .menupop ul li a:focus,
+html #wpadminbar .quicklinks .menupop.hover ul li a:hover, html #wpadminbar .quicklinks .menupop.hover ul li a:focus,
+html #wpadminbar.nojs .quicklinks .menupop:hover ul li a:hover { color: var(--er-encre); background: var(--er-beige); }

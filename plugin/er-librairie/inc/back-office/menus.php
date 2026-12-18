@@ -245,6 +245,20 @@ add_action(
 				$barre->remove_node( $noeud->id );
 			}
 		}
+		// Sous le logo, rien à dérouler : il mène au tableau de bord. Sur le site, WordPress y pendait « Tableau de
+		// bord », « Extensions », « Thèmes », écrits presque blancs sur le blanc (André, 18 déc.).
+		$sous_logo = array( 'site-name' );
+		do {
+			$avant = count( $sous_logo );
+			foreach ( (array) $barre->get_nodes() as $noeud ) {
+				if ( in_array( (string) ( $noeud->parent ?? '' ), $sous_logo, true ) && ! in_array( $noeud->id, $sous_logo, true ) ) {
+					$sous_logo[] = $noeud->id;
+				}
+			}
+		} while ( count( $sous_logo ) > $avant );
+		foreach ( array_slice( $sous_logo, 1 ) as $id ) {
+			$barre->remove_node( $id );
+		}
 	},
 	PHP_INT_MAX
 );

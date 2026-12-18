@@ -101,3 +101,12 @@ html #wpadminbar .ab-top-menu > li.hover { background: #F3F2EE; }
 #wpadminbar #wp-admin-bar-site-name > .ab-item { padding: 0 12px 0 22px; }
 #wpadminbar #wp-admin-bar-edit > .ab-item .ab-icon { display: none; }
 #wpadminbar #wp-admin-bar-edit > .ab-item { padding: 0 12px; }
+
+/* Les menus qui se déroulent de la barre : à l'encre sur le blanc. WordPress 7.2 éclaircit le texte d'un menu ouvert
+   (« .menupop.hover ») au point de l'effacer ; « html » devant, pour passer. */
+html #wpadminbar .quicklinks .menupop ul li a, html #wpadminbar .quicklinks .menupop ul li .ab-item,
+html #wpadminbar .quicklinks .menupop.hover ul li a, html #wpadminbar .quicklinks .menupop.hover ul li .ab-item,
+html #wpadminbar.nojs .quicklinks .menupop:hover ul li a { color: #4A4A48; }
+html #wpadminbar .quicklinks .menupop ul li a:hover, html #wpadminbar .quicklinks .menupop ul li a:focus,
+html #wpadminbar .quicklinks .menupop.hover ul li a:hover, html #wpadminbar .quicklinks .menupop.hover ul li a:focus,
+html #wpadminbar.nojs .quicklinks .menupop:hover ul li a:hover { color: #1C1C1C; background: #F3F2EE; }
