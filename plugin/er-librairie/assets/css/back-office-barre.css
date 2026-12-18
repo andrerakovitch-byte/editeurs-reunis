@@ -88,3 +88,10 @@
 	#wpadminbar #wp-admin-bar-my-account .er-bonjour { display: none; }
 	#wpadminbar #wp-admin-bar-user-actions .ab-item { font-size: 16px; line-height: 44px; }
 }
+
+/* WordPress 7.2 peint le survol sur l'entrée de la barre (le li), en gris foncé, et donne une icône au nom du site. */
+html #wpadminbar:not(.mobile) .ab-top-menu > li:hover,
+html #wpadminbar .ab-top-menu > li.menupop.hover,
+html #wpadminbar .ab-top-menu > li.hover { background: #F3F2EE; }
+#wpadminbar #wp-admin-bar-site-name > .ab-item .ab-icon { display: none; }
+#wpadminbar a:focus, #wpadminbar .ab-item[tabindex="0"]:focus { outline-color: #1C1C1C; }

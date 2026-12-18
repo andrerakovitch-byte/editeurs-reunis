@@ -397,15 +397,16 @@ body.product_page_er-fiche.woocommerce-embed-page #wpbody { margin-top: 0; paddi
 	#wpadminbar #wp-admin-bar-my-account .er-bonjour { display: none; }
 	#wpadminbar #wp-admin-bar-my-account > .ab-item { padding: 0 22px 0 18px; color: var(--er-encre); }
 }
-#wpadminbar #wp-admin-bar-my-account .er-prenom::after {
-	content: "";
+#wpadminbar #wp-admin-bar-my-account .er-chevron {
 	display: inline-block;
+	position: relative;
+	top: -3px;
 	width: 6px;
 	height: 6px;
-	margin-left: 9px;
+	margin: 0 0 0 9px;
 	border-right: 1.3px solid var(--er-discret);
 	border-bottom: 1.3px solid var(--er-discret);
-	transform: translateY(-3px) rotate(45deg);
+	transform: rotate(45deg);
 }
 
 /* La recherche. */
@@ -461,6 +462,7 @@ body.product_page_er-fiche.woocommerce-embed-page #wpbody { margin-top: 0; paddi
 	display: block;
 	width: 460px;
 	max-height: calc(100vh - 90px);
+	overflow-x: hidden;
 	overflow-y: auto;
 	padding: 4px 0 8px;
 	background: #FFFFFF;
@@ -534,6 +536,7 @@ body.product_page_er-fiche.woocommerce-embed-page #wpbody { margin-top: 0; paddi
 	padding: 10px 16px 2px;
 	border: 0;
 	border-top: 1px solid var(--er-filet);
+	box-sizing: border-box;
 	background: none;
 	box-shadow: none;
 	text-align: left;
@@ -544,3 +547,18 @@ body.product_page_er-fiche.woocommerce-embed-page #wpbody { margin-top: 0; paddi
 	cursor: pointer;
 }
 #wpadminbar #wp-admin-bar-er-chercher .er-chercher-tout:hover { color: var(--er-encre); }
+
+/*
+ * WordPress 7.2 peint le survol sur l'entrée de la barre (le li), en gris foncé, et non plus sur son lien : il
+ * débordait autour du logo et noircissait le chemin, la recherche et ce qui attend. On le peint en beige, et pas du
+ * tout sous ces trois-là. Il donne aussi une icône (la maison) au nom du site : le logo n'en a pas besoin.
+ */
+html #wpadminbar:not(.mobile) .ab-top-menu > li:hover,
+html #wpadminbar.nojs .ab-top-menu > li.menupop:hover,
+html #wpadminbar .ab-top-menu > li.menupop.hover,
+html #wpadminbar .ab-top-menu > li.hover { background: var(--er-beige); }
+#wpadminbar #wp-admin-bar-er-chemin, #wpadminbar #wp-admin-bar-er-chemin:hover, #wpadminbar #wp-admin-bar-er-chemin.hover,
+#wpadminbar #wp-admin-bar-er-chercher, #wpadminbar #wp-admin-bar-er-chercher:hover, #wpadminbar #wp-admin-bar-er-chercher.hover,
+#wpadminbar #wp-admin-bar-er-attente, #wpadminbar #wp-admin-bar-er-attente:hover, #wpadminbar #wp-admin-bar-er-attente.hover { background: transparent; }
+#wpadminbar #wp-admin-bar-site-name > .ab-item .ab-icon { display: none; }
+#wpadminbar a:focus, #wpadminbar .ab-item[tabindex="0"]:focus { outline-color: var(--er-encre); }

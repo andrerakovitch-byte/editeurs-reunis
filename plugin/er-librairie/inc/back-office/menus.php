@@ -179,6 +179,13 @@ add_action(
 				$menu[ $i ][0] = __( 'Mon profil', 'er-librairie' ); // phpcs:ignore WordPress.WP.GlobalVariablesOverride
 			}
 		}
+		// Le tableau de bord ouvre son propre sous-menu (Mises à jour…) : sa première entrée, qui répétait « Tableau de
+		// bord » sous « Tableau de bord », s'appelle « Accueil », comme chez WordPress.
+		foreach ( (array) ( $submenu['er-tableau'] ?? array() ) as $j => $sous ) {
+			if ( 'er-tableau' === ( $sous[2] ?? '' ) ) {
+				$submenu['er-tableau'][ $j ][0] = __( 'Accueil', 'er-librairie' ); // phpcs:ignore WordPress.WP.GlobalVariablesOverride
+			}
+		}
 		foreach ( (array) ( $submenu['woocommerce'] ?? array() ) as $j => $sous ) {
 			if ( in_array( $sous[2], array( 'wc-orders', 'edit.php?post_type=shop_order' ), true ) ) {
 				$submenu['woocommerce'][ $j ][0] = __( 'Toutes les commandes', 'er-librairie' ); // phpcs:ignore WordPress.WP.GlobalVariablesOverride

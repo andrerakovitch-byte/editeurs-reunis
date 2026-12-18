@@ -258,10 +258,31 @@ function er_barre_attente_et_prenom( $barre ) {
 		);
 	}
 	$compte = $barre->get_node( 'my-account' );
-	if ( $compte ) {
-		$barre->remove_node( 'my-account' );
-		$barre->add_node( (array) $compte );
+	if ( ! $compte ) {
+		return;
 	}
+	// Le prénom (à défaut, le nom affiché), puis le chevron, un élément à lui : on ne compte pas sur le titre déjà posé.
+	$moi    = wp_get_current_user();
+	$prenom = trim( (string) $moi->first_name );
+	if ( '' === $prenom ) {
+		$prenom = '' !== trim( (string) $moi->display_name ) ? (string) $moi->display_name : (string) $moi->user_login;
+	}
+	$barre->remove_node( 'my-account' );
+	$barre->add_node(
+		array(
+			'id'     => 'my-account',
+			'parent' => $compte->parent,
+			'href'   => $compte->href,
+			'title'  => '<span class="er-prenom">' . esc_html( $prenom ) . '</span><span class="er-chevron" aria-hidden="true"></span>',
+			'meta'   => array_merge(
+				(array) $compte->meta,
+				array(
+					'class'      => 'er-compte',
+					'menu_title' => $prenom,
+				)
+			),
+		)
+	);
 }
 
 // Les trois morceaux de la barre, dans le back-office seulement. Ils s'ajoutent après le prénom, qui reste au bout.
@@ -529,11 +550,13 @@ add_action(
 					)
 				);
 				$n         = (int) $requete->found_posts;
+				// Ses livres ; s'il n'en a aucun à la librairie (l'auteur d'un article, d'une conférence), sa fiche.
+				$fiche     = get_edit_term_link( $terme, 'auteur' );
 				$auteurs[] = array(
 					'titre'   => html_entity_decode( $terme->name, ENT_QUOTES, 'UTF-8' ),
 					/* translators: %s : le nombre de livres. */
-					'sous'    => sprintf( _n( '%s livre', '%s livres', $n, 'er-librairie' ), number_format_i18n( $n ) ),
-					'adresse' => admin_url( 'edit.php?post_type=product&taxonomy=auteur&term=' . rawurlencode( $terme->slug ) ),
+					'sous'    => $n ? sprintf( _n( '%s livre', '%s livres', $n, 'er-librairie' ), number_format_i18n( $n ) ) : __( 'Aucun livre à la librairie', 'er-librairie' ),
+					'adresse' => $n || ! $fiche ? admin_url( 'edit.php?post_type=product&taxonomy=auteur&term=' . rawurlencode( $terme->slug ) ) : $fiche,
 					'livre'   => false,
 				);
 			}
