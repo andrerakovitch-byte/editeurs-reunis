@@ -818,12 +818,20 @@ Dessiné sur le canevas « Le site au propre », page « Le back-office » (17 d
   cours marquée d'un trait d'encre, l'Inter et l'EB Garamond du thème, les boutons à l'encre, carrés.
 - **La page de connexion** 2 (`connexion.php`, `assets/css/connexion.css`) : sur l'encre, le logo à toute la largeur
   (le dessin de la médiathèque sert de masque, son trait est le papier), le formulaire sur une ligne en bas.
-- **Le tableau de bord** B, « la file du jour » (`tableau.php`) : le jour en grand, les commandes à préparer avec leurs
-  livres et un bouton pour les terminer (« Marquer comme expédiée », ou « retirée » pour un retrait à la librairie :
-  la commande passe à « Terminée » et le client reçoit le courriel de WooCommerce) ; à droite, les livres épuisés
-  depuis peu, les fiches à compléter (sans ISBN, sans éditeur, sans année, couverture trop petite : chaque ligne ouvre
-  la liste des livres concernés), les commandes en attente de paiement. La rédaction y voit les prochaines rencontres
-  et les brouillons. Celui de WordPress reste à l'administrateur, sous « Tableau de bord ».
+- **Le tableau de bord** E, « les cartes » (`tableau.php`, les chiffres dans `tableau-chiffres.php`,
+  `assets/css/tableau.css`, `assets/js/tableau.js`) : « Bonjour » et le jour, une phrase sur ce qu'il y a à faire, puis
+  une grille de cartes. Les ventes du jour (heure par heure), de la semaine et du mois (avec l'écart sur le mois
+  d'avant, à la même date), lues dans les commandes payées et recomptées toutes les dix minutes ; les commandes à
+  préparer avec leurs livres et un bouton pour les terminer (« Marquer comme expédiée », ou « retirée » : la commande
+  passe à « Terminée » et le client reçoit le courriel de WooCommerce) ; les meilleures ventes du mois ; les commandes
+  en attente de paiement ; les épuisés depuis peu ; les fiches à compléter (chaque ligne ouvre la liste des livres
+  concernés) ; les recherches sans résultat ; les prochaines rencontres et leurs places réservées ; l'exposition en
+  cours ; l'éphéméride d'YMCA-Press (une date relevée dans ses pages, sinon un livre de la maison paru il y a
+  cinquante, cent… ans) ; le journal et ses brouillons ; les vidéos ; l'équipe (qui a rejoint le back-office, qui a
+  publié ou modifié quoi) ; les pays où partent les livres et leurs langues ; des raccourcis. Chacun voit les cartes de
+  son travail, les range (« Ranger les cartes » : avancer, reculer, retirer, ou tirer une carte à sa place) et remet
+  celles qu'il a retirées (« Ajouter une carte ») ; l'ordre se garde dans son compte. Celui de WordPress reste à
+  l'administrateur, sous « Tableau de bord ».
 - **La fiche d'un livre** C, « comme sur le site » (`fiche-admin.php`) : la page du livre, où l'on clique sur un texte
   pour le changer ; elle remplace le formulaire de WooCommerce pour ouvrir et créer un livre. Le formulaire reste à
   l'administrateur (« Formulaire complet »), et sert pour ajouter une traduction avec Polylang.

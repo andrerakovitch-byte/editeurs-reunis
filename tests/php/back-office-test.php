@@ -144,3 +144,72 @@ function test_back_office_le_menu_au_telephone_se_range_en_trois_tailles() {
 	egal( array(), $r['moyen'] );
 	egal( array(), $r['reste'] );
 }
+
+function test_back_office_le_tableau_de_bord_compte_en_euros_et_en_mots() {
+	egal( "3\u{202F}790\u{00A0}€", er_tdb_euros( 3789.6 ) );
+	egal( "186\u{00A0}€", er_tdb_euros( 186 ) );
+	egal( '6 livres, 5 commandes', er_tdb_livres_commandes( 6, 5 ) );
+	egal( '1 livre, 1 commande', er_tdb_livres_commandes( 1, 1 ) );
+	egal( 'aucune vente pour l’instant', er_tdb_livres_commandes( 0, 0 ) );
+	egal( '+ 32 %', er_tdb_variation( 1000, 1320 ) );
+	egal( '− 5 %', er_tdb_variation( 1000, 950 ) );
+	egal( 'autant', er_tdb_variation( 1000, 1003 ) );
+	egal( '', er_tdb_variation( 0, 500 ), 'un mois d’avant sans vente : pas d’écart' );
+}
+
+function test_back_office_le_tableau_de_bord_fait_des_parts_qui_font_cent() {
+	$parts = er_tdb_parts( array( 'France' => 64, 'Allemagne' => 9, 'Suisse' => 7, 'Belgique' => 6, 'Royaume-Uni' => 4, 'États-Unis' => 4, 'Italie' => 3, 'Japon' => 3 ), 6 );
+	egal( array( 'France', 'Allemagne', 'Suisse', 'Belgique', 'Royaume-Uni', 'États-Unis', 'Ailleurs' ), array_column( $parts, 0 ) );
+	egal( 100, array_sum( array_column( $parts, 1 ) ) );
+	egal( 6, $parts[6][1], 'le reste ensemble, à la fin' );
+
+	// Trois tiers : 34, 33, 33 (au plus fort reste), jamais 99.
+	egal( 100, array_sum( array_column( er_tdb_parts( array( 'a' => 1, 'b' => 1, 'c' => 1 ) ), 1 ) ) );
+	egal( array(), er_tdb_parts( array() ) );
+	egal( array( array( 'en russe', 100 ) ), er_tdb_parts( array( 'en russe' => 5, 'en français' => 0 ), 3, 'autres' ) );
+}
+
+function test_back_office_chacun_range_ses_cartes() {
+	$origine = array( 'aujourdhui', 'semaine', 'mois', 'commandes', 'journal' );
+
+	// Rien de rangé : l'ordre d'origine.
+	egal( $origine, er_tdb_ranger( $origine, '' )['visibles'] );
+
+	// Son ordre à lui, une carte fermée ; une carte qu'il ne peut plus voir s'en va.
+	$r = er_tdb_ranger( $origine, array( 'ordre' => array( 'commandes', 'aujourdhui', 'semaine', 'mois', 'journal', 'ancienne' ), 'cachees' => array( 'mois' ) ) );
+	egal( array( 'commandes', 'aujourdhui', 'semaine', 'journal' ), $r['visibles'] );
+	egal( array( 'mois' ), $r['cachees'] );
+	egal( array( 'commandes', 'aujourdhui', 'semaine', 'mois', 'journal' ), $r['ordre'], 'la carte fermée garde sa place' );
+
+	// Une carte nouvelle se met après celle qui la précède d'origine.
+	$r = er_tdb_ranger( array( 'aujourdhui', 'semaine', 'pays', 'journal' ), array( 'ordre' => array( 'journal', 'semaine', 'aujourdhui' ) ) );
+	egal( array( 'journal', 'semaine', 'pays', 'aujourdhui' ), $r['visibles'] );
+}
+
+function test_back_office_l_ephemeride_d_ymca_press() {
+	$paris = new DateTimeZone( 'Europe/Paris' );
+	$dates = array( array( '12-28', 1973, 'paraît <i>L’Archipel du Goulag</i>', 'D’après le catalogue' ) );
+
+	$d = er_tdb_ephemeride_choisir( $dates, new DateTimeImmutable( '2026-12-18 13:35', $paris ) );
+	egal( 10, $d['dans'] );
+	egal( 1973, $d['annee'] );
+	egal( 'Dans dix jours', er_tdb_dans( $d['dans'] ) );
+	egal( 0, er_tdb_ephemeride_choisir( $dates, new DateTimeImmutable( '2026-12-28 08:00', $paris ) )['dans'] );
+	egal( 'Aujourd’hui', er_tdb_dans( 0 ) );
+	egal( 'Demain', er_tdb_dans( 1 ) );
+
+	// Le lendemain, la prochaine est dans un an : trop loin.
+	egal( null, er_tdb_ephemeride_choisir( $dates, new DateTimeImmutable( '2026-12-29', $paris ) ) );
+	// Un mois avant, tout juste.
+	egal( 30, er_tdb_ephemeride_choisir( $dates, new DateTimeImmutable( '2026-11-28', $paris ) )['dans'] );
+}
+
+function test_back_office_la_langue_des_livres_vendus() {
+	egal( 'bilingue-russe-francais', er_tdb_langue( array( 'russe', 'bilingue-russe-francais' ) ) );
+	egal( 'russe', er_tdb_langue( array( 'francais', 'russe' ) ) );
+	egal( 'anglais', er_tdb_langue( array( 'anglais' ) ) );
+	egal( 'autres', er_tdb_langue( array() ) );
+	egal( 'en russe', er_tdb_langue_libelle( 'russe' ) );
+	egal( 'bilingues', er_tdb_langue_libelle( 'bilingue-russe-francais' ) );
+	egal( 'autres', er_tdb_langue_libelle( 'autres' ) );
+}
