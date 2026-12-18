@@ -235,6 +235,25 @@ add_action(
 	},
 	PHP_INT_MAX
 );
+// À gauche de la barre, le logo du Centre Soljenitsyne (le dessin calé sur le C, puis le nom en Garamond) plutôt que le
+// nom du site, « Les Éditeurs réunis » (André, 18 déc.). Le dessin vient de la médiathèque, par le thème.
+add_action(
+	'admin_bar_menu',
+	function ( $barre ) {
+		if ( ! $barre->get_node( 'site-name' ) ) {
+			return;
+		}
+		$dessin = function_exists( 'er_logo_carre' ) ? er_logo_carre() : '';
+		$barre->add_node(
+			array(
+				'id'    => 'site-name',
+				'title' => '<span class="er-barre-logo">' . $dessin . esc_html_x( 'Centre Soljenitsyne', 'logo en Garamond', 'er-librairie' ) . '</span>',
+			)
+		);
+	},
+	1000
+);
+
 // Sans le filtre des langues dans la barre, les listes montrent toutes les langues (Polylang garde le dernier choix).
 add_action(
 	'admin_init',
