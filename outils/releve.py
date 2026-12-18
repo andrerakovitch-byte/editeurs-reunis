@@ -10,6 +10,7 @@ Sert à redessiner les pages sur le canevas d'après ce que montre la bêta, san
 """
 import argparse
 import io
+import re
 import json
 import os
 import time
@@ -253,7 +254,8 @@ def main():
         nav = p.chromium.launch()
         page = nav.new_page(device_scale_factor=1, viewport={'width': args.largeur, 'height': 900})
         for chemin in chemins:
-            nom = (chemin.strip('/').replace('/', '_') or 'accueil')[:80]
+            # Un nom de fichier sûr : ni « / » ni « ? », « = », « & » (l'adresse d'un aperçu, « wp-login.php?fond=photos »).
+            nom = (re.sub(r'[^\w.-]+', '_', chemin.strip('/')).strip('_') or 'accueil')[:80]
             debut = time.time()
             try:
                 page.goto(args.site + chemin, wait_until='load', timeout=90000)
