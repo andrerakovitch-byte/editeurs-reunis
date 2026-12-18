@@ -8,8 +8,8 @@
  * auteurs, les commandes ; pour la rédaction, ses articles, ses événements, ses pages), où mène la touche « / » ; ce
  * qui attend (« 3 commandes à préparer », ou les brouillons de la rédaction), qui mène au tableau de bord ; le prénom.
  *
- * Seulement dans le back-office : sur le site, la barre garde le logo et le prénom. Au téléphone, WordPress ne montre
- * que le logo et le prénom.
+ * La même barre sur le site (barre.css), où « Back-office » et « Modifier ce livre » (cette page, cet article…)
+ * prennent la place du chemin. Au téléphone, WordPress ne montre que le logo et ce qu'on ajoute exprès.
  *
  * @package er-librairie
  */
@@ -259,19 +259,77 @@ function er_barre_ajouter_attente( $barre ) {
 	}
 }
 
-// Les trois morceaux de la barre, dans le back-office seulement. Ils s'ajoutent après le prénom, qui reste au bout.
+/**
+ * Sur le site, ce qu'on modifie de la page où l'on est : un livre (sa fiche), un article, une page, un événement, la
+ * fiche d'une personne, un rayon ; pour l'accueil et les pages faites d'un gabarit, ce gabarit dans l'éditeur du site
+ * (pour qui peut le changer). WordPress a déjà calculé les adresses (ses entrées « edit », rang 80, et
+ * « site-editor », rang 40) : on en reprend l'adresse, avec un libellé qui dit quoi.
+ *
+ * @param WP_Admin_Bar $barre La barre.
+ * @return array array( libellé, adresse ), ou array().
+ */
+function er_barre_modifier( $barre ) {
+	$wp      = $barre->get_node( 'edit' );
+	$gabarit = $barre->get_node( 'site-editor' );
+	$objet   = get_queried_object();
+	if ( is_front_page() && $gabarit && ! empty( $gabarit->href ) ) {
+		return array( __( 'Modifier la page', 'er-librairie' ), $gabarit->href );
+	}
+	if ( $wp && ! empty( $wp->href ) ) {
+		$libelles = array(
+			'product'       => __( 'Modifier ce livre', 'er-librairie' ),
+			'post'          => __( 'Modifier cet article', 'er-librairie' ),
+			'page'          => __( 'Modifier cette page', 'er-librairie' ),
+			'er_evenement'  => __( 'Modifier cet événement', 'er-librairie' ),
+			'er_exposition' => __( 'Modifier cette exposition', 'er-librairie' ),
+			'auteur'        => __( 'Modifier cette fiche', 'er-librairie' ),
+			'product_cat'   => __( 'Modifier ce rayon', 'er-librairie' ),
+		);
+		$cle      = '';
+		if ( $objet instanceof WP_Post ) {
+			$cle = $objet->post_type;
+		} elseif ( $objet instanceof WP_Term ) {
+			$cle = $objet->taxonomy;
+		}
+		$libelle = $libelles[ $cle ] ?? wp_strip_all_tags( (string) $wp->title );
+		return array( '' !== trim( $libelle ) ? $libelle : __( 'Modifier', 'er-librairie' ), $wp->href );
+	}
+	if ( $gabarit && ! empty( $gabarit->href ) ) {
+		return array( __( 'Modifier la page', 'er-librairie' ), $gabarit->href );
+	}
+	return array();
+}
+
+// Les morceaux de la barre. Dans le back-office : le chemin ; sur le site : « Back-office » et « Modifier ce livre ».
+// Partout : la recherche et ce qui attend. Ils s'ajoutent avant le prénom (rang 9991 dans WordPress 7.2).
 add_action(
 	'admin_bar_menu',
 	function ( $barre ) {
-		if ( ! is_admin() || ! is_user_logged_in() ) {
+		if ( ! is_user_logged_in() ) {
 			return;
 		}
-		$etapes = er_barre_chemin();
-		if ( $etapes ) {
+		if ( is_admin() ) {
+			$etapes = er_barre_chemin();
+			if ( $etapes ) {
+				$barre->add_node(
+					array(
+						'id'    => 'er-chemin',
+						'title' => er_barre_chemin_html( $etapes ),
+					)
+				);
+			}
+		} elseif ( current_user_can( 'read' ) ) {
+			$modifier = er_barre_modifier( $barre );
+			$titre    = '<span class="er-chemin"><a class="er-chemin-etape er-site-loin" href="' . esc_url( admin_url( 'admin.php?page=er-tableau' ) ) . '">'
+				. esc_html__( 'Back-office', 'er-librairie' ) . '</a>';
+			if ( $modifier ) {
+				$titre .= '<span class="er-chemin-sep er-site-loin" aria-hidden="true">·</span><a class="er-chemin-etape er-chemin-action" href="' . esc_url( $modifier[1] ) . '">'
+					. esc_html( $modifier[0] ) . '</a>';
+			}
 			$barre->add_node(
 				array(
-					'id'    => 'er-chemin',
-					'title' => er_barre_chemin_html( $etapes ),
+					'id'    => 'er-site',
+					'title' => $titre . '</span>',
 				)
 			);
 		}
@@ -308,31 +366,33 @@ add_action(
 	1002
 );
 
-add_action(
-	'admin_enqueue_scripts',
-	function () {
-		if ( ! is_admin_bar_showing() ) {
-			return;
-		}
-		wp_enqueue_script( 'er-barre', plugins_url( 'assets/js/back-office-barre.js', dirname( __DIR__ ) ), array(), er_bo_version( 'assets/js/back-office-barre.js' ), true );
-		$livres = current_user_can( 'edit_products' );
-		wp_localize_script(
-			'er-barre',
-			'erBarre',
-			array(
-				'ajax'  => admin_url( 'admin-ajax.php' ),
-				'jeton' => wp_create_nonce( 'er_barre' ),
-				/* translators: %s : ce qui a été tapé. */
-				'rien'  => __( 'Rien pour « %s ».', 'er-librairie' ),
-				'tout'  => $livres
-					/* translators: %s : ce qui a été tapé. */
-					? __( 'Tous les livres pour « %s » · Entrée', 'er-librairie' )
-					/* translators: %s : ce qui a été tapé. */
-					: __( 'Tous les articles pour « %s » · Entrée', 'er-librairie' ),
-			)
-		);
+/**
+ * Le script de la barre (la recherche ; le menu au téléphone dans le back-office), dans le back-office et sur le site.
+ */
+function er_barre_script() {
+	if ( ! is_admin_bar_showing() || ! is_user_logged_in() ) {
+		return;
 	}
-);
+	wp_enqueue_script( 'er-barre', plugins_url( 'assets/js/back-office-barre.js', dirname( __DIR__ ) ), array(), er_bo_version( 'assets/js/back-office-barre.js' ), true );
+	$livres = current_user_can( 'edit_products' );
+	wp_localize_script(
+		'er-barre',
+		'erBarre',
+		array(
+			'ajax'  => admin_url( 'admin-ajax.php' ),
+			'jeton' => wp_create_nonce( 'er_barre' ),
+			/* translators: %s : ce qui a été tapé. */
+			'rien'  => __( 'Rien pour « %s ».', 'er-librairie' ),
+			'tout'  => $livres
+				/* translators: %s : ce qui a été tapé. */
+				? __( 'Tous les livres pour « %s » · Entrée', 'er-librairie' )
+				/* translators: %s : ce qui a été tapé. */
+				: __( 'Tous les articles pour « %s » · Entrée', 'er-librairie' ),
+		)
+	);
+}
+add_action( 'admin_enqueue_scripts', 'er_barre_script' );
+add_action( 'wp_enqueue_scripts', 'er_barre_script' );
 
 /**
  * Les livres qu'une recherche trouve : par le titre, par l'ISBN, par le nom d'un auteur ; cinq au plus.

@@ -806,7 +806,9 @@ Dessiné sur le canevas « Le site au propre », page « Le back-office » (17 d
   logo au-dessus de la colonne du menu, un filet sur le bord du menu, puis l'endroit où l'on est, à l'aplomb du titre
   de la page (« Livres › *Le Maître et Marguerite* ») ; à droite, une seule recherche (livres, auteurs, commandes ; pour
   la rédaction, ses articles, événements et pages), où mène la touche « / », ce qui attend (les commandes à préparer,
-  ou les brouillons), qui mène au tableau de bord, et le prénom. Sur le site, la barre garde le logo et le prénom.
+  ou les brouillons), qui mène au tableau de bord, et le prénom. La même sur le site (`assets/css/barre.css`, chargée
+  des deux côtés), où « Back-office » et « Modifier ce livre » (cette page, cet article, cette fiche…) prennent la place
+  du chemin.
   Le logo mène au tableau de bord ; « Voir le site » est le gros bouton du bas du menu.
 - **Le menu au téléphone** B, « la pleine page » (`menu-mobile.php`) : sous 782 px, la barre montre le logo et
   « Menu ≡ », qui ouvre une page entière : la recherche, la librairie en grand en Garamond, la rédaction un cran

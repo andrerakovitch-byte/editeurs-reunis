@@ -61,15 +61,18 @@ add_action(
 	function () {
 		wp_enqueue_style( 'er-back-office', plugins_url( 'assets/css/back-office.css', dirname( __DIR__ ) ), array(), er_bo_version( 'assets/css/back-office.css' ) );
 		wp_add_inline_style( 'er-back-office', er_bo_caracteres() );
+		if ( is_admin_bar_showing() ) {
+			wp_enqueue_style( 'er-barre', plugins_url( 'assets/css/barre.css', dirname( __DIR__ ) ), array( 'admin-bar', 'er-back-office' ), er_bo_version( 'assets/css/barre.css' ) );
+		}
 	}
 );
 
-// La barre du haut garde l'habillage sur le site aussi (la libraire y passe d'une page à sa fiche).
+// La barre du haut, la même sur le site (la libraire y passe d'une page à sa fiche).
 add_action(
 	'wp_enqueue_scripts',
 	function () {
 		if ( is_admin_bar_showing() ) {
-			wp_enqueue_style( 'er-back-office-barre', plugins_url( 'assets/css/back-office-barre.css', dirname( __DIR__ ) ), array( 'admin-bar' ), er_bo_version( 'assets/css/back-office-barre.css' ) );
+			wp_enqueue_style( 'er-barre', plugins_url( 'assets/css/barre.css', dirname( __DIR__ ) ), array( 'admin-bar' ), er_bo_version( 'assets/css/barre.css' ) );
 		}
 	}
 );

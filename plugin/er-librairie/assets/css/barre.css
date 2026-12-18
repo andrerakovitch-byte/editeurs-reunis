@@ -1,0 +1,422 @@
+/*
+ * La barre du haut, la même dans le back-office et sur le site (18 déc. 2026 ; canevas « Le site au propre », page
+ * « Le back-office », planches « La barre du haut 6 » ; inc/back-office/barre.php). Le papier et un filet, 46 px ; le
+ * logo du Centre Soljenitsyne au-dessus de la colonne du menu (200 px) ; puis, dans le back-office, le chemin, et sur le
+ * site, « Back-office » et « Modifier ce livre » (ou cette page, cet article…) ; à droite, la recherche, ce qui attend,
+ * le prénom. Chargée dans le back-office (après back-office.css) et sur le site, pour qui est connecté.
+ *
+ * Les couleurs et les caractères sont déclarés sur la barre elle-même : sur le site, les variables du back-office
+ * n'existent pas. La remise à zéro de WordPress (« #wpadminbar * ») impose 13 px et la police du système à chaque
+ * élément : chaque morceau redit les siens.
+ */
+#wpadminbar {
+	--er-encre: #1C1C1C;
+	--er-encre-2: #4A4A48;
+	--er-discret: #6B6B66;
+	--er-filet: #DBD9D4;
+	--er-papier: #FEFCF8;
+	--er-beige: #F3F2EE;
+	--er-beige-fonce: #ECEAE4;
+	--er-pervenche: #4F6AD8;
+	--er-garamond: "EB Garamond", Garamond, "Times New Roman", serif;
+	--er-inter: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+	--er-menu: 200px;
+}
+#wpadminbar, #wpadminbar .ab-item, #wpadminbar a.ab-item, #wpadminbar .ab-label { font-family: var(--er-inter); }
+
+/* Sur le site aussi, 46 px : la page descend d'autant (WordPress la pousse de 32 px, avec « !important »). */
+@media screen and (min-width: 783px) {
+	html:not(.wp-toolbar) { --wp-admin--admin-bar--height: 46px; margin-top: 46px !important; }
+}
+
+/* La barre du haut : le papier, le nom du site en Garamond. */
+#wpadminbar {
+	background: var(--er-papier);
+	border-bottom: 1px solid var(--er-filet);
+	color: var(--er-encre-2);
+}
+#wpadminbar .ab-item, #wpadminbar a.ab-item, #wpadminbar > #wp-toolbar span.ab-label, #wpadminbar > #wp-toolbar span.noticon {
+	color: var(--er-encre-2);
+}
+#wpadminbar .ab-icon::before, #wpadminbar .ab-item::before, #wpadminbar #adminbarsearch::before { color: var(--er-discret); }
+#wpadminbar .ab-top-menu > li:hover > .ab-item, #wpadminbar .ab-top-menu > li.hover > .ab-item,
+#wpadminbar:not(.mobile) .ab-top-menu > li > .ab-item:focus, #wpadminbar.nojq .quicklinks .ab-top-menu > li > .ab-item:focus {
+	background: var(--er-beige);
+	color: var(--er-encre);
+}
+#wpadminbar .menupop .ab-sub-wrapper, #wpadminbar .shortlink-input {
+	background: #FFFFFF;
+	border: 1px solid var(--er-filet);
+	box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+}
+#wpadminbar .quicklinks .menupop ul li a, #wpadminbar .quicklinks .menupop ul li .ab-item { color: var(--er-encre-2); }
+#wpadminbar .quicklinks .menupop ul li a:hover, #wpadminbar .quicklinks .menupop ul li a:focus { color: var(--er-encre); background: transparent; }
+#wpadminbar #wp-admin-bar-site-name > .ab-item {
+	font-family: var(--er-garamond);
+	font-size: 17px;
+	font-weight: 400;
+	color: var(--er-encre);
+}
+#wpadminbar #wp-admin-bar-site-name > .ab-item::before { display: none; }
+
+/* Le logo du Centre Soljenitsyne dans la barre (18 déc. 2026) : le dessin calé sur le C, comme dans l'en-tête du site. */
+#wpadminbar #wp-admin-bar-site-name .er-barre-logo { display: inline-block; white-space: nowrap; letter-spacing: -0.01em; }
+#wpadminbar #wp-admin-bar-site-name .er-barre-logo .er-logo-carre {
+	display: inline-block;
+	width: 0.568em;
+	height: 0.752em;
+	margin: 0 0.29em 0 0;
+	vertical-align: -0.045em;
+}
+#wpadminbar #wp-admin-bar-site-name .er-barre-logo .er-logo-carre img {
+	display: block;
+	width: 100%;
+	height: 100%;
+	max-height: none;
+	padding: 0;
+	object-fit: contain;
+}
+
+/* Le coin de la personne connectée (18 déc. 2026) : « Bonjour, [prénom] » sans portrait, comme sur la planche B ;
+   dessous, « Mon profil » et « Se déconnecter », à l'encre. */
+#wpadminbar #wp-admin-bar-my-account > .ab-item { font-size: 13px; color: var(--er-encre-2); }
+#wpadminbar #wp-admin-bar-my-account > .ab-item img.avatar,
+#wpadminbar #wp-admin-bar-my-account > .ab-item .ab-icon { display: none; }
+#wpadminbar #wp-admin-bar-my-account > .ab-sub-wrapper { min-width: 190px; }
+#wpadminbar #wp-admin-bar-user-actions.ab-submenu { padding: 6px 0; }
+#wpadminbar #wp-admin-bar-user-actions > li { margin: 0; }
+#wpadminbar #wp-admin-bar-user-actions .ab-item {
+	height: auto;
+	padding: 0 18px;
+	font-size: 14px;
+	line-height: 34px;
+	color: var(--er-encre);
+}
+#wpadminbar #wp-admin-bar-user-actions .ab-item:hover,
+#wpadminbar #wp-admin-bar-user-actions .ab-item:focus { color: var(--er-encre); background: var(--er-beige); }
+#wpadminbar #wp-admin-bar-user-actions #wp-admin-bar-logout { margin-top: 6px; padding-top: 6px; border-top: 1px solid var(--er-filet); }
+@media screen and (max-width: 782px) {
+	#wpadminbar #wp-admin-bar-my-account > a.ab-item {
+		width: auto;
+		padding: 0 14px;
+		text-indent: 0;
+		font-size: 14px;
+	}
+	#wpadminbar #wp-admin-bar-my-account .er-bonjour { display: none; }
+	#wpadminbar #wp-admin-bar-user-actions .ab-item { font-size: 16px; line-height: 44px; }
+}
+
+/*
+ * La barre du haut : le chemin et le comptoir (18 déc. 2026, planches « La barre du haut 6 » ; inc/back-office/barre.php).
+ * 46 px, comme au téléphone. Le logo coiffe la colonne du menu ; un filet tombe sur le bord du menu ; le chemin commence
+ * à l'aplomb du titre de la page (200 + 20 + 2 px). À droite : la recherche, ce qui attend, un filet, le prénom.
+ */
+@media screen and (min-width: 783px) {
+	html.wp-toolbar { --wp-admin--admin-bar--height: 46px; padding-top: 46px; }
+	#wpadminbar { height: 46px; }
+	#wpadminbar .quicklinks > ul > li > .ab-item { height: 46px; line-height: 46px; }
+}
+#wpadminbar #wp-admin-bar-site-name > .ab-item { padding: 0 12px 0 22px; font-size: 19px; }
+/* La remise à zéro de la barre (« #wpadminbar * ») donne 13 px et la police du système à chaque élément : le logo
+   redit son Garamond et sa taille. */
+#wpadminbar #wp-admin-bar-site-name .er-barre-logo {
+	font-family: var(--er-garamond);
+	font-size: 19px;
+	font-weight: 400;
+	line-height: inherit;
+	letter-spacing: -0.01em;
+	font-feature-settings: "liga", "onum";
+	color: var(--er-encre);
+}
+@media screen and (min-width: 961px) {
+	body:not(.folded) #wpadminbar #wp-admin-bar-site-name { width: var(--er-menu); }
+}
+
+/* Le chemin. */
+#wpadminbar #wp-admin-bar-er-chemin { position: relative; max-width: calc(100vw - var(--er-menu) - 760px); overflow: hidden; }
+#wpadminbar #wp-admin-bar-er-chemin::before {
+	content: "";
+	position: absolute;
+	left: 0;
+	top: 14px;
+	width: 1px;
+	height: 18px;
+	background: var(--er-filet);
+}
+#wpadminbar #wp-admin-bar-er-chemin > .ab-item,
+#wpadminbar #wp-admin-bar-er-chemin:hover > .ab-item { display: flex; align-items: center; padding: 0 0 0 22px; background: transparent; }
+#wpadminbar #wp-admin-bar-er-chemin .er-chemin { display: flex; align-items: baseline; gap: 10px; min-width: 0; white-space: nowrap; }
+#wpadminbar #wp-admin-bar-er-chemin .er-chemin a,
+#wpadminbar #wp-admin-bar-er-chemin .er-chemin span {
+	display: inline;
+	height: auto;
+	padding: 0;
+	font-family: var(--er-inter);
+	font-size: 13px;
+	line-height: 46px;
+	color: var(--er-discret);
+	background: transparent;
+}
+#wpadminbar #wp-admin-bar-er-chemin .er-chemin a:hover, #wpadminbar #wp-admin-bar-er-chemin .er-chemin a:focus { color: var(--er-encre); text-decoration: underline; }
+#wpadminbar #wp-admin-bar-er-chemin .er-chemin .er-chemin-sep { color: #8C8C87; }
+#wpadminbar #wp-admin-bar-er-chemin .er-chemin .er-chemin-ici { min-width: 0; overflow: hidden; text-overflow: ellipsis; color: var(--er-encre); }
+#wpadminbar #wp-admin-bar-er-chemin .er-chemin .est-livre { font-family: var(--er-garamond); font-style: italic; font-size: 16px; }
+@media screen and (max-width: 1100px) {
+	#wpadminbar #wp-admin-bar-er-chemin { display: none; }
+}
+
+/* Ce qui attend, puis le filet avant le prénom. */
+#wpadminbar #wp-admin-bar-er-attente { position: relative; }
+#wpadminbar #wp-admin-bar-er-attente::after {
+	content: "";
+	position: absolute;
+	right: 0;
+	top: 14px;
+	width: 1px;
+	height: 18px;
+	background: var(--er-filet);
+}
+#wpadminbar #wp-admin-bar-er-attente > .ab-item,
+#wpadminbar #wp-admin-bar-er-attente:hover > .ab-item { padding: 0 18px; font-size: 13px; color: var(--er-encre); background: transparent; }
+#wpadminbar #wp-admin-bar-er-attente:hover > .ab-item { text-decoration: underline; }
+#wpadminbar #wp-admin-bar-er-attente .er-attente-point {
+	display: inline-block;
+	width: 6px;
+	height: 6px;
+	margin: 0 8px 0 0;
+	border-radius: 50%;
+	background: var(--er-pervenche);
+	vertical-align: 1px;
+}
+
+/* Le prénom, sans « Bonjour », et son chevron. */
+@media screen and (min-width: 783px) {
+	#wpadminbar #wp-admin-bar-my-account .er-bonjour { display: none; }
+	#wpadminbar #wp-admin-bar-my-account > .ab-item { padding: 0 22px 0 18px; color: var(--er-encre); }
+}
+#wpadminbar #wp-admin-bar-my-account .er-chevron {
+	display: inline-block;
+	position: relative;
+	top: -3px;
+	width: 6px;
+	height: 6px;
+	margin: 0 0 0 9px;
+	border-right: 1.3px solid var(--er-discret);
+	border-bottom: 1.3px solid var(--er-discret);
+	transform: rotate(45deg);
+}
+
+/* La recherche. */
+#wpadminbar #wp-admin-bar-er-chercher { position: relative; }
+#wpadminbar #wp-admin-bar-er-chercher > .ab-item,
+#wpadminbar #wp-admin-bar-er-chercher:hover > .ab-item { display: flex; align-items: center; padding: 0; background: transparent; }
+#wpadminbar #wp-admin-bar-er-chercher .er-chercher {
+	position: relative;
+	display: flex;
+	align-items: center;
+	width: clamp(220px, 24vw, 340px);
+	height: 30px;
+	box-sizing: border-box;
+	padding: 0 8px 0 11px;
+	background: #FFFFFF;
+	border: 1px solid #C9C6BF;
+}
+#wpadminbar #wp-admin-bar-er-chercher .er-chercher:focus-within { border-color: var(--er-encre); }
+#wpadminbar #wp-admin-bar-er-chercher .er-chercher-champ,
+#wpadminbar #wp-admin-bar-er-chercher .er-chercher-champ:focus {
+	flex: 1;
+	min-width: 0;
+	width: auto;
+	height: 28px;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	background: transparent;
+	box-shadow: none;
+	outline: none;
+	font-family: var(--er-inter);
+	font-size: 13px;
+	line-height: 28px;
+	color: var(--er-encre);
+}
+#wpadminbar #wp-admin-bar-er-chercher .er-chercher-champ::placeholder { color: #8C8C87; opacity: 1; }
+#wpadminbar #wp-admin-bar-er-chercher .er-chercher-touche {
+	flex: none;
+	padding: 0 6px;
+	border: 1px solid var(--er-filet);
+	font-family: var(--er-inter);
+	font-size: 11px;
+	line-height: 16px;
+	color: var(--er-discret);
+	background: transparent;
+}
+#wpadminbar #wp-admin-bar-er-chercher .er-chercher:focus-within .er-chercher-touche { display: none; }
+#wpadminbar #wp-admin-bar-er-chercher .er-chercher-resultats {
+	position: absolute;
+	top: 34px;
+	right: -1px;
+	z-index: 100000;
+	display: block;
+	width: 460px;
+	max-height: calc(100vh - 90px);
+	overflow-x: hidden;
+	overflow-y: auto;
+	padding: 4px 0 8px;
+	background: #FFFFFF;
+	border: 1px solid var(--er-filet);
+	box-shadow: 0 10px 26px rgba(0, 0, 0, 0.12);
+	text-align: left;
+}
+#wpadminbar #wp-admin-bar-er-chercher .er-chercher-resultats[hidden] { display: none; }
+#wpadminbar #wp-admin-bar-er-chercher .er-chercher-groupe {
+	margin: 0;
+	padding: 10px 16px 4px;
+	font-family: var(--er-inter);
+	font-size: 11px;
+	font-weight: 600;
+	line-height: 1.4;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+	color: var(--er-discret);
+}
+#wpadminbar #wp-admin-bar-er-chercher .er-chercher-ligne {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	height: auto;
+	padding: 7px 16px;
+	color: var(--er-encre);
+	text-decoration: none;
+	background: transparent;
+}
+#wpadminbar #wp-admin-bar-er-chercher .er-chercher-ligne.est-choisi,
+#wpadminbar #wp-admin-bar-er-chercher .er-chercher-ligne:focus { background: var(--er-beige); color: var(--er-encre); box-shadow: none; }
+#wpadminbar #wp-admin-bar-er-chercher .er-chercher-couv {
+	flex: none;
+	display: block;
+	width: 24px;
+	height: 36px;
+	overflow: hidden;
+	background: var(--er-beige-fonce);
+	box-shadow: 0 1px 2px rgba(0, 0, 0, 0.18);
+}
+#wpadminbar #wp-admin-bar-er-chercher .er-chercher-couv img { display: block; width: 100%; height: 100%; object-fit: cover; }
+#wpadminbar #wp-admin-bar-er-chercher .er-chercher-textes { display: block; min-width: 0; }
+#wpadminbar #wp-admin-bar-er-chercher .er-chercher-titre {
+	display: block;
+	overflow: hidden;
+	font-family: var(--er-inter);
+	font-size: 14px;
+	line-height: 1.3;
+	color: var(--er-encre);
+	white-space: nowrap;
+	text-overflow: ellipsis;
+}
+#wpadminbar #wp-admin-bar-er-chercher .er-chercher-titre.est-livre { font-family: var(--er-garamond); font-style: italic; font-size: 17px; line-height: 1.15; }
+#wpadminbar #wp-admin-bar-er-chercher .er-chercher-sous {
+	display: block;
+	margin-top: 3px;
+	overflow: hidden;
+	font-family: var(--er-inter);
+	font-size: 12px;
+	line-height: 1.35;
+	color: var(--er-encre-2);
+	white-space: nowrap;
+	text-overflow: ellipsis;
+}
+#wpadminbar #wp-admin-bar-er-chercher .er-chercher-rien { margin: 0; padding: 12px 16px 6px; font-family: var(--er-inter); font-size: 13px; line-height: 1.4; color: var(--er-discret); }
+#wpadminbar #wp-admin-bar-er-chercher .er-chercher-tout {
+	display: block;
+	width: 100%;
+	height: auto;
+	margin: 6px 0 0;
+	padding: 10px 16px 2px;
+	border: 0;
+	border-top: 1px solid var(--er-filet);
+	box-sizing: border-box;
+	background: none;
+	box-shadow: none;
+	text-align: left;
+	font-family: var(--er-inter);
+	font-size: 13px;
+	line-height: 1.4;
+	color: var(--er-pervenche);
+	cursor: pointer;
+}
+#wpadminbar #wp-admin-bar-er-chercher .er-chercher-tout:hover { color: var(--er-encre); }
+
+/*
+ * WordPress 7.2 peint le survol sur l'entrée de la barre (le li), en gris foncé, et non plus sur son lien : il
+ * débordait autour du logo et noircissait le chemin, la recherche et ce qui attend. On le peint en beige, et pas du
+ * tout sous ces trois-là. Il donne aussi une icône (la maison) au nom du site : le logo n'en a pas besoin.
+ */
+html #wpadminbar:not(.mobile) .ab-top-menu > li:hover,
+html #wpadminbar.nojs .ab-top-menu > li.menupop:hover,
+html #wpadminbar .ab-top-menu > li.menupop.hover,
+html #wpadminbar .ab-top-menu > li.hover { background: var(--er-beige); }
+#wpadminbar #wp-admin-bar-er-chemin, #wpadminbar #wp-admin-bar-er-chemin:hover, #wpadminbar #wp-admin-bar-er-chemin.hover,
+#wpadminbar #wp-admin-bar-er-chercher, #wpadminbar #wp-admin-bar-er-chercher:hover, #wpadminbar #wp-admin-bar-er-chercher.hover,
+#wpadminbar #wp-admin-bar-er-attente, #wpadminbar #wp-admin-bar-er-attente:hover, #wpadminbar #wp-admin-bar-er-attente.hover { background: transparent; }
+#wpadminbar #wp-admin-bar-site-name > .ab-item .ab-icon { display: none; }
+#wpadminbar a:focus, #wpadminbar .ab-item[tabindex="0"]:focus { outline-color: var(--er-encre); }
+
+/*
+ * Le menu au téléphone : B, « la pleine page » (18 déc. 2026, planche « Back-office au téléphone · B » ;
+ * inc/back-office/menu-mobile.php). La barre : le logo à gauche, « Menu ≡ » à droite ; le menu de WordPress et le
+ * prénom (qui passe au pied du menu) ne s'y montrent plus.
+ */
+#wpadminbar #wp-admin-bar-er-menu-mobile, #er-mm { display: none; }
+
+/* Les menus qui se déroulent de la barre : à l'encre sur le blanc. WordPress 7.2 éclaircit le texte d'un menu ouvert
+   (« .menupop.hover ») au point de l'effacer ; « html » devant, pour passer. */
+html #wpadminbar .quicklinks .menupop ul li a, html #wpadminbar .quicklinks .menupop ul li .ab-item,
+html #wpadminbar .quicklinks .menupop.hover ul li a, html #wpadminbar .quicklinks .menupop.hover ul li .ab-item,
+html #wpadminbar.nojs .quicklinks .menupop:hover ul li a { color: var(--er-encre-2); }
+html #wpadminbar .quicklinks .menupop ul li a:hover, html #wpadminbar .quicklinks .menupop ul li a:focus,
+html #wpadminbar .quicklinks .menupop.hover ul li a:hover, html #wpadminbar .quicklinks .menupop.hover ul li a:focus,
+html #wpadminbar.nojs .quicklinks .menupop:hover ul li a:hover { color: var(--er-encre); background: var(--er-beige); }
+
+/*
+ * Sur le site : « Back-office » et « Modifier ce livre » à la place du chemin, à l'aplomb du même filet. Au téléphone,
+ * « Modifier » seul (le logo mène au back-office).
+ */
+#wpadminbar #wp-admin-bar-er-site { position: relative; }
+#wpadminbar #wp-admin-bar-er-site::before {
+	content: "";
+	position: absolute;
+	left: 0;
+	top: 14px;
+	width: 1px;
+	height: 18px;
+	background: var(--er-filet);
+}
+#wpadminbar #wp-admin-bar-er-site > .ab-item,
+#wpadminbar #wp-admin-bar-er-site:hover > .ab-item { display: flex; align-items: center; padding: 0 0 0 22px; background: transparent; }
+#wpadminbar #wp-admin-bar-er-site, #wpadminbar #wp-admin-bar-er-site:hover, #wpadminbar #wp-admin-bar-er-site.hover { background: transparent; }
+#wpadminbar #wp-admin-bar-er-site .er-chemin { display: flex; align-items: baseline; gap: 10px; white-space: nowrap; }
+#wpadminbar #wp-admin-bar-er-site .er-chemin a,
+#wpadminbar #wp-admin-bar-er-site .er-chemin span {
+	display: inline;
+	height: auto;
+	padding: 0;
+	font-family: var(--er-inter);
+	font-size: 13px;
+	line-height: 46px;
+	color: var(--er-discret);
+	background: transparent;
+}
+#wpadminbar #wp-admin-bar-er-site .er-chemin .er-chemin-sep { color: #8C8C87; }
+#wpadminbar #wp-admin-bar-er-site .er-chemin .er-chemin-action { color: var(--er-encre); font-weight: 500; }
+#wpadminbar #wp-admin-bar-er-site .er-chemin a:hover, #wpadminbar #wp-admin-bar-er-site .er-chemin a:focus { color: var(--er-encre); text-decoration: underline; }
+
+/* Au téléphone, sur le site : le logo en clair (WordPress n'en garde qu'une icône), et « Modifier ». */
+@media screen and (max-width: 782px) {
+	#wpadminbar li#wp-admin-bar-site-name { display: block; }
+	#wpadminbar #wp-admin-bar-site-name > .ab-item { width: auto; padding: 0 0 0 18px; overflow: visible; text-indent: 0; line-height: 46px; }
+	#wpadminbar #wp-admin-bar-site-name .er-barre-logo { font-size: 19px; }
+	#wpadminbar li#wp-admin-bar-er-site { display: block; }
+	#wpadminbar #wp-admin-bar-er-site > .ab-item { height: 46px; padding-left: 18px; text-indent: 0; width: auto; }
+	#wpadminbar #wp-admin-bar-er-site .er-chemin .er-site-loin { display: none; }
+	/* Le prénom ne tient plus à côté : on se déconnecte depuis le menu du back-office. */
+	#wpadminbar li#wp-admin-bar-my-account { display: none; }
+}
