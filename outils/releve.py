@@ -244,6 +244,8 @@ def main():
     ap.add_argument('--sortie', default='releve')
     ap.add_argument('--defile', default='', help='des hauteurs, séparées par des virgules : la page défilée jusque-là, '
                     'en une image de l’écran (ce qui reste accroché en haut)')
+    ap.add_argument('--geste', default='', help='des gestes, séparés par « ; » : « clic:sélecteur » ou « survol:sélecteur » ; '
+                    'après eux, une image de l’écran et le HTML de la page tel qu’il est alors')
     args = ap.parse_args()
     os.makedirs(args.sortie, exist_ok=True)
     chemins = args.chemins or PAGES
@@ -284,6 +286,24 @@ def main():
                     f.write(f'<div style="position:relative;width:{args.largeur}px;height:{hauteur}px;overflow:hidden;'
                             f'background:{fige["fond"]};color:{fige["couleur"]};font-family:{fige["police"].replace(chr(34), chr(39))};'
                             f'font-size:{fige["taille"]};line-height:{fige["interligne"]}">{fige["html"]}</div>\n')
+                # Le HTML brut de la page, ce qu'elle cache compris (un menu fermé, un panneau).
+                with open(os.path.join(args.sortie, f'{nom}-brut.html'), 'w', encoding='utf-8') as f:
+                    f.write(page.content())
+                gestes = [g.strip() for g in args.geste.split(';') if g.strip()]
+                for i, geste in enumerate(gestes, 1):
+                    quoi, _, cible = geste.partition(':')
+                    try:
+                        element = page.locator(cible.strip()).first
+                        element.click(timeout=5000) if quoi.strip() == 'clic' else element.hover(timeout=5000)
+                        page.wait_for_timeout(700)
+                        Image.open(io.BytesIO(page.screenshot())).convert('RGB').save(
+                            os.path.join(args.sortie, f'{nom}-geste-{i}.jpg'), quality=82)
+                        print(f'{chemin} : geste {i} ({geste}) fait', flush=True)
+                    except Exception as raté:  # un geste manqué n'arrête pas les suivants
+                        print(f'{chemin} : geste {i} ({geste}) manqué, {str(raté).splitlines()[0][:160]}', flush=True)
+                if gestes:
+                    with open(os.path.join(args.sortie, f'{nom}-apres-gestes.html'), 'w', encoding='utf-8') as f:
+                        f.write(page.content())
                 for y in [int(v) for v in args.defile.split(',') if v.strip()]:
                     page.evaluate(f'window.scrollTo(0, {y})')
                     page.wait_for_timeout(600)
