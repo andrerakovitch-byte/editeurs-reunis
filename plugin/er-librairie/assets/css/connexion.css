@@ -296,6 +296,67 @@ body.login:not(.interim-login) .er-connexion-colonne img.est-photo { aspect-rati
 	body.login:not(.interim-login) .er-connexion-colonne { animation: none; }
 }
 
+/*
+ * L'aperçu « à la Comédie-Française » (wp-login.php?fond=photos) : une grande photo du site à la fois, en plein écran,
+ * qui fond dans la suivante en s'approchant lentement (sept secondes chacune) ; sa légende en bas à droite, au-dessus
+ * du formulaire ; un voile léger en haut, l'encre en bas.
+ */
+body.login:not(.interim-login) .er-connexion-fond--photos { display: block; gap: 0; }
+/* Le voile est porté par chaque photo, entre l'image et sa légende, pour que la légende reste au-dessus. */
+body.login:not(.interim-login) .er-connexion-fond--photos::after { display: none; }
+body.login:not(.interim-login) .er-connexion-photo::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	z-index: 1;
+	background: linear-gradient(180deg, rgba(28, 28, 28, 0.35) 0%, rgba(28, 28, 28, 0.2) 30%, rgba(28, 28, 28, 0.55) 58%, #1C1C1C 80%, #1C1C1C 100%);
+}
+body.login:not(.interim-login) .er-connexion-photo {
+	position: absolute;
+	inset: 0;
+	margin: 0;
+	opacity: 0;
+	animation: er-connexion-fondu 42s linear infinite;
+	animation-delay: calc(var(--i) * 7s);
+}
+body.login:not(.interim-login) .er-connexion-photo img {
+	display: block;
+	width: 100%;
+	height: 80%;
+	object-fit: cover;
+	object-position: center 35%;
+	animation: er-connexion-approche 42s linear infinite;
+	animation-delay: calc(var(--i) * 7s);
+}
+body.login:not(.interim-login) .er-connexion-photo figcaption {
+	position: absolute;
+	right: var(--er-marge);
+	bottom: 196px;
+	z-index: 2;
+	max-width: 50%;
+	font-family: Inter, system-ui, sans-serif;
+	font-size: 13px;
+	line-height: 1.4;
+	text-align: right;
+	color: var(--er-papier);
+}
+@keyframes er-connexion-fondu {
+	0% { opacity: 0; }
+	4% { opacity: 1; }
+	16.67% { opacity: 1; }
+	20.67% { opacity: 0; }
+	100% { opacity: 0; }
+}
+@keyframes er-connexion-approche {
+	0% { transform: scale(1.08); }
+	20.67% { transform: scale(1); }
+	100% { transform: scale(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+	body.login:not(.interim-login) .er-connexion-photo, body.login:not(.interim-login) .er-connexion-photo img { animation: none; }
+	body.login:not(.interim-login) .er-connexion-photo:first-child { opacity: 1; }
+}
+
 /* Au téléphone : le logo en haut, les champs l'un sous l'autre. */
 @media (max-width: 781px) {
 	body.login:not(.interim-login) { --er-marge: 24px; }
@@ -304,6 +365,11 @@ body.login:not(.interim-login) .er-connexion-colonne img.est-photo { aspect-rati
 	body.login:not(.interim-login) .er-connexion-colonne:nth-child(n+4) { display: none; }
 	body.login:not(.interim-login) .er-connexion-fond::after {
 		background: linear-gradient(180deg, rgba(28, 28, 28, 0.5) 0%, rgba(28, 28, 28, 0.85) 36%, #1C1C1C 56%, #1C1C1C 100%);
+	}
+	body.login:not(.interim-login) .er-connexion-photo img { height: 58%; }
+	body.login:not(.interim-login) .er-connexion-photo figcaption { left: var(--er-marge); right: var(--er-marge); bottom: auto; top: calc(58% - 40px); max-width: none; text-align: left; }
+	body.login:not(.interim-login) .er-connexion-photo::after {
+		background: linear-gradient(180deg, rgba(28, 28, 28, 0.35) 0%, rgba(28, 28, 28, 0.25) 30%, rgba(28, 28, 28, 0.7) 50%, #1C1C1C 58%, #1C1C1C 100%);
 	}
 	body.login:not(.interim-login) #loginform, body.login:not(.interim-login) #lostpasswordform {
 		bottom: 96px;

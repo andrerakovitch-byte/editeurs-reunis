@@ -126,13 +126,82 @@ function er_connexion_fond( $images ) {
 	return '<div class="er-connexion-fond" aria-hidden="true">' . $colonnes . '</div>';
 }
 
+/**
+ * Les grandes photos du site, pour l'aperçu « à la Comédie-Française » (wp-login.php?fond=photos, 18 déc. 2026) :
+ * celles des événements, des expositions et des articles du journal, publiés, en largeur seulement (elles remplissent
+ * l'écran). Gardées une demi-journée ; le tirage change à chaque chargement.
+ *
+ * @return array[] Des array( 'adresse' => …, 'legende' => … ).
+ */
+function er_connexion_photos() {
+	$cache = get_transient( 'er_connexion_photos' );
+	if ( is_array( $cache ) ) {
+		return $cache;
+	}
+	$types  = array_values( array_filter( array( 'er_evenement', 'er_exposition', 'post' ), 'post_type_exists' ) );
+	$ids    = get_posts(
+		array(
+			'post_type'      => $types,
+			'post_status'    => 'publish',
+			'posts_per_page' => 120,
+			'orderby'        => 'date',
+			'fields'         => 'ids',
+			'no_found_rows'  => true,
+			'lang'           => '',
+			'meta_key'       => '_thumbnail_id', // phpcs:ignore WordPress.DB.SlowDBQuery
+		)
+	);
+	$photos = array();
+	foreach ( $ids as $id ) {
+		$image  = (int) get_post_thumbnail_id( $id );
+		$mesure = $image ? wp_get_attachment_metadata( $image ) : array();
+		if ( empty( $mesure['width'] ) || empty( $mesure['height'] ) || $mesure['width'] < 1.2 * $mesure['height'] || $mesure['width'] < 1000 ) {
+			continue;
+		}
+		$adresse = wp_get_attachment_image_url( $image, '1536x1536' );
+		$adresse = $adresse ? $adresse : wp_get_attachment_image_url( $image, 'full' );
+		if ( ! $adresse ) {
+			continue;
+		}
+		$type     = get_post_type_object( get_post_type( $id ) );
+		$photos[] = array(
+			'adresse' => $adresse,
+			'legende' => ( 'post' === get_post_type( $id ) ? __( 'Journal', 'er-librairie' ) : ( $type ? $type->labels->singular_name : '' ) )
+				. ' · ' . html_entity_decode( get_the_title( $id ), ENT_QUOTES, 'UTF-8' ),
+		);
+	}
+	set_transient( 'er_connexion_photos', $photos, 12 * HOUR_IN_SECONDS );
+	return $photos;
+}
+
+/**
+ * Le fond « à la Comédie-Française » : une grande photo à la fois, en plein écran, qui fond dans la suivante en
+ * s'approchant lentement ; sa légende en bas à droite. Six photos tirées au hasard, à chaque chargement.
+ *
+ * @param array[] $photos Les photos (er_connexion_photos()).
+ */
+function er_connexion_fond_photos( $photos ) {
+	if ( count( $photos ) < 2 ) {
+		return '';
+	}
+	shuffle( $photos );
+	$html = '';
+	foreach ( array_slice( $photos, 0, 6 ) as $i => $photo ) {
+		$html .= '<figure class="er-connexion-photo" style="--i: ' . (int) $i . '"><img src="' . esc_url( $photo['adresse'] ) . '" alt="" decoding="async"'
+			. ( $i > 1 ? ' loading="lazy"' : '' ) . '><figcaption>' . esc_html( $photo['legende'] ) . '</figcaption></figure>';
+	}
+	return '<div class="er-connexion-fond er-connexion-fond--photos" aria-hidden="true">' . $html . '</div>';
+}
+
 // Le fond d'images, puis le logo, avant le formulaire ; le titre de WordPress (son logo) devient le nom du site, pour
 // les lecteurs d'écran.
 add_action(
 	'login_header',
 	function () {
 		if ( ! isset( $_GET['interim-login'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification -- la fenêtre de reconnexion garde la page de WordPress.
-			echo er_connexion_fond( er_connexion_images() ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- adresses échappées dans er_connexion_fond().
+			// L'aperçu « wp-login.php?fond=photos » : les grandes photos du site plutôt que les couvertures d'YMCA-Press.
+			$photos = isset( $_GET['fond'] ) && 'photos' === sanitize_key( wp_unslash( $_GET['fond'] ) ); // phpcs:ignore WordPress.Security.NonceVerification
+			echo $photos ? er_connexion_fond_photos( er_connexion_photos() ) : er_connexion_fond( er_connexion_images() ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- échappé dans ces fonctions.
 		}
 		$dessin = er_connexion_dessin();
 		echo '<div class="er-connexion-logo" aria-hidden="true">'
