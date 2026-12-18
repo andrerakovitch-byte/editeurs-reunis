@@ -321,7 +321,10 @@ body.login:not(.interim-login) .er-connexion-photo {
 	/* La première déjà là au chargement (et sans animation) : chacune part un peu en avance. */
 	animation-delay: calc(var(--i) * 7s - 1.68s);
 }
-body.login:not(.interim-login) .er-connexion-photo:first-child { opacity: 1; }
+/* Seule la photo à l'écran se laisse toucher (sa légende est un lien) : les autres sont cachées, pas seulement
+   transparentes. */
+body.login:not(.interim-login) .er-connexion-photo { visibility: hidden; }
+body.login:not(.interim-login) .er-connexion-photo:first-child { opacity: 1; visibility: visible; }
 body.login:not(.interim-login) .er-connexion-photo img {
 	display: block;
 	width: 100%;
@@ -342,13 +345,19 @@ body.login:not(.interim-login) .er-connexion-photo figcaption {
 	line-height: 1.4;
 	text-align: right;
 	color: var(--er-papier);
+	pointer-events: auto;
 }
+body.login:not(.interim-login) .er-connexion-photo figcaption a { color: var(--er-papier); text-decoration: none; }
+body.login:not(.interim-login) .er-connexion-photo figcaption a:hover,
+body.login:not(.interim-login) .er-connexion-photo figcaption a:focus-visible { text-decoration: underline; text-underline-offset: 3px; }
+body.login:not(.interim-login) .er-connexion-photo figcaption a:focus-visible { outline: 2px solid #9DB5F5; outline-offset: 3px; }
 @keyframes er-connexion-fondu {
-	0% { opacity: 0; }
+	0% { opacity: 0; visibility: visible; }
 	4% { opacity: 1; }
 	16.67% { opacity: 1; }
-	20.67% { opacity: 0; }
-	100% { opacity: 0; }
+	20.67% { opacity: 0; visibility: visible; }
+	20.7% { visibility: hidden; }
+	100% { opacity: 0; visibility: hidden; }
 }
 @keyframes er-connexion-approche {
 	0% { transform: scale(1.08); }
@@ -357,7 +366,10 @@ body.login:not(.interim-login) .er-connexion-photo figcaption {
 }
 @media (prefers-reduced-motion: reduce) {
 	body.login:not(.interim-login) .er-connexion-photo, body.login:not(.interim-login) .er-connexion-photo img { animation: none; }
-	body.login:not(.interim-login) .er-connexion-photo:first-child { opacity: 1; }
+	/* Seule la photo à l'écran se laisse toucher (sa légende est un lien) : les autres sont cachées, pas seulement
+   transparentes. */
+body.login:not(.interim-login) .er-connexion-photo { visibility: hidden; }
+body.login:not(.interim-login) .er-connexion-photo:first-child { opacity: 1; visibility: visible; }
 }
 
 /* Au téléphone : le logo en haut, les champs l'un sous l'autre. */

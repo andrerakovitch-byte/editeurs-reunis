@@ -133,10 +133,10 @@ function er_connexion_fond( $images ) {
  * d'une page publiés, ou rattachées à rien ; la légende dit d'où elles viennent. Gardées une demi-journée ; le tirage
  * change à chaque chargement.
  *
- * @return array[] Des array( 'adresse' => …, 'legende' => … ).
+ * @return array[] Des array( 'adresse' => …, 'legende' => …, 'lien' => l'article ou la page d'où vient la photo ).
  */
 function er_connexion_photos() {
-	$cache = get_transient( 'er_connexion_photos_2' );
+	$cache = get_transient( 'er_connexion_photos_3' );
 	if ( is_array( $cache ) ) {
 		return $cache;
 	}
@@ -163,6 +163,7 @@ function er_connexion_photos() {
 		}
 		$parent  = (int) wp_get_post_parent_id( $image );
 		$legende = '';
+		$lien    = '';
 		if ( $parent ) {
 			$type = get_post_type( $parent );
 			if ( 'publish' !== get_post_status( $parent ) || ! in_array( $type, $types, true ) ) {
@@ -171,6 +172,7 @@ function er_connexion_photos() {
 			$objet   = get_post_type_object( $type );
 			$genre   = 'post' === $type ? __( 'Journal', 'er-librairie' ) : ( 'page' === $type ? '' : ( $objet ? $objet->labels->singular_name : '' ) );
 			$legende = ( '' !== $genre ? $genre . ' · ' : '' ) . html_entity_decode( get_the_title( $parent ), ENT_QUOTES, 'UTF-8' );
+			$lien    = (string) get_permalink( $parent );
 		}
 		$adresse = wp_get_attachment_image_url( $image, '1536x1536' );
 		$adresse = $adresse ? $adresse : wp_get_attachment_image_url( $image, 'full' );
@@ -178,19 +180,21 @@ function er_connexion_photos() {
 			$photos[] = array(
 				'adresse' => $adresse,
 				'legende' => $legende,
+				'lien'    => $lien,
 			);
 		}
 		if ( count( $photos ) >= 60 ) {
 			break;
 		}
 	}
-	set_transient( 'er_connexion_photos_2', $photos, 12 * HOUR_IN_SECONDS );
+	set_transient( 'er_connexion_photos_3', $photos, 12 * HOUR_IN_SECONDS );
 	return $photos;
 }
 
 /**
  * Le fond « à la Comédie-Française » : une grande photo à la fois, en plein écran, qui fond dans la suivante en
- * s'approchant lentement ; sa légende en bas à droite. Six photos tirées au hasard, à chaque chargement.
+ * s'approchant lentement ; sa légende en bas à droite, un lien vers l'article ou la page. Six photos tirées au hasard, à
+ * chaque chargement.
  *
  * @param array[] $photos Les photos (er_connexion_photos()).
  */
@@ -201,10 +205,16 @@ function er_connexion_fond_photos( $photos ) {
 	shuffle( $photos );
 	$html = '';
 	foreach ( array_slice( $photos, 0, 6 ) as $i => $photo ) {
+		$legende = '';
+		if ( '' !== $photo['legende'] ) {
+			// La légende mène à l'article ou à la page d'où vient la photo (André, 18 déc.).
+			$lien    = (string) ( $photo['lien'] ?? '' );
+			$legende = '<figcaption>' . ( '' !== $lien ? '<a href="' . esc_url( $lien ) . '">' . esc_html( $photo['legende'] ) . '</a>' : esc_html( $photo['legende'] ) ) . '</figcaption>';
+		}
 		$html .= '<figure class="er-connexion-photo" style="--i: ' . (int) $i . '"><img src="' . esc_url( $photo['adresse'] ) . '" alt="" decoding="async"'
-			. ( $i > 1 ? ' loading="lazy"' : '' ) . '>' . ( '' !== $photo['legende'] ? '<figcaption>' . esc_html( $photo['legende'] ) . '</figcaption>' : '' ) . '</figure>';
+			. ( $i > 1 ? ' loading="lazy"' : '' ) . '>' . $legende . '</figure>';
 	}
-	return '<div class="er-connexion-fond er-connexion-fond--photos" aria-hidden="true">' . $html . '</div>';
+	return '<div class="er-connexion-fond er-connexion-fond--photos">' . $html . '</div>';
 }
 
 // Le fond d'images, puis le logo, avant le formulaire ; le titre de WordPress (son logo) devient le nom du site, pour
