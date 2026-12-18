@@ -71,7 +71,10 @@ function er_menu_dernier_livre( $slug, $exclus = array(), $jeunesse = false ) {
  * (sous-…) → l'identifiant du livre.
  */
 function er_menu_livres() {
-	$livres = get_transient( 'er_menu_livres_v1' );
+	// Une liste par langue (18 déc. 2026) : gardée une seule fois pour toutes, elle était refaite par la page russe ou
+	// anglaise, où les rayons ne sont pas traduits, donc vide, et le panneau français perdait ses livres six heures.
+	$cle    = er_menu_cle_livres();
+	$livres = get_transient( $cle );
 	if ( is_array( $livres ) ) {
 		return $livres;
 	}
@@ -109,8 +112,19 @@ function er_menu_livres() {
 			}
 		}
 	}
-	set_transient( 'er_menu_livres_v1', $livres, 6 * HOUR_IN_SECONDS );
+	// Une liste vide (aucun rayon dans cette langue, un catalogue en cours d'import) n'est gardée que cinq minutes.
+	set_transient( $cle, $livres, $livres ? 6 * HOUR_IN_SECONDS : 5 * MINUTE_IN_SECONDS );
 	return $livres;
+}
+
+/**
+ * La clé du cache des livres du menu, pour la langue de la page.
+ *
+ * @param string $langue La langue (celle de la page par défaut).
+ */
+function er_menu_cle_livres( $langue = '' ) {
+	$langue = '' !== $langue ? $langue : ( function_exists( 'er_langue' ) ? er_langue() : 'fr' );
+	return 'er_menu_livres_v2_' . $langue;
 }
 
 /**
@@ -120,7 +134,8 @@ function er_menu_livres() {
 function er_menu_oublier() {
 	delete_transient( 'er_menu_livres_v1' );
 	foreach ( function_exists( 'er_langues_du_site' ) ? array_keys( (array) er_langues_du_site() ) : array( 'fr' ) as $langue ) {
-		delete_transient( 'er_menu_librairie_v2_' . $langue );
+		delete_transient( er_menu_cle_livres( $langue ) );
+		delete_transient( 'er_menu_librairie_v3_' . $langue );
 	}
 }
 add_action( 'woocommerce_update_product', 'er_menu_oublier' );
@@ -173,7 +188,8 @@ function er_menu_panneau_librairie( $m ) {
 	// Rendu une fois par heure et par langue (58 livres cachés, chacun avec sa couverture, son auteur, son prix : plus
 	// de 400 requêtes à chaque page qui n'est pas en cache, un panier rempli par exemple ; audit du 27 nov. 2026).
 	// La version dans la clé : à chaque changement du balisage du panneau, on la monte, pour ne pas servir l'ancien.
-	$cle_cache = 'er_menu_librairie_v2_' . ( function_exists( 'er_langue' ) ? er_langue() : 'fr' );
+	// v3 (18 déc. 2026) : les panneaux v2 rendus sans livres (la liste partagée entre les langues) sont laissés.
+	$cle_cache = 'er_menu_librairie_v3_' . ( function_exists( 'er_langue' ) ? er_langue() : 'fr' );
 	$garde     = get_transient( $cle_cache );
 	if ( is_string( $garde ) && '' !== $garde ) {
 		return $garde;
