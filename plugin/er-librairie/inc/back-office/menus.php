@@ -215,6 +215,37 @@ add_action(
 add_filter( 'custom_menu_order', '__return_true' );
 add_filter( 'menu_order', fn( $ordre ) => er_bo_ordre_menu( (array) $ordre ), 999 );
 
+// La barre du haut, comme sur la planche (André, 18 déc. : « retire ») : le nom du site à gauche, le compte à droite ;
+// sur le site, « Modifier » en plus. Tout le reste s'en va, pour tous les profils : les mises à jour, la palette de
+// commandes, le filtre des langues de Polylang, le cache de Kinsta, la pastille « En ligne » de WooCommerce… Les mises
+// à jour restent sous Tableau de bord, le cache de Kinsta dans le menu.
+add_action(
+	'admin_bar_menu',
+	function ( $barre ) {
+		$gardes = array( 'site-name', 'my-account', 'menu-toggle', 'edit', 'top-secondary', 'root-default' );
+		foreach ( (array) $barre->get_nodes() as $noeud ) {
+			$parent = (string) ( $noeud->parent ?? '' );
+			if ( in_array( $noeud->id, $gardes, true ) ) {
+				continue;
+			}
+			if ( '' === $parent || 'root-default' === $parent || 'top-secondary' === $parent ) {
+				$barre->remove_node( $noeud->id );
+			}
+		}
+	},
+	PHP_INT_MAX
+);
+// Sans le filtre des langues dans la barre, les listes montrent toutes les langues (Polylang garde le dernier choix).
+add_action(
+	'admin_init',
+	function () {
+		$id = get_current_user_id();
+		if ( $id && '' !== (string) get_user_meta( $id, 'pll_filter_content', true ) ) {
+			update_user_meta( $id, 'pll_filter_content', '' );
+		}
+	}
+);
+
 // La barre du haut : le nom du site seul, sans « Voir le site » ni le logo de WordPress.
 add_action(
 	'admin_bar_menu',
