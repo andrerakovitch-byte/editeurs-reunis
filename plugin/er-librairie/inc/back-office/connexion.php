@@ -127,7 +127,7 @@ function er_connexion_fond( $images ) {
 }
 
 /**
- * Les grandes photos du site, pour l'aperçu « à la Comédie-Française » (wp-login.php?fond=photos, 18 déc. 2026). Les
+ * Les grandes photos du site, le fond de la page « à la Comédie-Française » (retenu par André le 18 déc. 2026). Les
  * images à la une des événements sont surtout des affiches, en hauteur : on prend les photos en largeur (au moins
  * 1 200 px, un tiers plus larges que hautes) de la médiathèque, celles d'un événement, d'une exposition, d'un article ou
  * d'une page publiés, ou rattachées à rien ; la légende dit d'où elles viennent. Gardées une demi-journée ; le tirage
@@ -213,9 +213,11 @@ add_action(
 	'login_header',
 	function () {
 		if ( ! isset( $_GET['interim-login'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification -- la fenêtre de reconnexion garde la page de WordPress.
-			// L'aperçu « wp-login.php?fond=photos » : les grandes photos du site plutôt que les couvertures d'YMCA-Press.
-			$photos = isset( $_GET['fond'] ) && 'photos' === sanitize_key( wp_unslash( $_GET['fond'] ) ); // phpcs:ignore WordPress.Security.NonceVerification
-			echo $photos ? er_connexion_fond_photos( er_connexion_photos() ) : er_connexion_fond( er_connexion_images() ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- échappé dans ces fonctions.
+			// Les grandes photos du site, retenues le 18 déc. (« ça rend bien ») ; les couvertures d'YMCA-Press restent à
+			// « wp-login.php?fond=couvertures », et prennent le relais s'il n'y a pas assez de photos.
+			$couvertures = isset( $_GET['fond'] ) && 'couvertures' === sanitize_key( wp_unslash( $_GET['fond'] ) ); // phpcs:ignore WordPress.Security.NonceVerification
+			$fond        = $couvertures ? '' : er_connexion_fond_photos( er_connexion_photos() );
+			echo '' !== $fond ? $fond : er_connexion_fond( er_connexion_images() ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- échappé dans ces fonctions.
 		}
 		$dessin = er_connexion_dessin();
 		echo '<div class="er-connexion-logo" aria-hidden="true">'

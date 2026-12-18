@@ -239,7 +239,8 @@ body.login-action-rp:not(.interim-login) #resetpassform, body.login-action-reset
 body.login:not(.interim-login) #resetpassform .description, body.login:not(.interim-login) #pass-strength-result { color: var(--er-gris); background: transparent; border-color: var(--er-trait); }
 
 /*
- * Les images du site derrière (« 3 · Les colonnes », 18 déc. 2026) : six colonnes de couvertures d'YMCA-Press qui
+ * Les couvertures d'YMCA-Press derrière (« 3 · Les colonnes », 18 déc. 2026 ; wp-login.php?fond=couvertures, et le
+ * relais s'il n'y a pas assez de photos) : six colonnes de couvertures qui
  * montent et descendent à contresens, sous un voile d'encre qui se ferme vers le bas ; le formulaire reste sur l'encre.
  * Qui demande moins de mouvement (réglage du système) les voit immobiles.
  */
@@ -297,7 +298,7 @@ body.login:not(.interim-login) .er-connexion-colonne img.est-photo { aspect-rati
 }
 
 /*
- * L'aperçu « à la Comédie-Française » (wp-login.php?fond=photos) : une grande photo du site à la fois, en plein écran,
+ * Le fond retenu (18 déc. 2026), « à la Comédie-Française » : une grande photo du site à la fois, en plein écran,
  * qui fond dans la suivante en s'approchant lentement (sept secondes chacune) ; sa légende en bas à droite, au-dessus
  * du formulaire ; un voile léger en haut, l'encre en bas.
  */
