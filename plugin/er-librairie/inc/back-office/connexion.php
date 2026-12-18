@@ -34,10 +34,86 @@ add_action(
 	}
 );
 
-// Le logo, avant le formulaire ; le titre de WordPress (son logo) devient le nom du site, pour les lecteurs d'écran.
+/**
+ * Les images du site pour le fond de la page (« 3 · Les colonnes », 18 déc. 2026) : des couvertures (2:3) et des
+ * photos des événements et des expositions (3:2), déjà publiées sur le site, tirées au hasard. Gardées une
+ * demi-journée.
+ *
+ * @return array array( 'couvertures' => adresses, 'photos' => adresses ).
+ */
+function er_connexion_images() {
+	$cache = get_transient( 'er_connexion_images' );
+	if ( is_array( $cache ) ) {
+		return $cache;
+	}
+	$prendre = function ( $types, $n ) {
+		if ( ! $types ) {
+			return array();
+		}
+		$ids     = get_posts(
+			array(
+				'post_type'      => $types,
+				'post_status'    => 'publish',
+				'posts_per_page' => $n,
+				'orderby'        => 'rand',
+				'fields'         => 'ids',
+				'no_found_rows'  => true,
+				'lang'           => '',
+				'meta_key'       => '_thumbnail_id', // phpcs:ignore WordPress.DB.SlowDBQuery
+			)
+		);
+		$adresses = array();
+		foreach ( $ids as $id ) {
+			$adresse = get_the_post_thumbnail_url( $id, 'medium' );
+			if ( $adresse ) {
+				$adresses[] = $adresse;
+			}
+		}
+		return $adresses;
+	};
+	$images = array(
+		'couvertures' => $prendre( array( 'product' ), 30 ),
+		'photos'      => $prendre( array_values( array_filter( array( 'er_evenement', 'er_exposition' ), 'post_type_exists' ) ), 12 ),
+	);
+	set_transient( 'er_connexion_images', $images, 12 * HOUR_IN_SECONDS );
+	return $images;
+}
+
+/**
+ * Le fond : six colonnes d'images, chacune écrite deux fois pour défiler sans fin ; une photo toutes les trois images.
+ * Rien s'il y a trop peu de couvertures.
+ *
+ * @param array $images Les images (er_connexion_images()).
+ */
+function er_connexion_fond( $images ) {
+	$couvertures = array_values( (array) ( $images['couvertures'] ?? array() ) );
+	$photos      = array_values( (array) ( $images['photos'] ?? array() ) );
+	if ( count( $couvertures ) < 6 ) {
+		return '';
+	}
+	$colonnes = '';
+	for ( $k = 0; $k < 6; $k++ ) {
+		$suite = '';
+		for ( $r = 0; $r < 6; $r++ ) {
+			if ( $photos && 0 === ( $k + $r ) % 3 ) {
+				$suite .= '<img class="est-photo" src="' . esc_url( $photos[ ( $k * 2 + $r ) % count( $photos ) ] ) . '" alt="" decoding="async">';
+			} else {
+				$suite .= '<img class="est-couverture" src="' . esc_url( $couvertures[ ( $k * 5 + $r ) % count( $couvertures ) ] ) . '" alt="" decoding="async">';
+			}
+		}
+		$colonnes .= '<div class="er-connexion-colonne">' . $suite . $suite . '</div>';
+	}
+	return '<div class="er-connexion-fond" aria-hidden="true">' . $colonnes . '</div>';
+}
+
+// Le fond d'images, puis le logo, avant le formulaire ; le titre de WordPress (son logo) devient le nom du site, pour
+// les lecteurs d'écran.
 add_action(
 	'login_header',
 	function () {
+		if ( ! isset( $_GET['interim-login'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification -- la fenêtre de reconnexion garde la page de WordPress.
+			echo er_connexion_fond( er_connexion_images() ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- adresses échappées dans er_connexion_fond().
+		}
 		$dessin = er_connexion_dessin();
 		echo '<div class="er-connexion-logo" aria-hidden="true">'
 			. ( $dessin ? '<span class="er-connexion-dessin" style="' . esc_attr( "--er-dessin: url('" . esc_url( $dessin ) . "')" ) . '"></span>' : '' )

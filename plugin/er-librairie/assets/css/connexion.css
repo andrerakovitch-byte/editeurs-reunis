@@ -238,10 +238,73 @@ body.login-action-rp:not(.interim-login) #resetpassform, body.login-action-reset
 }
 body.login:not(.interim-login) #resetpassform .description, body.login:not(.interim-login) #pass-strength-result { color: var(--er-gris); background: transparent; border-color: var(--er-trait); }
 
+/*
+ * Les images du site derrière (« 3 · Les colonnes », 18 déc. 2026) : six colonnes de couvertures et de photos qui
+ * montent et descendent à contresens, sous un voile d'encre qui se ferme vers le bas ; le formulaire reste sur l'encre.
+ * Qui demande moins de mouvement (réglage du système) les voit immobiles.
+ */
+body.login:not(.interim-login) .er-connexion-fond {
+	position: fixed;
+	inset: 0;
+	z-index: 0;
+	display: flex;
+	justify-content: center;
+	gap: 12px;
+	overflow: hidden;
+	pointer-events: none;
+}
+body.login:not(.interim-login) .er-connexion-fond::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	background: linear-gradient(180deg, rgba(28, 28, 28, 0.45) 0%, rgba(28, 28, 28, 0.8) 52%, #1C1C1C 76%, #1C1C1C 100%);
+}
+body.login:not(.interim-login) .er-connexion-colonne {
+	flex: 0 0 calc((100vw - 60px) / 6);
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+	animation: er-connexion-monte 90s linear infinite;
+	will-change: transform;
+}
+body.login:not(.interim-login) .er-connexion-colonne:nth-child(even) { animation-name: er-connexion-descend; }
+body.login:not(.interim-login) .er-connexion-colonne:nth-child(2) { animation-duration: 96s; }
+body.login:not(.interim-login) .er-connexion-colonne:nth-child(3) { animation-duration: 102s; }
+body.login:not(.interim-login) .er-connexion-colonne:nth-child(4) { animation-duration: 108s; }
+body.login:not(.interim-login) .er-connexion-colonne:nth-child(5) { animation-duration: 114s; }
+body.login:not(.interim-login) .er-connexion-colonne:nth-child(6) { animation-duration: 120s; }
+body.login:not(.interim-login) .er-connexion-colonne img {
+	display: block;
+	flex: none;
+	width: 100%;
+	height: auto;
+	aspect-ratio: 2 / 3;
+	object-fit: cover;
+	background: #2A2826;
+}
+body.login:not(.interim-login) .er-connexion-colonne img.est-photo { aspect-ratio: 3 / 2; }
+/* Chaque colonne porte ses images deux fois : un demi-tour (plus la moitié de l'écart) et la suite recommence. */
+@keyframes er-connexion-monte {
+	from { transform: translateY(0); }
+	to { transform: translateY(calc(-50% - 6px)); }
+}
+@keyframes er-connexion-descend {
+	from { transform: translateY(calc(-50% - 6px)); }
+	to { transform: translateY(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+	body.login:not(.interim-login) .er-connexion-colonne { animation: none; }
+}
+
 /* Au téléphone : le logo en haut, les champs l'un sous l'autre. */
 @media (max-width: 781px) {
 	body.login:not(.interim-login) { --er-marge: 24px; }
 	body.login:not(.interim-login) .er-connexion-logo { top: 14vh; }
+	body.login:not(.interim-login) .er-connexion-colonne { flex-basis: calc((100vw - 24px) / 3); }
+	body.login:not(.interim-login) .er-connexion-colonne:nth-child(n+4) { display: none; }
+	body.login:not(.interim-login) .er-connexion-fond::after {
+		background: linear-gradient(180deg, rgba(28, 28, 28, 0.5) 0%, rgba(28, 28, 28, 0.85) 36%, #1C1C1C 56%, #1C1C1C 100%);
+	}
 	body.login:not(.interim-login) #loginform, body.login:not(.interim-login) #lostpasswordform {
 		bottom: 96px;
 		flex-direction: column;
