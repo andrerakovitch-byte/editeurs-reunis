@@ -77,7 +77,17 @@
 .er-commande__auteur { display: block; margin-top: 4px; font-size: 13px; font-weight: 500; line-height: 1.4; color: var(--er-encre-2); }
 .er-commande__quantite { flex: none; font-size: 14px; }
 .er-commande__note { margin: 8px 0 0; font-family: var(--er-garamond); font-style: italic; font-size: 17px; color: var(--er-encre-2); }
-.er-commande__actions { display: flex; gap: 10px; margin-top: 12px; }
+.er-commande__actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+
+/* Au téléphone, la carte d'une commande tient dans l'écran : les boutons passent à la ligne au lieu de pousser la
+   page de côté (capture d'André, 18 déc.). */
+@media (max-width: 782px) {
+	.er-tableau { max-width: 100%; overflow-wrap: anywhere; }
+	.er-commande { padding: 18px 16px 14px; }
+	.er-commande__tete { flex-wrap: wrap; gap: 6px 14px; }
+	.er-commande__infos { display: block; margin: 4px 0 0; }
+	.er-commande__actions > * { flex: 1 1 auto; text-align: center; }
+}
 
 /* À surveiller. */
 .er-tableau h2.er-tableau__intertitre {
