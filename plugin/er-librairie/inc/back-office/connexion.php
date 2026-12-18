@@ -127,50 +127,64 @@ function er_connexion_fond( $images ) {
 }
 
 /**
- * Les grandes photos du site, pour l'aperçu « à la Comédie-Française » (wp-login.php?fond=photos, 18 déc. 2026) :
- * celles des événements, des expositions et des articles du journal, publiés, en largeur seulement (elles remplissent
- * l'écran). Gardées une demi-journée ; le tirage change à chaque chargement.
+ * Les grandes photos du site, pour l'aperçu « à la Comédie-Française » (wp-login.php?fond=photos, 18 déc. 2026). Les
+ * images à la une des événements sont surtout des affiches, en hauteur : on prend les photos en largeur (au moins
+ * 1 200 px, un tiers plus larges que hautes) de la médiathèque, celles d'un événement, d'une exposition, d'un article ou
+ * d'une page publiés, ou rattachées à rien ; la légende dit d'où elles viennent. Gardées une demi-journée ; le tirage
+ * change à chaque chargement.
  *
  * @return array[] Des array( 'adresse' => …, 'legende' => … ).
  */
 function er_connexion_photos() {
-	$cache = get_transient( 'er_connexion_photos' );
+	$cache = get_transient( 'er_connexion_photos_2' );
 	if ( is_array( $cache ) ) {
 		return $cache;
 	}
-	$types  = array_values( array_filter( array( 'er_evenement', 'er_exposition', 'post' ), 'post_type_exists' ) );
-	$ids    = get_posts(
+	$types  = array( 'er_evenement', 'er_exposition', 'post', 'page' );
+	$images = get_posts(
 		array(
-			'post_type'      => $types,
-			'post_status'    => 'publish',
-			'posts_per_page' => 120,
+			'post_type'      => 'attachment',
+			'post_mime_type' => array( 'image/jpeg', 'image/webp' ),
+			'post_status'    => 'inherit',
+			'posts_per_page' => 600,
 			'orderby'        => 'date',
+			'order'          => 'DESC',
 			'fields'         => 'ids',
 			'no_found_rows'  => true,
 			'lang'           => '',
-			'meta_key'       => '_thumbnail_id', // phpcs:ignore WordPress.DB.SlowDBQuery
 		)
 	);
+	update_meta_cache( 'post', $images );
 	$photos = array();
-	foreach ( $ids as $id ) {
-		$image  = (int) get_post_thumbnail_id( $id );
-		$mesure = $image ? wp_get_attachment_metadata( $image ) : array();
-		if ( empty( $mesure['width'] ) || empty( $mesure['height'] ) || $mesure['width'] < 1.2 * $mesure['height'] || $mesure['width'] < 1000 ) {
+	foreach ( $images as $image ) {
+		$mesure = wp_get_attachment_metadata( $image );
+		if ( empty( $mesure['width'] ) || empty( $mesure['height'] ) || $mesure['width'] < 1200 || $mesure['width'] < 1.33 * $mesure['height'] ) {
 			continue;
+		}
+		$parent  = (int) wp_get_post_parent_id( $image );
+		$legende = '';
+		if ( $parent ) {
+			$type = get_post_type( $parent );
+			if ( 'publish' !== get_post_status( $parent ) || ! in_array( $type, $types, true ) ) {
+				continue;
+			}
+			$objet   = get_post_type_object( $type );
+			$genre   = 'post' === $type ? __( 'Journal', 'er-librairie' ) : ( 'page' === $type ? '' : ( $objet ? $objet->labels->singular_name : '' ) );
+			$legende = ( '' !== $genre ? $genre . ' · ' : '' ) . html_entity_decode( get_the_title( $parent ), ENT_QUOTES, 'UTF-8' );
 		}
 		$adresse = wp_get_attachment_image_url( $image, '1536x1536' );
 		$adresse = $adresse ? $adresse : wp_get_attachment_image_url( $image, 'full' );
-		if ( ! $adresse ) {
-			continue;
+		if ( $adresse ) {
+			$photos[] = array(
+				'adresse' => $adresse,
+				'legende' => $legende,
+			);
 		}
-		$type     = get_post_type_object( get_post_type( $id ) );
-		$photos[] = array(
-			'adresse' => $adresse,
-			'legende' => ( 'post' === get_post_type( $id ) ? __( 'Journal', 'er-librairie' ) : ( $type ? $type->labels->singular_name : '' ) )
-				. ' · ' . html_entity_decode( get_the_title( $id ), ENT_QUOTES, 'UTF-8' ),
-		);
+		if ( count( $photos ) >= 60 ) {
+			break;
+		}
 	}
-	set_transient( 'er_connexion_photos', $photos, 12 * HOUR_IN_SECONDS );
+	set_transient( 'er_connexion_photos_2', $photos, 12 * HOUR_IN_SECONDS );
 	return $photos;
 }
 
@@ -188,7 +202,7 @@ function er_connexion_fond_photos( $photos ) {
 	$html = '';
 	foreach ( array_slice( $photos, 0, 6 ) as $i => $photo ) {
 		$html .= '<figure class="er-connexion-photo" style="--i: ' . (int) $i . '"><img src="' . esc_url( $photo['adresse'] ) . '" alt="" decoding="async"'
-			. ( $i > 1 ? ' loading="lazy"' : '' ) . '><figcaption>' . esc_html( $photo['legende'] ) . '</figcaption></figure>';
+			. ( $i > 1 ? ' loading="lazy"' : '' ) . '>' . ( '' !== $photo['legende'] ? '<figcaption>' . esc_html( $photo['legende'] ) . '</figcaption>' : '' ) . '</figure>';
 	}
 	return '<div class="er-connexion-fond er-connexion-fond--photos" aria-hidden="true">' . $html . '</div>';
 }
@@ -202,16 +216,6 @@ add_action(
 			// L'aperçu « wp-login.php?fond=photos » : les grandes photos du site plutôt que les couvertures d'YMCA-Press.
 			$photos = isset( $_GET['fond'] ) && 'photos' === sanitize_key( wp_unslash( $_GET['fond'] ) ); // phpcs:ignore WordPress.Security.NonceVerification
 			echo $photos ? er_connexion_fond_photos( er_connexion_photos() ) : er_connexion_fond( er_connexion_images() ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- échappé dans ces fonctions.
-			if ( $photos ) {
-				// Provisoire (18 déc.) : ce que trouve l'aperçu, pour comprendre une page sans photo.
-				$essai = get_posts( array( 'post_type' => array( 'er_evenement', 'er_exposition', 'post' ), 'post_status' => 'publish', 'posts_per_page' => 5, 'fields' => 'ids', 'lang' => '', 'meta_key' => '_thumbnail_id' ) ); // phpcs:ignore WordPress.DB.SlowDBQuery
-				$vu    = array();
-				foreach ( $essai as $e ) {
-					$m    = wp_get_attachment_metadata( (int) get_post_thumbnail_id( $e ) );
-					$vu[] = get_post_type( $e ) . ':' . (int) ( $m['width'] ?? 0 ) . 'x' . (int) ( $m['height'] ?? 0 );
-				}
-				echo '<!-- er-photos ' . esc_html( count( er_connexion_photos() ) . ' ; ' . implode( ', ', $vu ) ) . ' -->';
-			}
 		}
 		$dessin = er_connexion_dessin();
 		echo '<div class="er-connexion-logo" aria-hidden="true">'
