@@ -35,14 +35,14 @@ add_action(
 );
 
 /**
- * Les couvertures du fond de la page (« 3 · Les colonnes », 18 déc. 2026) : celles des livres d'YMCA-Press seulement
- * (André), publiés, tirées au hasard ; l'éditeur sous ses trois noms (YMCA-Press, ИМКА-Пресс, IMKA-Press). Gardées
- * une demi-journée.
+ * Les couvertures du fond de la page (« 3 · Les colonnes », 18 déc. 2026) : toutes celles des livres d'YMCA-Press
+ * (André), publiés ; l'éditeur sous ses trois noms (YMCA-Press, ИМКА-Пресс, IMKA-Press). La liste est gardée une
+ * demi-journée ; le tirage, lui, change à chaque chargement de la page (er_connexion_fond).
  *
  * @return array array( 'couvertures' => adresses, 'photos' => array() ).
  */
 function er_connexion_images() {
-	$cache = get_transient( 'er_connexion_images_ymca' );
+	$cache = get_transient( 'er_connexion_images_ymca2' );
 	if ( is_array( $cache ) ) {
 		return $cache;
 	}
@@ -70,8 +70,8 @@ function er_connexion_images() {
 			array(
 				'post_type'      => 'product',
 				'post_status'    => 'publish',
-				'posts_per_page' => 36,
-				'orderby'        => 'rand',
+				'posts_per_page' => 400,
+				'orderby'        => 'date',
 				'fields'         => 'ids',
 				'no_found_rows'  => true,
 				'lang'           => '',
@@ -91,7 +91,7 @@ function er_connexion_images() {
 			}
 		}
 	}
-	set_transient( 'er_connexion_images_ymca', $images, 12 * HOUR_IN_SECONDS );
+	set_transient( 'er_connexion_images_ymca2', $images, 12 * HOUR_IN_SECONDS );
 	return $images;
 }
 
@@ -107,6 +107,10 @@ function er_connexion_fond( $images ) {
 	if ( count( $couvertures ) < 6 ) {
 		return '';
 	}
+	// À chaque chargement, d'autres couvertures, dans un autre ordre (André, 18 déc.).
+	shuffle( $couvertures );
+	shuffle( $photos );
+	$couvertures = array_slice( $couvertures, 0, 36 );
 	$colonnes = '';
 	for ( $k = 0; $k < 6; $k++ ) {
 		$suite = '';
