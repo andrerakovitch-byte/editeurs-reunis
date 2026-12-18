@@ -209,7 +209,7 @@ add_action(
 	'admin_enqueue_scripts',
 	function ( $ecran ) {
 		if ( 'toplevel_page_er-tableau' === $ecran ) {
-			wp_enqueue_style( 'er-tableau', plugins_url( 'assets/css/tableau.css', dirname( __DIR__ ) ), array( 'er-back-office' ), '1.0.0' );
+			wp_enqueue_style( 'er-tableau', plugins_url( 'assets/css/tableau.css', dirname( __DIR__ ) ), array( 'er-back-office' ), er_bo_version( 'assets/css/tableau.css' ) );
 		}
 	}
 );

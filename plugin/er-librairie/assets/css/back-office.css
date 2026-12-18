@@ -247,3 +247,16 @@ body.post-type-shop_order .woocommerce-layout__header, body.product_page_er-fich
 body.toplevel_page_er-tableau .woocommerce-layout__header { display: none; }
 body.post-type-product.edit-php.woocommerce-embed-page #wpbody, body.woocommerce_page_wc-orders.woocommerce-embed-page #wpbody,
 body.product_page_er-fiche.woocommerce-embed-page #wpbody { margin-top: 0; padding-top: 0; }
+
+/* « Importer », « Exporter » (WooCommerce, pour l'administrateur) : de simples liens, après « Ajouter un livre ». */
+.post-type-product .wrap .page-title-action[href*="product_importer"], .post-type-product .wrap .page-title-action[href*="product_exporter"] {
+	border: 0;
+	padding: 5px 4px;
+	background: none;
+	color: var(--er-discret);
+	font-weight: 400;
+}
+.post-type-product .wrap .page-title-action[href*="product_importer"]:hover, .post-type-product .wrap .page-title-action[href*="product_exporter"]:hover {
+	color: var(--er-encre);
+	background: none;
+}

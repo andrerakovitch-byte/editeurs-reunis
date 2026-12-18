@@ -149,8 +149,8 @@ add_action(
 			return;
 		}
 		wp_enqueue_media();
-		wp_enqueue_style( 'er-fiche-admin', plugins_url( 'assets/css/fiche-admin.css', dirname( __DIR__ ) ), array( 'er-back-office' ), '1.0.0' );
-		wp_enqueue_script( 'er-fiche-admin', plugins_url( 'assets/js/fiche-admin.js', dirname( __DIR__ ) ), array( 'jquery', 'media-editor' ), '1.0.0', true );
+		wp_enqueue_style( 'er-fiche-admin', plugins_url( 'assets/css/fiche-admin.css', dirname( __DIR__ ) ), array( 'er-back-office' ), er_bo_version( 'assets/css/fiche-admin.css' ) );
+		wp_enqueue_script( 'er-fiche-admin', plugins_url( 'assets/js/fiche-admin.js', dirname( __DIR__ ) ), array( 'jquery', 'media-editor' ), er_bo_version( 'assets/js/fiche-admin.js' ), true );
 	}
 );
 

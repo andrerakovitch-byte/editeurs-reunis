@@ -10,6 +10,17 @@
 defined( 'ABSPATH' ) || exit;
 
 /**
+ * La version d'une feuille ou d'un script de l'extension : la date de son fichier. Avec un numéro fixe, le navigateur
+ * et le cache de Kinsta gardaient l'ancienne feuille après un déploiement (18 déc. 2026).
+ *
+ * @param string $chemin Le chemin dans l'extension (assets/css/back-office.css).
+ */
+function er_bo_version( $chemin ) {
+	$fichier = dirname( __DIR__, 2 ) . '/' . $chemin;
+	return is_readable( $fichier ) ? (string) filemtime( $fichier ) : '1';
+}
+
+/**
  * Les caractères du site, servis par le thème (assets/fonts), pour le back-office et la page de connexion.
  */
 function er_bo_caracteres() {
@@ -48,7 +59,7 @@ function er_bo_caracteres() {
 add_action(
 	'admin_enqueue_scripts',
 	function () {
-		wp_enqueue_style( 'er-back-office', plugins_url( 'assets/css/back-office.css', dirname( __DIR__ ) ), array(), '1.0.0' );
+		wp_enqueue_style( 'er-back-office', plugins_url( 'assets/css/back-office.css', dirname( __DIR__ ) ), array(), er_bo_version( 'assets/css/back-office.css' ) );
 		wp_add_inline_style( 'er-back-office', er_bo_caracteres() );
 	}
 );
@@ -58,7 +69,7 @@ add_action(
 	'wp_enqueue_scripts',
 	function () {
 		if ( is_admin_bar_showing() ) {
-			wp_enqueue_style( 'er-back-office-barre', plugins_url( 'assets/css/back-office-barre.css', dirname( __DIR__ ) ), array( 'admin-bar' ), '1.0.0' );
+			wp_enqueue_style( 'er-back-office-barre', plugins_url( 'assets/css/back-office-barre.css', dirname( __DIR__ ) ), array( 'admin-bar' ), er_bo_version( 'assets/css/back-office-barre.css' ) );
 		}
 	}
 );

@@ -27,7 +27,7 @@ function er_connexion_dessin() {
 add_action(
 	'login_enqueue_scripts',
 	function () {
-		wp_enqueue_style( 'er-connexion', plugins_url( 'assets/css/connexion.css', dirname( __DIR__ ) ), array( 'login' ), '1.0.0' );
+		wp_enqueue_style( 'er-connexion', plugins_url( 'assets/css/connexion.css', dirname( __DIR__ ) ), array( 'login' ), er_bo_version( 'assets/css/connexion.css' ) );
 		if ( function_exists( 'er_bo_caracteres' ) ) {
 			wp_add_inline_style( 'er-connexion', er_bo_caracteres() );
 		}
