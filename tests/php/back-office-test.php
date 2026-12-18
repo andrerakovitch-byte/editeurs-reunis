@@ -59,3 +59,14 @@ function test_back_office_la_phrase_du_jour() {
 	egal( 'Deux commandes à préparer, toutes à retirer à la librairie.', er_tableau_phrase( 2, 2 ) );
 	egal( '14 commandes à préparer, dont deux retraits à la librairie.', er_tableau_phrase( 14, 2 ) );
 }
+
+function test_back_office_le_sous_menu_des_livres() {
+	egal(
+		array( 'edit.php?post_type=product', 'post-new.php?post_type=product', 'edit-tags.php?taxonomy=product_cat&amp;post_type=product',
+			'edit-tags.php?taxonomy=product_tag&amp;post_type=product', 'edit-tags.php?taxonomy=auteur&amp;post_type=product',
+			'edit-tags.php?taxonomy=er_editeur&amp;post_type=product', 'er-couvertures', 'product_attributes', 'product-reviews' ),
+		er_bo_ordre_sous_menu_livres( array( 'edit.php?post_type=product', 'post-new.php?post_type=product', 'edit-tags.php?taxonomy=auteur&amp;post_type=product',
+			'product_attributes', 'edit-tags.php?taxonomy=product_cat&amp;post_type=product', 'edit-tags.php?taxonomy=product_tag&amp;post_type=product',
+			'edit-tags.php?taxonomy=er_editeur&amp;post_type=product', 'er-couvertures', 'product-reviews' ) )
+	);
+}

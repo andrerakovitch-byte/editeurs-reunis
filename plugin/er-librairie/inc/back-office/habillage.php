@@ -63,26 +63,101 @@ add_action(
 	}
 );
 
-// Les colonnes de la liste des livres : la référence Wix, la vedette et la date n'aident pas la libraire.
+// La liste des livres, comme sur la planche « Habillage B » (17 et 18 déc. 2026) : la couverture, le livre (le titre en
+// Garamond italique, l'auteur dessous), le prix, le stock, le rayon, la mention ; rien d'autre (les auteurs, langues,
+// sujets, éditeurs, collections et drapeaux de Polylang écrasaient la liste). Les traductions passent par le
+// formulaire complet.
 add_filter(
 	'manage_edit-product_columns',
 	function ( $colonnes ) {
-		unset( $colonnes['sku'], $colonnes['featured'], $colonnes['date'] );
-		if ( isset( $colonnes['product_cat'] ) ) {
-			$colonnes['product_cat'] = __( 'Rayon', 'er-librairie' );
+		$gardees = array(
+			'cb'          => $colonnes['cb'] ?? '<input type="checkbox" />',
+			'thumb'       => $colonnes['thumb'] ?? '',
+			'name'        => __( 'Livre', 'er-librairie' ),
+			'price'       => $colonnes['price'] ?? __( 'Prix', 'er-librairie' ),
+			'is_in_stock' => $colonnes['is_in_stock'] ?? __( 'Stock', 'er-librairie' ),
+			'product_cat' => __( 'Rayon', 'er-librairie' ),
+			'product_tag' => __( 'Mention', 'er-librairie' ),
+		);
+		return array_intersect_key( $gardees, $colonnes + array( 'name' => 1, 'product_cat' => 1, 'product_tag' => 1 ) );
+	},
+	999
+);
+// L'auteur sous le titre (WooCommerce écrit le titre à la priorité 10, dans la même colonne).
+add_action(
+	'manage_product_posts_custom_column',
+	function ( $colonne, $id ) {
+		if ( 'name' !== $colonne || ! taxonomy_exists( 'auteur' ) ) {
+			return;
 		}
-		if ( isset( $colonnes['product_tag'] ) ) {
-			$colonnes['product_tag'] = __( 'Mention', 'er-librairie' );
+		$noms = wp_get_post_terms( $id, 'auteur', array( 'fields' => 'names' ) );
+		if ( $noms && ! is_wp_error( $noms ) ) {
+			$russe = preg_match( '/\p{Cyrillic}/u', implode( '', $noms ) ) ? ' lang="ru"' : '';
+			echo '<span class="er-liste-auteurs"' . $russe . '>' . esc_html( implode( ', ', $noms ) ) . '</span>'; // phpcs:ignore WordPress.Security.EscapeOutput
 		}
-		return $colonnes;
+	},
+	11,
+	2
+);
+// Les filtres : les rayons, les mentions, le stock (ni le type de produit, ni la marque, ni l'état des traductions).
+add_filter(
+	'woocommerce_products_admin_list_table_filters',
+	function ( $filtres ) {
+		$neufs = array();
+		if ( isset( $filtres['product_category'] ) ) {
+			$neufs['product_category'] = $filtres['product_category'];
+		}
+		$neufs['er_mention'] = function () {
+			if ( ! taxonomy_exists( 'product_tag' ) ) {
+				return;
+			}
+			wp_dropdown_categories(
+				array(
+					'taxonomy'        => 'product_tag',
+					'name'            => 'product_tag',
+					'value_field'     => 'slug',
+					'show_option_all' => __( 'Toutes les mentions', 'er-librairie' ),
+					'hide_empty'      => false,
+					'selected'        => isset( $_GET['product_tag'] ) ? sanitize_title( wp_unslash( $_GET['product_tag'] ) ) : '', // phpcs:ignore WordPress.Security.NonceVerification
+					'orderby'         => 'name',
+				)
+			);
+		};
+		if ( isset( $filtres['stock_status'] ) ) {
+			$neufs['stock_status'] = $filtres['stock_status'];
+		}
+		return $neufs;
 	},
 	99
 );
-
-// Un seul jeu de couleurs pour tous (celui de WordPress, que la feuille recouvre) : un compte réglé sur « Moderne »
-// gardait des bandes bleues. Le choix disparaît de la page du profil.
-add_filter( 'get_user_option_admin_color', fn() => 'fresh' );
-remove_action( 'admin_color_scheme_picker', 'admin_color_scheme_picker' );
+// Les mots des filtres et des vues, sur la liste des livres seulement (des chaînes en clair : pas de traduction dans
+// un filtre de traduction).
+add_filter(
+	'gettext',
+	function ( $traduction, $texte, $domaine ) {
+		if ( 'woocommerce' !== $domaine || ! isset( $GLOBALS['pagenow'] ) || 'edit.php' !== $GLOBALS['pagenow'] || 'product' !== ( $GLOBALS['typenow'] ?? '' ) ) {
+			return $traduction;
+		}
+		$mots = array(
+			'Select a category'      => 'Tous les rayons',
+			'Filter by stock status' => 'Tout le stock',
+		);
+		return $mots[ $texte ] ?? $traduction;
+	},
+	10,
+	3
+);
+add_filter(
+	'views_edit-product',
+	function ( $vues ) {
+		$vues = array_intersect_key( (array) $vues, array_flip( array( 'all', 'publish', 'draft', 'pending', 'private', 'future', 'trash' ) ) );
+		if ( isset( $vues['publish'] ) ) {
+			$vues['publish'] = preg_replace( '/Publiés?|Published/u', __( 'En ligne', 'er-librairie' ), $vues['publish'], 1 );
+		}
+		return $vues;
+	},
+	99
+);
 
 // Le pied du back-office : rien (« Merci de faire de WordPress votre outil de création »).
 add_filter( 'admin_footer_text', '__return_empty_string' );

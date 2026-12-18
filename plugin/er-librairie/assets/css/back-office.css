@@ -187,14 +187,30 @@ body.wp-admin input[type="checkbox"]:checked::before { filter: grayscale(1) brig
 .wp-list-table tbody tr td, .wp-list-table tbody tr th { border-bottom: 1px solid var(--er-filet); }
 .wp-list-table tbody tr:hover { background: #FFFFFF; }
 .wp-list-table .row-title { color: var(--er-encre); }
-/* Les titres des livres, en Garamond italique, comme sur le site. */
+/* Les titres des livres, en Garamond italique, comme sur le site ; l'auteur dessous, à un œil du titre (1b). WordPress
+   impose 14 px aux titres des listes avec !important : il faut le même poids pour passer devant. */
 .post-type-product .wp-list-table .column-name .row-title {
 	font-family: var(--er-garamond);
 	font-style: italic;
-	font-size: 20px;
+	font-size: 20px !important;
 	font-weight: 400;
 	line-height: 1.12;
+	color: var(--er-encre);
 }
+.post-type-product .wp-list-table .column-name strong { font-weight: 400; }
+.post-type-product .er-liste-auteurs { display: block; margin-top: 4px; font-size: 13px; font-weight: 500; line-height: 1.4; color: var(--er-encre-2); }
+.post-type-product .wp-list-table .column-thumb { width: 64px; }
+.post-type-product .wp-list-table .column-thumb img { width: 40px; height: auto; max-height: 60px; object-fit: contain; }
+.post-type-product .wp-list-table .column-price { width: 110px; }
+.post-type-product .wp-list-table .column-is_in_stock { width: 150px; }
+.post-type-product .wp-list-table .column-product_cat { width: 22%; }
+.post-type-product .wp-list-table .column-product_tag { width: 150px; }
+/* Les filtres : les rayons, les mentions, le stock ; ceux des autres extensions sont rangés. */
+.post-type-product .tablenav .actions:not(.bulkactions) select:not([name="product_cat"]):not([name="product_tag"]):not([name="stock_status"]) { display: none; }
+/* Les vues séparées d'un point médian, comme sur la planche. */
+.subsubsub li { font-size: 0; }
+.subsubsub li a { font-size: 13px; }
+.subsubsub li + li::before { content: "·"; margin: 0 8px; font-size: 13px; color: var(--er-discret); }
 .post-type-product .wp-list-table .column-thumb img { box-shadow: 0 1px 2px rgba(0, 0, 0, 0.18); }
 .post-type-product .wp-list-table .column-is_in_stock mark.instock { color: #2F6B4F; background: none; font-weight: 400; }
 .post-type-product .wp-list-table .column-is_in_stock mark.outofstock { color: var(--er-discret); background: none; font-weight: 400; }
@@ -224,3 +240,10 @@ body.wp-admin input[type="checkbox"]:checked::before { filter: grayscale(1) brig
 }
 .woocommerce-layout__header-wrapper, .woocommerce-layout__activity-panel-tabs { background: transparent; }
 .woocommerce-layout__header .woocommerce-layout__header-heading { font-family: var(--er-garamond); font-size: 24px; font-weight: 400; }
+
+/* L'en-tête de WooCommerce au-dessus des listes des livres et des commandes : une bande grise vide ; ôtée. */
+body.post-type-product.edit-php .woocommerce-layout__header, body.woocommerce_page_wc-orders .woocommerce-layout__header,
+body.post-type-shop_order .woocommerce-layout__header, body.product_page_er-fiche .woocommerce-layout__header,
+body.toplevel_page_er-tableau .woocommerce-layout__header { display: none; }
+body.post-type-product.edit-php.woocommerce-embed-page #wpbody, body.woocommerce_page_wc-orders.woocommerce-embed-page #wpbody,
+body.product_page_er-fiche.woocommerce-embed-page #wpbody { margin-top: 0; padding-top: 0; }

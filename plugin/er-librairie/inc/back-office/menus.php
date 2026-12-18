@@ -97,6 +97,75 @@ add_filter(
 	}
 );
 
+/**
+ * L'ordre du sous-menu des livres (planche « Habillage B ») : tous les livres, ajouter, les rayons, les mentions, les
+ * auteurs, les éditeurs, les collections, puis le reste des classements et les outils ; ce qui n'est pas prévu vient
+ * après, dans l'ordre de WordPress.
+ *
+ * @param string[] $entrees Les adresses du sous-menu.
+ * @return string[]
+ */
+function er_bo_ordre_sous_menu_livres( $entrees ) {
+	$ordre = array(
+		'edit.php?post_type=product', 'post-new.php?post_type=product', 'taxonomy=product_cat', 'taxonomy=product_tag',
+		'taxonomy=auteur', 'taxonomy=er_editeur', 'taxonomy=er_collection', 'taxonomy=er_sujet', 'taxonomy=er_ecriture',
+		'taxonomy=er_periode', 'taxonomy=langue', 'er-couvertures', 'er-phrases',
+	);
+	$rang  = function ( $entree ) use ( $ordre ) {
+		foreach ( $ordre as $i => $aiguille ) {
+			if ( $entree === $aiguille || ( false !== strpos( $aiguille, '=' ) && false !== strpos( $entree, $aiguille . '&' ) ) || ( 0 === strpos( $aiguille, 'er-' ) && $entree === $aiguille ) ) {
+				return $i;
+			}
+		}
+		return count( $ordre );
+	};
+	$places = array();
+	foreach ( array_values( $entrees ) as $i => $entree ) {
+		$places[] = array( $rang( $entree ), $i, $entree );
+	}
+	sort( $places );
+	return array_column( $places, 2 );
+}
+
+// Les rayons et les mentions s'appellent ainsi partout (WooCommerce : « Catégories », « Étiquettes »).
+add_filter(
+	'woocommerce_taxonomy_args_product_cat',
+	function ( $args ) {
+		$args['labels'] = array_merge(
+			(array) ( $args['labels'] ?? array() ),
+			array(
+				'name'          => __( 'Rayons', 'er-librairie' ),
+				'singular_name' => __( 'Rayon', 'er-librairie' ),
+				'menu_name'     => __( 'Rayons', 'er-librairie' ),
+				'all_items'     => __( 'Tous les rayons', 'er-librairie' ),
+				'edit_item'     => __( 'Modifier le rayon', 'er-librairie' ),
+				'add_new_item'  => __( 'Ajouter un rayon', 'er-librairie' ),
+				'search_items'  => __( 'Chercher un rayon', 'er-librairie' ),
+				'parent_item'   => __( 'Rayon parent', 'er-librairie' ),
+			)
+		);
+		return $args;
+	}
+);
+add_filter(
+	'woocommerce_taxonomy_args_product_tag',
+	function ( $args ) {
+		$args['labels'] = array_merge(
+			(array) ( $args['labels'] ?? array() ),
+			array(
+				'name'          => __( 'Mentions', 'er-librairie' ),
+				'singular_name' => __( 'Mention', 'er-librairie' ),
+				'menu_name'     => __( 'Mentions', 'er-librairie' ),
+				'all_items'     => __( 'Toutes les mentions', 'er-librairie' ),
+				'edit_item'     => __( 'Modifier la mention', 'er-librairie' ),
+				'add_new_item'  => __( 'Ajouter une mention', 'er-librairie' ),
+				'search_items'  => __( 'Chercher une mention', 'er-librairie' ),
+			)
+		);
+		return $args;
+	}
+);
+
 // Les entrées, les filets et ce que la libraire n'a pas à voir.
 add_action(
 	'admin_menu',
@@ -124,6 +193,16 @@ add_action(
 				unset( $menu[ $i ] );
 			}
 		}
+		if ( isset( $submenu['edit.php?post_type=product'] ) ) {
+			$par_adresse = array();
+			foreach ( $submenu['edit.php?post_type=product'] as $sous ) {
+				$par_adresse[ $sous[2] ] = $sous;
+			}
+			$submenu['edit.php?post_type=product'] = array(); // phpcs:ignore WordPress.WP.GlobalVariablesOverride
+			foreach ( er_bo_ordre_sous_menu_livres( array_keys( $par_adresse ) ) as $i => $adresse ) {
+				$submenu['edit.php?post_type=product'][ ( $i + 1 ) * 5 ] = $par_adresse[ $adresse ]; // phpcs:ignore WordPress.WP.GlobalVariablesOverride
+			}
+		}
 		if ( 'administrateur' !== er_profil() ) {
 			remove_submenu_page( 'edit.php?post_type=product', 'product_attributes' );
 			remove_submenu_page( 'edit.php?post_type=product', 'product-reviews' );
@@ -140,7 +219,7 @@ add_filter( 'menu_order', fn( $ordre ) => er_bo_ordre_menu( (array) $ordre ), 99
 add_action(
 	'admin_bar_menu',
 	function ( $barre ) {
-		foreach ( array( 'wp-logo', 'view-site', 'view-store', 'comments', 'new-content', 'updates', 'customize', 'search' ) as $noeud ) {
+		foreach ( array( 'wp-logo', 'view-site', 'view-store', 'archive', 'comments', 'new-content', 'updates', 'customize', 'search' ) as $noeud ) {
 			if ( 'updates' === $noeud && current_user_can( 'update_core' ) ) {
 				continue;
 			}
