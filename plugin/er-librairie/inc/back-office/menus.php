@@ -187,6 +187,12 @@ add_action(
 			}
 		}
 		foreach ( (array) ( $submenu['woocommerce'] ?? array() ) as $j => $sous ) {
+			// L'accueil de WooCommerce (ses conseils, Jetpack) ouvrait « Commandes » : il sort du menu, la liste des
+			// commandes devient la première entrée (André, 18 déc.). La page reste à son adresse.
+			if ( in_array( $sous[2], array( 'wc-admin', 'admin.php?page=wc-admin' ), true ) ) {
+				unset( $submenu['woocommerce'][ $j ] ); // phpcs:ignore WordPress.WP.GlobalVariablesOverride
+				continue;
+			}
 			if ( in_array( $sous[2], array( 'wc-orders', 'edit.php?post_type=shop_order' ), true ) ) {
 				$submenu['woocommerce'][ $j ][0] = __( 'Toutes les commandes', 'er-librairie' ); // phpcs:ignore WordPress.WP.GlobalVariablesOverride
 			}
@@ -261,9 +267,10 @@ add_action(
 	1000
 );
 
-// À droite de la barre, « Bonjour, [prénom] » sans portrait, comme sur la planche B ; dessous, « Mon profil » et
-// « Se déconnecter ». Le bloc de WordPress (grand portrait, nom, « Modifier le profil ») s'écrivait en blanc sur le
-// papier : on ne voyait plus que le portrait gris (André, 18 déc.).
+// À droite de la barre, « Bonjour, [prénom] » sans portrait, comme sur la planche B (dans le back-office, le prénom
+// seul et un chevron, planche « La barre du haut 6 ») ; dessous, « Mon profil » et « Se déconnecter ». Le bloc de
+// WordPress (grand portrait, nom, « Modifier le profil ») s'écrivait en blanc sur le papier : on ne voyait plus que le
+// portrait gris (André, 18 déc.). WordPress 7.2 n'ajoute le prénom qu'au rang 9991 (avant : 7) : on passe après.
 add_action(
 	'admin_bar_menu',
 	function ( $barre ) {
@@ -278,7 +285,8 @@ add_action(
 		$barre->add_node(
 			array(
 				'id'    => 'my-account',
-				'title' => '<span class="er-bonjour">' . esc_html__( 'Bonjour,', 'er-librairie' ) . ' </span><span class="er-prenom">' . esc_html( $prenom ) . '</span>',
+				'title' => '<span class="er-bonjour">' . esc_html__( 'Bonjour,', 'er-librairie' ) . ' </span><span class="er-prenom">' . esc_html( $prenom ) . '</span>'
+					. '<span class="er-chevron" aria-hidden="true"></span>',
 				'meta'  => array(
 					'class'      => 'er-compte',
 					'menu_title' => $prenom,
@@ -302,7 +310,7 @@ add_action(
 			$barre->add_node( (array) $sortie );
 		}
 	},
-	1001
+	9995
 );
 
 // Sans le filtre des langues dans la barre, les listes montrent toutes les langues (Polylang garde le dernier choix).

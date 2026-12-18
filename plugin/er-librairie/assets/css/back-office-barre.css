@@ -95,3 +95,9 @@ html #wpadminbar .ab-top-menu > li.menupop.hover,
 html #wpadminbar .ab-top-menu > li.hover { background: #F3F2EE; }
 #wpadminbar #wp-admin-bar-site-name > .ab-item .ab-icon { display: none; }
 #wpadminbar a:focus, #wpadminbar .ab-item[tabindex="0"]:focus { outline-color: #1C1C1C; }
+
+/* Sur le site, le logo respire (22 px, comme dans le back-office) ; « Modifier la page » sans le crayon de
+   WordPress 7.2. */
+#wpadminbar #wp-admin-bar-site-name > .ab-item { padding: 0 12px 0 22px; }
+#wpadminbar #wp-admin-bar-edit > .ab-item .ab-icon { display: none; }
+#wpadminbar #wp-admin-bar-edit > .ab-item { padding: 0 12px; }

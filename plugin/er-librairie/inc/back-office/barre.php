@@ -240,12 +240,12 @@ function er_barre_types_redaction() {
 }
 
 /**
- * À droite, après la recherche : ce qui attend, puis le prénom, remis au bout. Les entrées de droite s'écrivent de
- * gauche à droite dans l'ordre où elles sont ajoutées, et WordPress ajoute le prénom avant nous.
+ * À droite, après la recherche : ce qui attend. Les entrées de droite s'écrivent de gauche à droite dans l'ordre où
+ * elles sont ajoutées ; WordPress 7.2 ajoute le prénom plus tard (rang 9991), qui reste donc au bout.
  *
  * @param WP_Admin_Bar $barre La barre.
  */
-function er_barre_attente_et_prenom( $barre ) {
+function er_barre_ajouter_attente( $barre ) {
 	$attente = er_barre_attente();
 	if ( $attente ) {
 		$barre->add_node(
@@ -257,32 +257,6 @@ function er_barre_attente_et_prenom( $barre ) {
 			)
 		);
 	}
-	$compte = $barre->get_node( 'my-account' );
-	if ( ! $compte ) {
-		return;
-	}
-	// Le prénom (à défaut, le nom affiché), puis le chevron, un élément à lui : on ne compte pas sur le titre déjà posé.
-	$moi    = wp_get_current_user();
-	$prenom = trim( (string) $moi->first_name );
-	if ( '' === $prenom ) {
-		$prenom = '' !== trim( (string) $moi->display_name ) ? (string) $moi->display_name : (string) $moi->user_login;
-	}
-	$barre->remove_node( 'my-account' );
-	$barre->add_node(
-		array(
-			'id'     => 'my-account',
-			'parent' => $compte->parent,
-			'href'   => $compte->href,
-			'title'  => '<span class="er-prenom">' . esc_html( $prenom ) . '</span><span class="er-chevron" aria-hidden="true"></span>',
-			'meta'   => array_merge(
-				(array) $compte->meta,
-				array(
-					'class'      => 'er-compte',
-					'menu_title' => $prenom,
-				)
-			),
-		)
-	);
 }
 
 // Les trois morceaux de la barre, dans le back-office seulement. Ils s'ajoutent après le prénom, qui reste au bout.
@@ -305,7 +279,7 @@ add_action(
 		$livres    = current_user_can( 'edit_products' );
 		$commandes = current_user_can( 'edit_shop_orders' );
 		if ( ! $livres && ! $commandes && ! current_user_can( 'edit_posts' ) ) {
-			er_barre_attente_et_prenom( $barre );
+			er_barre_ajouter_attente( $barre );
 			return;
 		}
 		if ( $livres ) {
@@ -329,7 +303,7 @@ add_action(
 				'meta'   => array( 'tabindex' => -1 ),
 			)
 		);
-		er_barre_attente_et_prenom( $barre );
+		er_barre_ajouter_attente( $barre );
 	},
 	1002
 );

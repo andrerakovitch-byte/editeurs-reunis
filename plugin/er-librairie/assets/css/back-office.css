@@ -56,9 +56,14 @@ body.wp-admin a:focus { box-shadow: 0 0 0 2px var(--er-pervenche); outline: none
 	background: var(--er-beige);
 }
 #adminmenu li.wp-has-current-submenu .wp-submenu { width: auto; }
-#adminmenu .wp-submenu a { color: var(--er-discret); font-size: 13px; }
+#adminmenu .wp-submenu a,
+#adminmenu .wp-has-current-submenu .wp-submenu a, #adminmenu .wp-has-current-submenu.opensub .wp-submenu a,
+#adminmenu a.wp-has-current-submenu:focus + .wp-submenu a, .folded #adminmenu .wp-has-current-submenu .wp-submenu a { color: var(--er-discret); font-size: 13px; }
 #adminmenu .wp-submenu a:hover, #adminmenu .wp-submenu a:focus { color: var(--er-encre); background: transparent; box-shadow: none; }
-#adminmenu .wp-submenu li.current a, #adminmenu .wp-submenu li.current a:hover { color: var(--er-encre); font-weight: 600; }
+#adminmenu .wp-submenu li.current a, #adminmenu .wp-submenu li.current a:hover,
+#adminmenu .wp-has-current-submenu .wp-submenu li.current a, #adminmenu .wp-has-current-submenu .wp-submenu a:hover,
+#adminmenu .wp-has-current-submenu .wp-submenu a:focus { color: var(--er-encre); }
+#adminmenu .wp-submenu li.current a { font-weight: 600; }
 /* Les sous-menus qui s'ouvrent au survol d'une autre entrée : une case blanche bordée d'un filet. */
 #adminmenu .wp-not-current-submenu .wp-submenu, .folded #adminmenu .wp-has-current-submenu .wp-submenu {
 	background: #FFFFFF;
@@ -84,9 +89,9 @@ body.wp-admin a:focus { box-shadow: 0 0 0 2px var(--er-pervenche); outline: none
 	body:not(.folded) #adminmenu div.wp-menu-name { padding: 9px 12px 9px 22px; font-size: 14px; }
 	body:not(.folded) #adminmenu .wp-submenu a { padding-left: 24px; }
 	body:not(.folded) #adminmenu .wp-submenu-head { padding-left: 22px; }
-	/* Ce qui se cale sur les 160 px du menu de WordPress : l'éditeur de blocs, l'en-tête de WooCommerce. */
+	/* Ce qui se cale sur les 160 px du menu de WordPress : l'éditeur de blocs. (L'en-tête de WooCommerce est dans la
+	   page, plus posé par-dessus : il suit seul.) */
 	body:not(.folded):not(.is-fullscreen-mode) .interface-interface-skeleton { left: var(--er-menu); }
-	body:not(.folded) .woocommerce-layout__header { left: var(--er-menu); right: 0; width: auto; }
 }
 #adminmenu { margin-top: 12px; }
 #collapse-button { color: var(--er-discret); }
@@ -231,14 +236,15 @@ body.wp-admin input[type="checkbox"]:checked::before { filter: grayscale(1) brig
 /* Le pied, vide. */
 #wpfooter { color: var(--er-discret); }
 
-/* L'en-tête des pages de WooCommerce (les commandes) : le papier et un filet, pas le gris. */
-.woocommerce-layout__header {
+/* L'en-tête des pages de WooCommerce (les commandes) : le papier et un filet, pas le gris. WooCommerce charge ses
+   styles après les nôtres : « body.wp-admin » devant, pour passer. */
+body.wp-admin .woocommerce-layout__header {
 	background: var(--er-papier);
 	border-bottom: 1px solid var(--er-filet);
 	box-shadow: none;
 }
-.woocommerce-layout__header-wrapper, .woocommerce-layout__activity-panel-tabs { background: transparent; }
-.woocommerce-layout__header .woocommerce-layout__header-heading { font-family: var(--er-garamond); font-size: 24px; font-weight: 400; }
+body.wp-admin .woocommerce-layout__header-wrapper, body.wp-admin .woocommerce-layout__activity-panel-tabs { background: transparent; }
+body.wp-admin .woocommerce-layout__header .woocommerce-layout__header-heading { font-family: var(--er-garamond); font-size: 24px; font-weight: 400; color: var(--er-encre); }
 
 /* L'en-tête de WooCommerce au-dessus des listes des livres et des commandes : une bande grise vide ; ôtée. */
 body.post-type-product.edit-php .woocommerce-layout__header, body.woocommerce_page_wc-orders .woocommerce-layout__header,
@@ -316,7 +322,6 @@ body.product_page_er-fiche.woocommerce-embed-page #wpbody { margin-top: 0; paddi
 	html.wp-toolbar { --wp-admin--admin-bar--height: 46px; padding-top: 46px; }
 	#wpadminbar { height: 46px; }
 	#wpadminbar .quicklinks > ul > li > .ab-item { height: 46px; line-height: 46px; }
-	.woocommerce-layout__header { top: 46px; }
 	body:not(.is-fullscreen-mode) .interface-interface-skeleton { top: 46px; }
 }
 #wpadminbar #wp-admin-bar-site-name > .ab-item { padding: 0 12px 0 22px; font-size: 19px; }
