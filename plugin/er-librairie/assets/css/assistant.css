@@ -307,6 +307,8 @@
 /* Les conversations dans la colonne de l'accueil, sous un filet. ------------------------------------------------ */
 
 #er-nav .ia-col { margin: 14px 0 0; padding: 12px 0 0; border-top: 1px solid #D5D2CB; }
+/* Seules dans la colonne de l'accueil (sans titre au-dessus) : ni filet ni marge, à la hauteur des titres des autres. */
+#er-nav .er-colonne--sans-titre > .ia-col:first-child { margin-top: 0; padding-top: 24px; border-top: 0; }
 #er-nav .ia-col-tete { display: flex; align-items: center; justify-content: space-between; padding: 0 12px 6px 20px; font-size: 11px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; color: var(--er-discret); }
 #er-nav a.ia-col-nouvelle { display: flex; align-items: center; justify-content: center; width: 24px; height: 24px; color: var(--er-encre-2); }
 #er-nav a.ia-col-nouvelle:hover { background: rgba(28, 28, 28, 0.06); color: var(--er-encre); }

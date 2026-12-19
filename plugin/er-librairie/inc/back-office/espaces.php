@@ -490,12 +490,16 @@ function er_nav_html( $espaces, $site, $permis = array() ) {
 		. '<span aria-hidden="true">↗</span><span class="screen-reader-text">' . esc_html__( 'Voir le site (nouvel onglet)', 'er-librairie' ) . '</span></a>';
 	$h     .= '</div>';
 	$bouton = er_nav_ajout_de( $ici, $permis );
-	$h     .= '<div class="er-colonne"' . er_nav_style( $ici ) . '><p class="er-colonne__titre">' . esc_html( $defs[ $ici ]['nom'] ) . '</p>'
+	// Sous les pages, ce qu'un module y ajoute (à l'accueil, les conversations de l'assistant) : du HTML échappé.
+	$fin = (string) apply_filters( 'er_nav_colonne_fin', '', $ici );
+	// L'accueil n'a qu'une page : ni elle ni le titre ne se redisent (André, 19 déc. : « au moins deux accueil de trop »,
+	// puis « pas besoin d'un second titre ») ; la colonne passe tout de suite à ce qu'elle a (les conversations).
+	$seule  = 'accueil' === $ici && count( $espaces[ $ici ] ) < 2;
+	$h     .= '<div class="er-colonne' . ( $seule && '' !== $fin ? ' er-colonne--sans-titre' : '' ) . '"' . er_nav_style( $ici ) . '>'
+		. ( $seule && '' !== $fin ? '' : '<p class="er-colonne__titre">' . esc_html( $defs[ $ici ]['nom'] ) . '</p>' )
 		. ( $bouton ? '<a class="er-colonne__ajouter" href="' . esc_url( $bouton['adresse'] ) . '">' . er_nav_picto( 'plus', 16, 'er-colonne__plus' ) . esc_html( $bouton['bouton'] ) . '</a>' : '' )
-		// À l'accueil, sa seule page n'est pas redite sous le titre (André, 19 déc. : « au moins deux accueil de trop »).
-		. ( 'accueil' === $ici && count( $espaces[ $ici ] ) < 2 ? '' : '<ul class="er-nav__pages">' . er_nav_lignes( $espaces[ $ici ], true ) . '</ul>' )
-		// Sous les pages, ce qu'un module y ajoute (à l'accueil, les conversations de l'assistant) : du HTML échappé.
-		. apply_filters( 'er_nav_colonne_fin', '', $ici ) . '</div>';
+		. ( $seule ? '' : '<ul class="er-nav__pages">' . er_nav_lignes( $espaces[ $ici ], true ) . '</ul>' )
+		. $fin . '</div>';
 	if ( $permis ) {
 		$h .= '<div class="er-colonne er-colonne--ajouts"' . er_nav_style( 'accueil' ) . '><p class="er-colonne__titre">' . esc_html__( 'Ajouter', 'er-librairie' ) . '</p><ul class="er-nav__pages">';
 		foreach ( $permis as $cle => $ajout ) {
