@@ -198,6 +198,10 @@ function er_nav_espace_de( $slug ) {
 	if ( isset( $fixes[ $slug ] ) ) {
 		return $fixes[ $slug ];
 	}
+	// Le tableau de bord d'un espace (espace.php) : « er-espace-boutique » va dans la boutique.
+	if ( 0 === strpos( $slug, 'er-espace-' ) && isset( er_nav_espaces_de_base()[ substr( $slug, 10 ) ] ) ) {
+		return substr( $slug, 10 );
+	}
 	// Les statistiques de WooCommerce rejoignent le tableau de bord.
 	if ( false !== strpos( $slug, 'path=/analytics' ) ) {
 		return 'stats';
@@ -278,6 +282,45 @@ function er_nav_ranger( $menu, $sous_menus, $haut_ici, $sous_ici, $catalogue = '
 		}
 	}
 	return array_filter( $espaces );
+}
+
+/**
+ * Les espaces qui ont leur tableau de bord (espace.php) : la première entrée de leur menu, celle où mène le rail
+ * (André, 19 déc. 2026 : « le tableau de bord devient qu'une entrée parmi d'autres […], celle sur laquelle on tombe en
+ * premier »). L'accueil et les statistiques ont déjà le leur.
+ *
+ * @return string[]
+ */
+function er_nav_tableaux_espaces() {
+	return array( 'boutique', 'editions', 'journal', 'evenements', 'videos', 'site', 'reglages' );
+}
+
+/**
+ * Le menu rangé, avec en tête de chaque espace son tableau de bord, choisi quand on y est.
+ *
+ * @param array[] $espaces er_nav_ranger().
+ * @param string  $haut    L'entrée où l'on est (« er-espace-boutique » sur le tableau de bord de la boutique).
+ * @return array[]
+ */
+function er_nav_tableaux( $espaces, $haut ) {
+	foreach ( er_nav_tableaux_espaces() as $cle ) {
+		if ( empty( $espaces[ $cle ] ) ) {
+			continue;
+		}
+		$slug = 'er-espace-' . $cle;
+		array_unshift(
+			$espaces[ $cle ],
+			array(
+				'slug'    => $slug,
+				'libelle' => __( 'Tableau de bord', 'er-librairie' ),
+				'adresse' => admin_url( 'admin.php?page=' . $slug ),
+				'compte'  => 0,
+				'ici'     => $slug === (string) $haut,
+				'sous'    => array(),
+			)
+		);
+	}
+	return $espaces;
 }
 
 /**
@@ -368,6 +411,9 @@ function er_nav_picto_de( $slug ) {
 	);
 	if ( isset( $fixes[ $slug ] ) ) {
 		return $fixes[ $slug ];
+	}
+	if ( 0 === strpos( $slug, 'er-espace-' ) ) {
+		return 'tableau';
 	}
 	if ( false !== strpos( $slug, 'analytics' ) ) {
 		return 'statistiques';
@@ -468,9 +514,9 @@ function er_nav_lignes( $entrees, $pictos ) {
 
 /**
  * Le rail : les carrés des espaces, puis le « + » qui ouvre tout ce qu'on peut ajouter, « Voir le site » au bas ; à
- * côté, la colonne des pages de l'espace où l'on est, son bouton « Ajouter » en tête (André, 19 déc. : « à chaque
- * espace un bouton ajouter facilement, et sous réglages un bouton + »). Le « + » ouvert, la colonne montre les ajouts
- * à la place des pages (sans script : la case à cocher du <details>, lue par :has()).
+ * côté, la colonne des pages de l'espace où l'on est, son tableau de bord en tête (son bouton « Ajouter » est passé
+ * sur le tableau de bord, à droite : André, 19 déc.). Le « + » ouvert, la colonne montre les ajouts à la place des
+ * pages (sans script : la case à cocher du <details>, lue par :has()).
  *
  * @param array[] $espaces er_nav_ranger().
  * @param string  $site    L'adresse du site (« Voir le site »).
@@ -503,15 +549,15 @@ function er_nav_html( $espaces, $site, $permis = array() ) {
 	$h .= '<a class="er-rail__site" href="' . esc_url( $site ) . '" target="_blank" rel="noopener" title="' . esc_attr__( 'Voir le site', 'er-librairie' ) . '">'
 		. '<span aria-hidden="true">↗</span><span class="screen-reader-text">' . esc_html__( 'Voir le site (nouvel onglet)', 'er-librairie' ) . '</span></a>';
 	$h     .= '</div>';
-	$bouton = er_nav_ajout_de( $ici, $permis );
 	// Sous les pages, ce qu'un module y ajoute (à l'accueil, les conversations de l'assistant) : du HTML échappé.
 	$fin = (string) apply_filters( 'er_nav_colonne_fin', '', $ici );
-	// L'accueil n'a qu'une page : ni elle ni le titre ne se redisent (André, 19 déc. : « au moins deux accueil de trop »,
-	// puis « pas besoin d'un second titre ») ; la colonne passe tout de suite à ce qu'elle a (les conversations).
+	// Ni titre ni bouton en tête de la colonne (André, 19 déc. : le titre est « redondant » avec le rail, et « on a
+	// ajouter à gauche et à droite déjà ») : les pages de l'espace, son tableau de bord en premier. L'accueil n'a qu'une
+	// page, qui ne se redit pas (« au moins deux accueil de trop ») : son titre, s'il n'a rien d'autre à montrer.
 	$seule  = 'accueil' === $ici && count( $espaces[ $ici ] ) < 2;
-	$h     .= '<div class="er-colonne' . ( $seule && '' !== $fin ? ' er-colonne--sans-titre' : '' ) . '"' . er_nav_style( $ici ) . '>'
-		. ( $seule && '' !== $fin ? '' : '<p class="er-colonne__titre">' . esc_html( $defs[ $ici ]['nom'] ) . '</p>' )
-		. ( $bouton ? '<a class="er-colonne__ajouter" href="' . esc_url( $bouton['adresse'] ) . '">' . er_nav_picto( 'plus', 16, 'er-colonne__plus' ) . esc_html( $bouton['bouton'] ) . '</a>' : '' )
+	$titre  = $seule && '' === $fin;
+	$h     .= '<div class="er-colonne' . ( $titre ? '' : ' er-colonne--sans-titre' ) . '"' . er_nav_style( $ici ) . '>'
+		. ( $titre ? '<p class="er-colonne__titre">' . esc_html( $defs[ $ici ]['nom'] ) . '</p>' : '' )
 		. ( $seule ? '' : '<ul class="er-nav__pages">' . er_nav_lignes( $espaces[ $ici ], true ) . '</ul>' )
 		. $fin . '</div>';
 	if ( $permis ) {
@@ -562,6 +608,10 @@ function er_nav_ou() {
 		}
 	}
 	// phpcs:enable
+	// Le tableau de bord d'un espace, hors du menu de WordPress : il se marque lui-même (er_nav_tableaux).
+	if ( 0 === strpos( (string) $plugin_page, 'er-espace-' ) ) {
+		return array( (string) $plugin_page, (string) $plugin_page );
+	}
 	// Une page hors du menu (une conversation de l'assistant) : rien n'est marqué, on reste à l'accueil.
 	if ( 'er-assistant' === (string) $plugin_page ) {
 		return array( 'er-assistant', 'er-assistant' );
@@ -625,6 +675,17 @@ function er_nav_chemin( $etapes, $espaces ) {
 		return $etapes;
 	}
 	foreach ( $espaces[ $ici ] as $entree ) {
+		// Sur le tableau de bord de l'espace, le chemin ne dit que l'espace (« La boutique »).
+		if ( $entree['ici'] && 0 === strpos( $entree['slug'], 'er-espace-' ) ) {
+			return array(
+				array(
+					'libelle' => er_nav_espaces()[ $ici ]['nom'],
+					'adresse' => '',
+					'livre'   => false,
+					'espace'  => true,
+				),
+			);
+		}
 		if ( $entree['ici'] && 'er-catalogue' === $entree['slug'] ) {
 			$etapes[0]['libelle'] = $entree['libelle'];
 			$etapes[0]['adresse'] = $entree['adresse'];

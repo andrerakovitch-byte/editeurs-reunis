@@ -498,6 +498,11 @@ function wc_tax_enabled() {
 	return isset( $GLOBALS['er_test_taux_livraison'] );
 }
 
+if ( ! function_exists( 'wp_kses_post' ) ) {
+	function wp_kses_post( $t ) {
+		return (string) $t;
+	}
+}
 function esc_attr__( $t, $d = '' ) {
 	return esc_attr( $t );
 }
@@ -580,6 +585,7 @@ foreach ( array(
 	'plugin/er-librairie/inc/back-office/menu-mobile.php',
 	'plugin/er-librairie/inc/back-office/tableau.php',
 	'plugin/er-librairie/inc/back-office/vitesse.php',
+	'plugin/er-librairie/inc/back-office/espace.php',
 	'plugin/er-librairie/inc/back-office/accueil.php',
 	'plugin/er-librairie/inc/back-office/evenements-liste.php',
 	'plugin/er-librairie/inc/back-office/evenements-annoncer.php',

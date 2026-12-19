@@ -74,6 +74,7 @@ require __DIR__ . '/inc/back-office/habillage.php';
 require __DIR__ . '/inc/back-office/connexion.php';
 require __DIR__ . '/inc/back-office/tableau.php';
 require __DIR__ . '/inc/back-office/vitesse.php';
+require __DIR__ . '/inc/back-office/espace.php';
 require __DIR__ . '/inc/back-office/accueil.php';
 require __DIR__ . '/inc/back-office/evenements-liste.php';
 require __DIR__ . '/inc/back-office/evenements-annoncer.php';

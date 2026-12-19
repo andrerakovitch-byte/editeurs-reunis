@@ -1,0 +1,172 @@
+/*
+ * Le tableau de bord d'un espace, piste A « liste et détail » (19 déc. 2026 ; Figma, page « Accueils des espaces —
+ * pistes A à E, sans bandeau »). Pas de titre ; une ligne en haut : les onglets à gauche, les boutons à droite,
+ * « Ajouter » toujours le dernier. Dessous, la liste de ce qui attend sur le beige, le détail sur le blanc, ses gestes
+ * en bas. Les couleurs de l'espace viennent du menu (--er-c, --er-t, --er-b). Les coins droits, l'Inter partout.
+ */
+
+body.er-espace-page #wpcontent { padding-left: 0; }
+body.er-espace-page #wpbody-content { padding-bottom: 0; }
+body.er-espace-page #wpfooter { display: none; }
+
+.wrap.er-espace { margin: 0; color: var(--er-encre); }
+
+/* La ligne du haut ---------------------------------------------------------------------------------------------- */
+
+.er-espace__ligne {
+	display: flex;
+	align-items: stretch;
+	gap: 24px;
+	height: 60px;
+	padding: 0 44px;
+	border-bottom: 1px solid #E4E1DA;
+	background: var(--er-papier);
+	box-sizing: border-box;
+}
+.er-espace__onglets { display: flex; align-items: stretch; gap: 28px; min-width: 0; overflow-x: auto; scrollbar-width: none; }
+.er-espace__onglet {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	padding: 2px 0 0;
+	border: 0;
+	border-bottom: 2px solid transparent;
+	background: none;
+	font: 500 14px/1 var(--er-inter);
+	color: var(--er-discret);
+	white-space: nowrap;
+	cursor: pointer;
+}
+.er-espace__onglet:hover { color: var(--er-encre); }
+.er-espace__onglet.est-ici { color: var(--er-encre); border-bottom-color: var(--er-c); }
+.er-espace__onglet[disabled] { color: var(--er-gris); cursor: default; }
+.er-espace__onglet:focus-visible { outline: 2px solid var(--er-pervenche); outline-offset: -2px; }
+.er-espace__compte { font-weight: 400; color: var(--er-gris); }
+.er-espace__actions { flex: none; display: flex; align-items: center; gap: 8px; margin-left: auto; }
+
+/* Les boutons ---------------------------------------------------------------------------------------------------- */
+
+.er-espace__bouton {
+	display: inline-flex;
+	align-items: center;
+	gap: 7px;
+	height: 36px;
+	padding: 0 13px;
+	border: 1px solid var(--er-b);
+	border-radius: 0;
+	background: var(--er-blanc);
+	box-sizing: border-box;
+	font: 500 13.5px/1 var(--er-inter);
+	color: var(--er-encre);
+	text-decoration: none;
+	white-space: nowrap;
+	cursor: pointer;
+}
+body.wp-admin a.er-espace__bouton { color: var(--er-encre); }
+.er-espace__bouton:hover, body.wp-admin a.er-espace__bouton:hover { border-color: var(--er-c); color: var(--er-encre); }
+.er-espace__bouton.est-plein, body.wp-admin a.er-espace__bouton.est-plein { background: var(--er-c); border-color: var(--er-c); color: var(--er-papier); }
+.er-espace__bouton.est-plein:hover, body.wp-admin a.er-espace__bouton.est-plein:hover { filter: brightness(0.9); color: var(--er-papier); }
+.er-espace__bouton.est-ia { background: var(--er-pervenche-pale); border-color: #C9D3FA; color: #3A50B4; }
+.er-espace__bouton.est-ia:hover { border-color: var(--er-pervenche); }
+.er-espace__bouton.est-ia .ia-nom { font-weight: 600; color: var(--er-encre); }
+.er-espace__bouton[disabled] { opacity: 0.45; cursor: default; }
+.er-espace__bouton:focus-visible { outline: 2px solid var(--er-pervenche); outline-offset: 2px; box-shadow: none; }
+.er-espace__plus { flex: none; display: block; }
+.er-espace__form { display: contents; }
+
+/* La liste et le détail ------------------------------------------------------------------------------------------ */
+
+.er-espace__corps {
+	display: grid;
+	grid-template-columns: minmax(300px, 430px) minmax(0, 1fr);
+	min-height: calc(100vh - var(--wp-admin--admin-bar--height, 32px) - 60px);
+}
+.er-espace__liste { margin: 0; padding: 0; list-style: none; background: #F8F6F1; border-right: 1px solid #E4E1DA; }
+.er-espace__liste > li { margin: 0; }
+.er-espace__tache {
+	display: grid;
+	grid-template-columns: 30px minmax(0, 1fr) auto;
+	gap: 12px;
+	align-items: start;
+	width: 100%;
+	padding: 14px 20px 14px 44px;
+	border: 0;
+	border-bottom: 1px solid #ECEAE4;
+	background: transparent;
+	font: inherit;
+	text-align: left;
+	color: var(--er-encre);
+	cursor: pointer;
+}
+.er-espace__tache:hover { background: var(--er-blanc); }
+.er-espace__tache.est-choisie { background: var(--er-blanc); box-shadow: inset 3px 0 0 var(--er-c); }
+.er-espace__tache:focus-visible { outline: 2px solid var(--er-pervenche); outline-offset: -2px; }
+.er-espace__carre {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 30px;
+	height: 30px;
+	background: var(--er-t);
+	color: var(--er-c);
+	box-shadow: inset 0 0 0 1px var(--er-b);
+}
+.er-espace__carre.est-ia { background: var(--er-pervenche-pale); color: var(--er-pervenche); box-shadow: inset 0 0 0 1px #C9D3FA; font-size: 10.5px; font-weight: 700; }
+.er-espace__mots { min-width: 0; }
+.er-espace__titre { display: block; font-size: 14px; font-weight: 500; line-height: 1.35; }
+.er-espace__meta { display: block; margin-top: 2px; font-size: 12.5px; line-height: 1.4; color: var(--er-discret); }
+.er-espace__quand { padding-top: 2px; font-size: 12px; color: var(--er-gris); white-space: nowrap; }
+.er-espace__quand.est-vif { font-weight: 500; color: var(--er-c); }
+
+.er-espace__details { min-width: 0; background: var(--er-blanc); }
+.er-espace__detail { display: flex; flex-direction: column; min-height: 100%; padding: 30px 44px 0 40px; box-sizing: border-box; }
+.er-espace__detail[hidden] { display: none; }
+.er-espace__haut { padding-bottom: 32px; }
+.er-espace p.er-espace__sur { margin: 0; font-size: 12.5px; font-weight: 500; color: var(--er-c); }
+.wrap.er-espace h2.er-espace__h2 { margin: 6px 0 4px; padding: 0; font-family: var(--er-inter); font-size: 24px; font-weight: 500; line-height: 1.25; letter-spacing: -0.01em; color: var(--er-encre); }
+.er-espace p.er-espace__soustitre { margin: 0; font-size: 14px; color: var(--er-discret); }
+.er-espace__dl { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 20px 40px; margin: 26px 0 0; }
+.er-espace__dl dt { margin: 0 0 6px; font-size: 12.5px; font-weight: 500; color: var(--er-gris); }
+.er-espace__dl dd { margin: 0; font-size: 14px; line-height: 1.5; overflow-wrap: anywhere; }
+.er-espace__lignes { margin-top: 26px; border-top: 1px solid #ECEAE4; }
+.er-espace__titres { margin: 26px 0 0; padding: 0; list-style: none; border-top: 1px solid #ECEAE4; }
+.er-espace__titres li { display: flex; justify-content: space-between; gap: 16px; margin: 0; padding: 10px 0; border-bottom: 1px solid #ECEAE4; font-size: 14px; line-height: 1.4; }
+.er-espace__titres li > span:last-child:not(:first-child) { flex: none; font-size: 13px; color: var(--er-discret); }
+body.wp-admin .er-espace__titres a { color: var(--er-encre); text-decoration: none; }
+body.wp-admin .er-espace__titres a:hover { color: var(--er-c); text-decoration: underline; }
+.er-espace__titres li.er-espace__reste { color: var(--er-gris); }
+.er-espace__citation { margin: 24px 0 0; padding: 14px 16px; background: var(--er-beige); font-size: 14.5px; line-height: 1.55; }
+.er-espace__texte { margin-top: 24px; font-size: 14px; line-height: 1.55; }
+.er-espace__texte p { margin: 0 0 8px; }
+
+.er-espace__gestes {
+	position: sticky;
+	bottom: 0;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+	margin-top: auto;
+	padding: 16px 0 18px;
+	border-top: 1px solid #E4E1DA;
+	background: var(--er-blanc);
+}
+.er-espace__suite { display: flex; align-items: center; gap: 12px; margin-left: auto; font-size: 13px; color: var(--er-discret); white-space: nowrap; }
+/* Le lanceur de BerdIAev, en bas à droite, ne cache pas « Suivant ». */
+body:has(.ia-lanceur:not([hidden])) .er-espace__gestes { padding-right: 150px; }
+
+.er-espace__rien { grid-column: 1 / -1; padding: 60px 44px; }
+.er-espace__rien p { margin: 0; font-size: 15px; color: var(--er-discret); }
+.er-espace .notice { margin: 16px 44px 0; }
+
+/* Le téléphone : la ligne se replie, le détail passe sous la liste. */
+@media (max-width: 782px) {
+	.er-espace__ligne { flex-wrap: wrap; height: auto; gap: 10px; padding: 10px 16px 0; }
+	.er-espace__onglets { order: 2; width: 100%; height: 44px; }
+	.er-espace__actions { margin-left: 0; }
+	.er-espace__corps { grid-template-columns: 1fr; min-height: 0; }
+	.er-espace__liste { border-right: 0; }
+	.er-espace__tache { padding-left: 16px; padding-right: 16px; }
+	.er-espace__detail { padding: 24px 16px 0; }
+	.er-espace .notice { margin: 12px 16px 0; }
+}

@@ -263,7 +263,9 @@ add_action(
 		if ( $commande->has_status( 'processing' ) ) {
 			$commande->update_status( 'completed', __( 'Terminée depuis le tableau de bord.', 'er-librairie' ) );
 		}
-		wp_safe_redirect( add_query_arg( 'terminee', $id, admin_url( 'admin.php?page=er-tableau' ) ) );
+		// Depuis le tableau de bord de la boutique (espace.php), on y revient.
+		$retour = isset( $_POST['retour'] ) ? wp_validate_redirect( esc_url_raw( wp_unslash( $_POST['retour'] ) ), '' ) : ''; // phpcs:ignore WordPress.Security.NonceVerification
+		wp_safe_redirect( add_query_arg( 'terminee', $id, '' !== $retour ? $retour : admin_url( 'admin.php?page=er-tableau' ) ) );
 		exit;
 	}
 );

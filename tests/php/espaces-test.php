@@ -71,7 +71,7 @@ function test_espaces_rangement_et_page_choisie() {
 
 	$rail = er_nav_html( $espaces, 'https://exemple.test/' );
 	vrai( false !== strpos( $rail, '<nav id="er-nav" class="er-nav est-colore"' ), 'la barre prend la couleur' );
-	vrai( false !== strpos( $rail, '<p class="er-colonne__titre">La boutique</p>' ), 'la colonne du rail : la boutique' );
+	vrai( false === strpos( $rail, 'er-colonne__titre' ), 'la colonne, sans titre : le rail dit où l’on est' );
 	vrai( 1 === substr_count( $rail, 'er-rail__espace est-ici' ), 'un seul carré choisi' );
 	vrai( false !== strpos( $rail, 'class="est-ici" aria-current="page" href="https://exemple.test/wp-admin/edit.php?post_type=product&amp;page=er-couvertures"' ), 'la page du sous-menu, en gras' );
 }
@@ -119,8 +119,38 @@ function test_espaces_ajouter() {
 
 	$espaces = er_nav_ranger( er_test_nav_menu(), er_test_nav_sous_menus(), 'edit.php?post_type=product', 'edit.php?post_type=product' );
 	$html    = er_nav_html( $espaces, 'https://exemple.test/', $tout );
-	vrai( false !== strpos( $html, '<a class="er-colonne__ajouter" href="https://exemple.test/wp-admin/post-new.php?post_type=product">' ), 'le bouton de la boutique' );
+	vrai( false === strpos( $html, 'er-colonne__ajouter' ), 'plus de bouton en tête de la colonne : il est sur le tableau de bord' );
 	vrai( false !== strpos( $html, '<details class="er-rail__ajouter">' ), 'le « + » sous les réglages' );
 	vrai( 8 === substr_count( substr( $html, strpos( $html, 'er-colonne--ajouts' ) ), '<li>' ), 'le panneau : les huit ajouts' );
 	vrai( false === strpos( er_nav_html( $espaces, 'https://exemple.test/' ), 'er-rail__ajouter' ), 'rien à ajouter : pas de « + »' );
+}
+
+function test_espaces_le_tableau_de_bord_en_tete() {
+	$haut    = 'er-espace-boutique';
+	$espaces = er_nav_tableaux( er_nav_ranger( er_test_nav_menu(), er_test_nav_sous_menus(), $haut, $haut ), $haut );
+	egal( array( 'Tableau de bord', 'Commandes', 'Livres' ), array_column( $espaces['boutique'], 'libelle' ), 'la boutique commence par son tableau de bord' );
+	egal( 'https://exemple.test/wp-admin/admin.php?page=er-espace-boutique', $espaces['boutique'][0]['adresse'], 'son adresse' );
+	egal( 'boutique', er_nav_espace_ici( $espaces ), 'on est dans la boutique' );
+	egal( array( true, false, false ), array_column( $espaces['boutique'], 'ici' ), 'le tableau de bord est choisi' );
+	egal( 'Tableau de bord', $espaces['journal'][0]['libelle'], 'le journal aussi' );
+	egal( array( 'Tableau de bord', 'Statistiques' ), array_column( $espaces['stats'], 'libelle' ), 'les statistiques gardent le leur' );
+	egal( 'er-accueil', $espaces['accueil'][0]['slug'], 'l’accueil reste l’accueil' );
+	egal( 'boutique', er_nav_espace_de( 'er-espace-boutique' ), 'il va dans son espace' );
+	egal( 'tableau', er_nav_picto_de( 'er-espace-site' ), 'avec le picto du tableau' );
+
+	$rail = er_nav_html( $espaces, 'https://exemple.test/' );
+	vrai( false !== strpos( $rail, 'class="er-rail__espace est-ici" href="https://exemple.test/wp-admin/admin.php?page=er-espace-boutique"' ), 'le carré de la boutique mène à son tableau de bord' );
+	vrai( false !== strpos( $rail, '<a class="er-nav__page est-ici" href="https://exemple.test/wp-admin/admin.php?page=er-espace-boutique" aria-current="page">' ), 'la première ligne de la colonne, choisie' );
+
+	$chemin = er_nav_chemin(
+		array(
+			array(
+				'libelle' => 'Tableau de bord : Boutique',
+				'adresse' => '',
+				'livre'   => false,
+			),
+		),
+		$espaces
+	);
+	egal( array( 'La boutique' ), array_column( $chemin, 'libelle' ), 'le chemin ne dit que l’espace' );
 }
