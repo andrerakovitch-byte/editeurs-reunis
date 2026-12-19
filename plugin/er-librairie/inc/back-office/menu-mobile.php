@@ -105,6 +105,9 @@ function er_mm_page() {
 		if ( 'woocommerce' === $e['slug'] && $n ) {
 			/* translators: %s : le nombre de commandes à préparer. */
 			$apres .= '<span class="er-mm-attente">' . esc_html( sprintf( __( '%s à préparer', 'er-librairie' ), number_format_i18n( $n ) ) ) . '</span>';
+		} elseif ( 'er-accueil' === $e['slug'] && function_exists( 'er_ia_peut' ) && er_ia_peut() && er_ia_en_attente() ) {
+			/* translators: %s : le nombre de conversations de BerdIAev qui attendent une confirmation. */
+			$apres .= '<span class="er-mm-attente">' . esc_html( sprintf( __( '%s à confirmer', 'er-librairie' ), number_format_i18n( er_ia_en_attente() ) ) ) . '</span>';
 		} elseif ( $e['slug'] === $ici ) {
 			$apres .= '<span class="er-mm-ici">' . esc_html__( 'ici', 'er-librairie' ) . '</span>';
 		}
@@ -185,11 +188,15 @@ add_action(
 		if ( ! is_admin() ) {
 			return;
 		}
+		// Les conversations de BerdIAev qui attendent une réponse : un nombre à côté du mot.
+		$attente = function_exists( 'er_ia_peut' ) && er_ia_peut() ? er_ia_en_attente() : 0;
 		$barre->add_node(
 			array(
 				'id'     => 'er-menu-mobile',
 				'parent' => 'top-secondary',
-				'title'  => '<span class="er-mm-mot">' . esc_html__( 'Menu', 'er-librairie' ) . '</span><span class="er-mm-burger" aria-hidden="true"><i></i><i></i><i></i></span>',
+				'title'  => '<span class="er-mm-mot">' . esc_html__( 'Menu', 'er-librairie' ) . '</span>'
+					. ( $attente ? '<span class="ia-badge ia-badge--barre" data-ia-badge>' . (int) $attente . '</span>' : '' )
+					. '<span class="er-mm-burger" aria-hidden="true"><i></i><i></i><i></i></span>',
 				'href'   => '#er-mm',
 			)
 		);

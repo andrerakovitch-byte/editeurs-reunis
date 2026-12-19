@@ -76,6 +76,8 @@
 				<element value="er_ia_boite_reponse"/>
 				<element value="er_ia_picto"/>
 				<element value="er_ia_style"/>
+				<element value="er_ia_nom_html"/>
+				<element value="er_ia_avatar_html"/>
 			</property>
 			<property name="customEscapingFunctions" type="array">
 				<element value="er_attr"/>

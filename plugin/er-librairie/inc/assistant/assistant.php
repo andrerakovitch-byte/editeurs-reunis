@@ -23,12 +23,84 @@ require __DIR__ . '/interface.php';
 /* Les réglages ----------------------------------------------------------------------------------------------------- */
 
 /**
- * Le nom de l'assistant, en un seul endroit : il pourra en changer.
+ * Le nom de l'assistant (19 déc. 2026) : BerdIAev, pour la blague, d'après Nicolas Berdiaev, installé à Paris en
+ * 1924, qui y dirigea la revue Put' et travailla aux éditions russes d'YMCA-Press. En texte simple (titres, aides).
  *
  * @return string
  */
 function er_ia_nom() {
-	return __( 'L’assistant', 'er-librairie' );
+	return 'BerdIAev';
+}
+
+/**
+ * Le nom écrit : tout en Inter, « IA » à la pervenche (assistant.css).
+ *
+ * @return string Le HTML.
+ */
+function er_ia_nom_html() {
+	return '<span class="ia-nom"><span>Berd</span><span class="ia-nom__ia">IA</span><span>ev</span></span>';
+}
+
+/**
+ * Le personnage, s'il est dans la médiathèque : deux images, reconnues à leur nom de fichier (berdiaev-portrait,
+ * le visage dans un carré ; berdiaev-en-pied, le personnage entier, liseré de papier). Elles ne vont pas dans le dépôt,
+ * qui est public. Sans elles, un picto tient la place.
+ *
+ * @return array portrait, en_pied : des adresses, ou ''.
+ */
+function er_ia_images() {
+	$images = get_transient( 'er_ia_images' );
+	if ( is_array( $images ) ) {
+		return $images;
+	}
+	$images = array();
+	foreach ( array(
+		'portrait' => 'berdiaev-portrait',
+		'en_pied'  => 'berdiaev-en-pied',
+	) as $cle => $nom ) {
+		$trouves        = get_posts(
+			array(
+				'post_type'   => 'attachment',
+				'post_status' => 'inherit',
+				'name'        => $nom,
+				'numberposts' => 1,
+				'fields'      => 'ids',
+				'lang'        => '',
+			)
+		);
+		$images[ $cle ] = $trouves ? (string) wp_get_attachment_url( $trouves[0] ) : '';
+	}
+	set_transient( 'er_ia_images', $images, DAY_IN_SECONDS );
+	return $images;
+}
+// Une image ajoutée ou retirée : on regarde de nouveau.
+add_action( 'add_attachment', fn() => delete_transient( 'er_ia_images' ) );
+add_action( 'delete_attachment', fn() => delete_transient( 'er_ia_images' ) );
+
+/**
+ * Le portrait, dans un carré de pervenche (un picto, sans image).
+ *
+ * @param int    $taille La taille, en pixels.
+ * @param string $classe Une classe de plus.
+ * @return string Le HTML.
+ */
+function er_ia_avatar_html( $taille = 28, $classe = '' ) {
+	$portrait = er_ia_images()['portrait'];
+	return '<span class="ia-av' . ( '' !== $classe ? ' ' . esc_attr( $classe ) : '' ) . '" style="width:' . (int) $taille . 'px;height:' . (int) $taille . 'px">'
+		. ( '' !== $portrait ? '<img src="' . esc_url( $portrait ) . '" alt="">' : er_ia_picto( 'bulle', (int) round( $taille * 0.6 ) ) ) . '</span>';
+}
+
+/**
+ * Combien de conversations de la personne attendent sa réponse (le badge).
+ *
+ * @return int
+ */
+function er_ia_en_attente() {
+	static $n = null;
+	if ( null === $n ) {
+		$n = count( array_filter( er_ia_conversations( 40 ), fn( $c ) => 'attend' === $c['etat'] ) );
+	}
+	return $n;
 }
 
 /**
@@ -377,7 +449,9 @@ function er_ia_consignes() {
 	$profil  = function_exists( 'er_profil' ) ? ( $profils[ er_profil( $moi ) ] ?? 'dans l’équipe' ) : 'dans l’équipe';
 	$jour    = wp_date( 'l j F Y' );
 	return <<<CONSIGNES
-Tu es l'assistant du back-office d'un site partagé par trois maisons liées : la librairie Les Éditeurs réunis, la maison d'édition YMCA-Press et le Centre culturel Soljenitsyne. Tu aides l'équipe dans son travail : retrouver un livre ou une commande, comprendre ce qui se passe sur le site, préparer des textes, compléter des fiches.
+Tu es BerdIAev, l'assistant du back-office d'un site partagé par trois maisons liées : la librairie Les Éditeurs réunis, la maison d'édition YMCA-Press et le Centre culturel Soljenitsyne. Tu aides l'équipe dans son travail : retrouver un livre ou une commande, comprendre ce qui se passe sur le site, préparer des textes, compléter des fiches.
+
+Ton nom est un clin d'œil à Nicolas Berdiaev, qui travailla aux éditions russes d'YMCA-Press : tu n'es pas lui, tu ne parles pas en son nom et tu ne l'imites pas.
 
 Tu parles avec {$prenom}, qui travaille {$profil}. Nous sommes le {$jour}, à Paris. Tu as ses droits, pas davantage : les outils qu'on te donne sont ceux dont elle peut se servir.
 
@@ -651,7 +725,7 @@ add_action(
 						return $pieces;
 					}
 					if ( ! er_ia_verrou( $conv['id'], true ) ) {
-						return new WP_Error( 'er_ia_occupe', __( 'L’assistant travaille encore sur cette conversation.', 'er-librairie' ), array( 'status' => 409 ) );
+						return new WP_Error( 'er_ia_occupe', __( 'BerdIAev travaille encore sur cette conversation.', 'er-librairie' ), array( 'status' => 409 ) );
 					}
 					$conv = er_ia_ecrire( $conv, $texte, er_ia_contexte( (array) $requete['ici'] ), $pieces );
 					er_ia_enregistrer( $conv['id'], $conv );
@@ -680,7 +754,7 @@ add_action(
 						return er_ia_pour_navigateur( $conv );
 					}
 					if ( ! er_ia_verrou( $conv['id'], true ) ) {
-						return new WP_Error( 'er_ia_occupe', __( 'L’assistant travaille encore sur cette conversation.', 'er-librairie' ), array( 'status' => 409 ) );
+						return new WP_Error( 'er_ia_occupe', __( 'BerdIAev travaille encore sur cette conversation.', 'er-librairie' ), array( 'status' => 409 ) );
 					}
 					if ( er_ia_plafond_atteint() ) {
 						$conv         = er_ia_erreur( $conv, __( 'Le plafond de dépense du mois est atteint : l’assistant reprendra le 1er. Une administratrice peut le relever dans Réglages › L’assistant.', 'er-librairie' ), false );
@@ -743,7 +817,7 @@ add_action(
 						return er_ia_pour_navigateur( $conv );
 					}
 					if ( ! er_ia_verrou( $conv['id'], true ) ) {
-						return new WP_Error( 'er_ia_occupe', __( 'L’assistant travaille encore sur cette conversation.', 'er-librairie' ), array( 'status' => 409 ) );
+						return new WP_Error( 'er_ia_occupe', __( 'BerdIAev travaille encore sur cette conversation.', 'er-librairie' ), array( 'status' => 409 ) );
 					}
 					$id   = $conv['id'];
 					$conv = er_ia_decider(
@@ -772,7 +846,7 @@ add_action(
 	function () {
 		// La page d'une conversation (et de toutes) : hors du menu, sous l'accueil.
 		add_submenu_page( '', er_ia_nom(), er_ia_nom(), 'read', 'er-assistant', 'er_ia_page' );
-		add_options_page( er_ia_nom(), er_ia_nom(), 'manage_options', 'er-assistant-reglages', 'er_ia_page_reglages' );
+		add_options_page( __( 'L’assistant', 'er-librairie' ), __( 'L’assistant', 'er-librairie' ), 'manage_options', 'er-assistant-reglages', 'er_ia_page_reglages' );
 	},
 	20
 );
@@ -806,6 +880,23 @@ add_filter(
 	'er_nav_colonne_fin',
 	function ( $html, $espace ) {
 		return 'accueil' === $espace && er_ia_peut() ? $html . er_ia_colonne() : $html;
+	},
+	10,
+	2
+);
+
+add_filter(
+	'admin_body_class',
+	function ( $classes ) {
+		return er_ia_peut() ? $classes . ' ia-actif' : $classes;
+	}
+);
+
+// Le badge du carré de l'accueil, dans le rail : les conversations qui attendent une réponse.
+add_filter(
+	'er_nav_rail_badge',
+	function ( $n, $espace ) {
+		return 'accueil' === $espace && er_ia_peut() ? $n + er_ia_en_attente() : $n;
 	},
 	10,
 	2

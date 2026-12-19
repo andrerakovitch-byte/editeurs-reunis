@@ -55,6 +55,8 @@ function er_ia_reglages_navigateur( $scene, $conversation ) {
 		'rest'         => esc_url_raw( rest_url( 'er/v1/assistant/' ) ),
 		'jeton'        => wp_create_nonce( 'wp_rest' ),
 		'nom'          => er_ia_nom(),
+		'images'       => er_ia_images(),
+		'attente'      => er_ia_en_attente(),
 		'accueil'      => admin_url( 'admin.php?page=er-accueil' ),
 		'page'         => admin_url( 'admin.php?page=er-assistant' ),
 		'couleurs'     => $couleurs,
@@ -62,10 +64,13 @@ function er_ia_reglages_navigateur( $scene, $conversation ) {
 		'ici'          => array(),
 		'mots'         => array(
 			'demander'     => __( 'Demander quelque chose…', 'er-librairie' ),
+			'repondu'      => __( 'a répondu.', 'er-librairie' ),
+			'aConfirmer'   => __( 'Une action attend ta confirmation.', 'er-librairie' ),
+			'voir'         => __( 'Voir', 'er-librairie' ),
 			'repondre'     => __( 'Répondre…', 'er-librairie' ),
 			'envoyer'      => __( 'Envoyer', 'er-librairie' ),
 			'joindre'      => __( 'Photo, fichier', 'er-librairie' ),
-			'travaille'    => __( 'L’assistant travaille…', 'er-librairie' ),
+			'travaille'    => __( 'BerdIAev réfléchit', 'er-librairie' ),
 			'etape'        => __( '%d étape', 'er-librairie' ),
 			'etapes'       => __( '%d étapes', 'er-librairie' ),
 			'sources'      => __( 'Sources :', 'er-librairie' ),
@@ -129,9 +134,13 @@ function er_ia_ici() {
 function er_ia_accueil_boite( $invite, $livres ) {
 	$texte = '' !== $invite
 		/* translators: %s : « Chercher un livre, une commande ». */
-		? sprintf( __( '%s… ou demander quelque chose', 'er-librairie' ), $invite )
-		: __( 'Demander quelque chose', 'er-librairie' );
+		? sprintf( __( '%s… ou demander à BerdIAev', 'er-librairie' ), $invite )
+		: __( 'Demander à BerdIAev', 'er-librairie' );
+	// Le personnage dépasse de derrière la boîte, le doigt levé (s'il est dans la médiathèque).
+	$en_pied = er_ia_images()['en_pied'];
+	$corps   = '' !== $en_pied ? '<div class="ia-corps" aria-hidden="true"><img src="' . esc_url( $en_pied ) . '" alt=""></div>' : '';
 	return '<form id="demander" class="er-chercher er-chercher--accueil ia-boite ia-boite--accueil" role="search" method="get" action="' . esc_url( admin_url( 'edit.php' ) ) . '" data-demander>'
+		. $corps
 		. ( $livres ? '<input type="hidden" name="post_type" value="product">' : '' )
 		. '<textarea id="er-accueil-champ" class="er-chercher-champ ia-boite__champ" name="s" rows="1" autocomplete="off" enterkeyhint="search"'
 		. ' placeholder="' . esc_attr( $texte ) . '" aria-label="' . esc_attr( $texte ) . '" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="er-accueil-resultats"></textarea>'
@@ -226,10 +235,12 @@ function er_ia_accueil_idees() {
 	if ( ! $idees ) {
 		return '';
 	}
-	$h = '<div class="ia-idees"><p class="ia-idees__titre">' . esc_html__( 'L’assistant peut s’en charger', 'er-librairie' ) . '</p><ul>';
+	/* translators: %s : le nom de l'assistant. */
+	$h = '<div class="ia-idees"><p class="ia-idees__titre">' . sprintf( esc_html__( '%s peut s’en charger', 'er-librairie' ), er_ia_nom_html() ) . '</p><ul>';
 	foreach ( $idees as list( $espace, $texte, $mesure, $demande ) ) {
 		$h .= '<li><button type="button" class="ia-idee" data-demande="' . esc_attr( $demande ) . '"' . er_ia_style( $espace ) . '><span class="ia-carre"></span>'
-			. '<span class="ia-idees__mot">' . esc_html( $texte ) . '</span><span class="ia-idees__meta">' . esc_html( $mesure ) . '</span>'
+			// Les guillemets ne se séparent pas de ce qu'ils citent, au bout d'une ligne.
+			. '<span class="ia-idees__mot">' . str_replace( array( '« ', ' »' ), array( "«\u{00A0}", "\u{00A0}»" ), esc_html( $texte ) ) . '</span><span class="ia-idees__meta">' . esc_html( $mesure ) . '</span>'
 			. '<span class="ia-idees__fleche" aria-hidden="true">→</span></button></li>';
 	}
 	return $h . '</ul></div>';
@@ -249,7 +260,7 @@ function er_ia_colonne() {
 		. '<a class="ia-col-nouvelle" href="' . esc_url( admin_url( 'admin.php?page=er-accueil#demander' ) ) . '" title="' . esc_attr__( 'Nouvelle conversation', 'er-librairie' ) . '">'
 		. er_ia_picto( 'plus', 15 ) . '<span class="screen-reader-text">' . esc_html__( 'Nouvelle conversation', 'er-librairie' ) . '</span></a></div>';
 	if ( ! $liste ) {
-		return $h . '<p class="ia-col-vide">' . esc_html__( 'Les questions posées à l’assistant viendront ici.', 'er-librairie' ) . '</p></div>';
+		return $h . '<p class="ia-col-vide">' . esc_html__( 'Les questions posées à BerdIAev viendront ici.', 'er-librairie' ) . '</p></div>';
 	}
 	$h .= '<ul class="ia-col-liste">';
 	foreach ( $liste as $c ) {
@@ -287,7 +298,7 @@ function er_ia_boite_reponse() {
  */
 function er_ia_page() {
 	if ( ! er_ia_peut() ) {
-		echo '<div class="wrap"><p>' . esc_html__( 'L’assistant n’est pas branché.', 'er-librairie' ) . '</p></div>';
+		echo '<div class="wrap"><p>' . esc_html__( 'BerdIAev n’est pas branché.', 'er-librairie' ) . '</p></div>';
 		return;
 	}
 	$id = isset( $_GET['conversation'] ) ? absint( $_GET['conversation'] ) : 0; // phpcs:ignore WordPress.Security.NonceVerification
@@ -299,8 +310,9 @@ function er_ia_page() {
 			return;
 		}
 		echo '<div class="wrap ia-conversation" data-conversation="' . (int) $conv['id'] . '"' . er_ia_style( $conv['espace'] ) . '>' // phpcs:ignore WordPress.Security.EscapeOutput -- un style échappé.
-			. '<div class="ia-conversation__tete"><a class="ia-conversation__retour" href="' . esc_url( admin_url( 'admin.php?page=er-accueil' ) ) . '">← ' . esc_html__( 'Accueil', 'er-librairie' ) . '</a>'
-			. '<p class="ia-conversation__titre">' . esc_html( $conv['titre'] ) . '</p>'
+			. '<div class="ia-conversation__tete"><a class="ia-conversation__retour" href="' . esc_url( admin_url( 'admin.php?page=er-accueil' ) ) . '">← <span>' . esc_html__( 'Accueil', 'er-librairie' ) . '</span></a>'
+			. '<p class="ia-conversation__titre">' . er_ia_avatar_html( 30, 'ia-av--clair' ) . '<span class="ia-conversation__qui">' . er_ia_nom_html() // phpcs:ignore WordPress.Security.EscapeOutput -- du HTML échappé.
+			. '<span class="ia-conversation__sujet">' . esc_html( $conv['titre'] ) . '</span></span></p>'
 			. '<span class="ia-conversation__outils"><button type="button" class="ia-lien ia-supprimer" data-conversation="' . (int) $conv['id'] . '">' . esc_html__( 'Supprimer', 'er-librairie' ) . '</button></span></div>'
 			. '<div class="ia-conversation__fil ia-fil" aria-live="polite"></div>'
 			. '<div class="ia-conversation__pied">' . er_ia_boite_reponse() // phpcs:ignore WordPress.Security.EscapeOutput -- du HTML échappé.
@@ -311,7 +323,7 @@ function er_ia_page() {
 	echo '<div class="wrap ia-liste"><h1 class="ia-liste__titre">' . esc_html__( 'Les conversations', 'er-librairie' ) . '</h1>';
 	if ( ! $liste ) {
 		echo '<p class="ia-liste__vide">' . esc_html__( 'Aucune conversation pour l’instant.', 'er-librairie' ) . ' <a href="' . esc_url( admin_url( 'admin.php?page=er-accueil#demander' ) ) . '">'
-			. esc_html__( 'Poser une question à l’assistant →', 'er-librairie' ) . '</a></p></div>';
+			. esc_html__( 'Poser une question à BerdIAev →', 'er-librairie' ) . '</a></p></div>';
 		return;
 	}
 	echo '<ul class="ia-liste__lignes">';
@@ -340,7 +352,7 @@ function er_ia_page_reglages() {
 	$origine = er_ia_cle_origine();
 	$cle     = er_ia_cle();
 	$depense = er_ia_depense();
-	echo '<div class="wrap ia-reglages"><h1>' . esc_html( er_ia_nom() ) . '</h1>';
+	echo '<div class="wrap ia-reglages"><h1>' . esc_html__( 'L’assistant', 'er-librairie' ) . ' · ' . er_ia_nom_html() . '</h1>'; // phpcs:ignore WordPress.Security.EscapeOutput -- du HTML fixe.
 	if ( isset( $_GET['enregistre'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification
 		echo '<div class="notice notice-success"><p>' . esc_html__( 'Réglages enregistrés.', 'er-librairie' ) . '</p></div>';
 	}
@@ -382,6 +394,19 @@ function er_ia_page_reglages() {
 		. '<input id="er-ia-plafond" name="plafond" type="number" min="0" step="1" class="small-text" value="' . esc_attr( (string) (int) $r['plafond'] ) . '"> $'
 		/* translators: 1 : la dépense du mois ; 2 : le nombre d'appels. */
 		. '<p class="description">' . esc_html( sprintf( __( 'Ce mois-ci : %1$s $ (%2$s appels), d’après les relevés de l’API. Le plafond atteint, l’assistant s’arrête jusqu’au 1er. 0 : sans plafond.', 'er-librairie' ), number_format_i18n( $depense['dollars'], 2 ), number_format_i18n( $depense['appels'] ) ) ) . '</p></td></tr>';
+
+	$images = er_ia_images();
+	echo '<tr><th scope="row">' . esc_html__( 'Le personnage', 'er-librairie' ) . '</th><td><p class="ia-reglages__images">';
+	foreach ( array(
+		'portrait' => array( 'berdiaev-portrait.png', __( 'le portrait', 'er-librairie' ) ),
+		'en_pied'  => array( 'berdiaev-en-pied.png', __( 'le personnage en pied', 'er-librairie' ) ),
+	) as $cle => list( $fichier, $libelle ) ) {
+		echo '' !== $images[ $cle ]
+			? '<img src="' . esc_url( $images[ $cle ] ) . '" alt="" height="64"> '
+			/* translators: 1 : ce qui manque ; 2 : le nom du fichier. */
+			: '<span class="description">' . esc_html( sprintf( __( 'Il manque %1$s : %2$s, à téléverser dans Médias.', 'er-librairie' ), $libelle, $fichier ) ) . '</span><br>';
+	}
+	echo '</p><p class="description">' . esc_html__( 'Reconnues à leur nom de fichier, dans la médiathèque (elles ne vont pas dans le dépôt, qui est public).', 'er-librairie' ) . '</p></td></tr>';
 
 	echo '<tr><th scope="row">' . esc_html__( 'Le web', 'er-librairie' ) . '</th><td><label><input type="checkbox" name="web" value="1"' . checked( $r['web'], true, false ) . '> '
 		. esc_html__( 'Chercher et lire sur le web (catalogue de la BnF, sites des éditeurs) : 1 centime la recherche', 'er-librairie' ) . '</label></td></tr>';

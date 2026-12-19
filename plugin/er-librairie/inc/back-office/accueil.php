@@ -94,13 +94,14 @@ function er_accueil_page() {
 	$commandes = current_user_can( 'edit_shop_orders' );
 	$invite    = er_accueil_invite( $livres, $commandes, current_user_can( 'edit_posts' ), post_type_exists( 'er_evenement' ) );
 
-	echo '<div class="wrap er-accueil"><div class="er-accueil__centre">';
+	// Avec l'assistant (A1 retravaillé, puis BerdIAev, 19 déc.) : une seule boîte pour chercher ou demander, posée avec
+	// le bonjour et ce qu'il peut prendre en charge sur une « scène » (à la pervenche, au téléphone).
+	$assistant = function_exists( 'er_ia_peut' ) && er_ia_peut();
+	echo '<div class="wrap er-accueil"><div class="er-accueil__centre">' . ( $assistant ? '<div class="ia-scene">' : '' );
 	/* translators: %s: le prénom */
 	echo '<h1 class="er-accueil__bonjour">' . esc_html( sprintf( __( 'Bonjour, %s', 'er-librairie' ), er_tdb_prenom( wp_get_current_user() ) ) ) . '</h1>';
 	echo '<p class="er-accueil__phrase">' . esc_html( er_tdb_phrase() ) . '</p>';
 
-	// Avec l'assistant (A1 retravaillé, 19 déc.) : une seule boîte pour chercher ou demander.
-	$assistant = function_exists( 'er_ia_peut' ) && er_ia_peut();
 	if ( $assistant ) {
 		echo er_ia_accueil_boite( $invite, $livres ); // phpcs:ignore WordPress.Security.EscapeOutput -- du HTML échappé.
 	} elseif ( '' !== $invite ) {
@@ -121,18 +122,18 @@ function er_accueil_page() {
 			. '</form>' . $brancher; // phpcs:ignore WordPress.Security.EscapeOutput -- un lien échappé.
 	}
 
+	if ( $assistant ) {
+		echo er_ia_accueil_idees() . '</div>'; // phpcs:ignore WordPress.Security.EscapeOutput -- du HTML échappé.
+	}
 	$gestes = er_accueil_gestes();
 	if ( $gestes ) {
-		echo '<ul class="er-accueil__gestes">';
+		echo ( $assistant ? '<p class="ia-aller-vite">' . esc_html__( 'Aller vite', 'er-librairie' ) . '</p>' : '' ) . '<ul class="er-accueil__gestes">';
 		foreach ( $gestes as list( $picto, $texte, $adresse, $nombre, $espace ) ) {
 			$couleurs = function_exists( 'er_nav_style' ) ? er_nav_style( $espace ) : '';
 			echo '<li><a href="' . esc_url( $adresse ) . '"' . $couleurs . '>' . er_accueil_picto( $picto ) . esc_html( $texte ) // phpcs:ignore WordPress.Security.EscapeOutput -- un SVG fixe, des couleurs échappées.
 				. ( $nombre ? '<span class="er-accueil__nombre">' . esc_html( number_format_i18n( $nombre ) ) . '</span>' : '' ) . '</a></li>';
 		}
 		echo '</ul>';
-	}
-	if ( $assistant ) {
-		echo er_ia_accueil_idees(); // phpcs:ignore WordPress.Security.EscapeOutput -- du HTML échappé.
 	}
 	echo '</div>';
 	echo '<p class="er-accueil__tableau"><a href="' . esc_url( admin_url( 'admin.php?page=er-tableau' ) ) . '">' . esc_html__( 'Les statistiques →', 'er-librairie' ) . '</a></p>';

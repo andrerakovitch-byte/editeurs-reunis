@@ -97,6 +97,54 @@
 		return ( 1 === n ? un : plusieurs ).replace( '%d', n );
 	}
 
+	// Le nom, tout en Inter, « IA » à la pervenche ; clair sur la pervenche.
+	function nomNoeud( clair ) {
+		var n = el( 'span', 'ia-nom' + ( clair ? ' ia-nom--clair' : '' ) );
+		n.appendChild( el( 'span', '', 'Berd' ) );
+		n.appendChild( el( 'span', 'ia-nom__ia', 'IA' ) );
+		n.appendChild( el( 'span', '', 'ev' ) );
+		return n;
+	}
+
+	// Le portrait dans un carré de pervenche ; un picto tant qu'il n'est pas dans la médiathèque.
+	function avatarNoeud( taille, classe ) {
+		var a = el( 'span', 'ia-av' + ( classe ? ' ' + classe : '' ) );
+		a.style.width = taille + 'px';
+		a.style.height = taille + 'px';
+		if ( R.images && R.images.portrait ) {
+			var img = el( 'img' );
+			img.src = R.images.portrait;
+			img.alt = '';
+			a.appendChild( img );
+		} else {
+			a.appendChild( svg( 'bulle', Math.round( taille * 0.6 ) ) );
+		}
+		return a;
+	}
+
+	// Les badges : combien de conversations attendent une réponse (le rail, le lanceur, l'horloge).
+	var attente = parseInt( R.attente, 10 ) || 0;
+	function montrerBadges() {
+		var carre = document.querySelector( '#er-nav .er-rail__espace[href*="page=er-accueil"] .er-rail__carre' );
+		if ( carre && ! carre.querySelector( '[data-ia-badge]' ) ) {
+			var b = el( 'span', 'er-rail__badge' );
+			b.setAttribute( 'data-ia-badge', '' );
+			carre.appendChild( b );
+		}
+		Array.prototype.forEach.call( document.querySelectorAll( '[data-ia-badge]' ), function ( n ) {
+			n.textContent = attente > 9 ? '9+' : String( attente );
+			n.hidden = ! attente;
+		} );
+	}
+	function recompter() {
+		return api( 'GET', 'conversations' ).then( function ( liste ) {
+			attente = ( liste || [] ).filter( function ( c ) {
+				return 'attend' === c.etat;
+			} ).length;
+			montrerBadges();
+		}, function () {} );
+	}
+
 	// « ⌘ Entrée » sur un Mac, « Ctrl Entrée » ailleurs.
 	Array.prototype.forEach.call( document.querySelectorAll( '.ia-touche-demander' ), function ( k ) {
 		if ( ! MAC ) {
@@ -117,8 +165,8 @@
 		var enBas = noeud.scrollHeight - noeud.scrollTop - noeud.clientHeight < 80;
 		// Les étapes qu'on a dépliées le restent d'un rendu à l'autre.
 		var ouverts = {};
-		Array.prototype.forEach.call( noeud.querySelectorAll( 'details.ia-etapes' ), function ( d ) {
-			if ( d.open ) {
+		Array.prototype.forEach.call( noeud.querySelectorAll( '[data-i]' ), function ( d ) {
+			if ( d.open || d.classList.contains( 'est-ouvert' ) ) {
 				ouverts[ d.getAttribute( 'data-i' ) ] = true;
 			}
 		} );
@@ -129,6 +177,37 @@
 		}
 		vue.forEach( function ( item, i ) {
 			var dernier = i === vue.length - 1;
+			// Une réponse commence : son nom, et ses étapes à droite (un clic les déplie).
+			if ( 'moi' !== item.type && 'erreur' !== item.type && ( 0 === i || 'moi' === vue[ i - 1 ].type ) ) {
+				var qui = el( 'p', 'ia-qui' );
+				qui.appendChild( avatarNoeud( 22 ) );
+				qui.appendChild( nomNoeud( false ) );
+				noeud.appendChild( qui );
+				if ( 'etapes' === item.type ) {
+					var bouton = el( 'button', 'ia-qui__etapes', pluriel( item.liste.length, M.etape, M.etapes ) );
+					bouton.type = 'button';
+					bouton.setAttribute( 'data-i', i );
+					var liste = el( 'ul', 'ia-etapes__liste' );
+					item.liste.forEach( function ( t ) {
+						var li = el( 'li' );
+						li.appendChild( svg( 'coche', 14 ) );
+						li.appendChild( el( 'span', '', t ) );
+						liste.appendChild( li );
+					} );
+					var ouvrirListe = function ( oui ) {
+						bouton.classList.toggle( 'est-ouvert', oui );
+						bouton.setAttribute( 'aria-expanded', oui ? 'true' : 'false' );
+						liste.hidden = ! oui;
+					};
+					ouvrirListe( !! ouverts[ i ] || ( dernier && travaille ) );
+					bouton.addEventListener( 'click', function () {
+						ouvrirListe( liste.hidden );
+					} );
+					qui.appendChild( bouton );
+					noeud.appendChild( liste );
+					return;
+				}
+			}
 			if ( 'moi' === item.type ) {
 				var moi = el( 'div', 'ia-moi', item.texte );
 				( item.pieces || [] ).forEach( function ( nom ) {
@@ -221,8 +300,9 @@
 		} );
 		if ( travaille ) {
 			var t = el( 'p', 'ia-travaille' );
-			t.appendChild( el( 'span', 'ia-travaille__points' ) );
+			t.appendChild( avatarNoeud( 22 ) );
 			t.appendChild( el( 'span', '', M.travaille ) );
+			t.appendChild( el( 'span', 'ia-travaille__points' ) );
 			noeud.appendChild( t );
 		}
 		if ( enBas || travaille ) {
@@ -338,6 +418,14 @@
 		if ( this.rappels.change ) {
 			this.rappels.change( this.conv, this.occupe );
 		}
+		var etat = this.conv && this.conv.id ? this.conv.etat : '';
+		if ( undefined !== this.etatVu && etat !== this.etatVu && ( 'attend' === etat || 'attend' === this.etatVu ) ) {
+			recompter();
+		}
+		if ( this.etatVu && etat !== this.etatVu && this.rappels.etat ) {
+			this.rappels.etat( this.etatVu, etat, this.conv );
+		}
+		this.etatVu = etat;
 	};
 
 	Conversation.prototype.charger = function ( conv ) {
@@ -722,6 +810,7 @@
 	/* Le panneau, partout ailleurs ------------------------------------------------------------------------------ */
 
 	if ( 'panneau' !== R.scene ) {
+		montrerBadges();
 		// Sur la page d'une conversation, « Demander » depuis la recherche de la barre en commence une autre.
 		Array.prototype.forEach.call( document.querySelectorAll( '#wpadminbar form.er-chercher[data-demander]' ), function ( f ) {
 			f.addEventListener( 'er-demander', function ( e ) {
@@ -757,8 +846,22 @@
 	var lanceur = el( 'button', 'ia-lanceur' );
 	lanceur.type = 'button';
 	lanceur.title = R.nom + ' (' + ( MAC ? '⌘' : 'Ctrl' ) + ' J)';
-	lanceur.appendChild( svg( 'bulle', 22 ) );
-	lanceur.appendChild( el( 'span', 'ia-lanceur__mot', R.nom ) );
+	lanceur.setAttribute( 'aria-label', R.nom );
+	lanceur.appendChild( avatarNoeud( 36 ) );
+	var motLanceur = el( 'span', 'ia-lanceur__mot' );
+	motLanceur.appendChild( nomNoeud( true ) );
+	lanceur.appendChild( motLanceur );
+	var badgeLanceur = el( 'span', 'ia-badge' );
+	badgeLanceur.setAttribute( 'data-ia-badge', '' );
+	lanceur.appendChild( badgeLanceur );
+	var queue = document.createElementNS( 'http://www.w3.org/2000/svg', 'svg' );
+	queue.setAttribute( 'class', 'ia-lanceur__queue' );
+	queue.setAttribute( 'width', '18' );
+	queue.setAttribute( 'height', '12' );
+	queue.setAttribute( 'viewBox', '0 0 18 12' );
+	queue.setAttribute( 'aria-hidden', 'true' );
+	queue.innerHTML = '<path d="M0 0h18L3 12z" fill="currentColor"/>';
+	lanceur.appendChild( queue );
 
 	var panneau = el( 'aside', 'ia-panneau' );
 	panneau.hidden = true;
@@ -766,13 +869,18 @@
 	colorer( panneau, R.ici && R.ici.espace );
 	var tete = el( 'header', 'ia-panneau__tete' );
 	var nom = el( 'span', 'ia-panneau__nom' );
-	nom.appendChild( svg( 'bulle', 18 ) );
-	nom.appendChild( el( 'span', '', R.nom ) );
+	nom.appendChild( avatarNoeud( 32, 'ia-av--clair' ) );
+	var nomMots = el( 'span', 'ia-panneau__mots' );
+	nomMots.appendChild( nomNoeud( true ) );
 	var titreConv = el( 'span', 'ia-panneau__conv' );
-	nom.appendChild( titreConv );
+	nomMots.appendChild( titreConv );
+	nom.appendChild( nomMots );
 	tete.appendChild( nom );
 	var outils = el( 'span', 'ia-panneau__outils' );
 	var bHist = outil( 'horloge', M.conversations );
+	var badgeHist = el( 'span', 'ia-badge ia-badge--petit' );
+	badgeHist.setAttribute( 'data-ia-badge', '' );
+	bHist.appendChild( badgeHist );
 	var bNouv = outil( 'plus', M.nouvelle );
 	var bGrand = outil( 'agrandir', M.ouvrir );
 	var bFermer = outil( 'croix', M.fermer );
@@ -828,12 +936,64 @@
 	pied.appendChild( el( 'p', 'ia-pied__note', M.note ) );
 	panneau.appendChild( pied );
 
+	var carte = el( 'div', 'ia-arrivee' );
+	carte.hidden = true;
+	carte.setAttribute( 'role', 'status' );
 	document.body.appendChild( lanceur );
+	document.body.appendChild( carte );
 	document.body.appendChild( panneau );
+	montrerBadges();
+	var minuterieCarte = 0;
+
+	function montrerArrivee( conv ) {
+		if ( ! panneau.hidden ) {
+			return;
+		}
+		carte.textContent = '';
+		carte.appendChild( avatarNoeud( 30 ) );
+		var mots = el( 'span', 'ia-arrivee__mots' );
+		var tete = el( 'span', 'ia-arrivee__tete' );
+		tete.appendChild( nomNoeud( false ) );
+		mots.appendChild( tete );
+		var texte = M.aConfirmer;
+		if ( 'attend' !== conv.etat ) {
+			var derniere = ( conv.vue || [] ).filter( function ( v ) {
+				return 'lui' === v.type;
+			} ).pop();
+			var tmp = document.createElement( 'div' );
+			tmp.innerHTML = derniere ? derniere.html : '';
+			texte = ( tmp.textContent || '' ).trim();
+			texte = texte.length > 110 ? texte.slice( 0, 108 ).replace( /\s+\S*$/, '' ) + '…' : texte;
+			if ( ! texte ) {
+				tete.appendChild( document.createTextNode( ' ' + M.repondu ) );
+			}
+		}
+		if ( texte ) {
+			mots.appendChild( el( 'span', 'ia-arrivee__texte', texte ) );
+		}
+		carte.appendChild( mots );
+		var voir = el( 'button', 'ia-arrivee__voir', M.voir );
+		voir.type = 'button';
+		voir.addEventListener( 'click', function () {
+			carte.hidden = true;
+			ouvrir( true );
+		} );
+		carte.appendChild( voir );
+		carte.hidden = false;
+		window.clearTimeout( minuterieCarte );
+		minuterieCarte = window.setTimeout( function () {
+			carte.hidden = true;
+		}, 15000 );
+	}
 
 	var boitePanneau = null;
 	var convPanneau = new Conversation( filPanneau, {
 		vide: M.videPanneau,
+		etat: function ( avant, apres, conv ) {
+			if ( 'en_cours' === avant && ( 'pret' === apres || 'attend' === apres ) ) {
+				montrerArrivee( conv );
+			}
+		},
 		change: function ( conv, occupe ) {
 			titreConv.textContent = conv && conv.titre ? conv.titre : '';
 			bGrand.hidden = ! ( conv && conv.id );
@@ -857,6 +1017,9 @@
 	function ouvrir( oui ) {
 		panneau.hidden = ! oui;
 		lanceur.hidden = oui;
+		if ( oui ) {
+			carte.hidden = true;
+		}
 		document.body.classList.toggle( 'ia-ouvert', oui );
 		memoire.ouvert = oui;
 		retenir();

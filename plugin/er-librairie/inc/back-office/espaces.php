@@ -476,9 +476,12 @@ function er_nav_html( $espaces, $site, $permis = array() ) {
 	$h   .= '<div class="er-rail">';
 	foreach ( $espaces as $cle => $entrees ) {
 		$est = $cle === $ici;
-		$h  .= '<a class="er-rail__espace' . ( $est ? ' est-ici' : '' ) . '" href="' . esc_url( $entrees[0]['adresse'] ) . '"' . er_nav_style( $cle )
+		// Un nombre sur le carré, quand un module en donne un (à l'accueil : les conversations qui attendent).
+		$badge = (int) apply_filters( 'er_nav_rail_badge', 0, $cle );
+		$h    .= '<a class="er-rail__espace' . ( $est ? ' est-ici' : '' ) . '" href="' . esc_url( $entrees[0]['adresse'] ) . '"' . er_nav_style( $cle )
 			. ( $est ? ' aria-current="true"' : '' ) . '>'
-			. '<span class="er-rail__carre">' . er_nav_picto( $cle, 20, 'er-rail__picto' ) . '</span>'
+			. '<span class="er-rail__carre">' . er_nav_picto( $cle, 20, 'er-rail__picto' )
+			. ( $badge > 0 ? '<span class="er-rail__badge" data-ia-badge>' . (int) $badge . '</span>' : '' ) . '</span>'
 			. '<span class="er-rail__nom">' . esc_html( $defs[ $cle ]['court'] ) . '</span></a>';
 	}
 	if ( $permis ) {

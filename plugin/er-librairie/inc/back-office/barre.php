@@ -401,7 +401,7 @@ function er_barre_script() {
 				: __( 'Tous les articles pour « %s » · Entrée', 'er-librairie' ),
 			// L'assistant, dans le back-office : la première ligne des résultats lui pose la question.
 			/* translators: %s : ce qui a été tapé. */
-			'demander'     => __( 'Demander à l’assistant : « %s »', 'er-librairie' ),
+			'demander'     => __( 'Demander à BerdIAev : « %s »', 'er-librairie' ),
 			'demanderSous' => __( 'Il cherche dans le back-office et sur le web, et te répond.', 'er-librairie' ),
 			'entree'       => __( 'Entrée', 'er-librairie' ),
 		)

@@ -115,6 +115,28 @@
 		transition: box-shadow 0.12s;
 	}
 	#er-nav .er-rail__picto { display: block; }
+	/* Un nombre sur le carré (à l'accueil : les conversations de BerdIAev qui attendent une réponse). */
+	#er-nav .er-rail__carre { position: relative; }
+	#er-nav .er-rail__badge {
+		position: absolute;
+		top: -7px;
+		right: -8px;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		min-width: 18px;
+		height: 18px;
+		padding: 0 4px;
+		box-sizing: border-box;
+		border: 1.5px solid var(--er-pervenche);
+		border-radius: 4px;
+		background: var(--er-papier);
+		color: var(--er-pervenche);
+		font-size: 10.5px;
+		font-weight: 700;
+		line-height: 1;
+	}
+	#er-nav .er-rail__badge[hidden] { display: none; }
 	#er-nav .er-rail__nom { font-size: 10px; line-height: 12px; color: var(--er-discret); white-space: nowrap; }
 	#er-nav .er-rail__espace:hover .er-rail__carre { box-shadow: inset 0 0 0 1.5px var(--er-c); }
 	#er-nav .er-rail__espace:hover .er-rail__nom { color: var(--er-encre); }

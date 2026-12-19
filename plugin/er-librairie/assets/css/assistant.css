@@ -3,9 +3,67 @@
  * page, le panneau à droite, les conversations dans la colonne du menu. Le papier, l'encre, et pour chaque chose la
  * couleur de son espace (--er-c, --er-t, --er-b, posées par le serveur ou le script). L'Inter jamais en italique :
  * les titres de livres sont en demi-gras droit (.ia-livre).
+ *
+ * BerdIAev (M3 « L'encre », 19 déc.) : l'assistant a un nom, tout en Inter, « IA » à la pervenche, un visage dans un
+ * carré de pervenche, et la pervenche pour tout ce qui est à lui (le lanceur, la tête du panneau, la bulle au
+ * téléphone). Ce qu'écrit la personne est à l'encre ; ce qu'il propose de faire se confirme dans la couleur de
+ * l'espace concerné.
  */
 
+:root {
+	--ia-p: var(--er-pervenche, #4F6AD8);
+	--ia-profonde: #3A50B4;
+	--ia-pale: #E4EBFD;
+	--ia-clair: #C9D3FA;
+	--ia-texte-clair: #DCE3FB;
+}
+
 .ia-livre { font-weight: 500; font-style: normal; }
+
+/* Le nom, le visage. */
+.ia-nom { font-family: var(--er-inter); font-weight: 600; font-style: normal; letter-spacing: -0.005em; white-space: nowrap; }
+.ia-nom__ia { color: var(--ia-p); }
+.ia-nom--clair { color: var(--er-papier); }
+.ia-nom--clair .ia-nom__ia { color: var(--ia-clair); }
+.ia-av {
+	position: relative;
+	flex: none;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	box-sizing: border-box;
+	overflow: hidden;
+	border-radius: 3px;
+	background: var(--ia-p);
+	color: var(--er-papier);
+	vertical-align: middle;
+}
+.ia-av img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.ia-av--clair { box-shadow: 0 0 0 2px var(--er-papier); }
+
+/* Le nombre de conversations qui attendent une réponse. */
+.ia-badge {
+	position: absolute;
+	top: -9px;
+	right: -9px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	min-width: 22px;
+	height: 22px;
+	padding: 0 5px;
+	box-sizing: border-box;
+	border: 2px solid var(--ia-p);
+	border-radius: 4px;
+	background: var(--er-papier);
+	color: var(--ia-p);
+	font-family: var(--er-inter);
+	font-size: 12px;
+	font-weight: 700;
+	line-height: 1;
+}
+.ia-badge[hidden] { display: none; }
+.ia-badge--petit { top: 0; right: -4px; min-width: 16px; height: 16px; padding: 0 3px; border-width: 1.5px; font-size: 10px; }
 .ia-carre { flex: none; display: inline-block; width: 9px; height: 9px; border-radius: 2px; background: var(--er-c, var(--er-encre)); }
 .ia-boite kbd, .ia-reglages kbd {
 	display: inline-block;
@@ -78,15 +136,15 @@
 	padding: 0 14px 0 16px;
 	border: 0;
 	border-radius: 0;
-	background: var(--er-encre);
+	background: var(--ia-p);
 	color: var(--er-papier);
 	font-family: var(--er-inter);
 	font-size: 14px;
 	font-weight: 500;
 	cursor: pointer;
 }
-.ia-demander-bouton:hover { background: #000; }
-.ia-demander-bouton:focus { outline: 2px solid var(--er-pervenche); outline-offset: 2px; }
+.ia-demander-bouton:hover { background: var(--ia-profonde); }
+.ia-demander-bouton:focus { outline: 2px solid var(--ia-profonde); outline-offset: 2px; }
 .ia-demander-bouton[disabled] { background: var(--er-gris); cursor: default; }
 .ia-pieces { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
 .ia-pieces[hidden] { display: none; }
@@ -121,6 +179,19 @@
 	line-height: 26px;
 }
 .er-accueil .er-chercher--accueil.ia-boite.est-en-route { opacity: 0.6; pointer-events: none; }
+
+/* La scène : sur un ordinateur, le bonjour, la boîte, les gestes, puis ce que BerdIAev peut prendre en charge. */
+.ia-actif .er-accueil__centre { display: flex; flex-direction: column; }
+.ia-actif .ia-scene { display: contents; }
+.ia-actif .er-accueil__bonjour { order: 1; }
+.ia-actif .er-accueil__phrase { order: 2; }
+.ia-actif .er-accueil .ia-boite--accueil { order: 3; }
+.ia-actif .ia-aller-vite { display: none; order: 4; }
+.ia-actif .er-accueil__gestes { order: 5; }
+.ia-actif .ia-idees { order: 6; }
+/* Le personnage, debout derrière la boîte, coupé par son bord. */
+.ia-corps { position: absolute; right: 10px; bottom: 100%; width: 150px; height: 168px; overflow: hidden; pointer-events: none; }
+.ia-corps img { display: block; width: 150px; height: auto; }
 .er-accueil .ia-boite .er-chercher-resultats { top: calc(100% + 4px); }
 
 /* La première ligne des résultats : poser la question à l'assistant. */
@@ -132,7 +203,7 @@
 	margin-left: auto;
 	padding: 3px 8px;
 	border: 0;
-	background: var(--er-encre);
+	background: var(--ia-p);
 	color: var(--er-papier);
 	font-family: var(--er-inter);
 	font-size: 11.5px;
@@ -144,6 +215,7 @@
 .ia-idees { max-width: 700px; margin: 56px auto 0; text-align: left; }
 .ia-idees.est-en-route { opacity: 0.6; pointer-events: none; }
 .ia-idees__titre { margin: 0 0 8px; font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--er-discret); }
+.ia-idees__titre .ia-nom { font-size: 12px; letter-spacing: 0; text-transform: none; color: var(--er-encre); }
 .ia-idees ul { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--er-filet); }
 .ia-idees li { margin: 0; border-bottom: 1px solid var(--er-filet); }
 .ia-idee {
@@ -176,13 +248,25 @@
 	margin: 0 0 18px auto;
 	padding: 10px 14px;
 	box-sizing: border-box;
-	background: var(--er-beige-fonce);
+	background: var(--er-encre);
+	color: var(--er-papier);
 	font-size: 14px;
 	line-height: 1.45;
 	white-space: pre-wrap;
 	overflow-wrap: anywhere;
 }
-.ia-moi__piece { display: flex; align-items: center; gap: 5px; margin-top: 6px; font-size: 12px; color: var(--er-encre-2); white-space: normal; }
+.ia-moi__piece { display: flex; align-items: center; gap: 5px; margin-top: 6px; font-size: 12px; color: #D9D6CF; white-space: normal; }
+
+/* En tête de chaque réponse : le visage, le nom, et à droite ses étapes, repliées. */
+.ia-qui { display: flex; align-items: center; gap: 8px; margin: 0 0 8px; font-size: 13px; line-height: 22px; }
+.ia-qui__etapes { margin-left: auto; padding: 0; border: 0; background: none; font-family: var(--er-inter); font-size: 12.5px; color: var(--er-discret); cursor: pointer; }
+.ia-qui__etapes::after { content: " ›"; }
+.ia-qui__etapes.est-ouvert::after { content: " ⌄"; }
+.ia-qui__etapes:hover { color: var(--er-encre); }
+.ia-etapes__liste { margin: 0 0 12px 10px; padding: 0 0 0 2px; list-style: none; border-left: 1px solid var(--ia-clair); font-size: 12.5px; color: var(--er-discret); }
+.ia-etapes__liste[hidden] { display: none; }
+.ia-etapes__liste li { display: flex; align-items: center; gap: 8px; margin: 0; padding: 3px 0 3px 12px; }
+.ia-etapes__liste svg { flex: none; color: var(--ia-p); }
 .ia-lui { margin: 0 0 16px; font-size: 14px; line-height: 1.55; overflow-wrap: anywhere; }
 .ia-lui p, .ia-action__texte p { margin: 0 0 8px; font-size: inherit; line-height: inherit; }
 .ia-lui ul, .ia-lui ol, .ia-action__texte ul, .ia-action__texte ol { margin: 0 0 10px 20px; padding: 0; }
@@ -191,7 +275,7 @@
 .ia-lui .ia-intertitre { margin: 14px 0 6px; font-weight: 600; }
 .ia-lui blockquote { margin: 0 0 10px; padding: 2px 0 2px 12px; border-left: 2px solid var(--er-filet); color: var(--er-encre-2); }
 .ia-lui code { padding: 1px 4px; background: var(--er-beige); font-size: 12.5px; }
-.ia-lui a { color: var(--er-pervenche); }
+.ia-lui a { color: var(--ia-p); }
 .ia-tableau { width: 100%; margin: 4px 0 12px; border-collapse: collapse; font-size: 13px; }
 .ia-tableau th, .ia-tableau td { padding: 6px 8px 6px 0; border-bottom: 1px solid var(--er-filet); text-align: left; vertical-align: top; }
 .ia-tableau th { font-size: 12px; font-weight: 600; color: var(--er-encre-2); }
@@ -207,8 +291,8 @@
 .ia-etapes li { display: flex; align-items: center; gap: 8px; margin: 0; padding: 3px 0 3px 12px; }
 .ia-etapes svg { flex: none; color: var(--er-c, var(--er-encre-2)); }
 
-.ia-travaille { display: flex; align-items: center; gap: 10px; margin: 0 0 16px; font-size: 13px; color: var(--er-discret); }
-.ia-travaille__points { width: 22px; height: 6px; background: radial-gradient(circle, var(--er-encre-2) 2.5px, transparent 3px) 0 0 / 8px 6px repeat-x; animation: ia-points 1.1s steps(3) infinite; }
+.ia-travaille { display: flex; align-items: center; gap: 8px; margin: 0 0 16px; font-size: 13px; color: var(--er-encre-2); }
+.ia-travaille__points { width: 22px; height: 6px; background: radial-gradient(circle, var(--ia-p) 2.5px, transparent 3px) 0 0 / 8px 6px repeat-x; animation: ia-points 1.1s steps(3) infinite; }
 @keyframes ia-points { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 -4px 0 0); } }
 
 .ia-objets { margin: 0 0 18px; }
@@ -257,6 +341,7 @@
 	cursor: pointer;
 }
 .ia-bouton--plein { background: var(--er-encre); color: var(--er-papier); }
+.ia-action .ia-bouton--plein { border-color: var(--er-c, var(--er-encre)); background: var(--er-c, var(--er-encre)); }
 .ia-bouton[disabled] { opacity: 0.5; cursor: default; }
 .ia-changements__defile { max-height: 300px; overflow-y: auto; margin: 4px 0 0; }
 .ia-changements { width: 100%; border-collapse: collapse; font-size: 13px; }
@@ -277,7 +362,10 @@
 .ia-conversation__tete { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; flex: none; height: 54px; border-bottom: 1px solid var(--er-filet); }
 #wpbody-content a.ia-conversation__retour { justify-self: start; font-size: 13px; color: var(--er-encre-2); text-decoration: none; }
 #wpbody-content a.ia-conversation__retour:hover { color: var(--er-encre); }
-.ia-conversation__titre { margin: 0; max-width: 560px; overflow: hidden; font-size: 14px; font-weight: 600; white-space: nowrap; text-overflow: ellipsis; }
+.ia-conversation__titre { display: flex; align-items: center; gap: 11px; margin: 0; max-width: 560px; min-width: 0; font-size: 14px; }
+.ia-conversation__qui { display: flex; flex-direction: column; min-width: 0; line-height: 1.25; }
+.ia-conversation__qui .ia-nom { font-size: 12.5px; }
+.ia-conversation__sujet { overflow: hidden; font-weight: 600; white-space: nowrap; text-overflow: ellipsis; }
 .ia-conversation__outils { justify-self: end; }
 .ia-lien { padding: 4px 0; border: 0; background: none; font-family: var(--er-inter); font-size: 13px; color: var(--er-discret); cursor: pointer; }
 .ia-lien:hover { color: #A9564D; }
@@ -285,7 +373,7 @@
 .ia-conversation__fil .ia-moi { max-width: 520px; font-size: 15px; }
 .ia-conversation__fil .ia-lui { font-size: 15px; }
 .ia-conversation__fil .ia-action { padding: 20px 22px 18px; }
-.ia-conversation__pied { flex: none; width: 100%; max-width: 760px; margin: 0 auto; padding: 10px 0 20px; }
+.ia-conversation__pied { flex: none; width: 100%; max-width: 760px; margin: 0 auto; padding: 10px 0 20px; box-sizing: border-box; }
 .ia-boite--suite { padding: 16px 16px 12px 18px; }
 .ia-boite--suite textarea.ia-boite__champ { min-height: 30px; font-size: 16px; line-height: 24px; }
 .ia-boite.est-bloquee .ia-demander-bouton { background: var(--er-gris); }
@@ -301,7 +389,7 @@
 #wpbody-content a.ia-liste__lien:hover .ia-liste__nom { color: var(--er-c, var(--er-pervenche)); }
 .ia-liste__nom { flex: 1; min-width: 0; overflow: hidden; font-size: 15px; font-weight: 500; white-space: nowrap; text-overflow: ellipsis; }
 .ia-liste__etat { flex: none; font-size: 13px; color: var(--er-discret); }
-.ia-liste__etat.est-attente, .ia-hist__etat.est-attente { color: var(--er-pervenche); }
+.ia-liste__etat.est-attente, .ia-hist__etat.est-attente { color: var(--ia-p); font-weight: 500; }
 .ia-liste__quand { flex: none; width: 140px; font-size: 13px; color: var(--er-discret); text-align: right; }
 
 /* Les conversations dans la colonne de l'accueil, sous un filet. ------------------------------------------------ */
@@ -337,22 +425,51 @@
 	z-index: 9995;
 	display: flex;
 	align-items: center;
-	gap: 10px;
-	height: 48px;
-	padding: 0 18px 0 14px;
+	gap: 11px;
+	height: 50px;
+	padding: 0 18px 0 7px;
 	border: 0;
-	border-radius: 0;
-	background: var(--er-encre);
-	color: var(--er-papier);
+	border-radius: 4px;
+	background: var(--ia-p);
+	color: var(--ia-p);
 	font-family: var(--er-inter);
-	font-size: 14px;
-	font-weight: 500;
-	box-shadow: 0 10px 28px rgba(28, 28, 28, 0.22);
+	font-size: 15px;
+	box-shadow: 0 10px 28px rgba(58, 80, 180, 0.32);
 	cursor: pointer;
 }
-.ia-lanceur:hover { background: #000; }
-.ia-lanceur:focus { outline: 2px solid var(--er-pervenche); outline-offset: 2px; }
+.ia-lanceur:hover { background: var(--ia-profonde); color: var(--ia-profonde); }
+.ia-lanceur:focus { outline: 2px solid var(--ia-profonde); outline-offset: 2px; }
 .ia-lanceur[hidden] { display: none; }
+.ia-lanceur .ia-av { box-shadow: 0 0 0 2px var(--er-papier); }
+.ia-lanceur__queue { display: none; position: absolute; left: 10px; top: 100%; margin-top: -1px; }
+
+/* Une réponse arrive, le panneau fermé : une carte au-dessus du lanceur. */
+.ia-arrivee {
+	position: fixed;
+	right: 28px;
+	bottom: 94px;
+	z-index: 9995;
+	display: flex;
+	align-items: flex-start;
+	gap: 11px;
+	width: 340px;
+	padding: 12px 14px 12px 16px;
+	box-sizing: border-box;
+	background: var(--er-blanc);
+	box-shadow: inset 3px 0 0 var(--ia-p), 0 12px 32px rgba(28, 28, 28, 0.16);
+	font-family: var(--er-inter);
+	font-size: 13px;
+	line-height: 1.4;
+	color: var(--er-encre);
+	animation: ia-arrivee 0.22s ease-out;
+}
+.ia-arrivee[hidden] { display: none; }
+.ia-arrivee__mots { flex: 1; min-width: 0; }
+.ia-arrivee__tete { display: block; font-size: 13px; }
+.ia-arrivee__texte { display: block; margin-top: 2px; color: var(--er-encre-2); }
+.ia-arrivee__voir { flex: none; align-self: center; padding: 6px 2px 6px 8px; border: 0; background: none; font-family: var(--er-inter); font-size: 13px; font-weight: 600; color: var(--ia-p); cursor: pointer; }
+.ia-arrivee__voir:hover { color: var(--ia-profonde); }
+@keyframes ia-arrivee { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 
 .ia-panneau {
 	position: fixed;
@@ -366,19 +483,22 @@
 	box-sizing: border-box;
 	background: var(--er-papier);
 	border-left: 1px solid var(--er-filet);
-	box-shadow: inset 0 3px 0 var(--er-c, var(--er-encre)), -12px 0 30px rgba(28, 28, 28, 0.06);
+	box-shadow: -12px 0 30px rgba(28, 28, 28, 0.06);
 	font-family: var(--er-inter);
 	color: var(--er-encre);
 }
 .ia-panneau[hidden] { display: none; }
-.ia-panneau__tete { position: relative; display: flex; flex: none; align-items: center; justify-content: space-between; gap: 10px; height: 58px; padding: 3px 12px 0 22px; box-sizing: border-box; border-bottom: 1px solid var(--er-filet); }
-.ia-panneau__nom { display: flex; align-items: center; gap: 10px; min-width: 0; font-size: 15px; font-weight: 600; white-space: nowrap; }
-.ia-panneau__conv { overflow: hidden; font-weight: 400; color: var(--er-encre-2); text-overflow: ellipsis; }
-.ia-panneau__conv:not(:empty)::before { content: "· "; }
+.ia-panneau__tete { position: relative; display: flex; flex: none; align-items: center; justify-content: space-between; gap: 10px; height: 62px; padding: 0 12px 0 18px; box-sizing: border-box; background: var(--ia-p); color: var(--er-papier); }
+.ia-panneau__nom { display: flex; align-items: center; gap: 11px; min-width: 0; }
+.ia-panneau__mots { display: flex; flex-direction: column; min-width: 0; line-height: 1.25; }
+.ia-panneau__mots .ia-nom { font-size: 15px; }
+.ia-panneau__conv { overflow: hidden; font-size: 12.5px; color: var(--ia-texte-clair); white-space: nowrap; text-overflow: ellipsis; }
+.ia-panneau__conv:empty { display: none; }
 .ia-panneau__outils { display: flex; flex: none; gap: 2px; }
-.ia-panneau__outil { display: flex; align-items: center; justify-content: center; width: 34px; height: 34px; padding: 0; border: 0; background: none; color: var(--er-encre-2); cursor: pointer; }
-.ia-panneau__outil:hover { background: var(--er-beige); color: var(--er-encre); }
-.ia-panneau__outil.est-ouvert { background: var(--er-beige-fonce); color: var(--er-encre); }
+.ia-panneau__outil { position: relative; display: flex; align-items: center; justify-content: center; width: 34px; height: 34px; padding: 0; border: 0; background: none; color: var(--ia-texte-clair); cursor: pointer; }
+.ia-panneau__outil:hover { background: rgba(255, 255, 255, 0.14); color: var(--er-papier); }
+.ia-panneau__outil.est-ouvert { background: rgba(255, 255, 255, 0.24); color: var(--er-papier); }
+.ia-panneau__outil:focus { outline: 2px solid var(--er-papier); outline-offset: -2px; }
 .ia-panneau__outil[hidden] { display: none; }
 .ia-panneau__ici { display: flex; flex: none; align-items: center; gap: 8px; margin: 0; padding: 10px 22px; background: var(--er-t, var(--er-beige)); font-size: 12.5px; line-height: 1.35; color: var(--er-encre); }
 .ia-panneau .ia-fil { flex: 1; min-height: 0; overflow-y: auto; padding: 22px 22px 10px; }
@@ -390,7 +510,7 @@
 .ia-panneau .ia-pied__note { text-align: left; }
 
 /* L'horloge : la liste des conversations, par-dessus le fil. */
-.ia-hist { position: absolute; top: 58px; left: 0; right: 0; z-index: 5; max-height: calc(100% - 140px); overflow-y: auto; padding: 12px 0 10px; background: var(--er-blanc); border-bottom: 1px solid var(--er-filet); box-shadow: 0 16px 34px rgba(28, 28, 28, 0.12); }
+.ia-hist { position: absolute; top: 62px; left: 0; right: 0; z-index: 5; max-height: calc(100% - 140px); overflow-y: auto; padding: 12px 0 10px; background: var(--er-blanc); border-bottom: 1px solid var(--er-filet); box-shadow: 0 16px 34px rgba(28, 28, 28, 0.12); }
 .ia-hist[hidden] { display: none; }
 .ia-hist__chercher { display: flex; align-items: center; gap: 10px; height: 38px; margin: 0 18px 6px; padding: 0 12px; border: 1px solid #C9C6BF; color: var(--er-discret); }
 .ia-hist__chercher input[type="search"], .ia-hist__chercher input[type="search"]:focus { flex: 1; min-width: 0; min-height: 0; height: 36px; padding: 0; border: 0; box-shadow: none; outline: none; background: none; font-family: var(--er-inter); font-size: 13.5px; color: var(--er-encre); }
@@ -416,17 +536,92 @@
 .ia-reglages__intro { max-width: 720px; font-size: 14px; color: var(--er-encre-2); }
 .ia-journal td { font-size: 13px; }
 
-/* Au téléphone : le panneau prend tout l'écran ; le lanceur se fait petit. ------------------------------------- */
+/* Au téléphone : le lanceur devient une bulle, le panneau prend tout l'écran, l'accueil a sa scène. ----------- */
 @media (max-width: 782px) {
-	.ia-lanceur { right: 16px; bottom: 16px; width: 52px; height: 52px; padding: 0; justify-content: center; }
+	.ia-lanceur { right: 16px; bottom: 26px; width: 60px; height: 60px; padding: 3px; border-radius: 6px; justify-content: center; }
+	.ia-lanceur .ia-av { width: 54px !important; height: 54px !important; border-radius: 4px; box-shadow: none; }
 	.ia-lanceur__mot { display: none; }
+	.ia-lanceur__queue { display: block; }
+	.ia-arrivee { left: 16px; right: 16px; bottom: 104px; width: auto; }
 	.ia-panneau { width: 100%; border-left: 0; }
-	.er-accueil .er-chercher--accueil.ia-boite { margin-top: 24px; padding: 16px 14px 12px 16px; }
-	.er-accueil .er-chercher--accueil.ia-boite textarea.er-chercher-champ { font-size: 16px; }
+	.ia-panneau__pied, .ia-conversation__pied { background: var(--ia-p); }
+	.ia-panneau__pied { padding: 10px 12px 14px; border-top: 0; }
+	.ia-panneau .ia-pied__note, .ia-conversation__pied .ia-pied__note { color: var(--ia-texte-clair); }
 	.ia-boite__aide { display: none; }
-	.ia-boite--accueil .ia-demander-bouton { margin-left: auto; }
-	.ia-idees { margin-top: 36px; }
+	.ia-boite__pied .ia-demander-bouton { margin-left: auto; }
+
+	/* Le nombre à côté de « Menu », dans la barre. */
+	#wpadminbar #wp-admin-bar-er-menu-mobile .ia-badge--barre { position: static; min-width: 18px; height: 18px; margin: 0 -2px 0 -4px; padding: 0 4px; border-width: 1.5px; font-family: var(--er-inter); font-size: 10.5px; font-weight: 700; line-height: 1; color: var(--ia-p); }
+	#wpadminbar #wp-admin-bar-er-menu-mobile .ia-badge--barre[hidden] { display: none; }
+
+	/* À l'accueil, la barre prend la pervenche de la scène qu'elle coiffe. */
+	body.ia-actif.toplevel_page_er-accueil #wpadminbar { background: var(--ia-p); border-bottom-color: var(--ia-p); }
+	body.ia-actif.toplevel_page_er-accueil #wpadminbar .ab-top-menu > li,
+	body.ia-actif.toplevel_page_er-accueil #wpadminbar .ab-top-menu > li > .ab-item { background: transparent; }
+	body.ia-actif.toplevel_page_er-accueil #wpadminbar #wp-admin-bar-site-name > .ab-item,
+	body.ia-actif.toplevel_page_er-accueil #wpadminbar #wp-admin-bar-site-name .er-barre-logo,
+	body.ia-actif.toplevel_page_er-accueil #wpadminbar #wp-admin-bar-er-site > .ab-item,
+	body.ia-actif.toplevel_page_er-accueil #wpadminbar #wp-admin-bar-er-menu-mobile .er-mm-mot { color: var(--er-papier); }
+	body.ia-actif.toplevel_page_er-accueil #wpadminbar #wp-admin-bar-er-site::before { background: rgba(254, 252, 248, 0.35); }
+	body.ia-actif.toplevel_page_er-accueil #wpadminbar #wp-admin-bar-er-menu-mobile .er-mm-burger i { background: var(--er-papier); }
+
+	/* La scène de l'accueil, à la pervenche d'un bord à l'autre ; les gestes dessous, sur le papier. */
+	body.ia-actif.toplevel_page_er-accueil #wpcontent { padding-left: 0; }
+	body.ia-actif.toplevel_page_er-accueil #wpbody-content { padding-bottom: 0; }
+	.ia-actif .wrap.er-accueil { margin: 0; }
+	.ia-actif .er-accueil__centre { margin-top: 0; text-align: left; }
+	.ia-actif .ia-scene { display: block; order: 1; padding: 26px 16px 22px; background: var(--ia-p); color: var(--er-papier); }
+	.ia-actif .wrap.er-accueil h1.er-accueil__bonjour { color: var(--er-papier); font-size: 40px; }
+	.ia-actif .er-accueil p.er-accueil__phrase { color: var(--ia-texte-clair); }
+	.ia-actif .er-accueil .er-chercher--accueil.ia-boite { margin-top: 84px; padding: 14px 12px 10px 14px; border-color: transparent; box-shadow: 0 10px 24px rgba(20, 30, 90, 0.22); }
+	.ia-actif .er-accueil .er-chercher--accueil.ia-boite textarea.er-chercher-champ { min-height: 48px; font-size: 16px; }
+	.ia-corps { right: 6px; width: 104px; height: 80px; }
+	.ia-corps img { width: 104px; }
+	.ia-actif .ia-idees { margin: 26px 0 0; }
+	.ia-actif .ia-idees__titre { color: var(--ia-texte-clair); }
+	.ia-actif .ia-idees__titre .ia-nom { color: var(--er-papier); }
+	.ia-actif .ia-idees__titre .ia-nom__ia { color: var(--ia-clair); }
+	.ia-actif .ia-idees ul { border-top-color: rgba(254, 252, 248, 0.45); }
+	.ia-actif .ia-idees li { border-bottom-color: rgba(254, 252, 248, 0.22); }
+	.ia-actif .ia-idee { padding: 13px 0; color: var(--er-papier); }
+	.ia-actif .ia-idee:hover .ia-idees__mot { color: var(--er-papier); }
+	.ia-actif .ia-idees__meta { color: var(--ia-clair); }
+	.ia-actif .ia-idees__fleche { color: var(--er-papier); }
+	.ia-actif .ia-idee:focus { outline-color: var(--er-papier); }
+	.ia-actif .ia-aller-vite { display: block; margin: 26px 16px 8px; font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--er-discret); }
+	.ia-actif .er-accueil ul.er-accueil__gestes { margin: 0 16px; }
+	.ia-actif .er-accueil p.er-accueil__tableau { padding-bottom: 104px; }
+
+	/* La page d'une conversation : la tête à la pervenche, le retour réduit à sa flèche. */
 	.wrap.ia-conversation { height: calc(100vh - 46px); margin: 0; }
-	.ia-conversation__fil, .ia-conversation__pied { padding-left: 12px; padding-right: 12px; }
+	body.ia-actif.admin_page_er-assistant #wpcontent { padding-left: 0; }
+	.ia-conversation__tete { grid-template-columns: 44px 1fr auto; height: 60px; padding: 0 12px 0 4px; border-bottom: 0; background: var(--ia-p); color: var(--er-papier); }
+	#wpbody-content a.ia-conversation__retour { display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; font-size: 20px; color: var(--er-papier); }
+	#wpbody-content a.ia-conversation__retour:hover { color: var(--er-papier); }
+	.ia-conversation__retour span { display: none; }
+	.ia-conversation__qui .ia-nom { color: var(--er-papier); }
+	.ia-conversation__qui .ia-nom__ia { color: var(--ia-clair); }
+	.ia-conversation__tete .ia-lien { color: var(--ia-texte-clair); }
+	.ia-conversation__fil { padding: 22px 14px 10px; }
+	.ia-conversation__pied { padding: 10px 12px 14px; }
 	.ia-liste__quand { display: none; }
+
+	/* Ce qu'il propose de changer : une fiche par livre, une case cochée devant. */
+	.ia-changements, .ia-changements tbody, .ia-changements tr, .ia-changements td { display: block; }
+	.ia-changements tr { position: relative; padding: 10px 0 10px 28px; border-bottom: 1px solid var(--er-filet); }
+	.ia-changements tr::before {
+		content: "";
+		position: absolute;
+		left: 0;
+		top: 12px;
+		width: 16px;
+		height: 16px;
+		border-radius: 2px;
+		background: var(--er-c, var(--er-encre)) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.2l2.6 2.6L12 5.4' fill='none' stroke='%23FEFCF8' stroke-width='1.8' stroke-linecap='square'/%3E%3C/svg%3E") center / 16px no-repeat;
+	}
+	.ia-changements td { padding: 0; border: 0; }
+	.ia-changements__titre { font-weight: 600; }
+	.ia-changements__champ { margin-top: 3px; font-size: 12px; white-space: normal; }
+	.ia-changements__valeur { margin-top: 1px; }
+	.ia-changements__source:not(:empty) { margin-top: 3px; }
 }
