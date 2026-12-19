@@ -135,7 +135,7 @@ function er_accueil_page() {
 		echo er_ia_accueil_idees(); // phpcs:ignore WordPress.Security.EscapeOutput -- du HTML échappé.
 	}
 	echo '</div>';
-	echo '<p class="er-accueil__tableau"><a href="' . esc_url( admin_url( 'admin.php?page=er-tableau' ) ) . '">' . esc_html__( 'Le tableau de bord →', 'er-librairie' ) . '</a></p>';
+	echo '<p class="er-accueil__tableau"><a href="' . esc_url( admin_url( 'admin.php?page=er-tableau' ) ) . '">' . esc_html__( 'Les statistiques →', 'er-librairie' ) . '</a></p>';
 	echo '</div>';
 }
 

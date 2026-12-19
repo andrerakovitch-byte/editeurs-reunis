@@ -178,6 +178,10 @@ add_action(
 			if ( 'profile.php' === ( $entree[2] ?? '' ) ) {
 				$menu[ $i ][0] = __( 'Mon profil', 'er-librairie' ); // phpcs:ignore WordPress.WP.GlobalVariablesOverride
 			}
+			// Dans l'espace des statistiques, celles de WooCommerce ne s'appellent plus « Statistiques ».
+			if ( false !== strpos( (string) ( $entree[2] ?? '' ), 'path=/analytics' ) ) {
+				$menu[ $i ][0] = __( 'Les ventes en détail', 'er-librairie' ); // phpcs:ignore WordPress.WP.GlobalVariablesOverride
+			}
 		}
 		foreach ( (array) ( $submenu['woocommerce'] ?? array() ) as $j => $sous ) {
 			// L'accueil de WooCommerce (ses conseils, Jetpack) ouvrait « Commandes » : il sort du menu, la liste des

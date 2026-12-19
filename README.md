@@ -803,7 +803,8 @@ Dessiné sur le canevas « Le site au propre », page « Le back-office » (17 d
 - **Le menu** (`menus.php`) : Livres, Commandes, Journal ; en trois parties séparées d'un filet (la librairie, la
   rédaction, le reste).
 - **Le menu par espaces** (`espaces.php`, `assets/css/nav.css`, 19 déc. 2026), sur ordinateur : l'accueil, la
-  boutique, les éditions (le catalogue d'YMCA-Press), le journal, les événements, les vidéos, le site, les réglages,
+  boutique, les éditions (le catalogue d'YMCA-Press), le journal, les événements, les vidéos, le site, les statistiques
+  (le tableau de bord et les ventes en détail de WooCommerce, en bleu canard), les réglages,
   chacun de sa couleur (les aquarelles profondes). Le rail (R2), retenu après l'essai de l'accordéon : une colonne de
   carrés à pictos pour changer d'espace, les pages de l'espace à côté, le carré choisi rattaché à la colonne comme un
   onglet. La page où l'on est prend la couleur profonde de son espace, comme la barre du haut ; le chemin commence par

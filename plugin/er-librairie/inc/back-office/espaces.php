@@ -77,6 +77,15 @@ function er_nav_espaces() {
 			'teinte'  => '#EADCCE',
 			'bord'    => '#DBC2A8',
 		),
+		// Les statistiques (André, 19 déc. : « transforme le tableau de bord en un espace stats […], on développera plus
+		// tard ») : le tableau de bord et les statistiques de WooCommerce. Le bleu canard, la seule teinte qui manquait.
+		'stats'      => array(
+			'nom'     => __( 'Les statistiques', 'er-librairie' ),
+			'court'   => __( 'Stats', 'er-librairie' ),
+			'couleur' => '#2B6F75',
+			'teinte'  => '#D6E3E3',
+			'bord'    => '#B4CDCE',
+		),
 		'reglages'   => array(
 			'nom'     => __( 'Les réglages', 'er-librairie' ),
 			'court'   => __( 'Réglages', 'er-librairie' ),
@@ -161,7 +170,7 @@ function er_nav_espace_de( $slug ) {
 	$slug  = str_replace( '&amp;', '&', (string) $slug );
 	$fixes = array(
 		'er-accueil'                      => 'accueil',
-		'er-tableau'                      => 'accueil',
+		'er-tableau'                      => 'stats',
 		'index.php'                       => 'accueil',
 		'edit.php?post_type=product'      => 'boutique',
 		'er-catalogue'                    => 'editions',
@@ -179,7 +188,11 @@ function er_nav_espace_de( $slug ) {
 	if ( isset( $fixes[ $slug ] ) ) {
 		return $fixes[ $slug ];
 	}
-	// WooCommerce : les commandes, les statistiques, le marketing, les paiements.
+	// Les statistiques de WooCommerce rejoignent le tableau de bord.
+	if ( false !== strpos( $slug, 'path=/analytics' ) ) {
+		return 'stats';
+	}
+	// WooCommerce : les commandes, le marketing, les paiements.
 	if ( 0 === strpos( $slug, 'woocommerce' ) || 0 === strpos( $slug, 'wc-' ) || false !== strpos( $slug, 'page=wc-' ) || false !== strpos( $slug, 'post_type=shop_' ) ) {
 		return 'boutique';
 	}
@@ -290,6 +303,7 @@ function er_nav_pictos() {
 		'videos'       => '<path d="M3.75 5.25h16.5v13.5H3.75z"/><path d="M10.25 9.25v5.5l4.75-2.75z" fill="currentColor"/>',
 		'site'         => '<circle cx="12" cy="12" r="8"/><path d="M4 12h16M12 4c2.2 2.4 3.3 5 3.3 8s-1.1 5.6-3.3 8c-2.2-2.4-3.3-5-3.3-8S9.8 6.4 12 4z"/>',
 		'reglages'     => '<path d="M4.5 7h8.25M17.25 7h2.25M4.5 12h3M11.25 12h8.25M4.5 17h10.5M18.75 17h.75"/><circle cx="15" cy="7" r="2"/><circle cx="9.5" cy="12" r="2"/><circle cx="16.75" cy="17" r="2"/>',
+		'stats'        => '<path d="M4.5 19.5h15"/><path d="M7 16.5v-5M12 16.5V6.75M17 16.5v-8"/>',
 		'tableau'      => '<path d="M4.5 4.5h6v6h-6zM13.5 4.5h6v6h-6zM4.5 13.5h6v6h-6zM13.5 13.5h6v6h-6z"/>',
 		'commandes'    => '<path d="M3.75 7.5 12 3.75l8.25 3.75v9L12 20.25 3.75 16.5z"/><path d="M3.75 7.5 12 11.25l8.25-3.75M12 11.25v9"/>',
 		'livres'       => '<path d="M6 3.75h11.25v16.5H7.5A1.5 1.5 0 0 1 6 18.75z"/><path d="M6 17.25h11.25"/><path d="M9.75 7.5h4.5"/>',
@@ -478,7 +492,8 @@ function er_nav_html( $espaces, $site, $permis = array() ) {
 	$bouton = er_nav_ajout_de( $ici, $permis );
 	$h     .= '<div class="er-colonne"' . er_nav_style( $ici ) . '><p class="er-colonne__titre">' . esc_html( $defs[ $ici ]['nom'] ) . '</p>'
 		. ( $bouton ? '<a class="er-colonne__ajouter" href="' . esc_url( $bouton['adresse'] ) . '">' . er_nav_picto( 'plus', 16, 'er-colonne__plus' ) . esc_html( $bouton['bouton'] ) . '</a>' : '' )
-		. '<ul class="er-nav__pages">' . er_nav_lignes( $espaces[ $ici ], true ) . '</ul>'
+		// À l'accueil, sa seule page n'est pas redite sous le titre (André, 19 déc. : « au moins deux accueil de trop »).
+		. ( 'accueil' === $ici && count( $espaces[ $ici ] ) < 2 ? '' : '<ul class="er-nav__pages">' . er_nav_lignes( $espaces[ $ici ], true ) . '</ul>' )
 		// Sous les pages, ce qu'un module y ajoute (à l'accueil, les conversations de l'assistant) : du HTML échappé.
 		. apply_filters( 'er_nav_colonne_fin', '', $ici ) . '</div>';
 	if ( $permis ) {
@@ -584,6 +599,10 @@ function er_nav_donnees() {
  */
 function er_nav_chemin( $etapes, $espaces ) {
 	$ici = er_nav_espace_ici( $espaces );
+	// Sur l'accueil même, pas de chemin : le rail et la page disent déjà où l'on est.
+	if ( 'accueil' === $ici && 1 === count( $etapes ) ) {
+		return array();
+	}
 	if ( ! $etapes || 'accueil' === $ici || ! isset( $espaces[ $ici ] ) ) {
 		return $etapes;
 	}
