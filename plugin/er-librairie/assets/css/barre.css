@@ -52,9 +52,9 @@
 #wpadminbar .quicklinks .menupop ul li a, #wpadminbar .quicklinks .menupop ul li .ab-item { color: var(--er-encre-2); }
 #wpadminbar .quicklinks .menupop ul li a:hover, #wpadminbar .quicklinks .menupop ul li a:focus { color: var(--er-encre); background: transparent; }
 #wpadminbar #wp-admin-bar-site-name > .ab-item {
-	font-family: var(--er-garamond);
+	font-family: var(--er-inter);
 	font-size: 17px;
-	font-weight: 400;
+	font-weight: 500;
 	color: var(--er-encre);
 }
 #wpadminbar #wp-admin-bar-site-name > .ab-item::before { display: none; }

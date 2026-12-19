@@ -195,7 +195,7 @@ function er_barre_chemin() {
 }
 
 /**
- * Le chemin écrit : des liens, sauf la dernière étape, à l'encre ; un titre de livre en Garamond italique.
+ * Le chemin écrit : des liens, sauf la dernière étape, à l'encre ; un titre de livre en Inter moyen.
  *
  * @param array[] $etapes Les étapes.
  */

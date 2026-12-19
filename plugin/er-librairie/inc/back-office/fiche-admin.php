@@ -1,7 +1,8 @@
 <?php
 /**
  * La fiche d'un livre dans le back-office : C, « comme sur le site » (17 déc. 2026, planche « Fiche d'un livre C »).
- * L'écran reprend la page du livre : la couverture sur la bande beige, le titre en grand en Garamond italique, l'auteur,
+ * L'écran reprend la page du livre : la couverture sur la bande beige, le titre en grand (en Inter, comme tout le
+ * back-office depuis le 19 déc.), l'auteur,
  * le prix ; puis le mot du libraire dans sa case pervenche, la présentation, et le tableau des détails (rayon, langue,
  * traduction, éditeur, parution, pages, format, ISBN…). On clique sur un texte pour le changer ; ce que la page ne
  * montre pas (prix réduit, disponibilité, sujets, époques, mentions) est dans le même tableau.
@@ -288,7 +289,7 @@ function er_fiche_page() {
 			'quicktags'     => false,
 			'textarea_rows' => 14,
 			'tinymce'       => array(
-				'content_style' => $garamond . 'body{font-family:"EB Garamond",Garamond,serif;font-size:19px;line-height:1.5;color:#1C1C1C;background:#FEFCF8;margin:12px 4px}',
+				'content_style' => $garamond . 'body{font-family:Inter,system-ui,sans-serif;font-size:16px;line-height:1.6;color:#1C1C1C;background:#FEFCF8;margin:12px 4px}',
 			),
 		)
 	);

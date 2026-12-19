@@ -98,13 +98,13 @@ body.wp-admin a:focus { box-shadow: 0 0 0 2px var(--er-pervenche); outline: none
 #adminmenu { margin-top: 12px; }
 #collapse-button { color: var(--er-discret); }
 
-/* Les titres des pages, en Garamond. */
+/* Les titres des pages, en Inter (André, 19 déc. 2026 : seul « Bonjour » de l'accueil garde le Garamond). */
 .wrap h1, .wrap h1.wp-heading-inline {
-	font-family: var(--er-garamond);
-	font-size: 38px;
-	font-weight: 400;
-	line-height: 1.05;
-	letter-spacing: -0.012em;
+	font-family: var(--er-inter);
+	font-size: 28px;
+	font-weight: 500;
+	line-height: 1.15;
+	letter-spacing: -0.01em;
 	color: var(--er-encre);
 	padding: 18px 0 6px;
 }
@@ -216,7 +216,7 @@ body.wp-admin .woocommerce-layout__header {
 	box-shadow: none;
 }
 body.wp-admin .woocommerce-layout__header-wrapper, body.wp-admin .woocommerce-layout__activity-panel-tabs { background: transparent; }
-body.wp-admin .woocommerce-layout__header .woocommerce-layout__header-heading { font-family: var(--er-garamond); font-size: 24px; font-weight: 400; color: var(--er-encre); }
+body.wp-admin .woocommerce-layout__header .woocommerce-layout__header-heading { font-family: var(--er-inter); font-size: 20px; font-weight: 500; color: var(--er-encre); }
 
 /* L'en-tête de WooCommerce au-dessus des listes des livres et des commandes : une bande grise vide ; ôtée. */
 body.post-type-product.edit-php .woocommerce-layout__header, body.woocommerce_page_wc-orders .woocommerce-layout__header,
@@ -490,15 +490,14 @@ body.product_page_er-fiche.woocommerce-embed-page #wpbody { margin-top: 0; paddi
 		border: 0;
 		background: none;
 		text-align: left;
-		font-family: var(--er-garamond);
-		font-weight: 400;
-		letter-spacing: -0.012em;
-		font-feature-settings: "liga", "onum";
+		font-family: var(--er-inter);
+		font-weight: 500;
+		letter-spacing: -0.01em;
 		cursor: pointer;
 	}
-	#er-mm .er-mm-grand .er-mm-entree { font-size: 36px; line-height: 1.08; }
+	#er-mm .er-mm-grand .er-mm-entree { font-size: 28px; line-height: 1.15; }
 	#er-mm .er-mm-moyen { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--er-filet); }
-	#er-mm .er-mm-moyen .er-mm-entree { padding: 3px 0; font-size: 25px; line-height: 1.12; }
+	#er-mm .er-mm-moyen .er-mm-entree { padding: 3px 0; font-size: 20px; line-height: 1.2; }
 	#er-mm .er-mm-moyen .er-mm-chevron { width: 6px; height: 6px; border-width: 1.3px; }
 	#er-mm .er-mm-apres { display: inline-flex; align-items: center; gap: 12px; flex: none; }
 	#er-mm .er-mm-attente { font-family: var(--er-inter); font-size: 13px; font-weight: 500; letter-spacing: 0; color: var(--er-pervenche); }
@@ -510,11 +509,11 @@ body.product_page_er-fiche.woocommerce-embed-page #wpbody { margin-top: 0; paddi
 	#er-mm .er-mm-titre {
 		margin: 8px 0 18px;
 		padding: 0;
-		font-family: var(--er-garamond);
-		font-size: 48px;
-		font-weight: 400;
-		line-height: 1.02;
-		letter-spacing: -0.012em;
+		font-family: var(--er-inter);
+		font-size: 34px;
+		font-weight: 500;
+		line-height: 1.1;
+		letter-spacing: -0.01em;
 		color: var(--er-encre);
 	}
 	#er-mm .er-mm-sous-entree {

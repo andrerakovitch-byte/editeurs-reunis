@@ -112,11 +112,11 @@
 .er-fiche .er-fiche__titre {
 	width: 100%;
 	max-width: 1100px;
-	font-family: var(--er-garamond);
-	font-style: italic;
-	font-size: clamp(2.875rem, 5.4vw, 4.75rem);
-	font-weight: 400;
-	line-height: 1.1;
+	font-family: var(--er-inter);
+	font-style: normal;
+	font-size: clamp(2rem, 3.6vw, 3.25rem);
+	font-weight: 500;
+	line-height: 1.15;
 	letter-spacing: -0.012em;
 	text-align: center;
 }
@@ -162,7 +162,7 @@
 .er-fiche__texte .mce-toolbar-grp, .er-fiche__texte div.mce-toolbar-grp { background: var(--er-papier); border-bottom: 1px solid var(--er-filet); }
 .er-fiche__texte .mce-panel { background: var(--er-papier); border: 0; }
 .er-fiche__texte .mce-tinymce { box-shadow: none; border: 0; }
-.er-fiche__texte .wp-editor-area { font-family: var(--er-garamond); font-size: 19px; line-height: 1.5; }
+.er-fiche__texte .wp-editor-area { font-family: var(--er-inter); font-size: 16px; line-height: 1.6; }
 
 .er-fiche__champ {
 	display: flex;

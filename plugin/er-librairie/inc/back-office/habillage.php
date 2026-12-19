@@ -1,8 +1,8 @@
 <?php
 /**
  * L'habillage du back-office : B, « le papier » (17 déc. 2026, planche « Habillage B »). Le menu sur le beige du site,
- * la page en cours marquée d'un trait d'encre ; l'Inter pour tout, l'EB Garamond pour les titres des pages et des
- * livres ; les boutons à l'encre, carrés ; les liens en pervenche foncée. La feuille : assets/css/back-office.css.
+ * la page en cours marquée d'un trait d'encre ; l'Inter pour tout, titres compris (André, 19 déc. : seul « Bonjour »
+ * de l'accueil reste en Garamond) ; les boutons à l'encre, carrés ; les liens en pervenche foncée. La feuille : assets/css/back-office.css.
  *
  * @package er-librairie
  */

@@ -4,7 +4,7 @@
  * « Le back-office », planche « Back-office au téléphone · B »).
  *
  * Sous 782 px, le menu de WordPress (ses icônes, son sous-menu sur fond noir) cède la place à une page entière : en
- * tête, le logo et « Fermer » ; la recherche de la barre ; la librairie en grand en Garamond (le tableau de bord, les
+ * tête, le logo et « Fermer » ; la recherche de la barre ; la librairie en grand (le tableau de bord, les
  * commandes, les livres), la rédaction un cran dessous, le reste sur une ligne ; en bas, « Voir le site » et le compte.
  * Une entrée qui a des pages (Livres : Tous les livres, Ajouter un livre, Auteurs…) s'ouvre sur sa propre page, avec
  * « ‹ Menu » pour revenir. La barre du téléphone montre le logo et « Menu ≡ ».

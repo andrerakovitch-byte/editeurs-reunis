@@ -5,7 +5,7 @@
  * pervenche.
  */
 .er-vitesse { max-width: 1240px; }
-.er-vitesse .er-vitesse__titre { margin: 8px 0 0; font-family: "EB Garamond", Garamond, serif; font-size: 44px; font-weight: 400; line-height: 1.05; }
+.er-vitesse .er-vitesse__titre { margin: 8px 0 0; font-family: var(--er-inter); font-size: 32px; font-weight: 500; line-height: 1.1; letter-spacing: -0.01em; }
 .er-vitesse__etat { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; margin-top: 20px; padding: 16px 20px; background: #FFFFFF; border: 1px solid #DBD9D4; }
 .er-vitesse__etat p { margin: 0; font-size: 14px; color: #4A4A48; }
 .er-vitesse__gestes { display: flex; gap: 8px; }
