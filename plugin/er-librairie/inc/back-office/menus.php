@@ -26,7 +26,7 @@ defined( 'ABSPATH' ) || exit;
  */
 function er_bo_ordre_menu( $presents ) {
 	$parties = array(
-		array( 'er-tableau', 'index.php' ),
+		array( 'er-accueil', 'er-tableau', 'index.php' ),
 		array( 'woocommerce', 'edit.php?post_type=product' ),
 		array( 'edit.php?post_type=er_evenement', 'edit.php?post_type=er_exposition', 'edit.php', 'edit.php?post_type=er_media', 'edit.php?post_type=page' ),
 	);
@@ -180,10 +180,10 @@ add_action(
 			}
 		}
 		// Le tableau de bord ouvre son propre sous-menu (Mises à jour…) : sa première entrée, qui répétait « Tableau de
-		// bord » sous « Tableau de bord », s'appelle « Accueil », comme chez WordPress.
+		// bord » sous « Tableau de bord », s'appelle « Les cartes » (« Accueil » est désormais une page à part).
 		foreach ( (array) ( $submenu['er-tableau'] ?? array() ) as $j => $sous ) {
 			if ( 'er-tableau' === ( $sous[2] ?? '' ) ) {
-				$submenu['er-tableau'][ $j ][0] = __( 'Accueil', 'er-librairie' ); // phpcs:ignore WordPress.WP.GlobalVariablesOverride
+				$submenu['er-tableau'][ $j ][0] = __( 'Les cartes', 'er-librairie' ); // phpcs:ignore WordPress.WP.GlobalVariablesOverride
 			}
 		}
 		foreach ( (array) ( $submenu['woocommerce'] ?? array() ) as $j => $sous ) {
@@ -264,7 +264,7 @@ add_action(
 );
 // À gauche de la barre, le logo du Centre Soljenitsyne (le dessin calé sur le C, puis le nom en Garamond) plutôt que le
 // nom du site, « Les Éditeurs réunis » (André, 18 déc.). Le dessin vient de la médiathèque, par le thème. Partout, il
-// mène au tableau de bord, l'accueil du back-office ; le site, c'est le bouton « Voir le site » en bas du menu.
+// mène à l'accueil du back-office ; le site, c'est le bouton « Voir le site » en bas du menu.
 add_action(
 	'admin_bar_menu',
 	function ( $barre ) {
@@ -276,8 +276,8 @@ add_action(
 			array(
 				'id'    => 'site-name',
 				'title' => '<span class="er-barre-logo">' . $dessin . esc_html_x( 'Centre Soljenitsyne', 'logo en Garamond', 'er-librairie' ) . '</span>',
-				'href'  => admin_url( 'admin.php?page=er-tableau' ),
-				'meta'  => array( 'title' => __( 'Tableau de bord', 'er-librairie' ) ),
+				'href'  => admin_url( 'admin.php?page=er-accueil' ),
+				'meta'  => array( 'title' => __( 'Accueil', 'er-librairie' ) ),
 			)
 		);
 	},

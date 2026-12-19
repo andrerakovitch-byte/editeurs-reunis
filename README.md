@@ -848,6 +848,11 @@ Dessiné sur le canevas « Le site au propre », page « Le back-office » (17 d
   pas enregistre : la rencontre est un brouillon dès qu'elle a un titre, et son billet suit. Le même pas à pas modifie
   une rencontre qui vient ; un texte avec des images ou des vidéos, les vidéos d'une rencontre passée et le texte relu
   restent à l'éditeur complet. « Ajouter » de WordPress y mène (l'éditeur reste à `post-new.php?…&classique=1`).
+- **L'accueil** E3, « des mots » (`accueil.php`, `assets/css/accueil.css`) : une page à part, très épurée, où l'on
+  arrive en se connectant. « Bonjour » et la phrase du jour, une grande recherche (celle de la barre du haut, qui
+  s'efface sur cette page), les gestes courants selon les droits (ajouter un livre, préparer les commandes et leur
+  nombre, annoncer une rencontre, ajouter une exposition, écrire dans le journal, ajouter une vidéo), en simples mots ;
+  en bas, « Le tableau de bord → ». Le tableau de bord suit dans le menu et s'intitule désormais « Tableau de bord ».
 
 ## Déployer chez Kinsta
 

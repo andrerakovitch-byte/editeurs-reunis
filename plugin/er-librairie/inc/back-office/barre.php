@@ -320,7 +320,7 @@ add_action(
 			}
 		} elseif ( current_user_can( 'read' ) ) {
 			$modifier = er_barre_modifier( $barre );
-			$titre    = '<span class="er-chemin"><a class="er-chemin-etape er-site-loin" href="' . esc_url( admin_url( 'admin.php?page=er-tableau' ) ) . '">'
+			$titre    = '<span class="er-chemin"><a class="er-chemin-etape er-site-loin" href="' . esc_url( admin_url( 'admin.php?page=er-accueil' ) ) . '">'
 				. esc_html__( 'Back-office', 'er-librairie' ) . '</a>';
 			if ( $modifier ) {
 				$titre .= '<span class="er-chemin-sep er-site-loin" aria-hidden="true">·</span><a class="er-chemin-etape er-chemin-action" href="' . esc_url( $modifier[1] ) . '">'
@@ -337,6 +337,11 @@ add_action(
 		$livres    = current_user_can( 'edit_products' );
 		$commandes = current_user_can( 'edit_shop_orders' );
 		if ( ! $livres && ! $commandes && ! current_user_can( 'edit_posts' ) ) {
+			er_barre_ajouter_attente( $barre );
+			return;
+		}
+		// Sur l'accueil, la grande recherche remplace celle de la barre.
+		if ( is_admin() && function_exists( 'er_accueil_ici' ) && er_accueil_ici() ) {
 			er_barre_ajouter_attente( $barre );
 			return;
 		}

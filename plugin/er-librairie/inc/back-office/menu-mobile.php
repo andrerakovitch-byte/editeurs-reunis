@@ -145,7 +145,7 @@ function er_mm_page() {
 
 	echo '<div id="er-mm" class="er-mm" data-page="menu" role="dialog" aria-modal="true" aria-label="' . esc_attr__( 'Menu', 'er-librairie' ) . '" hidden>'
 		. '<div class="er-mm-tete">'
-		. '<a class="er-mm-logo" href="' . esc_url( admin_url( 'admin.php?page=er-tableau' ) ) . '">' . wp_kses_post( $dessin ) . esc_html_x( 'Centre Soljenitsyne', 'logo en Garamond', 'er-librairie' ) . '</a>'
+		. '<a class="er-mm-logo" href="' . esc_url( admin_url( 'admin.php?page=er-accueil' ) ) . '">' . wp_kses_post( $dessin ) . esc_html_x( 'Centre Soljenitsyne', 'logo en Garamond', 'er-librairie' ) . '</a>'
 		. '<button type="button" class="er-mm-retour" data-ouvre="menu"><span class="er-mm-chevron est-retour" aria-hidden="true"></span>' . esc_html__( 'Menu', 'er-librairie' ) . '</button>'
 		. '<button type="button" class="er-mm-fermer">' . esc_html__( 'Fermer', 'er-librairie' ) . '<span class="er-mm-croix" aria-hidden="true"></span></button>'
 		. '</div><div class="er-mm-corps">'

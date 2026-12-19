@@ -205,7 +205,7 @@ add_action(
 	'load-index.php',
 	function () {
 		if ( empty( $_GET['classique'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification
-			wp_safe_redirect( admin_url( 'admin.php?page=er-tableau' ) );
+			wp_safe_redirect( admin_url( 'admin.php?page=er-accueil' ) ); // L'accueil, où l'on arrive en se connectant.
 			exit;
 		}
 	}
@@ -1262,8 +1262,8 @@ function er_tableau_page() {
 	$rangees = er_tdb_ranger( array_keys( $cartes ), get_user_meta( get_current_user_id(), 'er_tdb_cartes', true ) );
 
 	echo '<div class="wrap er-tableau"><div class="er-tableau__tete"><div>';
-	/* translators: %s: le prénom */
-	echo '<h1 class="er-tableau__bonjour">' . esc_html( sprintf( __( 'Bonjour, %s', 'er-librairie' ), er_tdb_prenom( wp_get_current_user() ) ) ) . '</h1>';
+	// « Bonjour » est passé à l'accueil (19 déc.) : ici, le nom de la page.
+	echo '<h1 class="er-tableau__bonjour">' . esc_html__( 'Tableau de bord', 'er-librairie' ) . '</h1>';
 	echo '<p class="er-tableau__phrase">' . esc_html( er_tdb_phrase() ) . '</p></div>';
 	echo '<div class="er-tableau__outils"><button type="button" class="button" data-er-ranger aria-pressed="false">' . esc_html__( 'Ranger les cartes', 'er-librairie' ) . '</button>';
 	echo '<button type="button" class="button" data-er-ajouter aria-expanded="false" aria-controls="er-tableau-a-ajouter"' . ( $rangees['cachees'] ? '' : ' disabled' ) . '>' . esc_html__( 'Ajouter une carte', 'er-librairie' ) . '</button>';
