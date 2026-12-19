@@ -59,23 +59,8 @@
 }
 #wpadminbar #wp-admin-bar-site-name > .ab-item::before { display: none; }
 
-/* Le logo du Centre Soljenitsyne dans la barre (18 déc. 2026) : le dessin calé sur le C, comme dans l'en-tête du site. */
+/* Le logo du Centre Soljenitsyne dans la barre : le nom seul, sans le petit dessin (19 déc. 2026). */
 #wpadminbar #wp-admin-bar-site-name .er-barre-logo { display: inline-block; white-space: nowrap; letter-spacing: -0.01em; }
-#wpadminbar #wp-admin-bar-site-name .er-barre-logo .er-logo-carre {
-	display: inline-block;
-	width: 0.568em;
-	height: 0.752em;
-	margin: 0 0.29em 0 0;
-	vertical-align: -0.045em;
-}
-#wpadminbar #wp-admin-bar-site-name .er-barre-logo .er-logo-carre img {
-	display: block;
-	width: 100%;
-	height: 100%;
-	max-height: none;
-	padding: 0;
-	object-fit: contain;
-}
 
 /* Le coin de la personne connectée (18 déc. 2026) : « Bonjour, [prénom] » sans portrait, comme sur la planche B ;
    dessous, « Mon profil » et « Se déconnecter », à l'encre. */
@@ -116,12 +101,13 @@
 	#wpadminbar { height: 46px; }
 	#wpadminbar .quicklinks > ul > li > .ab-item { height: 46px; line-height: 46px; }
 }
-#wpadminbar #wp-admin-bar-site-name > .ab-item { padding: 0 12px 0 22px; font-size: 19px; }
+#wpadminbar #wp-admin-bar-site-name > .ab-item { padding: 0 22px; font-size: 19px; }
 /* La remise à zéro de la barre (« #wpadminbar * ») donne 13 px et la police du système à chaque élément : le logo
-   redit son Garamond et sa taille. */
+   redit son Garamond et sa taille. Il remplit la case au-dessus du menu, 22 px de chaque côté (André, 19 déc. : « à la
+   taille du carré où il se trouve ») : « Centre Soljenitsyne » fait 7,24 fois la taille de ses caractères. */
 #wpadminbar #wp-admin-bar-site-name .er-barre-logo {
 	font-family: var(--er-garamond);
-	font-size: 19px;
+	font-size: calc((var(--er-menu) - 44px) / 7.24);
 	font-weight: 400;
 	line-height: inherit;
 	letter-spacing: -0.01em;

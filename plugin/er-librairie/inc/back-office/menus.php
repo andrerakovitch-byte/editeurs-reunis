@@ -262,8 +262,8 @@ add_action(
 	},
 	PHP_INT_MAX
 );
-// À gauche de la barre, le logo du Centre Soljenitsyne (le dessin calé sur le C, puis le nom en Garamond) plutôt que le
-// nom du site, « Les Éditeurs réunis » (André, 18 déc.). Le dessin vient de la médiathèque, par le thème. Partout, il
+// À gauche de la barre, le logo du Centre Soljenitsyne, le nom en Garamond, plutôt que le nom du site, « Les Éditeurs
+// réunis » (André, 18 déc.) ; sans le petit dessin, à la largeur de la case au-dessus du menu (19 déc.). Partout, il
 // mène à l'accueil du back-office ; le site, c'est le bouton « Voir le site » en bas du menu.
 add_action(
 	'admin_bar_menu',
@@ -271,11 +271,10 @@ add_action(
 		if ( ! $barre->get_node( 'site-name' ) ) {
 			return;
 		}
-		$dessin = function_exists( 'er_logo_carre' ) ? er_logo_carre() : '';
 		$barre->add_node(
 			array(
 				'id'    => 'site-name',
-				'title' => '<span class="er-barre-logo">' . $dessin . esc_html_x( 'Centre Soljenitsyne', 'logo en Garamond', 'er-librairie' ) . '</span>',
+				'title' => '<span class="er-barre-logo">' . esc_html_x( 'Centre Soljenitsyne', 'logo en Garamond', 'er-librairie' ) . '</span>',
 				'href'  => admin_url( 'admin.php?page=er-accueil' ),
 				'meta'  => array( 'title' => __( 'Accueil', 'er-librairie' ) ),
 			)
