@@ -841,8 +841,9 @@ Dessiné sur le canevas « Le site au propre », page « Le back-office » (17 d
   cinquante, cent… ans) ; le journal et ses brouillons ; les vidéos ; l'équipe (qui a rejoint le back-office, qui a
   publié ou modifié quoi) ; les pays où partent les livres et leurs langues ; des raccourcis. Chacun voit les cartes de
   son travail, les range (« Ranger les cartes » : avancer, reculer, retirer, ou tirer une carte à sa place) et remet
-  celles qu'il a retirées (« Ajouter une carte ») ; l'ordre se garde dans son compte. Celui de WordPress reste à
-  l'administrateur, sous « Tableau de bord ».
+  celles qu'il a retirées (« Ajouter une carte ») ; l'ordre se garde dans son compte. Il est seul dans le menu :
+  les mises à jour de WordPress passent dans les réglages, et l'ancien tableau de bord reste à son adresse
+  (`index.php?classique=1`), hors du menu.
 - **La fiche d'un livre** C, « comme sur le site » (`fiche-admin.php`) : la page du livre, où l'on clique sur un texte
   pour le changer ; elle remplace le formulaire de WooCommerce pour ouvrir et créer un livre. Le formulaire reste à
   l'administrateur (« Formulaire complet »), et sert pour ajouter une traduction avec Polylang.

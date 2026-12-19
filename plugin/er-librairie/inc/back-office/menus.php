@@ -179,13 +179,6 @@ add_action(
 				$menu[ $i ][0] = __( 'Mon profil', 'er-librairie' ); // phpcs:ignore WordPress.WP.GlobalVariablesOverride
 			}
 		}
-		// Le tableau de bord ouvre son propre sous-menu (Mises à jour…) : sa première entrée, qui répétait « Tableau de
-		// bord » sous « Tableau de bord », s'appelle « Les cartes » (« Accueil » est désormais une page à part).
-		foreach ( (array) ( $submenu['er-tableau'] ?? array() ) as $j => $sous ) {
-			if ( 'er-tableau' === ( $sous[2] ?? '' ) ) {
-				$submenu['er-tableau'][ $j ][0] = __( 'Les cartes', 'er-librairie' ); // phpcs:ignore WordPress.WP.GlobalVariablesOverride
-			}
-		}
 		foreach ( (array) ( $submenu['woocommerce'] ?? array() ) as $j => $sous ) {
 			// L'accueil de WooCommerce (ses conseils, Jetpack) ouvrait « Commandes » : il sort du menu, la liste des
 			// commandes devient la première entrée (André, 18 déc.). La page reste à son adresse.

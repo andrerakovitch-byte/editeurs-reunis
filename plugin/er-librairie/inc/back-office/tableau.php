@@ -186,20 +186,31 @@ add_action(
 	}
 );
 
-// Le tableau de bord remplace celui de WordPress ; l'administrateur garde l'ancien (et les mises à jour) dessous.
+// Le tableau de bord remplace celui de WordPress, et se suffit (André, 19 déc. : « on n'a pas besoin des autres dans
+// le menu ») : les mises à jour passent dans les réglages ; celui de WordPress reste à son adresse
+// (index.php?classique=1), hors du menu.
 add_action(
 	'admin_menu',
 	function () {
 		add_menu_page( __( 'Tableau de bord', 'er-librairie' ), __( 'Tableau de bord', 'er-librairie' ), 'read', 'er-tableau', 'er_tableau_page', 'dashicons-dashboard', 2 );
 		remove_menu_page( 'index.php' );
 		if ( current_user_can( 'update_core' ) ) {
-			add_submenu_page( 'er-tableau', __( 'Mises à jour', 'er-librairie' ), __( 'Mises à jour', 'er-librairie' ), 'update_core', 'update-core.php' );
-		}
-		if ( current_user_can( 'manage_options' ) ) {
-			add_submenu_page( 'er-tableau', __( 'Celui de WordPress', 'er-librairie' ), __( 'Celui de WordPress', 'er-librairie' ), 'manage_options', 'index.php?classique=1' );
+			add_submenu_page( 'options-general.php', __( 'Mises à jour', 'er-librairie' ), __( 'Mises à jour', 'er-librairie' ), 'update_core', 'update-core.php' );
 		}
 	},
 	5
+);
+// Sur la page des mises à jour, le menu marque les réglages (WordPress la range sous son ancien tableau de bord).
+add_filter(
+	'parent_file',
+	function ( $parent ) {
+		global $pagenow, $submenu_file;
+		if ( 'update-core.php' === $pagenow ) {
+			$submenu_file = 'update-core.php'; // phpcs:ignore WordPress.WP.GlobalVariablesOverride
+			return 'options-general.php';
+		}
+		return $parent;
+	}
 );
 add_action(
 	'load-index.php',
