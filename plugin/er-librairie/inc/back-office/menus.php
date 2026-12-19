@@ -259,9 +259,11 @@ add_action(
 	},
 	PHP_INT_MAX
 );
-// À gauche de la barre, le logo du Centre Soljenitsyne, le nom en Garamond, plutôt que le nom du site, « Les Éditeurs
-// réunis » (André, 18 déc.) ; sans le petit dessin, à la largeur de la case au-dessus du menu (19 déc.). Partout, il
-// mène à l'accueil du back-office ; le site, c'est le bouton « Voir le site » en bas du menu.
+// À gauche de la barre, BerdIAev : son nom seul, tout en Inter, « IA » en pervenche (André, 19 déc. 2026 : « change le
+// logo du centre culturel en BerdIAev », dans le back-office et sur la barre du site ; « juste la typo pas le picto
+// partout »). Avant : le nom du
+// Centre Soljenitsyne en Garamond (18 et 19 déc.). Partout, il mène à l'accueil du back-office ; le site, c'est le
+// bouton « Voir le site » en bas du menu.
 add_action(
 	'admin_bar_menu',
 	function ( $barre ) {
@@ -271,7 +273,7 @@ add_action(
 		$barre->add_node(
 			array(
 				'id'    => 'site-name',
-				'title' => '<span class="er-barre-logo">' . esc_html_x( 'Centre Soljenitsyne', 'logo en Garamond', 'er-librairie' ) . '</span>',
+				'title' => '<span class="er-barre-logo er-barre-logo--ia">' . er_ia_nom_html() . '</span>',
 				'href'  => admin_url( 'admin.php?page=er-accueil' ),
 				'meta'  => array( 'title' => __( 'Accueil', 'er-librairie' ) ),
 			)

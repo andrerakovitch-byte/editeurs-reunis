@@ -355,11 +355,19 @@ add_action(
 		} else {
 			$invite = __( 'Chercher un article, un événement, une page', 'er-librairie' );
 		}
-		$demander   = is_admin() && function_exists( 'er_ia_peut' ) && er_ia_peut() ? ' data-demander' : '';
+		// La recherche de BerdIAev (André, 19 déc. 2026) : dans le back-office comme sur le site, la première ligne des
+		// résultats lui pose la question. Dans le back-office, assistant.js la reçoit ; sur le site, la barre ouvre la
+		// conversation dans le back-office (back-office-barre.js).
+		$ia         = function_exists( 'er_ia_peut' ) && er_ia_peut();
+		$demander   = $ia ? ' data-demander' : '';
+		$etiquette  = $ia
+			/* translators: %s : « Chercher un livre, un auteur ». */
+			? sprintf( __( '%s, ou demander à BerdIAev', 'er-librairie' ), $invite )
+			: $invite;
 		$formulaire = '<form class="er-chercher" role="search" method="get" action="' . esc_url( admin_url( 'edit.php' ) ) . '"' . $demander . '>'
 			. ( $livres ? '<input type="hidden" name="post_type" value="product">' : '' )
 			. '<input id="er-chercher-champ" class="er-chercher-champ" type="text" name="s" autocomplete="off" spellcheck="false"'
-			. ' placeholder="' . esc_attr( $invite ) . '" aria-label="' . esc_attr( $invite ) . '" role="combobox"'
+			. ' placeholder="' . esc_attr( $ia ? __( 'Chercher ou demander à BerdIAev', 'er-librairie' ) : $invite ) . '" aria-label="' . esc_attr( $etiquette ) . '" role="combobox"'
 			. ' aria-autocomplete="list" aria-expanded="false" aria-controls="er-chercher-resultats">'
 			. '<kbd class="er-chercher-touche" aria-hidden="true">/</kbd>'
 			. '<div id="er-chercher-resultats" class="er-chercher-resultats" role="listbox" hidden></div>'
@@ -404,7 +412,33 @@ function er_barre_script() {
 			'demander'     => __( 'Demander à BerdIAev : « %s »', 'er-librairie' ),
 			'demanderSous' => __( 'Il cherche dans le back-office et sur le web, et te répond.', 'er-librairie' ),
 			'entree'       => __( 'Entrée', 'er-librairie' ),
+			// Sur le site, la barre commence elle-même la conversation, avec la page où l'on est, puis l'ouvre dans
+			// le back-office (assistant.js n'est chargé que là).
+			'ia'           => ! is_admin() && function_exists( 'er_ia_peut' ) && er_ia_peut() ? er_barre_ia_site() : null,
 		)
+	);
+}
+
+/**
+ * Ce qu'il faut à la barre du site pour demander à BerdIAev : l'adresse de l'API, le jeton, la page des
+ * conversations, et la page où l'on est.
+ *
+ * @return array
+ */
+function er_barre_ia_site() {
+	$uri   = isset( $_SERVER['REQUEST_URI'] ) ? esc_url_raw( wp_unslash( $_SERVER['REQUEST_URI'] ) ) : '';
+	$titre = wp_strip_all_tags( wp_get_document_title() );
+	return array(
+		'rest'   => esc_url_raw( rest_url( 'er/v1/assistant/' ) ),
+		'jeton'  => wp_create_nonce( 'wp_rest' ),
+		'page'   => admin_url( 'admin.php?page=er-assistant' ),
+		'ici'    => array(
+			/* translators: %s : le titre de la page du site. */
+			'chemin'  => sprintf( __( 'Le site › %s', 'er-librairie' ), $titre ),
+			'adresse' => home_url( $uri ),
+			'espace'  => 'site',
+		),
+		'erreur' => __( 'BerdIAev n’a pas pu commencer la conversation.', 'er-librairie' ),
 	);
 }
 add_action( 'admin_enqueue_scripts', 'er_barre_script' );

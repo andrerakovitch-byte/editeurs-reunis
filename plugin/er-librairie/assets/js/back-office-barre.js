@@ -54,11 +54,44 @@
 			}
 		}
 
-		// Avec l'assistant (data-demander), la première ligne propose de lui poser la question : assistant.js écoute
-		// l'événement « er-demander » sur le formulaire.
+		// Avec l'assistant (data-demander), la première ligne propose de lui poser la question : dans le back-office,
+		// assistant.js écoute l'événement « er-demander » sur le formulaire ; sur le site, la barre commence elle-même
+		// la conversation (avec la page où l'on est) et l'ouvre dans le back-office.
 		function demander( q ) {
 			ouvrir( false );
+			if ( reglages.ia && reglages.ia.rest ) {
+				demanderDuSite( q );
+				return;
+			}
 			formulaire.dispatchEvent( new CustomEvent( 'er-demander', { detail: { texte: q } } ) );
+		}
+
+		function demanderDuSite( q ) {
+			if ( ! q || formulaire.classList.contains( 'est-en-route' ) ) {
+				return;
+			}
+			formulaire.classList.add( 'est-en-route' );
+			fetch( reglages.ia.rest + 'conversations', {
+				method: 'POST',
+				credentials: 'same-origin',
+				headers: { 'Content-Type': 'application/json', 'X-WP-Nonce': reglages.ia.jeton },
+				body: JSON.stringify( { texte: q, pieces: [], ici: reglages.ia.ici || {} } )
+			} )
+				.then( function ( reponse ) {
+					return reponse.json().then( function ( donnees ) {
+						if ( ! reponse.ok || ! donnees || ! donnees.id ) {
+							throw donnees || {};
+						}
+						return donnees;
+					} );
+				} )
+				.then( function ( conv ) {
+					window.location.href = reglages.ia.page + '&conversation=' + conv.id;
+				} )
+				.catch( function ( e ) {
+					formulaire.classList.remove( 'est-en-route' );
+					window.alert( ( e && e.message ) || reglages.ia.erreur || '' );
+				} );
 		}
 
 		function ligneDemander( q ) {
@@ -184,7 +217,11 @@
 				e.preventDefault();
 				marquer( Math.max( choix - 1, -1 ) );
 			} else if ( 'Enter' === e.key && ( e.metaKey || e.ctrlKey ) ) {
-				// ⌘ Entrée : la question part à l'assistant (assistant.js) ; rien à faire ici.
+				// ⌘ Entrée : la question part à l'assistant ; dans le back-office, assistant.js s'en charge.
+				if ( reglages.ia && formulaire.hasAttribute( 'data-demander' ) ) {
+					e.preventDefault();
+					demander( champ.value.trim() );
+				}
 				return;
 			} else if ( 'Enter' === e.key && choix >= 0 && lignes[ choix ] && ! panneau.hidden ) {
 				e.preventDefault();

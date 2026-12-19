@@ -62,6 +62,58 @@
 /* Le logo du Centre Soljenitsyne dans la barre : le nom seul, sans le petit dessin (19 déc. 2026). */
 #wpadminbar #wp-admin-bar-site-name .er-barre-logo { display: inline-block; white-space: nowrap; letter-spacing: -0.01em; }
 
+/* Le logo devient BerdIAev (André, 19 déc. 2026, au soir) : son nom seul, sans son visage (« juste la typo pas le
+   picto »), tout en Inter, « IA » en pervenche (en pervenche claire sur une barre colorée). La couleur du nom reste celle
+   des règles du logo : l'encre sur le papier, le papier sur une barre colorée. Les styles de assistant.css ne sont pas
+   chargés sur le site : la barre redit les siens. */
+html body #wpadminbar #wp-admin-bar-site-name .er-barre-logo.er-barre-logo--ia {
+	display: inline-block;
+	vertical-align: baseline;
+	font-family: var(--er-inter);
+	font-size: 18px;
+	font-weight: 600;
+	line-height: inherit;
+	letter-spacing: -0.005em;
+	font-feature-settings: normal;
+}
+#wpadminbar .er-barre-logo--ia .ia-nom { font: inherit; white-space: nowrap; }
+#wpadminbar .er-barre-logo--ia .ia-nom > span { font: inherit; color: inherit; }
+#wpadminbar .er-barre-logo--ia .ia-nom > .ia-nom__ia { color: var(--er-pervenche); }
+
+/* Sur le site, la barre est pervenche (André, 19 déc. 2026, au soir) : on voit tout de suite qu'on est sur le site, et
+   non dans le back-office. Le logo, « Back-office », « Modifier ce livre », ce qui attend et le prénom en papier ; la
+   recherche reste blanche ; les menus qui se déroulent restent sur le blanc, à l'encre. */
+html:not(.wp-toolbar) #wpadminbar { background: var(--er-pervenche); border-bottom-color: var(--er-pervenche); }
+html:not(.wp-toolbar) #wpadminbar .ab-top-menu > li > .ab-item,
+html:not(.wp-toolbar) #wpadminbar #wp-admin-bar-site-name > .ab-item,
+html:not(.wp-toolbar) #wpadminbar #wp-admin-bar-site-name .er-barre-logo,
+html:not(.wp-toolbar) #wpadminbar #wp-admin-bar-er-site .er-chemin a,
+html:not(.wp-toolbar) #wpadminbar #wp-admin-bar-er-site .er-chemin span,
+html:not(.wp-toolbar) #wpadminbar #wp-admin-bar-er-site .er-chemin .er-chemin-action,
+html:not(.wp-toolbar) #wpadminbar #wp-admin-bar-er-attente > .ab-item,
+html:not(.wp-toolbar) #wpadminbar #wp-admin-bar-er-attente:hover > .ab-item,
+html:not(.wp-toolbar) #wpadminbar #wp-admin-bar-my-account > .ab-item { color: var(--er-papier); }
+html:not(.wp-toolbar) #wpadminbar #wp-admin-bar-er-site .er-chemin .er-chemin-sep { color: rgba(254, 252, 248, 0.6); }
+html:not(.wp-toolbar) #wpadminbar #wp-admin-bar-er-site .er-chemin a:hover,
+html:not(.wp-toolbar) #wpadminbar #wp-admin-bar-er-site .er-chemin a:focus { color: var(--er-papier); }
+html:not(.wp-toolbar) #wpadminbar .er-barre-logo--ia .ia-nom > .ia-nom__ia { color: #C9D3FA; }
+html:not(.wp-toolbar) #wpadminbar #wp-admin-bar-er-site::before,
+html:not(.wp-toolbar) #wpadminbar #wp-admin-bar-er-attente::after { background: rgba(254, 252, 248, 0.35); }
+html:not(.wp-toolbar) #wpadminbar #wp-admin-bar-er-attente .er-attente-point { background: #E4EBFD; }
+html:not(.wp-toolbar) #wpadminbar #wp-admin-bar-my-account .er-chevron { border-color: var(--er-papier); }
+html:not(.wp-toolbar) #wpadminbar #wp-admin-bar-er-chercher .er-chercher { border-color: transparent; }
+html:not(.wp-toolbar) #wpadminbar #wp-admin-bar-er-chercher .er-chercher:focus-within { border-color: var(--er-encre); }
+html:not(.wp-toolbar) #wpadminbar .ab-top-menu > li:hover > .ab-item,
+html:not(.wp-toolbar) #wpadminbar .ab-top-menu > li.hover > .ab-item,
+html:not(.wp-toolbar) #wpadminbar:not(.mobile) .ab-top-menu > li > .ab-item:focus { background: rgba(254, 252, 248, 0.14); color: var(--er-papier); }
+html:not(.wp-toolbar) #wpadminbar #wp-admin-bar-er-site:hover > .ab-item,
+html:not(.wp-toolbar) #wpadminbar #wp-admin-bar-er-chercher:hover > .ab-item { background: transparent; }
+html:not(.wp-toolbar) #wpadminbar .ab-icon::before,
+html:not(.wp-toolbar) #wpadminbar .ab-item::before { color: var(--er-papier); }
+
+/* Pendant que BerdIAev ouvre la conversation (depuis le site), la recherche patiente. */
+#wpadminbar #wp-admin-bar-er-chercher .er-chercher.est-en-route { opacity: 0.6; cursor: progress; }
+
 /* Le coin de la personne connectée (18 déc. 2026) : « Bonjour, [prénom] » sans portrait, comme sur la planche B ;
    dessous, « Mon profil » et « Se déconnecter », à l'encre. */
 #wpadminbar #wp-admin-bar-my-account > .ab-item { font-size: 13px; color: var(--er-encre-2); }
@@ -340,6 +392,13 @@ html #wpadminbar:not(.mobile) .ab-top-menu > li:hover,
 html #wpadminbar.nojs .ab-top-menu > li.menupop:hover,
 html #wpadminbar .ab-top-menu > li.menupop.hover,
 html #wpadminbar .ab-top-menu > li.hover { background: var(--er-beige); }
+/* Sur le site, la barre pervenche : le survol en papier voilé, sans case beige. */
+html:not(.wp-toolbar) #wpadminbar:not(.mobile) .ab-top-menu > li:hover,
+html:not(.wp-toolbar) #wpadminbar.nojs .ab-top-menu > li.menupop:hover,
+html:not(.wp-toolbar) #wpadminbar .ab-top-menu > li.menupop.hover,
+html:not(.wp-toolbar) #wpadminbar .ab-top-menu > li.hover { background: rgba(254, 252, 248, 0.14); }
+html:not(.wp-toolbar) #wpadminbar #wp-admin-bar-er-chercher:hover,
+html:not(.wp-toolbar) #wpadminbar #wp-admin-bar-er-site:hover { background: transparent; }
 #wpadminbar #wp-admin-bar-er-chemin, #wpadminbar #wp-admin-bar-er-chemin:hover, #wpadminbar #wp-admin-bar-er-chemin.hover,
 #wpadminbar #wp-admin-bar-er-chercher, #wpadminbar #wp-admin-bar-er-chercher:hover, #wpadminbar #wp-admin-bar-er-chercher.hover,
 #wpadminbar #wp-admin-bar-er-attente, #wpadminbar #wp-admin-bar-er-attente:hover, #wpadminbar #wp-admin-bar-er-attente.hover { background: transparent; }
