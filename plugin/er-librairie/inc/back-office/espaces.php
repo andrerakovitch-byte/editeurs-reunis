@@ -3,18 +3,16 @@
  * Le menu par espaces (19 déc. 2026 ; Figma, pages « Menu par type — propositions » et « Menu — aquarelles
  * profondes ») : l'accueil, la boutique, les éditions, le journal, les événements, les vidéos, le site, les réglages,
  * chacun de sa couleur (les aquarelles profondes : garance, ocre, indigo, vert de vessie, violet, terre de Sienne, gris
- * de Payne). André hésite entre deux formes : « code les deux et on en choisira un ». Chacun passe de l'une à l'autre
- * depuis le menu de son prénom, en haut à droite.
+ * de Payne).
  *
- *  - L'accordéon (M2) : une colonne. En tête, l'accueil et le tableau de bord ; puis les espaces, chacun avec son petit
- *    carré de couleur. Celui où l'on est s'ouvre sur sa teinte ; les autres se déplient d'un clic.
- *  - Le rail (R2) : une colonne de carrés à pictos pour changer d'espace ; à côté, les pages de l'espace où l'on est.
- *    Le carré choisi se prolonge dans la colonne, comme l'onglet d'un classeur.
+ * Le rail (R2), retenu le 19 déc. après l'essai de l'accordéon (« on va garder le rail, c'est beaucoup plus clair ») :
+ * une colonne de carrés à pictos pour changer d'espace ; à côté, les pages de l'espace où l'on est. Le carré choisi
+ * se prolonge dans la colonne, comme l'onglet d'un classeur.
  *
- * Dans les deux, la page où l'on est prend la couleur profonde de son espace, texte en papier (« en plus foncé, pas
- * plus clair, pour donner du sens au menu ») ; la barre du haut aussi. L'espace se lit du clair au foncé : la teinte,
- * puis la couleur pleine. Le menu de WordPress reste calculé (le chemin et le menu du téléphone s'en servent) ; sur
- * ordinateur, il cède la place à celui-ci. Au téléphone, rien ne change : le menu en pleine page (menu-mobile.php).
+ * La page où l'on est prend la couleur profonde de son espace, texte en papier (« en plus foncé, pas plus clair, pour
+ * donner du sens au menu ») ; la barre du haut aussi. L'espace se lit du clair au foncé : la teinte, puis la couleur
+ * pleine. Le menu de WordPress reste calculé (le chemin et le menu du téléphone s'en servent) ; sur ordinateur, il cède
+ * la place à celui-ci. Au téléphone, rien ne change : le menu en pleine page (menu-mobile.php).
  *
  * @package er-librairie
  */
@@ -359,66 +357,33 @@ function er_nav_lignes( $entrees, $pictos ) {
 }
 
 /**
- * Le menu, sous l'une ou l'autre forme.
+ * Le rail : les carrés des espaces, « Voir le site » au bas ; à côté, la colonne des pages de l'espace où l'on est.
  *
- * @param string  $forme   « accordeon » ou « rail ».
  * @param array[] $espaces er_nav_ranger().
  * @param string  $site    L'adresse du site (« Voir le site »).
  * @return string Le HTML, échappé.
  */
-function er_nav_html( $forme, $espaces, $site ) {
+function er_nav_html( $espaces, $site ) {
 	if ( ! $espaces ) {
 		return '';
 	}
-	$defs  = er_nav_espaces();
-	$ici   = er_nav_espace_ici( $espaces );
-	$forme = 'rail' === $forme ? 'rail' : 'accordeon';
-	$h     = '<nav id="er-nav" class="er-nav er-nav--' . $forme . ( '' !== $defs[ $ici ]['couleur'] ? ' est-colore' : '' ) . '" aria-label="' . esc_attr__( 'Menu principal', 'er-librairie' ) . '">';
-	if ( 'rail' === $forme ) {
-		$h .= '<div class="er-rail">';
-		foreach ( $espaces as $cle => $entrees ) {
-			$est = $cle === $ici;
-			$h  .= '<a class="er-rail__espace' . ( $est ? ' est-ici' : '' ) . '" href="' . esc_url( $entrees[0]['adresse'] ) . '"' . er_nav_style( $cle )
-				. ( $est ? ' aria-current="true"' : '' ) . '>'
-				. '<span class="er-rail__carre">' . er_nav_picto( $cle, 20, 'er-rail__picto' ) . '</span>'
-				. '<span class="er-rail__nom">' . esc_html( $defs[ $cle ]['court'] ) . '</span></a>';
-		}
-		$h .= '<a class="er-rail__site" href="' . esc_url( $site ) . '" target="_blank" rel="noopener" title="' . esc_attr__( 'Voir le site', 'er-librairie' ) . '">'
-			. '<span aria-hidden="true">↗</span><span class="screen-reader-text">' . esc_html__( 'Voir le site (nouvel onglet)', 'er-librairie' ) . '</span></a>';
-		$h .= '</div>';
-		$h .= '<div class="er-colonne"' . er_nav_style( $ici ) . '><p class="er-colonne__titre">' . esc_html( $defs[ $ici ]['nom'] ) . '</p>'
-			. '<ul class="er-nav__pages">' . er_nav_lignes( $espaces[ $ici ], true ) . '</ul></div>';
-		return $h . '</nav>';
-	}
-	$h .= '<div class="er-nav__defile">';
+	$defs = er_nav_espaces();
+	$ici  = er_nav_espace_ici( $espaces );
+	$h    = '<nav id="er-nav" class="er-nav' . ( '' !== $defs[ $ici ]['couleur'] ? ' est-colore' : '' ) . '" aria-label="' . esc_attr__( 'Menu principal', 'er-librairie' ) . '">';
+	$h   .= '<div class="er-rail">';
 	foreach ( $espaces as $cle => $entrees ) {
-		if ( 'accueil' === $cle ) {
-			$h .= '<ul class="er-nav__pages er-nav__accueil"' . er_nav_style( $cle ) . '>' . er_nav_lignes( $entrees, false ) . '</ul>'
-				. '<div class="er-nav__filet" aria-hidden="true"></div>';
-			continue;
-		}
-		$total = array_sum( array_column( $entrees, 'compte' ) );
-		$h    .= '<details class="er-nav__espace" name="er-espaces"' . ( $cle === $ici ? ' open' : '' ) . er_nav_style( $cle ) . '>'
-			. '<summary class="er-nav__tete"><span class="er-nav__carre" aria-hidden="true"></span>'
-			. '<span class="er-nav__nom">' . esc_html( $defs[ $cle ]['nom'] ) . '</span>'
-			. ( $total ? '<span class="er-nav__compte">' . (int) $total . '</span>' : '' )
-			. '<span class="er-nav__chevron" aria-hidden="true"></span></summary>'
-			. '<ul class="er-nav__pages">' . er_nav_lignes( $entrees, false ) . '</ul></details>';
+		$est = $cle === $ici;
+		$h  .= '<a class="er-rail__espace' . ( $est ? ' est-ici' : '' ) . '" href="' . esc_url( $entrees[0]['adresse'] ) . '"' . er_nav_style( $cle )
+			. ( $est ? ' aria-current="true"' : '' ) . '>'
+			. '<span class="er-rail__carre">' . er_nav_picto( $cle, 20, 'er-rail__picto' ) . '</span>'
+			. '<span class="er-rail__nom">' . esc_html( $defs[ $cle ]['court'] ) . '</span></a>';
 	}
+	$h .= '<a class="er-rail__site" href="' . esc_url( $site ) . '" target="_blank" rel="noopener" title="' . esc_attr__( 'Voir le site', 'er-librairie' ) . '">'
+		. '<span aria-hidden="true">↗</span><span class="screen-reader-text">' . esc_html__( 'Voir le site (nouvel onglet)', 'er-librairie' ) . '</span></a>';
 	$h .= '</div>';
-	$h .= '<div class="er-nav__site"><a href="' . esc_url( $site ) . '" target="_blank" rel="noopener">'
-		. '<span>' . esc_html__( 'Voir le site', 'er-librairie' ) . '</span><span class="er-nav__fleche" aria-hidden="true">↗</span>'
-		. '<span class="screen-reader-text">' . esc_html__( '(nouvel onglet)', 'er-librairie' ) . '</span></a></div>';
+	$h .= '<div class="er-colonne"' . er_nav_style( $ici ) . '><p class="er-colonne__titre">' . esc_html( $defs[ $ici ]['nom'] ) . '</p>'
+		. '<ul class="er-nav__pages">' . er_nav_lignes( $espaces[ $ici ], true ) . '</ul></div>';
 	return $h . '</nav>';
-}
-
-/**
- * La forme choisie par la personne connectée : l'accordéon, sauf si elle a pris le rail.
- *
- * @return string « accordeon » ou « rail ».
- */
-function er_nav_forme() {
-	return 'rail' === get_user_meta( get_current_user_id(), 'er_nav_forme', true ) ? 'rail' : 'accordeon';
 }
 
 /**
@@ -529,11 +494,11 @@ function er_nav_chemin( $etapes, $espaces ) {
 	return $etapes;
 }
 
-// La forme, sur le corps de la page : le menu de WordPress s'efface sur ordinateur, la page se cale sur le nouveau.
+// Sur le corps de la page : le menu de WordPress s'efface sur ordinateur, la page se cale sur le rail.
 add_filter(
 	'admin_body_class',
 	function ( $classes ) {
-		return $classes . ' er-nav er-nav--' . er_nav_forme();
+		return $classes . ' er-nav';
 	}
 );
 
@@ -547,47 +512,7 @@ add_action(
 		if ( '' !== $couleur ) {
 			echo '<style id="er-nav-barre">#wpadminbar{--er-esp:' . esc_attr( $couleur ) . '}</style>';
 		}
-		echo er_nav_html( er_nav_forme(), $espaces, home_url( '/' ) );
+		echo er_nav_html( $espaces, home_url( '/' ) );
 	},
 	-1
-);
-
-// Passer d'une forme à l'autre : le lien du menu du prénom, puis retour à la même page.
-add_action(
-	'admin_init',
-	function () {
-		if ( ! isset( $_GET['er_nav'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification -- Le jeton est vérifié juste après.
-			return;
-		}
-		check_admin_referer( 'er_nav' );
-		$forme = sanitize_key( wp_unslash( $_GET['er_nav'] ) );
-		if ( in_array( $forme, array( 'accordeon', 'rail' ), true ) ) {
-			update_user_meta( get_current_user_id(), 'er_nav_forme', $forme );
-		}
-		wp_safe_redirect( remove_query_arg( array( 'er_nav', '_wpnonce' ) ) );
-		exit;
-	}
-);
-add_action(
-	'admin_bar_menu',
-	function ( $barre ) {
-		if ( ! is_admin() || ! $barre->get_node( 'my-account' ) ) {
-			return;
-		}
-		$autre  = 'rail' === er_nav_forme() ? 'accordeon' : 'rail';
-		$sortie = $barre->get_node( 'logout' );
-		$barre->remove_node( 'logout' );
-		$barre->add_node(
-			array(
-				'parent' => 'user-actions',
-				'id'     => 'er-nav-forme',
-				'title'  => 'rail' === $autre ? esc_html__( 'Essayer le menu en rail', 'er-librairie' ) : esc_html__( 'Essayer le menu en accordéon', 'er-librairie' ),
-				'href'   => wp_nonce_url( add_query_arg( 'er_nav', $autre ), 'er_nav' ),
-			)
-		);
-		if ( $sortie ) {
-			$barre->add_node( (array) $sortie );
-		}
-	},
-	9996
 );

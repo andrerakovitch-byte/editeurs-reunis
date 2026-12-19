@@ -804,11 +804,11 @@ Dessiné sur le canevas « Le site au propre », page « Le back-office » (17 d
   rédaction, le reste).
 - **Le menu par espaces** (`espaces.php`, `assets/css/nav.css`, 19 déc. 2026), sur ordinateur : l'accueil, la
   boutique, les éditions (le catalogue d'YMCA-Press), le journal, les événements, les vidéos, le site, les réglages,
-  chacun de sa couleur (les aquarelles profondes). Deux formes à l'essai, au choix de chacun dans le menu du prénom :
-  l'accordéon (M2 : l'espace où l'on est s'ouvre sur sa teinte) et le rail (R2 : une colonne de carrés à pictos, les
-  pages de l'espace à côté, le carré choisi rattaché à la colonne comme un onglet). La page où l'on est prend la
-  couleur profonde de son espace, comme la barre du haut ; le chemin commence par l'espace (« La boutique › Livres »).
-  Ce qu'une extension ajouterait au menu va dans les réglages. Le menu de WordPress reste calculé, mais caché.
+  chacun de sa couleur (les aquarelles profondes). Le rail (R2), retenu après l'essai de l'accordéon : une colonne de
+  carrés à pictos pour changer d'espace, les pages de l'espace à côté, le carré choisi rattaché à la colonne comme un
+  onglet. La page où l'on est prend la couleur profonde de son espace, comme la barre du haut ; le chemin commence par
+  l'espace (« La boutique › Livres »). Ce qu'une extension ajouterait au menu va dans les réglages. Le menu de
+  WordPress reste calculé, mais caché.
 - **La barre du haut** 6, « le chemin et le comptoir » (`barre.php`, `assets/js/back-office-barre.js`) : 46 px ; le
   logo au-dessus de la colonne du menu, un filet sur le bord du menu, puis l'endroit où l'on est, à l'aplomb du titre
   de la page (« Livres › *Le Maître et Marguerite* ») ; à droite, une seule recherche (livres, auteurs, commandes ; pour

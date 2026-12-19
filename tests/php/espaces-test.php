@@ -69,11 +69,8 @@ function test_espaces_rangement_et_page_choisie() {
 	egal( 'https://exemple.test/wp-admin/admin.php?page=wc-orders', $espaces['boutique'][0]['adresse'], 'Commandes mène à sa première page' );
 	egal( 4, $espaces['reglages'][0]['compte'], 'les extensions à mettre à jour' );
 
-	$html = er_nav_html( 'accordeon', $espaces, 'https://exemple.test/' );
-	vrai( false !== strpos( $html, '<details class="er-nav__espace" name="er-espaces" open style="--er-c:#A9564D' ), 'l’accordéon ouvre la boutique' );
-	vrai( 1 === substr_count( $html, ' open style=' ), 'un seul espace ouvert' );
-	vrai( false !== strpos( $html, 'class="er-nav er-nav--accordeon est-colore"' ), 'la barre prend la couleur' );
-	$rail = er_nav_html( 'rail', $espaces, 'https://exemple.test/' );
+	$rail = er_nav_html( $espaces, 'https://exemple.test/' );
+	vrai( false !== strpos( $rail, '<nav id="er-nav" class="er-nav est-colore"' ), 'la barre prend la couleur' );
 	vrai( false !== strpos( $rail, '<p class="er-colonne__titre">La boutique</p>' ), 'la colonne du rail : la boutique' );
 	vrai( 1 === substr_count( $rail, 'er-rail__espace est-ici' ), 'un seul carré choisi' );
 	vrai( false !== strpos( $rail, 'class="est-ici" aria-current="page" href="https://exemple.test/wp-admin/edit.php?post_type=product&amp;page=er-couvertures"' ), 'la page du sous-menu, en gras' );
@@ -105,6 +102,6 @@ function test_espaces_catalogue_et_chemin() {
 		),
 	);
 	egal( $etapes, er_nav_chemin( $etapes, $accueil ), 'à l’accueil, le chemin ne change pas' );
-	vrai( false === strpos( er_nav_html( 'accordeon', $accueil, 'https://exemple.test/' ), 'est-colore' ), 'à l’accueil, la barre reste de papier' );
-	vrai( false === strpos( er_nav_html( 'accordeon', $accueil, 'https://exemple.test/' ), ' open ' ), 'à l’accueil, aucun espace ouvert' );
+	vrai( false === strpos( er_nav_html( $accueil, 'https://exemple.test/' ), 'est-colore' ), 'à l’accueil, la barre reste de papier' );
+	vrai( false !== strpos( er_nav_html( $accueil, 'https://exemple.test/' ), '<p class="er-colonne__titre">L’accueil</p>' ), 'à l’accueil, la colonne de l’accueil' );
 }

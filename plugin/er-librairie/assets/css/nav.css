@@ -1,9 +1,9 @@
 /*
- * Le menu par espaces (19 déc. 2026 ; inc/back-office/espaces.php), aux couleurs des aquarelles profondes. Deux formes à
- * essayer : l'accordéon (210 px) et le rail (72 + 180 px). Chaque espace porte ses couleurs en variables : --er-c la
- * couleur profonde, --er-t la teinte, --er-b le bord des carrés. La page où l'on est prend la couleur profonde, texte en
- * papier ; la barre du haut aussi (--er-esp, posée sur la barre par espaces.php). Sur ordinateur seulement : au
- * téléphone, le menu en pleine page (menu-mobile.php) et la barre de papier restent.
+ * Le menu par espaces (19 déc. 2026 ; inc/back-office/espaces.php), aux couleurs des aquarelles profondes : le rail
+ * (72 + 180 px), retenu après l'essai de l'accordéon. Chaque espace porte ses couleurs en variables : --er-c la couleur
+ * profonde, --er-t la teinte, --er-b le bord des carrés. La page où l'on est prend la couleur profonde, texte en papier ;
+ * la barre du haut aussi (--er-esp, posée sur la barre par espaces.php). Sur ordinateur seulement : au téléphone, le
+ * menu en pleine page (menu-mobile.php) et la barre de papier restent.
  */
 
 #er-nav { display: none; }
@@ -11,8 +11,7 @@
 @media screen and (min-width: 783px) {
 
 	/* La place du menu : la page, la barre et l'éditeur de blocs se calent dessus ; le menu de WordPress s'efface. */
-	body.er-nav, body.er-nav #wpadminbar { --er-menu: 210px; }
-	body.er-nav--rail, body.er-nav--rail #wpadminbar { --er-menu: 252px; }
+	body.er-nav, body.er-nav #wpadminbar { --er-menu: 252px; }
 	body.er-nav #adminmenumain { display: none; }
 	body.er-nav #wpcontent, body.er-nav #wpfooter { margin-left: var(--er-menu); }
 	body.er-nav:not(.is-fullscreen-mode) .interface-interface-skeleton { left: var(--er-menu); }
@@ -31,6 +30,7 @@
 		left: 0;
 		z-index: 9990;
 		display: flex;
+		flex-direction: row;
 		width: var(--er-menu);
 		background: var(--er-beige);
 		font-family: var(--er-inter);
@@ -40,10 +40,10 @@
 	#er-nav ul { margin: 0; padding: 0; list-style: none; }
 	#er-nav li { margin: 0; }
 	#er-nav a { color: var(--er-encre); text-decoration: none; box-shadow: none; }
-	#er-nav a:focus-visible, #er-nav summary:focus-visible { outline: 2px solid var(--er-pervenche); outline-offset: -2px; }
+	#er-nav a:focus-visible { outline: 2px solid var(--er-pervenche); outline-offset: -2px; }
 
-	/* Une page : son picto (dans le rail), son nom, le nombre qui attend. Survolée, un voile ; choisie, la couleur
-	   profonde de l'espace, texte en papier. */
+	/* Une page : son picto, son nom, le nombre qui attend. Survolée, un voile ; choisie, la couleur profonde de
+	   l'espace, texte en papier. */
 	#er-nav .er-nav__page {
 		display: flex;
 		align-items: center;
@@ -75,73 +75,10 @@
 	#er-nav .er-nav__sous .er-nav__mot { white-space: normal; }
 
 	/* --------------------------------------------------------------------------------------------------------------
-	 * L'accordéon : l'accueil en tête ; un filet ; les espaces, chacun son carré de couleur. Celui où l'on est s'ouvre
-	 * sur sa teinte, bordé à gauche de sa couleur ; un seul ouvert à la fois. « Voir le site » reste au bas.
-	 */
-	#er-nav.er-nav--accordeon { flex-direction: column; }
-	#er-nav .er-nav__defile { flex: 1; min-height: 0; overflow-y: auto; padding: 10px 0 12px; overscroll-behavior: contain; }
-	#er-nav .er-nav__filet { height: 1px; margin: 10px 22px; background: var(--er-filet); }
-	#er-nav .er-nav__espace { margin: 0; }
-	#er-nav .er-nav__espace[open] { margin: 2px 0; padding-bottom: 8px; background: var(--er-t); box-shadow: inset 3px 0 0 var(--er-c); }
-	#er-nav .er-nav__tete {
-		display: flex;
-		align-items: center;
-		gap: 11px;
-		padding: 10px 16px 10px 22px;
-		font-size: 15px;
-		font-weight: 500;
-		line-height: 20px;
-		list-style: none;
-		cursor: pointer;
-		user-select: none;
-	}
-	#er-nav .er-nav__tete::-webkit-details-marker { display: none; }
-	#er-nav .er-nav__tete::marker { content: ""; }
-	#er-nav .er-nav__espace:not([open]) > .er-nav__tete:hover { background: rgba(28, 28, 28, 0.06); }
-	#er-nav .er-nav__espace[open] > .er-nav__tete { font-weight: 600; }
-	#er-nav .er-nav__carre { flex: none; width: 11px; height: 11px; border-radius: 2px; background: var(--er-c); }
-	#er-nav .er-nav__nom { min-width: 0; }
-	#er-nav .er-nav__tete .er-nav__compte { padding-left: 0; }
-	#er-nav .er-nav__espace[open] > .er-nav__tete .er-nav__compte { display: none; }
-	#er-nav .er-nav__chevron {
-		flex: none;
-		width: 6px;
-		height: 6px;
-		margin: 0 3px 0 auto;
-		border-right: 1.3px solid var(--er-discret);
-		border-bottom: 1.3px solid var(--er-discret);
-		transform: rotate(-45deg);
-		transition: transform 0.15s;
-	}
-	#er-nav .er-nav__compte + .er-nav__chevron { margin-left: 10px; }
-	#er-nav .er-nav__espace[open] > .er-nav__tete .er-nav__chevron { margin-left: auto; transform: translateY(-2px) rotate(45deg); }
-	#er-nav .er-nav__espace .er-nav__page { padding: 7px 16px 7px 44px; }
-	#er-nav .er-nav__espace .er-nav__sous a { padding-left: 56px; }
-	#er-nav .er-nav__accueil .er-nav__sous a { padding-left: 34px; }
-
-	#er-nav .er-nav__site { flex: none; padding: 16px 22px 22px; background: var(--er-beige); }
-	#er-nav .er-nav__site a {
-		display: flex;
-		align-items: center;
-		justify-content: space-between;
-		height: 44px;
-		padding: 0 16px;
-		box-sizing: border-box;
-		background: var(--er-encre);
-		color: var(--er-papier);
-		font-size: 15px;
-		font-weight: 500;
-		line-height: 1;
-	}
-	#er-nav .er-nav__site a:hover { background: var(--er-encre-2); }
-	#er-nav .er-nav__fleche { font-size: 17px; }
-
-	/* --------------------------------------------------------------------------------------------------------------
 	 * Le rail : une colonne de carrés pour changer d'espace, chacun sur sa teinte, son picto dans sa couleur ; à côté,
 	 * les pages de l'espace où l'on est. Le carré choisi prend la couleur pleine, picto en papier, et sa case se prolonge
 	 * dans la colonne, comme un onglet.
 	 */
-	#er-nav.er-nav--rail { flex-direction: row; }
 	#er-nav .er-rail {
 		flex: none;
 		display: flex;
@@ -240,8 +177,3 @@
 
 /* Le chemin : l'espace en tête, en gras (« La boutique › Livres »). */
 #wpadminbar #wp-admin-bar-er-chemin .er-chemin .er-chemin-espace { font-weight: 600; color: var(--er-encre); }
-
-/* Le lien pour passer d'une forme à l'autre : sur ordinateur seulement. */
-@media screen and (max-width: 782px) {
-	#wpadminbar #wp-admin-bar-er-nav-forme { display: none; }
-}
