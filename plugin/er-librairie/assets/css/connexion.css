@@ -372,29 +372,95 @@ body.login:not(.interim-login) .er-connexion-photo { visibility: hidden; }
 body.login:not(.interim-login) .er-connexion-photo:first-child { opacity: 1; visibility: visible; }
 }
 
-/* Au téléphone : le logo en haut, les champs l'un sous l'autre. */
+/*
+ * Au téléphone (19 déc. 2026, « léger redesign ») : la photo garde le haut de l'écran, sans rien dessus que sa légende,
+ * en petit, en haut à droite ; tout le reste s'empile en bas, sur l'encre : le logo à toute la largeur, les deux champs,
+ * « Se connecter » et « Rester connecté » sur la même ligne, puis « Mot de passe oublié ? » et les langues. Les éléments
+ * suivent le fil de la page au lieu d'être posés à des hauteurs fixes : rien ne se chevauche, même avec un message
+ * d'erreur ou un petit écran.
+ */
 @media (max-width: 781px) {
-	body.login:not(.interim-login) { --er-marge: 24px; }
-	body.login:not(.interim-login) .er-connexion-logo { top: 14vh; }
+	body.login:not(.interim-login) {
+		--er-marge: 24px;
+		--er-pile: 340px; /* La hauteur de ce qui s'empile en bas, à peu près : là où la photo finit de fondre. */
+		display: flex;
+		flex-direction: column;
+		box-sizing: border-box;
+		min-height: 100vh;
+		min-height: 100svh;
+		padding: 0 var(--er-marge) 18px;
+	}
+	body.login:not(.interim-login) .er-connexion-logo, body.login:not(.interim-login) #login,
+	body.login:not(.interim-login) .er-connexion-pied {
+		position: relative;
+		z-index: 1;
+		inset: auto;
+	}
+	body.login:not(.interim-login) .er-connexion-logo {
+		margin: auto 0 22px;
+		font-size: calc((100vw - 2 * var(--er-marge)) / 8.09);
+	}
+
+	/* La photo : cadrée sur ce qui reste visible, fondue dans l'encre juste au-dessus du logo. */
+	body.login:not(.interim-login) .er-connexion-photo img { height: calc(100% - var(--er-pile) + 40px); min-height: 45%; object-position: center 30%; }
+	/* Les paliers se comptent depuis le bas ; le max() les garde dans l'ordre sur un petit écran (sinon, une marche). */
+	body.login:not(.interim-login) .er-connexion-photo::after {
+		background: linear-gradient(0deg, #1C1C1C 0, #1C1C1C var(--er-pile), rgba(28, 28, 28, 0.7) calc(var(--er-pile) + 70px), rgba(28, 28, 28, 0.1) max(62%, calc(var(--er-pile) + 190px)), rgba(28, 28, 28, 0.35) 100%);
+	}
+	body.login:not(.interim-login) .er-connexion-photo figcaption {
+		top: 16px;
+		right: var(--er-marge);
+		bottom: auto;
+		left: auto;
+		max-width: 70%;
+		font-size: 12px;
+		text-align: right;
+	}
+	/* Les couvertures d'YMCA-Press (?fond=couvertures) : trois colonnes, le même fondu. */
 	body.login:not(.interim-login) .er-connexion-colonne { flex-basis: calc((100vw - 24px) / 3); }
 	body.login:not(.interim-login) .er-connexion-colonne:nth-child(n+4) { display: none; }
 	body.login:not(.interim-login) .er-connexion-fond::after {
-		background: linear-gradient(180deg, rgba(28, 28, 28, 0.5) 0%, rgba(28, 28, 28, 0.85) 36%, #1C1C1C 56%, #1C1C1C 100%);
+		background: linear-gradient(0deg, #1C1C1C 0, #1C1C1C var(--er-pile), rgba(28, 28, 28, 0.8) calc(var(--er-pile) + 80px), rgba(28, 28, 28, 0.5) 100%);
 	}
-	body.login:not(.interim-login) .er-connexion-photo img { height: 58%; }
-	body.login:not(.interim-login) .er-connexion-photo figcaption { left: var(--er-marge); right: var(--er-marge); bottom: auto; top: calc(58% - 40px); max-width: none; text-align: left; }
-	body.login:not(.interim-login) .er-connexion-photo::after {
-		background: linear-gradient(180deg, rgba(28, 28, 28, 0.35) 0%, rgba(28, 28, 28, 0.25) 30%, rgba(28, 28, 28, 0.7) 50%, #1C1C1C 58%, #1C1C1C 100%);
+
+	/* Les messages, au-dessus des champs. */
+	body.login:not(.interim-login) #login_error, body.login:not(.interim-login) .message,
+	body.login:not(.interim-login) .notice, body.login:not(.interim-login) .success {
+		position: static;
+		max-width: none;
+		margin: 0 0 18px;
 	}
-	body.login:not(.interim-login) #loginform, body.login:not(.interim-login) #lostpasswordform {
-		bottom: 96px;
-		flex-direction: column;
-		align-items: stretch;
-		gap: 22px;
+
+	/* Les champs l'un sous l'autre ; « Se connecter » à gauche, « Rester connecté » à droite, sur la même ligne. */
+	body.login:not(.interim-login) #loginform, body.login:not(.interim-login) #lostpasswordform,
+	body.login-action-rp:not(.interim-login) #resetpassform, body.login-action-resetpass:not(.interim-login) #resetpassform {
+		position: static;
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) auto;
+		align-items: center;
+		gap: 20px 16px;
+		width: auto;
+		padding-top: 20px;
 	}
-	body.login:not(.interim-login) form .submit { align-self: flex-start; }
-	body.login:not(.interim-login) #loginform .forgetmenot { bottom: 52px; }
-	body.login:not(.interim-login) .er-connexion-pied { left: var(--er-marge); right: auto; bottom: 20px; flex-wrap: wrap; gap: 6px 18px; }
-	body.login:not(.interim-login) #login_error, body.login:not(.interim-login) .message { bottom: auto; top: calc(14vh + 72px); left: 24px; right: 24px; }
-	body.login-action-rp:not(.interim-login) #resetpassform { width: auto; right: 24px; }
+	body.login:not(.interim-login) #loginform > p:first-of-type, body.login:not(.interim-login) #loginform .user-pass-wrap,
+	body.login:not(.interim-login) #lostpasswordform > p:first-of-type, body.login:not(.interim-login) #resetpassform > * {
+		grid-column: 1 / -1;
+	}
+	body.login:not(.interim-login) form .submit { grid-column: 1; justify-self: start; }
+	body.login:not(.interim-login) #loginform .submit { grid-row: 3; }
+	body.login:not(.interim-login) #loginform .forgetmenot {
+		position: static;
+		grid-column: 2;
+		grid-row: 3;
+		height: auto;
+	}
+
+	/* En bas : « Mot de passe oublié ? » à gauche, les langues à droite. */
+	body.login:not(.interim-login) .er-connexion-pied {
+		flex-wrap: wrap;
+		justify-content: space-between;
+		gap: 6px 18px;
+		height: auto;
+		margin-top: 28px;
+	}
 }
