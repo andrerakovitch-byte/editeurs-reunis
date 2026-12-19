@@ -174,5 +174,6 @@ add_filter(
 );
 
 // Le pied du back-office : rien (« Merci de faire de WordPress votre outil de création »).
-add_filter( 'admin_footer_text', '__return_empty_string' );
+// En dernier : l'extension de Kinsta remet sinon « Merci de votre création avec WordPress et de votre hébergement chez Kinsta ».
+add_filter( 'admin_footer_text', '__return_empty_string', PHP_INT_MAX );
 add_filter( 'update_footer', fn( $texte ) => current_user_can( 'update_core' ) ? $texte : '', 99 );
