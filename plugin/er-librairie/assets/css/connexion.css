@@ -397,7 +397,7 @@ body.login:not(.interim-login) .er-connexion-photo:first-child { opacity: 1; vis
 		inset: auto;
 	}
 	body.login:not(.interim-login) .er-connexion-logo {
-		margin: auto 0 22px;
+		margin: auto 0 26px;
 		font-size: calc((100vw - 2 * var(--er-marge)) / 8.09);
 	}
 
@@ -440,7 +440,9 @@ body.login:not(.interim-login) .er-connexion-photo:first-child { opacity: 1; vis
 		align-items: center;
 		gap: 20px 16px;
 		width: auto;
-		padding-top: 20px;
+		/* Pas de filet au-dessus des champs : leurs deux traits suffisent (André, 19 déc.). */
+		padding-top: 0;
+		border-top: 0;
 	}
 	body.login:not(.interim-login) #loginform > p:first-of-type, body.login:not(.interim-login) #loginform .user-pass-wrap,
 	body.login:not(.interim-login) #lostpasswordform > p:first-of-type, body.login:not(.interim-login) #resetpassform > * {
