@@ -157,8 +157,32 @@ function er_ia_accueil_boite( $invite, $livres ) {
 }
 
 /**
+ * La recherche que les lecteurs ont faite le plus souvent sans rien trouver (deux fois au moins), et la demande à
+ * BerdIAev qui va avec : partagée par ses idées et par « Ce qui attend » à l'accueil.
+ *
+ * @return array|null mot, fois, demande.
+ */
+function er_ia_recherche_vide() {
+	if ( ! current_user_can( 'edit_products' ) || ! function_exists( 'er_recherches_vides_regrouper' ) ) {
+		return null;
+	}
+	$recherches = er_recherches_vides_regrouper( get_option( 'er_recherches_vides', array() ) );
+	$premiere   = $recherches ? reset( $recherches ) : null;
+	if ( ! $premiere || (int) $premiere['fois'] < 2 ) {
+		return null;
+	}
+	$mot = (string) $premiere['texte'];
+	return array(
+		'mot'     => $mot,
+		'fois'    => (int) $premiere['fois'],
+		/* translators: %s : ce qui a été cherché. */
+		'demande' => sprintf( __( 'Des lecteurs ont cherché « %s » sur le site sans rien trouver. Pourquoi ? Avons-nous quelque chose qui y répond ?', 'er-librairie' ), $mot ),
+	);
+}
+
+/**
  * Ce que l'assistant peut prendre en charge, d'après les vraies données du moment : trois idées au plus. Chacune :
- * espace, ce qu'on lit, sa mesure, la demande envoyée.
+ * espace, ce qu'on lit, sa mesure, la demande envoyée, sa clé (fiches, recherche, rencontre, commandes).
  *
  * @return array[]
  */
@@ -173,24 +197,21 @@ function er_ia_idees() {
 				/* translators: %s : le nombre de fiches. */
 				sprintf( _n( '%s fiche', '%s fiches', $manques['annee'], 'er-librairie' ), number_format_i18n( $manques['annee'] ) ),
 				__( 'Complète l’année des fiches de livres qui n’en ont pas.', 'er-librairie' ),
+				'fiches',
 			);
 		}
 	}
-	if ( current_user_can( 'edit_products' ) && function_exists( 'er_recherches_vides_regrouper' ) ) {
-		$recherches = er_recherches_vides_regrouper( get_option( 'er_recherches_vides', array() ) );
-		$premiere   = $recherches ? reset( $recherches ) : null;
-		if ( $premiere && (int) $premiere['fois'] >= 2 ) {
-			$mot     = (string) $premiere['texte'];
-			$idees[] = array(
-				'site',
-				/* translators: %s : ce qui a été cherché. */
-				sprintf( __( 'Comprendre pourquoi « %s » ne donne rien', 'er-librairie' ), $mot ),
-				/* translators: %d : combien de fois. */
-				sprintf( _n( 'cherché %d fois', 'cherché %d fois', (int) $premiere['fois'], 'er-librairie' ), (int) $premiere['fois'] ),
-				/* translators: %s : ce qui a été cherché. */
-				sprintf( __( 'Des lecteurs ont cherché « %s » sur le site sans rien trouver. Pourquoi ? Avons-nous quelque chose qui y répond ?', 'er-librairie' ), $mot ),
-			);
-		}
+	$recherche = er_ia_recherche_vide();
+	if ( $recherche ) {
+		$idees[] = array(
+			'site',
+			/* translators: %s : ce qui a été cherché. */
+			sprintf( __( 'Comprendre pourquoi « %s » ne donne rien', 'er-librairie' ), $recherche['mot'] ),
+			/* translators: %d : combien de fois. */
+			sprintf( _n( 'cherché %d fois', 'cherché %d fois', $recherche['fois'], 'er-librairie' ), $recherche['fois'] ),
+			$recherche['demande'],
+			'recherche',
+		);
 	}
 	if ( current_user_can( 'edit_posts' ) && function_exists( 'er_tdb_rencontres' ) ) {
 		foreach ( er_tdb_rencontres( 3 ) as $r ) {
@@ -206,6 +227,7 @@ function er_ia_idees() {
 				ucfirst( wp_date( 'l', $debut->getTimestamp() ) ),
 				/* translators: 1 : le titre de la rencontre ; 2 : son identifiant. */
 				sprintf( __( 'Prépare un brouillon d’article pour le journal qui annonce la rencontre « %1$s » (id %2$d).', 'er-librairie' ), er_ia_clair( $r->post_title ), $r->ID ),
+				'rencontre',
 			);
 			break;
 		}
@@ -219,6 +241,7 @@ function er_ia_idees() {
 				/* translators: %s : le nombre de commandes. */
 				sprintf( _n( '%s à préparer', '%s à préparer', $a_preparer, 'er-librairie' ), number_format_i18n( $a_preparer ) ),
 				__( 'Fais le point sur les commandes à préparer : lesquelles attendent depuis longtemps, et qu’est-ce qui part en envoi ou en retrait ?', 'er-librairie' ),
+				'commandes',
 			);
 		}
 	}
@@ -226,12 +249,13 @@ function er_ia_idees() {
 }
 
 /**
- * Les idées, en liste sous les gestes de l'accueil.
+ * Les idées, en liste, à l'accueil.
  *
+ * @param string[] $sauf Les clés des idées que la page montre déjà ailleurs.
  * @return string
  */
-function er_ia_accueil_idees() {
-	$idees = er_ia_idees();
+function er_ia_accueil_idees( $sauf = array() ) {
+	$idees = array_filter( er_ia_idees(), fn( $i ) => ! in_array( $i[4] ?? '', (array) $sauf, true ) );
 	if ( ! $idees ) {
 		return '';
 	}

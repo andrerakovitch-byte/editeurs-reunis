@@ -27,6 +27,16 @@ defined( 'ABSPATH' ) || exit;
  * @return array[]
  */
 function er_nav_espaces() {
+	// Un module peut changer les couleurs d'un espace (BerdIAev met l'accueil à la pervenche).
+	return apply_filters( 'er_nav_espaces', er_nav_espaces_de_base() );
+}
+
+/**
+ * Les espaces, tels que définis ici.
+ *
+ * @return array
+ */
+function er_nav_espaces_de_base() {
 	return array(
 		'accueil'    => array(
 			'nom'     => __( 'L’accueil', 'er-librairie' ),
@@ -417,7 +427,8 @@ function er_nav_picto( $cle, $taille, $classe ) {
  * @return string L'attribut style, précédé d'une espace.
  */
 function er_nav_style( $cle ) {
-	$def = er_nav_espaces()[ $cle ] ?? er_nav_espaces()['accueil'];
+	// « neutre » (le « + » du rail et ce qu'il ouvre) : le papier et l'encre, quelle que soit la couleur de l'accueil.
+	$def = er_nav_espaces()[ $cle ] ?? er_nav_espaces_de_base()['accueil'];
 	if ( '' === $def['couleur'] ) {
 		return ' style="--er-c:#1C1C1C;--er-t:' . esc_attr( $def['teinte'] ) . ';--er-b:' . esc_attr( $def['bord'] ) . ';--er-carre:#FEFCF8;--er-trait:#4A4A48"';
 	}
@@ -485,7 +496,7 @@ function er_nav_html( $espaces, $site, $permis = array() ) {
 			. '<span class="er-rail__nom">' . esc_html( $defs[ $cle ]['court'] ) . '</span></a>';
 	}
 	if ( $permis ) {
-		$h .= '<details class="er-rail__ajouter"><summary class="er-rail__espace er-rail__plus"' . er_nav_style( 'accueil' ) . '>'
+		$h .= '<details class="er-rail__ajouter"><summary class="er-rail__espace er-rail__plus"' . er_nav_style( 'neutre' ) . '>'
 			. '<span class="er-rail__carre">' . er_nav_picto( 'plus', 20, 'er-rail__picto' ) . '</span>'
 			. '<span class="er-rail__nom">' . esc_html__( 'Ajouter', 'er-librairie' ) . '</span></summary></details>';
 	}
@@ -504,7 +515,7 @@ function er_nav_html( $espaces, $site, $permis = array() ) {
 		. ( $seule ? '' : '<ul class="er-nav__pages">' . er_nav_lignes( $espaces[ $ici ], true ) . '</ul>' )
 		. $fin . '</div>';
 	if ( $permis ) {
-		$h .= '<div class="er-colonne er-colonne--ajouts"' . er_nav_style( 'accueil' ) . '><p class="er-colonne__titre">' . esc_html__( 'Ajouter', 'er-librairie' ) . '</p><ul class="er-nav__pages">';
+		$h .= '<div class="er-colonne er-colonne--ajouts"' . er_nav_style( 'neutre' ) . '><p class="er-colonne__titre">' . esc_html__( 'Ajouter', 'er-librairie' ) . '</p><ul class="er-nav__pages">';
 		foreach ( $permis as $cle => $ajout ) {
 			$h .= '<li><a class="er-nav__page" href="' . esc_url( $ajout['adresse'] ) . '"' . er_nav_style( $ajout['espace'] ) . '>'
 				. er_nav_picto( 'editions' === $ajout['espace'] ? 'livres' : er_nav_picto_ajout( $cle ), 18, 'er-nav__picto' )

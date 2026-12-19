@@ -355,6 +355,22 @@ function er_ia_conversations( $n = 30, $chercher = '' ) {
 }
 
 /**
+ * Ce qu'une conversation qui attend demande de confirmer : le titre de sa première action en attente, ou ''.
+ *
+ * @param int $id La conversation.
+ * @return string
+ */
+function er_ia_a_confirmer( $id ) {
+	$conv = er_ia_charger( $id );
+	foreach ( (array) ( $conv['vue'] ?? array() ) as $item ) {
+		if ( 'action' === ( $item['type'] ?? '' ) && 'attente' === ( $item['etat'] ?? '' ) ) {
+			return (string) ( $item['titre'] ?? '' );
+		}
+	}
+	return '';
+}
+
+/**
  * Ce qu'une conversation dit d'elle-même dans une liste : « attend ta réponse », « brouillon enregistré »…
  *
  * @param array $c Une conversation de er_ia_conversations().
@@ -889,6 +905,20 @@ add_filter(
 	'admin_body_class',
 	function ( $classes ) {
 		return er_ia_peut() ? $classes . ' ia-actif' : $classes;
+	}
+);
+
+// L'accueil est la maison de BerdIAev (la scène, 19 déc.) : à la pervenche, comme un espace — la barre du haut, le
+// carré du rail, la colonne (André l'a teintée de pervenche pâle dans la maquette).
+add_filter(
+	'er_nav_espaces',
+	function ( $espaces ) {
+		if ( isset( $espaces['accueil'] ) && did_action( 'init' ) && er_ia_peut() ) {
+			$espaces['accueil']['couleur'] = '#4F6AD8';
+			$espaces['accueil']['teinte']  = '#E4EBFD';
+			$espaces['accueil']['bord']    = '#C9D3FA';
+		}
+		return $espaces;
 	}
 );
 

@@ -756,10 +756,11 @@
 				boiteAccueil.champ.focus();
 			}
 		}
-		Array.prototype.forEach.call( document.querySelectorAll( '.ia-idee' ), function ( b ) {
+		// Les idées, et « Comprendre » dans ce qui attend : chacun commence une conversation.
+		Array.prototype.forEach.call( document.querySelectorAll( 'button[data-demande]' ), function ( b ) {
 			b.addEventListener( 'click', function () {
 				b.disabled = true;
-				demarrer( b.getAttribute( 'data-demande' ), [], b.closest( '.ia-idees' ) ).catch( function () {
+				demarrer( b.getAttribute( 'data-demande' ), [], b.closest( '.ia-idees, .ia-attend li' ) ).catch( function () {
 					b.disabled = false;
 				} );
 			} );

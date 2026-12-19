@@ -889,6 +889,12 @@ Dessiné sur le canevas « Le site au propre », page « Le back-office » (17 d
   (filtre `er_nav_rail_badge`), sur le lanceur, sur l'horloge du panneau, à côté de « Menu » au téléphone ; une carte
   prévient quand une réponse arrive le panneau fermé. Le personnage vient de la médiathèque, reconnu à son nom de
   fichier (`berdiaev-portrait.png`, `berdiaev-en-pied.png`) : il ne va pas dans ce dépôt public ; sans lui, un picto.
+  L'accueil devient sa maison, « la scène » (piste 2, retenue le 19 déc.) : l'espace Accueil passe à la pervenche
+  (filtre `er_nav_espaces` : la barre, le carré, la colonne en pervenche pâle) ; en haut, sur la pervenche, le
+  bonjour, la boîte et le personnage debout derrière ; dessous, trois colonnes : « Aller vite » (les gestes), « Ce
+  qui attend » (les commandes à préparer, les conversations à confirmer, la recherche restée vide, avec de quoi agir)
+  et ce que BerdIAev peut prendre en charge, avec « À venir » (les deux prochaines rencontres). Sans clé, l'accueil
+  d'avant.
 
 ## Déployer chez Kinsta
 

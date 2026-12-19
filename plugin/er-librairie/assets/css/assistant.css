@@ -180,18 +180,64 @@
 }
 .er-accueil .er-chercher--accueil.ia-boite.est-en-route { opacity: 0.6; pointer-events: none; }
 
-/* La scène : sur un ordinateur, le bonjour, la boîte, les gestes, puis ce que BerdIAev peut prendre en charge. */
-.ia-actif .er-accueil__centre { display: flex; flex-direction: column; }
-.ia-actif .ia-scene { display: contents; }
-.ia-actif .er-accueil__bonjour { order: 1; }
-.ia-actif .er-accueil__phrase { order: 2; }
-.ia-actif .er-accueil .ia-boite--accueil { order: 3; }
-.ia-actif .ia-aller-vite { display: none; order: 4; }
-.ia-actif .er-accueil__gestes { order: 5; }
-.ia-actif .ia-idees { order: 6; }
+/* L'accueil avec BerdIAev, « la scène » (piste 2, 19 déc.) : la pervenche d'un bord à l'autre jusqu'au milieu de la
+   boîte, le bonjour en papier, le personnage debout derrière la boîte ; dessous, sur le papier, trois colonnes : les
+   gestes, ce qui attend, ce que BerdIAev peut prendre en charge et ce qui vient. */
+body.toplevel_page_er-accueil.ia-actif #wpbody-content { padding-bottom: 0; }
+.wrap.ia-accueil { margin: 0 0 0 -20px; min-height: calc(100vh - 46px); }
+.ia-accueil .ia-scene { padding: 70px 40px 0; background: linear-gradient(to bottom, var(--ia-p) calc(100% - 66px), transparent calc(100% - 66px)); }
+.ia-scene__dans { position: relative; max-width: 1080px; margin: 0 auto; text-align: left; }
+.wrap.ia-accueil h1.er-accueil__bonjour { font-size: 74px; color: var(--er-papier); text-align: left; }
+.wrap.ia-accueil p.er-accueil__phrase { margin: 16px 0 0; font-size: 17px; color: var(--ia-texte-clair); }
+.wrap.ia-accueil .er-chercher--accueil.ia-boite { margin-top: 128px; border-color: transparent; box-shadow: 0 16px 40px rgba(20, 30, 90, 0.18); }
+.wrap.ia-accueil .er-chercher--accueil.ia-boite:focus-within { border-color: var(--ia-profonde); }
 /* Le personnage, debout derrière la boîte, coupé par son bord. */
-.ia-corps { position: absolute; right: 10px; bottom: 100%; width: 150px; height: 168px; overflow: hidden; pointer-events: none; }
-.ia-corps img { display: block; width: 150px; height: auto; }
+.ia-corps { position: absolute; right: 30px; bottom: 100%; width: 236px; height: 262px; overflow: hidden; pointer-events: none; }
+.ia-corps img { display: block; width: 236px; height: auto; }
+
+.ia-accueil__bas { display: grid; grid-template-columns: 0.85fr 1.3fr 1fr; grid-template-rows: auto 1fr; column-gap: 52px; width: calc(100% - 80px); max-width: 1080px; margin: 56px auto 0; text-align: left; }
+.ia-bloc--vite { grid-column: 1; grid-row: 1 / span 2; }
+.ia-bloc--attend { grid-column: 2; grid-row: 1 / span 2; }
+.ia-bloc--idees { grid-column: 3; grid-row: 1; }
+.ia-bloc--avenir { grid-column: 3; grid-row: 2; margin-top: 30px; }
+.ia-bloc--avenir:empty { display: none; }
+.ia-bloc__titre { margin: 0 0 10px; font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--er-discret); }
+.ia-bloc__vide { margin: 0; padding: 14px 0 6px; border-top: 1px solid var(--er-encre); font-size: 14.5px; color: var(--er-encre-2); }
+.wrap.ia-accueil a.ia-bloc__lien { font-size: 13px; font-weight: 600; color: var(--er-c); text-decoration: none; }
+
+/* Aller vite. */
+.ia-vite, .ia-attend, .ia-avenir { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--er-encre); }
+.ia-vite li, .ia-avenir li { margin: 0; }
+.wrap.ia-accueil .ia-vite a { display: flex; align-items: center; gap: 12px; height: 46px; border-bottom: 1px solid var(--er-filet); font-size: 14.5px; font-weight: 500; color: var(--er-encre); text-decoration: none; }
+.wrap.ia-accueil .ia-vite a:hover .ia-vite__mot { color: var(--er-c); }
+.ia-vite .er-accueil__picto { flex: none; color: var(--er-c); }
+.ia-vite__n { margin-left: auto; font-weight: 600; color: var(--ia-p); }
+
+/* Ce qui attend : un carré (ou le visage de BerdIAev), le titre, le détail, et de quoi agir. */
+.ia-attend li { display: grid; grid-template-columns: 32px minmax(0, 1fr) auto; align-items: center; gap: 14px; margin: 0; padding: 13px 0; border-bottom: 1px solid var(--er-filet); }
+.ia-attend li.est-en-route { opacity: 0.6; pointer-events: none; }
+.ia-attend__carre { display: flex; align-items: center; justify-content: center; width: 32px; height: 32px; box-sizing: border-box; border-radius: 4px; background: var(--er-t); color: var(--er-c); box-shadow: inset 0 0 0 1px var(--er-b); }
+.ia-attend .ia-av { width: 32px !important; height: 32px !important; }
+.ia-attend__mots { display: flex; flex-direction: column; min-width: 0; }
+.ia-attend__titre { font-size: 15px; font-weight: 600; line-height: 20px; }
+.ia-attend__detail { margin-top: 2px; font-size: 13px; line-height: 18px; color: var(--er-encre-2); }
+.ia-attend__depuis { margin-top: 1px; font-size: 12px; line-height: 16px; color: var(--er-discret); }
+.wrap.ia-accueil .ia-attend__agir { padding: 0; border: 0; background: none; font-family: var(--er-inter); font-size: 13px; font-weight: 600; color: var(--er-c); text-decoration: none; white-space: nowrap; cursor: pointer; }
+.wrap.ia-accueil .ia-attend__agir--ia { padding: 7px 12px; background: var(--ia-p); color: var(--er-papier); }
+.wrap.ia-accueil .ia-attend__agir--ia:hover { background: var(--ia-profonde); }
+
+/* À venir. */
+.wrap.ia-accueil .ia-avenir a { display: flex; flex-direction: column; padding: 11px 0; border-bottom: 1px solid var(--er-filet); color: var(--er-encre); text-decoration: none; }
+.ia-avenir__quand { font-size: 12px; color: var(--er-discret); }
+.ia-avenir__titre { margin-top: 2px; font-size: 14px; font-weight: 500; line-height: 1.35; }
+.wrap.ia-accueil .ia-avenir a:hover .ia-avenir__titre { color: var(--ia-p); }
+
+/* Ce que BerdIAev peut prendre en charge, dans la troisième colonne. */
+.ia-bloc--idees .ia-idees { max-width: none; margin: 0; }
+.ia-bloc--idees .ia-idees__titre { margin-bottom: 10px; }
+.ia-bloc--idees .ia-idees ul { border-top-color: var(--er-encre); }
+.ia-bloc--idees .ia-idee { padding: 12px 0; font-size: 14.5px; line-height: 1.4; }
+.ia-bloc--idees .ia-idees__meta { display: none; }
 .er-accueil .ia-boite .er-chercher-resultats { top: calc(100% + 4px); }
 
 /* La première ligne des résultats : poser la question à l'assistant. */
@@ -410,7 +456,7 @@
 #er-nav .ia-col-conv__titre { display: -webkit-box; overflow: hidden; font-size: 13.5px; line-height: 18px; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
 #er-nav .ia-col-conv__etat { display: block; margin-top: 1px; font-size: 11.5px; line-height: 15px; color: var(--er-discret); }
 #er-nav .ia-col-conv__etat.est-attente { color: var(--er-pervenche); }
-#er-nav a.ia-col-conv.est-ici { background: var(--er-encre); color: var(--er-papier); }
+#er-nav a.ia-col-conv.est-ici { background: var(--ia-p); color: var(--er-papier); }
 #er-nav a.ia-col-conv.est-ici .ia-col-conv__titre { font-weight: 600; }
 #er-nav a.ia-col-conv.est-ici .ia-col-conv__etat { color: #D6E0FC; }
 #er-nav a.ia-col-toutes { display: block; padding: 8px 20px; font-size: 12.5px; color: var(--er-encre-2); text-decoration: none; }
@@ -565,32 +611,35 @@
 	body.ia-actif.toplevel_page_er-accueil #wpadminbar #wp-admin-bar-er-site::before { background: rgba(254, 252, 248, 0.35); }
 	body.ia-actif.toplevel_page_er-accueil #wpadminbar #wp-admin-bar-er-menu-mobile .er-mm-burger i { background: var(--er-papier); }
 
-	/* La scène de l'accueil, à la pervenche d'un bord à l'autre ; les gestes dessous, sur le papier. */
+	/* La scène au téléphone : la pervenche d'un bord à l'autre, ce que BerdIAev peut prendre en charge encore dessus ;
+	   puis, sur le papier, ce qui attend, les gestes, ce qui vient. */
 	body.ia-actif.toplevel_page_er-accueil #wpcontent { padding-left: 0; }
-	body.ia-actif.toplevel_page_er-accueil #wpbody-content { padding-bottom: 0; }
-	.ia-actif .wrap.er-accueil { margin: 0; }
-	.ia-actif .er-accueil__centre { margin-top: 0; text-align: left; }
-	.ia-actif .ia-scene { display: block; order: 1; padding: 26px 16px 22px; background: var(--ia-p); color: var(--er-papier); }
-	.ia-actif .wrap.er-accueil h1.er-accueil__bonjour { color: var(--er-papier); font-size: 40px; }
-	.ia-actif .er-accueil p.er-accueil__phrase { color: var(--ia-texte-clair); }
-	.ia-actif .er-accueil .er-chercher--accueil.ia-boite { margin-top: 84px; padding: 14px 12px 10px 14px; border-color: transparent; box-shadow: 0 10px 24px rgba(20, 30, 90, 0.22); }
-	.ia-actif .er-accueil .er-chercher--accueil.ia-boite textarea.er-chercher-champ { min-height: 48px; font-size: 16px; }
+	.wrap.ia-accueil { margin: 0; min-height: 0; }
+	.ia-accueil .ia-scene { padding: 26px 16px 0; background: var(--ia-p); }
+	.wrap.ia-accueil h1.er-accueil__bonjour { font-size: 40px; }
+	.wrap.ia-accueil .er-chercher--accueil.ia-boite { margin-top: 84px; padding: 14px 12px 10px 14px; box-shadow: 0 10px 24px rgba(20, 30, 90, 0.22); }
+	.wrap.ia-accueil .er-chercher--accueil.ia-boite textarea.er-chercher-champ { min-height: 48px; font-size: 16px; }
 	.ia-corps { right: 6px; width: 104px; height: 80px; }
 	.ia-corps img { width: 104px; }
-	.ia-actif .ia-idees { margin: 26px 0 0; }
-	.ia-actif .ia-idees__titre { color: var(--ia-texte-clair); }
-	.ia-actif .ia-idees__titre .ia-nom { color: var(--er-papier); }
-	.ia-actif .ia-idees__titre .ia-nom__ia { color: var(--ia-clair); }
-	.ia-actif .ia-idees ul { border-top-color: rgba(254, 252, 248, 0.45); }
-	.ia-actif .ia-idees li { border-bottom-color: rgba(254, 252, 248, 0.22); }
-	.ia-actif .ia-idee { padding: 13px 0; color: var(--er-papier); }
-	.ia-actif .ia-idee:hover .ia-idees__mot { color: var(--er-papier); }
-	.ia-actif .ia-idees__meta { color: var(--ia-clair); }
-	.ia-actif .ia-idees__fleche { color: var(--er-papier); }
-	.ia-actif .ia-idee:focus { outline-color: var(--er-papier); }
-	.ia-actif .ia-aller-vite { display: block; margin: 26px 16px 8px; font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--er-discret); }
-	.ia-actif .er-accueil ul.er-accueil__gestes { margin: 0 16px; }
-	.ia-actif .er-accueil p.er-accueil__tableau { padding-bottom: 104px; }
+	.ia-accueil__bas { display: flex; flex-direction: column; width: auto; margin: 0; }
+	.ia-bloc { padding: 26px 16px 0; }
+	.ia-bloc--idees { order: 1; padding-bottom: 22px; background: var(--ia-p); }
+	.ia-bloc--idees:empty { padding: 22px 0 0; }
+	.ia-bloc--attend { order: 2; }
+	.ia-bloc--vite { order: 3; }
+	.ia-bloc--avenir { order: 4; margin-top: 0; }
+	.ia-bloc--idees .ia-idees__titre { color: var(--ia-texte-clair); }
+	.ia-bloc--idees .ia-idees__titre .ia-nom { color: var(--er-papier); }
+	.ia-bloc--idees .ia-idees__titre .ia-nom__ia { color: var(--ia-clair); }
+	.ia-bloc--idees .ia-idees ul { border-top-color: rgba(254, 252, 248, 0.45); }
+	.ia-bloc--idees .ia-idees li { border-bottom-color: rgba(254, 252, 248, 0.22); }
+	.ia-bloc--idees .ia-idee { padding: 13px 0; font-size: 15px; color: var(--er-papier); }
+	.ia-bloc--idees .ia-idee:hover .ia-idees__mot { color: var(--er-papier); }
+	.ia-bloc--idees .ia-idees__meta { display: block; color: var(--ia-clair); }
+	.ia-bloc--idees .ia-idees__fleche { color: var(--er-papier); }
+	.ia-bloc--idees .ia-idee:focus { outline-color: var(--er-papier); }
+	.wrap.ia-accueil .ia-vite a { height: 52px; font-size: 16px; }
+	.wrap.ia-accueil p.er-accueil__tableau { padding: 36px 0 104px; }
 
 	/* La page d'une conversation : la tête à la pervenche, le retour réduit à sa flèche. */
 	.wrap.ia-conversation { height: calc(100vh - 46px); margin: 0; }

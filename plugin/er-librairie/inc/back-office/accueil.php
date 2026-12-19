@@ -2,7 +2,7 @@
 /**
  * L'accueil du back-office, piste E3 « Des mots » (19 déc. 2026) : une page à part, très épurée. « Bonjour » et le
  * jour, une grande recherche, les gestes courants en simples mots ; rien d'autre. Le tableau de bord garde sa page,
- * juste en dessous dans le menu. C'est ici qu'on arrive en se connectant.
+ * juste en dessous dans le menu. C'est ici qu'on arrive en se connectant. Avec BerdIAev, la scène (plus bas).
  *
  * La recherche est celle de la barre du haut (back-office-barre.js se branche sur tout formulaire « er-chercher ») :
  * sur cette page, la petite de la barre s'efface, la grande la remplace.
@@ -94,17 +94,18 @@ function er_accueil_page() {
 	$commandes = current_user_can( 'edit_shop_orders' );
 	$invite    = er_accueil_invite( $livres, $commandes, current_user_can( 'edit_posts' ), post_type_exists( 'er_evenement' ) );
 
-	// Avec l'assistant (A1 retravaillé, puis BerdIAev, 19 déc.) : une seule boîte pour chercher ou demander, posée avec
-	// le bonjour et ce qu'il peut prendre en charge sur une « scène » (à la pervenche, au téléphone).
-	$assistant = function_exists( 'er_ia_peut' ) && er_ia_peut();
-	echo '<div class="wrap er-accueil"><div class="er-accueil__centre">' . ( $assistant ? '<div class="ia-scene">' : '' );
+	// Avec BerdIAev : la scène (piste 2, retenue le 19 déc.).
+	if ( function_exists( 'er_ia_peut' ) && er_ia_peut() ) {
+		echo er_accueil_scene( $invite, $livres ); // phpcs:ignore WordPress.Security.EscapeOutput -- du HTML échappé morceau par morceau.
+		return;
+	}
+
+	echo '<div class="wrap er-accueil"><div class="er-accueil__centre">';
 	/* translators: %s: le prénom */
 	echo '<h1 class="er-accueil__bonjour">' . esc_html( sprintf( __( 'Bonjour, %s', 'er-librairie' ), er_tdb_prenom( wp_get_current_user() ) ) ) . '</h1>';
 	echo '<p class="er-accueil__phrase">' . esc_html( er_tdb_phrase() ) . '</p>';
 
-	if ( $assistant ) {
-		echo er_ia_accueil_boite( $invite, $livres ); // phpcs:ignore WordPress.Security.EscapeOutput -- du HTML échappé.
-	} elseif ( '' !== $invite ) {
+	if ( '' !== $invite ) {
 		// Sans clé, l'administrateur voit où brancher l'assistant.
 		$brancher = '';
 		if ( current_user_can( 'manage_options' ) && function_exists( 'er_ia_cle' ) && '' === er_ia_cle() ) {
@@ -122,12 +123,9 @@ function er_accueil_page() {
 			. '</form>' . $brancher; // phpcs:ignore WordPress.Security.EscapeOutput -- un lien échappé.
 	}
 
-	if ( $assistant ) {
-		echo er_ia_accueil_idees() . '</div>'; // phpcs:ignore WordPress.Security.EscapeOutput -- du HTML échappé.
-	}
 	$gestes = er_accueil_gestes();
 	if ( $gestes ) {
-		echo ( $assistant ? '<p class="ia-aller-vite">' . esc_html__( 'Aller vite', 'er-librairie' ) . '</p>' : '' ) . '<ul class="er-accueil__gestes">';
+		echo '<ul class="er-accueil__gestes">';
 		foreach ( $gestes as list( $picto, $texte, $adresse, $nombre, $espace ) ) {
 			$couleurs = function_exists( 'er_nav_style' ) ? er_nav_style( $espace ) : '';
 			echo '<li><a href="' . esc_url( $adresse ) . '"' . $couleurs . '>' . er_accueil_picto( $picto ) . esc_html( $texte ) // phpcs:ignore WordPress.Security.EscapeOutput -- un SVG fixe, des couleurs échappées.
@@ -138,6 +136,191 @@ function er_accueil_page() {
 	echo '</div>';
 	echo '<p class="er-accueil__tableau"><a href="' . esc_url( admin_url( 'admin.php?page=er-tableau' ) ) . '">' . esc_html__( 'Les statistiques →', 'er-librairie' ) . '</a></p>';
 	echo '</div>';
+}
+
+/* La scène (piste 2, 19 déc. 2026) --------------------------------------------------------------------------------
+ *
+ * L'accueil est la maison de BerdIAev : en haut, à la pervenche, le bonjour et la boîte, le personnage debout
+ * derrière ; dessous, sur le papier, trois colonnes : les gestes (« Aller vite »), ce qui attend, et ce que BerdIAev
+ * peut prendre en charge avec ce qui vient. Au téléphone, une seule colonne : la scène, ce que BerdIAev peut prendre
+ * en charge (toujours sur la pervenche), ce qui attend, les gestes, ce qui vient.
+ */
+
+/**
+ * La page avec BerdIAev.
+ *
+ * @param string $invite Ce que la recherche trouve.
+ * @param bool   $livres La personne modifie les livres.
+ * @return string Le HTML, échappé.
+ */
+function er_accueil_scene( $invite, $livres ) {
+	/* translators: %s: le prénom */
+	$bonjour = sprintf( __( 'Bonjour, %s', 'er-librairie' ), er_tdb_prenom( wp_get_current_user() ) );
+	return '<div class="wrap er-accueil ia-accueil">'
+		. '<div class="ia-scene"><div class="ia-scene__dans"><h1 class="er-accueil__bonjour">' . esc_html( $bonjour ) . '</h1>'
+		. '<p class="er-accueil__phrase">' . esc_html( er_tdb_phrase() ) . '</p>' . er_ia_accueil_boite( $invite, $livres ) . '</div></div>'
+		. '<div class="ia-accueil__bas">'
+		// La recherche restée vide et les commandes viennent dans « Ce qui attend » : pas deux fois.
+		. '<section class="ia-bloc ia-bloc--idees">' . er_ia_accueil_idees( array( 'recherche', 'commandes' ) ) . '</section>'
+		. '<section class="ia-bloc ia-bloc--attend">' . er_accueil_attend() . '</section>'
+		. '<section class="ia-bloc ia-bloc--vite">' . er_accueil_vite() . '</section>'
+		. '<section class="ia-bloc ia-bloc--avenir">' . er_accueil_avenir() . '</section>'
+		. '</div>'
+		. '<p class="er-accueil__tableau"><a href="' . esc_url( admin_url( 'admin.php?page=er-tableau' ) ) . '">' . esc_html__( 'Les statistiques →', 'er-librairie' ) . '</a></p>'
+		. '</div>';
+}
+
+/**
+ * Une ligne de « Ce qui attend » : en tête un carré (ou le visage de BerdIAev), le titre, une ou deux lignes de
+ * détail, et ce qu'on peut faire.
+ *
+ * @param string $tete   Le carré ou le visage (HTML).
+ * @param string $titre  Le titre.
+ * @param string $detail Le détail, ou ''.
+ * @param string $depuis Depuis quand, ou ''.
+ * @param string $agir   Le lien ou le bouton (HTML).
+ * @param string $espace L'espace (ses couleurs), ou ''.
+ * @return string
+ */
+function er_accueil_attend_ligne( $tete, $titre, $detail, $depuis, $agir, $espace = '' ) {
+	$style = '' !== $espace && function_exists( 'er_nav_style' ) ? er_nav_style( $espace ) : '';
+	// Les guillemets ne se séparent pas de ce qu'ils citent, au bout d'une ligne.
+	$insecable = fn( $t ) => str_replace( array( '« ', ' »' ), array( "«\u{00A0}", "\u{00A0}»" ), esc_html( $t ) );
+	return '<li' . $style . '>' . $tete . '<span class="ia-attend__mots"><span class="ia-attend__titre">' . $insecable( $titre ) . '</span>'
+		. ( '' !== $detail ? '<span class="ia-attend__detail">' . $insecable( $detail ) . '</span>' : '' )
+		. ( '' !== $depuis ? '<span class="ia-attend__depuis">' . esc_html( $depuis ) . '</span>' : '' )
+		. '</span>' . $agir . '</li>';
+}
+
+/**
+ * Ce qui attend : les commandes à préparer, les conversations de BerdIAev qui attendent une réponse, la recherche
+ * que les lecteurs ont faite sans rien trouver.
+ *
+ * @return string Le HTML, échappé.
+ */
+function er_accueil_attend() {
+	$lignes = '';
+	$carre  = fn( $picto ) => '<span class="ia-attend__carre">' . er_accueil_picto( $picto ) . '</span>';
+
+	if ( current_user_can( 'edit_shop_orders' ) && function_exists( 'wc_orders_count' ) ) {
+		$n = (int) wc_orders_count( 'processing' );
+		if ( $n ) {
+			$adresse  = admin_url( 'admin.php?page=wc-orders&status=wc-processing' );
+			$detail   = '';
+			$depuis   = '';
+			$anciens  = function_exists( 'wc_get_orders' ) ? wc_get_orders(
+				array(
+					'status'  => 'processing',
+					'limit'   => 1,
+					'orderby' => 'date',
+					'order'   => 'ASC',
+				)
+			) : array();
+			$commande = $anciens ? reset( $anciens ) : null;
+			if ( $commande ) {
+				$date = $commande->get_date_created();
+				/* translators: %s : la date (« 23 novembre »). */
+				$depuis = $date ? sprintf( __( 'depuis le %s', 'er-librairie' ), wp_date( 'j F', $date->getTimestamp() ) ) : '';
+				/* translators: %s : le numéro de la commande. */
+				$numero = sprintf( __( 'n° %s', 'er-librairie' ), $commande->get_order_number() );
+				if ( 1 === $n ) {
+					$total   = html_entity_decode( wp_strip_all_tags( wc_price( $commande->get_total(), array( 'currency' => $commande->get_currency() ) ) ), ENT_QUOTES, 'UTF-8' );
+					$detail  = implode( ' · ', array_filter( array( $numero, trim( $commande->get_formatted_billing_full_name() ), $total ) ) );
+					$adresse = $commande->get_edit_order_url();
+				} else {
+					/* translators: %s : « n° 75 ». */
+					$detail = sprintf( __( 'la plus ancienne : %s', 'er-librairie' ), $numero );
+				}
+			}
+			$lignes .= er_accueil_attend_ligne(
+				$carre( 'commandes' ),
+				/* translators: %s : le nombre de commandes. */
+				sprintf( _n( '%s commande à préparer', '%s commandes à préparer', $n, 'er-librairie' ), number_format_i18n( $n ) ),
+				$detail,
+				$depuis,
+				'<a class="ia-attend__agir" href="' . esc_url( $adresse ) . '">' . esc_html__( 'Préparer', 'er-librairie' ) . ' →</a>',
+				'boutique'
+			);
+		}
+	}
+
+	if ( function_exists( 'er_ia_conversations' ) ) {
+		$attendent = array_filter( er_ia_conversations( 40 ), fn( $c ) => 'attend' === $c['etat'] );
+		foreach ( array_slice( $attendent, 0, 3 ) as $c ) {
+			$lignes .= er_accueil_attend_ligne(
+				er_ia_avatar_html( 36 ),
+				$c['titre'],
+				er_ia_a_confirmer( $c['id'] ),
+				'',
+				'<a class="ia-attend__agir ia-attend__agir--ia" href="' . esc_url( $c['adresse'] ) . '">' . esc_html__( 'Voir', 'er-librairie' ) . '</a>'
+			);
+		}
+	}
+
+	$recherche = function_exists( 'er_ia_recherche_vide' ) ? er_ia_recherche_vide() : null;
+	if ( $recherche ) {
+		$lignes .= er_accueil_attend_ligne(
+			$carre( 'loupe' ),
+			/* translators: %s : ce qui a été cherché. */
+			sprintf( __( '« %s » ne donne rien', 'er-librairie' ), $recherche['mot'] ),
+			/* translators: %d : combien de fois. */
+			sprintf( _n( 'cherché %d fois sur le site', 'cherché %d fois sur le site', $recherche['fois'], 'er-librairie' ), $recherche['fois'] ),
+			'',
+			'<button type="button" class="ia-attend__agir" data-demande="' . esc_attr( $recherche['demande'] ) . '">' . esc_html__( 'Comprendre', 'er-librairie' ) . ' →</button>',
+			'site'
+		);
+	}
+
+	return '<p class="ia-bloc__titre">' . esc_html__( 'Ce qui attend', 'er-librairie' ) . '</p>'
+		. ( '' !== $lignes ? '<ul class="ia-attend">' . $lignes . '</ul>' : '<p class="ia-bloc__vide">' . esc_html__( 'Rien n’attend.', 'er-librairie' ) . '</p>' );
+}
+
+/**
+ * Les gestes, en liste : « Aller vite ».
+ *
+ * @return string Le HTML, échappé.
+ */
+function er_accueil_vite() {
+	$gestes = er_accueil_gestes();
+	if ( ! $gestes ) {
+		return '';
+	}
+	$h = '<p class="ia-bloc__titre">' . esc_html__( 'Aller vite', 'er-librairie' ) . '</p><ul class="ia-vite">';
+	foreach ( $gestes as list( $picto, $texte, $adresse, $nombre, $espace ) ) {
+		$h .= '<li><a href="' . esc_url( $adresse ) . '"' . ( function_exists( 'er_nav_style' ) ? er_nav_style( $espace ) : '' ) . '>' . er_accueil_picto( $picto )
+			. '<span class="ia-vite__mot">' . esc_html( $texte ) . '</span>'
+			. ( $nombre ? '<span class="ia-vite__n">' . esc_html( number_format_i18n( $nombre ) ) . '</span>' : '' ) . '</a></li>';
+	}
+	return $h . '</ul>';
+}
+
+/**
+ * Ce qui vient : les deux prochaines rencontres (les annulées en moins) ; sinon, de quoi en annoncer une.
+ *
+ * @return string Le HTML, échappé.
+ */
+function er_accueil_avenir() {
+	if ( ! current_user_can( 'edit_posts' ) || ! post_type_exists( 'er_evenement' ) || ! function_exists( 'er_tdb_rencontres' ) ) {
+		return '';
+	}
+	$lignes = '';
+	$n      = 0;
+	foreach ( er_tdb_rencontres( 6 ) as $r ) {
+		$debut = function_exists( 'er_evt_date' ) ? er_evt_date( $r->ID ) : null;
+		if ( ! $debut || 'annule' === get_post_meta( $r->ID, 'er_etat', true ) ) {
+			continue;
+		}
+		$lignes .= '<li><a href="' . esc_url( (string) get_edit_post_link( $r->ID, 'url' ) ) . '"><span class="ia-avenir__quand">'
+			. esc_html( ucfirst( wp_date( 'l j F', $debut->getTimestamp() ) ) ) . ( 'draft' === $r->post_status ? ' · ' . esc_html__( 'brouillon', 'er-librairie' ) : '' ) . '</span>'
+			. '<span class="ia-avenir__titre">' . esc_html( wp_strip_all_tags( get_the_title( $r ) ) ) . '</span></a></li>';
+		if ( ++$n >= 2 ) {
+			break;
+		}
+	}
+	$annoncer = '<a class="ia-bloc__lien"' . ( function_exists( 'er_nav_style' ) ? er_nav_style( 'evenements' ) : '' ) . ' href="' . esc_url( admin_url( 'admin.php?page=er-annoncer' ) ) . '">'
+		. esc_html__( 'Annoncer une rencontre', 'er-librairie' ) . ' →</a>';
+	return '<p class="ia-bloc__titre">' . esc_html__( 'À venir', 'er-librairie' ) . '</p>'
+		. ( '' !== $lignes ? '<ul class="ia-avenir">' . $lignes . '</ul>' : '<p class="ia-bloc__vide">' . esc_html__( 'Aucune rencontre annoncée.', 'er-librairie' ) . '</p>' . $annoncer );
 }
 
 // L'entrée « Accueil », en tête du menu, avant le tableau de bord (rang 2).
