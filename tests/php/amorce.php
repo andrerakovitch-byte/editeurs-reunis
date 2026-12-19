@@ -498,6 +498,12 @@ function wc_tax_enabled() {
 	return isset( $GLOBALS['er_test_taux_livraison'] );
 }
 
+if ( ! function_exists( 'current_user_can' ) ) {
+	/** Les droits, pour les tests qui écrivent le menu : $GLOBALS['er_test_droits'] liste ceux qu'on a. */
+	function current_user_can( $droit ) {
+		return in_array( $droit, (array) ( $GLOBALS['er_test_droits'] ?? array() ), true );
+	}
+}
 if ( ! function_exists( 'wp_kses_post' ) ) {
 	function wp_kses_post( $t ) {
 		return (string) $t;

@@ -154,3 +154,13 @@ function test_espaces_le_tableau_de_bord_en_tete() {
 	);
 	egal( array( 'La boutique' ), array_column( $chemin, 'libelle' ), 'le chemin ne dit que l’espace' );
 }
+
+function test_espaces_le_menu_affiche_porte_le_tableau_de_bord() {
+	// Le menu réellement écrit (er_nav_donnees) passe par er_nav_tableaux : la fonction seule ne suffit pas.
+	global $menu, $submenu, $plugin_page, $pagenow;
+	list( $menu, $submenu, $plugin_page, $pagenow ) = array( er_test_nav_menu(), er_test_nav_sous_menus(), 'er-espace-boutique', 'admin.php' );
+	$espaces = er_nav_donnees();
+	egal( 'Tableau de bord', $espaces['boutique'][0]['libelle'], 'la boutique du menu écrit commence par son tableau de bord' );
+	egal( 'boutique', er_nav_espace_ici( $espaces ), 'et on y est' );
+	list( $menu, $submenu, $plugin_page, $pagenow ) = array( null, null, null, null );
+}

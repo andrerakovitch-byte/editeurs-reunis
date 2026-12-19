@@ -644,7 +644,7 @@ function er_nav_donnees() {
 	if ( null === $espaces ) {
 		global $menu, $submenu;
 		list( $haut, $sous ) = er_nav_ou();
-		$espaces             = er_nav_ranger( $menu, $submenu, $haut, $sous, er_nav_catalogue() );
+		$espaces             = er_nav_tableaux( er_nav_ranger( $menu, $submenu, $haut, $sous, er_nav_catalogue() ), $haut );
 		// « Commandes » a perdu sa pastille en changeant de nom (menus.php) : les commandes à préparer.
 		if ( isset( $espaces['boutique'] ) && current_user_can( 'edit_shop_orders' ) && function_exists( 'wc_orders_count' ) ) {
 			foreach ( $espaces['boutique'] as $i => $entree ) {
