@@ -67,6 +67,7 @@ require __DIR__ . '/inc/audit.php';
 // Le back-office (17 déc. 2026) : les profils, le menu, l'habillage, la connexion, le tableau de bord, la fiche d'un livre.
 require __DIR__ . '/inc/back-office/profils.php';
 require __DIR__ . '/inc/back-office/menus.php';
+require __DIR__ . '/inc/back-office/espaces.php';
 require __DIR__ . '/inc/back-office/barre.php';
 require __DIR__ . '/inc/back-office/menu-mobile.php';
 require __DIR__ . '/inc/back-office/habillage.php';

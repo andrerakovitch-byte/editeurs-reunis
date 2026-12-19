@@ -186,6 +186,10 @@ function er_barre_chemin() {
 			);
 		}
 	}
+	// Le menu par espaces : l'espace en tête du chemin (« La boutique › Livres »).
+	if ( $etapes && function_exists( 'er_nav_donnees' ) ) {
+		$etapes = er_nav_chemin( $etapes, er_nav_donnees() );
+	}
 	return $etapes;
 }
 
@@ -198,7 +202,7 @@ function er_barre_chemin_html( $etapes ) {
 	$morceaux = array();
 	$dernier  = count( $etapes ) - 1;
 	foreach ( $etapes as $i => $etape ) {
-		$classe = 'er-chemin-etape' . ( $etape['livre'] ? ' est-livre' : '' );
+		$classe = 'er-chemin-etape' . ( $etape['livre'] ? ' est-livre' : '' ) . ( empty( $etape['espace'] ) ? '' : ' er-chemin-espace' );
 		if ( $i === $dernier || '' === $etape['adresse'] ) {
 			$morceaux[] = '<span class="' . $classe . ( $i === $dernier ? ' er-chemin-ici' : '' ) . '">' . esc_html( $etape['libelle'] ) . '</span>';
 		} else {

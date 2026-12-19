@@ -554,6 +554,7 @@ foreach ( array(
 	'plugin/er-librairie/inc/back-office/profils.php',
 	'plugin/er-librairie/inc/back-office/menus.php',
 	'plugin/er-librairie/inc/back-office/barre.php',
+	'plugin/er-librairie/inc/back-office/espaces.php',
 	'plugin/er-librairie/inc/back-office/menu-mobile.php',
 	'plugin/er-librairie/inc/back-office/tableau.php',
 	'plugin/er-librairie/inc/back-office/accueil.php',

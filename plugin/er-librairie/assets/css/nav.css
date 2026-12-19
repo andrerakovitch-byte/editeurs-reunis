@@ -1,0 +1,247 @@
+/*
+ * Le menu par espaces (19 déc. 2026 ; inc/back-office/espaces.php), aux couleurs des aquarelles profondes. Deux formes à
+ * essayer : l'accordéon (210 px) et le rail (72 + 180 px). Chaque espace porte ses couleurs en variables : --er-c la
+ * couleur profonde, --er-t la teinte, --er-b le bord des carrés. La page où l'on est prend la couleur profonde, texte en
+ * papier ; la barre du haut aussi (--er-esp, posée sur la barre par espaces.php). Sur ordinateur seulement : au
+ * téléphone, le menu en pleine page (menu-mobile.php) et la barre de papier restent.
+ */
+
+#er-nav { display: none; }
+
+@media screen and (min-width: 783px) {
+
+	/* La place du menu : la page, la barre et l'éditeur de blocs se calent dessus ; le menu de WordPress s'efface. */
+	body.er-nav, body.er-nav #wpadminbar { --er-menu: 210px; }
+	body.er-nav--rail, body.er-nav--rail #wpadminbar { --er-menu: 252px; }
+	body.er-nav #adminmenumain { display: none; }
+	body.er-nav #wpcontent, body.er-nav #wpfooter { margin-left: var(--er-menu); }
+	body.er-nav:not(.is-fullscreen-mode) .interface-interface-skeleton { left: var(--er-menu); }
+	body.er-nav #wpadminbar #wp-admin-bar-site-name { width: var(--er-menu); }
+	body.is-fullscreen-mode #er-nav { display: none; }
+	/* L'en-tête des pages de WooCommerce (statistiques, clients), posé par-dessus la page : il se cale aussi. */
+	body.wp-admin.er-nav .woocommerce-layout__header { width: calc(100% - var(--er-menu)); }
+
+	#er-nav {
+		--er-c: var(--er-encre);
+		--er-t: var(--er-beige-fonce);
+		--er-b: #C9C6BF;
+		position: fixed;
+		top: 46px;
+		bottom: 0;
+		left: 0;
+		z-index: 9990;
+		display: flex;
+		width: var(--er-menu);
+		background: var(--er-beige);
+		font-family: var(--er-inter);
+		color: var(--er-encre);
+		-webkit-font-smoothing: antialiased;
+	}
+	#er-nav ul { margin: 0; padding: 0; list-style: none; }
+	#er-nav li { margin: 0; }
+	#er-nav a { color: var(--er-encre); text-decoration: none; box-shadow: none; }
+	#er-nav a:focus-visible, #er-nav summary:focus-visible { outline: 2px solid var(--er-pervenche); outline-offset: -2px; }
+
+	/* Une page : son picto (dans le rail), son nom, le nombre qui attend. Survolée, un voile ; choisie, la couleur
+	   profonde de l'espace, texte en papier. */
+	#er-nav .er-nav__page {
+		display: flex;
+		align-items: center;
+		gap: 11px;
+		padding: 8px 16px 8px 22px;
+		font-size: 14px;
+		line-height: 19px;
+	}
+	#er-nav .er-nav__page:hover { background: rgba(28, 28, 28, 0.06); }
+	#er-nav .er-nav__page.est-ici, #er-nav .er-nav__page.est-ici:hover { background: var(--er-c); color: var(--er-papier); font-weight: 600; }
+	#er-nav .er-nav__mot { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+	#er-nav .er-nav__compte { flex: none; margin-left: auto; padding-left: 8px; font-size: 13px; font-weight: 500; color: var(--er-pervenche); }
+	#er-nav .est-ici > .er-nav__compte { color: var(--er-papier); }
+	#er-nav .er-nav__picto { flex: none; display: block; color: var(--er-c); }
+	#er-nav .est-ici > .er-nav__picto { color: var(--er-papier); }
+
+	/* Sous la page choisie, ses pages à elle (les rayons, les auteurs…) : plus petites ; celle où l'on est, en gras. */
+	#er-nav .er-nav__sous { padding: 5px 0 7px; }
+	#er-nav .er-nav__sous a {
+		display: flex;
+		align-items: center;
+		padding: 5px 16px 5px 34px;
+		font-size: 13px;
+		line-height: 18px;
+		color: var(--er-encre-2);
+	}
+	#er-nav .er-nav__sous a:hover { color: var(--er-encre); background: rgba(28, 28, 28, 0.06); }
+	#er-nav .er-nav__sous a.est-ici { color: var(--er-encre); font-weight: 600; }
+	#er-nav .er-nav__sous .er-nav__mot { white-space: normal; }
+
+	/* --------------------------------------------------------------------------------------------------------------
+	 * L'accordéon : l'accueil en tête ; un filet ; les espaces, chacun son carré de couleur. Celui où l'on est s'ouvre
+	 * sur sa teinte, bordé à gauche de sa couleur ; un seul ouvert à la fois. « Voir le site » reste au bas.
+	 */
+	#er-nav.er-nav--accordeon { flex-direction: column; }
+	#er-nav .er-nav__defile { flex: 1; min-height: 0; overflow-y: auto; padding: 10px 0 12px; overscroll-behavior: contain; }
+	#er-nav .er-nav__filet { height: 1px; margin: 10px 22px; background: var(--er-filet); }
+	#er-nav .er-nav__espace { margin: 0; }
+	#er-nav .er-nav__espace[open] { margin: 2px 0; padding-bottom: 8px; background: var(--er-t); box-shadow: inset 3px 0 0 var(--er-c); }
+	#er-nav .er-nav__tete {
+		display: flex;
+		align-items: center;
+		gap: 11px;
+		padding: 10px 16px 10px 22px;
+		font-size: 15px;
+		font-weight: 500;
+		line-height: 20px;
+		list-style: none;
+		cursor: pointer;
+		user-select: none;
+	}
+	#er-nav .er-nav__tete::-webkit-details-marker { display: none; }
+	#er-nav .er-nav__tete::marker { content: ""; }
+	#er-nav .er-nav__espace:not([open]) > .er-nav__tete:hover { background: rgba(28, 28, 28, 0.06); }
+	#er-nav .er-nav__espace[open] > .er-nav__tete { font-weight: 600; }
+	#er-nav .er-nav__carre { flex: none; width: 11px; height: 11px; border-radius: 2px; background: var(--er-c); }
+	#er-nav .er-nav__nom { min-width: 0; }
+	#er-nav .er-nav__tete .er-nav__compte { padding-left: 0; }
+	#er-nav .er-nav__espace[open] > .er-nav__tete .er-nav__compte { display: none; }
+	#er-nav .er-nav__chevron {
+		flex: none;
+		width: 6px;
+		height: 6px;
+		margin: 0 3px 0 auto;
+		border-right: 1.3px solid var(--er-discret);
+		border-bottom: 1.3px solid var(--er-discret);
+		transform: rotate(-45deg);
+		transition: transform 0.15s;
+	}
+	#er-nav .er-nav__compte + .er-nav__chevron { margin-left: 10px; }
+	#er-nav .er-nav__espace[open] > .er-nav__tete .er-nav__chevron { margin-left: auto; transform: translateY(-2px) rotate(45deg); }
+	#er-nav .er-nav__espace .er-nav__page { padding: 7px 16px 7px 44px; }
+	#er-nav .er-nav__espace .er-nav__sous a { padding-left: 56px; }
+	#er-nav .er-nav__accueil .er-nav__sous a { padding-left: 34px; }
+
+	#er-nav .er-nav__site { flex: none; padding: 16px 22px 22px; background: var(--er-beige); }
+	#er-nav .er-nav__site a {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		height: 44px;
+		padding: 0 16px;
+		box-sizing: border-box;
+		background: var(--er-encre);
+		color: var(--er-papier);
+		font-size: 15px;
+		font-weight: 500;
+		line-height: 1;
+	}
+	#er-nav .er-nav__site a:hover { background: var(--er-encre-2); }
+	#er-nav .er-nav__fleche { font-size: 17px; }
+
+	/* --------------------------------------------------------------------------------------------------------------
+	 * Le rail : une colonne de carrés pour changer d'espace, chacun sur sa teinte, son picto dans sa couleur ; à côté,
+	 * les pages de l'espace où l'on est. Le carré choisi prend la couleur pleine, picto en papier, et sa case se prolonge
+	 * dans la colonne, comme un onglet.
+	 */
+	#er-nav.er-nav--rail { flex-direction: row; }
+	#er-nav .er-rail {
+		flex: none;
+		display: flex;
+		flex-direction: column;
+		width: 72px;
+		padding-top: 12px;
+		box-sizing: border-box;
+		overflow-y: auto;
+		scrollbar-width: none;
+		background: var(--er-beige);
+	}
+	#er-nav .er-rail__espace {
+		display: flex;
+		flex: none;
+		flex-direction: column;
+		align-items: center;
+		gap: 5px;
+		margin: 2px 0;
+		padding: 8px 0;
+	}
+	#er-nav .er-rail__carre {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		width: 38px;
+		height: 38px;
+		box-sizing: border-box;
+		border-radius: 4px;
+		background: var(--er-carre, var(--er-t));
+		color: var(--er-trait, var(--er-c));
+		box-shadow: inset 0 0 0 1px var(--er-b);
+		transition: box-shadow 0.12s;
+	}
+	#er-nav .er-rail__picto { display: block; }
+	#er-nav .er-rail__nom { font-size: 10px; line-height: 12px; color: var(--er-discret); white-space: nowrap; }
+	#er-nav .er-rail__espace:hover .er-rail__carre { box-shadow: inset 0 0 0 1.5px var(--er-c); }
+	#er-nav .er-rail__espace:hover .er-rail__nom { color: var(--er-encre); }
+	#er-nav .er-rail__espace.est-ici { margin-left: 8px; padding-right: 8px; border-radius: 8px 0 0 8px; background: var(--er-t); }
+	#er-nav .er-rail__espace.est-ici .er-rail__carre { background: var(--er-c); color: var(--er-papier); box-shadow: none; }
+	#er-nav .er-rail__espace.est-ici .er-rail__nom { font-weight: 600; color: var(--er-encre); }
+	#er-nav .er-rail__site { flex: none; display: flex; justify-content: center; margin-top: auto; padding: 18px 0 22px; }
+	#er-nav .er-rail__site > span[aria-hidden] {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		width: 38px;
+		height: 38px;
+		background: var(--er-encre);
+		color: var(--er-papier);
+		font-size: 16px;
+	}
+	#er-nav .er-rail__site:hover > span[aria-hidden] { background: var(--er-encre-2); }
+
+	#er-nav .er-colonne { flex: none; width: 180px; overflow-y: auto; padding-bottom: 16px; box-sizing: border-box; background: var(--er-t); overscroll-behavior: contain; }
+	#er-nav .er-colonne__titre { margin: 0; padding: 22px 20px 12px; font-size: 16px; font-weight: 600; line-height: 1.3; }
+	#er-nav .er-colonne .er-nav__page { padding: 7px 18px 7px 20px; }
+	#er-nav .er-colonne .er-nav__sous a { padding-left: 49px; }
+
+	/* --------------------------------------------------------------------------------------------------------------
+	 * La barre du haut, à la couleur profonde de l'espace (sauf à l'accueil) : le logo, le chemin, ce qui attend et le
+	 * prénom en papier ; les filets en papier voilé ; la recherche reste blanche. Le menu du prénom ne change pas.
+	 */
+	#er-nav.est-colore ~ #wpadminbar { background: var(--er-esp); border-bottom-color: var(--er-esp); }
+	#er-nav.est-colore ~ #wpadminbar #wp-admin-bar-site-name > .ab-item,
+	#er-nav.est-colore ~ #wpadminbar #wp-admin-bar-site-name .er-barre-logo { color: var(--er-papier); }
+	#er-nav.est-colore ~ #wpadminbar #wp-admin-bar-site-name .er-logo-carre img { filter: brightness(0) invert(1); }
+	#er-nav.est-colore ~ #wpadminbar #wp-admin-bar-er-chemin::before,
+	#er-nav.est-colore ~ #wpadminbar #wp-admin-bar-er-attente::after { background: rgba(254, 252, 248, 0.35); }
+	#er-nav.est-colore ~ #wpadminbar #wp-admin-bar-er-chemin .er-chemin a,
+	#er-nav.est-colore ~ #wpadminbar #wp-admin-bar-er-chemin .er-chemin span { color: rgba(254, 252, 248, 0.8); }
+	#er-nav.est-colore ~ #wpadminbar #wp-admin-bar-er-chemin .er-chemin a:hover,
+	#er-nav.est-colore ~ #wpadminbar #wp-admin-bar-er-chemin .er-chemin a:focus,
+	#er-nav.est-colore ~ #wpadminbar #wp-admin-bar-er-chemin .er-chemin .er-chemin-ici,
+	#er-nav.est-colore ~ #wpadminbar #wp-admin-bar-er-chemin .er-chemin .er-chemin-espace { color: var(--er-papier); }
+	#er-nav.est-colore ~ #wpadminbar #wp-admin-bar-er-chemin .er-chemin .er-chemin-sep { color: rgba(254, 252, 248, 0.55); }
+	#er-nav.est-colore ~ #wpadminbar #wp-admin-bar-er-attente > .ab-item,
+	#er-nav.est-colore ~ #wpadminbar #wp-admin-bar-er-attente:hover > .ab-item,
+	#er-nav.est-colore ~ #wpadminbar #wp-admin-bar-my-account > .ab-item { color: var(--er-papier); }
+	#er-nav.est-colore ~ #wpadminbar #wp-admin-bar-er-attente .er-attente-point { background: var(--er-pervenche-pale, #E4EBFD); }
+	#er-nav.est-colore ~ #wpadminbar #wp-admin-bar-my-account .er-chevron { border-color: var(--er-papier); }
+	#er-nav.est-colore ~ #wpadminbar #wp-admin-bar-er-chercher .er-chercher { border-color: transparent; }
+	#er-nav.est-colore ~ #wpadminbar #wp-admin-bar-er-chercher .er-chercher:focus-within { border-color: var(--er-encre); }
+	html #er-nav.est-colore ~ #wpadminbar:not(.mobile) .ab-top-menu > li:hover,
+	html #er-nav.est-colore ~ #wpadminbar .ab-top-menu > li.menupop.hover,
+	html #er-nav.est-colore ~ #wpadminbar .ab-top-menu > li.hover { background: rgba(254, 252, 248, 0.14); }
+	html #er-nav.est-colore ~ #wpadminbar .ab-top-menu > li.menupop.hover > .ab-item,
+	html #er-nav.est-colore ~ #wpadminbar .ab-top-menu > li:hover > .ab-item { background: transparent; color: var(--er-papier); }
+	#er-nav.est-colore ~ #wpadminbar #wp-admin-bar-er-chemin,
+	#er-nav.est-colore ~ #wpadminbar #wp-admin-bar-er-chemin:hover,
+	#er-nav.est-colore ~ #wpadminbar #wp-admin-bar-er-chercher,
+	#er-nav.est-colore ~ #wpadminbar #wp-admin-bar-er-chercher:hover,
+	#er-nav.est-colore ~ #wpadminbar #wp-admin-bar-er-chercher.hover,
+	#er-nav.est-colore ~ #wpadminbar #wp-admin-bar-er-attente,
+	#er-nav.est-colore ~ #wpadminbar #wp-admin-bar-er-attente:hover { background: transparent; }
+}
+
+/* Le chemin : l'espace en tête, en gras (« La boutique › Livres »). */
+#wpadminbar #wp-admin-bar-er-chemin .er-chemin .er-chemin-espace { font-weight: 600; color: var(--er-encre); }
+
+/* Le lien pour passer d'une forme à l'autre : sur ordinateur seulement. */
+@media screen and (max-width: 782px) {
+	#wpadminbar #wp-admin-bar-er-nav-forme { display: none; }
+}

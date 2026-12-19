@@ -64,6 +64,8 @@ add_action(
 		if ( is_admin_bar_showing() ) {
 			wp_enqueue_style( 'er-barre', plugins_url( 'assets/css/barre.css', dirname( __DIR__ ) ), array( 'admin-bar', 'er-back-office' ), er_bo_version( 'assets/css/barre.css' ) );
 		}
+		// Le menu par espaces (espaces.php), après la barre : il la colore.
+		wp_enqueue_style( 'er-nav', plugins_url( 'assets/css/nav.css', dirname( __DIR__ ) ), is_admin_bar_showing() ? array( 'er-barre' ) : array( 'er-back-office' ), er_bo_version( 'assets/css/nav.css' ) );
 	}
 );
 

@@ -53,7 +53,7 @@
 
 	<!--
 		Les fonctions du site qui rendent une sortie déjà échappée : les adresses (esc_url) et les composants (la bande,
-		la tête, la fiche). er_attr échappe un texte pour le JSON d'un commentaire de bloc, le seul endroit où il sert.
+		la tête, la fiche, le menu). er_attr échappe un texte pour le JSON d'un commentaire de bloc, le seul endroit où il sert.
 	-->
 	<rule ref="WordPress.Security.EscapeOutput">
 		<properties>
@@ -69,6 +69,7 @@
 				<element value="er_tete_page"/>
 				<element value="er_tete_de_la_page"/>
 				<element value="er_fiche_livre"/>
+				<element value="er_nav_html"/>
 			</property>
 			<property name="customEscapingFunctions" type="array">
 				<element value="er_attr"/>

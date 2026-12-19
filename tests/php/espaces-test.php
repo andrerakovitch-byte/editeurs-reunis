@@ -1,0 +1,110 @@
+<?php
+/**
+ * Le menu par espaces (er-librairie/inc/back-office/espaces.php) : où va chaque entrée, ce qui est choisi, le chemin.
+ *
+ * @package er-librairie
+ */
+
+/**
+ * Un menu comme celui de l'administrateur, dans l'ordre de er_bo_ordre_menu().
+ */
+function er_test_nav_menu() {
+	return array(
+		array( 'Accueil', 'read', 'er-accueil' ),
+		array( 'Tableau de bord', 'read', 'er-tableau' ),
+		array( '', 'read', 'er-filet-1', '', 'wp-menu-separator er-filet' ),
+		array( 'Commandes', 'edit_shop_orders', 'woocommerce' ),
+		array( 'Livres', 'edit_products', 'edit.php?post_type=product' ),
+		array( 'Statistiques', 'view_woocommerce_reports', 'wc-admin&path=/analytics/overview' ),
+		array( 'Événements', 'edit_posts', 'edit.php?post_type=er_evenement' ),
+		array( 'Expositions', 'edit_posts', 'edit.php?post_type=er_exposition' ),
+		array( 'Journal', 'edit_posts', 'edit.php' ),
+		array( 'Vidéos et podcasts', 'edit_posts', 'edit.php?post_type=er_media' ),
+		array( 'Pages', 'edit_pages', 'edit.php?post_type=page' ),
+		array( 'Médias', 'upload_files', 'upload.php' ),
+		array( 'Extensions <span class="update-plugins count-4"><span class="plugin-count">4</span></span>', 'activate_plugins', 'plugins.php' ),
+		array( 'Langues', 'manage_options', 'mlang' ),
+	);
+}
+
+/**
+ * Les sous-menus du menu d'essai.
+ */
+function er_test_nav_sous_menus() {
+	return array(
+		'er-tableau'                 => array( array( 'Les cartes', 'read', 'er-tableau' ), array( 'Mises à jour <span class="update-plugins count-2">2</span>', 'update_core', 'update-core.php' ) ),
+		'woocommerce'                => array( array( 'Toutes les commandes', 'edit_shop_orders', 'wc-orders' ) ),
+		'edit.php?post_type=product' => array(
+			array( 'Tous les livres', 'edit_products', 'edit.php?post_type=product' ),
+			array( 'Ajouter un livre', 'edit_products', 'post-new.php?post_type=product' ),
+			array( 'Auteurs', 'edit_products', 'edit-tags.php?taxonomy=auteur&amp;post_type=product' ),
+			array( 'Couvertures', 'edit_products', 'er-couvertures' ),
+		),
+	);
+}
+
+function test_espaces_chaque_entree_a_son_espace() {
+	egal( 'accueil', er_nav_espace_de( 'er-tableau' ), 'le tableau de bord' );
+	egal( 'boutique', er_nav_espace_de( 'woocommerce' ), 'les commandes' );
+	egal( 'boutique', er_nav_espace_de( 'wc-admin&amp;path=/analytics/overview' ), 'les statistiques' );
+	egal( 'boutique', er_nav_espace_de( 'admin.php?page=wc-settings&tab=checkout&from=PAYMENTS_MENU_ITEM' ), 'les paiements' );
+	egal( 'journal', er_nav_espace_de( 'edit.php' ), 'le journal' );
+	egal( 'evenements', er_nav_espace_de( 'edit.php?post_type=er_exposition' ), 'les expositions' );
+	egal( 'videos', er_nav_espace_de( 'edit.php?post_type=er_media' ), 'les vidéos' );
+	egal( 'site', er_nav_espace_de( 'upload.php' ), 'les médias' );
+	egal( 'reglages', er_nav_espace_de( 'une-extension-inconnue' ), 'ce qui n’est pas prévu' );
+	egal( 4, er_nav_compte( 'Extensions <span class="update-plugins count-4"><span class="plugin-count">4</span></span>' ), 'le nombre' );
+	egal( 0, er_nav_compte( 'Commentaires <span class="awaiting-mod count-0">0</span>' ), 'rien qui attend' );
+}
+
+function test_espaces_rangement_et_page_choisie() {
+	$espaces = er_nav_ranger( er_test_nav_menu(), er_test_nav_sous_menus(), 'edit.php?post_type=product', 'er-couvertures', 'https://exemple.test/wp-admin/edit.php?post_type=product&er_editeur=ymca-press' );
+	egal( array( 'accueil', 'boutique', 'editions', 'journal', 'evenements', 'videos', 'site', 'reglages' ), array_keys( $espaces ), 'les espaces, dans l’ordre' );
+	egal( array( 'Commandes', 'Livres', 'Statistiques' ), array_column( $espaces['boutique'], 'libelle' ), 'la boutique' );
+	egal( array( 'Le catalogue' ), array_column( $espaces['editions'], 'libelle' ), 'les éditions : le catalogue d’YMCA-Press' );
+	egal( 'boutique', er_nav_espace_ici( $espaces ), 'on est dans la boutique' );
+	egal( array( false, true, false ), array_column( $espaces['boutique'], 'ici' ), 'Livres est choisi' );
+	egal( array( false, false, false, true ), array_column( $espaces['boutique'][1]['sous'], 'ici' ), 'les couvertures, dans les livres' );
+	egal( 'https://exemple.test/wp-admin/edit.php?post_type=product&page=er-couvertures', $espaces['boutique'][1]['sous'][3]['adresse'], 'l’adresse d’une page d’extension' );
+	egal( 'https://exemple.test/wp-admin/admin.php?page=wc-orders', $espaces['boutique'][0]['adresse'], 'Commandes mène à sa première page' );
+	egal( 4, $espaces['reglages'][0]['compte'], 'les extensions à mettre à jour' );
+
+	$html = er_nav_html( 'accordeon', $espaces, 'https://exemple.test/' );
+	vrai( false !== strpos( $html, '<details class="er-nav__espace" name="er-espaces" open style="--er-c:#A9564D' ), 'l’accordéon ouvre la boutique' );
+	vrai( 1 === substr_count( $html, ' open style=' ), 'un seul espace ouvert' );
+	vrai( false !== strpos( $html, 'class="er-nav er-nav--accordeon est-colore"' ), 'la barre prend la couleur' );
+	$rail = er_nav_html( 'rail', $espaces, 'https://exemple.test/' );
+	vrai( false !== strpos( $rail, '<p class="er-colonne__titre">La boutique</p>' ), 'la colonne du rail : la boutique' );
+	vrai( 1 === substr_count( $rail, 'er-rail__espace est-ici' ), 'un seul carré choisi' );
+	vrai( false !== strpos( $rail, 'class="est-ici" aria-current="page" href="https://exemple.test/wp-admin/edit.php?post_type=product&amp;page=er-couvertures"' ), 'la page du sous-menu, en gras' );
+}
+
+function test_espaces_catalogue_et_chemin() {
+	$espaces = er_nav_ranger( er_test_nav_menu(), er_test_nav_sous_menus(), 'er-catalogue', '', 'https://exemple.test/wp-admin/edit.php?post_type=product&er_editeur=ymca-press' );
+	egal( 'editions', er_nav_espace_ici( $espaces ), 'le catalogue est aux éditions' );
+	egal( array( false, false, false ), array_column( $espaces['boutique'], 'ici' ), 'pas aux livres de la boutique' );
+	$chemin = er_nav_chemin(
+		array(
+			array(
+				'libelle' => 'Livres',
+				'adresse' => 'x',
+				'livre'   => false,
+			),
+		),
+		$espaces
+	);
+	egal( array( 'Les éditions', 'Le catalogue' ), array_column( $chemin, 'libelle' ), 'le chemin : les éditions, le catalogue' );
+
+	$accueil = er_nav_ranger( er_test_nav_menu(), er_test_nav_sous_menus(), 'er-accueil', 'er-accueil' );
+	egal( array(), $accueil['editions'] ?? array(), 'sans éditeur, pas d’éditions' );
+	$etapes = array(
+		array(
+			'libelle' => 'Accueil',
+			'adresse' => '',
+			'livre'   => false,
+		),
+	);
+	egal( $etapes, er_nav_chemin( $etapes, $accueil ), 'à l’accueil, le chemin ne change pas' );
+	vrai( false === strpos( er_nav_html( 'accordeon', $accueil, 'https://exemple.test/' ), 'est-colore' ), 'à l’accueil, la barre reste de papier' );
+	vrai( false === strpos( er_nav_html( 'accordeon', $accueil, 'https://exemple.test/' ), ' open ' ), 'à l’accueil, aucun espace ouvert' );
+}
