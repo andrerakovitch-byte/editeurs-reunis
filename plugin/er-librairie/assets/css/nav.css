@@ -1,6 +1,6 @@
 /*
  * Le menu par espaces (19 déc. 2026 ; inc/back-office/espaces.php), aux couleurs des aquarelles profondes : le rail
- * (72 + 180 px), retenu après l'essai de l'accordéon. Chaque espace porte ses couleurs en variables : --er-c la couleur
+ * (72 + 224 px), retenu après l'essai de l'accordéon. Chaque espace porte ses couleurs en variables : --er-c la couleur
  * profonde, --er-t la teinte, --er-b le bord des carrés. La page où l'on est prend la couleur profonde, texte en papier ;
  * la barre du haut aussi (--er-esp, posée sur la barre par espaces.php). Sur ordinateur seulement : au téléphone, le
  * menu en pleine page (menu-mobile.php) et la barre de papier restent.
@@ -11,7 +11,9 @@
 @media screen and (min-width: 783px) {
 
 	/* La place du menu : la page, la barre et l'éditeur de blocs se calent dessus ; le menu de WordPress s'efface. */
-	body.er-nav, body.er-nav #wpadminbar { --er-menu: 252px; }
+	/* La colonne est passée de 180 à 224 px (19 déc. : « la plupart des textes ne passent pas ») : les pages, les boutons
+	   « Ajouter » et les sous-pages tiennent sur une ligne. */
+	body.er-nav, body.er-nav #wpadminbar { --er-menu: 296px; }
 	body.er-nav #adminmenumain { display: none; }
 	body.er-nav #wpcontent, body.er-nav #wpfooter { margin-left: var(--er-menu); }
 	body.er-nav:not(.is-fullscreen-mode) .interface-interface-skeleton { left: var(--er-menu); }
@@ -132,7 +134,7 @@
 	}
 	#er-nav .er-rail__site:hover > span[aria-hidden] { background: var(--er-encre-2); }
 
-	#er-nav .er-colonne { flex: none; width: 180px; overflow-y: auto; padding-bottom: 16px; box-sizing: border-box; background: var(--er-t); overscroll-behavior: contain; }
+	#er-nav .er-colonne { flex: none; width: 224px; overflow-y: auto; padding-bottom: 16px; box-sizing: border-box; background: var(--er-t); overscroll-behavior: contain; }
 	#er-nav .er-colonne__titre { margin: 0; padding: 22px 20px 12px; font-size: 16px; font-weight: 600; line-height: 1.3; }
 	#er-nav .er-colonne .er-nav__page { padding: 7px 18px 7px 20px; }
 	#er-nav .er-colonne .er-nav__sous a { padding-left: 49px; }
