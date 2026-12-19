@@ -104,9 +104,21 @@ body.login:not(.interim-login) form .input:focus, body.login:not(.interim-login)
 	box-shadow: none;
 	outline: none;
 }
-body.login:not(.interim-login) form input:-webkit-autofill {
+/*
+ * Le remplissage automatique du navigateur (fond bleu clair) : recouvert d'encre, même quand le champ a le curseur,
+ * ce que WordPress fait pour l'identifiant à l'ouverture de la page. Sans « :focus » ici, la règle du dessus gagnait.
+ */
+body.login:not(.interim-login) form .input:-webkit-autofill, body.login:not(.interim-login) form .input:-webkit-autofill:hover,
+body.login:not(.interim-login) form .input:-webkit-autofill:focus, body.login:not(.interim-login) form input:-webkit-autofill:focus {
 	-webkit-text-fill-color: var(--er-papier);
-	-webkit-box-shadow: 0 0 0 40px var(--er-encre) inset;
+	-webkit-box-shadow: 0 0 0 60px var(--er-encre) inset;
+	box-shadow: 0 0 0 60px var(--er-encre) inset;
+	caret-color: var(--er-papier);
+	transition: background-color 9999s 0s;
+}
+body.login:not(.interim-login) form .input:autofill, body.login:not(.interim-login) form .input:autofill:focus {
+	-webkit-text-fill-color: var(--er-papier);
+	box-shadow: 0 0 0 60px var(--er-encre) inset;
 	caret-color: var(--er-papier);
 }
 body.login:not(.interim-login) .wp-pwd { position: relative; }
@@ -180,7 +192,15 @@ body.login:not(.interim-login) input[type="checkbox"] {
 	border-radius: 0;
 	box-shadow: none;
 }
-body.login:not(.interim-login) input[type="checkbox"]:checked::before { filter: invert(1) brightness(2); margin: -4px 0 0 -4px; }
+/* La coche, dessinée ici en papier : celle de WordPress a changé de couleur d'une version à l'autre. */
+body.login:not(.interim-login) input[type="checkbox"]:checked { background: transparent; border-color: var(--er-papier); }
+body.login:not(.interim-login) input[type="checkbox"]:checked::before {
+	content: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M14.83 4.89l1.34.94-5.81 8.38H9.02L5.78 9.67l1.34-1.25 2.57 2.4z' fill='%23FEFCF8'/%3E%3C/svg%3E");
+	width: 20px;
+	height: 20px;
+	margin: -4px 0 0 -4px;
+	filter: none;
+}
 /* L'aide de WordPress à côté de « Rester connecté » : pas sur la planche. */
 body.login:not(.interim-login) #loginform .forgetmenot button, body.login:not(.interim-login) #loginform .forgetmenot .dashicons { display: none; }
 body.login:not(.interim-login) #nav, body.login:not(.interim-login) #backtoblog,
