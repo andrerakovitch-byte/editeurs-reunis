@@ -140,10 +140,16 @@
 	text-decoration: none;
 	white-space: nowrap;
 }
-.er-accueil .er-accueil__gestes a:hover { color: var(--er-pervenche); }
+/* Les touches de couleur (19 déc. 2026) : le picto dans la couleur profonde de l'espace du geste (--er-c, posée par
+   accueil.php : la boutique, les événements, le journal, les vidéos), un trait de sa teinte dessous ; au survol, le
+   texte et le trait prennent la couleur pleine. */
+.er-accueil .er-accueil__gestes a {
+	padding-bottom: 5px;
+	box-shadow: inset 0 -2px 0 var(--er-b, transparent);
+}
+.er-accueil .er-accueil__gestes a:hover { color: var(--er-c, var(--er-pervenche)); box-shadow: inset 0 -2px 0 var(--er-c, transparent); }
 .er-accueil .er-accueil__gestes a:focus { box-shadow: none; outline: 2px solid var(--er-pervenche); outline-offset: 4px; }
-.er-accueil .er-accueil__gestes .er-accueil__picto { flex: none; color: var(--er-encre-2); }
-.er-accueil .er-accueil__gestes a:hover .er-accueil__picto { color: var(--er-pervenche); }
+.er-accueil .er-accueil__gestes .er-accueil__picto { flex: none; color: var(--er-c, var(--er-encre-2)); }
 .er-accueil .er-accueil__nombre { margin-left: 4px; color: var(--er-pervenche); }
 
 /* En bas, le tableau de bord. */
@@ -162,6 +168,7 @@
 	.er-accueil ul.er-accueil__gestes { display: block; margin-top: 22px; border-top: 1px solid var(--er-encre); text-align: left; }
 	.er-accueil ul.er-accueil__gestes li { border-bottom: 1px solid var(--er-filet); }
 	.er-accueil .er-accueil__gestes a { display: flex; gap: 12px; height: 52px; font-size: 16px; }
+	.er-accueil .er-accueil__gestes a, .er-accueil .er-accueil__gestes a:hover { padding-bottom: 0; box-shadow: none; }
 	.er-accueil .er-accueil__nombre { margin-left: auto; }
 	.er-accueil p.er-accueil__tableau { padding-top: 36px; }
 }
