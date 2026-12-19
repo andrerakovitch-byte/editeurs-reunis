@@ -221,6 +221,7 @@
 	font-size: 12px;
 	font-weight: 600;
 }
+.er-ann__nom { min-width: 0; }
 .er-ann__etapes li.est-fait .er-ann__rond { background: var(--er-encre); border-color: var(--er-encre); color: var(--er-papier); }
 
 .er-ann__corps {
@@ -252,6 +253,9 @@
 	font-size: 14px;
 	background: var(--er-blanc);
 }
+/* Même hauteur pour les champs et les listes, sinon les étiquettes d'une rangée se décalent. */
+.er-ann__champ input:not([type="radio"]):not([type="checkbox"]):not([type="hidden"]), .er-ann__champ select { height: 44px; line-height: 28px; }
+.er-ann__champ select { padding-right: 28px; }
 .er-ann__champ input.er-ann__titre { min-height: 46px; font-size: 18px; }
 .er-ann__rangee { display: flex; flex-wrap: wrap; gap: 0 16px; align-items: flex-end; }
 .er-ann__rangee > * { flex: 1 1 160px; }
@@ -318,7 +322,7 @@
 }
 .er-jetons__jeton button { padding: 0 4px; background: none; border: 0; font-size: 15px; line-height: 1; color: var(--er-discret); cursor: pointer; }
 .er-jetons__jeton button:hover { color: var(--er-encre); }
-.er-ann__champ .er-jetons input.er-jetons__saisie { flex: 1 1 160px; width: auto; min-height: 26px; padding: 2px 4px; border: 0; box-shadow: none; background: transparent; }
+.er-ann .er-ann__champ .er-jetons input.er-jetons__saisie { flex: 1 1 160px; width: auto; min-width: 60px; height: 28px; min-height: 0; padding: 2px 4px; line-height: 24px; border: 0; box-shadow: none; background: transparent; }
 
 /* Vérifier et publier. */
 .er-ann__verif { padding: 14px 0; border-top: 1px solid var(--er-filet); }
@@ -357,8 +361,14 @@
 
 @media (max-width: 1100px) {
 	.er-ann__corps { grid-template-columns: minmax(0, 1fr); }
+	/* L'étape en cours prend la place de son nom ; les autres ne gardent que leur rond. */
 	.er-ann__etapes { gap: 8px; }
-	.er-ann__etapes li > span, .er-ann__etapes li > button { font-size: 0; }
-	.er-ann__etapes li.est-ici > * { font-size: 14px; }
-	.er-ann__rond { font-size: 12px; }
+	.er-ann__etapes li { flex: 1 1 0; min-width: 24px; }
+	.er-ann__etapes li.est-ici { flex: 0 1 auto; }
+	.er-ann__etapes li:not(.est-ici) .er-ann__nom { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+	.er-ann__etapes li.est-ici .er-ann__nom { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+}
+@media (max-width: 782px) {
+	/* En 16 px, l'iPhone ne zoome plus sur le champ qu'on touche. */
+	.er-ann__champ input:not([type="radio"]):not([type="checkbox"]):not([type="hidden"]):not(.er-ann__titre), .er-ann__champ select, .er-ann__champ textarea { font-size: 16px; }
 }
