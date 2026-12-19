@@ -190,7 +190,8 @@ function er_barre_chemin() {
 	if ( $etapes && function_exists( 'er_nav_donnees' ) ) {
 		$etapes = er_nav_chemin( $etapes, er_nav_donnees() );
 	}
-	return $etapes;
+	// Une page hors du menu (une conversation de l'assistant) dit elle-même son chemin.
+	return apply_filters( 'er_barre_chemin', $etapes );
 }
 
 /**
@@ -354,7 +355,8 @@ add_action(
 		} else {
 			$invite = __( 'Chercher un article, un événement, une page', 'er-librairie' );
 		}
-		$formulaire = '<form class="er-chercher" role="search" method="get" action="' . esc_url( admin_url( 'edit.php' ) ) . '">'
+		$demander   = is_admin() && function_exists( 'er_ia_peut' ) && er_ia_peut() ? ' data-demander' : '';
+		$formulaire = '<form class="er-chercher" role="search" method="get" action="' . esc_url( admin_url( 'edit.php' ) ) . '"' . $demander . '>'
 			. ( $livres ? '<input type="hidden" name="post_type" value="product">' : '' )
 			. '<input id="er-chercher-champ" class="er-chercher-champ" type="text" name="s" autocomplete="off" spellcheck="false"'
 			. ' placeholder="' . esc_attr( $invite ) . '" aria-label="' . esc_attr( $invite ) . '" role="combobox"'
@@ -397,6 +399,11 @@ function er_barre_script() {
 				? __( 'Tous les livres pour « %s » · Entrée', 'er-librairie' )
 				/* translators: %s : ce qui a été tapé. */
 				: __( 'Tous les articles pour « %s » · Entrée', 'er-librairie' ),
+			// L'assistant, dans le back-office : la première ligne des résultats lui pose la question.
+			/* translators: %s : ce qui a été tapé. */
+			'demander'     => __( 'Demander à l’assistant : « %s »', 'er-librairie' ),
+			'demanderSous' => __( 'Il cherche dans le back-office et sur le web, et te répond.', 'er-librairie' ),
+			'entree'       => __( 'Entrée', 'er-librairie' ),
 		)
 	);
 }
@@ -501,6 +508,7 @@ function er_barre_ligne_livre( $id ) {
 				)
 			)
 		),
+		'id'      => (int) $id,
 		'adresse' => $adresse,
 		'livre'   => true,
 		'image'   => (string) get_the_post_thumbnail_url( $id, 'thumbnail' ),
@@ -541,6 +549,7 @@ function er_barre_commandes( $q ) {
 		/* translators: 1 : le numéro de la commande ; 2 : le nom du client. */
 		$titre    = sprintf( __( 'n° %1$s · %2$s', 'er-librairie' ), $commande->get_order_number(), $nom );
 		$lignes[] = array(
+			'id'      => (int) $commande->get_id(),
 			'titre'   => $titre,
 			'sous'    => implode( ', ', array_filter( array( $quoi, wc_get_order_status_name( $commande->get_status() ) ) ) ),
 			'adresse' => $commande->get_edit_order_url(),
@@ -550,122 +559,132 @@ function er_barre_commandes( $q ) {
 	return $lignes;
 }
 
+/**
+ * Ce qu'une recherche trouve, par groupes, parmi ce que la personne a le droit de modifier : les livres, les auteurs,
+ * les commandes, les articles (la barre, et l'assistant, qui s'en sert aussi).
+ *
+ * @param string $q Ce qui a été tapé (deux caractères au moins).
+ * @return array[] Les groupes : titre, items (id, titre, sous, adresse, livre, image).
+ */
+function er_barre_groupes( $q ) {
+	$groupes = array();
+
+	if ( current_user_can( 'edit_products' ) ) {
+		$termes  = get_terms(
+			array(
+				'taxonomy'   => 'auteur',
+				'name__like' => $q,
+				'number'     => 5,
+				'hide_empty' => false,
+				'orderby'    => 'count',
+				'order'      => 'DESC',
+				'lang'       => '',
+			)
+		);
+		$termes  = is_array( $termes ) ? $termes : array();
+		$lignes  = array_values( array_filter( array_map( 'er_barre_ligne_livre', er_barre_livres( $q, wp_list_pluck( $termes, 'term_id' ) ) ) ) );
+		$auteurs = array();
+		foreach ( array_slice( $termes, 0, 3 ) as $terme ) {
+			$requete   = new WP_Query(
+				array(
+					'post_type'      => 'product',
+					'post_status'    => array( 'publish', 'draft', 'pending', 'private', 'future' ),
+					'posts_per_page' => 1,
+					'fields'         => 'ids',
+					'lang'           => '',
+					'tax_query'      => array( // phpcs:ignore WordPress.DB.SlowDBQuery
+						array(
+							'taxonomy' => 'auteur',
+							'terms'    => array( $terme->term_id ),
+						),
+					),
+				)
+			);
+			$n         = (int) $requete->found_posts;
+			// Ses livres ; s'il n'en a aucun à la librairie (l'auteur d'un article, d'une conférence), sa fiche.
+			$fiche     = get_edit_term_link( $terme, 'auteur' );
+			$auteurs[] = array(
+				'id'      => (int) $terme->term_id,
+				'titre'   => html_entity_decode( $terme->name, ENT_QUOTES, 'UTF-8' ),
+				/* translators: %s : le nombre de livres. */
+				'sous'    => $n ? sprintf( _n( '%s livre', '%s livres', $n, 'er-librairie' ), number_format_i18n( $n ) ) : __( 'Aucun livre à la librairie', 'er-librairie' ),
+				'adresse' => $n || ! $fiche ? admin_url( 'edit.php?post_type=product&taxonomy=auteur&term=' . rawurlencode( $terme->slug ) ) : $fiche,
+				'livre'   => false,
+			);
+		}
+		if ( $lignes ) {
+			$groupes[] = array(
+				'titre' => __( 'Livres', 'er-librairie' ),
+				'items' => $lignes,
+			);
+		}
+		if ( $auteurs ) {
+			$groupes[] = array(
+				'titre' => __( 'Auteurs', 'er-librairie' ),
+				'items' => $auteurs,
+			);
+		}
+	}
+
+	if ( current_user_can( 'edit_shop_orders' ) ) {
+		$commandes = er_barre_commandes( $q );
+		if ( $commandes ) {
+			$groupes[] = array(
+				'titre' => __( 'Commandes', 'er-librairie' ),
+				'items' => $commandes,
+			);
+		}
+	}
+
+	if ( current_user_can( 'edit_posts' ) && er_barre_types_redaction() ) {
+		$lignes = array();
+		$ids    = get_posts(
+			array(
+				'post_type'      => er_barre_types_redaction(),
+				'post_status'    => array( 'publish', 'draft', 'pending', 'private', 'future' ),
+				's'              => $q,
+				'search_columns' => array( 'post_title' ),
+				'posts_per_page' => 5,
+				'fields'         => 'ids',
+				'no_found_rows'  => true,
+				'lang'           => '',
+				'orderby'        => 'date',
+				'order'          => 'DESC',
+			)
+		);
+		foreach ( $ids as $id ) {
+			$adresse = get_edit_post_link( $id, 'raw' );
+			if ( ! $adresse ) {
+				continue;
+			}
+			$type     = get_post_type_object( get_post_type( $id ) );
+			$etat     = get_post_status( $id );
+			$statut   = 'publish' !== $etat && get_post_status_object( $etat ) ? get_post_status_object( $etat )->label : '';
+			$lignes[] = array(
+				'id'      => (int) $id,
+				'titre'   => html_entity_decode( get_post_field( 'post_title', $id ), ENT_QUOTES, 'UTF-8' ),
+				'sous'    => implode( ' · ', array_filter( array( $type ? $type->labels->singular_name : '', $statut ) ) ),
+				'adresse' => $adresse,
+				'livre'   => false,
+			);
+		}
+		if ( $lignes ) {
+			$groupes[] = array(
+				'titre' => __( 'Journal, événements, pages', 'er-librairie' ),
+				'items' => $lignes,
+			);
+		}
+	}
+
+	return $groupes;
+}
+
 // La recherche de la barre : ce que la personne a le droit de modifier, par groupes.
 add_action(
 	'wp_ajax_er_barre_chercher',
 	function () {
 		check_ajax_referer( 'er_barre', 'jeton' );
 		$q = isset( $_GET['q'] ) ? trim( sanitize_text_field( wp_unslash( $_GET['q'] ) ) ) : '';
-		if ( mb_strlen( $q ) < 2 ) {
-			wp_send_json_success( array( 'groupes' => array() ) );
-		}
-		$groupes = array();
-
-		if ( current_user_can( 'edit_products' ) ) {
-			$termes  = get_terms(
-				array(
-					'taxonomy'   => 'auteur',
-					'name__like' => $q,
-					'number'     => 5,
-					'hide_empty' => false,
-					'orderby'    => 'count',
-					'order'      => 'DESC',
-					'lang'       => '',
-				)
-			);
-			$termes  = is_array( $termes ) ? $termes : array();
-			$lignes  = array_values( array_filter( array_map( 'er_barre_ligne_livre', er_barre_livres( $q, wp_list_pluck( $termes, 'term_id' ) ) ) ) );
-			$auteurs = array();
-			foreach ( array_slice( $termes, 0, 3 ) as $terme ) {
-				$requete   = new WP_Query(
-					array(
-						'post_type'      => 'product',
-						'post_status'    => array( 'publish', 'draft', 'pending', 'private', 'future' ),
-						'posts_per_page' => 1,
-						'fields'         => 'ids',
-						'lang'           => '',
-						'tax_query'      => array( // phpcs:ignore WordPress.DB.SlowDBQuery
-							array(
-								'taxonomy' => 'auteur',
-								'terms'    => array( $terme->term_id ),
-							),
-						),
-					)
-				);
-				$n         = (int) $requete->found_posts;
-				// Ses livres ; s'il n'en a aucun à la librairie (l'auteur d'un article, d'une conférence), sa fiche.
-				$fiche     = get_edit_term_link( $terme, 'auteur' );
-				$auteurs[] = array(
-					'titre'   => html_entity_decode( $terme->name, ENT_QUOTES, 'UTF-8' ),
-					/* translators: %s : le nombre de livres. */
-					'sous'    => $n ? sprintf( _n( '%s livre', '%s livres', $n, 'er-librairie' ), number_format_i18n( $n ) ) : __( 'Aucun livre à la librairie', 'er-librairie' ),
-					'adresse' => $n || ! $fiche ? admin_url( 'edit.php?post_type=product&taxonomy=auteur&term=' . rawurlencode( $terme->slug ) ) : $fiche,
-					'livre'   => false,
-				);
-			}
-			if ( $lignes ) {
-				$groupes[] = array(
-					'titre' => __( 'Livres', 'er-librairie' ),
-					'items' => $lignes,
-				);
-			}
-			if ( $auteurs ) {
-				$groupes[] = array(
-					'titre' => __( 'Auteurs', 'er-librairie' ),
-					'items' => $auteurs,
-				);
-			}
-		}
-
-		if ( current_user_can( 'edit_shop_orders' ) ) {
-			$commandes = er_barre_commandes( $q );
-			if ( $commandes ) {
-				$groupes[] = array(
-					'titre' => __( 'Commandes', 'er-librairie' ),
-					'items' => $commandes,
-				);
-			}
-		}
-
-		if ( current_user_can( 'edit_posts' ) && er_barre_types_redaction() ) {
-			$lignes = array();
-			$ids    = get_posts(
-				array(
-					'post_type'      => er_barre_types_redaction(),
-					'post_status'    => array( 'publish', 'draft', 'pending', 'private', 'future' ),
-					's'              => $q,
-					'search_columns' => array( 'post_title' ),
-					'posts_per_page' => 5,
-					'fields'         => 'ids',
-					'no_found_rows'  => true,
-					'lang'           => '',
-					'orderby'        => 'date',
-					'order'          => 'DESC',
-				)
-			);
-			foreach ( $ids as $id ) {
-				$adresse = get_edit_post_link( $id, 'raw' );
-				if ( ! $adresse ) {
-					continue;
-				}
-				$type     = get_post_type_object( get_post_type( $id ) );
-				$etat     = get_post_status( $id );
-				$statut   = 'publish' !== $etat && get_post_status_object( $etat ) ? get_post_status_object( $etat )->label : '';
-				$lignes[] = array(
-					'titre'   => html_entity_decode( get_post_field( 'post_title', $id ), ENT_QUOTES, 'UTF-8' ),
-					'sous'    => implode( ' · ', array_filter( array( $type ? $type->labels->singular_name : '', $statut ) ) ),
-					'adresse' => $adresse,
-					'livre'   => false,
-				);
-			}
-			if ( $lignes ) {
-				$groupes[] = array(
-					'titre' => __( 'Journal, événements, pages', 'er-librairie' ),
-					'items' => $lignes,
-				);
-			}
-		}
-
-		wp_send_json_success( array( 'groupes' => $groupes ) );
+		wp_send_json_success( array( 'groupes' => mb_strlen( $q ) < 2 ? array() : er_barre_groupes( $q ) ) );
 	}
 );

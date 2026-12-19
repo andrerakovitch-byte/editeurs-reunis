@@ -529,6 +529,12 @@ if ( ! function_exists( 'determine_locale' ) ) {
 	}
 }
 
+if ( ! function_exists( 'is_user_logged_in' ) ) {
+	function is_user_logged_in() {
+		return false;
+	}
+}
+
 /* Les fichiers testés ------------------------------------------------------------------------------------------ */
 
 foreach ( array(
@@ -565,6 +571,7 @@ foreach ( array(
 	'plugin/er-librairie/inc/back-office/accueil.php',
 	'plugin/er-librairie/inc/back-office/evenements-liste.php',
 	'plugin/er-librairie/inc/back-office/evenements-annoncer.php',
+	'plugin/er-librairie/inc/assistant/assistant.php',
 	'theme/editeurs-reunis/inc/bande.php',
 	'theme/editeurs-reunis/inc/tete.php',
 	'theme/editeurs-reunis/inc/fil.php',

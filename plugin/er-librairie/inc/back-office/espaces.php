@@ -478,7 +478,9 @@ function er_nav_html( $espaces, $site, $permis = array() ) {
 	$bouton = er_nav_ajout_de( $ici, $permis );
 	$h     .= '<div class="er-colonne"' . er_nav_style( $ici ) . '><p class="er-colonne__titre">' . esc_html( $defs[ $ici ]['nom'] ) . '</p>'
 		. ( $bouton ? '<a class="er-colonne__ajouter" href="' . esc_url( $bouton['adresse'] ) . '">' . er_nav_picto( 'plus', 16, 'er-colonne__plus' ) . esc_html( $bouton['bouton'] ) . '</a>' : '' )
-		. '<ul class="er-nav__pages">' . er_nav_lignes( $espaces[ $ici ], true ) . '</ul></div>';
+		. '<ul class="er-nav__pages">' . er_nav_lignes( $espaces[ $ici ], true ) . '</ul>'
+		// Sous les pages, ce qu'un module y ajoute (à l'accueil, les conversations de l'assistant) : du HTML échappé.
+		. apply_filters( 'er_nav_colonne_fin', '', $ici ) . '</div>';
 	if ( $permis ) {
 		$h .= '<div class="er-colonne er-colonne--ajouts"' . er_nav_style( 'accueil' ) . '><p class="er-colonne__titre">' . esc_html__( 'Ajouter', 'er-librairie' ) . '</p><ul class="er-nav__pages">';
 		foreach ( $permis as $cle => $ajout ) {
@@ -527,6 +529,10 @@ function er_nav_ou() {
 		}
 	}
 	// phpcs:enable
+	// Une page hors du menu (une conversation de l'assistant) : rien n'est marqué, on reste à l'accueil.
+	if ( 'er-assistant' === (string) $plugin_page ) {
+		return array( 'er-assistant', 'er-assistant' );
+	}
 	$haut = '';
 	foreach ( (array) $menu as $item ) {
 		$slug = (string) ( $item[2] ?? '' );

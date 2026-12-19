@@ -70,6 +70,12 @@
 				<element value="er_tete_de_la_page"/>
 				<element value="er_fiche_livre"/>
 				<element value="er_nav_html"/>
+				<element value="er_ia_accueil_boite"/>
+				<element value="er_ia_accueil_idees"/>
+				<element value="er_ia_colonne"/>
+				<element value="er_ia_boite_reponse"/>
+				<element value="er_ia_picto"/>
+				<element value="er_ia_style"/>
 			</property>
 			<property name="customEscapingFunctions" type="array">
 				<element value="er_attr"/>

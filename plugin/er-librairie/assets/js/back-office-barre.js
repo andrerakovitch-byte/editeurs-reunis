@@ -54,9 +54,45 @@
 			}
 		}
 
+		// Avec l'assistant (data-demander), la première ligne propose de lui poser la question : assistant.js écoute
+		// l'événement « er-demander » sur le formulaire.
+		function demander( q ) {
+			ouvrir( false );
+			formulaire.dispatchEvent( new CustomEvent( 'er-demander', { detail: { texte: q } } ) );
+		}
+
+		function ligneDemander( q ) {
+			var a = element( 'a', 'er-chercher-ligne er-chercher-demander' );
+			a.href = '#';
+			a.id = prefixe + lignes.length;
+			a.setAttribute( 'role', 'option' );
+			a.setAttribute( 'aria-selected', 'false' );
+			a.dataset.demander = q;
+			var textes = element( 'span', 'er-chercher-textes' );
+			textes.appendChild( element( 'span', 'er-chercher-titre', ( reglages.demander || '%s' ).replace( '%s', q ) ) );
+			if ( reglages.demanderSous ) {
+				textes.appendChild( element( 'span', 'er-chercher-sous', reglages.demanderSous ) );
+			}
+			a.appendChild( textes );
+			var mac = /Mac|iPhone|iPad/.test( navigator.platform || navigator.userAgent || '' );
+			a.appendChild( element( 'kbd', 'er-chercher-touche-demander', ( mac ? '⌘' : 'Ctrl' ) + ' ' + ( reglages.entree || 'Entrée' ) ) );
+			a.addEventListener( 'click', function ( e ) {
+				e.preventDefault();
+				demander( q );
+			} );
+			a.addEventListener( 'mousemove', function () {
+				marquer( lignes.indexOf( a ) );
+			} );
+			panneau.appendChild( a );
+			lignes.push( a );
+		}
+
 		function afficher( groupes, q ) {
 			panneau.textContent = '';
 			lignes = [];
+			if ( formulaire.hasAttribute( 'data-demander' ) ) {
+				ligneDemander( q );
+			}
 			if ( ! groupes.length ) {
 				panneau.appendChild( element( 'p', 'er-chercher-rien', ( reglages.rien || '' ).replace( '%s', q ) ) );
 			}
@@ -147,9 +183,22 @@
 			} else if ( 'ArrowUp' === e.key && lignes.length ) {
 				e.preventDefault();
 				marquer( Math.max( choix - 1, -1 ) );
+			} else if ( 'Enter' === e.key && ( e.metaKey || e.ctrlKey ) ) {
+				// ⌘ Entrée : la question part à l'assistant (assistant.js) ; rien à faire ici.
+				return;
 			} else if ( 'Enter' === e.key && choix >= 0 && lignes[ choix ] && ! panneau.hidden ) {
 				e.preventDefault();
-				window.location.href = lignes[ choix ].href;
+				if ( lignes[ choix ].dataset.demander ) {
+					demander( lignes[ choix ].dataset.demander );
+				} else {
+					window.location.href = lignes[ choix ].href;
+				}
+			} else if ( 'Enter' === e.key && 'TEXTAREA' === champ.tagName && ! e.shiftKey ) {
+				// La grande boîte de l'accueil est une zone de texte : Entrée y cherche, Maj Entrée va à la ligne.
+				e.preventDefault();
+				if ( champ.value.trim() ) {
+					formulaire.submit();
+				}
 			} else if ( 'Escape' === e.key && ! panneau.hidden ) {
 				e.stopPropagation();
 				ouvrir( false );

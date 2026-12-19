@@ -118,6 +118,10 @@
 	cursor: pointer;
 }
 
+/* Sans clé, l'administrateur voit où brancher l'assistant. */
+.er-accueil p.er-accueil__brancher { margin: 12px 0 0; font-size: 13px; text-align: right; }
+.er-accueil p.er-accueil__brancher a { color: var(--er-pervenche); text-decoration: none; }
+
 /* Les gestes : des mots, un picto, rien autour. */
 .er-accueil ul.er-accueil__gestes {
 	display: flex;

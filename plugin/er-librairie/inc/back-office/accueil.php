@@ -99,7 +99,17 @@ function er_accueil_page() {
 	echo '<h1 class="er-accueil__bonjour">' . esc_html( sprintf( __( 'Bonjour, %s', 'er-librairie' ), er_tdb_prenom( wp_get_current_user() ) ) ) . '</h1>';
 	echo '<p class="er-accueil__phrase">' . esc_html( er_tdb_phrase() ) . '</p>';
 
-	if ( '' !== $invite ) {
+	// Avec l'assistant (A1 retravaillé, 19 déc.) : une seule boîte pour chercher ou demander.
+	$assistant = function_exists( 'er_ia_peut' ) && er_ia_peut();
+	if ( $assistant ) {
+		echo er_ia_accueil_boite( $invite, $livres ); // phpcs:ignore WordPress.Security.EscapeOutput -- du HTML échappé.
+	} elseif ( '' !== $invite ) {
+		// Sans clé, l'administrateur voit où brancher l'assistant.
+		$brancher = '';
+		if ( current_user_can( 'manage_options' ) && function_exists( 'er_ia_cle' ) && '' === er_ia_cle() ) {
+			$brancher = '<p class="er-accueil__brancher"><a href="' . esc_url( admin_url( 'options-general.php?page=er-assistant-reglages' ) ) . '">'
+				. esc_html__( 'Brancher l’assistant : il manque sa clé →', 'er-librairie' ) . '</a></p>';
+		}
 		echo '<form class="er-chercher er-chercher--accueil" role="search" method="get" action="' . esc_url( admin_url( 'edit.php' ) ) . '">'
 			. ( $livres ? '<input type="hidden" name="post_type" value="product">' : '' )
 			. er_accueil_picto( 'loupe' ) // phpcs:ignore WordPress.Security.EscapeOutput -- un SVG fixe.
@@ -108,7 +118,7 @@ function er_accueil_page() {
 			. ' aria-autocomplete="list" aria-expanded="false" aria-controls="er-accueil-resultats">'
 			. '<kbd class="er-chercher-touche" aria-hidden="true">/</kbd>'
 			. '<div id="er-accueil-resultats" class="er-chercher-resultats" role="listbox" hidden></div>'
-			. '</form>';
+			. '</form>' . $brancher; // phpcs:ignore WordPress.Security.EscapeOutput -- un lien échappé.
 	}
 
 	$gestes = er_accueil_gestes();
@@ -120,6 +130,9 @@ function er_accueil_page() {
 				. ( $nombre ? '<span class="er-accueil__nombre">' . esc_html( number_format_i18n( $nombre ) ) . '</span>' : '' ) . '</a></li>';
 		}
 		echo '</ul>';
+	}
+	if ( $assistant ) {
+		echo er_ia_accueil_idees(); // phpcs:ignore WordPress.Security.EscapeOutput -- du HTML échappé.
 	}
 	echo '</div>';
 	echo '<p class="er-accueil__tableau"><a href="' . esc_url( admin_url( 'admin.php?page=er-tableau' ) ) . '">' . esc_html__( 'Le tableau de bord →', 'er-librairie' ) . '</a></p>';

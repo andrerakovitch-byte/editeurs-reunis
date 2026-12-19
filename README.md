@@ -864,6 +864,22 @@ Dessiné sur le canevas « Le site au propre », page « Le back-office » (17 d
   s'efface sur cette page), les gestes courants selon les droits (ajouter un livre, préparer les commandes et leur
   nombre, annoncer une rencontre, ajouter une exposition, écrire dans le journal, ajouter une vidéo), en simples mots ;
   en bas, « Le tableau de bord → ». Le tableau de bord suit dans le menu et s'intitule désormais « Tableau de bord ».
+- **L'assistant** (19 déc. 2026, `inc/assistant/`, `assets/js/assistant.js`, `assets/css/assistant.css`) : Claude
+  (Opus 5.5 par défaut), par l'API d'Anthropic, côté serveur. Trois scènes : à l'accueil, la grande recherche devient
+  une boîte où l'on cherche (Entrée) ou demande (« Demander », ⌘ Entrée, ou la première ligne des résultats), avec une
+  photo ou un PDF joint, et ce que l'assistant peut prendre en charge d'après les vraies données (les fiches sans
+  année, une recherche restée vide, la prochaine rencontre) ; la conversation sur sa page (`admin.php?page=er-assistant`),
+  les dernières dans la colonne du menu de l'accueil ; partout ailleurs, le panneau à droite (le bouton en bas à
+  droite, ou ⌘ J), qui sait sur quelle page on est et reste ouvert d'une page à l'autre ; l'horloge rouvre les
+  conversations. Il lit avec les droits de la personne (la recherche du back-office, les fiches, les fiches
+  incomplètes, les commandes, les ventes, les recherches sans résultat, les rencontres, le journal, un contenu), cherche
+  et lit sur le web, montre des livres ou des commandes en cartes. Il ne change rien sans un clic : enregistrer un
+  brouillon d'article ou de page, terminer une commande, compléter des fiches (année, ISBN, éditeur…, chaque valeur avec
+  sa source). Il ne publie pas, ne supprime pas, ne touche pas aux prix et n'écrit à personne. Le serveur avance un pas
+  à la fois (`moteur.php`, éprouvé sans réseau par `tests/php/assistant-test.php`) ; les conversations sont des
+  contenus privés (`er_conversation`) que seule leur autrice voit. Réglages › L'assistant : la clé (ou
+  `ER_ANTHROPIC_CLE` dans wp-config.php, ou `ANTHROPIC_API_KEY` dans l'environnement), le modèle, la réflexion, le
+  plafond de dépense du mois (40 $ par défaut), le web ; la dépense du mois et le journal des gestes confirmés.
 
 ## Déployer chez Kinsta
 
