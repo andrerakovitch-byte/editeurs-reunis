@@ -233,7 +233,7 @@
 	#er-nav.est-colore ~ #wpadminbar { background: var(--er-esp); border-bottom-color: var(--er-esp); }
 	#er-nav.est-colore ~ #wpadminbar #wp-admin-bar-site-name > .ab-item,
 	#er-nav.est-colore ~ #wpadminbar #wp-admin-bar-site-name .er-barre-logo { color: var(--er-papier); }
-	#er-nav.est-colore ~ #wpadminbar .er-barre-logo--ia .ia-nom > .ia-nom__ia { color: #C9D3FA; }
+	#er-nav.est-colore ~ #wpadminbar .er-barre-logo--ia .ia-nom > .ia-nom__ia { color: var(--er-esp-pale, #C9D3FA); }
 	#er-nav.est-colore ~ #wpadminbar #wp-admin-bar-er-chemin::before,
 	#er-nav.est-colore ~ #wpadminbar #wp-admin-bar-er-attente::after { background: rgba(254, 252, 248, 0.35); }
 	#er-nav.est-colore ~ #wpadminbar #wp-admin-bar-er-chemin .er-chemin a,

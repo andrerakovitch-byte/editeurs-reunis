@@ -63,17 +63,18 @@
 #wpadminbar #wp-admin-bar-site-name .er-barre-logo { display: inline-block; white-space: nowrap; letter-spacing: -0.01em; }
 
 /* Le logo devient BerdIAev (André, 19 déc. 2026, au soir) : son nom seul, sans son visage (« juste la typo pas le
-   picto »), tout en Inter, « IA » en pervenche (en pervenche claire sur une barre colorée). La couleur du nom reste celle
+   picto »), en grand (« tu peux agrandir le logo »), tout en Inter, « IA » en pervenche ; sur une barre colorée, la couleur
+   de la barre, pâlie (nav.css). La couleur du nom reste celle
    des règles du logo : l'encre sur le papier, le papier sur une barre colorée. Les styles de assistant.css ne sont pas
    chargés sur le site : la barre redit les siens. */
 html body #wpadminbar #wp-admin-bar-site-name .er-barre-logo.er-barre-logo--ia {
 	display: inline-block;
 	vertical-align: baseline;
 	font-family: var(--er-inter);
-	font-size: 18px;
+	font-size: 24px;
 	font-weight: 600;
 	line-height: inherit;
-	letter-spacing: -0.005em;
+	letter-spacing: -0.015em;
 	font-feature-settings: normal;
 }
 #wpadminbar .er-barre-logo--ia .ia-nom { font: inherit; white-space: nowrap; }

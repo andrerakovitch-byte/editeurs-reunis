@@ -650,15 +650,18 @@ add_filter(
 	}
 );
 
-// Le menu, juste avant la barre du haut (WordPress l'écrit au rang 0) : la barre prend la couleur de l'espace.
+// Le menu, juste avant la barre du haut (WordPress l'écrit au rang 0) : la barre prend la couleur de l'espace ; le
+// « IA » du logo, la même couleur, pâlie (le bord de l'espace : André, 19 déc. 2026, « la couleur fade du IA change
+// selon la couleur environnante »).
 add_action(
 	'in_admin_header',
 	function () {
 		$espaces = er_nav_donnees();
 		$ici     = er_nav_espace_ici( $espaces );
 		$couleur = er_nav_espaces()[ $ici ]['couleur'] ?? '';
+		$pale    = er_nav_espaces()[ $ici ]['bord'] ?? '';
 		if ( '' !== $couleur ) {
-			echo '<style id="er-nav-barre">#wpadminbar{--er-esp:' . esc_attr( $couleur ) . '}</style>';
+			echo '<style id="er-nav-barre">#wpadminbar{--er-esp:' . esc_attr( $couleur ) . ( '' !== $pale ? ';--er-esp-pale:' . esc_attr( $pale ) : '' ) . '}</style>';
 		}
 		echo er_nav_html( $espaces, home_url( '/' ), er_nav_ajouts_permis( 'current_user_can' ) );
 	},
