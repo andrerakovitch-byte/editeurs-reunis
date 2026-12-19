@@ -397,7 +397,7 @@ body.login:not(.interim-login) .er-connexion-photo:first-child { opacity: 1; vis
 		inset: auto;
 	}
 	body.login:not(.interim-login) .er-connexion-logo {
-		margin: auto 0 26px;
+		margin: auto 0 48px; /* L'espace d'avant le retrait du filet (43 px), et le logo un peu plus haut. */
 		font-size: calc((100vw - 2 * var(--er-marge)) / 8.09);
 	}
 
