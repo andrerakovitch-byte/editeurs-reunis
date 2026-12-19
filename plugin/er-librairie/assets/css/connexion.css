@@ -377,6 +377,45 @@ body.login:not(.interim-login) .er-connexion-photo:first-child { opacity: 1; vis
  * suivent le fil de la page au lieu d'être posés à des hauteurs fixes : rien ne se chevauche, même avec un message
  * d'erreur ou un petit écran.
  */
+/*
+ * Sur ordinateur, la ligne du bas suit les colonnes du formulaire (piste A, 19 déc.) : « Rester connecté » sous
+ * l'identifiant, « Mot de passe oublié ? » sous le mot de passe, les langues sous « Se connecter ».
+ */
+@media (min-width: 782px) {
+	body.login:not(.interim-login) #loginform {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+		gap: 26px 40px;
+		bottom: 34px;
+	}
+	body.login:not(.interim-login) #loginform > p:first-of-type { grid-column: 1; grid-row: 1; }
+	body.login:not(.interim-login) #loginform .user-pass-wrap { grid-column: 2; grid-row: 1; }
+	body.login:not(.interim-login) #loginform .submit { grid-column: 3; grid-row: 1; align-self: end; }
+	body.login:not(.interim-login) #loginform .forgetmenot {
+		position: static;
+		grid-column: 1;
+		grid-row: 2;
+		align-self: end;
+		min-height: 0;
+	}
+	body.login:not(.interim-login) .er-connexion-oubli-champ {
+		grid-column: 2;
+		grid-row: 2;
+		align-self: end;
+		margin: 0;
+		font-size: 13px;
+		line-height: 19px;
+	}
+	body.login:not(.interim-login) .er-connexion-oubli-champ a { color: #9DB5F5; text-decoration: none; }
+	body.login:not(.interim-login) .er-connexion-oubli-champ a:hover, body.login:not(.interim-login) .er-connexion-oubli-champ a:focus { color: var(--er-papier); }
+	body.login-action-login:not(.interim-login) .er-connexion-pied .er-connexion-oubli { display: none; }
+	body.login-action-login:not(.interim-login) .er-connexion-pied { bottom: 34px; }
+	/* Le formulaire monte d'une ligne : la légende de la photo et les messages aussi. */
+	body.login-action-login:not(.interim-login) .er-connexion-photo figcaption { bottom: 212px; }
+	body.login-action-login:not(.interim-login) #login_error, body.login-action-login:not(.interim-login) .message,
+	body.login-action-login:not(.interim-login) .notice, body.login-action-login:not(.interim-login) .success { bottom: 176px; }
+}
+
 @media (max-width: 781px) {
 	body.login:not(.interim-login) {
 		--er-marge: 24px;
@@ -386,7 +425,7 @@ body.login:not(.interim-login) .er-connexion-photo:first-child { opacity: 1; vis
 		box-sizing: border-box;
 		min-height: 100vh;
 		min-height: 100svh;
-		padding: 0 var(--er-marge) 18px;
+		padding: 0 var(--er-marge) 30px;
 	}
 	body.login:not(.interim-login) .er-connexion-logo, body.login:not(.interim-login) #login,
 	body.login:not(.interim-login) .er-connexion-pied {
@@ -453,12 +492,15 @@ body.login:not(.interim-login) .er-connexion-photo:first-child { opacity: 1; vis
 		height: auto;
 	}
 
-	/* En bas : « Mot de passe oublié ? » à gauche, les langues à droite. */
+	/* En bas, plus calme et plus aéré (piste B, 19 déc.) : « Mot de passe oublié ? » en gris à gauche, les langues à droite. */
+	body.login:not(.interim-login) .er-connexion-oubli-champ { display: none; }
 	body.login:not(.interim-login) .er-connexion-pied {
 		flex-wrap: wrap;
 		justify-content: space-between;
 		gap: 6px 18px;
 		height: auto;
-		margin-top: 28px;
+		margin-top: 36px;
 	}
+	body.login:not(.interim-login) .er-connexion-pied a.er-connexion-oubli { color: var(--er-gris); }
+	body.login:not(.interim-login) .er-connexion-pied a.er-connexion-oubli:hover, body.login:not(.interim-login) .er-connexion-pied a.er-connexion-oubli:focus { color: var(--er-papier); }
 }

@@ -357,6 +357,18 @@ function er_connexion_langues() {
 	return $langues;
 }
 
+// « Mot de passe oublié ? » sous le champ du mot de passe, sur ordinateur (le pied garde le sien pour le téléphone).
+add_action(
+	'login_form',
+	function () {
+		global $interim_login;
+		if ( $interim_login ) {
+			return;
+		}
+		echo '<p class="er-connexion-oubli-champ"><a class="er-connexion-oubli" href="' . esc_url( wp_lostpassword_url() ) . '">' . esc_html__( 'Mot de passe oublié ?', 'er-librairie' ) . '</a></p>';
+	}
+);
+
 add_action(
 	'login_footer',
 	function () {
