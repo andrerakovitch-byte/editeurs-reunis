@@ -645,11 +645,12 @@ function er_ann_page() {
 	foreach ( $etapes as $n => $nom ) {
 		$etat = $n === $etape ? 'est-ici' : ( $n < $etape ? 'est-fait' : '' );
 		$rond = $n < $etape ? '<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.2 L5 8.6 L9.6 3.6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>' : (string) $n;
+		$quel = $n < $etape ? '' : ' data-chiffre="' . (int) $n . '"'; // Pour centrer chaque chiffre à l'œil (evenements.css).
 		echo '<li class="' . esc_attr( $etat ) . '"' . ( $n === $etape ? ' aria-current="step"' : '' ) . '>';
 		if ( $p && $n !== $etape ) {
-			echo '<button type="submit" name="aller" value="etape-' . (int) $n . '"><span class="er-ann__rond">' . $rond . '</span><span class="er-ann__nom">' . esc_html( $nom ) . '</span></button>'; // phpcs:ignore WordPress.Security.EscapeOutput -- un SVG fixe ou un chiffre.
+			echo '<button type="submit" name="aller" value="etape-' . (int) $n . '"><span class="er-ann__rond"' . $quel . '>' . $rond . '</span><span class="er-ann__nom">' . esc_html( $nom ) . '</span></button>'; // phpcs:ignore WordPress.Security.EscapeOutput -- un SVG fixe ou un chiffre, un attribut fait d'un entier.
 		} else {
-			echo '<span><span class="er-ann__rond">' . $rond . '</span><span class="er-ann__nom">' . esc_html( $nom ) . '</span></span>'; // phpcs:ignore WordPress.Security.EscapeOutput -- un SVG fixe ou un chiffre.
+			echo '<span><span class="er-ann__rond"' . $quel . '>' . $rond . '</span><span class="er-ann__nom">' . esc_html( $nom ) . '</span></span>'; // phpcs:ignore WordPress.Security.EscapeOutput -- un SVG fixe ou un chiffre, un attribut fait d'un entier.
 		}
 		echo '</li>';
 	}

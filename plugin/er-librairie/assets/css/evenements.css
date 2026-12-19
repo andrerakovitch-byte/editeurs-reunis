@@ -214,13 +214,20 @@
 	align-items: center;
 	justify-content: center;
 	box-sizing: border-box;
-	width: 24px;
-	height: 24px;
+	/* 25 px, impair, comme la hauteur du chiffre (9 px) : à 24, il restait un demi-pixel trop haut. */
+	width: 25px;
+	height: 25px;
 	border: 1.5px solid currentColor;
 	border-radius: 50%;
 	font-size: 12px;
 	font-weight: 600;
+	font-variant-numeric: tabular-nums;
+	line-height: 1;
 }
+/* Le centre optique : le 2 penche à droite, le 3 à gauche, le 4 à droite (mesuré en 2× et 3×). */
+.er-ann__rond[data-chiffre="2"] { padding-right: 0.4px; }
+.er-ann__rond[data-chiffre="3"] { padding-left: 0.6px; }
+.er-ann__rond[data-chiffre="4"] { padding-right: 0.6px; }
 .er-ann__nom { min-width: 0; }
 .er-ann__etapes li.est-fait .er-ann__rond { background: var(--er-encre); border-color: var(--er-encre); color: var(--er-papier); }
 
@@ -363,7 +370,7 @@
 	.er-ann__corps { grid-template-columns: minmax(0, 1fr); }
 	/* L'étape en cours prend la place de son nom ; les autres ne gardent que leur rond. */
 	.er-ann__etapes { gap: 8px; }
-	.er-ann__etapes li { flex: 1 1 0; min-width: 24px; }
+	.er-ann__etapes li { flex: 1 1 0; min-width: 25px; }
 	.er-ann__etapes li.est-ici { flex: 0 1 auto; }
 	.er-ann__etapes li:not(.est-ici) .er-ann__nom { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 	.er-ann__etapes li.est-ici .er-ann__nom { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
