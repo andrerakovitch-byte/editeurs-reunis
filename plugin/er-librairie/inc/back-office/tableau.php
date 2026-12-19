@@ -478,43 +478,45 @@ function er_tdb_rencontres( $n = 3 ) {
 /* Les cartes ------------------------------------------------------------------------------------------------------ */
 
 /**
- * Toutes les cartes que la personne peut voir, dans l'ordre d'origine : [ titre, largeur sur douze, ton, haute ].
+ * Toutes les cartes que la personne peut voir, dans l'ordre d'origine : [ titre, largeur sur douze, ton, haute, espace ].
+ * L'espace (celui du menu, espaces.php) donne à la carte ses touches de couleur (André, 19 déc.).
  *
- * @return array<string, array{titre: string, largeur: int, ton: string, haute: bool}>
+ * @return array<string, array{titre: string, largeur: int, ton: string, haute: bool, espace: string}>
  */
 function er_tdb_cartes() {
 	$boutique  = current_user_can( 'edit_shop_orders' ) && function_exists( 'wc_get_orders' );
 	$livres    = current_user_can( 'edit_products' );
 	$redaction = current_user_can( 'edit_posts' );
 	$toutes    = array(
-		'aujourdhui' => array( __( 'Aujourd’hui', 'er-librairie' ), 3, '', $boutique ),
-		'semaine'    => array( __( 'Cette semaine', 'er-librairie' ), 3, '', $boutique ),
-		'mois'       => array( __( 'Ce mois-ci', 'er-librairie' ), 3, '', $boutique ),
-		'a-preparer' => array( __( 'À préparer', 'er-librairie' ), 3, 'pervenche', $boutique ),
-		'commandes'  => array( __( 'Les commandes à préparer', 'er-librairie' ), 7, 'haute', $boutique ),
-		'meilleures' => array( __( 'Les meilleures ventes du mois', 'er-librairie' ), 5, '', $boutique ),
-		'attente'    => array( __( 'En attente de paiement', 'er-librairie' ), 5, '', $boutique ),
-		'epuises'    => array( __( 'Épuisés depuis peu', 'er-librairie' ), 4, '', $livres ),
-		'fiches'     => array( __( 'Fiches à compléter', 'er-librairie' ), 4, '', $livres ),
-		'recherches' => array( __( 'Cherché sur le site sans être trouvé', 'er-librairie' ), 4, '', $livres ),
-		'rencontres' => array( __( 'Prochainement au centre', 'er-librairie' ), 6, '', $redaction && post_type_exists( 'er_evenement' ) ),
-		'exposition' => array( __( 'Exposition en cours', 'er-librairie' ), 3, '', $redaction && post_type_exists( 'er_exposition' ) ),
-		'ephemeride' => array( __( 'L’éphéméride', 'er-librairie' ), 3, 'pervenche', $livres || $redaction ),
-		'journal'    => array( __( 'Le journal', 'er-librairie' ), 4, '', $redaction ),
-		'videos'     => array( __( 'Vidéos et podcasts', 'er-librairie' ), 4, '', $redaction && post_type_exists( 'er_media' ) ),
-		'equipe'     => array( __( 'L’équipe', 'er-librairie' ), 4, '', $livres || $redaction ),
-		'pays'       => array( __( 'Où partent les livres', 'er-librairie' ), 5, '', $boutique ),
-		'langues'    => array( __( 'En russe, en français', 'er-librairie' ), 4, '', $boutique ),
-		'raccourcis' => array( __( 'Raccourcis', 'er-librairie' ), 3, '', $livres || $redaction || current_user_can( 'create_users' ) ),
+		'aujourdhui' => array( __( 'Aujourd’hui', 'er-librairie' ), 3, '', $boutique, 'boutique' ),
+		'semaine'    => array( __( 'Cette semaine', 'er-librairie' ), 3, '', $boutique, 'boutique' ),
+		'mois'       => array( __( 'Ce mois-ci', 'er-librairie' ), 3, '', $boutique, 'boutique' ),
+		'a-preparer' => array( __( 'À préparer', 'er-librairie' ), 3, 'pervenche', $boutique, 'boutique' ),
+		'commandes'  => array( __( 'Les commandes à préparer', 'er-librairie' ), 7, 'haute', $boutique, 'boutique' ),
+		'meilleures' => array( __( 'Les meilleures ventes du mois', 'er-librairie' ), 5, '', $boutique, 'boutique' ),
+		'attente'    => array( __( 'En attente de paiement', 'er-librairie' ), 5, '', $boutique, 'boutique' ),
+		'epuises'    => array( __( 'Épuisés depuis peu', 'er-librairie' ), 4, '', $livres, 'boutique' ),
+		'fiches'     => array( __( 'Fiches à compléter', 'er-librairie' ), 4, '', $livres, 'boutique' ),
+		'recherches' => array( __( 'Cherché sur le site sans être trouvé', 'er-librairie' ), 4, '', $livres, 'site' ),
+		'rencontres' => array( __( 'Prochainement au centre', 'er-librairie' ), 6, '', $redaction && post_type_exists( 'er_evenement' ), 'evenements' ),
+		'exposition' => array( __( 'Exposition en cours', 'er-librairie' ), 3, '', $redaction && post_type_exists( 'er_exposition' ), 'evenements' ),
+		'ephemeride' => array( __( 'L’éphéméride', 'er-librairie' ), 3, 'pervenche', $livres || $redaction, 'editions' ),
+		'journal'    => array( __( 'Le journal', 'er-librairie' ), 4, '', $redaction, 'journal' ),
+		'videos'     => array( __( 'Vidéos et podcasts', 'er-librairie' ), 4, '', $redaction && post_type_exists( 'er_media' ), 'videos' ),
+		'equipe'     => array( __( 'L’équipe', 'er-librairie' ), 4, '', $livres || $redaction, 'reglages' ),
+		'pays'       => array( __( 'Où partent les livres', 'er-librairie' ), 5, '', $boutique, 'boutique' ),
+		'langues'    => array( __( 'En russe, en français', 'er-librairie' ), 4, '', $boutique, 'boutique' ),
+		'raccourcis' => array( __( 'Raccourcis', 'er-librairie' ), 3, '', $livres || $redaction || current_user_can( 'create_users' ), 'accueil' ),
 	);
 	$cartes = array();
-	foreach ( $toutes as $id => list( $titre, $largeur, $ton, $droit ) ) {
+	foreach ( $toutes as $id => list( $titre, $largeur, $ton, $droit, $espace ) ) {
 		if ( $droit ) {
 			$cartes[ $id ] = array(
 				'titre'   => $titre,
 				'largeur' => $largeur,
 				'ton'     => 'pervenche' === $ton ? 'pervenche' : '',
 				'haute'   => 'haute' === $ton,
+				'espace'  => $espace,
 			);
 		}
 	}
@@ -542,7 +544,8 @@ function er_tdb_contenu( $id ) {
  */
 function er_tdb_carte( $id, $carte, $contenu ) {
 	$titre   = $contenu['titre'] ?? $carte['titre'];
-	$classes = 'er-carte er-carte--' . $carte['largeur'] . ( $carte['haute'] ? ' er-carte--haute' : '' ) . ( $carte['ton'] ? ' er-carte--' . $carte['ton'] : '' );
+	$espace  = $carte['espace'] ?? 'accueil';
+	$classes = 'er-carte er-carte--' . $carte['largeur'] . ' er-carte--' . $espace . ( $carte['haute'] ? ' er-carte--haute' : '' ) . ( $carte['ton'] ? ' er-carte--' . $carte['ton'] : '' );
 	$lien    = ! empty( $contenu['lien'] ) ? '<a class="er-carte__lien" href="' . esc_url( $contenu['lien'][1] ) . '">' . esc_html( $contenu['lien'][0] ) . '</a>' : '';
 	$ranger  = '<span class="er-carte__ranger">'
 		/* translators: %s: le titre de la carte */
@@ -551,7 +554,7 @@ function er_tdb_carte( $id, $carte, $contenu ) {
 		. '<button type="button" class="er-carte__bouton" data-er-bouger="1" aria-label="' . esc_attr( sprintf( __( 'Reculer « %s »', 'er-librairie' ), $titre ) ) . '">→</button>'
 		/* translators: %s: le titre de la carte */
 		. '<button type="button" class="er-carte__bouton" data-er-fermer aria-label="' . esc_attr( sprintf( __( 'Retirer « %s »', 'er-librairie' ), $titre ) ) . '">×</button></span>';
-	return '<section class="' . esc_attr( $classes ) . '" id="er-carte-' . esc_attr( $id ) . '" data-carte="' . esc_attr( $id ) . '" aria-labelledby="er-carte-' . esc_attr( $id ) . '-titre">'
+	return '<section class="' . esc_attr( $classes ) . '" id="er-carte-' . esc_attr( $id ) . '" data-carte="' . esc_attr( $id ) . '"' . ( function_exists( 'er_nav_style' ) ? er_nav_style( $espace ) : '' ) . ' aria-labelledby="er-carte-' . esc_attr( $id ) . '-titre">'
 		. '<header class="er-carte__tete"><h2 class="er-carte__titre" id="er-carte-' . esc_attr( $id ) . '-titre">' . esc_html( $titre ) . '</h2>' . $lien . $ranger . '</header>'
 		. '<div class="er-carte__corps">' . $contenu['corps'] . '</div></section>';
 }

@@ -146,6 +146,25 @@
 .er-tableau .er-carte__sous-titre:first-child { margin-top: 0; }
 .er-carte__graphe { margin-top: 14px; }
 
+/* Les touches de couleur (19 déc. 2026, « selon les rubriques concernées ») : chaque carte prend la couleur profonde de
+   son espace (--er-c, posée par tableau.php) : un filet en haut, un petit carré devant le titre, ses jauges, le jour
+   d'une rencontre. L'éphéméride, des éditions, passe sur leur teinte. */
+.er-carte { box-shadow: inset 0 3px 0 var(--er-c, transparent); }
+.er-tableau h2.er-carte__titre::before {
+	content: "";
+	display: inline-block;
+	width: 9px;
+	height: 9px;
+	margin: 0 8px 0 0;
+	border-radius: 2px;
+	background: var(--er-c, var(--er-encre));
+	vertical-align: 0;
+}
+.er-carte:not(.er-carte--accueil) .er-jauge > span { background: var(--er-c); }
+.er-carte .er-rencontre__jour { color: var(--er-c, var(--er-encre)); }
+.er-carte--pervenche.er-carte--editions { background: var(--er-t); border-color: var(--er-t); }
+.er-tableau .er-carte--editions p.er-ephemeride__quand { color: var(--er-c); }
+
 /* Ranger : sur chaque carte, avancer, reculer, retirer ; la carte se tire à sa place. */
 .er-carte__ranger { display: none; flex: none; gap: 4px; }
 .est-a-ranger .er-carte__ranger { display: inline-flex; }
