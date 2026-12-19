@@ -105,3 +105,21 @@ function test_espaces_catalogue_et_chemin() {
 	vrai( false === strpos( er_nav_html( $accueil, 'https://exemple.test/' ), 'est-colore' ), 'à l’accueil, la barre reste de papier' );
 	vrai( false !== strpos( er_nav_html( $accueil, 'https://exemple.test/' ), '<p class="er-colonne__titre">L’accueil</p>' ), 'à l’accueil, la colonne de l’accueil' );
 }
+
+function test_espaces_ajouter() {
+	$tout   = er_nav_ajouts_permis( fn( $droit ) => true );
+	$libraire = er_nav_ajouts_permis( fn( $droit ) => in_array( $droit, array( 'edit_products', 'upload_files' ), true ) );
+	egal( array( 'livre', 'article', 'rencontre', 'exposition', 'video', 'page', 'media', 'compte' ), array_keys( $tout ), 'l’administrateur peut tout ajouter' );
+	egal( array( 'livre', 'media' ), array_keys( $libraire ), 'la libraire : un livre, un média' );
+	egal( 'Ajouter un livre', er_nav_ajout_de( 'editions', $tout )['bouton'], 'les éditions ajoutent un livre' );
+	egal( 'Annoncer une rencontre', er_nav_ajout_de( 'evenements', $tout )['bouton'], 'les événements : une rencontre d’abord' );
+	egal( null, er_nav_ajout_de( 'accueil', $tout ), 'pas de bouton à l’accueil' );
+	egal( 'https://exemple.test/wp-admin/edit.php?post_type=er_evenement&page=er-annoncer', $tout['rencontre']['adresse'], 'annoncer une rencontre' );
+
+	$espaces = er_nav_ranger( er_test_nav_menu(), er_test_nav_sous_menus(), 'edit.php?post_type=product', 'edit.php?post_type=product' );
+	$html    = er_nav_html( $espaces, 'https://exemple.test/', $tout );
+	vrai( false !== strpos( $html, '<a class="er-colonne__ajouter" href="https://exemple.test/wp-admin/post-new.php?post_type=product">' ), 'le bouton de la boutique' );
+	vrai( false !== strpos( $html, '<details class="er-rail__ajouter">' ), 'le « + » sous les réglages' );
+	vrai( 8 === substr_count( substr( $html, strpos( $html, 'er-colonne--ajouts' ) ), '<li>' ), 'le panneau : les huit ajouts' );
+	vrai( false === strpos( er_nav_html( $espaces, 'https://exemple.test/' ), 'er-rail__ajouter' ), 'rien à ajouter : pas de « + »' );
+}

@@ -382,6 +382,11 @@ function add_query_arg( $cle, $valeur = null, $url = '' ) {
 	$url  = is_array( $cle ) ? (string) $valeur : (string) $url;
 	return $url . ( false === strpos( $url, '?' ) ? '?' : '&' ) . http_build_query( $args );
 }
+if ( ! function_exists( 'post_type_exists' ) ) {
+	function post_type_exists( $type ) {
+		return in_array( $type, $GLOBALS['er_test_types'] ?? array( 'post', 'page', 'product', 'er_evenement', 'er_exposition', 'er_media' ), true );
+	}
+}
 if ( ! function_exists( 'admin_url' ) ) {
 	function admin_url( $chemin = '' ) {
 		return 'https://exemple.test/wp-admin/' . ltrim( $chemin, '/' );

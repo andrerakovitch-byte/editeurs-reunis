@@ -808,7 +808,11 @@ Dessiné sur le canevas « Le site au propre », page « Le back-office » (17 d
   carrés à pictos pour changer d'espace, les pages de l'espace à côté, le carré choisi rattaché à la colonne comme un
   onglet. La page où l'on est prend la couleur profonde de son espace, comme la barre du haut ; le chemin commence par
   l'espace (« La boutique › Livres »). Ce qu'une extension ajouterait au menu va dans les réglages. Le menu de
-  WordPress reste calculé, mais caché.
+  WordPress reste calculé, mais caché. En tête de chaque colonne, le bouton de l'espace (« + Ajouter un livre »,
+  « + Annoncer une rencontre »…) ; sous les réglages, le « + » ouvre tout ce qu'on peut ajouter. Dans la case de la
+  barre qui coiffe le rail, la flèche du retour (R1) ramène à la page du back-office d'avant
+  (`assets/js/back-office-retour.js` : une pile par onglet, avec le nom des pages) ; le logo prend la largeur de la
+  colonne.
 - **La barre du haut** 6, « le chemin et le comptoir » (`barre.php`, `assets/js/back-office-barre.js`) : 46 px ; le
   logo au-dessus de la colonne du menu, un filet sur le bord du menu, puis l'endroit où l'on est, à l'aplomb du titre
   de la page (« Livres › *Le Maître et Marguerite* ») ; à droite, une seule recherche (livres, auteurs, commandes ; pour

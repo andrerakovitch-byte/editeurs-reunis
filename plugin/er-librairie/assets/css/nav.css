@@ -6,7 +6,7 @@
  * menu en pleine page (menu-mobile.php) et la barre de papier restent.
  */
 
-#er-nav { display: none; }
+#er-nav, #wpadminbar #wp-admin-bar-er-retour { display: none; }
 
 @media screen and (min-width: 783px) {
 
@@ -136,6 +136,71 @@
 	#er-nav .er-colonne__titre { margin: 0; padding: 22px 20px 12px; font-size: 16px; font-weight: 600; line-height: 1.3; }
 	#er-nav .er-colonne .er-nav__page { padding: 7px 18px 7px 20px; }
 	#er-nav .er-colonne .er-nav__sous a { padding-left: 49px; }
+
+	/* En tête de la colonne, le bouton de l'espace : « + Ajouter un livre », sur le papier, bordé de la teinte. */
+	#er-nav .er-colonne__ajouter {
+		display: flex;
+		align-items: center;
+		gap: 8px;
+		margin: -2px 12px 12px;
+		padding: 7px 10px;
+		background: var(--er-papier);
+		box-shadow: inset 0 0 0 1px var(--er-b);
+		font-size: 13px;
+		font-weight: 500;
+		line-height: 18px;
+		color: var(--er-encre);
+	}
+	#er-nav .er-colonne__ajouter:hover { box-shadow: inset 0 0 0 1px var(--er-c); }
+	#er-nav .er-colonne__plus { flex: none; display: block; color: var(--er-c); }
+
+	/* Sous les réglages, le « + » : ouvert, il prend l'onglet et la colonne montre tout ce qu'on peut ajouter. */
+	#er-nav .er-rail__ajouter { flex: none; margin: 6px 0 0; }
+	#er-nav .er-rail__plus { list-style: none; cursor: pointer; user-select: none; }
+	#er-nav .er-rail__plus::-webkit-details-marker { display: none; }
+	#er-nav .er-rail__plus::marker { content: ""; }
+	#er-nav .er-rail__plus .er-rail__carre { background: var(--er-papier); color: var(--er-encre); box-shadow: inset 0 0 0 1px #C9C6BF; }
+	#er-nav .er-rail__plus:hover .er-rail__carre { box-shadow: inset 0 0 0 1.5px var(--er-encre); }
+	#er-nav .er-rail__plus:focus-visible { outline: 2px solid var(--er-pervenche); outline-offset: -2px; }
+	#er-nav .er-rail__ajouter[open] > .er-rail__plus { margin-left: 8px; padding-right: 8px; border-radius: 8px 0 0 8px; background: var(--er-beige-fonce); }
+	#er-nav .er-rail__ajouter[open] > .er-rail__plus .er-rail__carre { background: var(--er-encre); color: var(--er-papier); box-shadow: none; }
+	#er-nav .er-rail__ajouter[open] > .er-rail__plus .er-rail__nom { font-weight: 600; color: var(--er-encre); }
+	#er-nav .er-colonne--ajouts { display: none; }
+	#er-nav:has(.er-rail__ajouter[open]) .er-colonne { display: none; }
+	#er-nav:has(.er-rail__ajouter[open]) .er-colonne--ajouts { display: block; }
+	#er-nav:has(.er-rail__ajouter[open]) .er-rail__espace.est-ici { margin-left: 0; padding-right: 0; background: transparent; }
+	#er-nav:has(.er-rail__ajouter[open]) .er-rail__espace.est-ici .er-rail__nom { font-weight: 400; }
+	#er-nav .er-colonne--ajouts .er-nav__page { padding-top: 8px; padding-bottom: 8px; }
+
+	/* La case de la barre qui coiffe le rail : la flèche du retour (back-office-retour.js), un filet sur le bord du rail ;
+	   le logo se cale sur la colonne et en garde la largeur. Sans page d'avant, la flèche reste pâle. */
+	body.er-nav #wpadminbar #wp-admin-bar-er-retour { display: block; position: relative; width: 72px; }
+	body.er-nav #wpadminbar #wp-admin-bar-er-retour > .ab-item {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		width: 72px;
+		height: 46px;
+		padding: 0;
+		color: var(--er-encre-2);
+	}
+	body.er-nav #wpadminbar #wp-admin-bar-er-retour .er-retour__fleche { display: block; }
+	body.er-nav #wpadminbar #wp-admin-bar-er-retour::after {
+		content: "";
+		position: absolute;
+		top: 0;
+		right: 0;
+		bottom: 0;
+		width: 1px;
+		background: var(--er-filet);
+	}
+	body.er-nav #wpadminbar #wp-admin-bar-er-retour.est-inactif > .ab-item { opacity: 0.35; cursor: default; }
+	html body.er-nav #wpadminbar .ab-top-menu > li#wp-admin-bar-er-retour.est-inactif:hover { background: transparent; }
+	body.er-nav #wpadminbar #wp-admin-bar-site-name { width: calc(var(--er-menu) - 72px); }
+	body.er-nav #wpadminbar #wp-admin-bar-site-name > .ab-item { padding: 0 18px; }
+	body.er-nav #wpadminbar #wp-admin-bar-site-name .er-barre-logo { font-size: calc((var(--er-menu) - 108px) / 7.24); }
+	#er-nav.est-colore ~ #wpadminbar #wp-admin-bar-er-retour > .ab-item { color: var(--er-papier); }
+	#er-nav.est-colore ~ #wpadminbar #wp-admin-bar-er-retour::after { background: rgba(254, 252, 248, 0.28); }
 
 	/* --------------------------------------------------------------------------------------------------------------
 	 * La barre du haut, à la couleur profonde de l'espace (sauf à l'accueil) : le logo, le chemin, ce qui attend et le

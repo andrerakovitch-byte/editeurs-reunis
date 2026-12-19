@@ -235,7 +235,7 @@ add_filter( 'menu_order', fn( $ordre ) => er_bo_ordre_menu( (array) $ordre ), 99
 add_action(
 	'admin_bar_menu',
 	function ( $barre ) {
-		$gardes = array( 'site-name', 'my-account', 'menu-toggle', 'top-secondary', 'root-default', 'er-chemin', 'er-site', 'er-attente', 'er-chercher', 'er-menu-mobile' );
+		$gardes = array( 'site-name', 'my-account', 'menu-toggle', 'top-secondary', 'root-default', 'er-chemin', 'er-site', 'er-attente', 'er-chercher', 'er-menu-mobile', 'er-retour' );
 		foreach ( (array) $barre->get_nodes() as $noeud ) {
 			$parent = (string) ( $noeud->parent ?? '' );
 			if ( in_array( $noeud->id, $gardes, true ) ) {

@@ -5,7 +5,7 @@
  * en valeur aussi (André, 18 déc.). La pervenche pour ce qui demande d'agir.
  */
 
-.er-tableau { max-width: 1240px; padding-top: 18px; }
+.er-tableau { padding-top: 18px; container-type: inline-size; }
 .er-tableau__tete {
 	display: flex;
 	justify-content: space-between;
@@ -86,6 +86,17 @@
 .er-carte--haute { grid-row: span 2; }
 .er-carte--pervenche { background: var(--er-pervenche-pale); border-color: var(--er-pervenche-pale); }
 
+/* Sur un grand écran, la grille va jusqu'au bord ; passé 1 450 px de large, cinq cartes par rangée, d'égale largeur
+   (F2, « plus de colonnes », 19 déc. 2026) : les commandes et les rencontres en prennent deux. */
+@container (min-width: 1450px) {
+	.er-cartes { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+	.er-carte--3,
+	.er-carte--4,
+	.er-carte--5 { grid-column: span 1; }
+	.er-carte--6,
+	.er-carte--7 { grid-column: span 2; }
+	.er-carte--haute { grid-row: auto; }
+}
 @media (max-width: 1180px) {
 	.er-cartes { grid-template-columns: repeat(6, minmax(0, 1fr)); }
 	.er-carte--3,

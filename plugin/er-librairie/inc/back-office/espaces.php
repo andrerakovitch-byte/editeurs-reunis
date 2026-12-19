@@ -88,6 +88,69 @@ function er_nav_espaces() {
 }
 
 /**
+ * Ce qu'on peut ajouter, espace par espace : le libellé dans le panneau du « + » (« Un livre »), celui du bouton en tête
+ * de la colonne (« Ajouter un livre »), l'adresse et le droit qu'il faut. Le premier de chaque espace est son bouton.
+ *
+ * @return array[]
+ */
+function er_nav_ajouts() {
+	return array(
+		'livre'      => array( 'boutique', __( 'Un livre', 'er-librairie' ), __( 'Ajouter un livre', 'er-librairie' ), 'post-new.php?post_type=product', 'edit_products' ),
+		'article'    => array( 'journal', __( 'Un article', 'er-librairie' ), __( 'Écrire un article', 'er-librairie' ), 'post-new.php', 'edit_posts' ),
+		'rencontre'  => array( 'evenements', __( 'Une rencontre', 'er-librairie' ), __( 'Annoncer une rencontre', 'er-librairie' ), 'edit.php?post_type=er_evenement&page=er-annoncer', 'edit_posts' ),
+		'exposition' => array( 'evenements', __( 'Une exposition', 'er-librairie' ), __( 'Ajouter une exposition', 'er-librairie' ), 'post-new.php?post_type=er_exposition', 'edit_posts' ),
+		'video'      => array( 'videos', __( 'Une vidéo', 'er-librairie' ), __( 'Ajouter une vidéo', 'er-librairie' ), 'post-new.php?post_type=er_media', 'edit_posts' ),
+		'page'       => array( 'site', __( 'Une page', 'er-librairie' ), __( 'Ajouter une page', 'er-librairie' ), 'post-new.php?post_type=page', 'edit_pages' ),
+		'media'      => array( 'site', __( 'Une image', 'er-librairie' ), __( 'Ajouter un média', 'er-librairie' ), 'media-new.php', 'upload_files' ),
+		'compte'     => array( 'reglages', __( 'Un compte', 'er-librairie' ), __( 'Créer un compte', 'er-librairie' ), 'user-new.php', 'create_users' ),
+	);
+}
+
+/**
+ * Les ajouts permis à la personne connectée, dans l'ordre de er_nav_ajouts() ; les éditions reprennent le livre.
+ *
+ * @param callable $peut Le contrôle des droits (current_user_can) ; les types absents (pas de vidéos) sont écartés.
+ * @return array[] Par clé : espace, mot, bouton, adresse (complète).
+ */
+function er_nav_ajouts_permis( $peut ) {
+	$types  = array(
+		'exposition' => 'er_exposition',
+		'rencontre'  => 'er_evenement',
+		'video'      => 'er_media',
+	);
+	$permis  = array();
+	foreach ( er_nav_ajouts() as $cle => list( $espace, $mot, $bouton, $adresse, $droit ) ) {
+		if ( ! $peut( $droit ) || ( isset( $types[ $cle ] ) && ! post_type_exists( $types[ $cle ] ) ) ) {
+			continue;
+		}
+		$permis[ $cle ] = array(
+			'espace'  => $espace,
+			'mot'     => $mot,
+			'bouton'  => $bouton,
+			'adresse' => admin_url( $adresse ),
+		);
+	}
+	return $permis;
+}
+
+/**
+ * Le bouton en tête de la colonne d'un espace : son premier ajout (les éditions : un livre). Rien à l'accueil.
+ *
+ * @param string  $espace L'espace.
+ * @param array[] $permis er_nav_ajouts_permis().
+ * @return array|null
+ */
+function er_nav_ajout_de( $espace, $permis ) {
+	$cherche = 'editions' === $espace ? 'boutique' : $espace;
+	foreach ( $permis as $ajout ) {
+		if ( $ajout['espace'] === $cherche ) {
+			return $ajout;
+		}
+	}
+	return null;
+}
+
+/**
  * L'espace d'une entrée du menu de WordPress, d'après son adresse. Ce qui n'est pas prévu (une extension qu'on
  * ajouterait) va dans les réglages : rien ne se perd.
  *
@@ -244,6 +307,8 @@ function er_nav_pictos() {
 		'langues'      => '<path d="M4.5 6h8.25M8.6 4.25V6M11 6c-.75 3.25-2.75 5.75-6.5 7M6.5 8.5c1 1.9 2.75 3.4 5 4.25"/><path d="M12.75 20.25l3.75-9 3.75 9M14 17.25h5"/>',
 		'cache'        => '<path d="M13.25 3.75 6 13.5h5.5l-.75 6.75L18 10.5h-5.5z"/>',
 		'point'        => '<circle cx="12" cy="12" r="2.25"/>',
+		'plus'         => '<path d="M12 5.25v13.5M5.25 12h13.5"/>',
+		'retour'       => '<path d="M19.5 12h-15M10.5 6l-6 6 6 6"/>',
 	);
 }
 
@@ -293,6 +358,26 @@ function er_nav_picto_de( $slug ) {
 		return 'cache';
 	}
 	return 'point';
+}
+
+/**
+ * Le picto d'un ajout, dans le panneau du « + ».
+ *
+ * @param string $cle La clé de l'ajout (er_nav_ajouts()).
+ * @return string La clé du picto.
+ */
+function er_nav_picto_ajout( $cle ) {
+	$pictos = array(
+		'livre'      => 'livres',
+		'article'    => 'journal',
+		'rencontre'  => 'evenements',
+		'exposition' => 'expositions',
+		'video'      => 'videos',
+		'page'       => 'page',
+		'media'      => 'medias',
+		'compte'     => 'comptes',
+	);
+	return $pictos[ $cle ] ?? 'plus';
 }
 
 /**
@@ -357,13 +442,17 @@ function er_nav_lignes( $entrees, $pictos ) {
 }
 
 /**
- * Le rail : les carrés des espaces, « Voir le site » au bas ; à côté, la colonne des pages de l'espace où l'on est.
+ * Le rail : les carrés des espaces, puis le « + » qui ouvre tout ce qu'on peut ajouter, « Voir le site » au bas ; à
+ * côté, la colonne des pages de l'espace où l'on est, son bouton « Ajouter » en tête (André, 19 déc. : « à chaque
+ * espace un bouton ajouter facilement, et sous réglages un bouton + »). Le « + » ouvert, la colonne montre les ajouts
+ * à la place des pages (sans script : la case à cocher du <details>, lue par :has()).
  *
  * @param array[] $espaces er_nav_ranger().
  * @param string  $site    L'adresse du site (« Voir le site »).
+ * @param array[] $permis  Les ajouts permis (er_nav_ajouts_permis()).
  * @return string Le HTML, échappé.
  */
-function er_nav_html( $espaces, $site ) {
+function er_nav_html( $espaces, $site, $permis = array() ) {
 	if ( ! $espaces ) {
 		return '';
 	}
@@ -378,11 +467,27 @@ function er_nav_html( $espaces, $site ) {
 			. '<span class="er-rail__carre">' . er_nav_picto( $cle, 20, 'er-rail__picto' ) . '</span>'
 			. '<span class="er-rail__nom">' . esc_html( $defs[ $cle ]['court'] ) . '</span></a>';
 	}
+	if ( $permis ) {
+		$h .= '<details class="er-rail__ajouter"><summary class="er-rail__espace er-rail__plus"' . er_nav_style( 'accueil' ) . '>'
+			. '<span class="er-rail__carre">' . er_nav_picto( 'plus', 20, 'er-rail__picto' ) . '</span>'
+			. '<span class="er-rail__nom">' . esc_html__( 'Ajouter', 'er-librairie' ) . '</span></summary></details>';
+	}
 	$h .= '<a class="er-rail__site" href="' . esc_url( $site ) . '" target="_blank" rel="noopener" title="' . esc_attr__( 'Voir le site', 'er-librairie' ) . '">'
 		. '<span aria-hidden="true">↗</span><span class="screen-reader-text">' . esc_html__( 'Voir le site (nouvel onglet)', 'er-librairie' ) . '</span></a>';
-	$h .= '</div>';
-	$h .= '<div class="er-colonne"' . er_nav_style( $ici ) . '><p class="er-colonne__titre">' . esc_html( $defs[ $ici ]['nom'] ) . '</p>'
+	$h     .= '</div>';
+	$bouton = er_nav_ajout_de( $ici, $permis );
+	$h     .= '<div class="er-colonne"' . er_nav_style( $ici ) . '><p class="er-colonne__titre">' . esc_html( $defs[ $ici ]['nom'] ) . '</p>'
+		. ( $bouton ? '<a class="er-colonne__ajouter" href="' . esc_url( $bouton['adresse'] ) . '">' . er_nav_picto( 'plus', 16, 'er-colonne__plus' ) . esc_html( $bouton['bouton'] ) . '</a>' : '' )
 		. '<ul class="er-nav__pages">' . er_nav_lignes( $espaces[ $ici ], true ) . '</ul></div>';
+	if ( $permis ) {
+		$h .= '<div class="er-colonne er-colonne--ajouts"' . er_nav_style( 'accueil' ) . '><p class="er-colonne__titre">' . esc_html__( 'Ajouter', 'er-librairie' ) . '</p><ul class="er-nav__pages">';
+		foreach ( $permis as $cle => $ajout ) {
+			$h .= '<li><a class="er-nav__page" href="' . esc_url( $ajout['adresse'] ) . '"' . er_nav_style( $ajout['espace'] ) . '>'
+				. er_nav_picto( 'editions' === $ajout['espace'] ? 'livres' : er_nav_picto_ajout( $cle ), 18, 'er-nav__picto' )
+				. '<span class="er-nav__mot">' . esc_html( $ajout['mot'] ) . '</span></a></li>';
+		}
+		$h .= '</ul></div>';
+	}
 	return $h . '</nav>';
 }
 
@@ -512,7 +617,43 @@ add_action(
 		if ( '' !== $couleur ) {
 			echo '<style id="er-nav-barre">#wpadminbar{--er-esp:' . esc_attr( $couleur ) . '}</style>';
 		}
-		echo er_nav_html( $espaces, home_url( '/' ) );
+		echo er_nav_html( $espaces, home_url( '/' ), er_nav_ajouts_permis( 'current_user_can' ) );
 	},
 	-1
+);
+
+// Le retour (R1, retenu le 19 déc.) : une flèche dans la case de la barre qui coiffe le rail, qui ramène à la page du
+// back-office où l'on était juste avant (back-office-retour.js tient, onglet par onglet, la pile des pages vues et
+// leur nom). Sans page d'avant, la flèche reste pâle. WordPress écrit le nom du site au rang 30 : on passe devant.
+add_action(
+	'admin_bar_menu',
+	function ( $barre ) {
+		if ( ! is_admin() ) {
+			return;
+		}
+		$barre->add_node(
+			array(
+				'id'    => 'er-retour',
+				'title' => er_nav_picto( 'retour', 20, 'er-retour__fleche' ) . '<span class="screen-reader-text er-retour__mots">' . esc_html__( 'Revenir à la page précédente', 'er-librairie' ) . '</span>',
+				'href'  => '#',
+				'meta'  => array( 'class' => 'est-inactif' ),
+			)
+		);
+	},
+	20
+);
+add_action(
+	'admin_enqueue_scripts',
+	function () {
+		wp_enqueue_script( 'er-retour', plugins_url( 'assets/js/back-office-retour.js', dirname( __DIR__ ) ), array(), er_bo_version( 'assets/js/back-office-retour.js' ), true );
+		wp_localize_script(
+			'er-retour',
+			'erRetour',
+			array(
+				/* translators: %s : le nom de la page. */
+				'vers'  => __( 'Revenir à « %s »', 'er-librairie' ),
+				'avant' => __( 'Revenir à la page précédente', 'er-librairie' ),
+			)
+		);
+	}
 );
