@@ -78,6 +78,7 @@
 				<element value="er_ia_style"/>
 				<element value="er_ia_nom_html"/>
 				<element value="er_ia_avatar_html"/>
+				<element value="er_vitesse_bouton"/>
 			</property>
 			<property name="customEscapingFunctions" type="array">
 				<element value="er_attr"/>

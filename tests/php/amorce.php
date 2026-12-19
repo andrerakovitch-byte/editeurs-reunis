@@ -70,6 +70,11 @@ function er_test_filtre( $crochet, $rang = 0 ) {
 
 /* Les textes ----------------------------------------------------------------------------------------------------- */
 
+// Les tests ne tournent jamais dans le back-office (vitesse.php n'y pose ses marques que là).
+function is_admin() {
+	return false;
+}
+
 function __( $t, $d = '' ) {
 	return $t;
 }
@@ -574,6 +579,7 @@ foreach ( array(
 	'plugin/er-librairie/inc/back-office/espaces.php',
 	'plugin/er-librairie/inc/back-office/menu-mobile.php',
 	'plugin/er-librairie/inc/back-office/tableau.php',
+	'plugin/er-librairie/inc/back-office/vitesse.php',
 	'plugin/er-librairie/inc/back-office/accueil.php',
 	'plugin/er-librairie/inc/back-office/evenements-liste.php',
 	'plugin/er-librairie/inc/back-office/evenements-annoncer.php',
