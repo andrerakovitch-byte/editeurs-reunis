@@ -85,6 +85,14 @@ html body #wpadminbar #wp-admin-bar-site-name .er-barre-logo.er-barre-logo--ia {
    non dans le back-office. Le logo, « Back-office », « Modifier ce livre », ce qui attend et le prénom en papier ; la
    recherche reste blanche ; les menus qui se déroulent restent sur le blanc, à l'encre. */
 html:not(.wp-toolbar) #wpadminbar { background: var(--er-pervenche); border-bottom-color: var(--er-pervenche); }
+/* Le logo s'aligne sur la marge des pages du site (André, 19 déc. 2026 : « aligne le logo avec le reste ») : la même
+   que celle du thème (theme.json), à gauche comme à droite ; la case n'a plus de largeur fixe. */
+html:not(.wp-toolbar) #wpadminbar {
+	--er-marge: var(--wp--style--root--padding-left, clamp(1.25rem, 6vw, 5rem));
+}
+html:not(.wp-toolbar) body #wpadminbar #wp-admin-bar-site-name { width: auto; }
+html:not(.wp-toolbar) body #wpadminbar #wp-admin-bar-site-name > .ab-item { padding: 0 28px 0 var(--er-marge); }
+html:not(.wp-toolbar) body #wpadminbar #wp-admin-bar-my-account > .ab-item { padding-right: var(--er-marge); }
 html:not(.wp-toolbar) #wpadminbar .ab-top-menu > li > .ab-item,
 html:not(.wp-toolbar) #wpadminbar #wp-admin-bar-site-name > .ab-item,
 html:not(.wp-toolbar) #wpadminbar #wp-admin-bar-site-name .er-barre-logo,
