@@ -317,8 +317,13 @@
 		} else if ( a.media && a.media.meta && ! ( a.media.meta.er_credit || '' ).trim() ) {
 			m.push( { texte: M.creditManque, fiche: true } );
 		}
+		// L'autre langue de la maison : le russe pour un article en français, le français pour un article en russe.
+		var ici = ( R.langues || [] ).filter( function ( l ) {
+			return 'ici' === l.etat;
+		} )[ 0 ];
+		var autre = ici && 'ru' === ici.code ? 'fr' : 'ru';
 		( R.langues || [] ).forEach( function ( l ) {
-			if ( 'a_traduire' === l.etat ) {
+			if ( 'a_traduire' === l.etat && autre === l.code ) {
 				m.push( { texte: M.sansVersion.replace( '%s', ( M.adjectifs || {} )[ l.code ] || l.nom ), lien: l.lien, mot: M.commencer } );
 			}
 		} );
@@ -331,7 +336,7 @@
 		if ( ! m.length || ! PluginPrePublishPanel ) {
 			return null;
 		}
-		return el( PluginPrePublishPanel, { className: 'er-feuille-manque', title: M.manque, initialOpen: true },
+		return el( PluginPrePublishPanel, { className: 'er-feuille-manque', title: M.manque, initialOpen: true, icon: false },
 			el( 'ul', { className: 'er-feuille__manques' }, m.map( function ( x, i ) {
 				var geste = null;
 				if ( x.fiche ) {
@@ -354,7 +359,7 @@
 		var case_ = function ( props ) {
 			return el( C.CheckboxControl, Object.assign( { __nextHasNoMarginBottom: true }, props ) );
 		};
-		return el( PluginPrePublishPanel, { className: 'er-feuille-annoncer', title: M.annoncer, initialOpen: true },
+		return el( PluginPrePublishPanel, { className: 'er-feuille-annoncer', title: M.annoncer, initialOpen: true, icon: false },
 			case_( {
 				label: M.aLaUne,
 				help: R.une ? M.aLaPlace.replace( '%s', R.une ) : undefined,
