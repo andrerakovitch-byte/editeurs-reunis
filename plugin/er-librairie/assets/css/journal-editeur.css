@@ -190,6 +190,8 @@ body.post-type-post .editor-post-publish-panel .components-panel__body-toggle .c
 .er-relire__extrait:hover { color: #1C1C1C; }
 .er-relire__extrait:focus-visible { outline: 2px solid #4F6AD8; outline-offset: 2px; }
 .er-relire__message { margin-top: 6px !important; font-size: 14px; }
+.er-relire__message em,
+.er-relire__proposition em { font-family: "EB Garamond", Garamond, serif; font-size: 1.08em; font-style: italic; }
 .er-relire__proposition { margin-top: 6px !important; padding: 6px 10px; background: #EEF2FD; font-size: 14px; }
 .er-relire__sources { margin: 8px 0 0; padding: 0; list-style: none; font-size: 13px; }
 .er-relire__sources li { margin: 2px 0; }

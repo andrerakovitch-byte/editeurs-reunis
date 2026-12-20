@@ -546,6 +546,17 @@
 		} ).join( '\n\n' );
 	}
 
+	// Les titres d'œuvres que BerdIAev met entre astérisques passent en italique.
+	function italiques( texte ) {
+		return String( texte ).split( /\*([^*]+)\*/ ).map( function ( morceau, i ) {
+			return i % 2 ? el( 'em', { key: i }, morceau ) : morceau;
+		} );
+	}
+	// « de André » → « d’André ».
+	function de( prenom ) {
+		return ( /^[aeiouyhàâäéèêëîïôöûüœæ]/i.test( prenom ) ? 'd’' : 'de ' ) + prenom;
+	}
+
 	function Note( props ) {
 		var n = props.n;
 		var sources = useState( false );
@@ -577,8 +588,8 @@
 			el( 'button', { type: 'button', className: 'er-relire__extrait', onClick: function () {
 				voir( n );
 			} }, '« ' + n.extrait + ' »' ),
-			el( 'p', { className: 'er-relire__message' }, n.message ),
-			'langue' === n.genre ? el( 'p', { className: 'er-relire__proposition' }, '« ' + n.proposition + ' »' ) : null,
+			el( 'p', { className: 'er-relire__message' }, italiques( n.message ) ),
+			'langue' === n.genre ? el( 'p', { className: 'er-relire__proposition' }, '« ', italiques( n.proposition ), ' »' ) : null,
 			sources[ 0 ] ? el( 'ul', { className: 'er-relire__sources' }, n.sources.map( function ( u ) {
 				var hote = u;
 				try {
@@ -678,7 +689,7 @@
 				el( C.Button, { className: 'er-relire__bouton-ia', variant: 'secondary', isBusy: occupe[ 0 ], disabled: occupe[ 0 ], onClick: lancer },
 					( r.quand ? M.relireEncore : M.relireIA ).replace( 'BerdIAev', '' ), nomIA() ),
 				occupe[ 0 ] ? el( 'p', { className: 'er-relire__discret' }, M.enRelecture ) : null,
-				r.quand && ! occupe[ 0 ] ? el( 'p', { className: 'er-relire__discret' }, M.reluIA.replace( '%1$s', r.quandTexte || '' ).replace( '%2$s', r.par ) ) : null ) : null,
+				r.quand && ! occupe[ 0 ] ? el( 'p', { className: 'er-relire__discret' }, M.reluIA.replace( '%1$s', r.quandTexte || '' ).replace( 'de %2$s', de( r.par ) ).replace( '%2$s', r.par ) ) : null ) : null,
 			erreur[ 0 ] ? el( C.Notice, { status: 'error', isDismissible: false }, erreur[ 0 ] ) : null,
 			r.quand && ! r.notes.length && ! occupe[ 0 ] ? el( 'p', { className: 'er-relire__discret' }, M.rienIA ) : null,
 			ouvertes.map( function ( n ) {
