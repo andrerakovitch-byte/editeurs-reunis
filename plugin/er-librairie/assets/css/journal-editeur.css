@@ -26,7 +26,9 @@
 .er-fiche label,
 .er-fiche .components-form-token-field__label { font-size: 12.5px !important; font-weight: 500 !important; text-transform: none !important; color: #4A4A48; }
 .er-fiche :is(.components-form-token-field__help, .components-form-token-field + p) { display: none; }
-.er-fiche :is(.components-form-token-field__token-text, .components-form-token-field__remove-token, .components-form-token-field__token) { border-radius: 0 !important; }
+.er-fiche [class*="token"],
+.er-fiche [class*="token"] * { border-radius: 0 !important; }
+.er-fiche [class*="__help"] { display: none; }
 .er-fiche .editor-post-taxonomies__flat-term-most-used { margin-top: 8px; }
 .er-fiche .editor-post-taxonomies__flat-term-most-used-label { margin: 0 0 4px; font-size: 12px; font-weight: 500; text-transform: none; color: #6B6B66; }
 .er-fiche .editor-post-taxonomies__flat-term-most-used-list { gap: 2px 10px; }
