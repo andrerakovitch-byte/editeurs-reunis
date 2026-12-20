@@ -344,3 +344,11 @@ function test_assistant_le_brouillon_en_blocs() {
 	egal( 48, mb_strlen( er_ia_titre_provisoire( str_repeat( 'Complète les fiches ', 5 ) ) ) + 1, 'un long se coupe' );
 	vrai( abs( er_ia_cout( array( 'server_tool_use' => array( 'web_search_requests' => 3 ) ), 'claude-sonnet-5-5-20261101' ) - 0.03 ) < 1e-9, 'trois recherches : 3 centimes ; un nom daté garde son tarif' );
 }
+
+/** Les images de BerdIAev : la première, ou une version versée après elle (WordPress ajoute « -2 », « -3 »…). */
+function test_assistant_image_du_nom() {
+	vrai( er_ia_image_du_nom( 'berdiaev-en-pied', 'berdiaev-en-pied' ), 'la première image' );
+	vrai( er_ia_image_du_nom( 'berdiaev-en-pied-2', 'berdiaev-en-pied' ), 'une version versée après' );
+	vrai( ! er_ia_image_du_nom( 'berdiaev-en-pied-petit', 'berdiaev-en-pied' ), 'pas une autre image' );
+	vrai( ! er_ia_image_du_nom( 'berdiaev-portrait', 'berdiaev-en-pied' ), 'pas le portrait' );
+}

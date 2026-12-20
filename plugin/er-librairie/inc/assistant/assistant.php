@@ -53,25 +53,42 @@ function er_ia_images() {
 	if ( is_array( $images ) ) {
 		return $images;
 	}
+	global $wpdb;
 	$images = array();
 	foreach ( array(
 		'portrait' => 'berdiaev-portrait',
 		'en_pied'  => 'berdiaev-en-pied',
 	) as $cle => $nom ) {
-		$trouves        = get_posts(
-			array(
-				'post_type'   => 'attachment',
-				'post_status' => 'inherit',
-				'name'        => $nom,
-				'numberposts' => 1,
-				'fields'      => 'ids',
-				'lang'        => '',
+		// La plus récente des images de ce nom : « berdiaev-en-pied », ou « berdiaev-en-pied-2 » quand on en verse une
+		// nouvelle sans retirer l'ancienne. Une image corrigée prend ainsi la place de l'autre, à une adresse nouvelle
+		// (le navigateur et le cache ne gardent pas l'ancienne).
+		$trouves = $wpdb->get_results( // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- une fois par jour (transient).
+			$wpdb->prepare(
+				"SELECT ID, post_name FROM {$wpdb->posts} WHERE post_type = 'attachment' AND ( post_name = %s OR post_name LIKE %s ) ORDER BY post_date DESC, ID DESC LIMIT 20",
+				$nom,
+				$wpdb->esc_like( $nom . '-' ) . '%'
 			)
 		);
-		$images[ $cle ] = $trouves ? (string) wp_get_attachment_url( $trouves[0] ) : '';
+		$images[ $cle ] = '';
+		foreach ( (array) $trouves as $image ) {
+			if ( er_ia_image_du_nom( (string) $image->post_name, $nom ) ) {
+				$images[ $cle ] = (string) wp_get_attachment_url( (int) $image->ID );
+				break;
+			}
+		}
 	}
 	set_transient( 'er_ia_images', $images, DAY_IN_SECONDS );
 	return $images;
+}
+/**
+ * Ce nom de fichier est-il celui de l'image, ou d'une version versée après elle (« -2 », « -3 »…) ?
+ *
+ * @param string $slug Le nom de la pièce jointe.
+ * @param string $nom  Le nom attendu.
+ * @return bool
+ */
+function er_ia_image_du_nom( $slug, $nom ) {
+	return 1 === preg_match( '/^' . preg_quote( $nom, '/' ) . '(-\\d+)?$/', $slug );
 }
 // Une image ajoutée ou retirée : on regarde de nouveau.
 add_action( 'add_attachment', fn() => delete_transient( 'er_ia_images' ) );

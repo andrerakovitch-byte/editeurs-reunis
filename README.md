@@ -881,8 +881,9 @@ Dessiné sur le canevas « Le site au propre », page « Le back-office » (17 d
   cours marquée d'un trait d'encre, l'Inter et l'EB Garamond du thème, les boutons à l'encre, carrés.
 - **La page de connexion** de Berdiaev, A « La scène » (`connexion.php`, `assets/css/connexion.css`,
   `assets/js/connexion.js`) : une bande de pervenche, une boîte blanche au milieu (les champs sans libellés à l'œil),
-  BerdIAev debout derrière elle (berdiaev-en-pied, dans la médiathèque) ; au-dessus, le nom et « fr · ru » ; dessous,
-  « Aller sur le site → ». À l'arrivée, une lueur parcourt le nom et s'attarde en halo sur l'« IA », puis un souffle
+  BerdIAev debout derrière elle (berdiaev-en-pied, dans la médiathèque : la plus récente de ce nom, pour qu'une image
+  corrigée remplace l'autre sans qu'on retire celle-ci) ; au-dessus, le nom ; dessous, « fr · ru » et « Aller sur le
+  site → ». À l'arrivée, une lueur parcourt le nom et s'attarde en halo sur l'« IA », puis un souffle
   de halo de loin en loin. Un mot de passe faux : une phrase courte sous le champ, qui rougit ; rien ne tremble. En se
   connectant, le halo respire ; puis, là où le navigateur sait faire une transition entre deux pages, la bande devient
   la scène de l'accueil et la boîte sa grande boîte de recherche (`accueil.css` porte la même règle), et BerdIAev fait

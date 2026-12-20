@@ -3,7 +3,7 @@
  * La page de connexion de Berdiaev, A « La scène » (20 déc. 2026, retouchée par André dans Figma) : une bande de
  * pervenche en haut, une boîte blanche au milieu (« Se connecter », les deux champs sans libellés, « Se souvenir de
  * moi » et « Mot de passe oublié ? », le bouton), BerdIAev debout derrière elle, à droite ; au-dessus de la boîte, le
- * nom et les langues ; dessous, « Aller sur le site → ».
+ * nom ; dessous, les langues (« fr · ru ») et « Aller sur le site → ».
  *
  * L'animation, « 3 · La lueur » avec « la lumière qui passe » (André, 20 déc.) : à l'arrivée, une lueur parcourt le nom
  * lettre après lettre et s'attarde en halo sur l'« IA » ; ensuite, de loin en loin, un souffle de halo sur l'IA. Un mot
@@ -113,7 +113,7 @@ add_action(
 		$images  = function_exists( 'er_ia_images' ) ? er_ia_images() : array();
 		$en_pied = (string) ( $images['en_pied'] ?? '' );
 		echo '<div class="er-connexion-bande" aria-hidden="true"></div>'
-			. '<div class="er-connexion-tete">' . er_connexion_nom_html() . er_connexion_langues_html() . '</div>' // phpcs:ignore WordPress.Security.EscapeOutput -- échappé dans ces fonctions.
+			. '<div class="er-connexion-tete">' . er_connexion_nom_html() . '</div>' // phpcs:ignore WordPress.Security.EscapeOutput -- échappé dans cette fonction.
 			. ( '' !== $en_pied ? '<img class="er-connexion-perso" src="' . esc_url( $en_pied ) . '" alt="" decoding="async">' : '' );
 	}
 );
@@ -167,10 +167,11 @@ add_filter(
 add_filter( 'shake_error_codes', '__return_empty_array' );
 add_filter( 'login_remember_me_help_text', '__return_empty_string' );
 
-// Sous la boîte : « Aller sur le site → ».
+// Sous la boîte : les langues à gauche (« fr · ru » tombait sur les cheveux de BerdIAev, au-dessus), « Aller sur le
+// site → » à droite.
 add_filter(
 	'login_site_html_link',
-	fn() => '<a href="' . esc_url( home_url( '/' ) ) . '">' . esc_html__( 'Aller sur le site →', 'er-librairie' ) . '</a>'
+	fn() => er_connexion_langues_html() . '<a class="er-connexion-site" href="' . esc_url( home_url( '/' ) ) . '">' . esc_html__( 'Aller sur le site →', 'er-librairie' ) . '</a>'
 );
 
 // Les mots de la boîte, sur cette page seulement : « Se souvenir de moi », « Adresse e-mail ou identifiant » (caché à

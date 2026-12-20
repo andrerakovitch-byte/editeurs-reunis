@@ -1,7 +1,7 @@
 /*
  * La page de connexion de Berdiaev, A « La scène » (20 déc. 2026, retouchée par André dans Figma) : la bande de
- * pervenche, la boîte blanche au milieu, BerdIAev debout derrière elle ; au-dessus, le nom et « fr · ru » ; dessous,
- * « Aller sur le site → ». Mesures prises sur le cadre A (1 440 × 900) : la boîte fait 500 px de large ; le nom est
+ * pervenche, la boîte blanche au milieu, BerdIAev debout derrière elle ; au-dessus, le nom ; dessous, « fr · ru » à
+ * gauche et « Aller sur le site → » à droite (les langues étaient au-dessus, à droite : elles tombaient sur les cheveux). Mesures prises sur le cadre A (1 440 × 900) : la boîte fait 500 px de large ; le nom est
  * 40 px au-dessus d'elle ; la bande finit 268 px sous son haut ; BerdIAev (560 px de haut) commence 90 px avant son bord
  * droit et 86 px plus haut qu'elle.
  *
@@ -29,7 +29,7 @@ body.login:not(.interim-login) {
 	font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 
-/* La bande, le nom et les langues, BerdIAev. */
+/* La bande, le nom, BerdIAev. */
 body.login:not(.interim-login) .er-connexion-bande {
 	position: absolute;
 	inset: 0 0 auto;
@@ -55,11 +55,6 @@ body.login:not(.interim-login) .er-connexion-nom {
 	color: var(--er-papier);
 }
 body.login:not(.interim-login) .er-connexion-ia { color: var(--er-perv-claire); }
-body.login:not(.interim-login) .er-connexion-langues { font-size: 13px; color: var(--er-perv-claire); }
-body.login:not(.interim-login) .er-connexion-langues [aria-current] { font-weight: 600; color: var(--er-papier); }
-body.login:not(.interim-login) .er-connexion-langues a { color: var(--er-perv-claire); text-decoration: none; }
-body.login:not(.interim-login) .er-connexion-langues a:hover, body.login:not(.interim-login) .er-connexion-langues a:focus-visible { color: var(--er-papier); }
-body.login:not(.interim-login) .er-connexion-point { margin: 0 5px; }
 body.login:not(.interim-login) .er-connexion-perso {
 	position: absolute;
 	z-index: 2;
@@ -303,7 +298,11 @@ body.login-action-login:not(.interim-login) #nav { display: none; }
 body.login:not(.interim-login) #backtoblog {
 	position: absolute;
 	top: 100%;
+	left: 0;
 	right: 0;
+	display: flex;
+	align-items: baseline;
+	justify-content: space-between;
 	margin: 24px 0 0;
 	padding: 0;
 	font-size: 13px;
@@ -311,6 +310,11 @@ body.login:not(.interim-login) #backtoblog {
 }
 body.login:not(.interim-login) #backtoblog a { color: var(--er-encre-2); text-decoration: none; }
 body.login:not(.interim-login) #backtoblog a:hover, body.login:not(.interim-login) #backtoblog a:focus-visible { color: var(--er-perv-profonde); }
+body.login:not(.interim-login) .er-connexion-site { margin-left: auto; }
+/* Les langues, sous la boîte à gauche : la langue de la page à l'encre, les autres en gris. */
+body.login:not(.interim-login) .er-connexion-langues { font-weight: 400; color: var(--er-encre-2); }
+body.login:not(.interim-login) .er-connexion-langues [aria-current] { font-weight: 600; color: var(--er-encre); }
+body.login:not(.interim-login) .er-connexion-point { margin: 0 5px; }
 body.login:not(.interim-login) .privacy-policy-page-link, body.login:not(.interim-login) .language-switcher { display: none; }
 
 /* Le nouveau mot de passe : les libellés restent, en petit, au-dessus des champs. */
