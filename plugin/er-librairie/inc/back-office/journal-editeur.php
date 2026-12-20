@@ -1,14 +1,14 @@
 <?php
 /**
- * Le journal, dans l'éditeur d'un article (20 déc. 2026 ; Figma, page « Le journal — la rédaction », écrans J3 et
- * J5) :
+ * Le journal, dans l'éditeur d'un article (20 déc. 2026 ; Figma, pages « Le journal — la rédaction » et « La page
+ * d'écriture — propositions ») :
  *
- * - la page qu'on écrit en Inter, comme tout le back-office (l'aperçu montre le site) ; l'italique du texte en
- *   Garamond, puisque l'Inter ne se met jamais en italique ;
- * - « Fiche », à droite : l'article (le genre, les sujets, la signature, le jour prévu), la une (l'image et son
- *   crédit), les livres et les personnes dont il parle, les langues (assets/js/journal-editeur.js) ;
- * - la feuille « Publier », au milieu de l'écran : ce qui manque, quand, où l'annoncer (à la une, dans la prochaine
- *   lettre, sur les réseaux), les langues. « Programmer… » dans la liste l'ouvre tout de suite (?er-publier=1).
+ * - la page qu'on écrit comme sur le site (proposition E) : le titre et le texte en Garamond, le texte justifié et
+ *   coupé ;
+ * - « Fiche » : l'article (le genre, les sujets, la signature, le jour prévu), la une (l'image et son crédit), les
+ *   livres et les personnes dont il parle, les langues (assets/js/journal-editeur.js) ;
+ * - « Marge », à droite du texte (journal-marge.php) : Relecture, Notes, Langues, Diffusion, Publication. On publie
+ *   depuis la marge « Publication » ; « Programmer… » dans la liste l'ouvre tout de suite (?er-publier=1).
  *
  * @package er-librairie
  */
@@ -75,21 +75,26 @@ function er_jnl_langues_fiche( $id ) {
 	$ici    = '' !== $ici ? $ici : ( isset( $_GET['new_lang'] ) ? sanitize_key( wp_unslash( $_GET['new_lang'] ) ) : (string) pll_default_language() ); // phpcs:ignore WordPress.Security.NonceVerification -- la langue d'un nouvel article, en lecture.
 	$langues = array();
 	foreach ( $codes as $i => $code ) {
+		$v = null;
 		if ( $code === $ici ) {
 			$etat = 'ici';
 			$lien = '';
 		} elseif ( isset( $groupe[ $code ] ) ) {
 			$etat = 'traduit';
 			$lien = (string) get_edit_post_link( $groupe[ $code ], 'raw' );
+			$v    = get_post( $groupe[ $code ] );
 		} else {
 			$etat = 'a_traduire';
 			$lien = er_jnl_lien_traduction( $id, $code );
 		}
 		$langues[] = array(
-			'code' => $code,
-			'nom'  => (string) ( $noms[ $i ] ?? strtoupper( $code ) ),
-			'etat' => $etat,
-			'lien' => $lien,
+			'code'   => $code,
+			'nom'    => (string) ( $noms[ $i ] ?? strtoupper( $code ) ),
+			'etat'   => $etat,
+			'lien'   => $lien,
+			// Une version qui existe : son numéro et où elle en est (la marge « Publication » la fait paraître avec).
+			'id'     => $v ? (int) $v->ID : 0,
+			'statut' => $v ? (string) $v->post_status : '',
 		);
 	}
 	return $langues;
@@ -144,9 +149,9 @@ add_action(
 				'langues'  => $id ? er_jnl_langues_fiche( $id ) : array(),
 				'livres'   => $livres,
 				'une'      => er_jnl_une_actuelle( $id ),
-				'publier'  => isset( $_GET['er-publier'] ), // phpcs:ignore WordPress.Security.NonceVerification -- ouvrir la feuille, en lecture.
 				'ia'       => function_exists( 'er_espace_ia' ) && er_espace_ia(),
 				'relire'   => $post ? er_jnl_relire_donnees( $post ) : null,
+				'marge'    => function_exists( 'er_jnl_marge_donnees' ) ? er_jnl_marge_donnees( $post ) : null,
 				'mots'     => array(
 					'fiche'        => __( 'Fiche', 'er-librairie' ),
 					'article'      => __( 'l’article', 'er-librairie' ),
@@ -238,21 +243,25 @@ add_action(
 	}
 );
 
-// La page qu'on écrit : l'Inter du back-office, une colonne de 640 pixels ; l'italique en Garamond.
+// La page qu'on écrit, comme sur le site (proposition E) : le titre en Garamond, le texte en Garamond 22, justifié et
+// coupé, sur une colonne de 662 pixels ; les intertitres en Garamond.
 add_action(
 	'enqueue_block_assets',
 	function () {
 		if ( ! is_admin() || ! er_jnl_dans_editeur() ) {
 			return;
 		}
+		$gar = '"EB Garamond",Garamond,"Times New Roman",serif';
 		$css = '.editor-styles-wrapper{font-family:Inter,system-ui,sans-serif;color:#1C1C1C;background:#FEFCF8}'
-			. '.editor-styles-wrapper .is-root-container,.editor-styles-wrapper .editor-editor-canvas__post-title-wrapper{--wp--style--global--content-size:640px}'
-			. '.editor-styles-wrapper .wp-block-post-title,.editor-styles-wrapper .editor-post-title{font-family:Inter,system-ui,sans-serif;font-size:40px;font-weight:600;line-height:1.15;letter-spacing:-.01em;font-style:normal}'
-			. '.editor-styles-wrapper p,.editor-styles-wrapper li{font-size:17px;line-height:1.7}'
-			. '.editor-styles-wrapper :is(h2,h3,h4){font-family:Inter,system-ui,sans-serif;font-weight:600;font-style:normal;letter-spacing:-.005em}'
-			. '.editor-styles-wrapper h2{font-size:26px;line-height:1.25}.editor-styles-wrapper h3{font-size:21px;line-height:1.3}'
-			. '.editor-styles-wrapper :is(em,i,cite){font-family:"EB Garamond",Garamond,serif;font-size:1.08em;font-style:italic}'
-			. '.editor-styles-wrapper blockquote{font-family:Inter,system-ui,sans-serif;font-style:normal;border-left:3px solid #3F6E98;padding-left:20px}'
+			. '.editor-styles-wrapper .is-root-container,.editor-styles-wrapper .editor-editor-canvas__post-title-wrapper{--wp--style--global--content-size:662px}'
+			. '.editor-styles-wrapper .wp-block-post-title,.editor-styles-wrapper .editor-post-title{font-family:' . $gar . ';font-size:60px;font-weight:400;line-height:1;letter-spacing:-.015em;font-style:normal}'
+			. '.editor-styles-wrapper .is-root-container :is(p,li){font-family:' . $gar . ';font-size:22px;font-weight:400;line-height:1.385;letter-spacing:-.01em;font-feature-settings:"liga","onum"}'
+			. '.editor-styles-wrapper .is-root-container p{text-align:justify;-webkit-hyphens:auto;hyphens:auto;hyphenate-limit-chars:7 3 3}'
+			. '.editor-styles-wrapper :is(h2,h3,h4){font-family:' . $gar . ';font-weight:400;font-style:normal;letter-spacing:-.012em;text-wrap:balance}'
+			. '.editor-styles-wrapper h2{font-size:38px;line-height:1.08}.editor-styles-wrapper :is(h3,h4){font-size:30px;line-height:1.1}'
+			. '.editor-styles-wrapper :is(em,i,cite){font-family:' . $gar . ';font-style:italic}'
+			. '.editor-styles-wrapper blockquote{border-left:1px solid #DBD9D4;padding-left:20px}.editor-styles-wrapper blockquote p{font-style:italic;text-align:start}'
+			. '.editor-styles-wrapper :is(strong,b){font-weight:600}'
 			// Les remarques de BerdIAev (J4) : un fond ocre sur un fait à vérifier, un souligné bleu sur une tournure.
 			. '.editor-styles-wrapper mark.annotation-text-er-ia-fait{background:#F6E7C8;color:inherit;box-shadow:inset 0 -1.5px 0 #B07A1E}'
 			. '.editor-styles-wrapper mark.annotation-text-er-ia-langue{background:transparent;color:inherit;text-decoration:underline;text-decoration-color:#4F6AD8;text-decoration-thickness:1.5px;text-underline-offset:4px}';

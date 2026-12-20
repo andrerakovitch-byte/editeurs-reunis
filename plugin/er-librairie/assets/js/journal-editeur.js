@@ -1,9 +1,11 @@
 /**
- * Le journal, dans l'éditeur d'un article (inc/back-office/journal-editeur.php) :
- * - « Fiche », à droite (J3) : l'article (genre, sujets, signature, jour prévu), la une (l'image et son crédit), les
- *   livres et les personnes dont il parle, les langues ;
- * - la feuille « Publier » (J5) : ce qui manque, où l'annoncer (à la une, dans la prochaine lettre, sur les réseaux),
- *   les langues. Elle s'ouvre seule quand on vient de « Programmer… » dans la liste.
+ * Le journal, dans l'éditeur d'un article (inc/back-office/journal-editeur.php, journal-marge.php) :
+ * - « Fiche » (J3) : l'article (genre, sujets, signature, jour prévu), la une (l'image et son crédit), les livres et
+ *   les personnes dont il parle, les langues ;
+ * - « Marge » (F1 à F6), à droite du texte, avec son rail : Relecture (les fautes et les remarques de BerdIAev, dans
+ *   l'ordre du texte), Notes (le mot de qui propose, le renvoi, les versions), Langues, Diffusion, Publication (les
+ *   créneaux du journal, l'heure, les langues qui paraissent avec, ce qui manque ; programmer, publier, proposer à la
+ *   relecture). « Enregistrer » remplace « Publier » en haut ; « Programmer… » dans la liste ouvre « Publication ».
  */
 ( function ( wp ) {
 	'use strict';
@@ -22,7 +24,6 @@
 	var useEffect = wp.element.useEffect;
 	var PluginSidebar = E.PluginSidebar || EP.PluginSidebar;
 	var PluginSidebarMoreMenuItem = E.PluginSidebarMoreMenuItem || EP.PluginSidebarMoreMenuItem;
-	var PluginPrePublishPanel = E.PluginPrePublishPanel || EP.PluginPrePublishPanel;
 	var FICHE = 'er-journal-fiche/er-fiche';
 
 	function editer( champs ) {
@@ -41,24 +42,6 @@
 			wp.data.dispatch( 'core/interface' ).enableComplementaryArea( 'core', FICHE );
 		}
 	}
-	function fermerFeuille() {
-		var e = wp.data.dispatch( 'core/editor' );
-		var ep = wp.data.dispatch( 'core/edit-post' );
-		if ( e && e.closePublishSidebar ) {
-			e.closePublishSidebar();
-		} else if ( ep && ep.closePublishSidebar ) {
-			ep.closePublishSidebar();
-		}
-	}
-	function ouvrirFeuille() {
-		var e = wp.data.dispatch( 'core/editor' );
-		var ep = wp.data.dispatch( 'core/edit-post' );
-		if ( e && e.openPublishSidebar ) {
-			e.openPublishSidebar();
-		} else if ( ep && ep.openPublishSidebar ) {
-			ep.openPublishSidebar();
-		}
-	}
 
 	// Ce que la fiche et la feuille lisent de l'article.
 	function useArticle() {
@@ -69,6 +52,8 @@
 			return {
 				id: ed.getCurrentPostId(),
 				statut: ed.getEditedPostAttribute( 'status' ),
+				statutEnregistre: ed.getCurrentPostAttribute( 'status' ),
+				date: ed.getEditedPostAttribute( 'date' ) || '',
 				titre: ed.getEditedPostAttribute( 'title' ) || '',
 				chapo: ed.getEditedPostAttribute( 'excerpt' ) || '',
 				genres: ed.getEditedPostAttribute( 'er_genre' ) || [],
@@ -298,7 +283,7 @@
 			( R.langues || [] ).length > 1 ? el( Section, { titre: M.langues }, el( Langues, { a: a } ) ) : null );
 	}
 
-	/* La feuille « Publier » (J5) ------------------------------------------------------------------------------ */
+	/* Ce qui manque avant de paraître (la marge « Publication ») --------------------------------------------- */
 
 	// Ce qui manque : le titre, le chapô, le genre, l'image et son crédit, l'autre langue.
 	function manques( a ) {
@@ -330,77 +315,20 @@
 		return m;
 	}
 
-	function Manque() {
-		var a = useArticle();
-		var m = manques( a );
-		if ( ! m.length || ! PluginPrePublishPanel ) {
-			return null;
-		}
-		return el( PluginPrePublishPanel, { className: 'er-feuille-manque', title: M.manque, initialOpen: true, icon: false },
-			el( 'ul', { className: 'er-feuille__manques' }, m.map( function ( x, i ) {
-				var geste = null;
-				if ( x.fiche ) {
-					geste = el( C.Button, { variant: 'link', onClick: function () {
-						fermerFeuille();
-						ouvrirFiche();
-					} }, M.renseigner );
-				} else if ( x.lien ) {
-					geste = el( 'a', { href: x.lien, target: '_blank', rel: 'noopener' }, x.mot );
-				}
-				return el( 'li', { key: i }, el( Picto, { nom: 'alerte', taille: 16 } ), el( 'span', null, x.texte ), geste );
-			} ) ) );
-	}
-
-	function Annoncer() {
-		var a = useArticle();
-		if ( ! PluginPrePublishPanel ) {
-			return null;
-		}
-		var case_ = function ( props ) {
-			return el( C.CheckboxControl, Object.assign( { __nextHasNoMarginBottom: true }, props ) );
-		};
-		return el( PluginPrePublishPanel, { className: 'er-feuille-annoncer', title: M.annoncer, initialOpen: true, icon: false },
-			case_( {
-				label: M.aLaUne,
-				help: R.une ? M.aLaPlace.replace( '%s', R.une ) : undefined,
-				checked: a.sticky,
-				onChange: function ( v ) {
-					editer( { sticky: v } );
-				}
-			} ),
-			case_( {
-				label: M.lettre,
-				checked: '1' === a.meta.er_lettre,
-				onChange: function ( v ) {
-					editerMeta( 'er_lettre', v ? '1' : '' );
-				}
-			} ),
-			case_( {
-				label: M.reseaux,
-				checked: '1' === a.meta.er_reseaux,
-				onChange: function ( v ) {
-					editerMeta( 'er_reseaux', v ? '1' : '' );
-				}
-			} ) );
-	}
-
 	wp.plugins.registerPlugin( 'er-journal-fiche', {
 		icon: 'id-alt',
 		render: function () {
 			return el( wp.element.Fragment, null,
 				PluginSidebarMoreMenuItem ? el( PluginSidebarMoreMenuItem, { target: 'er-fiche', icon: 'id-alt' }, M.fiche ) : null,
-				el( PluginSidebar, { name: 'er-fiche', title: M.fiche, icon: 'id-alt', className: 'er-fiche-panneau' }, el( Fiche ) ),
-				el( Manque ),
-				el( Annoncer ) );
+				el( PluginSidebar, { name: 'er-fiche', title: M.fiche, icon: 'id-alt', className: 'er-fiche-panneau' }, el( Fiche ) ) );
 		}
 	} );
 
-	/* Relire (J4) ---------------------------------------------------------------------------------------------- */
+	/* Les remarques de BerdIAev (J4), lues par la marge « Relecture » ------------------------------------------ */
 
 	var RL = R.relire || null;
 	var rt = wp.richText;
 	var useSync = wp.element.useSyncExternalStore;
-	var RELIRE = 'er-journal-relire/er-relire';
 
 	function nomIA() {
 		return el( 'span', { className: 'er-relire__nom' }, 'Berd', el( 'span', { className: 'est-ia' }, 'IA' ), 'ev' );
@@ -583,7 +511,7 @@
 				regler( n, 'garde' );
 			} }, M.garder ) );
 		}
-		return el( 'div', { className: 'er-relire__note est-' + n.genre },
+		return el( 'div', { className: 'er-carte er-relire__note est-' + n.genre },
 			el( 'p', { className: 'er-relire__qui' }, el( 'span', { className: 'er-relire__marque', 'aria-hidden': true }, 'IA' ), nomIA() ),
 			el( 'button', { type: 'button', className: 'er-relire__extrait', onClick: function () {
 				voir( n );
@@ -601,61 +529,200 @@
 			el( 'div', { className: 'er-relire__gestes' }, gestes ) );
 	}
 
-	function Fautes() {
-		var f = useFautes();
-		var api = window.erRelectureApi;
-		if ( ! api || ! f ) {
-			return null;
-		}
-		var genres = [ 'orthographe', 'grammaire', 'typographie', 'style' ];
-		var couleurs = { orthographe: '#C0392B', grammaire: '#B07A1E', typographie: '#3F6E98', style: '#6E5B9E' };
-		var comptes = genres.map( function ( g ) {
-			return [ g, f.fautes.filter( function ( x ) {
-				return x.genre === g;
-			} ).length ];
-		} ).filter( function ( g ) {
-			return g[ 1 ];
-		} );
-		var ouvrir = function () {
-			var ep = wp.data.dispatch( 'core/edit-post' );
-			if ( ep && ep.openGeneralSidebar ) {
-				ep.openGeneralSidebar( 'er-relecture/er-relecture' );
-			} else if ( wp.data.dispatch( 'core/interface' ) ) {
-				wp.data.dispatch( 'core/interface' ).enableComplementaryArea( 'core', 'er-relecture/er-relecture' );
-			}
-		};
-		return el( 'div', { className: 'er-relire__fautes' },
-			el( 'p', { className: 'er-relire__fautes-haut' }, el( 'span', null, M.fautesTitre ),
-				f.relu ? el( C.Button, { variant: 'link', onClick: ouvrir }, M.toutVoir ) : null ),
-			f.relu ? el( 'p', { className: 'er-relire__comptes' }, comptes.length ? comptes.map( function ( g ) {
-				return el( 'span', { key: g[ 0 ], style: { '--er-g': couleurs[ g[ 0 ] ] } }, el( 'span', { className: 'er-relire__carre', 'aria-hidden': true } ), ( M.genres || {} )[ g[ 0 ] ] || g[ 0 ], ' ', el( 'b', null, g[ 1 ] ) );
-			} ) : M.aucuneFaute ) : el( C.Button, { variant: 'secondary', isBusy: f.enCours, disabled: f.enCours, onClick: function () {
-				api.relire();
-			} }, M.relireFautes ) );
+	/* La marge (Figma, « La page d'écriture — propositions », F1 à F6) --------------------------------------------- */
+
+	var MG = R.marge || {};
+	var MM = MG.mots || {};
+	var MARGE = 'er-journal-marge/er-marge';
+	var ONGLETS = [ 'relecture', 'notes', 'langues', 'diffusion', 'publication' ];
+	var COULEURS = { orthographe: '#C0392B', grammaire: '#B07A1E', typographie: '#3F6E98', style: '#6E5B9E' };
+
+	var DESSINS = {
+		relecture: [ 'M3.75 13.5 6 7.5l2.25 6M4.5 11.75h3M10.5 7.5v6h2.25a1.5 1.5 0 0 0 0-3H10.5h1.9a1.5 1.5 0 0 0 0-3zM20.25 8.25a2.6 2.6 0 0 0-4.5 2.25 2.6 2.6 0 0 0 4.5 2.25', 'M9 17.25l2.25 2.25 4.5-4.5' ],
+		notes: [ 'M4.5 5.25h15v10.5h-8.25L7.5 19.5v-3.75h-3z' ],
+		langues: [ 'M4.5 6h8.25M8.6 4.25V6M11 6c-.75 3.25-2.75 5.75-6.5 7M6.5 8.5c1 1.9 2.75 3.4 5 4.25', 'M12.75 20.25l3.75-9 3.75 9M14 17.25h5' ],
+		diffusion: [ 'M4.5 10v4h3l7.5 4.5v-13L7.5 10z', 'M18.25 9.5a3.5 3.5 0 0 1 0 5' ],
+		publication: [ 'M3.75 5.25h16.5v15H3.75z', 'M3.75 9.75h16.5M8.25 3v4.5M15.75 3v4.5' ],
+		marge: [ 'M4.5 5.25h15v13.5h-15zM14.25 5.25v13.5' ],
+		coche: [ 'M5 12.5l4.5 4.5L19 7.5' ],
+		alerte: [ 'M12 4.5 20.25 19.5H3.75z', 'M12 10v4M12 16.75v.5' ]
+	};
+	function Dessin( props ) {
+		var t = props.taille || 20;
+		return el( 'svg', { width: t, height: t, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: props.trait || 1.6, strokeLinecap: 'round', strokeLinejoin: 'round', 'aria-hidden': true, focusable: false },
+			DESSINS[ props.nom ].map( function ( d, i ) {
+				return el( 'path', { key: i, d: d } );
+			} ) );
 	}
 
-	function Relire() {
-		var a = useArticle();
+	// L'onglet ouvert, partagé par la marge (qui se démonte quand on la ferme) et ce qui l'ouvre.
+	var onglet = MG.onglet || 'relecture';
+	var ecoutesOnglet = new Set();
+	function choisirOnglet( o ) {
+		onglet = o;
+		ecoutesOnglet.forEach( function ( f ) {
+			f();
+		} );
+	}
+	function useOnglet() {
+		return useSync( function ( f ) {
+			ecoutesOnglet.add( f );
+			return function () {
+				ecoutesOnglet.delete( f );
+			};
+		}, function () {
+			return onglet;
+		} );
+	}
+	function ouvrirMarge( o ) {
+		if ( o ) {
+			choisirOnglet( o );
+		}
+		var ep = wp.data.dispatch( 'core/edit-post' );
+		if ( ep && ep.openGeneralSidebar ) {
+			ep.openGeneralSidebar( MARGE );
+		} else if ( wp.data.dispatch( 'core/interface' ) ) {
+			wp.data.dispatch( 'core/interface' ).enableComplementaryArea( 'core', MARGE );
+		}
+	}
+
+	// Les dates, à la française : « mar. 22 déc. », « mardi 22 décembre », « 9 h », « 18 h 30 ».
+	function jourDe( iso ) {
+		var p = String( iso ).split( '-' ).map( function ( x ) {
+			return parseInt( x, 10 );
+		} );
+		return new Date( Date.UTC( p[ 0 ], p[ 1 ] - 1, p[ 2 ] ) );
+	}
+	function quantieme( j ) {
+		return 1 === j ? ( MM.premier || '1er' ) : String( j );
+	}
+	function jourCourt( iso ) {
+		var d = jourDe( iso );
+		return ( MG.jours || [] )[ ( d.getUTCDay() + 6 ) % 7 ] + ' ' + quantieme( d.getUTCDate() ) + ' ' + ( MG.moisCourts || [] )[ d.getUTCMonth() ];
+	}
+	function jourLong( iso ) {
+		var d = jourDe( iso );
+		return ( MG.joursLongs || [] )[ ( d.getUTCDay() + 6 ) % 7 ] + ' ' + quantieme( d.getUTCDate() ) + ' ' + ( MG.mois || [] )[ d.getUTCMonth() ];
+	}
+	function heureCourte( h ) {
+		var p = String( h || '' ).split( ':' );
+		return parseInt( p[ 0 ], 10 ) + '\u00a0h' + ( '00' === p[ 1 ] || ! p[ 1 ] ? '' : '\u00a0' + p[ 1 ] );
+	}
+	// L'heure qu'il est, à la pendule du site (« 2026-12-22T09:00:00 »), comme la date d'un article.
+	function maintenant() {
+		return new Date( Date.now() + ( MG.decalage || 0 ) * 1000 ).toISOString().slice( 0, 19 );
+	}
+	function lHeure( d ) {
+		return d.getHours() + '\u00a0h\u00a0' + ( d.getMinutes() < 10 ? '0' : '' ) + d.getMinutes();
+	}
+	var HEURES = ( function () {
+		var h = [];
+		for ( var i = 6; i < 24; i++ ) {
+			h.push( ( i < 10 ? '0' : '' ) + i + ':00', ( i < 10 ? '0' : '' ) + i + ':30' );
+		}
+		return h;
+	}() );
+
+	function enregistrer() {
+		return Promise.resolve( wp.data.dispatch( 'core/editor' ).savePost() ).then( function () {
+			if ( ! wp.data.select( 'core/editor' ).didPostSaveRequestSucceed() ) {
+				throw new Error( '' );
+			}
+		} );
+	}
+
+	function SousMenu( props ) {
+		return el( 'div', { className: 'er-marge__sous', role: 'tablist' }, props.items.map( function ( it ) {
+			var actif = it.cle === props.actif;
+			return el( 'button', { key: it.cle, type: 'button', role: 'tab', 'aria-selected': actif, className: actif ? 'est-actif' : '', onClick: function () {
+				props.choisir( it.cle );
+			} }, it.mot, undefined !== it.n && '' !== it.n ? el( 'span', { className: 'er-marge__n' }, ' ', it.n ) : null );
+		} ) );
+	}
+
+	/* Relecture : les fautes et les remarques de BerdIAev, dans l'ordre du texte -------------------------------- */
+
+	function CarteFaute( props ) {
+		var f = props.f;
+		var api = window.erRelectureApi;
+		var mots = api.mots || {};
+		var c = api.contexte( f );
+		return el( 'div', { className: 'er-carte est-' + f.genre, style: { '--er-c': COULEURS[ f.genre ] || '#C0392B' } },
+			el( 'p', { className: 'er-carte__qui' }, mots[ f.genre ] || f.genre ),
+			el( 'button', { type: 'button', className: 'er-carte__extrait', onClick: function () {
+				api.voir( f );
+			} }, c.avant, el( 'mark', null, c.mot ), c.apres ),
+			el( 'p', { className: 'er-carte__message' }, f.court || f.message ),
+			el( 'div', { className: 'er-carte__gestes' },
+				f.propositions.slice( 0, 3 ).map( function ( p, i ) {
+					return el( 'button', { key: i, type: 'button', className: 'er-carte__proposition', onClick: function () {
+						api.corriger( f, p );
+					} }, p );
+				} ),
+				el( 'button', { type: 'button', className: 'er-carte__lien est-discret', onClick: function () {
+					api.ignorer( f );
+				} }, mots.ignorer ),
+				'orthographe' === f.genre ? el( 'button', { type: 'button', className: 'er-carte__lien est-discret', onClick: function () {
+					api.dictionnaire( f );
+				} }, mots.dictionnaire ) : null ) );
+	}
+
+	function useRemarques() {
 		var r = useRelecture();
+		var f = useFautes();
+		useSelect( function ( s ) {
+			return s( 'core/block-editor' ).getBlocks();
+		}, [] );
+		var ordre = {};
+		wp.data.select( 'core/block-editor' ).getClientIdsWithDescendants().forEach( function ( id, i ) {
+			ordre[ id ] = i;
+		} );
+		var items = [];
+		( f ? f.fautes : [] ).forEach( function ( x ) {
+			items.push( { cle: x.id, groupe: 'style' === x.genre ? 'style' : 'fautes', rang: undefined === ordre[ x.bloc ] ? 1e6 : ordre[ x.bloc ], debut: x.debut, f: x } );
+		} );
+		r.notes.filter( function ( n ) {
+			return 'ouvert' === n.etat;
+		} ).forEach( function ( n ) {
+			var p = trouver( n.extrait );
+			items.push( { cle: 'ia-' + n.id, groupe: 'ia', rang: p && undefined !== ordre[ p.bloc ] ? ordre[ p.bloc ] : -1, debut: p ? p.debut : 0, n: n } );
+		} );
+		items.sort( function ( x, y ) {
+			return x.rang - y.rang || x.debut - y.debut;
+		} );
+		return { items: items, r: r, f: f };
+	}
+
+	function MargeRelecture() {
+		var a = useArticle();
+		var rem = useRemarques();
+		var r = rem.r;
+		var f = rem.f;
+		var api = window.erRelectureApi;
+		var sous = useState( 'tout' );
 		var occupe = useState( false );
 		var erreur = useState( '' );
-		var mot = useState( '' );
-		var envoi = useState( false );
-		var intro = null;
-		if ( 'pending' === a.statut && RL.auteur && ! RL.moi ) {
-			var leMot = ( a.meta.er_mot || '' ).trim();
-			intro = el( 'div', { className: 'er-relire__intro' },
-				el( 'p', null, ( leMot ? M.proposeMot : M.proposePar ).replace( '%1$s', RL.auteur ).replace( '%2$s', RL.propose ) ),
-				leMot ? el( 'blockquote', { className: 'er-relire__mot' }, '« ', el( 'em', null, leMot ), ' »' ) : null );
-		} else if ( RL.renvoi && 'draft' === a.statut ) {
-			intro = el( 'div', { className: 'er-relire__intro' },
-				el( 'p', null, ( RL.renvoi.mot ? M.renvoyeMot : M.renvoyePar ).replace( '%1$s', RL.renvoi.par ).replace( '%2$s', RL.renvoi.quand ) ),
-				RL.renvoi.mot ? el( 'blockquote', { className: 'er-relire__mot' }, '« ', el( 'em', null, RL.renvoi.mot ), ' »' ) : null );
+		// Les fautes se relisent d'elles-mêmes à la première ouverture (Grammalecte, dans le navigateur).
+		useEffect( function () {
+			if ( api && f && ! f.relu && ! f.enCours ) {
+				api.relire();
+			}
+		}, [] );
+		var compte = function ( g ) {
+			return rem.items.filter( function ( i ) {
+				return i.groupe === g;
+			} ).length;
+		};
+		var items = [ { cle: 'tout', mot: MM.tout, n: rem.items.length }, { cle: 'fautes', mot: MM.fautes, n: compte( 'fautes' ) } ];
+		if ( RL && RL.ia ) {
+			items.push( { cle: 'ia', mot: nomIA(), n: compte( 'ia' ) } );
 		}
-		var ouvertes = r.notes.filter( function ( n ) {
-			return 'ouvert' === n.etat;
+		if ( compte( 'style' ) ) {
+			items.push( { cle: 'style', mot: MM.style, n: compte( 'style' ) } );
+		}
+		var visibles = 'tout' === sous[ 0 ] ? rem.items : rem.items.filter( function ( i ) {
+			return i.groupe === sous[ 0 ];
 		} );
-		var reglees = r.notes.length - ouvertes.length;
 		var lancer = function () {
 			occupe[ 1 ]( true );
 			erreur[ 1 ]( '' );
@@ -667,12 +734,57 @@
 				erreur[ 1 ]( ( e && e.message ) || '' );
 			} );
 		};
+		var etatFautes = null;
+		if ( f && f.enCours ) {
+			etatFautes = el( 'span', { className: 'er-marge__discret' }, MM.enCours );
+		} else if ( f && f.relu ) {
+			etatFautes = el( 'span', { className: 'er-marge__discret' }, MM.reluFautes.replace( '%s', lHeure( f.relu ) ) );
+		} else if ( api ) {
+			etatFautes = el( 'button', { type: 'button', className: 'er-marge__bouton', onClick: function () {
+				api.relire();
+			} }, M.relireFautes );
+		}
+		return el( 'div', null,
+			el( SousMenu, { items: items, actif: sous[ 0 ], choisir: sous[ 1 ] } ),
+			el( 'div', { className: 'er-marge__tete' },
+				RL && RL.ia ? el( 'button', { type: 'button', className: 'er-marge__ia', disabled: occupe[ 0 ], 'aria-busy': occupe[ 0 ], onClick: lancer },
+					( r.quand ? M.relireEncore : M.relireIA ).replace( 'BerdIAev', '' ), nomIA() ) : null,
+				etatFautes ),
+			occupe[ 0 ] ? el( 'p', { className: 'er-marge__discret' }, M.enRelecture ) : null,
+			r.quand && ! occupe[ 0 ] && ( 'ia' === sous[ 0 ] || 'tout' === sous[ 0 ] ) ? el( 'p', { className: 'er-marge__discret' }, M.reluIA.replace( '%1$s', r.quandTexte || '' ).replace( 'de %2$s', de( r.par ) ).replace( '%2$s', r.par ) ) : null,
+			erreur[ 0 ] ? el( 'p', { className: 'er-marge__alerte' }, erreur[ 0 ] ) : null,
+			f && f.erreur ? el( 'p', { className: 'er-marge__alerte' }, f.erreur ) : null,
+			visibles.map( function ( i ) {
+				return i.f ? el( CarteFaute, { key: i.cle, f: i.f } ) : el( Note, { key: i.cle, n: i.n } );
+			} ),
+			! visibles.length && f && f.relu && ! f.enCours ? el( 'p', { className: 'er-marge__vide' }, MM.rienARedire ) : null );
+	}
+
+	/* Notes : le mot de celui qui propose, le renvoi avec ses notes, les versions ---------------------------- */
+
+	function MargeNotes() {
+		var a = useArticle();
+		var mot = useState( '' );
+		var envoi = useState( false );
+		var erreur = useState( '' );
+		var intro = null;
+		if ( RL && 'pending' === a.statutEnregistre && RL.auteur && ! RL.moi ) {
+			var leMot = ( a.meta.er_mot || '' ).trim();
+			intro = el( 'div', { className: 'er-marge__bloc' },
+				el( 'p', null, ( leMot ? M.proposeMot : M.proposePar ).replace( '%1$s', RL.auteur ).replace( '%2$s', RL.propose ) ),
+				leMot ? el( 'blockquote', { className: 'er-marge__mot' }, '« ', el( 'em', null, leMot ), ' »' ) : null );
+		} else if ( RL && RL.renvoi && 'draft' === a.statutEnregistre ) {
+			intro = el( 'div', { className: 'er-marge__bloc' },
+				el( 'p', null, ( RL.renvoi.mot ? M.renvoyeMot : M.renvoyePar ).replace( '%1$s', RL.renvoi.par ).replace( '%2$s', RL.renvoi.quand ) ),
+				RL.renvoi.mot ? el( 'blockquote', { className: 'er-marge__mot' }, '« ', el( 'em', null, RL.renvoi.mot ), ' »' ) : null );
+		}
+		var peutRenvoyer = RL && 'pending' === a.statutEnregistre && RL.relecteur && ! RL.moi;
 		var renvoyer = function () {
 			envoi[ 1 ]( true );
 			erreur[ 1 ]( '' );
 			var ed = wp.data.select( 'core/editor' );
-			var avant = ed.isEditedPostDirty() ? wp.data.dispatch( 'core/editor' ).savePost() : Promise.resolve();
-			Promise.resolve( avant ).then( function () {
+			var avant = ed.isEditedPostDirty() ? enregistrer() : Promise.resolve();
+			avant.then( function () {
 				return wp.apiFetch( { path: '/er/v1/journal/renvoyer', method: 'POST', data: { id: a.id, mot: mot[ 0 ] } } );
 			} ).then( function () {
 				window.location.reload();
@@ -681,66 +793,312 @@
 				erreur[ 1 ]( ( e && e.message ) || '' );
 			} );
 		};
-		var peutRenvoyer = 'pending' === a.statut && RL.relecteur && ! RL.moi;
-		return el( 'div', { className: 'er-relire' },
-			intro,
-			el( Fautes ),
-			RL.ia ? el( 'div', { className: 'er-relire__ia' },
-				el( C.Button, { className: 'er-relire__bouton-ia', variant: 'secondary', isBusy: occupe[ 0 ], disabled: occupe[ 0 ], onClick: lancer },
-					( r.quand ? M.relireEncore : M.relireIA ).replace( 'BerdIAev', '' ), nomIA() ),
-				occupe[ 0 ] ? el( 'p', { className: 'er-relire__discret' }, M.enRelecture ) : null,
-				r.quand && ! occupe[ 0 ] ? el( 'p', { className: 'er-relire__discret' }, M.reluIA.replace( '%1$s', r.quandTexte || '' ).replace( 'de %2$s', de( r.par ) ).replace( '%2$s', r.par ) ) : null ) : null,
-			erreur[ 0 ] ? el( C.Notice, { status: 'error', isDismissible: false }, erreur[ 0 ] ) : null,
-			r.quand && ! r.notes.length && ! occupe[ 0 ] ? el( 'p', { className: 'er-relire__discret' }, M.rienIA ) : null,
-			ouvertes.map( function ( n ) {
-				return el( Note, { key: n.id, n: n } );
-			} ),
-			reglees ? el( 'p', { className: 'er-relire__discret' }, M.reglees.replace( '%d', reglees ) ) : null,
-			peutRenvoyer ? el( 'div', { className: 'er-relire__renvoi' },
-				el( C.TextareaControl, {
-					__nextHasNoMarginBottom: true,
-					label: M.motPour.replace( '%s', RL.auteur ),
-					value: mot[ 0 ],
-					onChange: mot[ 1 ],
-					rows: 3
-				} ),
-				el( C.Button, { variant: 'secondary', isBusy: envoi[ 0 ], disabled: envoi[ 0 ], onClick: renvoyer }, M.renvoyer ) ) : null );
+		return el( 'div', null,
+			el( 'h3', { className: 'er-marge__titre' }, MM.notesEquipe ),
+			intro || el( 'p', { className: 'er-marge__discret' }, '—' ),
+			peutRenvoyer ? el( 'div', { className: 'er-marge__bloc' },
+				el( 'label', { className: 'er-marge__etiquette', htmlFor: 'er-marge-renvoi' }, M.motPour.replace( '%s', RL.auteur ) ),
+				el( 'textarea', { id: 'er-marge-renvoi', className: 'er-marge__champ', rows: 3, value: mot[ 0 ], onChange: function ( e ) {
+					mot[ 1 ]( e.target.value );
+				} } ),
+				el( 'button', { type: 'button', className: 'er-marge__bouton', disabled: envoi[ 0 ], onClick: renvoyer }, M.renvoyer ) ) : null,
+			erreur[ 0 ] ? el( 'p', { className: 'er-marge__alerte' }, erreur[ 0 ] ) : null,
+			el( 'h3', { className: 'er-marge__titre' }, MM.versions ),
+			MG.versions > 1 ? el( 'p', { className: 'er-marge__ligne' }, el( 'span', null, MM.nVersions.replace( '%d', MG.versions ) ),
+				MG.comparer ? el( 'a', { className: 'er-marge__lien', href: MG.comparer }, MM.comparer ) : null ) : el( 'p', { className: 'er-marge__discret' }, MM.aucuneVersion ) );
 	}
 
-	// Le bénévole qui envoie l'article à relire y joint un mot.
-	function MotRelecture() {
+	/* Langues, Diffusion -------------------------------------------------------------------------------------- */
+
+	function MargeLangues() {
 		var a = useArticle();
-		if ( ! PluginPrePublishPanel || ! RL || RL.publier ) {
-			return null;
+		return el( 'div', { className: 'er-marge__langues' }, el( 'h3', { className: 'er-marge__titre' }, M.langues ), el( Langues, { a: a } ) );
+	}
+
+	function Case( props ) {
+		return el( 'label', { className: 'er-marge__case' + ( props.desactivee ? ' est-desactivee' : '' ) },
+			el( 'input', { type: 'checkbox', checked: !! props.cochee, disabled: !! props.desactivee, onChange: function ( e ) {
+				props.changer( e.target.checked );
+			} } ),
+			el( 'span', { className: 'er-marge__case-mot' }, props.mot ),
+			props.aide ? el( 'span', { className: 'er-marge__case-aide' }, props.aide ) : null );
+	}
+
+	function MargeDiffusion() {
+		var a = useArticle();
+		return el( 'div', null,
+			el( 'h3', { className: 'er-marge__titre' }, MM.lettreReseaux ),
+			el( Case, { mot: M.lettre, cochee: '1' === a.meta.er_lettre, changer: function ( v ) {
+				editerMeta( 'er_lettre', v ? '1' : '' );
+			} } ),
+			el( Case, { mot: M.reseaux, cochee: '1' === a.meta.er_reseaux, changer: function ( v ) {
+				editerMeta( 'er_reseaux', v ? '1' : '' );
+			} } ) );
+	}
+
+	/* Publication : quand, avec quoi, ce qui manque ; programmer, publier, proposer à la relecture ------------- */
+
+	function etatDe( statut ) {
+		if ( 'pending' === statut ) {
+			return 'relire';
 		}
-		return el( PluginPrePublishPanel, { className: 'er-feuille-mot', title: M.motRelecture, initialOpen: true, icon: false },
-			el( C.TextareaControl, {
-				__nextHasNoMarginBottom: true,
-				label: M.motRelecture,
-				hideLabelFromVision: true,
-				placeholder: M.motAide,
-				value: a.meta.er_mot || '',
-				onChange: function ( v ) {
-					editerMeta( 'er_mot', v );
-				},
-				rows: 3
-			} ) );
+		if ( 'future' === statut ) {
+			return 'programme';
+		}
+		if ( 'publish' === statut || 'private' === statut ) {
+			return 'publie';
+		}
+		return 'brouillon';
 	}
 
-	if ( RL ) {
-		wp.plugins.registerPlugin( 'er-journal-relire', {
-			icon: 'visibility',
-			render: function () {
-				return el( wp.element.Fragment, null,
-					PluginSidebarMoreMenuItem ? el( PluginSidebarMoreMenuItem, { target: 'er-relire', icon: 'visibility' }, M.relire ) : null,
-					el( PluginSidebar, { name: 'er-relire', title: M.relire, icon: 'visibility', className: 'er-relire-panneau' }, el( Relire ) ),
-					el( MotRelecture ) );
+	function MargePublication() {
+		var a = useArticle();
+		var enCours = useSelect( function ( s ) {
+			return s( 'core/editor' ).isSavingPost();
+		}, [] );
+		var avec = useState( {} );
+		var erreur = useState( '' );
+		var statut = a.statutEnregistre;
+		var etat = etatDe( statut );
+		var publier = ! RL || RL.publier;
+		var programme = 'programme' === etat;
+		var jour = programme || 'publie' === etat ? String( a.date || '' ).slice( 0, 10 ) : ( a.meta.er_prevu || '' );
+		var heure = programme || 'publie' === etat ? String( a.date || '' ).slice( 11, 16 ) : ( a.meta.er_heure || MG.heure || '09:00' );
+		if ( HEURES.indexOf( heure ) < 0 && ! programme && 'publie' !== etat ) {
+			heure = '09:00';
+		}
+		var quand = jour ? jour + 'T' + heure + ':00' : '';
+		var choisir = function ( j, h ) {
+			if ( programme ) {
+				editer( { date: j + 'T' + h + ':00' } );
+			} else {
+				editer( { meta: Object.assign( {}, { er_prevu: j, er_heure: h } ) } );
 			}
+		};
+		var autres = ( R.langues || [] ).filter( function ( l ) {
+			return 'ici' !== l.etat;
 		} );
+		var traductions = function ( st, date ) {
+			var ids = Object.keys( avec[ 0 ] ).filter( function ( id ) {
+				return avec[ 0 ][ id ];
+			} );
+			return Promise.all( ids.map( function ( id ) {
+				return wp.apiFetch( { path: '/wp/v2/posts/' + id, method: 'POST', data: { status: st, date: date } } );
+			} ) );
+		};
+		var agir = function ( champs, apres ) {
+			erreur[ 1 ]( '' );
+			editer( champs );
+			enregistrer().then( apres || function () {}, function ( e ) {
+				erreur[ 1 ]( ( e && e.message ) || '' );
+			} ).catch( function ( e ) {
+				erreur[ 1 ]( ( e && e.message ) || '' );
+			} );
+		};
+		var programmer = function () {
+			var st = quand > maintenant() ? 'future' : 'publish';
+			agir( { date: quand, status: st }, function () {
+				return traductions( st, quand );
+			} );
+		};
+		var publierMaintenant = function () {
+			var d = maintenant();
+			agir( { date: d, status: 'publish' }, function () {
+				return traductions( 'publish', d );
+			} );
+		};
+		var deprogrammer = function () {
+			agir( { status: 'draft', meta: Object.assign( {}, { er_prevu: jour, er_heure: HEURES.indexOf( heure ) >= 0 ? heure : '09:00' } ) } );
+		};
+		var proposer = function () {
+			agir( { status: 'pending' } );
+		};
+		var m = manques( a );
+
+		// Les créneaux : les jours de parution des semaines qui viennent.
+		var creneaux = ( MG.creneaux || [] ).map( function ( s, k ) {
+			var jours = s.jours.filter( function ( j ) {
+				return ! j.passe || j.jour === jour;
+			} );
+			if ( ! jours.length ) {
+				return null;
+			}
+			return el( 'div', { key: k, className: 'er-marge__semaine' },
+				el( 'p', { className: 'er-marge__petit' }, s.titre ),
+				jours.map( function ( j ) {
+					var ici = j.jour === jour;
+					var corps;
+					if ( ici ) {
+						corps = el( 'span', { className: 'er-creneau__case est-ici' }, MM.cetArticle );
+					} else if ( j.articles.length ) {
+						corps = el( 'span', { className: 'er-creneau__case est-pris', title: j.articles.map( function ( x ) {
+							return x.titre;
+						} ).join( ' · ' ) }, j.articles.map( function ( x ) {
+							return x.titre;
+						} ).join( ' · ' ) );
+					} else {
+						corps = el( 'button', { type: 'button', className: 'er-creneau__case est-libre', disabled: 'publie' === etat, onClick: function () {
+							choisir( j.jour, heure );
+						} }, el( 'span', null, MM.libre ), el( 'span', { className: 'er-marge__lien' }, MM.choisir ) );
+					}
+					return el( 'div', { key: j.jour, className: 'er-creneau' }, el( 'span', { className: 'er-creneau__jour' }, j.court ), corps );
+				} ) );
+		} );
+
+		var langues = el( 'div', { className: 'er-marge__liste' },
+			el( Case, { mot: ( R.langues || [] ).filter( function ( l ) {
+				return 'ici' === l.etat;
+			} ).map( function ( l ) {
+				return l.nom;
+			} )[ 0 ] || '—', aide: MM.cetArticle, cochee: true, desactivee: true, changer: function () {} } ),
+			autres.map( function ( l ) {
+				if ( 'traduit' !== l.etat ) {
+					return el( Case, { key: l.code, mot: l.nom, aide: MM.pasTraduite, cochee: false, desactivee: true, changer: function () {} } );
+				}
+				var parue = 'publish' === l.statut;
+				var aide = { publish: MM.dejaParue, future: MM.programmee, pending: MM.aRelireV }[ l.statut ] || MM.brouillonV;
+				return el( Case, { key: l.code, mot: l.nom, aide: aide, cochee: parue || !! avec[ 0 ][ l.id ], desactivee: parue || ! publier || 'publie' === etat, changer: function ( v ) {
+					var x = Object.assign( {}, avec[ 0 ] );
+					x[ l.id ] = v;
+					avec[ 1 ]( x );
+				} } );
+			} ) );
+
+		var gestes;
+		if ( ! publier ) {
+			gestes = 'relire' === etat ? el( 'p', { className: 'er-marge__discret' }, MM.propose ) : el( 'div', { className: 'er-marge__bloc' },
+				el( 'label', { className: 'er-marge__etiquette', htmlFor: 'er-marge-mot' }, M.motRelecture ),
+				el( 'textarea', { id: 'er-marge-mot', className: 'er-marge__champ', rows: 3, placeholder: M.motAide, value: a.meta.er_mot || '', onChange: function ( e ) {
+					editerMeta( 'er_mot', e.target.value );
+				} } ),
+				el( 'button', { type: 'button', className: 'er-marge__bouton est-plein', disabled: enCours, onClick: proposer }, enCours ? MM.enregistrement : MM.proposer ) );
+		} else if ( 'publie' === etat ) {
+			gestes = el( 'p', { className: 'er-marge__discret' }, MM.paruLe.replace( '%s', jourLong( jour ) + ', ' + heureCourte( heure ) ) );
+		} else if ( programme ) {
+			gestes = el( 'div', { className: 'er-marge__gestes' },
+				el( 'p', null, MM.programmeLe.replace( '%s', jourLong( jour ) + ', ' + heureCourte( heure ) ) ),
+				el( 'button', { type: 'button', className: 'er-marge__lien', disabled: enCours, onClick: publierMaintenant }, MM.publierMaintenant ),
+				el( 'button', { type: 'button', className: 'er-marge__lien est-discret', disabled: enCours, onClick: deprogrammer }, MM.deprogrammer ) );
+		} else {
+			var passe = quand && quand <= maintenant();
+			var libelle = ! jour ? MM.choisirJour : ( passe ? MM.dejaPasse : MM.programmer.replace( '%1$s', jourCourt( jour ) ).replace( '%2$s', heureCourte( heure ) ) );
+			gestes = el( 'div', { className: 'er-marge__gestes' },
+				el( 'button', { type: 'button', className: 'er-marge__bouton est-plein est-large', disabled: ! jour || passe || enCours, onClick: programmer }, enCours ? MM.enregistrement : libelle ),
+				el( 'button', { type: 'button', className: 'er-marge__lien', disabled: enCours, onClick: publierMaintenant }, MM.publierMaintenant ) );
+		}
+
+		var annonce;
+		if ( '1' === a.meta.er_lettre && '1' === a.meta.er_reseaux ) {
+			annonce = MM.annonce;
+		} else if ( '1' === a.meta.er_lettre ) {
+			annonce = MM.annonceLettre;
+		} else if ( '1' === a.meta.er_reseaux ) {
+			annonce = MM.annonceReseaux;
+		} else {
+			annonce = MM.pasAnnonce;
+		}
+
+		return el( 'div', null,
+			el( 'p', { className: 'er-marge__etats' }, [ 'brouillon', 'relire', 'programme', 'publie' ].map( function ( e, i ) {
+				return el( wp.element.Fragment, { key: e }, i ? el( 'span', { className: 'er-marge__fleche', 'aria-hidden': true }, '→' ) : null,
+					el( 'span', { className: e === etat ? 'est-actif' : '' }, ( MM.etats || {} )[ e ] ) );
+			} ) ),
+			'publie' !== etat ? el( 'div', null,
+				el( 'h3', { className: 'er-marge__titre' }, MM.paraitra ),
+				creneaux,
+				el( 'div', { className: 'er-marge__quand' },
+					el( 'label', null, el( 'span', { className: 'screen-reader-text' }, MM.autreJour ),
+						el( 'input', { type: 'date', className: 'er-marge__champ', value: jour, min: MG.aujourdhui, onChange: function ( e ) {
+							if ( e.target.value ) {
+								choisir( e.target.value, heure );
+							}
+						} } ) ),
+					el( 'label', null, el( 'span', { className: 'screen-reader-text' }, MM.heure ),
+						el( 'select', { className: 'er-marge__champ', value: HEURES.indexOf( heure ) >= 0 ? heure : '', onChange: function ( e ) {
+							choisir( jour || MG.aujourdhui, e.target.value );
+						} }, HEURES.indexOf( heure ) < 0 ? el( 'option', { value: '' }, heureCourte( heure ) ) : null, HEURES.map( function ( h ) {
+							return el( 'option', { key: h, value: h }, heureCourte( h ) );
+						} ) ) ) ) ) : null,
+			( R.langues || [] ).length > 1 ? el( 'div', null, el( 'h3', { className: 'er-marge__titre' }, MM.enMemeTemps ), langues ) : null,
+			publier ? el( Case, { mot: M.aLaUne, aide: R.une && ! a.sticky ? M.aLaPlace.replace( '%s', R.une ) : '', cochee: a.sticky, changer: function ( v ) {
+				editer( { sticky: v } );
+			} } ) : null,
+			el( 'h3', { className: 'er-marge__titre' }, MM.avantParaitre ),
+			m.length ? el( 'ul', { className: 'er-marge__manques' }, m.map( function ( x, i ) {
+				var geste = null;
+				if ( x.fiche ) {
+					geste = el( 'button', { type: 'button', className: 'er-marge__lien', onClick: ouvrirFiche }, M.renseigner );
+				} else if ( x.lien ) {
+					geste = el( 'a', { className: 'er-marge__lien', href: x.lien, target: '_blank', rel: 'noopener' }, x.mot );
+				}
+				return el( 'li', { key: i }, el( Dessin, { nom: 'alerte', taille: 15, trait: 2 } ), el( 'span', null, x.texte ), geste );
+			} ) ) : el( 'p', { className: 'er-marge__ok' }, el( Dessin, { nom: 'coche', taille: 15, trait: 2 } ), MM.toutEstLa ),
+			el( 'p', { className: 'er-marge__ligne est-filet' }, el( 'span', null, annonce ), el( 'button', { type: 'button', className: 'er-marge__lien', onClick: function () {
+				choisirOnglet( 'diffusion' );
+			} }, MM.voir ) ),
+			erreur[ 0 ] ? el( 'p', { className: 'er-marge__alerte' }, erreur[ 0 ] ) : null,
+			gestes );
 	}
 
-	// À l'ouverture : la fiche à la place des réglages de WordPress (pas si on a fermé le panneau ou choisi un autre) ;
-	// la feuille « Publier » si l'on vient de « Programmer… ».
+	/* La marge : son contenu, son rail ------------------------------------------------------------------------ */
+
+	function useComptes() {
+		var a = useArticle();
+		var rem = useRemarques();
+		var ici = ( R.langues || [] ).filter( function ( l ) {
+			return 'ici' === l.etat;
+		} )[ 0 ];
+		var autre = ici && 'ru' === ici.code ? 'fr' : 'ru';
+		return {
+			relecture: rem.items.length,
+			notes: RL && 'pending' === a.statutEnregistre && RL.relecteur && ! RL.moi ? 1 : 0,
+			langues: ( R.langues || [] ).filter( function ( l ) {
+				return 'a_traduire' === l.etat && autre === l.code;
+			} ).length,
+			diffusion: 0,
+			publication: 'publie' === etatDe( a.statutEnregistre ) ? 0 : manques( a ).length
+		};
+	}
+
+	function Marge() {
+		var o = useOnglet();
+		var n = useComptes();
+		var contenus = { relecture: MargeRelecture, notes: MargeNotes, langues: MargeLangues, diffusion: MargeDiffusion, publication: MargePublication };
+		return el( 'div', { className: 'er-marge' },
+			el( 'div', { className: 'er-marge__corps', role: 'tabpanel' }, el( contenus[ o ] || MargeRelecture ) ),
+			el( 'nav', { className: 'er-marge__rail', 'aria-label': MM.marge }, ONGLETS.map( function ( cle ) {
+				var actif = cle === o;
+				return el( 'button', { key: cle, type: 'button', className: 'er-marge__onglet' + ( actif ? ' est-actif' : '' ), 'aria-pressed': actif, onClick: function () {
+					choisirOnglet( cle );
+				} },
+					el( 'span', { className: 'er-marge__picto est-' + cle }, el( Dessin, { nom: cle, taille: 19 } ),
+						n[ cle ] ? el( 'span', { className: 'er-marge__badge est-' + cle }, n[ cle ] > 99 ? '99+' : n[ cle ] ) : null ),
+					el( 'span', { className: 'er-marge__mot-onglet' }, ( MM.onglets || {} )[ cle ] ) );
+			} ) ) );
+	}
+
+	wp.plugins.registerPlugin( 'er-journal-marge', {
+		icon: el( Dessin, { nom: 'marge' } ),
+		render: function () {
+			return el( wp.element.Fragment, null,
+				PluginSidebarMoreMenuItem ? el( PluginSidebarMoreMenuItem, { target: 'er-marge', icon: el( Dessin, { nom: 'marge' } ) }, MM.marge ) : null,
+				el( PluginSidebar, { name: 'er-marge', title: MM.marge, icon: el( Dessin, { nom: 'marge' } ), className: 'er-marge-panneau' }, el( Marge ) ) );
+		}
+	} );
+
+	// L'état enregistré de l'article, sur la page : les boutons de WordPress s'y règlent (« Publier… » s'efface).
+	var statutVu = null;
+	wp.data.subscribe( function () {
+		var ed = wp.data.select( 'core/editor' );
+		var st = ed && ed.getCurrentPostAttribute ? ed.getCurrentPostAttribute( 'status' ) : '';
+		if ( st && st !== statutVu ) {
+			statutVu = st;
+			document.body.setAttribute( 'data-er-statut', st );
+		}
+	} );
+
+	// À l'ouverture : la marge à la place des réglages de WordPress (pas si on a fermé le panneau ou choisi un autre),
+	// sur « Notes » pour qui relit un article proposé, sur « Publication » si l'on vient de « Programmer… ».
 	wp.domReady( function () {
 		var fait = false;
 		var arret = wp.data.subscribe( function () {
@@ -753,22 +1111,20 @@
 				arret();
 				var inter = wp.data.select( 'core/interface' );
 				var actif = inter ? inter.getActiveComplementaryArea( 'core' ) || inter.getActiveComplementaryArea( 'core/edit-post' ) : null;
-				var aRelire = RL && RL.relecteur && ! RL.moi && 'pending' === ed.getEditedPostAttribute( 'status' );
-				if ( aRelire ) {
-					var ep = wp.data.dispatch( 'core/edit-post' );
-					if ( ep && ep.openGeneralSidebar ) {
-						ep.openGeneralSidebar( RELIRE );
-					} else if ( wp.data.dispatch( 'core/interface' ) ) {
-						wp.data.dispatch( 'core/interface' ).enableComplementaryArea( 'core', RELIRE );
-					}
-				} else if ( actif && /(^|\/)(document|block)$/.test( actif ) ) {
-					ouvrirFiche();
+				var aRelire = RL && RL.relecteur && ! RL.moi && 'pending' === ed.getCurrentPostAttribute( 'status' );
+				// La première fois, la marge s'ouvre même si la fiche était restée ouverte.
+				var vue = false;
+				try {
+					vue = !! window.localStorage.getItem( 'er-marge-vue' );
+					window.localStorage.setItem( 'er-marge-vue', '1' );
+				} catch ( e ) {}
+				if ( MG.onglet ) {
+					ouvrirMarge( MG.onglet );
+				} else if ( ! vue || ! actif || /(^|\/)(document|block|er-relire|er-relecture)$/.test( actif ) ) {
+					ouvrirMarge( aRelire ? 'notes' : 'relecture' );
 				}
 				if ( relecture.notes.length ) {
 					souligner();
-				}
-				if ( R.publier ) {
-					ouvrirFeuille();
 				}
 			}, 300 );
 		} );

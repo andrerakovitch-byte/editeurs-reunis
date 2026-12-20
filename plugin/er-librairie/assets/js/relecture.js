@@ -569,12 +569,26 @@
 		},
 		relire: function () {
 			return relire( null );
-		}
+		},
+		// Les gestes d'une faute, pour la marge « Relecture » du journal.
+		corriger: corriger,
+		ignorer: ignorer,
+		dictionnaire: auDictionnaire,
+		voir: voir,
+		contexte: function ( f ) {
+			var bloc = sel().getBlock( f.bloc );
+			return contexte( bloc ? texteDe( bloc ) : f.mot, f.debut, f.fin );
+		},
+		mots: M
 	};
 
 	wp.plugins.registerPlugin( 'er-relecture', {
 		icon: 'editor-spellcheck',
 		render: function () {
+			// Dans l'éditeur du journal, les fautes sont dans la marge « Relecture » (journal-editeur.js) : seule la bulle reste.
+			if ( R.journal ) {
+				return el( Bulle );
+			}
 			return el( wp.element.Fragment, null,
 				editeur.PluginSidebarMoreMenuItem ? el( editeur.PluginSidebarMoreMenuItem, { target: 'er-relecture', icon: 'editor-spellcheck' }, M.titre ) : null,
 				el( editeur.PluginSidebar, { name: 'er-relecture', title: M.titre, icon: el( Icone ) }, el( Panneau ) ),

@@ -256,6 +256,8 @@ add_action(
 			array(
 				'langue'       => er_rel_langue_lt( $langue ),
 				'max'          => 18000,
+				// L'éditeur d'un article du journal : les fautes y sont dans la marge (journal-editeur.js).
+				'journal'      => function_exists( 'er_jnl_dans_editeur' ) && er_jnl_dans_editeur(),
 				// Grammalecte : ses fichiers, et le worker qui les charge (pour le français seulement).
 				'grammalecte'  => plugins_url( 'assets/grammalecte/', $base ),
 				'travail'      => add_query_arg( 'ver', er_bo_version( 'assets/js/grammalecte-travail.js' ), plugins_url( 'assets/js/grammalecte-travail.js', $base ) ),

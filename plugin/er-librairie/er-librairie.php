@@ -81,6 +81,7 @@ require __DIR__ . '/inc/back-office/evenements-liste.php';
 require __DIR__ . '/inc/back-office/journal-liste.php';
 require __DIR__ . '/inc/back-office/journal-editeur.php';
 require __DIR__ . '/inc/back-office/journal-relire.php';
+require __DIR__ . '/inc/back-office/journal-marge.php';
 require __DIR__ . '/inc/back-office/evenements-annoncer.php';
 require __DIR__ . '/inc/back-office/fiche-admin.php';
 // L'assistant (19 déc. 2026) : Claude, dans le back-office.

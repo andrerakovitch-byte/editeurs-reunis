@@ -141,3 +141,42 @@ function test_journal_bo_un_article_renvoye() {
 	);
 	egal( 'renvoyé par André · il y a 2 min', er_jnl_quand( 'cours', $a, $n, $paris ) );
 }
+
+/* La marge de la page d'écriture (journal-marge.php) ------------------------------------------------------------ */
+
+function test_journal_bo_les_creneaux_de_parution() {
+	$paris    = new DateTimeZone( 'Europe/Paris' );
+	$lundi    = new DateTimeImmutable( '2026-12-21', $paris );
+	$par_jour = array(
+		'2026-12-25' => array( array( 'id' => 7, 'titre' => 'Noël russe' ) ),
+		'2026-12-30' => array( array( 'id' => 8, 'titre' => 'Un mercredi' ) ),
+	);
+	$c        = er_jnl_creneaux_de( $lundi, 2, array( 2, 5 ), $par_jour, '2026-12-23' );
+	egal( 2, count( $c ), 'deux semaines' );
+	egal( 'du 21 au 27 décembre', $c[0]['titre'] );
+	egal( 'du 28 déc. au 3 janv.', $c[1]['titre'] );
+	egal( array( '2026-12-22', '2026-12-25' ), array_column( $c[0]['jours'], 'jour' ), 'le mardi et le vendredi' );
+	egal( 'mar. 22 déc.', $c[0]['jours'][0]['court'] );
+	egal( true, $c[0]['jours'][0]['passe'], 'le mardi est passé' );
+	egal( false, $c[0]['jours'][1]['passe'] );
+	egal( 'Noël russe', $c[0]['jours'][1]['articles'][0]['titre'], 'ce qui est déjà prévu' );
+	egal( array( '2026-12-29', '2026-12-30', '2027-01-01' ), array_column( $c[1]['jours'], 'jour' ), 'et le mercredi où un article est prévu' );
+	egal( 'ven. 1er janv.', $c[1]['jours'][2]['court'] );
+	egal( array(), $c[1]['jours'][2]['articles'], 'un créneau libre' );
+}
+
+function test_journal_bo_l_heure_prevue() {
+	egal( '09:00', er_jnl_heure_prevue( '09:00' ) );
+	egal( '18:30', er_jnl_heure_prevue( '18:30' ) );
+	egal( '', er_jnl_heure_prevue( '9:00' ), 'deux chiffres' );
+	egal( '', er_jnl_heure_prevue( '09:15' ), 'l’heure juste ou la demie' );
+	egal( '', er_jnl_heure_prevue( '04:00' ), 'pas avant 6 h' );
+	egal( '', er_jnl_heure_prevue( '' ) );
+}
+
+function test_journal_bo_les_boutons_de_wordpress_s_appellent_enregistrer() {
+	$js = er_jnl_marge_script_tete();
+	vrai( false !== strpos( $js, 'i18n.gettext_default' ), 'le filtre des traductions de WordPress' );
+	vrai( false !== strpos( $js, '"Save draft"' ) && false !== strpos( $js, '"Update"' ), 'les boutons du brouillon et de l’article paru' );
+	vrai( false !== strpos( $js, 'Enregistrer' ), 'leur nouveau nom' );
+}

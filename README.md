@@ -840,17 +840,23 @@ Dessiné sur le canevas « Le site au propre », page « Le back-office » (17 d
   `er_journal_jours`, « 2,5 » : le mardi et le vendredi) et ceux où quelque chose est prévu. On y glisse un article :
   un brouillon prend une date prévue (`er_prevu`), un article programmé change de jour. Le « + » d'un jour écrit un
   article prévu ce jour-là. Le crédit d'une photo (`er_credit`) se saisit avec sa légende et s'affiche après elle.
-- **Le journal, dans l'éditeur** (J3 et J5 ; `journal-editeur.php`, `assets/css/journal-editeur.css`,
-  `assets/js/journal-editeur.js`) : la page qu'on écrit en Inter, sur 640 px (l'italique en Garamond). « Fiche », à
-  droite : le genre, les sujets, la signature, le jour prévu ; l'image de une et son crédit ; les livres du catalogue
-  (cherchés par titre ou ISBN, gardés dans `er_livres`) et les personnes ; les langues, et la version à commencer. La
-  feuille « Publier » s'ouvre au milieu de l'écran, ses boutons en bas : ce qui manque, puis où l'annoncer (à la une,
-  dans la prochaine lettre `er_lettre`, sur les réseaux `er_reseaux` : des cases notées, rien ne part encore). Dans
-  le texte, un clic sur un mot souligné par la relecture ouvre sa bulle ; le bouton du panneau compte les fautes.
-- **Relire un article** (J4 ; `journal-relire.php`, panneau « Relire » de `assets/js/journal-editeur.js`) : le
-  bénévole qui envoie un article à relire y joint un mot (`er_mot`), que voient la liste et le relecteur. Le panneau
-  « Relire » s'ouvre seul quand un relecteur ouvre un article à relire : qui l'a proposé et son mot, les fautes en
-  résumé, et la relecture par BerdIAev, qui signale sans corriger : les faits douteux (vérifiés sur le web, sources à
+- **Le journal, dans l'éditeur** (J3, puis la proposition E et les marges F1 à F6 ; `journal-editeur.php`,
+  `journal-marge.php`, `assets/css/journal-editeur.css`, `assets/js/journal-editeur.js`) : la page qu'on écrit comme
+  sur le site, le titre et le texte en Garamond, le texte justifié et coupé, sur 662 px. « Fiche » : le genre, les
+  sujets, la signature, le jour prévu ; l'image de une et son crédit ; les livres du catalogue (cherchés par titre ou
+  ISBN, gardés dans `er_livres`) et les personnes ; les langues. « Marge », à droite du texte, avec un rail
+  d'onglets : **Relecture** (les fautes et les remarques de BerdIAev dans un seul fil, dans l'ordre du texte, avec un
+  sous-menu tout, fautes, BerdIAev, style), **Notes** (le mot de qui propose, le renvoi avec ses notes, les versions),
+  **Langues**, **Diffusion** (la lettre `er_lettre`, les réseaux `er_reseaux`), **Publication** (l'état, les créneaux
+  de parution des trois semaines qui viennent avec ce qui y est déjà prévu, le jour et l'heure `er_prevu`
+  `er_heure`, les versions traduites qui paraissent en même temps, la une, ce qui manque ; « Programmer pour… »,
+  « Publier maintenant », « Proposer à la relecture » pour qui ne publie pas). En haut, « Enregistrer » remplace
+  « Publier » (les boutons de WordPress rebaptisés, celui qui publie effacé tant que l'article n'est pas programmé).
+  Dans le texte, un clic sur un mot souligné par la relecture ouvre sa bulle.
+- **Relire un article** (J4 ; `journal-relire.php`, marges « Relecture » et « Notes » de
+  `assets/js/journal-editeur.js`) : le bénévole qui propose un article à relire y joint un mot (`er_mot`), que voient
+  la liste et le relecteur. La marge s'ouvre sur « Notes » quand un relecteur ouvre un article à relire : qui l'a
+  proposé et son mot. La relecture par BerdIAev est dans « Relecture », qui signale sans corriger : les faits douteux (vérifiés sur le web, sources à
   l'appui, sur fond ocre dans le texte), les tournures venues de l'anglais (soulignées en bleu, avec une autre façon
   de le dire : « Remplacer » ou « Garder »). Ses remarques restent sur l'article (`er_ia_relecture`). « Renvoyer avec
   mes notes » remet l'article en brouillon, avec un mot (`er_renvoi`), et prévient son auteur par courriel. Les
