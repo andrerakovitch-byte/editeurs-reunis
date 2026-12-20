@@ -266,6 +266,11 @@ function er_jnl_marge_donnees( $post ) {
 			'paraitraCol'  => __( 'Paraîtra', 'er-librairie' ),
 			'personnesCol' => __( 'Personnes', 'er-librairie' ),
 			'sujetsCol'    => __( 'Sujets', 'er-librairie' ),
+			'auteurBio'    => __( 'L’auteur', 'er-librairie' ),
+			'bioPlace'     => __( 'Quelques lignes sur qui signe le texte. *Un titre* entre astérisques passe en italique.', 'er-librairie' ),
+			/* translators: %s: le titre d'un autre article */
+			'reprendre'    => __( 'Reprendre sa présentation de « %s »', 'er-librairie' ),
+			'finTexte'     => __( 'Prendre la fin du texte', 'er-librairie' ),
 			'pasDeDate'    => __( 'pas encore de date', 'er-librairie' ),
 			/* translators: %s: la date */
 			'paruCourt'    => __( 'paru le %s', 'er-librairie' ),
@@ -472,6 +477,116 @@ add_action(
 					),
 				),
 				'callback'            => fn( WP_REST_Request $r ) => er_jnl_autour( (string) $r['html'] ),
+			)
+		);
+	}
+);
+
+/* L'auteur : la présentation de qui signe l'article (er_bio), sous le texte ----------------------------------------- */
+
+/**
+ * La présentation de l'auteur d'un article, telle que le site la montre dans « L'auteur » : un paragraphe par bloc
+ * séparé d'une ligne vide, un retour à la ligne gardé ; *un titre* entre astérisques passe en italique.
+ *
+ * @param string $bio La présentation, en texte.
+ * @return string Le HTML.
+ */
+function er_jnl_bio_html( $bio ) {
+	$html = '';
+	foreach ( preg_split( '/\R\s*\R/u', trim( (string) $bio ) ) as $paragraphe ) {
+		$paragraphe = trim( $paragraphe );
+		if ( '' === $paragraphe ) {
+			continue;
+		}
+		// Le texte d'un paragraphe : les guillemets droits restent, pour que wptexturize() les courbe ensuite.
+		$t     = preg_replace( '/\*([^*\n]+)\*/u', '<em>$1</em>', htmlspecialchars( $paragraphe, ENT_NOQUOTES, 'UTF-8' ) );
+		$html .= '<p>' . preg_replace( '/\R/u', '<br>', $t ) . '</p>';
+	}
+	return $html;
+}
+
+/**
+ * La dernière présentation écrite pour la même signature, dans un autre article : on la reprend d'un geste.
+ *
+ * @param string $signature La signature.
+ * @param int    $exclure   L'article qu'on écrit.
+ * @return array|null texte, titre (de l'article où on l'a écrite).
+ */
+function er_jnl_bio_precedente( $signature, $exclure ) {
+	$signature = trim( (string) $signature );
+	if ( '' === $signature ) {
+		return null;
+	}
+	$ids = get_posts(
+		array(
+			'post_type'    => 'post',
+			'post_status'  => array( 'publish', 'future', 'draft', 'pending' ),
+			'numberposts'  => 1,
+			'fields'       => 'ids',
+			'lang'         => '',
+			'post__not_in' => array( (int) $exclure ),
+			'orderby'      => 'date',
+			'order'        => 'DESC',
+			'meta_query'   => array( // phpcs:ignore WordPress.DB.SlowDBQuery
+				'relation' => 'AND',
+				array(
+					'key'   => 'er_signature',
+					'value' => $signature,
+				),
+				array(
+					'key'     => 'er_bio',
+					'value'   => '',
+					'compare' => '!=',
+				),
+			),
+		)
+	);
+	if ( ! $ids ) {
+		return null;
+	}
+	return array(
+		'texte' => (string) get_post_meta( (int) $ids[0], 'er_bio', true ),
+		'titre' => html_entity_decode( get_the_title( (int) $ids[0] ), ENT_QUOTES, 'UTF-8' ),
+	);
+}
+
+add_action(
+	'init',
+	function () {
+		register_post_meta(
+			'post',
+			'er_bio',
+			array(
+				'type'              => 'string',
+				'single'            => true,
+				'show_in_rest'      => true,
+				'sanitize_callback' => 'sanitize_textarea_field',
+				'auth_callback'     => fn( $permis, $cle_meta, $id ) => current_user_can( 'edit_post', $id ),
+			)
+		);
+	}
+);
+
+add_action(
+	'rest_api_init',
+	function () {
+		register_rest_route(
+			'er/v1',
+			'/journal/bio',
+			array(
+				'methods'             => 'GET',
+				'permission_callback' => fn() => current_user_can( 'edit_posts' ),
+				'args'                => array(
+					'signature' => array(
+						'type'    => 'string',
+						'default' => '',
+					),
+					'exclure'   => array(
+						'type'    => 'integer',
+						'default' => 0,
+					),
+				),
+				'callback'            => fn( WP_REST_Request $r ) => er_jnl_bio_precedente( (string) $r['signature'], (int) $r['exclure'] ),
 			)
 		);
 	}

@@ -201,3 +201,13 @@ function test_journal_bo_autour_le_stock_d_un_livre() {
 	vrai( ! er_jnl_stock_texte( 'instock', 4 )['alerte'], 'quatre, non' );
 	egal( 'en commande', er_jnl_stock_texte( 'onbackorder', null )['texte'] );
 }
+
+function test_journal_bo_la_presentation_de_l_auteur() {
+	egal( '<p>Yves Gauthier traduit de russe.</p>', er_jnl_bio_html( 'Yves Gauthier traduit de russe.' ) );
+	egal( '<p>Il a traduit <em>Dersou Ouzala</em>.</p>', er_jnl_bio_html( 'Il a traduit *Dersou Ouzala*.' ), 'un titre entre astérisques' );
+	egal( '<p>Premier.</p><p>Second.</p>', er_jnl_bio_html( "Premier.\n\nSecond." ), 'un paragraphe par bloc' );
+	egal( '<p>Un<br>deux</p>', er_jnl_bio_html( "Un\ndeux" ), 'un retour à la ligne gardé' );
+	egal( '<p>&lt;b&gt; reste du texte</p>', er_jnl_bio_html( '<b> reste du texte' ), 'pas de HTML' );
+	egal( '', er_jnl_bio_html( "  \n " ) );
+	egal( "<p>l'auteur</p>", er_jnl_bio_html( "l'auteur" ), 'l’apostrophe droite reste, pour wptexturize()' );
+}

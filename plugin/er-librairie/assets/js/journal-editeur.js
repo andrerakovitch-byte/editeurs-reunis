@@ -1290,9 +1290,15 @@
 			return null;
 		}
 		var titre = h1.closest( '.editor-editor-canvas__post-title-wrapper, .edit-post-visual-editor__post-title-wrapper' ) || h1;
-		var n = noeudsPage && noeudsPage.doc === doc ? noeudsPage : { doc: doc, dessus: doc.createElement( 'div' ), dessous: doc.createElement( 'div' ) };
+		var n = noeudsPage && noeudsPage.doc === doc ? noeudsPage : { doc: doc, dessus: doc.createElement( 'div' ), dessous: doc.createElement( 'div' ), apres: doc.createElement( 'div' ) };
 		n.dessus.className = 'er-dans-page est-dessus';
 		n.dessous.className = 'er-dans-page est-dessous';
+		n.apres.className = 'er-dans-page est-apres';
+		// Sous le texte (les blocs) : la présentation de l'auteur.
+		var texte = doc.querySelector( '.is-root-container' );
+		if ( texte && texte.parentNode && texte.nextSibling !== n.apres ) {
+			texte.parentNode.insertBefore( n.apres, texte.nextSibling );
+		}
 		if ( titre.previousSibling !== n.dessus ) {
 			titre.parentNode.insertBefore( n.dessus, titre );
 		}
@@ -1443,6 +1449,107 @@
 			el( Une_page ) );
 	}
 
+	// La fin d'un texte venu de Wix : après le dernier filet, quelques paragraphes (de 40 à 1 200 signes) ; juste avant,
+	// un paragraphe court sans point final, qui est la signature (comme er_ja_detacher_fin() sur le site).
+	function versTexte( html ) {
+		var t = document.createElement( 'textarea' );
+		t.innerHTML = String( html ).replace( /<\/?(em|i|cite)\b[^>]*>/gi, '*' ).replace( /<br\s*\/?>/gi, '\n' ).replace( /<[^>]+>/g, '' );
+		return t.value.trim();
+	}
+	function finDuTexte() {
+		var blocs = wp.data.select( 'core/block-editor' ).getBlocks();
+		var i = -1;
+		blocs.forEach( function ( b, k ) {
+			if ( 'core/separator' === b.name ) {
+				i = k;
+			}
+		} );
+		if ( i < 0 || i === blocs.length - 1 ) {
+			return null;
+		}
+		var apres = blocs.slice( i + 1 );
+		if ( apres.some( function ( b ) {
+			return 'core/paragraph' !== b.name;
+		} ) ) {
+			return null;
+		}
+		var paragraphes = apres.map( function ( b ) {
+			return versTexte( contenuDe( b ) );
+		} );
+		var longueur = paragraphes.join( ' ' ).replace( /\*/g, '' ).length;
+		if ( longueur < 40 || longueur > 1200 ) {
+			return null;
+		}
+		var avant = blocs[ i - 1 ];
+		var signe = null;
+		if ( avant && 'core/paragraph' === avant.name ) {
+			var nom = versTexte( contenuDe( avant ) ).replace( /\*/g, '' );
+			if ( nom.length >= 2 && nom.length <= 60 && ! /[.!?:;…]\s*$/.test( nom ) ) {
+				signe = { id: avant.clientId, texte: nom };
+			}
+		}
+		return {
+			blocs: [ blocs[ i ].clientId ].concat( apres.map( function ( b ) {
+				return b.clientId;
+			} ) ),
+			bio: paragraphes.join( '\n\n' ),
+			signe: signe
+		};
+	}
+	function prendreFin( fin, a ) {
+		var signature = ( a.meta.er_signature || '' ).trim();
+		var retirer = fin.blocs.slice();
+		var meta = { er_bio: fin.bio };
+		if ( fin.signe && ( ! signature || signature === fin.signe.texte ) ) {
+			retirer.unshift( fin.signe.id );
+			meta.er_signature = fin.signe.texte;
+		}
+		editer( { meta: meta } );
+		wp.data.dispatch( 'core/block-editor' ).removeBlocks( retirer, false );
+	}
+
+	function Bio_page() {
+		var a = useArticle();
+		useSelect( function ( sel ) {
+			return sel( 'core/block-editor' ).getBlocks();
+		}, [] );
+		var signature = ( a.meta.er_signature || '' ).trim();
+		var bio = a.meta.er_bio || '';
+		var vide = ! bio.trim();
+		var precedente = useState( null );
+		// La présentation que la même signature a déjà dans un autre article.
+		useEffect( function () {
+			if ( ! vide || ! signature ) {
+				precedente[ 1 ]( null );
+				return undefined;
+			}
+			var t = window.setTimeout( function () {
+				wp.apiFetch( { path: '/er/v1/journal/bio?signature=' + encodeURIComponent( signature ) + '&exclure=' + a.id } ).then( function ( r ) {
+					precedente[ 1 ]( r && r.texte ? r : null );
+				}, function () {
+					precedente[ 1 ]( null );
+				} );
+			}, 600 );
+			return function () {
+				window.clearTimeout( t );
+			};
+		}, [ signature, vide ] );
+		var fin = vide ? finDuTexte() : null;
+		var p = precedente[ 0 ];
+		return el( 'section', { className: 'er-bio-page' },
+			el( 'p', { className: 'er-bio-page__etiquette' }, MM.auteurBio ),
+			el( Grandit, { className: 'er-bio-page__texte', placeholder: MM.bioPlace, 'aria-label': MM.auteurBio, value: bio, onChange: function ( e ) {
+				editerMeta( 'er_bio', e.target.value );
+			} } ),
+			p || fin ? el( 'p', { className: 'er-bio-page__gestes' },
+				p ? el( 'button', { type: 'button', onClick: function () {
+					editerMeta( 'er_bio', p.texte );
+				} }, MM.reprendre.replace( '%s', p.titre ) ) : null,
+				fin ? el( 'button', { type: 'button', onClick: function () {
+					prendreFin( fin, a );
+				} }, MM.finTexte ) : null ) : null );
+	}
+
 	function DansLaPage() {
 		var colonne = useNoeud( trouverColonne );
 		var page = useNoeud( trouverPage );
@@ -1463,7 +1570,8 @@
 		return el( wp.element.Fragment, null,
 			colonne ? createPortal( el( Colonne ), colonne ) : null,
 			page ? createPortal( el( Genre_page ), page.dessus ) : null,
-			page ? createPortal( el( Dessous_page ), page.dessous ) : null );
+			page ? createPortal( el( Dessous_page ), page.dessous ) : null,
+			page ? createPortal( el( Bio_page ), page.apres ) : null );
 	}
 
 	wp.plugins.registerPlugin( 'er-journal-page', {

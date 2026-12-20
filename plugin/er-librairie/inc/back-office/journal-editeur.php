@@ -283,6 +283,15 @@ add_action(
 			. '.er-une-page__credit{flex:0 1 220px}.er-une-page__credit.est-manque{border-bottom-color:#B07A1E!important}'
 			. '.er-une-page__gestes{display:flex;gap:12px;margin-left:auto}'
 			. '.er-une-page__gestes button{padding:0;border:0;background:none;font:600 12.5px Inter,system-ui,sans-serif;color:#3F6E98;cursor:pointer}'
+			// L'auteur, sous le texte : sa présentation, en Garamond, comme dans la section « L'auteur » du site.
+			. '.er-dans-page.est-apres{padding-bottom:96px}'
+			. '.er-bio-page{margin-top:56px;padding-top:18px;border-top:1px solid #DBD9D4}'
+			. '.er-bio-page__etiquette{margin:0 0 8px;font:500 13px/1.6 Inter,system-ui,sans-serif;color:#6B6B66}'
+			. '.er-bio-page__texte{display:block;box-sizing:border-box;width:100%;margin:0;padding:0;border:0;background:transparent;resize:none;overflow:hidden;font-family:' . $gar . ';font-size:21px;line-height:1.43;letter-spacing:-.012em;color:#4A4A48}'
+			. '.er-bio-page__texte::placeholder{color:#A8A59E}.er-bio-page__texte:focus{outline:0}'
+			. '.er-bio-page__gestes{display:flex;flex-wrap:wrap;gap:6px 18px;margin:12px 0 0}'
+			. '.er-bio-page__gestes button{padding:0;border:0;background:none;font:600 13px Inter,system-ui,sans-serif;color:#3F6E98;cursor:pointer;text-align:left}'
+			. '.er-bio-page__gestes button:hover{text-decoration:underline}'
 			// Les remarques de BerdIAev (J4) : un fond ocre sur un fait à vérifier, un souligné bleu sur une tournure.
 			. '.editor-styles-wrapper mark.annotation-text-er-ia-fait{background:#F6E7C8;color:inherit;box-shadow:inset 0 -1.5px 0 #B07A1E}'
 			. '.editor-styles-wrapper mark.annotation-text-er-ia-langue{background:transparent;color:inherit;text-decoration:underline;text-decoration-color:#4F6AD8;text-decoration-thickness:1.5px;text-underline-offset:4px}';

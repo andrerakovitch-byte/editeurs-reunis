@@ -295,7 +295,8 @@ function er_ja_signature( $id ) {
 /**
  * La fin du texte, détachée (F2) : ce qui suit le dernier filet du texte, quand ce n'est qu'une courte présentation
  * (des paragraphes, 1 200 signes au plus, sans titre ni image dans le texte), passe dans la section « L'auteur » sous
- * la grille ; le paragraphe court juste avant le filet (un nom, sans point final) devient la signature.
+ * la grille ; le paragraphe court juste avant le filet (un nom, sans point final) devient la signature. La
+ * présentation écrite dans la page d'écriture (er_bio), quand il y en a une, prend la place de cette fin.
  *
  * @param string $html Le texte rendu.
  */
@@ -332,11 +333,17 @@ function er_ja_detacher_fin( $html ) {
  * @param int $id L'article.
  */
 function er_ja_auteur( $id ) {
-	unset( $id );
-	if ( empty( $GLOBALS['er_ja_note'] ) ) {
+	// La présentation écrite dans la page d'écriture (er_bio) ; à défaut, la fin du texte détachée (les articles de Wix).
+	$bio = trim( (string) get_post_meta( $id, 'er_bio', true ) );
+	if ( '' !== $bio && function_exists( 'er_jnl_bio_html' ) ) {
+		$html = (string) apply_filters( 'er_lier_titres', wptexturize( er_jnl_bio_html( $bio ) ) );
+	} else {
+		$html = (string) ( $GLOBALS['er_ja_note'] ?? '' );
+	}
+	if ( '' === trim( $html ) ) {
 		return '';
 	}
-	return '<section class="er-ja-fin-ligne er-ja-auteur"><p class="er-ja-fin-etiquette">' . esc_html__( 'L’auteur', 'editeurs-reunis' ) . '</p><div class="er-ja-auteur-texte">' . $GLOBALS['er_ja_note'] . '</div></section>';
+	return '<section class="er-ja-fin-ligne er-ja-auteur"><p class="er-ja-fin-etiquette">' . esc_html__( 'L’auteur', 'editeurs-reunis' ) . '</p><div class="er-ja-auteur-texte">' . $html . '</div></section>';
 }
 
 /**

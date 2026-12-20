@@ -847,7 +847,10 @@ Dessiné sur le canevas « Le site au propre », page « Le back-office » (17 d
   ISBN, gardés dans `er_livres`) et les personnes ; les langues. Quand la page a la place (960 px), la fiche se pose
   à gauche du texte et ne défile pas : le texte (la signature), « Paraîtra » (qui ouvre la marge « Publication »), les
   livres avec leur couverture, les personnes, les sujets ; dans la page, le genre au-dessus du titre, le chapô sous le
-  titre, la photo de une avec sa légende et son crédit. « Marge », à droite du texte, avec un rail d'onglets :
+  titre, la photo de une avec sa légende et son crédit ; sous le texte, « L'auteur », la présentation de qui
+  signe (`er_bio`, *un titre* entre astérisques en italique), que le site montre dans sa section « L'auteur » à la
+  place de la fin du texte détachée (les articles de Wix) : on peut reprendre celle d'un autre article à la même
+  signature (`er/v1/journal/bio`), ou prendre la fin du texte (après le dernier filet) d'un geste. « Marge », à droite du texte, avec un rail d'onglets :
   **Relecture** (les fautes et les remarques de BerdIAev dans un seul fil, dans l'ordre du texte, avec un
   sous-menu tout, fautes, BerdIAev, style), **Notes** (le mot de qui propose, le renvoi avec ses notes, les versions), **Autour** (les livres du catalogue
   et les personnes que le site liera dans le texte, lus par les mêmes règles que le site, à ajouter à la fiche d'un
