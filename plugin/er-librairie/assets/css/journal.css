@@ -1,0 +1,212 @@
+/*
+ * Le journal au back-office : la liste (J1) et le chemin de fer (J2), 20 déc. 2026 (Figma, page « Le journal — la
+ * rédaction »). La ligne du haut et les boutons sont ceux des tableaux de bord (espace.css). L'Inter partout, les
+ * coins droits ; chaque état a sa couleur (--er-e) : idée gris, en cours ocre, à relire brique, programmé indigo,
+ * publié vert.
+ */
+
+.er-espace__bouton.est-encre,
+body.wp-admin a.er-espace__bouton.est-encre { background: var(--er-encre); border-color: var(--er-encre); color: var(--er-papier); }
+.er-espace__bouton svg { flex: none; display: block; }
+/* Les onglets sont des liens ici (une adresse par état), pas des boutons comme aux tableaux de bord. */
+body.wp-admin a.er-espace__onglet { color: var(--er-discret); text-decoration: none; }
+body.wp-admin a.er-espace__onglet:hover, body.wp-admin a.er-espace__onglet.est-ici { color: var(--er-encre); }
+body.wp-admin a.er-espace__onglet:focus { box-shadow: none; }
+.er-jnl__fleches { display: flex; gap: 4px; margin-right: 10px; }
+.er-jnl__fleches .er-espace__bouton { width: 36px; padding: 0; justify-content: center; }
+
+/* La liste (J1) -------------------------------------------------------------------------------------------------- */
+
+.er-jnl__corps {
+	display: grid;
+	grid-template-columns: minmax(0, 728px) minmax(340px, 1fr);
+	min-height: calc(100vh - var(--wp-admin--admin-bar--height, 32px) - 60px);
+}
+.er-jnl__liste { min-width: 0; padding: 8px 44px 64px; }
+.er-jnl__partie { margin-top: 14px; }
+.wrap.er-jnl h2.er-jnl__groupe {
+	display: flex;
+	justify-content: space-between;
+	align-items: baseline;
+	gap: 12px;
+	margin: 0;
+	padding: 0 0 8px;
+	border-bottom: 1px solid var(--er-encre);
+	font: 600 13px/1.3 var(--er-inter);
+	color: var(--er-discret);
+}
+.wrap.er-jnl h2.er-jnl__groupe.est-fort { color: var(--er-encre); }
+.er-jnl__nombre { font-weight: 400; }
+body.wp-admin a.er-jnl__tous { font-weight: 500; color: var(--er-c); text-decoration: none; }
+body.wp-admin a.er-jnl__tous:hover { text-decoration: underline; }
+.er-jnl__lignes { margin: 0; padding: 0; list-style: none; }
+.er-jnl__lignes > li { margin: 0; }
+
+/* Une ligne : le filet du bas ne déborde pas, le fond de la ligne choisie si. */
+.er-jnl__ligne {
+	display: flex;
+	align-items: center;
+	gap: 14px;
+	margin: 0 -16px;
+	padding: 12px 16px;
+	background: linear-gradient(var(--er-filet), var(--er-filet)) no-repeat 16px 100% / calc(100% - 32px) 1px;
+	text-decoration: none;
+}
+body.wp-admin a.er-jnl__ligne { color: var(--er-encre); }
+.er-jnl__ligne:hover { background-color: rgba(255, 255, 255, 0.6); }
+.er-jnl__ligne.est-choisie { background-color: var(--er-blanc); box-shadow: inset 3px 0 0 var(--er-c); }
+.er-jnl__ligne:focus { box-shadow: none; }
+.er-jnl__ligne.est-choisie:focus { box-shadow: inset 3px 0 0 var(--er-c); }
+.er-jnl__ligne:focus-visible { outline: 2px solid var(--er-pervenche); outline-offset: -2px; }
+.er-jnl__mots { flex: 1; min-width: 0; }
+.er-jnl__titre { display: block; font-size: 15px; font-weight: 600; line-height: 1.35; }
+.er-jnl__meta { display: block; margin-top: 3px; overflow: hidden; font-size: 13px; line-height: 1.4; color: var(--er-encre-2); white-space: nowrap; text-overflow: ellipsis; }
+.er-jnl__une { flex: none; display: flex; color: var(--er-c); }
+.er-jnl__langues { flex: none; font-size: 12px; font-weight: 600; letter-spacing: 0.02em; color: var(--er-discret); }
+.er-jnl__etat { flex: none; display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 600; color: var(--er-e); white-space: nowrap; }
+.er-jnl__carre { flex: none; width: 8px; height: 8px; background: var(--er-e); }
+
+.er-jnl__idee { display: flex; gap: 8px; margin-top: 10px; }
+.er-jnl__idee input[type="text"] {
+	flex: 1;
+	min-width: 0;
+	min-height: 36px;
+	padding: 0 11px;
+	border: 1px solid #CFCBC2;
+	border-radius: 0;
+	background: var(--er-blanc);
+	font: 14px var(--er-inter);
+	color: var(--er-encre);
+}
+.er-jnl__idee input[type="text"]:focus { border-color: var(--er-c); box-shadow: none; outline: 2px solid var(--er-pervenche); outline-offset: -1px; }
+.er-jnl__idee .er-espace__bouton { width: 36px; padding: 0; justify-content: center; }
+.er-jnl__rien { margin: 40px 0 0; font-size: 15px; color: var(--er-discret); }
+
+/* Le détail. */
+.er-jnl__detail { min-width: 0; padding: 28px 40px 48px; border-left: 1px solid var(--er-filet); }
+.er-jnl__haut { display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 13px; color: var(--er-discret); }
+.er-jnl__image {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	height: 170px;
+	margin-top: 16px;
+	overflow: hidden;
+	background: #E1DFDA;
+	color: var(--er-discret);
+}
+.er-jnl__image img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.er-jnl p.er-jnl__genre { margin: 16px 0 0; font-size: 12.5px; font-weight: 600; color: var(--er-c); }
+.wrap.er-jnl h2.er-jnl__h2 { margin: 4px 0 0; padding: 0; font: 600 24px/1.25 var(--er-inter); letter-spacing: -0.01em; color: var(--er-encre); overflow-wrap: anywhere; }
+.er-jnl p.er-jnl__chapo { margin: 8px 0 0; font-size: 15px; line-height: 1.5; color: var(--er-encre-2); }
+.wrap.er-jnl h3.er-jnl__section {
+	margin: 22px 0 0;
+	padding: 0 0 8px;
+	border-bottom: 1px solid var(--er-encre);
+	font: 600 13px/1.3 var(--er-inter);
+	color: var(--er-discret);
+}
+.er-jnl__controles { margin: 0; padding: 0; list-style: none; }
+.er-jnl__controles li { display: flex; align-items: center; gap: 10px; margin: 0; padding: 9px 0; border-bottom: 1px solid var(--er-filet); font-size: 14px; line-height: 1.35; }
+.er-jnl__controles svg { flex: none; }
+.er-jnl__controles .est-ok svg { color: #3F7E5C; }
+.er-jnl__controles .est-manque svg { color: #A9564D; }
+.er-jnl__controles .est-neutre { color: var(--er-discret); }
+body.wp-admin a.er-jnl__faire { margin-left: auto; font-size: 13px; font-weight: 600; color: #8E3F37; text-decoration: none; white-space: nowrap; }
+body.wp-admin a.er-jnl__faire:hover { text-decoration: underline; }
+.er-jnl__gestes { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+.er-jnl__gestes + .er-jnl__gestes { margin-top: 8px; }
+
+/* Le chemin de fer (J2) ------------------------------------------------------------------------------------------ */
+
+.er-jnl__fer { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 0 32px; padding: 28px 44px 64px; }
+.er-jnl__semaines { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px 20px; align-items: start; padding-left: 32px; border-left: 1px solid var(--er-filet); }
+.er-jnl__sans > .er-jnl__cases { min-height: 140px; padding-bottom: 20px; }
+.er-jnl__jour { margin-top: 14px; }
+.wrap.er-jnl .er-jnl__jour h3 { margin: 0; padding: 0; font: 400 12.5px/1.3 var(--er-inter); color: var(--er-discret); }
+.wrap.er-jnl .er-jnl__jour.est-aujourdhui h3 { font-weight: 600; color: var(--er-c); }
+.er-jnl__jour.est-passe { opacity: 0.6; }
+.er-jnl__cases { display: flex; flex-direction: column; gap: 8px; min-height: 8px; margin-top: 8px; }
+
+.er-jnl__carte {
+	display: block;
+	padding: 10px 12px 11px;
+	border: 1px solid var(--er-filet);
+	border-left: 3px solid var(--er-e);
+	background: var(--er-blanc);
+	text-decoration: none;
+}
+body.wp-admin a.er-jnl__carte { color: var(--er-encre); }
+.er-jnl__carte[draggable="true"] { cursor: grab; }
+.er-jnl__carte:hover { border-color: var(--er-b); border-left-color: var(--er-e); }
+.er-jnl__carte:focus { box-shadow: none; }
+.er-jnl__carte:focus-visible { outline: 2px solid var(--er-pervenche); outline-offset: 2px; }
+.er-jnl__carte-haut { display: flex; justify-content: space-between; align-items: center; gap: 8px; min-height: 14px; font-size: 11.5px; font-weight: 600; color: var(--er-c); }
+.er-jnl__carte-titre { display: block; margin-top: 4px; font-size: 14px; font-weight: 600; line-height: 1.3; overflow-wrap: anywhere; }
+.er-jnl__carte-bas { display: flex; justify-content: space-between; gap: 8px; margin-top: 5px; font-size: 12px; color: var(--er-discret); }
+.er-jnl__carte-bas > span:last-child { flex: none; font-weight: 600; }
+.er-jnl__carte.est-tiree { opacity: 0.35; }
+.er-jnl__carte.est-en-attente { opacity: 0.6; }
+.er-jnl__carte.est-refusee { border-color: #A9564D; animation: er-jnl-non 0.4s; }
+@keyframes er-jnl-non {
+	25% { transform: translateX(-4px); }
+	75% { transform: translateX(4px); }
+}
+
+.er-jnl__vide {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	height: 74px;
+	border: 1px dashed #C9C6BF;
+	text-decoration: none;
+}
+body.wp-admin a.er-jnl__vide { color: #A8A59E; }
+body.wp-admin a.er-jnl__vide:hover { border-color: var(--er-c); color: var(--er-c); }
+.er-jnl__vide:focus { box-shadow: none; }
+.er-jnl__vide:focus-visible { outline: 2px solid var(--er-pervenche); outline-offset: 2px; }
+.er-jnl__cases:has(.er-jnl__carte) > .er-jnl__vide { display: none; }
+
+/* Pendant qu'on glisse : les jours où l'on peut poser, celui qu'on survole. */
+.er-jnl.est-en-train .er-jnl__vide { display: none; }
+.er-jnl.est-en-train [data-jour] { min-height: 74px; outline: 1px dashed var(--er-b); outline-offset: 2px; }
+.er-jnl.est-en-train .er-jnl__sans[data-jour] { min-height: 0; outline: 0; }
+.er-jnl.est-en-train .er-jnl__sans > .er-jnl__cases { outline: 1px dashed var(--er-b); outline-offset: 2px; }
+.er-jnl .er-jnl__cases.est-survolee { background: var(--er-t); outline: 2px solid var(--er-c); }
+
+.er-jnl__annonce {
+	position: fixed;
+	bottom: 24px;
+	left: 50%;
+	z-index: 1000;
+	margin: 0;
+	padding: 10px 16px;
+	background: var(--er-encre);
+	font-size: 13.5px;
+	color: var(--er-papier);
+	transform: translateX(-50%);
+}
+.er-jnl__annonce:empty { display: none; }
+
+/* Plus étroit ---------------------------------------------------------------------------------------------------- */
+
+@media (max-width: 1280px) {
+	.er-jnl__semaines { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* Sans place pour le détail : la liste seule, une ligne ouvre l'article. */
+@media (max-width: 960px) {
+	.er-jnl__corps { grid-template-columns: minmax(0, 1fr); }
+	.er-jnl__detail { display: none; }
+	.er-jnl__ligne.est-choisie { background-color: transparent; box-shadow: none; }
+}
+
+@media (max-width: 782px) {
+	.er-jnl__liste { padding: 0 16px 48px; }
+	.er-jnl__ligne { flex-wrap: wrap; row-gap: 6px; }
+	.er-jnl__mots { flex-basis: 100%; }
+	.er-jnl__meta { white-space: normal; }
+	.er-jnl__fer { grid-template-columns: minmax(0, 1fr); gap: 28px; padding: 20px 16px 48px; }
+	.er-jnl__semaines { grid-template-columns: minmax(0, 1fr); padding-left: 0; border-left: 0; }
+	.er-jnl__fleches { margin-right: 0; }
+}

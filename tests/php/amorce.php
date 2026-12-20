@@ -595,6 +595,7 @@ foreach ( array(
 	'plugin/er-librairie/inc/back-office/espace.php',
 	'plugin/er-librairie/inc/back-office/accueil.php',
 	'plugin/er-librairie/inc/back-office/evenements-liste.php',
+	'plugin/er-librairie/inc/back-office/journal-liste.php',
 	'plugin/er-librairie/inc/back-office/evenements-annoncer.php',
 	'plugin/er-librairie/inc/assistant/assistant.php',
 	'theme/editeurs-reunis/inc/bande.php',

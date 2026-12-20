@@ -92,6 +92,8 @@ html:is(.er-titres-grands, .er-titres-tres-grands) .er-tete-texte > .er-tete-tex
 .er-ja-une img { display: block; width: 100%; height: auto; }
 .er-ja-une-horizontale img { max-height: 88vh; object-fit: cover; }
 .er-ja-une-verticale img { width: 75%; }
+/* Le crédit de la photo : en romain, plus petit, après la légende. */
+.er-ja-legende .er-ja-credit { font-family: var(--er-inter, Inter, sans-serif); font-size: 0.75rem; font-style: normal; letter-spacing: 0.01em; color: var(--er-discret, #6B6B66); }
 .er-ja-legende,
 .er-ja-texte .wp-block-image figcaption,
 .er-ja-texte .wp-block-gallery figcaption {

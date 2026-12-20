@@ -1,0 +1,100 @@
+<?php
+/**
+ * Le journal au back-office (er-librairie/inc/back-office/journal-liste.php) : les états, les dates à la française, les
+ * semaines du chemin de fer, ce qu'il faut voir avant de publier.
+ *
+ * @package er-librairie
+ */
+
+function test_journal_bo_l_etat_d_un_article() {
+	egal( 'idee', er_jnl_etat( 'draft', true ) );
+	egal( 'cours', er_jnl_etat( 'draft', false ) );
+	egal( 'relire', er_jnl_etat( 'pending', true ), 'une idée envoyée à relire est à relire' );
+	egal( 'prog', er_jnl_etat( 'future' ) );
+	egal( 'publie', er_jnl_etat( 'publish' ) );
+	egal( '', er_jnl_etat( 'auto-draft' ) );
+	egal( '', er_jnl_etat( 'trash' ) );
+}
+
+function test_journal_bo_les_dates_a_la_francaise() {
+	$paris = new DateTimeZone( 'Europe/Paris' );
+	egal( "9\u{00A0}h", er_jnl_heure( new DateTimeImmutable( '2026-12-22 09:00', $paris ) ) );
+	egal( "18\u{00A0}h\u{00A0}30", er_jnl_heure( new DateTimeImmutable( '2026-12-22 18:30', $paris ) ) );
+	egal( 'mar. 22', er_jnl_jour_court( new DateTimeImmutable( '2026-12-22', $paris ) ) );
+	egal( 'ven. 1er', er_jnl_jour_court( new DateTimeImmutable( '2027-01-01', $paris ) ) );
+	$maintenant = new DateTimeImmutable( '2026-12-20 11:00', $paris );
+	egal( "mardi 22 décembre, 9\u{00A0}h", er_jnl_date_longue( new DateTimeImmutable( '2026-12-22 09:00', $paris ), $maintenant ) );
+	egal( "vendredi 1er janvier 2027, 9\u{00A0}h", er_jnl_date_longue( new DateTimeImmutable( '2027-01-01 09:00', $paris ), $maintenant ), 'l’année, quand ce n’est pas celle-ci' );
+}
+
+function test_journal_bo_le_titre_d_une_semaine() {
+	$paris = new DateTimeZone( 'Europe/Paris' );
+	egal( 'du 21 au 27 décembre', er_jnl_titre_semaine( new DateTimeImmutable( '2026-12-21', $paris ) ) );
+	egal( 'du 28 déc. au 3 janv.', er_jnl_titre_semaine( new DateTimeImmutable( '2026-12-28', $paris ) ) );
+	egal( 'du 1er au 7 février', er_jnl_titre_semaine( new DateTimeImmutable( '2027-02-01', $paris ) ) );
+}
+
+function test_journal_bo_quand_une_chose_s_est_faite() {
+	$paris = new DateTimeZone( 'Europe/Paris' );
+	$n     = ( new DateTimeImmutable( '2026-12-20 11:00', $paris ) )->getTimestamp();
+	$t     = fn( $quand ) => ( new DateTimeImmutable( $quand, $paris ) )->getTimestamp();
+	egal( 'à l’instant', er_jnl_moment( $n - 20, $n, $paris ) );
+	egal( 'il y a 12 min', er_jnl_moment( $n - 12 * 60, $n, $paris ) );
+	egal( 'il y a 2 h', er_jnl_moment( $t( '2026-12-20 08:40' ), $n, $paris ) );
+	egal( "hier, 18\u{00A0}h", er_jnl_moment( $t( '2026-12-19 18:00' ), $n, $paris ) );
+	egal( 'jeudi', er_jnl_moment( $t( '2026-12-17 10:00' ), $n, $paris ) );
+	egal( 'le 12 décembre', er_jnl_moment( $t( '2026-12-12 10:00' ), $n, $paris ) );
+	egal( 'le 3 mars 2025', er_jnl_moment( $t( '2025-03-03 10:00' ), $n, $paris ) );
+	$a = array(
+		'auteur'  => 'Hélène',
+		'modifie' => $t( '2026-12-19 18:00' ),
+		'cree'    => $t( '2026-12-12 10:00' ),
+		'date'    => $t( '2026-12-22 09:00' ),
+	);
+	egal( "proposé par Hélène · hier, 18\u{00A0}h", er_jnl_quand( 'relire', $a, $n, $paris ) );
+	egal( 'notée le 12 décembre', er_jnl_quand( 'idee', $a, $n, $paris ) );
+	egal( "mardi 22 décembre, 9\u{00A0}h", er_jnl_quand( 'prog', $a, $n, $paris ) );
+}
+
+function test_journal_bo_les_jours_du_chemin_de_fer() {
+	$lundi = new DateTimeImmutable( '2026-12-21', new DateTimeZone( 'Europe/Paris' ) );
+	egal( array( '2026-12-22', '2026-12-25' ), er_jnl_jours_semaine( $lundi, array( 2, 5 ), array() ), 'le mardi et le vendredi' );
+	egal( array( '2026-12-22', '2026-12-23', '2026-12-25' ), er_jnl_jours_semaine( $lundi, array( 2, 5 ), array( '2026-12-23', '2027-01-06' ) ), 'et le mercredi où quelque chose est prévu' );
+	egal( array( 2, 5 ), er_jnl_parution( '' ), 'sans réglage, le mardi et le vendredi' );
+	egal( array( 1, 4 ), er_jnl_parution( '4, 1, 9' ) );
+	egal( '2026-12-29', er_jnl_jour_de( array( 'etat' => 'cours', 'prevu' => '2026-12-29', 'jour' => '' ) ) );
+	egal( '', er_jnl_jour_de( array( 'etat' => 'idee', 'prevu' => '', 'jour' => '' ) ) );
+	egal( '2026-12-22', er_jnl_jour_de( array( 'etat' => 'prog', 'prevu' => '2026-12-29', 'jour' => '2026-12-22' ) ), 'programmé : sa date, pas la date prévue' );
+}
+
+function test_journal_bo_avant_de_publier() {
+	$f = array(
+		'titre'    => 'Le Maître et Marguerite',
+		'chapo'    => 'Une lecture.',
+		'genre'    => 'Critique',
+		'image'    => true,
+		'credit'   => false,
+		'livres'   => 2,
+		'langue'   => 'fr',
+		'langues'  => array( 'fr' ),
+		'bilingue' => true,
+	);
+	egal(
+		array(
+			array( 'ok', 'Titre et chapô', 'titre' ),
+			array( 'ok', 'Genre : critique', 'genre' ),
+			array( 'manque', 'Image de une sans crédit', 'credit' ),
+			array( 'ok', '2 livres liés', 'livres' ),
+			array( 'manque', 'Pas encore de version russe', 'langue' ),
+		),
+		er_jnl_controles( $f )
+	);
+	$c = er_jnl_controles( array_merge( $f, array( 'chapo' => '', 'genre' => '', 'credit' => null, 'livres' => 0, 'langues' => array( 'fr', 'ru' ) ) ) );
+	egal( array( 'manque', 'Chapô à écrire', 'titre' ), $c[0] );
+	egal( array( 'manque', 'Genre à choisir', 'genre' ), $c[1] );
+	egal( array( 'ok', 'Image de une', 'image' ), $c[2], 'une couverture de livre ne demande pas de crédit' );
+	egal( array( 'neutre', 'Aucun livre lié', 'livres' ), $c[3] );
+	egal( array( 'ok', 'Version russe', 'langue' ), $c[4] );
+	egal( 4, count( er_jnl_controles( array_merge( $f, array( 'bilingue' => false ) ) ) ), 'sans le russe sur le site, rien sur les langues' );
+	egal( array( 'manque', 'Pas encore de version française', 'langue' ), er_jnl_controles( array_merge( $f, array( 'langue' => 'ru', 'langues' => array( 'ru' ) ) ) )[4] );
+}

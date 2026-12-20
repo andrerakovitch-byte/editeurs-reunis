@@ -162,7 +162,10 @@ function er_ja_une( $id ) {
 	$legende = trim( (string) wp_get_attachment_caption( $image ) );
 	$alt     = trim( (string) get_post_meta( $image, '_wp_attachment_image_alt', true ) );
 	$img     = wp_get_attachment_image( $image, 'livre' === $forme ? 'large' : 'full', false, array( 'alt' => $alt, 'sizes' => 'livre' === $forme ? '(max-width: 781px) 60vw, 420px' : ( 'verticale' === $forme ? '(max-width: 781px) 100vw, 420px' : '(max-width: 781px) 100vw, 1280px' ) ) );
-	$leg     = '' !== $legende ? '<figcaption class="er-ja-legende">' . wp_kses_post( wptexturize( $legende ) ) . '</figcaption>' : '';
+	// Le crédit de la photo (le champ « Crédit » des médias, er_credit), après la légende.
+	$credit  = trim( (string) get_post_meta( $image, 'er_credit', true ) );
+	$credit  = '' !== $credit ? '<span class="er-ja-credit">' . esc_html( wptexturize( $credit ) ) . '</span>' : '';
+	$leg     = '' !== $legende || '' !== $credit ? '<figcaption class="er-ja-legende">' . ( '' !== $legende ? wp_kses_post( wptexturize( $legende ) ) : '' ) . ( '' !== $legende && '' !== $credit ? ' ' : '' ) . $credit . '</figcaption>' : '';
 	return '<figure class="er-ja-une er-ja-une-' . esc_attr( $forme ) . '">' . ( 'livre' === $forme ? '<span class="er-ja-une-aplat">' . $img . '</span>' : $img ) . $leg . '</figure>';
 }
 

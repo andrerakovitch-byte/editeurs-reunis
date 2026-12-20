@@ -830,6 +830,16 @@ Dessiné sur le canevas « Le site au propre », page « Le back-office » (17 d
   au-dessus de la barre ; plus de bulle). Le menu s'ouvre depuis la gauche : le prénom et le profil, les espaces par
   maison (la librairie, YMCA-Press, le centre, en commun) avec ce qui y attend, celui où l'on est déplié sur ses pages ;
   au pied, « Voir le site » et le compte. Pas de barre du bas dans l'éditeur de blocs.
+- **Le journal**, la liste et le chemin de fer (20 déc. 2026, Figma « Le journal — la rédaction », J1 et J2 ;
+  `journal-liste.php`, `assets/css/journal.css`, `assets/js/journal.js`) : « Articles » remplace la liste de
+  WordPress (gardée derrière « Tous les articles parus »). Des onglets par état : les idées (des brouillons marqués
+  `er_idee`, qu'on note d'une ligne), en cours, à relire (en attente de relecture), programmés, publiés. La liste, un
+  article par groupe de traductions (« FR · RU »), et à côté celui qu'on a choisi : ce qui manque avant de le publier
+  (le chapô, le genre, l'image de une et son crédit, la version russe), ses gestes, la relecture ou la traduction par
+  BerdIAev. Le chemin de fer : ce qui n'a pas de date, puis quatre semaines ; les jours de parution (option
+  `er_journal_jours`, « 2,5 » : le mardi et le vendredi) et ceux où quelque chose est prévu. On y glisse un article :
+  un brouillon prend une date prévue (`er_prevu`), un article programmé change de jour. Le « + » d'un jour écrit un
+  article prévu ce jour-là. Le crédit d'une photo (`er_credit`) se saisit avec sa légende et s'affiche après elle.
 - **La relecture des fautes** (20 déc. 2026 ; `relecture.php`, `assets/js/relecture.js`, `assets/css/relecture.css`) :
   dans l'éditeur de blocs, un panneau « Relecture » relit l'orthographe, la grammaire, la typographie et le style,
   souligne les fautes dans le texte (une couleur par genre) et propose ses corrections. Le français est relu par
