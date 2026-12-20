@@ -935,7 +935,9 @@ Dessiné sur le canevas « Le site au propre », page « Le back-office » (17 d
   incomplètes, les commandes, les ventes, les recherches sans résultat, les rencontres, le journal, un contenu), cherche
   et lit sur le web, montre des livres ou des commandes en cartes. Il ne change rien sans un clic : enregistrer un
   brouillon d'article ou de page, terminer une commande, compléter des fiches (année, ISBN, éditeur…, chaque valeur avec
-  sa source). Il ne publie pas, ne supprime pas, ne touche pas aux prix et n'écrit à personne. Le serveur avance un pas
+  sa source), créer un livre (en brouillon, après avoir vérifié qu'il n'y est pas : titre, auteurs, éditeur, ISBN…,
+  le prix de l'éditeur s'il a sa source, les exemplaires), ajouter des exemplaires à un livre ou fixer son stock. Il ne
+  publie pas, ne supprime pas, ne change le prix d'aucun livre en vente et n'écrit à personne. Le serveur avance un pas
   à la fois (`moteur.php`, éprouvé sans réseau par `tests/php/assistant-test.php`) ; les conversations sont des
   contenus privés (`er_conversation`) que seule leur autrice voit. Réglages › L'assistant : la clé (ou
   `ER_ANTHROPIC_CLE` dans wp-config.php, ou `ANTHROPIC_API_KEY` dans l'environnement), le modèle, la réflexion, le

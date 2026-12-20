@@ -352,3 +352,52 @@ function test_assistant_image_du_nom() {
 	vrai( ! er_ia_image_du_nom( 'berdiaev-en-pied-petit', 'berdiaev-en-pied' ), 'pas une autre image' );
 	vrai( ! er_ia_image_du_nom( 'berdiaev-portrait', 'berdiaev-en-pied' ), 'pas le portrait' );
 }
+
+/** Un livre à créer : ce qui tient, ce qu'on écarte. Un prix sans source ne passe pas. */
+function test_assistant_creer_livre_valeurs() {
+	list( $v, $s, $ecartes ) = er_ia_creation_valeurs(
+		array(
+			'titre'       => 'L’An II du nouveau monde',
+			'auteurs'     => 'André Markowicz',
+			'editeur'     => 'Mesures',
+			'annee'       => '2026',
+			'isbn'        => '978-2-213-02599-5',
+			'prix'        => '27,00 €',
+			'exemplaires' => 4,
+			'sources'     => array(
+				'prix' => 'https://exemple.fr/livre',
+				'isbn' => 'pas une adresse',
+			),
+		)
+	);
+	egal( 'L’An II du nouveau monde', $v['titre'], 'le titre' );
+	egal( 'André Markowicz', $v['auteurs'], 'l’auteur' );
+	egal( '9782213025995', $v['isbn'], 'l’ISBN, en chiffres' );
+	egal( '27.00', $v['prix'], 'le prix, avec sa source' );
+	egal( 4, $v['exemplaires'], 'les exemplaires' );
+	egal( array( 'prix' => 'https://exemple.fr/livre' ), $s, 'seules les vraies adresses restent' );
+	egal( array(), $ecartes, 'rien d’écarté' );
+
+	list( $v, , $ecartes ) = er_ia_creation_valeurs(
+		array(
+			'titre'       => 'Un livre',
+			'isbn'        => '9782213025996',
+			'prix'        => '12',
+			'exemplaires' => -2,
+		)
+	);
+	vrai( ! isset( $v['isbn'] ) && ! isset( $v['prix'] ) && ! isset( $v['exemplaires'] ), 'l’ISBN faux, le prix sans source, le stock négatif : écartés' );
+	egal( 3, count( $ecartes ), 'et dits' );
+
+	list( $v, , $ecartes ) = er_ia_creation_valeurs( array( 'titre' => '  ' ) );
+	egal( array(), $v, 'sans titre, rien' );
+	egal( array( 'il faut un titre' ), $ecartes, 'et on le dit' );
+}
+
+/** Les outils d'écriture : créer un livre et changer un stock en sont. */
+function test_assistant_outils_livres() {
+	$outils = er_ia_outils();
+	egal( 'ecriture', $outils['creer_livre']['genre'], 'créer un livre est une écriture' );
+	egal( 'ecriture', $outils['ajouter_exemplaires']['genre'], 'changer un stock aussi' );
+	egal( array( 'titre' ), $outils['creer_livre']['schema']['required'], 'le titre seul est requis' );
+}
