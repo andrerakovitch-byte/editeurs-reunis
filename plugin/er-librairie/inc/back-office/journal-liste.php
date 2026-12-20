@@ -190,6 +190,10 @@ function er_jnl_quand( $etat, $a, $maintenant, $fuseau ) {
 			/* translators: 1: un prénom, 2: quand */
 			return sprintf( __( 'proposé par %1$s · %2$s', 'er-librairie' ), $a['auteur'], er_jnl_moment( $a['modifie'], $maintenant, $fuseau ) );
 		case 'cours':
+			if ( ! empty( $a['renvoi'] ) ) {
+				/* translators: 1: un prénom, 2: quand */
+				return sprintf( __( 'renvoyé par %1$s · %2$s', 'er-librairie' ), $a['renvoi']['par'], er_jnl_moment( $a['renvoi']['quand'], $maintenant, $fuseau ) );
+			}
 			/* translators: %s: quand (« il y a 2 h », « hier, 18 h ») */
 			return sprintf( __( 'modifié %s', 'er-librairie' ), er_jnl_moment( $a['modifie'], $maintenant, $fuseau ) );
 		case 'idee':
@@ -369,6 +373,8 @@ function er_jnl_article( $p, $maintenant ) {
 		'image'      => (int) get_post_thumbnail_id( $p->ID ),
 		'livres'     => count( array_filter( array_map( 'trim', explode( ',', (string) get_post_meta( $p->ID, 'er_livres', true ) ) ) ) ),
 		'modifiable' => current_user_can( 'edit_post', $p->ID ),
+		'mot'        => 'pending' === $p->post_status ? trim( (string) get_post_meta( $p->ID, 'er_mot', true ) ) : '',
+		'renvoi'     => 'draft' === $p->post_status && function_exists( 'er_jnl_renvoi' ) ? er_jnl_renvoi( $p->ID ) : null,
 	);
 	// Les brouillons ont la date du jour où on les a commencés : c'est celle de l'idée, pas une date de parution.
 	if ( ! in_array( $etat, array( 'prog', 'publie' ), true ) ) {
@@ -584,6 +590,11 @@ function er_jnl_detail( $a ) {
 	$id     = $a['id'];
 	$credit = $a['image'] ? er_jnl_credit( $a['image'] ) : '';
 	$h      = '<div class="er-jnl__haut">' . er_jnl_pastille( $a['etat'] ) . '<span>' . esc_html( $a['quand'] ) . '</span></div>';
+	// Le mot qui accompagne l'article : celui du bénévole qui l'envoie à relire, ou celui du relecteur qui le renvoie.
+	$mot = '' !== ( $a['mot'] ?? '' ) ? $a['mot'] : (string) ( $a['renvoi']['mot'] ?? '' );
+	if ( '' !== $mot ) {
+		$h .= '<blockquote class="er-jnl__mot">« <em>' . esc_html( $mot ) . '</em> »</blockquote>';
+	}
 	$h     .= $a['image']
 		? '<div class="er-jnl__image">' . wp_get_attachment_image( $a['image'], 'medium_large', false, array( 'alt' => '', 'loading' => 'lazy', 'sizes' => '420px' ) ) . '</div>'
 		: '<div class="er-jnl__image est-vide">' . er_jnl_picto( 'photo', 30 ) . '</div>';

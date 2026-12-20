@@ -847,6 +847,14 @@ Dessiné sur le canevas « Le site au propre », page « Le back-office » (17 d
   feuille « Publier » s'ouvre au milieu de l'écran, ses boutons en bas : ce qui manque, puis où l'annoncer (à la une,
   dans la prochaine lettre `er_lettre`, sur les réseaux `er_reseaux` : des cases notées, rien ne part encore). Dans
   le texte, un clic sur un mot souligné par la relecture ouvre sa bulle ; le bouton du panneau compte les fautes.
+- **Relire un article** (J4 ; `journal-relire.php`, panneau « Relire » de `assets/js/journal-editeur.js`) : le
+  bénévole qui envoie un article à relire y joint un mot (`er_mot`), que voient la liste et le relecteur. Le panneau
+  « Relire » s'ouvre seul quand un relecteur ouvre un article à relire : qui l'a proposé et son mot, les fautes en
+  résumé, et la relecture par BerdIAev, qui signale sans corriger : les faits douteux (vérifiés sur le web, sources à
+  l'appui, sur fond ocre dans le texte), les tournures venues de l'anglais (soulignées en bleu, avec une autre façon
+  de le dire : « Remplacer » ou « Garder »). Ses remarques restent sur l'article (`er_ia_relecture`). « Renvoyer avec
+  mes notes » remet l'article en brouillon, avec un mot (`er_renvoi`), et prévient son auteur par courriel. Les
+  notes de l'équipe sur un passage sont celles de WordPress (« Notes »).
 - **La relecture des fautes** (20 déc. 2026 ; `relecture.php`, `assets/js/relecture.js`, `assets/css/relecture.css`) :
   dans l'éditeur de blocs, un panneau « Relecture » relit l'orthographe, la grammaire, la typographie et le style,
   souligne les fautes dans le texte (une couleur par genre) et propose ses corrections. Le français est relu par

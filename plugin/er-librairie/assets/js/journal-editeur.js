@@ -395,6 +395,339 @@
 		}
 	} );
 
+	/* Relire (J4) ---------------------------------------------------------------------------------------------- */
+
+	var RL = R.relire || null;
+	var rt = wp.richText;
+	var useSync = wp.element.useSyncExternalStore;
+	var RELIRE = 'er-journal-relire/er-relire';
+
+	function nomIA() {
+		return el( 'span', { className: 'er-relire__nom' }, 'Berd', el( 'span', { className: 'est-ia' }, 'IA' ), 'ev' );
+	}
+
+	// Les remarques de BerdIAev, partagées par le panneau (qui se démonte quand on le ferme) et les soulignés.
+	var relecture = ( RL && RL.relecture ) || { quand: 0, par: '', notes: [] };
+	var ecoutes = new Set();
+	function poser( r ) {
+		relecture = r;
+		souligner();
+		ecoutes.forEach( function ( f ) {
+			f();
+		} );
+	}
+	function useRelecture() {
+		return useSync( function ( f ) {
+			ecoutes.add( f );
+			return function () {
+				ecoutes.delete( f );
+			};
+		}, function () {
+			return relecture;
+		} );
+	}
+	var rien = function () {
+		return function () {};
+	};
+	function useFautes() {
+		var api = window.erRelectureApi;
+		return useSync( api ? api.ecouter : rien, api ? api.etat : function () {
+			return null;
+		} );
+	}
+
+	function contenuDe( b ) {
+		var c = b && b.attributes ? b.attributes.content : '';
+		if ( 'string' === typeof c ) {
+			return c;
+		}
+		return c && 'function' === typeof c.toHTMLString ? c.toHTMLString() : ( c ? String( c ) : '' );
+	}
+	function blocsTexte() {
+		var liste = [];
+		( function parcourir( blocs ) {
+			( blocs || [] ).forEach( function ( b ) {
+				var c = b.attributes ? b.attributes.content : undefined;
+				if ( undefined !== c && null !== c && ( 'string' === typeof c || 'function' === typeof c.toHTMLString ) ) {
+					liste.push( { id: b.clientId, texte: rt.create( { html: contenuDe( b ) } ).text } );
+				}
+				parcourir( b.innerBlocks );
+			} );
+		}( wp.data.select( 'core/block-editor' ).getBlocks() ) );
+		return liste;
+	}
+	function trouver( extrait ) {
+		var blocs = blocsTexte();
+		for ( var i = 0; i < blocs.length; i++ ) {
+			var debut = blocs[ i ].texte.indexOf( extrait );
+			if ( debut >= 0 ) {
+				return { bloc: blocs[ i ].id, debut: debut, fin: debut + extrait.length };
+			}
+		}
+		return null;
+	}
+
+	// Dans le texte : un fond ocre sur un fait douteux, un souligné bleu sur une tournure.
+	function souligner() {
+		var A = wp.data.dispatch( 'core/annotations' );
+		if ( ! A || ! A.__experimentalAddAnnotation ) {
+			return;
+		}
+		A.__experimentalRemoveAnnotationsBySource( 'er-ia-fait' );
+		A.__experimentalRemoveAnnotationsBySource( 'er-ia-langue' );
+		relecture.notes.forEach( function ( n ) {
+			var p = 'ouvert' === n.etat ? trouver( n.extrait ) : null;
+			if ( p ) {
+				A.__experimentalAddAnnotation( {
+					id: 'er-ia-' + n.id,
+					source: 'er-ia-' + n.genre,
+					blockClientId: p.bloc,
+					richTextIdentifier: 'content',
+					range: { start: p.debut, end: p.fin }
+				} );
+			}
+		} );
+	}
+	// Le texte change : les soulignés se replacent, une seconde après.
+	var dernierTexte = null;
+	var minuterie = 0;
+	wp.data.subscribe( function () {
+		if ( ! relecture.notes.length ) {
+			return;
+		}
+		var blocs = wp.data.select( 'core/block-editor' ).getBlocks();
+		if ( blocs === dernierTexte ) {
+			return;
+		}
+		dernierTexte = blocs;
+		window.clearTimeout( minuterie );
+		minuterie = window.setTimeout( souligner, 1000 );
+	} );
+
+	function voir( n ) {
+		var p = trouver( n.extrait );
+		var B = wp.data.dispatch( 'core/block-editor' );
+		if ( p ) {
+			B.selectBlock( p.bloc );
+			if ( B.selectionChange ) {
+				B.selectionChange( p.bloc, 'content', p.debut, p.fin );
+			}
+		}
+	}
+
+	function regler( n, etat ) {
+		poser( Object.assign( {}, relecture, { notes: relecture.notes.map( function ( x ) {
+			return x.id === n.id ? Object.assign( {}, x, { etat: etat } ) : x;
+		} ) } ) );
+		wp.apiFetch( { path: '/er/v1/journal/relire/note', method: 'POST', data: { id: wp.data.select( 'core/editor' ).getCurrentPostId(), note: n.id, etat: etat } } );
+	}
+
+	function remplacer( n ) {
+		var p = trouver( n.extrait );
+		var B = wp.data.select( 'core/block-editor' );
+		var bloc = p ? B.getBlock( p.bloc ) : null;
+		if ( ! bloc ) {
+			return false;
+		}
+		var valeur = rt.create( { html: contenuDe( bloc ) } );
+		if ( valeur.text.slice( p.debut, p.fin ) !== n.extrait ) {
+			return false;
+		}
+		var nouvelle = rt.insert( valeur, n.proposition, p.debut, p.fin );
+		wp.data.dispatch( 'core/block-editor' ).updateBlockAttributes( p.bloc, { content: rt.toHTMLString( { value: nouvelle } ) } );
+		return true;
+	}
+
+	function texteArticle( a ) {
+		return [ a.titre, a.chapo.replace( /<[^>]+>/g, '' ) ].concat( blocsTexte().map( function ( b ) {
+			return b.texte;
+		} ) ).filter( function ( t ) {
+			return t && t.trim();
+		} ).join( '\n\n' );
+	}
+
+	function Note( props ) {
+		var n = props.n;
+		var sources = useState( false );
+		var introuvable = useState( false );
+		var gestes = [];
+		if ( 'fait' === n.genre ) {
+			if ( n.sources && n.sources.length ) {
+				gestes.push( el( C.Button, { key: 's', variant: 'link', onClick: function () {
+					sources[ 1 ]( ! sources[ 0 ] );
+				}, 'aria-expanded': sources[ 0 ] }, M.sources ) );
+			}
+			gestes.push( el( C.Button, { key: 'v', variant: 'link', className: 'est-discret', onClick: function () {
+				regler( n, 'verifie' );
+			} }, M.verifie ) );
+		} else {
+			gestes.push( el( C.Button, { key: 'r', variant: 'link', onClick: function () {
+				if ( remplacer( n ) ) {
+					regler( n, 'remplace' );
+				} else {
+					introuvable[ 1 ]( true );
+				}
+			} }, M.remplacer ) );
+			gestes.push( el( C.Button, { key: 'g', variant: 'link', className: 'est-discret', onClick: function () {
+				regler( n, 'garde' );
+			} }, M.garder ) );
+		}
+		return el( 'div', { className: 'er-relire__note est-' + n.genre },
+			el( 'p', { className: 'er-relire__qui' }, el( 'span', { className: 'er-relire__marque', 'aria-hidden': true }, 'IA' ), nomIA() ),
+			el( 'button', { type: 'button', className: 'er-relire__extrait', onClick: function () {
+				voir( n );
+			} }, '« ' + n.extrait + ' »' ),
+			el( 'p', { className: 'er-relire__message' }, n.message ),
+			'langue' === n.genre ? el( 'p', { className: 'er-relire__proposition' }, '« ' + n.proposition + ' »' ) : null,
+			sources[ 0 ] ? el( 'ul', { className: 'er-relire__sources' }, n.sources.map( function ( u ) {
+				var hote = u;
+				try {
+					hote = new URL( u ).hostname.replace( /^www\./, '' );
+				} catch ( e ) {}
+				return el( 'li', { key: u }, el( 'a', { href: u, target: '_blank', rel: 'noopener noreferrer' }, hote ) );
+			} ) ) : null,
+			introuvable[ 0 ] ? el( 'p', { className: 'er-relire__alerte' }, M.introuvable ) : null,
+			el( 'div', { className: 'er-relire__gestes' }, gestes ) );
+	}
+
+	function Fautes() {
+		var f = useFautes();
+		var api = window.erRelectureApi;
+		if ( ! api || ! f ) {
+			return null;
+		}
+		var genres = [ 'orthographe', 'grammaire', 'typographie', 'style' ];
+		var couleurs = { orthographe: '#C0392B', grammaire: '#B07A1E', typographie: '#3F6E98', style: '#6E5B9E' };
+		var comptes = genres.map( function ( g ) {
+			return [ g, f.fautes.filter( function ( x ) {
+				return x.genre === g;
+			} ).length ];
+		} ).filter( function ( g ) {
+			return g[ 1 ];
+		} );
+		var ouvrir = function () {
+			var ep = wp.data.dispatch( 'core/edit-post' );
+			if ( ep && ep.openGeneralSidebar ) {
+				ep.openGeneralSidebar( 'er-relecture/er-relecture' );
+			} else if ( wp.data.dispatch( 'core/interface' ) ) {
+				wp.data.dispatch( 'core/interface' ).enableComplementaryArea( 'core', 'er-relecture/er-relecture' );
+			}
+		};
+		return el( 'div', { className: 'er-relire__fautes' },
+			el( 'p', { className: 'er-relire__fautes-haut' }, el( 'span', null, M.fautesTitre ),
+				f.relu ? el( C.Button, { variant: 'link', onClick: ouvrir }, M.toutVoir ) : null ),
+			f.relu ? el( 'p', { className: 'er-relire__comptes' }, comptes.length ? comptes.map( function ( g ) {
+				return el( 'span', { key: g[ 0 ], style: { '--er-g': couleurs[ g[ 0 ] ] } }, el( 'span', { className: 'er-relire__carre', 'aria-hidden': true } ), ( M.genres || {} )[ g[ 0 ] ] || g[ 0 ], ' ', el( 'b', null, g[ 1 ] ) );
+			} ) : M.aucuneFaute ) : el( C.Button, { variant: 'secondary', isBusy: f.enCours, disabled: f.enCours, onClick: function () {
+				api.relire();
+			} }, M.relireFautes ) );
+	}
+
+	function Relire() {
+		var a = useArticle();
+		var r = useRelecture();
+		var occupe = useState( false );
+		var erreur = useState( '' );
+		var mot = useState( '' );
+		var envoi = useState( false );
+		var intro = null;
+		if ( 'pending' === a.statut && RL.auteur && ! RL.moi ) {
+			var leMot = ( a.meta.er_mot || '' ).trim();
+			intro = el( 'div', { className: 'er-relire__intro' },
+				el( 'p', null, ( leMot ? M.proposeMot : M.proposePar ).replace( '%1$s', RL.auteur ).replace( '%2$s', RL.propose ) ),
+				leMot ? el( 'blockquote', { className: 'er-relire__mot' }, '« ', el( 'em', null, leMot ), ' »' ) : null );
+		} else if ( RL.renvoi && 'draft' === a.statut ) {
+			intro = el( 'div', { className: 'er-relire__intro' },
+				el( 'p', null, ( RL.renvoi.mot ? M.renvoyeMot : M.renvoyePar ).replace( '%1$s', RL.renvoi.par ).replace( '%2$s', RL.renvoi.quand ) ),
+				RL.renvoi.mot ? el( 'blockquote', { className: 'er-relire__mot' }, '« ', el( 'em', null, RL.renvoi.mot ), ' »' ) : null );
+		}
+		var ouvertes = r.notes.filter( function ( n ) {
+			return 'ouvert' === n.etat;
+		} );
+		var reglees = r.notes.length - ouvertes.length;
+		var lancer = function () {
+			occupe[ 1 ]( true );
+			erreur[ 1 ]( '' );
+			wp.apiFetch( { path: '/er/v1/journal/relire', method: 'POST', data: { id: a.id, texte: texteArticle( a ) } } ).then( function ( resultat ) {
+				occupe[ 1 ]( false );
+				poser( resultat );
+			}, function ( e ) {
+				occupe[ 1 ]( false );
+				erreur[ 1 ]( ( e && e.message ) || '' );
+			} );
+		};
+		var renvoyer = function () {
+			envoi[ 1 ]( true );
+			erreur[ 1 ]( '' );
+			var ed = wp.data.select( 'core/editor' );
+			var avant = ed.isEditedPostDirty() ? wp.data.dispatch( 'core/editor' ).savePost() : Promise.resolve();
+			Promise.resolve( avant ).then( function () {
+				return wp.apiFetch( { path: '/er/v1/journal/renvoyer', method: 'POST', data: { id: a.id, mot: mot[ 0 ] } } );
+			} ).then( function () {
+				window.location.reload();
+			}, function ( e ) {
+				envoi[ 1 ]( false );
+				erreur[ 1 ]( ( e && e.message ) || '' );
+			} );
+		};
+		var peutRenvoyer = 'pending' === a.statut && RL.relecteur && ! RL.moi;
+		return el( 'div', { className: 'er-relire' },
+			intro,
+			el( Fautes ),
+			RL.ia ? el( 'div', { className: 'er-relire__ia' },
+				el( C.Button, { className: 'er-relire__bouton-ia', variant: 'secondary', isBusy: occupe[ 0 ], disabled: occupe[ 0 ], onClick: lancer },
+					( r.quand ? M.relireEncore : M.relireIA ).replace( 'BerdIAev', '' ), nomIA() ),
+				occupe[ 0 ] ? el( 'p', { className: 'er-relire__discret' }, M.enRelecture ) : null,
+				r.quand && ! occupe[ 0 ] ? el( 'p', { className: 'er-relire__discret' }, M.reluIA.replace( '%1$s', r.quandTexte || '' ).replace( '%2$s', r.par ) ) : null ) : null,
+			erreur[ 0 ] ? el( C.Notice, { status: 'error', isDismissible: false }, erreur[ 0 ] ) : null,
+			r.quand && ! r.notes.length && ! occupe[ 0 ] ? el( 'p', { className: 'er-relire__discret' }, M.rienIA ) : null,
+			ouvertes.map( function ( n ) {
+				return el( Note, { key: n.id, n: n } );
+			} ),
+			reglees ? el( 'p', { className: 'er-relire__discret' }, M.reglees.replace( '%d', reglees ) ) : null,
+			peutRenvoyer ? el( 'div', { className: 'er-relire__renvoi' },
+				el( C.TextareaControl, {
+					__nextHasNoMarginBottom: true,
+					label: M.motPour.replace( '%s', RL.auteur ),
+					value: mot[ 0 ],
+					onChange: mot[ 1 ],
+					rows: 3
+				} ),
+				el( C.Button, { variant: 'secondary', isBusy: envoi[ 0 ], disabled: envoi[ 0 ], onClick: renvoyer }, M.renvoyer ) ) : null );
+	}
+
+	// Le bénévole qui envoie l'article à relire y joint un mot.
+	function MotRelecture() {
+		var a = useArticle();
+		if ( ! PluginPrePublishPanel || ! RL || RL.publier ) {
+			return null;
+		}
+		return el( PluginPrePublishPanel, { className: 'er-feuille-mot', title: M.motRelecture, initialOpen: true, icon: false },
+			el( C.TextareaControl, {
+				__nextHasNoMarginBottom: true,
+				label: M.motRelecture,
+				hideLabelFromVision: true,
+				placeholder: M.motAide,
+				value: a.meta.er_mot || '',
+				onChange: function ( v ) {
+					editerMeta( 'er_mot', v );
+				},
+				rows: 3
+			} ) );
+	}
+
+	if ( RL ) {
+		wp.plugins.registerPlugin( 'er-journal-relire', {
+			icon: 'visibility',
+			render: function () {
+				return el( wp.element.Fragment, null,
+					PluginSidebarMoreMenuItem ? el( PluginSidebarMoreMenuItem, { target: 'er-relire', icon: 'visibility' }, M.relire ) : null,
+					el( PluginSidebar, { name: 'er-relire', title: M.relire, icon: 'visibility', className: 'er-relire-panneau' }, el( Relire ) ),
+					el( MotRelecture ) );
+			}
+		} );
+	}
+
 	// À l'ouverture : la fiche à la place des réglages de WordPress (pas si on a fermé le panneau ou choisi un autre) ;
 	// la feuille « Publier » si l'on vient de « Programmer… ».
 	wp.domReady( function () {
@@ -409,8 +742,19 @@
 				arret();
 				var inter = wp.data.select( 'core/interface' );
 				var actif = inter ? inter.getActiveComplementaryArea( 'core' ) || inter.getActiveComplementaryArea( 'core/edit-post' ) : null;
-				if ( actif && /(^|\/)(document|block)$/.test( actif ) ) {
+				var aRelire = RL && RL.relecteur && ! RL.moi && 'pending' === ed.getEditedPostAttribute( 'status' );
+				if ( aRelire ) {
+					var ep = wp.data.dispatch( 'core/edit-post' );
+					if ( ep && ep.openGeneralSidebar ) {
+						ep.openGeneralSidebar( RELIRE );
+					} else if ( wp.data.dispatch( 'core/interface' ) ) {
+						wp.data.dispatch( 'core/interface' ).enableComplementaryArea( 'core', RELIRE );
+					}
+				} else if ( actif && /(^|\/)(document|block)$/.test( actif ) ) {
 					ouvrirFiche();
+				}
+				if ( relecture.notes.length ) {
+					souligner();
 				}
 				if ( R.publier ) {
 					ouvrirFeuille();

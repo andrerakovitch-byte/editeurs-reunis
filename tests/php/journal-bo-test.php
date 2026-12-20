@@ -109,3 +109,35 @@ function test_journal_bo_les_livres_de_la_fiche() {
 	egal( '9782020021180', er_jnl_livre( 9101 )['ref'], 'un livre ajouté se cite par sa référence' );
 	unset( $GLOBALS['er_test_articles'][9101], $GLOBALS['er_test_termes_de'][9101] );
 }
+
+function test_journal_bo_relire_ce_que_dit_berdiaev() {
+	$texte   = "Le roman parut en 1974 à Paris. Il est clair que l'auteur fait sens de son exil.";
+	$reponse = "Voici mes remarques [deux].\n```json\n[" .
+		'{"genre":"fait","extrait":"parut en 1974 à Paris","message":"La BnF donne 1973.","sources":["https://catalogue.bnf.fr/x","javascript:alert(1)"]},' .
+		'{"genre":"langue","extrait":"fait sens de son exil","message":"Calque de l’anglais.","proposition":"donne un sens à son exil"},' .
+		'{"genre":"langue","extrait":"un passage absent","message":"x","proposition":"y"},' .
+		'{"genre":"style","extrait":"Il est clair","message":"x"},' .
+		'{"genre":"langue","extrait":"Il est clair","message":"x","proposition":""}' .
+		"]\n```";
+	$notes = er_jnl_ia_lire( $reponse, $texte );
+	egal( 2, count( $notes ), 'un passage absent, un genre inconnu, une tournure sans proposition : écartés' );
+	egal( 'fait', $notes[0]['genre'] );
+	egal( array( 'https://catalogue.bnf.fr/x' ), $notes[0]['sources'], 'seules les adresses web' );
+	egal( 'donne un sens à son exil', $notes[1]['proposition'] );
+	egal( array(), er_jnl_ia_lire( 'Je n’ai rien trouvé.', $texte ) );
+	egal( array(), er_jnl_ia_lire( '[pas du json', $texte ) );
+}
+
+function test_journal_bo_un_article_renvoye() {
+	$paris = new DateTimeZone( 'Europe/Paris' );
+	$n     = ( new DateTimeImmutable( '2026-12-20 11:00', $paris ) )->getTimestamp();
+	$a     = array(
+		'modifie' => $n - 3600,
+		'renvoi'  => array(
+			'par'   => 'André',
+			'quand' => $n - 120,
+			'mot'   => '',
+		),
+	);
+	egal( 'renvoyé par André · il y a 2 min', er_jnl_quand( 'cours', $a, $n, $paris ) );
+}

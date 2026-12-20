@@ -556,6 +556,22 @@
 					} }, M.dictionnaire ) : null ) ) );
 	}
 
+	// Ce que le panneau « Relire » du journal lit des fautes (assets/js/journal-editeur.js).
+	window.erRelectureApi = {
+		etat: function () {
+			return etat;
+		},
+		ecouter: function ( f ) {
+			ecouteurs.add( f );
+			return function () {
+				ecouteurs.delete( f );
+			};
+		},
+		relire: function () {
+			return relire( null );
+		}
+	};
+
 	wp.plugins.registerPlugin( 'er-relecture', {
 		icon: 'editor-spellcheck',
 		render: function () {

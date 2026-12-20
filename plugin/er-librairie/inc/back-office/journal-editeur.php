@@ -132,7 +132,7 @@ add_action(
 		wp_enqueue_script(
 			'er-journal-editeur',
 			plugins_url( 'assets/js/journal-editeur.js', $base ),
-			array( 'wp-plugins', 'wp-editor', 'wp-edit-post', 'wp-element', 'wp-components', 'wp-data', 'wp-core-data', 'wp-api-fetch', 'wp-dom-ready' ),
+			array( 'wp-plugins', 'wp-editor', 'wp-edit-post', 'wp-element', 'wp-components', 'wp-data', 'wp-core-data', 'wp-api-fetch', 'wp-dom-ready', 'wp-rich-text', 'wp-annotations', 'wp-block-editor' ),
 			er_bo_version( 'assets/js/journal-editeur.js' ),
 			true
 		);
@@ -146,6 +146,7 @@ add_action(
 				'une'      => er_jnl_une_actuelle( $id ),
 				'publier'  => isset( $_GET['er-publier'] ), // phpcs:ignore WordPress.Security.NonceVerification -- ouvrir la feuille, en lecture.
 				'ia'       => function_exists( 'er_espace_ia' ) && er_espace_ia(),
+				'relire'   => $post ? er_jnl_relire_donnees( $post ) : null,
 				'mots'     => array(
 					'fiche'        => __( 'Fiche', 'er-librairie' ),
 					'article'      => __( 'l’article', 'er-librairie' ),
@@ -183,6 +184,44 @@ add_action(
 					'aLaPlace'     => __( 'à la place de « %s »', 'er-librairie' ),
 					'lettre'       => __( 'Dans la prochaine lettre', 'er-librairie' ),
 					'reseaux'      => __( 'Sur les réseaux', 'er-librairie' ),
+					'relire'       => __( 'Relire', 'er-librairie' ),
+					/* translators: 1: un prénom, 2: quand */
+					'proposePar'   => __( 'Proposé par %1$s, %2$s.', 'er-librairie' ),
+					/* translators: 1: un prénom, 2: quand */
+					'proposeMot'   => __( 'Proposé par %1$s, %2$s, avec un mot :', 'er-librairie' ),
+					/* translators: 1: un prénom, 2: quand */
+					'renvoyePar'   => __( 'Renvoyé par %1$s, %2$s.', 'er-librairie' ),
+					/* translators: 1: un prénom, 2: quand */
+					'renvoyeMot'   => __( 'Renvoyé par %1$s, %2$s, avec un mot :', 'er-librairie' ),
+					'relireIA'     => __( 'Relire avec BerdIAev', 'er-librairie' ),
+					'relireEncore' => __( 'Relire encore avec BerdIAev', 'er-librairie' ),
+					'enRelecture'  => __( 'BerdIAev relit l’article, et vérifie ce qui doit l’être : une minute ou deux.', 'er-librairie' ),
+					/* translators: 1: quand, 2: un prénom */
+					'reluIA'       => __( 'Relu par BerdIAev %1$s, à la demande de %2$s.', 'er-librairie' ),
+					'rienIA'       => __( 'BerdIAev n’a rien relevé.', 'er-librairie' ),
+					/* translators: %d: un nombre de remarques */
+					'reglees'      => __( '%d réglées', 'er-librairie' ),
+					'sources'      => __( 'Voir les sources', 'er-librairie' ),
+					'verifie'      => __( 'C’est vérifié', 'er-librairie' ),
+					'remplacer'    => __( 'Remplacer', 'er-librairie' ),
+					'garder'       => __( 'Garder', 'er-librairie' ),
+					'introuvable'  => __( 'Le passage a changé depuis la relecture.', 'er-librairie' ),
+					'fautesTitre'  => __( 'Fautes', 'er-librairie' ),
+					'toutVoir'     => __( 'Tout voir', 'er-librairie' ),
+					'relireFautes' => __( 'Relire les fautes', 'er-librairie' ),
+					'aucuneFaute'  => __( 'aucune', 'er-librairie' ),
+					'genres'       => array(
+						'orthographe' => __( 'orthographe', 'er-librairie' ),
+						'grammaire'   => __( 'grammaire', 'er-librairie' ),
+						'typographie' => __( 'typographie', 'er-librairie' ),
+						'style'       => __( 'style', 'er-librairie' ),
+					),
+					'renvoyer'     => __( 'Renvoyer avec mes notes', 'er-librairie' ),
+					/* translators: %s: un prénom */
+					'motPour'      => __( 'Un mot pour %s', 'er-librairie' ),
+					'renvoye'      => __( 'L’article est revenu à son auteur.', 'er-librairie' ),
+					'motRelecture' => __( 'un mot pour la relecture', 'er-librairie' ),
+					'motAide'      => __( 'Ce qu’il faut regarder de près, ce dont tu doutes.', 'er-librairie' ),
 					'adjectifs'    => array(
 						'fr' => __( 'française', 'er-librairie' ),
 						'ru' => __( 'russe', 'er-librairie' ),
@@ -213,7 +252,10 @@ add_action(
 			. '.editor-styles-wrapper :is(h2,h3,h4){font-family:Inter,system-ui,sans-serif;font-weight:600;font-style:normal;letter-spacing:-.005em}'
 			. '.editor-styles-wrapper h2{font-size:26px;line-height:1.25}.editor-styles-wrapper h3{font-size:21px;line-height:1.3}'
 			. '.editor-styles-wrapper :is(em,i,cite){font-family:"EB Garamond",Garamond,serif;font-size:1.08em;font-style:italic}'
-			. '.editor-styles-wrapper blockquote{font-family:Inter,system-ui,sans-serif;font-style:normal;border-left:3px solid #3F6E98;padding-left:20px}';
+			. '.editor-styles-wrapper blockquote{font-family:Inter,system-ui,sans-serif;font-style:normal;border-left:3px solid #3F6E98;padding-left:20px}'
+			// Les remarques de BerdIAev (J4) : un fond ocre sur un fait à vérifier, un souligné bleu sur une tournure.
+			. '.editor-styles-wrapper mark.annotation-text-er-ia-fait{background:#F6E7C8;color:inherit;box-shadow:inset 0 -1.5px 0 #B07A1E}'
+			. '.editor-styles-wrapper mark.annotation-text-er-ia-langue{background:transparent;color:inherit;text-decoration:underline;text-decoration-color:#4F6AD8;text-decoration-thickness:1.5px;text-underline-offset:4px}';
 		wp_register_style( 'er-journal-page', false, array(), '1' );
 		wp_enqueue_style( 'er-journal-page' );
 		wp_add_inline_style( 'er-journal-page', $css );

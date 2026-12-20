@@ -85,6 +85,8 @@ body.wp-admin a.er-jnl__ligne { color: var(--er-encre); }
 /* Le détail. */
 .er-jnl__detail { min-width: 0; padding: 28px 40px 48px; border-left: 1px solid var(--er-filet); }
 .er-jnl__haut { display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 13px; color: var(--er-discret); }
+.er-jnl blockquote.er-jnl__mot { margin: 12px 0 0; padding: 10px 12px; border: 1px solid var(--er-filet); background: var(--er-blanc); font-size: 14.5px; line-height: 1.45; }
+.er-jnl__mot em { font-family: var(--er-garamond, "EB Garamond", Garamond, serif); font-size: 1.08em; font-style: italic; }
 .er-jnl__image {
 	display: flex;
 	align-items: center;
