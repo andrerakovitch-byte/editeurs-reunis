@@ -681,11 +681,19 @@
 		( f ? f.fautes : [] ).forEach( function ( x ) {
 			items.push( { cle: x.id, groupe: 'style' === x.genre ? 'style' : 'fautes', rang: undefined === ordre[ x.bloc ] ? 1e6 : ordre[ x.bloc ], debut: x.debut, f: x } );
 		} );
+		// Une remarque sur le titre vient en tête ; celle dont le passage a changé, à la fin.
+		var titre = wp.data.select( 'core/editor' ).getEditedPostAttribute( 'title' ) || '';
 		r.notes.filter( function ( n ) {
 			return 'ouvert' === n.etat;
 		} ).forEach( function ( n ) {
 			var p = trouver( n.extrait );
-			items.push( { cle: 'ia-' + n.id, groupe: 'ia', rang: p && undefined !== ordre[ p.bloc ] ? ordre[ p.bloc ] : -1, debut: p ? p.debut : 0, n: n } );
+			var rang = 1e6;
+			if ( p && undefined !== ordre[ p.bloc ] ) {
+				rang = ordre[ p.bloc ];
+			} else if ( n.extrait && titre.indexOf( n.extrait ) >= 0 ) {
+				rang = -1;
+			}
+			items.push( { cle: 'ia-' + n.id, groupe: 'ia', rang: rang, debut: p ? p.debut : 0, n: n } );
 		} );
 		items.sort( function ( x, y ) {
 			return x.rang - y.rang || x.debut - y.debut;
@@ -1019,7 +1027,7 @@
 						} }, HEURES.indexOf( heure ) < 0 ? el( 'option', { value: '' }, heureCourte( heure ) ) : null, HEURES.map( function ( h ) {
 							return el( 'option', { key: h, value: h }, heureCourte( h ) );
 						} ) ) ) ) ) : null,
-			( R.langues || [] ).length > 1 ? el( 'div', null, el( 'h3', { className: 'er-marge__titre' }, MM.enMemeTemps ), langues ) : null,
+			( R.langues || [] ).length > 1 && 'publie' !== etat ? el( 'div', null, el( 'h3', { className: 'er-marge__titre' }, MM.enMemeTemps ), langues ) : null,
 			publier ? el( Case, { mot: M.aLaUne, aide: R.une && ! a.sticky ? M.aLaPlace.replace( '%s', R.une ) : '', cochee: a.sticky, changer: function ( v ) {
 				editer( { sticky: v } );
 			} } ) : null,
@@ -1068,7 +1076,8 @@
 			el( 'div', { className: 'er-marge__corps', role: 'tabpanel' }, el( contenus[ o ] || MargeRelecture ) ),
 			el( 'nav', { className: 'er-marge__rail', 'aria-label': MM.marge }, ONGLETS.map( function ( cle ) {
 				var actif = cle === o;
-				return el( 'button', { key: cle, type: 'button', className: 'er-marge__onglet' + ( actif ? ' est-actif' : '' ), 'aria-pressed': actif, onClick: function () {
+				var mot = ( MM.onglets || {} )[ cle ];
+				return el( 'button', { key: cle, type: 'button', className: 'er-marge__onglet' + ( actif ? ' est-actif' : '' ), 'aria-pressed': actif, 'aria-label': n[ cle ] ? mot + ' (' + n[ cle ] + ')' : mot, onClick: function () {
 					choisirOnglet( cle );
 				} },
 					el( 'span', { className: 'er-marge__picto est-' + cle }, el( Dessin, { nom: cle, taille: 19 } ),

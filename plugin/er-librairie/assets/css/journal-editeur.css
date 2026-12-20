@@ -174,7 +174,7 @@ body[data-er-statut] .editor-header .editor-post-saved-state { font-size: 13px; 
 .er-marge { display: flex; min-height: 100%; font-family: Inter, system-ui, sans-serif; font-size: 14px; line-height: 1.45; color: #1C1C1C; }
 .er-marge p { margin: 0; }
 .er-marge button { font-family: inherit; }
-.er-marge__corps { flex: 1; min-width: 0; padding: 14px 20px 48px 22px; }
+.er-marge__corps { flex: 1; min-width: 0; padding: 14px 20px 104px 22px; } /* en bas, la place de la bulle de BerdIAev */
 .er-marge__rail {
 	position: sticky;
 	top: 0;
