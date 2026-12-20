@@ -596,10 +596,6 @@ body.toplevel_page_er-accueil.ia-actif #wpbody-content { padding-bottom: 0; }
 	.ia-boite__aide { display: none; }
 	.ia-boite__pied .ia-demander-bouton { margin-left: auto; }
 
-	/* Le nombre à côté de « Menu », dans la barre. */
-	#wpadminbar #wp-admin-bar-er-menu-mobile .ia-badge--barre { position: static; min-width: 18px; height: 18px; margin: 0 -2px 0 -4px; padding: 0 4px; border-width: 1.5px; font-family: var(--er-inter); font-size: 10.5px; font-weight: 700; line-height: 1; color: var(--ia-p); }
-	#wpadminbar #wp-admin-bar-er-menu-mobile .ia-badge--barre[hidden] { display: none; }
-
 	/* À l'accueil, la barre prend la pervenche de la scène qu'elle coiffe. */
 	body.ia-actif.toplevel_page_er-accueil #wpadminbar { background: var(--ia-p); border-bottom-color: var(--ia-p); }
 	body.ia-actif.toplevel_page_er-accueil #wpadminbar .ab-top-menu > li,
@@ -607,9 +603,10 @@ body.toplevel_page_er-accueil.ia-actif #wpbody-content { padding-bottom: 0; }
 	body.ia-actif.toplevel_page_er-accueil #wpadminbar #wp-admin-bar-site-name > .ab-item,
 	body.ia-actif.toplevel_page_er-accueil #wpadminbar #wp-admin-bar-site-name .er-barre-logo,
 	body.ia-actif.toplevel_page_er-accueil #wpadminbar #wp-admin-bar-er-site > .ab-item,
-	body.ia-actif.toplevel_page_er-accueil #wpadminbar #wp-admin-bar-er-menu-mobile .er-mm-mot { color: var(--er-papier); }
+	body.ia-actif.toplevel_page_er-accueil #wpadminbar #wp-admin-bar-er-loupe > .ab-item { color: var(--er-papier); }
 	body.ia-actif.toplevel_page_er-accueil #wpadminbar #wp-admin-bar-er-site::before { background: rgba(254, 252, 248, 0.35); }
-	body.ia-actif.toplevel_page_er-accueil #wpadminbar #wp-admin-bar-er-menu-mobile .er-mm-burger i { background: var(--er-papier); }
+	body.ia-actif.toplevel_page_er-accueil #wpadminbar #wp-admin-bar-er-menu-mobile .er-burger i { background: var(--er-papier); }
+	body.ia-actif.toplevel_page_er-accueil #wpadminbar .er-barre-logo--ia .ia-nom > .ia-nom__ia { color: var(--ia-clair); }
 
 	/* La scène au téléphone : la pervenche d'un bord à l'autre, ce que BerdIAev peut prendre en charge encore dessus ;
 	   puis, sur le papier, ce qui attend, les gestes, ce qui vient. */

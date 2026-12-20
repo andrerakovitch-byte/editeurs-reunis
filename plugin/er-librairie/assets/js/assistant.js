@@ -550,7 +550,7 @@
 			img.onload = function () {
 				var cote = Math.max( img.naturalWidth, img.naturalHeight );
 				var echelle = Math.min( 1, 1600 / cote );
-				if ( 1 === echelle && fichier.size < 1500000 ) {
+				if ( 1 === echelle && fichier.size < 1500000 && /^image\/(jpeg|png|webp)$/.test( fichier.type ) ) {
 					URL.revokeObjectURL( url );
 					lireBrut( fichier ).then( fin, echec );
 					return;
@@ -606,16 +606,17 @@
 
 	Pieces.prototype.ajouter = function ( fichier ) {
 		var moi = this;
-		var image = /^image\/(jpeg|png|gif|webp)$/.test( fichier.type );
+		// Les photos d'un iPhone (HEIC) sont lues par le navigateur et repartent en JPEG.
+		var image = /^image\/(jpeg|png|gif|webp|heic|heif)$/.test( fichier.type );
 		if ( ! image && 'application/pdf' !== fichier.type ) {
 			window.alert( M.pasCeType );
-			return;
+			return Promise.resolve();
 		}
 		if ( ( ! image && fichier.size > 10 * 1048576 ) || ( image && fichier.size > 25 * 1048576 ) || this.liste.length >= 3 ) {
 			window.alert( M.tropLourd );
-			return;
+			return Promise.resolve();
 		}
-		( image && 'image/gif' !== fichier.type ? lireImage( fichier ) : lireBrut( fichier ) ).then( function ( piece ) {
+		return ( image && 'image/gif' !== fichier.type ? lireImage( fichier ) : lireBrut( fichier ) ).then( function ( piece ) {
 			if ( piece.donnees.length * 0.75 > ( image ? 5 : 10 ) * 1048576 ) {
 				window.alert( M.tropLourd );
 				return;
@@ -699,6 +700,10 @@
 	Boite.prototype.envoyer = function ( texte ) {
 		var moi = this;
 		texte = ( undefined === texte ? this.champ.value : texte ).trim();
+		// Une photo sans un mot (l'objectif, au téléphone) : la question va de soi.
+		if ( ! texte && this.pieces.liste.length ) {
+			texte = M.photo;
+		}
 		if ( ! texte || this.bloque ) {
 			return;
 		}
@@ -739,6 +744,50 @@
 		} );
 	}
 
+	// Ce que la barre du téléphone demande à l'assistant (telephone.js) : joindre des photos, ouvrir BerdIAev. Par
+	// défaut (une page sans boîte), une photo commence une conversation, et BerdIAev mène à l'accueil. Chaque scène
+	// qui a sa boîte le remplace.
+	function lirePieces( fichiers ) {
+		var boite = { liste: [], montrer: function () {} };
+		return Promise.all( Array.prototype.map.call( fichiers, function ( f ) {
+			return Pieces.prototype.ajouter.call( boite, f );
+		} ) ).then( function () {
+			return boite.liste;
+		} );
+	}
+	window.erIA = {
+		basculer: function () {
+			window.location.href = R.accueil + '#demander';
+		},
+		joindre: function ( fichiers ) {
+			lirePieces( fichiers ).then( function ( pieces ) {
+				if ( pieces.length ) {
+					demarrer( M.photo, pieces ).catch( function () {} );
+				}
+			} );
+		}
+	};
+	function pourBoite( boite, avant ) {
+		return {
+			basculer: function () {
+				if ( avant ) {
+					avant();
+				}
+				boite.form.scrollIntoView( { block: 'center' } );
+				boite.champ.focus( { preventScroll: true } );
+			},
+			joindre: function ( fichiers ) {
+				if ( avant ) {
+					avant();
+				}
+				Array.prototype.forEach.call( fichiers, function ( f ) {
+					boite.pieces.ajouter( f );
+				} );
+				boite.champ.focus( { preventScroll: true } );
+			}
+		};
+	}
+
 	if ( 'accueil' === R.scene ) {
 		var formAccueil = document.getElementById( 'demander' );
 		if ( formAccueil ) {
@@ -755,6 +804,7 @@
 			if ( '#demander' === window.location.hash ) {
 				boiteAccueil.champ.focus();
 			}
+			window.erIA = pourBoite( boiteAccueil );
 		}
 		// Les idées, et « Comprendre » dans ce qui attend : chacun commence une conversation.
 		Array.prototype.forEach.call( document.querySelectorAll( 'button[data-demande]' ), function ( b ) {
@@ -806,6 +856,7 @@
 		} );
 		convPage.charger( R.conversation );
 		boitePage.champ.focus();
+		window.erIA = pourBoite( boitePage );
 	}
 
 	/* Le panneau, partout ailleurs ------------------------------------------------------------------------------ */
@@ -1177,6 +1228,20 @@
 			} );
 		}
 	} );
+
+	// La barre du téléphone : BerdIAev ouvre et ferme le panneau ; une photo de l'objectif commence une conversation.
+	window.erIA = {
+		basculer: function () {
+			ouvrir( panneau.hidden );
+		},
+		joindre: function ( fichiers ) {
+			ouvrir( true );
+			nouvelle();
+			Array.prototype.forEach.call( fichiers, function ( f ) {
+				boitePanneau.pieces.ajouter( f );
+			} );
+		}
+	};
 
 	// D'une page à l'autre, le panneau reste ouvert sur la même conversation.
 	if ( memoire.ouvert ) {

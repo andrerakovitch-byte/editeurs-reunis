@@ -117,34 +117,6 @@ function test_back_office_la_barre_le_chemin() {
 	egal( array(), er_barre_etapes( $menu, $sous, 'options-general.php', '' ) );
 }
 
-function test_back_office_le_menu_au_telephone_se_range_en_trois_tailles() {
-	$filet = fn( $n ) => array( '', 'read', 'er-filet-' . $n, '', 'wp-menu-separator er-filet' );
-	$menu  = array(
-		array( 'Tableau de bord', 'read', 'er-tableau' ),
-		$filet( 1 ),
-		array( 'Commandes <span class="awaiting-mod">1</span>', 'edit_shop_orders', 'woocommerce' ),
-		array( 'Livres', 'edit_products', 'edit.php?post_type=product' ),
-		$filet( 2 ),
-		array( 'Événements', 'edit_posts', 'edit.php?post_type=er_evenement' ),
-		array( 'Journal', 'edit_posts', 'edit.php' ),
-		$filet( 3 ),
-		array( 'Réglages', 'manage_options', 'options-general.php' ),
-		array( 'Mon profil', 'read', 'profile.php' ),
-		array( 'Utilisateurs', 'list_users', 'users.php' ),
-	);
-	$noms  = fn( $liste ) => array_map( fn( $e ) => er_barre_libelle( $e[0] ), $liste );
-	$r     = er_mm_ranger( $menu );
-	egal( array( 'Tableau de bord', 'Commandes', 'Livres' ), $noms( $r['grand'] ) );
-	egal( array( 'Événements', 'Journal' ), $noms( $r['moyen'] ) );
-	egal( array( 'Réglages', 'Utilisateurs' ), $noms( $r['reste'] ), '« Mon profil » va au pied' );
-
-	// La rédaction : son travail passe en grand, juste après le tableau de bord.
-	$r = er_mm_ranger( array( $menu[0], $filet( 1 ), $menu[5], $menu[6], $filet( 2 ), $menu[9] ) );
-	egal( array( 'Tableau de bord', 'Événements', 'Journal' ), $noms( $r['grand'] ) );
-	egal( array(), $r['moyen'] );
-	egal( array(), $r['reste'] );
-}
-
 function test_back_office_le_tableau_de_bord_compte_en_euros_et_en_mots() {
 	egal( "3\u{202F}790\u{00A0}€", er_tdb_euros( 3789.6 ) );
 	egal( "186\u{00A0}€", er_tdb_euros( 186 ) );

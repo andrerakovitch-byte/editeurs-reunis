@@ -69,7 +69,7 @@ require __DIR__ . '/inc/back-office/profils.php';
 require __DIR__ . '/inc/back-office/menus.php';
 require __DIR__ . '/inc/back-office/espaces.php';
 require __DIR__ . '/inc/back-office/barre.php';
-require __DIR__ . '/inc/back-office/menu-mobile.php';
+require __DIR__ . '/inc/back-office/telephone.php';
 require __DIR__ . '/inc/back-office/habillage.php';
 require __DIR__ . '/inc/back-office/connexion.php';
 require __DIR__ . '/inc/back-office/tableau.php';

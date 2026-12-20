@@ -414,13 +414,6 @@ html:not(.wp-toolbar) #wpadminbar #wp-admin-bar-er-site:hover { background: tran
 #wpadminbar #wp-admin-bar-site-name > .ab-item .ab-icon { display: none; }
 #wpadminbar a:focus, #wpadminbar .ab-item[tabindex="0"]:focus { outline-color: var(--er-encre); }
 
-/*
- * Le menu au téléphone : B, « la pleine page » (18 déc. 2026, planche « Back-office au téléphone · B » ;
- * inc/back-office/menu-mobile.php). La barre : le logo à gauche, « Menu ≡ » à droite ; le menu de WordPress et le
- * prénom (qui passe au pied du menu) ne s'y montrent plus.
- */
-#wpadminbar #wp-admin-bar-er-menu-mobile, #er-mm { display: none; }
-
 /* Les menus qui se déroulent de la barre : à l'encre sur le blanc. WordPress 7.2 éclaircit le texte d'un menu ouvert
    (« .menupop.hover ») au point de l'effacer ; « html » devant, pour passer. */
 html #wpadminbar .quicklinks .menupop ul li a, html #wpadminbar .quicklinks .menupop ul li .ab-item,

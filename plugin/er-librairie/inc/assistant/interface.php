@@ -70,6 +70,8 @@ function er_ia_reglages_navigateur( $scene, $conversation ) {
 			'repondre'     => __( 'Répondre…', 'er-librairie' ),
 			'envoyer'      => __( 'Envoyer', 'er-librairie' ),
 			'joindre'      => __( 'Photo, fichier', 'er-librairie' ),
+			// Une photo envoyée sans un mot (l'objectif, au téléphone).
+			'photo'        => __( 'Que faire de cette photo ?', 'er-librairie' ),
 			'travaille'    => __( 'BerdIAev réfléchit', 'er-librairie' ),
 			'etape'        => __( '%d étape', 'er-librairie' ),
 			'etapes'       => __( '%d étapes', 'er-librairie' ),

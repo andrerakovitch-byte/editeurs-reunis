@@ -822,10 +822,14 @@ Dessiné sur le canevas « Le site au propre », page « Le back-office » (17 d
   des deux côtés), où « Back-office » et « Modifier ce livre » (cette page, cet article, cette fiche…) prennent la place
   du chemin.
   Le logo mène au tableau de bord ; « Voir le site » est le gros bouton du bas du menu.
-- **Le menu au téléphone** B, « la pleine page » (`menu-mobile.php`) : sous 782 px, la barre montre le logo et
-  « Menu ≡ », qui ouvre une page entière : la recherche, la librairie en grand en Garamond, la rédaction un cran
-  dessous, le reste sur une ligne ; une entrée qui a des pages s'ouvre sur la sienne (« ‹ Menu » pour revenir) ; au
-  pied, « Voir le site » et le compte.
+- **Le téléphone**, navigation G (20 déc. 2026, Figma « Berdiaev mobile — refonte du 20 décembre » ;
+  `telephone.php`, `assets/css/telephone.css`, `assets/js/telephone.js`) : sous 782 px, en haut, le menu (≡) à
+  gauche, le logo au centre, la loupe à droite (la recherche de la barre se déroule dessous). En bas, cinq entrées, les
+  mêmes pour tous : l'accueil, l'agenda, l'objectif au centre (une photo, que BerdIAev lit), « Ajouter » (une feuille de
+  ce qu'on a le droit de créer ; le bouton « Ajouter » des tableaux de bord s'efface), BerdIAev (son panneau s'arrête
+  au-dessus de la barre ; plus de bulle). Le menu s'ouvre depuis la gauche : le prénom et le profil, les espaces par
+  maison (la librairie, YMCA-Press, le centre, en commun) avec ce qui y attend, celui où l'on est déplié sur ses pages ;
+  au pied, « Voir le site » et le compte. Pas de barre du bas dans l'éditeur de blocs.
 - **L'habillage** B, « le papier » (`habillage.php`, `assets/css/back-office.css`) : le menu sur le beige, la page en
   cours marquée d'un trait d'encre, l'Inter et l'EB Garamond du thème, les boutons à l'encre, carrés.
 - **La page de connexion** 2 (`connexion.php`, `assets/css/connexion.css`) : sur l'encre, le logo à toute la largeur

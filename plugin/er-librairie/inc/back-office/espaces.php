@@ -12,7 +12,7 @@
  * La page où l'on est prend la couleur profonde de son espace, texte en papier (« en plus foncé, pas plus clair, pour
  * donner du sens au menu ») ; la barre du haut aussi. L'espace se lit du clair au foncé : la teinte, puis la couleur
  * pleine. Le menu de WordPress reste calculé (le chemin et le menu du téléphone s'en servent) ; sur ordinateur, il cède
- * la place à celui-ci. Au téléphone, rien ne change : le menu en pleine page (menu-mobile.php).
+ * la place à celui-ci. Au téléphone, la navigation G (telephone.php) : le menu depuis la gauche, une barre en bas.
  *
  * @package er-librairie
  */

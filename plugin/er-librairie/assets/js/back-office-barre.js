@@ -1,6 +1,6 @@
 /*
- * La recherche de la barre du haut, dans le back-office (18 déc. 2026, planches « La barre du haut 6 ») ; la même dans
- * le menu au téléphone (B, « la pleine page »), qui s'ouvre et se ferme ici aussi. La recherche : les livres,
+ * La recherche de la barre du haut, dans le back-office (18 déc. 2026, planches « La barre du haut 6 ») ; au téléphone,
+ * la loupe la déroule sous la barre (telephone.js). La recherche : les livres,
  * les auteurs, les commandes (ou, pour la rédaction, ses articles, événements et pages), par groupes, au fil de la
  * frappe. La touche « / » y mène ; les flèches choisissent une ligne, Entrée l'ouvre ; sans ligne choisie, Entrée
  * cherche dans la liste des livres (ou des articles). Échap referme.
@@ -276,75 +276,6 @@
 			e.preventDefault();
 			champs[ 0 ].focus();
 			champs[ 0 ].select();
-		}
-	} );
-
-	// Le menu au téléphone : une page entière ; une entrée qui a des pages s'ouvre sur la sienne.
-	var menu = document.getElementById( 'er-mm' );
-	var bouton = document.querySelector( '#wp-admin-bar-er-menu-mobile > .ab-item' );
-	if ( ! menu || ! bouton ) {
-		return;
-	}
-	var corps = menu.querySelector( '.er-mm-corps' );
-	bouton.setAttribute( 'role', 'button' );
-	bouton.setAttribute( 'aria-expanded', 'false' );
-	bouton.setAttribute( 'aria-controls', 'er-mm' );
-
-	function montrer( page ) {
-		menu.setAttribute( 'data-page', page );
-		Array.prototype.forEach.call( menu.querySelectorAll( '.er-mm-page' ), function ( section ) {
-			section.hidden = section.getAttribute( 'data-page' ) !== page;
-		} );
-		corps.scrollTop = 0;
-	}
-
-	function ouvrirMenu() {
-		montrer( 'menu' );
-		menu.hidden = false;
-		document.documentElement.classList.add( 'er-mm-ouvert' );
-		bouton.setAttribute( 'aria-expanded', 'true' );
-		menu.querySelector( '.er-mm-fermer' ).focus();
-	}
-
-	function fermerMenu() {
-		menu.hidden = true;
-		document.documentElement.classList.remove( 'er-mm-ouvert' );
-		bouton.setAttribute( 'aria-expanded', 'false' );
-		bouton.focus();
-	}
-
-	bouton.addEventListener( 'click', function ( e ) {
-		e.preventDefault();
-		ouvrirMenu();
-	} );
-
-	menu.addEventListener( 'click', function ( e ) {
-		var vers = e.target.closest( '[data-ouvre]' );
-		if ( vers ) {
-			e.preventDefault();
-			montrer( vers.getAttribute( 'data-ouvre' ) );
-			return;
-		}
-		if ( e.target.closest( '.er-mm-fermer' ) ) {
-			fermerMenu();
-		}
-	} );
-
-	document.addEventListener( 'keydown', function ( e ) {
-		if ( 'Escape' !== e.key || menu.hidden ) {
-			return;
-		}
-		if ( 'menu' !== menu.getAttribute( 'data-page' ) ) {
-			montrer( 'menu' );
-		} else {
-			fermerMenu();
-		}
-	} );
-
-	// Un grand écran (le téléphone tourné, la fenêtre élargie) referme la page.
-	window.matchMedia( '(min-width: 783px)' ).addEventListener( 'change', function ( m ) {
-		if ( m.matches && ! menu.hidden ) {
-			fermerMenu();
 		}
 	} );
 }() );

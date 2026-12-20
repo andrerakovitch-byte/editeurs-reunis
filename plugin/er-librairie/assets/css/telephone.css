@@ -1,0 +1,258 @@
+/*
+ * Le back-office au téléphone : la navigation G (20 déc. 2026 ; Figma, « Berdiaev mobile — refonte du 20 décembre » ;
+ * inc/back-office/telephone.php, assets/js/telephone.js).
+ *
+ * En haut : le menu (≡) à gauche, le logo au centre, la loupe à droite ; la barre reste en place quand on fait défiler.
+ * En bas : l'accueil, l'agenda, l'objectif (le carré noir, au centre), « Ajouter », BerdIAev. Le menu s'ouvre depuis la
+ * gauche, la feuille « Ajouter » depuis le bas. Rien de tout cela sur un grand écran.
+ */
+
+.er-bas, .er-tiroir, .er-feuille,
+#wpadminbar #wp-admin-bar-er-menu-mobile, #wpadminbar #wp-admin-bar-er-loupe { display: none; }
+
+@media screen and (max-width: 782px) {
+	body.er-tel { --er-bas: calc(65px + env(safe-area-inset-bottom, 0px)); }
+
+	/* La barre du haut : fixe (WordPress la laisse filer sous 600 px), le menu à gauche, le logo au centre, la loupe. */
+	body.er-tel #wpadminbar { position: fixed; }
+	#wpadminbar li#wp-admin-bar-er-menu-mobile, #wpadminbar li#wp-admin-bar-er-loupe { display: block; }
+	#wpadminbar #wp-admin-bar-er-menu-mobile, #wpadminbar #wp-admin-bar-er-loupe,
+	#wpadminbar #wp-admin-bar-er-menu-mobile:hover > .ab-item, #wpadminbar #wp-admin-bar-er-loupe:hover > .ab-item { background: transparent; }
+	#wpadminbar #wp-admin-bar-er-menu-mobile > .ab-item, #wpadminbar #wp-admin-bar-er-loupe > .ab-item {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		width: 52px;
+		height: 46px;
+		padding: 0;
+		text-indent: 0;
+		color: var(--er-encre);
+		background: transparent;
+		-webkit-tap-highlight-color: transparent;
+	}
+	#wpadminbar #wp-admin-bar-er-menu-mobile .er-burger { display: flex; flex-direction: column; justify-content: space-between; width: 20px; height: 14px; }
+	#wpadminbar #wp-admin-bar-er-menu-mobile .er-burger i { display: block; width: 20px; height: 1.6px; background: var(--er-encre); }
+	#wpadminbar #wp-admin-bar-er-loupe svg { display: block; width: 24px; height: 24px; color: inherit; }
+	#wpadminbar li#wp-admin-bar-site-name { position: absolute; top: 0; left: 50%; transform: translateX(-50%); }
+	#wpadminbar #wp-admin-bar-site-name > .ab-item { width: auto; padding: 0; }
+
+	/* La loupe ouverte : la recherche de la barre, sur toute la largeur, sous la barre. */
+	html.er-cherche #wpadminbar li#wp-admin-bar-er-chercher {
+		display: block;
+		position: fixed;
+		top: 46px;
+		left: 0;
+		right: 0;
+		padding: 10px 12px;
+		background: var(--er-papier);
+		border-bottom: 1px solid var(--er-filet);
+		box-shadow: 0 12px 26px rgba(28, 28, 28, 0.1);
+	}
+	html.er-cherche #wpadminbar #wp-admin-bar-er-chercher > .ab-item { width: auto; height: auto; overflow: visible; }
+	html.er-cherche #wpadminbar #wp-admin-bar-er-chercher .er-chercher { width: 100%; height: 46px; padding: 0 12px; }
+	html.er-cherche #wpadminbar #wp-admin-bar-er-chercher .er-chercher-champ,
+	html.er-cherche #wpadminbar #wp-admin-bar-er-chercher .er-chercher-champ:focus { height: 44px; font-size: 16px; line-height: 44px; }
+	html.er-cherche #wpadminbar #wp-admin-bar-er-chercher .er-chercher-touche { display: none; }
+	html.er-cherche #wpadminbar #wp-admin-bar-er-chercher .er-chercher-resultats { top: calc(100% + 4px); left: -1px; right: -1px; width: auto; max-height: calc(100vh - 150px); }
+	html.er-cherche #wpadminbar #wp-admin-bar-er-loupe > .ab-item { color: var(--er-encre); }
+
+	/* La place de la barre du bas ; le pied de WordPress s'efface. */
+	body.er-tel #wpbody-content { padding-bottom: calc(var(--er-bas) + 32px); }
+	body.er-tel #wpfooter { display: none; }
+
+	/* La barre du bas. */
+	.er-bas {
+		position: fixed;
+		left: 0;
+		right: 0;
+		bottom: 0;
+		z-index: 9990;
+		display: flex;
+		justify-content: space-around;
+		align-items: flex-start;
+		height: 64px;
+		padding: 0 4px env(safe-area-inset-bottom, 0px);
+		background: var(--er-papier);
+		border-top: 1px solid var(--er-filet);
+		font-family: var(--er-inter);
+	}
+	.er-bas__entree, body.wp-admin a.er-bas__entree {
+		flex: 1;
+		max-width: 78px;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 4px;
+		height: 56px;
+		margin: 0;
+		padding: 8px 0 0;
+		border: 0;
+		background: none;
+		color: var(--er-discret);
+		font-family: var(--er-inter);
+		font-size: 11px;
+		line-height: 1.2;
+		text-decoration: none;
+		cursor: pointer;
+		-webkit-tap-highlight-color: transparent;
+	}
+	.er-bas__entree:focus { box-shadow: none; outline: none; }
+	.er-bas__entree:focus-visible { outline: 2px solid var(--er-pervenche); outline-offset: -2px; }
+	.er-bas__entree.est-ici, body.wp-admin a.er-bas__entree.est-ici, .er-bas__entree[aria-expanded="true"] { color: var(--er-encre); font-weight: 600; }
+	.er-bas__picto { flex: none; display: block; }
+	.er-bas__entree.est-ici .er-bas__picto, .er-bas__entree[aria-expanded="true"] .er-bas__picto { stroke-width: 1.8; }
+	.er-bas__croix, .er-bas__entree[aria-expanded="true"] .er-bas__plus { display: none; }
+	.er-bas__entree[aria-expanded="true"] .er-bas__croix { display: block; }
+
+	/* L'objectif : le carré noir, au centre. Le champ (la caméra du téléphone) est sous le carré, invisible. */
+	.er-bas__objectif { position: relative; flex: 1; max-width: 78px; display: flex; justify-content: center; padding-top: 6px; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+	.er-bas__photo { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+	.er-bas__noir { display: flex; align-items: center; justify-content: center; width: 50px; height: 50px; background: var(--er-encre); color: var(--er-papier); }
+	.er-bas__objectif:focus-within .er-bas__noir { outline: 2px solid var(--er-pervenche); outline-offset: 2px; }
+
+	/* BerdIAev : son portrait dans le carré de pervenche, un peu plus grand, son nom en semi-gras. */
+	.er-bas__ia { color: var(--er-encre); }
+	.er-bas__portrait { position: relative; display: block; width: 32px; height: 32px; margin-top: -4px; }
+	.er-bas__portrait .ia-av { width: 32px !important; height: 32px !important; box-shadow: none; }
+	.er-bas__portrait .ia-badge { top: -6px; right: -9px; }
+	.er-bas__ia .ia-nom { font-size: 11px; font-weight: 600; }
+	.er-bas__ia.est-ici .er-bas__portrait, body.ia-ouvert .er-bas__ia .er-bas__portrait { outline: 2px solid var(--er-encre); outline-offset: 2px; }
+
+	/* BerdIAev passe par la barre : plus de bulle ; son panneau s'arrête au-dessus d'elle. */
+	body.er-tel .ia-lanceur { display: none !important; }
+	body.er-tel .ia-arrivee { bottom: calc(var(--er-bas) + 12px); }
+	body.er-tel .ia-panneau { bottom: var(--er-bas); }
+	body.er-tel .wrap.ia-conversation { height: calc(100vh - 46px - var(--er-bas)); }
+	body.er-tel #wpbody-content:has(.wrap.ia-conversation) { padding-bottom: var(--er-bas); }
+
+	/* On ajoute depuis la barre : le bouton « Ajouter » des tableaux de bord et des listes s'efface. */
+	body.er-tel .er-espace__ajouter,
+	body.er-tel.post-type-product .page-title-action,
+	body.er-tel.post-type-post .page-title-action,
+	body.er-tel.post-type-page .page-title-action,
+	body.er-tel.post-type-er_exposition .page-title-action,
+	body.er-tel.post-type-er_media .page-title-action,
+	body.er-tel.upload-php .page-title-action,
+	body.er-tel.users-php .page-title-action { display: none; }
+
+	html.er-calque, html.er-calque body { overflow: hidden; }
+
+	/* La feuille « Ajouter » : depuis le bas, au-dessus de la barre ; une case par ce qu'on peut créer. */
+	.er-feuille:not([hidden]) { display: block; position: fixed; top: 0; left: 0; right: 0; bottom: var(--er-bas); z-index: 9992; }
+	.er-feuille__voile { position: absolute; inset: 0; background: rgba(28, 28, 28, 0.46); }
+	.er-feuille__boite {
+		position: absolute;
+		left: 0;
+		right: 0;
+		bottom: 0;
+		max-height: calc(100% - 56px);
+		overflow-y: auto;
+		padding: 20px 20px 22px;
+		box-sizing: border-box;
+		background: var(--er-papier);
+		font-family: var(--er-inter);
+		color: var(--er-encre);
+		outline: none;
+		overscroll-behavior: contain;
+	}
+	.er-feuille__boite::before { content: ""; position: absolute; top: 9px; left: 50%; width: 38px; height: 4px; margin-left: -19px; background: #CFCBC2; }
+	.er-feuille__tete { display: flex; align-items: center; justify-content: space-between; }
+	.er-feuille__titre, .wrap .er-feuille__titre { margin: 0; padding: 0; font-family: var(--er-inter); font-size: 22px; font-weight: 500; line-height: 1.2; color: var(--er-encre); }
+	.er-feuille__fermer, .er-tiroir__fermer {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		width: 44px;
+		height: 44px;
+		margin: 0 -10px 0 0;
+		padding: 0;
+		border: 0;
+		background: none;
+		color: var(--er-discret);
+		cursor: pointer;
+	}
+	.er-feuille__cases { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px 12px; margin: 16px 0 0; padding: 0; list-style: none; }
+	.er-feuille__cases li { margin: 0; }
+	.er-feuille__case, body.wp-admin a.er-feuille__case {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 7px;
+		color: var(--er-encre);
+		font-size: 13.5px;
+		line-height: 1.25;
+		text-align: center;
+		text-decoration: none;
+		-webkit-tap-highlight-color: transparent;
+	}
+	.er-feuille__case:focus { box-shadow: none; outline: none; }
+	.er-feuille__case:focus-visible .er-feuille__carre { outline: 2px solid var(--er-c); outline-offset: 2px; }
+	.er-feuille__carre { display: flex; align-items: center; justify-content: center; width: 100%; height: 66px; background: var(--er-t); color: var(--er-c); }
+	.er-feuille__picto { display: block; }
+
+	/* Le menu, depuis la gauche : le prénom et le profil, les espaces par maison, le pied. */
+	.er-tiroir:not([hidden]) { display: block; position: fixed; inset: 0; z-index: 100001; }
+	.er-tiroir__voile { position: absolute; inset: 0; background: rgba(28, 28, 28, 0.46); }
+	.er-tiroir__boite {
+		position: absolute;
+		top: 0;
+		bottom: 0;
+		left: 0;
+		display: flex;
+		flex-direction: column;
+		width: min(316px, 86vw);
+		background: var(--er-papier);
+		box-shadow: 12px 0 30px rgba(28, 28, 28, 0.12);
+		font-family: var(--er-inter);
+		color: var(--er-encre);
+		outline: none;
+	}
+	.er-tiroir ul { margin: 0; padding: 0; list-style: none; }
+	.er-tiroir li { margin: 0; }
+	.er-tiroir a, body.wp-admin .er-tiroir a { color: var(--er-encre); text-decoration: none; -webkit-tap-highlight-color: transparent; }
+	.er-tiroir a:focus { box-shadow: none; outline: none; }
+	.er-tiroir a:focus-visible, .er-tiroir button:focus-visible { outline: 2px solid var(--er-pervenche); outline-offset: -2px; }
+	.er-tiroir__tete { flex: none; display: flex; align-items: center; justify-content: space-between; height: 56px; padding: 0 18px 0 20px; border-bottom: 1px solid var(--er-filet); }
+	.er-tiroir__qui { margin: 0; overflow: hidden; font-size: 15px; white-space: nowrap; text-overflow: ellipsis; color: var(--er-discret); }
+	.er-tiroir__qui strong { font-weight: 600; color: var(--er-encre); }
+	.er-tiroir__corps { flex: 1; min-height: 0; overflow-y: auto; padding: 0 20px 20px; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+	.er-tiroir__maison { margin: 22px 0 4px; font-size: 13px; font-weight: 600; color: var(--er-discret); }
+	.er-tiroir__ligne { display: flex; align-items: center; border-bottom: 1px solid var(--er-filet); }
+	.er-tiroir__lien { flex: 1; min-width: 0; display: flex; align-items: center; gap: 12px; min-height: 54px; font-size: 16px; }
+	.er-tiroir__carre { flex: none; display: flex; align-items: center; justify-content: center; width: 34px; height: 34px; background: var(--er-t); color: var(--er-c); }
+	.er-tiroir__picto { display: block; }
+	.er-tiroir__nom { flex: 1; min-width: 0; }
+	.er-tiroir__compte {
+		flex: none;
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		min-width: 22px;
+		height: 22px;
+		padding: 0 6px;
+		box-sizing: border-box;
+		background: var(--er-c);
+		color: var(--er-papier);
+		font-size: 12px;
+		font-weight: 600;
+		line-height: 1;
+	}
+	.er-tiroir__deplier { flex: none; display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; margin: 0 -12px 0 0; padding: 0; border: 0; background: none; color: var(--er-discret); cursor: pointer; }
+	.er-tiroir__deplier svg { display: block; transition: transform 0.15s; }
+	.er-tiroir__deplier[aria-expanded="true"] svg { transform: rotate(90deg); }
+	.er-tiroir__espace.est-ouvert > .er-tiroir__ligne .er-tiroir__nom { font-weight: 600; }
+	.er-tiroir__pages { padding: 4px 0 10px 46px !important; border-bottom: 1px solid var(--er-filet); }
+	.er-tiroir__pages[hidden] { display: none; }
+	.er-tiroir__page { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 40px; font-size: 15px; }
+	.er-tiroir a.er-tiroir__page { color: var(--er-encre-2); }
+	.er-tiroir a.er-tiroir__page.est-ici { color: var(--er-c); font-weight: 600; }
+	.er-tiroir__sous { margin: 0 0 4px !important; padding-left: 12px !important; border-left: 2px solid var(--er-t); }
+	.er-tiroir__sous .er-tiroir__page { min-height: 36px; font-size: 14px; }
+	.er-tiroir__pied { flex: none; padding: 14px 20px calc(16px + env(safe-area-inset-bottom, 0px)); border-top: 1px solid var(--er-filet); }
+	.er-tiroir a.er-tiroir__site, body.wp-admin .er-tiroir a.er-tiroir__site { display: flex; align-items: center; justify-content: space-between; height: 46px; padding: 0 14px; background: var(--er-encre); color: var(--er-papier); font-size: 15px; font-weight: 500; }
+	.er-tiroir__compte-perso { margin: 12px 0 0; font-size: 14px; color: var(--er-discret); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.er-tiroir__deplier svg { transition: none; }
+}
