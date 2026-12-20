@@ -539,10 +539,24 @@ function er_jnl_ligne( $a, $choisi, $onglet ) {
  * @param string $langue La langue (« ru »).
  */
 function er_jnl_lien_traduction( $id, $langue ) {
+	$p = get_post( $id );
+	if ( ! $p ) {
+		return '';
+	}
 	if ( function_exists( 'PLL' ) && isset( PLL()->links, PLL()->model ) && method_exists( PLL()->links, 'get_new_post_translation_link' ) ) {
 		$l = PLL()->model->get_language( $langue );
 		if ( $l ) {
-			return (string) PLL()->links->get_new_post_translation_link( $id, $l, 'raw' );
+			// Polylang 3.9 attend l'article ; les versions d'avant, son numéro (20 déc. 2026 : un numéro faisait planter
+			// l'éditeur des articles).
+			try {
+				return (string) PLL()->links->get_new_post_translation_link( $p, $l, 'raw' );
+			} catch ( TypeError $e ) {
+				try {
+					return (string) PLL()->links->get_new_post_translation_link( $p->ID, $l, 'raw' );
+				} catch ( TypeError $e ) {
+					return '';
+				}
+			}
 		}
 	}
 	return '';
