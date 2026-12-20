@@ -802,8 +802,8 @@
 			} );
 		};
 		return el( 'div', null,
-			el( 'h3', { className: 'er-marge__titre' }, MM.notesEquipe ),
-			intro || el( 'p', { className: 'er-marge__discret' }, '—' ),
+			intro || peutRenvoyer ? el( 'h3', { className: 'er-marge__titre' }, MM.notesEquipe ) : null,
+			intro,
 			peutRenvoyer ? el( 'div', { className: 'er-marge__bloc' },
 				el( 'label', { className: 'er-marge__etiquette', htmlFor: 'er-marge-renvoi' }, M.motPour.replace( '%s', RL.auteur ) ),
 				el( 'textarea', { id: 'er-marge-renvoi', className: 'er-marge__champ', rows: 3, value: mot[ 0 ], onChange: function ( e ) {
