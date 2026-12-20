@@ -1,6 +1,7 @@
 /**
  * La relecture des fautes, dans l'éditeur de blocs (inc/back-office/relecture.php) : un panneau « Relecture » qui
- * envoie le texte des blocs à LanguageTool (par le serveur), liste les fautes par genre, les souligne dans le texte
+ * fait relire le texte des blocs (le français par Grammalecte, dans un worker ; le reste par LanguageTool, par le
+ * serveur), liste les fautes par genre, les souligne dans le texte
  * (l'API des annotations de l'éditeur : rien n'est ajouté au contenu), et propose de les corriger, de les ignorer,
  * ou d'ajouter le mot au dictionnaire de la maison. Un bloc qu'on modifie après la relecture est relu de nouveau,
  * seul, deux secondes après la dernière frappe.
@@ -79,7 +80,13 @@
 
 	/* L'état, partagé par le panneau (qui se démonte quand on le ferme) et l'éditeur ---------------------------- */
 
-	var etat = { fautes: [], enCours: false, erreur: '', relu: null, attente: false };
+	// Grammalecte pour le français, tant qu'il se charge ; LanguageTool sinon.
+	var enPanne = false;
+	function localPossible() {
+		return 'fr' === R.langue && !! R.grammalecte && !! R.travail && !! window.Worker && ! enPanne;
+	}
+
+	var etat = { fautes: [], enCours: false, erreur: '', relu: null, attente: false, moteur: localPossible() ? 'grammalecte' : 'languagetool' };
 	var ecouteurs = new Set();
 	function changer( p ) {
 		etat = Object.assign( {}, etat, p );
@@ -155,6 +162,85 @@
 		} );
 	}
 
+	/* Les deux correcteurs : chacun rend des fautes { bloc, debut, fin, message, court, propositions, genre, regle } - */
+
+	// Grammalecte : un worker, chargé une fois (ses règles, son dictionnaire), qui relit chaque bloc à part.
+	var travail = null;
+	var reponses = {};
+	var demande = 0;
+	function grammalecte() {
+		if ( travail ) {
+			return travail;
+		}
+		travail = new Promise( function ( fin, echec ) {
+			var w;
+			try {
+				// Par un blob : le worker peut alors charger ses fichiers même s'ils viennent d'un autre domaine (un CDN).
+				w = new Worker( URL.createObjectURL( new Blob( [ 'importScripts(' + JSON.stringify( R.travail ) + ');' ], { type: 'application/javascript' } ) ) );
+			} catch ( e ) {
+				echec( e );
+				return;
+			}
+			w.onmessage = function ( e ) {
+				var d = e.data || {};
+				if ( 'pret' === d.commande ) {
+					fin( w );
+				} else if ( 'erreur' === d.commande ) {
+					echec( new Error( d.message ) );
+				} else if ( 'resultat' === d.commande && reponses[ d.id ] ) {
+					reponses[ d.id ]( d );
+					delete reponses[ d.id ];
+				}
+			};
+			w.onerror = function ( e ) {
+				echec( new Error( ( e && e.message ) || 'worker' ) );
+			};
+			// Les règles de la maison en plus : les espaces insécables, les espaces en trop, les unités.
+			w.postMessage( { commande: 'init', base: R.grammalecte, mots: { inconnu: M.inconnu }, options: { nbsp: true, esp: true, unit: true } } );
+		} );
+		return travail;
+	}
+	function relireLocal( segments ) {
+		return grammalecte().then( function ( w ) {
+			return new Promise( function ( fin ) {
+				var id = ++demande;
+				reponses[ id ] = fin;
+				w.postMessage( { commande: 'verifier', id: id, segments: segments } );
+			} );
+		} ).then( function ( d ) {
+			return ( d.fautes || [] ).map( function ( f ) {
+				return { bloc: f.segment, debut: f.debut, fin: f.fin, message: f.message, court: '', propositions: f.propositions || [], genre: f.genre, regle: f.regle };
+			} );
+		} );
+	}
+
+	// LanguageTool : par le serveur, en lots de MAX caractères.
+	function relireDistant( segments ) {
+		var lots = decouper( segments, MAX );
+		return Promise.all( lots.map( function ( lot ) {
+			return wp.apiFetch( { path: '/er/v1/relecture', method: 'POST', data: { texte: lot.texte, langue: R.langue || 'auto' } } ).then( function ( r ) {
+				return ( r.fautes || [] ).map( function ( m ) {
+					var p = placer( lot, m.debut, m.longueur );
+					return p ? { bloc: p.id, debut: p.debut, fin: p.fin, message: m.message, court: m.court, propositions: m.propositions || [], genre: m.genre, regle: m.regle } : null;
+				} ).filter( Boolean );
+			} );
+		} ) ).then( function ( parLot ) {
+			return [].concat.apply( [], parLot );
+		} );
+	}
+
+	function correcteur( segments ) {
+		if ( ! localPossible() ) {
+			return relireDistant( segments );
+		}
+		return relireLocal( segments ).catch( function () {
+			// Grammalecte ne s'est pas chargé : LanguageTool prend le relais, pour la suite aussi.
+			enPanne = true;
+			changer( { moteur: 'languagetool' } );
+			return relireDistant( segments );
+		} );
+	}
+
 	/* Relire ------------------------------------------------------------------------------------------------------ */
 
 	// Relire des blocs (tous, sans liste) : leurs fautes remplacent celles d'avant.
@@ -167,31 +253,13 @@
 			textes[ b.clientId ] = texteDe( b );
 			return { id: b.clientId, texte: textes[ b.clientId ] };
 		} );
-		var lots = decouper( segments, MAX );
 		changer( { enCours: true, erreur: '', attente: false } );
-		return Promise.all( lots.map( function ( lot ) {
-			return wp.apiFetch( { path: '/er/v1/relecture', method: 'POST', data: { texte: lot.texte, langue: R.langue || 'auto' } } ).then( function ( r ) {
-				return ( r.fautes || [] ).map( function ( m ) {
-					var p = placer( lot, m.debut, m.longueur );
-					if ( ! p ) {
-						return null;
-					}
-					return {
-						id: 'er-relecture-' + ( ++numero ),
-						bloc: p.id,
-						debut: p.debut,
-						fin: p.fin,
-						mot: textes[ p.id ].slice( p.debut, p.fin ),
-						message: m.message,
-						court: m.court,
-						propositions: m.propositions || [],
-						genre: m.genre,
-						regle: m.regle
-					};
-				} ).filter( Boolean );
-			} );
-		} ) ).then( function ( parLot ) {
-			var neuves = [].concat.apply( [], parLot ).filter( garder );
+		return correcteur( segments ).then( function ( trouvees ) {
+			var neuves = trouvees.filter( function ( f ) {
+				return textes[ f.bloc ] !== undefined && f.fin > f.debut;
+			} ).map( function ( f ) {
+				return Object.assign( {}, f, { id: 'er-relecture-' + ( ++numero ), mot: textes[ f.bloc ].slice( f.debut, f.fin ) } );
+			} ).filter( garder );
 			var gardees = ids ? etat.fautes.filter( function ( f ) {
 				return -1 === ids.indexOf( f.bloc );
 			} ) : [];
@@ -391,7 +459,7 @@
 						return el( Faute, { key: f.id, faute: f } );
 					} ) );
 			} ),
-			el( 'p', { className: 'er-rel-source' }, M.source ) );
+			el( 'p', { className: 'er-rel-source' }, 'grammalecte' === e.moteur ? M.sourceLocal : M.source ) );
 	}
 
 	wp.plugins.registerPlugin( 'er-relecture', {

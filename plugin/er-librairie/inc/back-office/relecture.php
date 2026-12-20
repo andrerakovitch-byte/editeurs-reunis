@@ -1,7 +1,9 @@
 <?php
 /**
- * La relecture des fautes, dans l'éditeur (20 déc. 2026, essai) : l'orthographe, la grammaire, la typographie et le
- * style, relus par LanguageTool (français, russe, anglais). Un panneau « Relecture » dans l'éditeur de blocs liste
+ * La relecture des fautes, dans l'éditeur (20 déc. 2026) : l'orthographe, la grammaire, la typographie et le style.
+ * Le français est relu par Grammalecte, dans le navigateur (assets/grammalecte, un worker : le texte ne sort pas de
+ * l'ordinateur) ; le russe et l'anglais, ou le français si Grammalecte ne se charge pas, par LanguageTool. Un
+ * panneau « Relecture » dans l'éditeur de blocs liste
  * les fautes, les souligne dans le texte, propose de les corriger ; on peut les ignorer, ou ajouter un mot au
  * dictionnaire de la maison (les noms propres, les translittérations), partagé par tous.
  *
@@ -9,7 +11,7 @@
  * clé, l'API gratuite : 20 000 caractères par demande, 75 000 par minute. Avec ER_LANGUAGETOOL_UTILISATEUR et
  * ER_LANGUAGETOOL_CLE (wp-config.php, ou l'environnement), l'API Premium.
  *
- * La suite prévue : Grammalecte pour le français, dans le navigateur ; BerdIAev pour le style, à la demande.
+ * La suite prévue : BerdIAev pour le style, à la demande.
  *
  * @package er-librairie
  */
@@ -254,6 +256,9 @@ add_action(
 			array(
 				'langue'       => er_rel_langue_lt( $langue ),
 				'max'          => 18000,
+				// Grammalecte : ses fichiers, et le worker qui les charge (pour le français seulement).
+				'grammalecte'  => plugins_url( 'assets/grammalecte/', $base ),
+				'travail'      => add_query_arg( 'ver', er_bo_version( 'assets/js/grammalecte-travail.js' ), plugins_url( 'assets/js/grammalecte-travail.js', $base ) ),
 				'dictionnaire' => er_rel_dictionnaire(),
 				'mots'         => array(
 					'titre'        => __( 'Relecture', 'er-librairie' ),
@@ -267,6 +272,8 @@ add_action(
 					'voir'         => __( 'Voir dans le texte', 'er-librairie' ),
 					'modifie'      => __( 'Le texte a changé : relu de nouveau dans un instant.', 'er-librairie' ),
 					'source'       => __( 'Le texte est relu par LanguageTool, sur ses serveurs en Allemagne. Le dictionnaire de la maison est partagé par tous.', 'er-librairie' ),
+					'sourceLocal'  => __( 'Le texte est relu par Grammalecte, dans ton navigateur : il ne sort pas de l’ordinateur. Le dictionnaire de la maison est partagé par tous.', 'er-librairie' ),
+					'inconnu'      => __( 'Mot absent du dictionnaire.', 'er-librairie' ),
 					'orthographe'  => __( 'orthographe', 'er-librairie' ),
 					'grammaire'    => __( 'grammaire', 'er-librairie' ),
 					'typographie'  => __( 'typographie', 'er-librairie' ),

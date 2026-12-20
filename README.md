@@ -830,6 +830,14 @@ Dessiné sur le canevas « Le site au propre », page « Le back-office » (17 d
   au-dessus de la barre ; plus de bulle). Le menu s'ouvre depuis la gauche : le prénom et le profil, les espaces par
   maison (la librairie, YMCA-Press, le centre, en commun) avec ce qui y attend, celui où l'on est déplié sur ses pages ;
   au pied, « Voir le site » et le compte. Pas de barre du bas dans l'éditeur de blocs.
+- **La relecture des fautes** (20 déc. 2026 ; `relecture.php`, `assets/js/relecture.js`, `assets/css/relecture.css`) :
+  dans l'éditeur de blocs, un panneau « Relecture » relit l'orthographe, la grammaire, la typographie et le style,
+  souligne les fautes dans le texte (une couleur par genre) et propose ses corrections. Le français est relu par
+  Grammalecte 2.3.0 (GPL 3), dans le navigateur, par un worker (`assets/grammalecte/`, construit depuis ses sources :
+  voir son `LISEZ-MOI.md` ; `assets/js/grammalecte-travail.js`) : le texte ne sort pas de l'ordinateur. Le russe,
+  l'anglais, et le français si Grammalecte ne se charge pas, passent par LanguageTool (route `er/v1/relecture`, par le
+  serveur ; la version payante si `ER_LANGUAGETOOL_UTILISATEUR` et `ER_LANGUAGETOOL_CLE` sont définies chez Kinsta).
+  Un dictionnaire de la maison, partagé (option `er_dictionnaire`), retient les noms propres et les mots russes.
 - **L'habillage** B, « le papier » (`habillage.php`, `assets/css/back-office.css`) : le menu sur le beige, la page en
   cours marquée d'un trait d'encre, l'Inter et l'EB Garamond du thème, les boutons à l'encre, carrés.
 - **La page de connexion** 2 (`connexion.php`, `assets/css/connexion.css`) : sur l'encre, le logo à toute la largeur

@@ -50,3 +50,15 @@ function test_relecture_un_mot_pour_le_dictionnaire_de_la_maison() {
 	egal( 'Soljenitsyne', er_rel_mot( '<b>Soljenitsyne</b>' ) );
 	egal( '', er_rel_mot( str_repeat( 'a', 81 ) ), 'trop long' );
 }
+
+function test_relecture_grammalecte_a_tous_ses_fichiers() {
+	$racine  = dirname( __DIR__, 2 ) . '/plugin/er-librairie/';
+	$travail = file_get_contents( $racine . 'assets/js/grammalecte-travail.js' );
+	preg_match_all( "~'((?:graphspell|fr)/[a-z0-9_/-]+\.(?:js|json)|text\.js)'~", $travail, $m );
+	vrai( count( $m[1] ) >= 20, 'le worker nomme ses fichiers' );
+	foreach ( $m[1] as $f ) {
+		vrai( is_file( $racine . 'assets/grammalecte/' . $f ), 'le worker charge ' . $f );
+	}
+	vrai( is_file( $racine . 'assets/grammalecte/graphspell/_dictionaries/fr-allvars.json' ), 'le dictionnaire français' );
+	vrai( is_file( $racine . 'assets/grammalecte/LICENSE.txt' ), 'la licence de Grammalecte l’accompagne' );
+}
