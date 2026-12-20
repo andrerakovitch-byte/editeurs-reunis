@@ -1,0 +1,26 @@
+/*
+ * Le panneau « Relecture » de l'éditeur de blocs (inc/back-office/relecture.php, assets/js/relecture.js) : les fautes
+ * par genre, chacune avec son passage, sa raison, ce qu'on propose à la place. Les soulignés dans le texte sont
+ * écrits dans le cadre de l'éditeur (enqueue_block_assets).
+ */
+.er-rel { padding: 16px; font-family: var(--er-inter, Inter, system-ui, sans-serif); }
+.er-rel-tete { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; margin-bottom: 8px; }
+.er-rel-etat { margin: 0; font-size: 12.5px; color: #6B6B66; }
+.er-rel-groupe { margin-top: 18px; }
+.er-rel-genre { display: flex; justify-content: space-between; margin: 0 0 6px; padding-bottom: 6px; border-bottom: 1px solid #1C1C1C; font-size: 13px; font-weight: 600; color: #6B6B66; }
+.er-rel-nombre { font-weight: 400; }
+.er-rel-faute { margin: 10px 0 0; padding: 10px 0 10px 12px; border-left: 3px solid var(--er-rel-c, #C0392B); border-bottom: 1px solid #DBD9D4; }
+.er-rel-faute.est-orthographe { --er-rel-c: #C0392B; }
+.er-rel-faute.est-grammaire { --er-rel-c: #B07A1E; }
+.er-rel-faute.est-typographie { --er-rel-c: #3F6E98; }
+.er-rel-faute.est-style { --er-rel-c: #6E5B9E; }
+.er-rel-contexte { display: block; width: 100%; margin: 0; padding: 0; border: 0; background: none; text-align: left; font: inherit; font-size: 13.5px; line-height: 1.45; color: #4A4A48; cursor: pointer; }
+.er-rel-contexte mark { background: none; color: #1C1C1C; font-weight: 600; text-decoration: underline wavy var(--er-rel-c); text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
+.er-rel-contexte:focus-visible { outline: 2px solid #4F6AD8; outline-offset: 2px; }
+.er-rel-message { margin: 6px 0 0; font-size: 13px; line-height: 1.4; color: #1C1C1C; }
+.er-rel-propositions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.er-rel-propositions .components-button { border-radius: 0; }
+.er-rel-liens { display: flex; gap: 14px; margin-top: 6px; }
+.er-rel-liens .components-button.is-link { font-size: 12.5px; color: #6B6B66; text-decoration: none; }
+.er-rel-liens .components-button.is-link:hover { color: #1C1C1C; text-decoration: underline; }
+.er-rel-source { margin: 22px 0 0; font-size: 12px; line-height: 1.45; color: #6B6B66; }

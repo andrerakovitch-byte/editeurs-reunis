@@ -1,0 +1,405 @@
+/**
+ * La relecture des fautes, dans l'éditeur de blocs (inc/back-office/relecture.php) : un panneau « Relecture » qui
+ * envoie le texte des blocs à LanguageTool (par le serveur), liste les fautes par genre, les souligne dans le texte
+ * (l'API des annotations de l'éditeur : rien n'est ajouté au contenu), et propose de les corriger, de les ignorer,
+ * ou d'ajouter le mot au dictionnaire de la maison. Un bloc qu'on modifie après la relecture est relu de nouveau,
+ * seul, deux secondes après la dernière frappe.
+ */
+( function ( wp ) {
+	'use strict';
+
+	var R = window.erRelecture || {};
+	var M = R.mots || {};
+	var MAX = parseInt( R.max, 10 ) || 18000;
+	var SEP = '\n\n';
+	var GENRES = [ 'orthographe', 'grammaire', 'typographie', 'style' ];
+
+	/* Les outils, sans l'éditeur (essayés à part) --------------------------------------------------------------- */
+
+	// Les blocs en lots de MAX caractères au plus, séparés par une ligne vide ; chaque lot sait où commence chaque bloc.
+	function decouper( segments, max ) {
+		var lots = [];
+		var lot = null;
+		segments.forEach( function ( s ) {
+			if ( ! s.texte.trim() ) {
+				return;
+			}
+			if ( ! lot || ( lot.texte.length + SEP.length + s.texte.length > max && lot.morceaux.length ) ) {
+				lot = { texte: '', morceaux: [] };
+				lots.push( lot );
+			}
+			var debut = lot.texte ? lot.texte.length + SEP.length : 0;
+			lot.texte += ( lot.texte ? SEP : '' ) + s.texte;
+			lot.morceaux.push( { id: s.id, debut: debut, fin: debut + s.texte.length } );
+		} );
+		return lots;
+	}
+
+	// Une faute du lot ramenée à son bloc ; null si elle déborde d'un bloc sur l'autre.
+	function placer( lot, debut, longueur ) {
+		for ( var i = 0; i < lot.morceaux.length; i++ ) {
+			var m = lot.morceaux[ i ];
+			if ( debut >= m.debut && debut + longueur <= m.fin ) {
+				return { id: m.id, debut: debut - m.debut, fin: debut - m.debut + longueur };
+			}
+		}
+		return null;
+	}
+
+	// Ce qu'il y a autour de la faute, pour la reconnaître : une quarantaine de caractères de chaque côté.
+	function contexte( texte, debut, fin ) {
+		var avant = texte.slice( Math.max( 0, debut - 40 ), debut );
+		var apres = texte.slice( fin, fin + 40 );
+		return {
+			avant: ( debut > 40 ? '…' : '' ) + avant.replace( /\s+/g, ' ' ),
+			mot: texte.slice( debut, fin ),
+			apres: apres.replace( /\s+/g, ' ' ) + ( fin + 40 < texte.length ? '…' : '' )
+		};
+	}
+
+	window.erRelectureOutils = { decouper: decouper, placer: placer, contexte: contexte };
+
+	if ( ! wp || ! wp.plugins || ! wp.element || ! wp.data || ! wp.richText ) {
+		return;
+	}
+
+	var el = wp.element.createElement;
+	var C = wp.components;
+	var rt = wp.richText;
+	var editeur = wp.editor && wp.editor.PluginSidebar ? wp.editor : wp.editPost;
+	var sel = function () {
+		return wp.data.select( 'core/block-editor' );
+	};
+	var agir = function () {
+		return wp.data.dispatch( 'core/block-editor' );
+	};
+	var notes = function () {
+		return wp.data.dispatch( 'core/annotations' );
+	};
+
+	/* L'état, partagé par le panneau (qui se démonte quand on le ferme) et l'éditeur ---------------------------- */
+
+	var etat = { fautes: [], enCours: false, erreur: '', relu: null, attente: false };
+	var ecouteurs = new Set();
+	function changer( p ) {
+		etat = Object.assign( {}, etat, p );
+		ecouteurs.forEach( function ( f ) {
+			f();
+		} );
+	}
+	function useEtat() {
+		return wp.element.useSyncExternalStore( function ( f ) {
+			ecouteurs.add( f );
+			return function () {
+				ecouteurs.delete( f );
+			};
+		}, function () {
+			return etat;
+		} );
+	}
+
+	var dictionnaire = new Set( ( R.dictionnaire || [] ).map( function ( m ) {
+		return String( m ).toLowerCase();
+	} ) );
+	var ignorees = new Set();
+	var lu = {}; // par bloc : le texte relu, et le contenu tel qu'on l'a vu en dernier
+	var numero = 0;
+
+	function contenu( bloc ) {
+		var c = bloc && bloc.attributes ? bloc.attributes.content : '';
+		if ( 'string' === typeof c ) {
+			return c;
+		}
+		return c && 'function' === typeof c.toHTMLString ? c.toHTMLString() : ( c ? String( c ) : '' );
+	}
+	function texteDe( bloc ) {
+		return rt.create( { html: contenu( bloc ) } ).text;
+	}
+	function avecTexte( bloc ) {
+		var c = bloc.attributes ? bloc.attributes.content : undefined;
+		return undefined !== c && null !== c && ( 'string' === typeof c || 'function' === typeof c.toHTMLString );
+	}
+	function tousLesBlocs( blocs, liste ) {
+		( blocs || [] ).forEach( function ( b ) {
+			if ( avecTexte( b ) ) {
+				liste.push( b );
+			}
+			tousLesBlocs( b.innerBlocks, liste );
+		} );
+		return liste;
+	}
+	function cle( f ) {
+		return f.regle + '|' + f.mot.toLowerCase();
+	}
+	function garder( f ) {
+		return ! ignorees.has( cle( f ) ) && ! ( 'orthographe' === f.genre && dictionnaire.has( f.mot.toLowerCase() ) );
+	}
+
+	/* Les soulignés ---------------------------------------------------------------------------------------------- */
+
+	function souligner( f ) {
+		notes().__experimentalAddAnnotation( {
+			id: f.id,
+			source: 'er-relecture-' + f.genre,
+			blockClientId: f.bloc,
+			richTextIdentifier: 'content',
+			range: { start: f.debut, end: f.fin }
+		} );
+	}
+	function effacer( f ) {
+		notes().__experimentalRemoveAnnotation( f.id );
+	}
+	function toutEffacer() {
+		GENRES.forEach( function ( g ) {
+			notes().__experimentalRemoveAnnotationsBySource( 'er-relecture-' + g );
+		} );
+	}
+
+	/* Relire ------------------------------------------------------------------------------------------------------ */
+
+	// Relire des blocs (tous, sans liste) : leurs fautes remplacent celles d'avant.
+	function relire( ids ) {
+		var blocs = tousLesBlocs( sel().getBlocks(), [] ).filter( function ( b ) {
+			return ! ids || -1 !== ids.indexOf( b.clientId );
+		} );
+		var textes = {};
+		var segments = blocs.map( function ( b ) {
+			textes[ b.clientId ] = texteDe( b );
+			return { id: b.clientId, texte: textes[ b.clientId ] };
+		} );
+		var lots = decouper( segments, MAX );
+		changer( { enCours: true, erreur: '', attente: false } );
+		return Promise.all( lots.map( function ( lot ) {
+			return wp.apiFetch( { path: '/er/v1/relecture', method: 'POST', data: { texte: lot.texte, langue: R.langue || 'auto' } } ).then( function ( r ) {
+				return ( r.fautes || [] ).map( function ( m ) {
+					var p = placer( lot, m.debut, m.longueur );
+					if ( ! p ) {
+						return null;
+					}
+					return {
+						id: 'er-relecture-' + ( ++numero ),
+						bloc: p.id,
+						debut: p.debut,
+						fin: p.fin,
+						mot: textes[ p.id ].slice( p.debut, p.fin ),
+						message: m.message,
+						court: m.court,
+						propositions: m.propositions || [],
+						genre: m.genre,
+						regle: m.regle
+					};
+				} ).filter( Boolean );
+			} );
+		} ) ).then( function ( parLot ) {
+			var neuves = [].concat.apply( [], parLot ).filter( garder );
+			var gardees = ids ? etat.fautes.filter( function ( f ) {
+				return -1 === ids.indexOf( f.bloc );
+			} ) : [];
+			if ( ids ) {
+				etat.fautes.filter( function ( f ) {
+					return -1 !== ids.indexOf( f.bloc );
+				} ).forEach( effacer );
+			} else {
+				toutEffacer();
+				lu = {};
+			}
+			blocs.forEach( function ( b ) {
+				lu[ b.clientId ] = { texte: textes[ b.clientId ], contenu: b.attributes.content };
+			} );
+			neuves.forEach( souligner );
+			changer( { fautes: gardees.concat( neuves ), enCours: false, relu: new Date() } );
+		}, function ( e ) {
+			changer( { enCours: false, erreur: ( e && e.message ) || '' } );
+		} );
+	}
+
+	// Une faute de moins (corrigée, ignorée) ; les autres du même bloc glissent d'autant que le texte a changé.
+	function retirer( f, decalage ) {
+		effacer( f );
+		var reste = etat.fautes.filter( function ( x ) {
+			return x.id !== f.id;
+		} );
+		if ( decalage ) {
+			// Celles qui chevauchaient la correction n'ont plus de sens.
+			reste = reste.filter( function ( x ) {
+				var garde = x.bloc !== f.bloc || x.fin <= f.debut || x.debut >= f.fin;
+				if ( ! garde ) {
+					effacer( x );
+				}
+				return garde;
+			} ).map( function ( x ) {
+				if ( x.bloc !== f.bloc || x.debut < f.fin ) {
+					return x;
+				}
+				effacer( x );
+				var y = Object.assign( {}, x, { debut: x.debut + decalage, fin: x.fin + decalage } );
+				souligner( y );
+				return y;
+			} );
+		}
+		changer( { fautes: reste } );
+	}
+
+	function corriger( f, proposition ) {
+		var bloc = sel().getBlock( f.bloc );
+		if ( ! bloc ) {
+			return;
+		}
+		var valeur = rt.create( { html: contenu( bloc ) } );
+		if ( valeur.text.slice( f.debut, f.fin ) !== f.mot ) {
+			relire( [ f.bloc ] );
+			return;
+		}
+		var nouvelle = rt.insert( valeur, proposition, f.debut, f.fin );
+		lu[ f.bloc ] = { texte: nouvelle.text, contenu: null };
+		agir().updateBlockAttributes( f.bloc, { content: rt.toHTMLString( { value: nouvelle } ) } );
+		lu[ f.bloc ].contenu = sel().getBlock( f.bloc ).attributes.content;
+		retirer( f, proposition.length - ( f.fin - f.debut ) );
+	}
+
+	function ignorer( f ) {
+		ignorees.add( cle( f ) );
+		etat.fautes.filter( function ( x ) {
+			return cle( x ) === cle( f );
+		} ).forEach( function ( x ) {
+			retirer( x, 0 );
+		} );
+	}
+
+	function auDictionnaire( f ) {
+		wp.apiFetch( { path: '/er/v1/relecture/dictionnaire', method: 'POST', data: { mot: f.mot } } ).then( function () {
+			dictionnaire.add( f.mot.toLowerCase() );
+			etat.fautes.filter( function ( x ) {
+				return 'orthographe' === x.genre && x.mot.toLowerCase() === f.mot.toLowerCase();
+			} ).forEach( function ( x ) {
+				retirer( x, 0 );
+			} );
+		}, function ( e ) {
+			changer( { erreur: ( e && e.message ) || '' } );
+		} );
+	}
+
+	function voir( f ) {
+		agir().selectBlock( f.bloc );
+		if ( agir().selectionChange ) {
+			agir().selectionChange( f.bloc, 'content', f.debut, f.fin );
+		}
+	}
+
+	/* Un bloc modifié après la relecture : ses fautes s'effacent ; il est relu, seul, après deux secondes ---------- */
+
+	var aRelire = new Set();
+	var minuterie = 0;
+	wp.data.subscribe( function () {
+		var ids = Object.keys( lu );
+		if ( ! ids.length ) {
+			return;
+		}
+		ids.forEach( function ( id ) {
+			var b = sel().getBlock( id );
+			if ( ! b ) {
+				delete lu[ id ];
+				etat.fautes.filter( function ( f ) {
+					return f.bloc === id;
+				} ).forEach( function ( f ) {
+					retirer( f, 0 );
+				} );
+				return;
+			}
+			if ( b.attributes.content === lu[ id ].contenu ) {
+				return;
+			}
+			lu[ id ].contenu = b.attributes.content;
+			if ( texteDe( b ) === lu[ id ].texte ) {
+				return;
+			}
+			etat.fautes.filter( function ( f ) {
+				return f.bloc === id;
+			} ).forEach( function ( f ) {
+				retirer( f, 0 );
+			} );
+			aRelire.add( id );
+		} );
+		if ( aRelire.size ) {
+			if ( ! etat.attente ) {
+				changer( { attente: true } );
+			}
+			window.clearTimeout( minuterie );
+			minuterie = window.setTimeout( function () {
+				var liste = Array.from( aRelire );
+				aRelire.clear();
+				relire( liste );
+			}, 2000 );
+		}
+	} );
+
+	/* Le panneau ------------------------------------------------------------------------------------------------- */
+
+	function heure( d ) {
+		return d.getHours() + ' h ' + ( d.getMinutes() < 10 ? '0' : '' ) + d.getMinutes();
+	}
+
+	function Faute( props ) {
+		var f = props.faute;
+		var bloc = sel().getBlock( f.bloc );
+		var c = contexte( bloc ? texteDe( bloc ) : f.mot, f.debut, f.fin );
+		return el( 'div', { className: 'er-rel-faute est-' + f.genre },
+			el( 'button', { type: 'button', className: 'er-rel-contexte', onClick: function () {
+				voir( f );
+			}, title: M.voir },
+				c.avant, el( 'mark', null, c.mot ), c.apres ),
+			el( 'p', { className: 'er-rel-message' }, f.court || f.message ),
+			f.propositions.length ? el( 'div', { className: 'er-rel-propositions' }, f.propositions.slice( 0, 3 ).map( function ( p, i ) {
+				return el( C.Button, { key: i, variant: 'secondary', size: 'compact', onClick: function () {
+					corriger( f, p );
+				} }, p );
+			} ) ) : null,
+			el( 'div', { className: 'er-rel-liens' },
+				el( C.Button, { variant: 'link', onClick: function () {
+					ignorer( f );
+				} }, M.ignorer ),
+				'orthographe' === f.genre ? el( C.Button, { variant: 'link', onClick: function () {
+					auDictionnaire( f );
+				} }, M.dictionnaire ) : null ) );
+	}
+
+	function Panneau() {
+		var e = useEtat();
+		var groupes = GENRES.map( function ( g ) {
+			return [ g, e.fautes.filter( function ( f ) {
+				return f.genre === g;
+			} ) ];
+		} ).filter( function ( g ) {
+			return g[ 1 ].length;
+		} );
+		var etatMot = '';
+		if ( e.relu && ! e.enCours ) {
+			etatMot = M.relu.replace( '%s', heure( e.relu ) ) + ( e.fautes.length ? '' : ' · ' + M.aucune );
+		}
+		return el( 'div', { className: 'er-rel' },
+			el( 'div', { className: 'er-rel-tete' },
+				el( C.Button, { variant: 'primary', onClick: function () {
+					relire( null );
+				}, disabled: e.enCours, isBusy: e.enCours }, e.enCours ? M.enCours : M.relire ),
+				etatMot ? el( 'p', { className: 'er-rel-etat' }, etatMot ) : null,
+				e.attente && ! e.enCours ? el( 'p', { className: 'er-rel-etat' }, M.modifie ) : null ),
+			e.erreur ? el( C.Notice, { status: 'error', isDismissible: false }, e.erreur ) : null,
+			groupes.map( function ( g ) {
+				return el( 'section', { key: g[ 0 ], className: 'er-rel-groupe' },
+					el( 'h3', { className: 'er-rel-genre est-' + g[ 0 ] }, el( 'span', null, M[ g[ 0 ] ] ), el( 'span', { className: 'er-rel-nombre' }, g[ 1 ].length ) ),
+					g[ 1 ].map( function ( f ) {
+						return el( Faute, { key: f.id, faute: f } );
+					} ) );
+			} ),
+			el( 'p', { className: 'er-rel-source' }, M.source ) );
+	}
+
+	wp.plugins.registerPlugin( 'er-relecture', {
+		icon: 'editor-spellcheck',
+		render: function () {
+			return el( wp.element.Fragment, null,
+				editeur.PluginSidebarMoreMenuItem ? el( editeur.PluginSidebarMoreMenuItem, { target: 'er-relecture' }, M.titre ) : null,
+				el( editeur.PluginSidebar, { name: 'er-relecture', title: M.titre }, el( Panneau ) ) );
+		}
+	} );
+}( window.wp ) );
