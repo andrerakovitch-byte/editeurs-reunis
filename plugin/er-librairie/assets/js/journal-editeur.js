@@ -1347,8 +1347,8 @@
 					ouvrirMarge( 'publication' );
 				} }, paraitraTexte( a ) ) ),
 			el( 'div', { className: 'er-colonne__livres' }, el( Livres, { a: a } ) ),
-			Termes ? el( 'div', { className: 'er-colonne__termes' }, el( Termes, { slug: 'auteur' } ) ) : null,
-			Termes ? el( 'div', { className: 'er-colonne__termes' }, el( Termes, { slug: 'er_sujet' } ) ) : null );
+			Termes ? el( 'div', { className: 'er-colonne__termes' }, el( 'span', { className: 'er-colonne__etiquette' }, MM.personnesCol ), el( Termes, { slug: 'auteur' } ) ) : null,
+			Termes ? el( 'div', { className: 'er-colonne__termes' }, el( 'span', { className: 'er-colonne__etiquette' }, MM.sujetsCol ), el( Termes, { slug: 'er_sujet' } ) ) : null );
 	}
 
 	// Le genre, au-dessus du titre : « Critique ⌄ ».

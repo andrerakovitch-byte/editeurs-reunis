@@ -264,6 +264,8 @@ function er_jnl_marge_donnees( $post ) {
 			'texteDe'      => __( 'Texte', 'er-librairie' ),
 			'signature'    => __( 'la signature', 'er-librairie' ),
 			'paraitraCol'  => __( 'Paraîtra', 'er-librairie' ),
+			'personnesCol' => __( 'Personnes', 'er-librairie' ),
+			'sujetsCol'    => __( 'Sujets', 'er-librairie' ),
 			'pasDeDate'    => __( 'pas encore de date', 'er-librairie' ),
 			/* translators: %s: la date */
 			'paruCourt'    => __( 'paru le %s', 'er-librairie' ),
