@@ -159,12 +159,13 @@ body[data-er-statut] .editor-header .editor-post-saved-state { font-size: 13px; 
 /* La marge (F1 à F6) : 380 pixels de beige à droite du texte, un rail de 56 pixels au bord ; le sous-menu en tête de
    chaque onglet, les cartes sous leur passage. ---------------------------------------------------------------- */
 
+/* La classe donnée au panneau va au contenu, pas à la colonne : on reconnaît la colonne (et le cadre animé qui la porte)
+   à ce qu'elle contient. Son en-tête s'efface : le bouton de la marge, en haut, l'ouvre et la ferme. */
 @media (min-width: 782px) {
-	.interface-complementary-area__fill:has(.er-marge),
-	.interface-complementary-area.er-marge-panneau { width: 436px !important; }
-	.interface-complementary-area.er-marge-panneau .interface-complementary-area-header { display: none; }
+	.interface-complementary-area:has(.er-marge),
+	:has(> .interface-complementary-area .er-marge) { width: 436px !important; }
+	.interface-complementary-area:has(.er-marge) .interface-complementary-area-header { display: none; }
 }
-.interface-complementary-area.er-marge-panneau,
 .interface-complementary-area:has(.er-marge) { background: #F3F2EE; }
 .interface-complementary-area:has(.er-marge) .components-panel,
 .interface-complementary-area:has(.er-marge) .components-panel__header { background: #F3F2EE; }
