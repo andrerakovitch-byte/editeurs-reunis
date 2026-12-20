@@ -98,3 +98,14 @@ function test_journal_bo_avant_de_publier() {
 	egal( 4, count( er_jnl_controles( array_merge( $f, array( 'bilingue' => false ) ) ) ), 'sans le russe sur le site, rien sur les langues' );
 	egal( array( 'manque', 'Pas encore de version française', 'langue' ), er_jnl_controles( array_merge( $f, array( 'langue' => 'ru', 'langues' => array( 'ru' ) ) ) )[4] );
 }
+
+function test_journal_bo_les_livres_de_la_fiche() {
+	er_test_article( 9101, array( 'post_type' => 'product', 'post_title' => 'L’Archipel du Goulag', 'metas' => array( '_sku' => '9782020021180' ) ) );
+	$GLOBALS['er_test_termes_de'][9101]['auteur'] = array( 'Alexandre Soljenitsyne' );
+	$livres = er_jnl_livres_de( '9101, 9101, 404' );
+	egal( 2, count( $livres ), 'une référence en double ne compte qu’une fois' );
+	egal( array( 'ref' => '9101', 'id' => 9101, 'titre' => 'L’Archipel du Goulag', 'auteurs' => 'Alexandre Soljenitsyne' ), $livres[0], 'la référence sous laquelle l’article le cite' );
+	egal( array( 'ref' => '404', 'id' => 0, 'titre' => '404', 'auteurs' => '' ), $livres[1], 'une référence qui ne mène à rien reste' );
+	egal( '9782020021180', er_jnl_livre( 9101 )['ref'], 'un livre ajouté se cite par sa référence' );
+	unset( $GLOBALS['er_test_articles'][9101], $GLOBALS['er_test_termes_de'][9101] );
+}

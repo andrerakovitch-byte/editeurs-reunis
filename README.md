@@ -840,6 +840,13 @@ Dessiné sur le canevas « Le site au propre », page « Le back-office » (17 d
   `er_journal_jours`, « 2,5 » : le mardi et le vendredi) et ceux où quelque chose est prévu. On y glisse un article :
   un brouillon prend une date prévue (`er_prevu`), un article programmé change de jour. Le « + » d'un jour écrit un
   article prévu ce jour-là. Le crédit d'une photo (`er_credit`) se saisit avec sa légende et s'affiche après elle.
+- **Le journal, dans l'éditeur** (J3 et J5 ; `journal-editeur.php`, `assets/css/journal-editeur.css`,
+  `assets/js/journal-editeur.js`) : la page qu'on écrit en Inter, sur 640 px (l'italique en Garamond). « Fiche », à
+  droite : le genre, les sujets, la signature, le jour prévu ; l'image de une et son crédit ; les livres du catalogue
+  (cherchés par titre ou ISBN, gardés dans `er_livres`) et les personnes ; les langues, et la version à commencer. La
+  feuille « Publier » s'ouvre au milieu de l'écran, ses boutons en bas : ce qui manque, puis où l'annoncer (à la une,
+  dans la prochaine lettre `er_lettre`, sur les réseaux `er_reseaux` : des cases notées, rien ne part encore). Dans
+  le texte, un clic sur un mot souligné par la relecture ouvre sa bulle ; le bouton du panneau compte les fautes.
 - **La relecture des fautes** (20 déc. 2026 ; `relecture.php`, `assets/js/relecture.js`, `assets/css/relecture.css`) :
   dans l'éditeur de blocs, un panneau « Relecture » relit l'orthographe, la grammaire, la typographie et le style,
   souligne les fautes dans le texte (une couleur par genre) et propose ses corrections. Le français est relu par

@@ -274,6 +274,7 @@ add_action(
 					'source'       => __( 'Le texte est relu par LanguageTool, sur ses serveurs en Allemagne. Le dictionnaire de la maison est partagé par tous.', 'er-librairie' ),
 					'sourceLocal'  => __( 'Le texte est relu par Grammalecte, dans ton navigateur : il ne sort pas de l’ordinateur. Le dictionnaire de la maison est partagé par tous.', 'er-librairie' ),
 					'inconnu'      => __( 'Mot absent du dictionnaire.', 'er-librairie' ),
+					'fautes'       => __( 'fautes', 'er-librairie' ),
 					'orthographe'  => __( 'orthographe', 'er-librairie' ),
 					'grammaire'    => __( 'grammaire', 'er-librairie' ),
 					'typographie'  => __( 'typographie', 'er-librairie' ),

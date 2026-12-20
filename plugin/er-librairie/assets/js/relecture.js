@@ -462,12 +462,107 @@
 			el( 'p', { className: 'er-rel-source' }, 'grammalecte' === e.moteur ? M.sourceLocal : M.source ) );
 	}
 
+	/* Le bouton du panneau, avec le nombre de fautes (J3) ------------------------------------------------------- */
+
+	function Icone() {
+		var n = useEtat().fautes.length;
+		return el( 'span', { className: 'er-rel-icone' },
+			el( C.Dashicon, { icon: 'editor-spellcheck' } ),
+			n ? el( 'span', { className: 'er-rel-compte', 'aria-label': n + ' ' + M.fautes }, n > 99 ? '99+' : n ) : null );
+	}
+
+	/* La bulle d'une faute, dans le texte : on clique sur le souligné (J3) ------------------------------------- */
+
+	var bulle = { id: '', ancre: null };
+	var ecouteursBulle = new Set();
+	function montrerBulle( id, ancre ) {
+		bulle = { id: id, ancre: ancre };
+		ecouteursBulle.forEach( function ( f ) {
+			f();
+		} );
+	}
+	function useBulle() {
+		return wp.element.useSyncExternalStore( function ( f ) {
+			ecouteursBulle.add( f );
+			return function () {
+				ecouteursBulle.delete( f );
+			};
+		}, function () {
+			return bulle;
+		} );
+	}
+	// Les soulignés sont des <mark id="annotation-text-…"> dans la page qu'on écrit (souvent un iframe) : un clic sur
+	// l'un d'eux ouvre sa bulle.
+	var documents = new WeakSet();
+	function ecouter( doc ) {
+		if ( ! doc || documents.has( doc ) ) {
+			return;
+		}
+		documents.add( doc );
+		doc.addEventListener( 'click', function ( e ) {
+			var marque = e.target && e.target.closest ? e.target.closest( 'mark.annotation-text[id^="annotation-text-er-relecture-"]' ) : null;
+			if ( marque ) {
+				montrerBulle( marque.id.replace( 'annotation-text-', '' ), marque );
+			} else if ( bulle.id ) {
+				montrerBulle( '', null );
+			}
+		} );
+	}
+	window.setInterval( function () {
+		var cadre = document.querySelector( 'iframe[name="editor-canvas"]' );
+		ecouter( cadre ? cadre.contentDocument : document );
+	}, 1000 );
+
+	function Bulle() {
+		var e = useEtat();
+		var b = useBulle();
+		if ( ! b.id || ! b.ancre || ! b.ancre.isConnected ) {
+			return null;
+		}
+		var f = e.fautes.filter( function ( x ) {
+			return x.id === b.id;
+		} )[ 0 ];
+		if ( ! f ) {
+			return null;
+		}
+		var fermer = function () {
+			montrerBulle( '', null );
+		};
+		return el( C.Popover, {
+			anchor: b.ancre,
+			placement: 'bottom-start',
+			offset: 8,
+			focusOnMount: false,
+			className: 'er-rel-bulle est-' + f.genre,
+			onClose: fermer
+		},
+			el( 'div', { className: 'er-rel-bulle-corps' },
+				el( 'p', { className: 'er-rel-bulle-genre' }, M[ f.genre ] ),
+				el( 'p', { className: 'er-rel-bulle-message' }, f.court || f.message ),
+				f.propositions.length ? el( 'div', { className: 'er-rel-propositions' }, f.propositions.slice( 0, 3 ).map( function ( p, i ) {
+					return el( C.Button, { key: i, variant: 'secondary', onClick: function () {
+						fermer();
+						corriger( f, p );
+					} }, p );
+				} ) ) : null,
+				el( 'div', { className: 'er-rel-liens' },
+					el( C.Button, { variant: 'link', onClick: function () {
+						fermer();
+						ignorer( f );
+					} }, M.ignorer ),
+					'orthographe' === f.genre ? el( C.Button, { variant: 'link', onClick: function () {
+						fermer();
+						auDictionnaire( f );
+					} }, M.dictionnaire ) : null ) ) );
+	}
+
 	wp.plugins.registerPlugin( 'er-relecture', {
 		icon: 'editor-spellcheck',
 		render: function () {
 			return el( wp.element.Fragment, null,
-				editeur.PluginSidebarMoreMenuItem ? el( editeur.PluginSidebarMoreMenuItem, { target: 'er-relecture' }, M.titre ) : null,
-				el( editeur.PluginSidebar, { name: 'er-relecture', title: M.titre }, el( Panneau ) ) );
+				editeur.PluginSidebarMoreMenuItem ? el( editeur.PluginSidebarMoreMenuItem, { target: 'er-relecture', icon: 'editor-spellcheck' }, M.titre ) : null,
+				el( editeur.PluginSidebar, { name: 'er-relecture', title: M.titre, icon: el( Icone ) }, el( Panneau ) ),
+				el( Bulle ) );
 		}
 	} );
 }( window.wp ) );
