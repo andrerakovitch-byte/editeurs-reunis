@@ -176,3 +176,23 @@
 	.er-accueil .er-accueil__nombre { margin-left: auto; }
 	.er-accueil p.er-accueil__tableau { padding-top: 36px; }
 }
+
+/*
+ * L'arrivée depuis la connexion (connexion.css, 20 déc. 2026) : une transition entre les deux pages, là où le
+ * navigateur sait la faire. La bande de pervenche de la connexion devient la scène, sa boîte devient la grande boîte de
+ * recherche, le reste fond ; BerdIAev, lui, fait son entrée (la classe er-entree, que la connexion remet à zéro).
+ * Seules la connexion et l'accueil portent cette règle : ailleurs, on change de page comme avant.
+ */
+@media (prefers-reduced-motion: no-preference) {
+	@view-transition { navigation: auto; }
+}
+@media (min-width: 782px) {
+	.ia-accueil .ia-scene { view-transition-name: er-pervenche; }
+	.wrap.ia-accueil .er-chercher--accueil.ia-boite { view-transition-name: er-boite; }
+}
+::view-transition-group(er-pervenche), ::view-transition-group(er-boite) {
+	animation-duration: 1s;
+	animation-timing-function: cubic-bezier(0.65, 0, 0.25, 1);
+}
+::view-transition-old(root) { animation-duration: 450ms; }
+::view-transition-new(root) { animation-duration: 800ms; }

@@ -1,53 +1,78 @@
 /*
- * La page de connexion, « Connexion 2 · le logo à pleine largeur » (17 déc. 2026) : l'encre, le logo à toute la
- * largeur, le formulaire sur une ligne en bas. La fenêtre de reconnexion (interim-login) garde la page de WordPress.
- * Le logo mesure 8,09 em : le dessin 0,568 em, l'espace 0,29 em, le nom 7,23 em (inc/logo.php du thème).
+ * La page de connexion de Berdiaev, A « La scène » (20 déc. 2026, retouchée par André dans Figma) : la bande de
+ * pervenche, la boîte blanche au milieu, BerdIAev debout derrière elle ; au-dessus, le nom et « fr · ru » ; dessous,
+ * « Aller sur le site → ». Mesures prises sur le cadre A (1 440 × 900) : la boîte fait 500 px de large ; le nom est
+ * 40 px au-dessus d'elle ; la bande finit 268 px sous son haut ; BerdIAev (560 px de haut) commence 90 px avant son bord
+ * droit et 86 px plus haut qu'elle.
+ *
+ * L'animation, « 3 · La lueur » avec « la lumière qui passe » (connexion.php). Qui demande moins de mouvement (réglage
+ * du système) voit la page immobile. La fenêtre de reconnexion (interim-login) garde la page de WordPress.
  */
 
 body.login:not(.interim-login) {
 	--er-encre: #1C1C1C;
+	--er-encre-2: #4A4A48;
 	--er-papier: #FEFCF8;
-	--er-gris: #9A9893;
-	--er-trait: #5A5955;
-	--er-marge: 96px;
-	background: var(--er-encre);
-	color: var(--er-papier);
-	font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+	--er-perv: #4F6AD8;
+	--er-perv-profonde: #3A50B4;
+	--er-perv-claire: #C9D3FA;
+	--er-champ: #CFCBC2;
+	--er-rouge: #C0392B;
+	--er-rouge-texte: #A9564D;
+	/* Le haut de la boîte : centrée dans la hauteur, sans monter trop haut sur un écran bas. */
+	--er-haut: max(130px, calc(50vh - 198px));
+	position: relative;
 	min-height: 100vh;
-}
-body.login:not(.interim-login) #login {
-	position: static;
-	width: auto;
-	padding: 0;
-	margin: 0;
+	overflow-x: hidden;
+	background: var(--er-papier);
+	color: var(--er-encre);
+	font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 
-/* Le logo, tel qu'il est défini, à toute la largeur. */
-body.login:not(.interim-login) .er-connexion-logo {
-	position: fixed;
-	left: var(--er-marge);
-	right: var(--er-marge);
-	top: max(96px, 24vh);
-	font-family: "EB Garamond", Garamond, "Times New Roman", serif;
-	font-weight: 400;
-	/* Toute la largeur, sans dépasser le quart de la hauteur (un écran large et bas). */
-	font-size: clamp(40px, min(calc((100vw - 2 * var(--er-marge)) / 8.09), 26vh), 400px);
-	line-height: 1;
+/* La bande, le nom et les langues, BerdIAev. */
+body.login:not(.interim-login) .er-connexion-bande {
+	position: absolute;
+	inset: 0 0 auto;
+	height: calc(var(--er-haut) + 268px);
+	background: var(--er-perv);
+}
+body.login:not(.interim-login) .er-connexion-tete {
+	position: absolute;
+	z-index: 4;
+	left: calc(50% - 250px);
+	top: calc(var(--er-haut) - 40px);
+	width: 500px;
+	display: flex;
+	align-items: baseline;
+	justify-content: space-between;
+	line-height: 25px;
+}
+body.login:not(.interim-login) .er-connexion-nom {
+	font-size: 21px;
+	font-weight: 600;
 	letter-spacing: -0.01em;
-	font-feature-settings: "liga", "onum";
 	white-space: nowrap;
 	color: var(--er-papier);
 }
-body.login:not(.interim-login) .er-connexion-dessin {
-	display: inline-block;
-	width: 0.568em;
-	height: 0.752em;
-	margin-inline-end: 0.29em;
-	vertical-align: -0.045em;
-	background: var(--er-papier);
-	-webkit-mask: var(--er-dessin) center / contain no-repeat;
-	mask: var(--er-dessin) center / contain no-repeat;
+body.login:not(.interim-login) .er-connexion-ia { color: var(--er-perv-claire); }
+body.login:not(.interim-login) .er-connexion-langues { font-size: 13px; color: var(--er-perv-claire); }
+body.login:not(.interim-login) .er-connexion-langues [aria-current] { font-weight: 600; color: var(--er-papier); }
+body.login:not(.interim-login) .er-connexion-langues a { color: var(--er-perv-claire); text-decoration: none; }
+body.login:not(.interim-login) .er-connexion-langues a:hover, body.login:not(.interim-login) .er-connexion-langues a:focus-visible { color: var(--er-papier); }
+body.login:not(.interim-login) .er-connexion-point { margin: 0 5px; }
+body.login:not(.interim-login) .er-connexion-perso {
+	position: absolute;
+	z-index: 2;
+	left: calc(50% + 160px);
+	top: calc(var(--er-haut) - 86px);
+	height: 560px;
+	width: auto;
+	pointer-events: none;
+	user-select: none;
+	transform-origin: 50% 90%;
 }
+
+/* Le titre de WordPress (son logo) : pour les lecteurs d'écran seulement. */
 body.login:not(.interim-login) .wp-login-logo {
 	position: absolute;
 	width: 1px;
@@ -57,470 +82,337 @@ body.login:not(.interim-login) .wp-login-logo {
 	margin: 0;
 }
 
-/* Le formulaire, sur une ligne. Pas de filet au-dessus : les traits des champs suffisent (André, 19 déc.). */
-body.login:not(.interim-login) #loginform, body.login:not(.interim-login) #lostpasswordform {
-	position: fixed;
-	left: var(--er-marge);
-	right: var(--er-marge);
-	bottom: 64px;
-	display: flex;
-	gap: 40px;
-	align-items: flex-end;
+/* La boîte. */
+body.login:not(.interim-login) #login {
+	position: absolute;
+	z-index: 3;
+	left: calc(50% - 250px);
+	top: var(--er-haut);
+	box-sizing: border-box;
+	width: 500px;
 	margin: 0;
-	padding: 22px 0 0;
+	padding: 33px 40px 37px;
+	background: #FFFFFF;
+	box-shadow: 0 30px 70px rgba(28, 28, 28, 0.16);
+}
+body.login:not(.interim-login) .er-connexion-titre {
+	margin: 0 0 22px;
+	font-size: 24px;
+	font-weight: 600;
+	line-height: 29px;
+	letter-spacing: -0.01em;
+	color: var(--er-encre);
+}
+body.login:not(.interim-login) form {
+	margin: 0;
+	padding: 0;
 	background: none;
 	border: 0;
 	border-radius: 0;
 	box-shadow: none;
 	overflow: visible;
 }
+body.login:not(.interim-login) #loginform {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) auto;
+	column-gap: 16px;
+	align-items: center;
+}
 body.login:not(.interim-login) #loginform > p:first-of-type, body.login:not(.interim-login) #loginform .user-pass-wrap,
-body.login:not(.interim-login) #lostpasswordform > p:first-of-type {
-	flex: 1 1 0;
-	margin: 0;
+body.login:not(.interim-login) #loginform .submit, body.login:not(.interim-login) #loginform .notice {
+	grid-column: 1 / -1;
 }
-body.login:not(.interim-login) form label {
-	font-size: 12px;
-	font-weight: 400;
-	color: var(--er-gris);
+body.login:not(.interim-login) #loginform > p:first-of-type { margin: 0 0 38px; }
+body.login:not(.interim-login) #loginform .user-pass-wrap { margin: 0 0 34px; }
+
+/* Les champs, sans libellés à l'œil (ils restent pour les lecteurs d'écran) : ce qu'on y écrit est dit dedans. */
+body.login:not(.interim-login) label[for="user_login"], body.login:not(.interim-login) label[for="user_pass"] {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip: rect(0 0 0 0);
+	white-space: nowrap;
 }
+body.login:not(.interim-login) form label { font-size: 13px; color: var(--er-encre-2); }
 body.login:not(.interim-login) form .input, body.login:not(.interim-login) form input[type="text"],
-body.login:not(.interim-login) form input[type="password"] {
+body.login:not(.interim-login) form input[type="email"], body.login:not(.interim-login) form input[type="password"] {
+	box-sizing: border-box;
 	width: 100%;
-	min-height: 36px;
-	margin: 6px 0 0;
-	padding: 6px 0;
-	background: transparent;
-	border: 0;
-	border-bottom: 1px solid var(--er-trait);
+	height: 46px;
+	min-height: 46px;
+	margin: 0;
+	padding: 0 14px;
+	background: #FFFFFF;
+	border: 1px solid var(--er-champ);
 	border-radius: 0;
 	box-shadow: none;
-	color: var(--er-papier);
+	color: var(--er-encre);
 	font-family: inherit;
-	font-size: 16px;
+	font-size: 15px;
+	line-height: normal;
 }
+body.login:not(.interim-login) form input[type="password"] { letter-spacing: 0.08em; }
+body.login:not(.interim-login) form .input::placeholder, body.login:not(.interim-login) form input::placeholder { color: #8C8C87; letter-spacing: 0; opacity: 1; }
 body.login:not(.interim-login) form .input:focus, body.login:not(.interim-login) form input:focus {
-	border-bottom-color: var(--er-papier);
-	box-shadow: none;
+	border-color: var(--er-perv);
+	box-shadow: inset 0 0 0 1px var(--er-perv);
 	outline: none;
 }
-/*
- * Le remplissage automatique du navigateur (fond bleu clair) : recouvert d'encre, même quand le champ a le curseur,
- * ce que WordPress fait pour l'identifiant à l'ouverture de la page. Sans « :focus » ici, la règle du dessus gagnait.
- */
-body.login:not(.interim-login) form .input:-webkit-autofill, body.login:not(.interim-login) form .input:-webkit-autofill:hover,
-body.login:not(.interim-login) form .input:-webkit-autofill:focus, body.login:not(.interim-login) form input:-webkit-autofill:focus {
-	-webkit-text-fill-color: var(--er-papier);
-	-webkit-box-shadow: 0 0 0 60px var(--er-encre) inset;
-	box-shadow: 0 0 0 60px var(--er-encre) inset;
-	caret-color: var(--er-papier);
+/* Le remplissage automatique du navigateur : la boîte reste blanche. */
+body.login:not(.interim-login) form .input:-webkit-autofill, body.login:not(.interim-login) form .input:-webkit-autofill:focus {
+	-webkit-text-fill-color: var(--er-encre);
+	-webkit-box-shadow: 0 0 0 60px #FFFFFF inset;
+	caret-color: var(--er-encre);
 	transition: background-color 9999s 0s;
 }
-body.login:not(.interim-login) form .input:autofill, body.login:not(.interim-login) form .input:autofill:focus {
-	-webkit-text-fill-color: var(--er-papier);
-	box-shadow: 0 0 0 60px var(--er-encre) inset;
-	caret-color: var(--er-papier);
-}
+body.login:not(.interim-login) form .input:-webkit-autofill:focus { -webkit-box-shadow: 0 0 0 60px #FFFFFF inset, inset 0 0 0 1px var(--er-perv); }
 body.login:not(.interim-login) .wp-pwd { position: relative; }
+body.login:not(.interim-login) .wp-pwd input[type="password"], body.login:not(.interim-login) .wp-pwd input[type="text"] { padding-right: 48px; }
 body.login:not(.interim-login) .wp-pwd .button.wp-hide-pw {
-	top: 6px;
-	height: 36px;
-	color: var(--er-gris);
-	background: none;
-	border: 0;
-	box-shadow: none;
-}
-body.login:not(.interim-login) .wp-pwd .button.wp-hide-pw:focus { box-shadow: 0 0 0 2px #9DB5F5; }
-
-/* « Se connecter → » : un mot souligné, pas un bouton. */
-body.login:not(.interim-login) form .submit {
-	position: relative;
-	flex: none;
+	top: 0;
+	right: 0;
+	width: 46px;
+	height: 46px;
+	min-height: 0;
 	margin: 0;
 	padding: 0;
-}
-body.login:not(.interim-login) form .submit::after {
-	content: "→";
-	position: absolute;
-	right: 0;
-	bottom: 10px;
-	font-size: 15px;
-	color: var(--er-papier);
-	pointer-events: none;
-}
-body.login:not(.interim-login) form .submit .button-primary {
-	float: none;
-	height: auto;
-	min-height: 0;
-	padding: 10px 22px 9px 0;
+	color: #6B6B66;
 	background: none;
 	border: 0;
-	border-bottom: 1px solid var(--er-papier);
+	border-radius: 0;
+	box-shadow: none;
+}
+body.login:not(.interim-login) .wp-pwd .button.wp-hide-pw .dashicons { top: 0; width: 18px; height: 18px; font-size: 18px; }
+body.login:not(.interim-login) .wp-pwd .button.wp-hide-pw:focus-visible { box-shadow: inset 0 0 0 2px var(--er-perv); }
+
+/* La ligne de « Se souvenir de moi » et de « Mot de passe oublié ? ». */
+body.login:not(.interim-login) #loginform .forgetmenot {
+	grid-column: 1;
+	grid-row: 4;
+	float: none;
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	margin: 0;
+	padding: 0;
+	line-height: 17px;
+}
+body.login:not(.interim-login) #loginform .forgetmenot label { font-size: 14px; color: var(--er-encre-2); }
+body.login:not(.interim-login) .er-connexion-oubli {
+	grid-column: 2;
+	grid-row: 4;
+	margin: 0;
+	font-size: 13px;
+	font-weight: 500;
+	line-height: 17px;
+}
+body.login:not(.interim-login) .er-connexion-oubli a { color: var(--er-perv-profonde); text-decoration: none; }
+body.login:not(.interim-login) .er-connexion-oubli a:hover, body.login:not(.interim-login) .er-connexion-oubli a:focus-visible { text-decoration: underline; text-underline-offset: 3px; }
+body.login:not(.interim-login) input[type="checkbox"] {
+	width: 16px;
+	height: 16px;
+	min-width: 16px;
+	margin: 0;
+	background: #FFFFFF;
+	border: 1px solid var(--er-champ);
+	border-radius: 0;
+	box-shadow: none;
+}
+body.login:not(.interim-login) input[type="checkbox"]:checked { background: var(--er-perv); border-color: var(--er-perv); }
+/* La coche, dessinée ici en blanc : celle de WordPress a changé de couleur d'une version à l'autre. */
+body.login:not(.interim-login) input[type="checkbox"]:checked::before {
+	content: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M14.83 4.89l1.34.94-5.81 8.38H9.02L5.78 9.67l1.34-1.25 2.57 2.4z' fill='%23FFFFFF'/%3E%3C/svg%3E");
+	width: 20px;
+	height: 20px;
+	margin: -3px 0 0 -3px;
+	filter: none;
+}
+body.login:not(.interim-login) input[type="checkbox"]:focus-visible { outline: 2px solid var(--er-perv); outline-offset: 2px; box-shadow: none; }
+/* L'aide de WordPress à côté de « Se souvenir de moi » : pas sur la maquette. */
+body.login:not(.interim-login) #loginform .forgetmenot button, body.login:not(.interim-login) #loginform .forgetmenot .dashicons { display: none; }
+
+/* Le bouton, à la pervenche, de toute la largeur. */
+body.login:not(.interim-login) form .submit {
+	grid-row: 5;
+	margin: 24px 0 0;
+	padding: 0;
+}
+body.login:not(.interim-login) form .submit .button-primary, body.login:not(.interim-login) form .submit .button {
+	float: none;
+	width: 100%;
+	height: 48px;
+	min-height: 0;
+	margin: 0;
+	padding: 0 16px;
+	background: var(--er-perv);
+	border: 0;
 	border-radius: 0;
 	box-shadow: none;
 	text-shadow: none;
-	color: var(--er-papier);
+	color: #FFFFFF;
+	font-family: inherit;
 	font-size: 15px;
-	font-weight: 500;
-	line-height: 1.3;
+	font-weight: 600;
+	line-height: 48px;
 	cursor: pointer;
 }
-body.login:not(.interim-login) form .submit .button-primary:hover { color: #FFFFFF; }
-body.login:not(.interim-login) form .submit .button-primary:focus { box-shadow: 0 0 0 2px #9DB5F5; outline: none; }
+body.login:not(.interim-login) form .submit .button-primary:hover { background: var(--er-perv-profonde); }
+body.login:not(.interim-login) form .submit .button-primary:focus-visible { outline: 2px solid var(--er-perv-profonde); outline-offset: 2px; box-shadow: none; }
+body.login:not(.interim-login) form .submit .button-secondary, body.login:not(.interim-login) form .submit .button:not(.button-primary) {
+	margin-bottom: 10px;
+	background: #FFFFFF;
+	border: 1px solid var(--er-champ);
+	color: var(--er-encre);
+	line-height: 46px;
+}
+body.login:not(.interim-login).er-attend form .submit .button-primary { cursor: progress; }
 
-/* La ligne du bas : « Rester connecté » à gauche, « Mot de passe oublié ? » à droite. */
-body.login:not(.interim-login) #loginform .forgetmenot {
-	position: fixed;
-	left: var(--er-marge);
-	bottom: 13px; /* Mesuré sur la bêta : à la hauteur de « Mot de passe oublié ? ». */
-	height: 19px;
-	margin: 0;
-	padding: 0;
-	display: flex;
-	align-items: center;
-	gap: 9px;
-	line-height: 19px;
-}
-body.login:not(.interim-login) #loginform .forgetmenot label { font-size: 13px; }
-body.login:not(.interim-login) input[type="checkbox"] {
-	width: 14px;
-	height: 14px;
-	min-width: 14px;
-	margin: 0;
-	background: transparent;
-	border: 1px solid var(--er-gris);
-	border-radius: 0;
-	box-shadow: none;
-}
-/* La coche, dessinée ici en papier : celle de WordPress a changé de couleur d'une version à l'autre. */
-body.login:not(.interim-login) input[type="checkbox"]:checked { background: transparent; border-color: var(--er-papier); }
-body.login:not(.interim-login) input[type="checkbox"]:checked::before {
-	content: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M14.83 4.89l1.34.94-5.81 8.38H9.02L5.78 9.67l1.34-1.25 2.57 2.4z' fill='%23FEFCF8'/%3E%3C/svg%3E");
-	width: 20px;
-	height: 20px;
-	margin: -4px 0 0 -4px;
-	filter: none;
-}
-/* L'aide de WordPress à côté de « Rester connecté » : pas sur la planche. */
-body.login:not(.interim-login) #loginform .forgetmenot button, body.login:not(.interim-login) #loginform .forgetmenot .dashicons { display: none; }
-body.login:not(.interim-login) #nav, body.login:not(.interim-login) #backtoblog,
-body.login:not(.interim-login) .privacy-policy-page-link, body.login:not(.interim-login) .language-switcher { display: none; }
-
-/* À droite de la même ligne : « Mot de passe oublié ? » puis les langues, en mots. */
-body.login:not(.interim-login) .er-connexion-pied {
-	position: fixed;
-	right: var(--er-marge);
-	bottom: 24px;
-	display: flex;
-	align-items: center;
-	gap: 26px;
-	height: 19px;
-	font-size: 13px;
-	line-height: 19px;
-}
-body.login:not(.interim-login) .er-connexion-pied a { color: #9DB5F5; text-decoration: none; }
-body.login:not(.interim-login) .er-connexion-pied a:hover, body.login:not(.interim-login) .er-connexion-pied a:focus { color: var(--er-papier); }
-body.login:not(.interim-login) .er-connexion-langues, body.login:not(.interim-login) .er-connexion-langues a { color: var(--er-gris); }
-body.login:not(.interim-login) .er-connexion-langues [aria-current] { color: var(--er-papier); }
-
-/* Les messages (erreur, mot de passe envoyé) : au-dessus du formulaire. */
+/*
+ * Les messages. Une erreur de connexion est une phrase courte sous le champ en cause (connexion.js l'y met), en
+ * rouge ; le champ rougit. Les autres messages (déconnecté, mot de passe envoyé) : sous le titre, en gris.
+ */
 body.login:not(.interim-login) #login_error, body.login:not(.interim-login) .message,
 body.login:not(.interim-login) .notice, body.login:not(.interim-login) .success {
-	position: fixed;
-	left: var(--er-marge);
-	bottom: 160px;
-	max-width: 640px;
-	margin: 0;
-	padding: 12px 16px;
-	background: #26231F;
-	border: 0;
-	border-left: 3px solid #9DB5F5;
-	box-shadow: none;
-	color: var(--er-papier);
-	font-size: 14px;
-}
-body.login:not(.interim-login) #login_error, body.login:not(.interim-login) .notice-error { border-left-color: #E07A5F; }
-body.login:not(.interim-login) #login_error a, body.login:not(.interim-login) .message a { color: #9DB5F5; }
-
-/* Le nouveau mot de passe : une colonne simple, sous le logo. */
-body.login-action-rp:not(.interim-login) #resetpassform, body.login-action-resetpass:not(.interim-login) #resetpassform {
-	position: fixed;
-	left: var(--er-marge);
-	bottom: 64px;
-	width: 420px;
-	margin: 0;
-	padding: 22px 0 0;
+	margin: 0 0 20px;
+	padding: 0;
 	background: none;
 	border: 0;
 	box-shadow: none;
+	color: var(--er-encre-2);
+	font-size: 14px;
+	line-height: 1.45;
 }
-body.login:not(.interim-login) #resetpassform .description, body.login:not(.interim-login) #pass-strength-result { color: var(--er-gris); background: transparent; border-color: var(--er-trait); }
+body.login:not(.interim-login) .notice p, body.login:not(.interim-login) .message p { margin: 0; padding: 0; }
+body.login:not(.interim-login) #login_error { color: var(--er-rouge-texte); }
+body.login:not(.interim-login) #login_error a, body.login:not(.interim-login) .message a { color: var(--er-perv-profonde); }
+body.login:not(.interim-login) #loginform .notice { margin: -27px 0 11px; font-size: 12.5px; line-height: 16px; }
+body.login:not(.interim-login):has(#login_error [data-champ="user_pass"]) #user_pass,
+body.login:not(.interim-login):has(#login_error [data-champ="user_login"]) #user_login {
+	border-color: var(--er-rouge);
+	box-shadow: none;
+}
+body.login:not(.interim-login):has(#login_error [data-champ="user_pass"]) #user_pass:focus,
+body.login:not(.interim-login):has(#login_error [data-champ="user_login"]) #user_login:focus { box-shadow: inset 0 0 0 1px var(--er-rouge); }
 
-/*
- * Les couvertures d'YMCA-Press derrière (« 3 · Les colonnes », 18 déc. 2026 ; wp-login.php?fond=couvertures, et le
- * relais s'il n'y a pas assez de photos) : six colonnes de couvertures qui
- * montent et descendent à contresens, sous un voile d'encre qui se ferme vers le bas ; le formulaire reste sur l'encre.
- * Qui demande moins de mouvement (réglage du système) les voit immobiles.
- */
-body.login:not(.interim-login) .er-connexion-fond {
-	position: fixed;
-	inset: 0;
-	z-index: 0;
-	display: flex;
-	justify-content: center;
-	gap: 12px;
-	overflow: hidden;
-	pointer-events: none;
-}
-body.login:not(.interim-login) .er-connexion-fond::after {
-	content: "";
+/* Les liens de WordPress : « Se connecter » sur les autres pages (mot de passe oublié…) ; pas sur la connexion, qui a
+   déjà « Mot de passe oublié ? ». « Aller sur le site → » sous la boîte, à droite. */
+body.login:not(.interim-login) #nav { margin: 20px 0 0; padding: 0; font-size: 13px; color: var(--er-encre-2); }
+body.login:not(.interim-login) #nav a { color: var(--er-perv-profonde); text-decoration: none; }
+body.login-action-login:not(.interim-login) #nav { display: none; }
+body.login:not(.interim-login) #backtoblog {
 	position: absolute;
-	inset: 0;
-	background: linear-gradient(180deg, rgba(28, 28, 28, 0.45) 0%, rgba(28, 28, 28, 0.8) 52%, #1C1C1C 76%, #1C1C1C 100%);
-}
-body.login:not(.interim-login) .er-connexion-colonne {
-	flex: 0 0 calc((100vw - 60px) / 6);
-	display: flex;
-	flex-direction: column;
-	gap: 12px;
-	animation: er-connexion-monte 90s linear infinite;
-	will-change: transform;
-}
-body.login:not(.interim-login) .er-connexion-colonne:nth-child(even) { animation-name: er-connexion-descend; }
-body.login:not(.interim-login) .er-connexion-colonne:nth-child(2) { animation-duration: 96s; }
-body.login:not(.interim-login) .er-connexion-colonne:nth-child(3) { animation-duration: 102s; }
-body.login:not(.interim-login) .er-connexion-colonne:nth-child(4) { animation-duration: 108s; }
-body.login:not(.interim-login) .er-connexion-colonne:nth-child(5) { animation-duration: 114s; }
-body.login:not(.interim-login) .er-connexion-colonne:nth-child(6) { animation-duration: 120s; }
-body.login:not(.interim-login) .er-connexion-colonne img {
-	display: block;
-	flex: none;
-	width: 100%;
-	height: auto;
-	aspect-ratio: 2 / 3;
-	object-fit: cover;
-	background: #2A2826;
-}
-body.login:not(.interim-login) .er-connexion-colonne img.est-photo { aspect-ratio: 3 / 2; }
-/* Chaque colonne porte ses images deux fois : un demi-tour (plus la moitié de l'écart) et la suite recommence. */
-@keyframes er-connexion-monte {
-	from { transform: translateY(0); }
-	to { transform: translateY(calc(-50% - 6px)); }
-}
-@keyframes er-connexion-descend {
-	from { transform: translateY(calc(-50% - 6px)); }
-	to { transform: translateY(0); }
-}
-@media (prefers-reduced-motion: reduce) {
-	body.login:not(.interim-login) .er-connexion-colonne { animation: none; }
-}
-
-/*
- * Le fond retenu (18 déc. 2026), « à la Comédie-Française » : une grande photo du site à la fois, en plein écran,
- * qui fond dans la suivante en s'approchant lentement (sept secondes chacune) ; sa légende en bas à droite, au-dessus
- * du formulaire ; un voile léger en haut, l'encre en bas.
- */
-body.login:not(.interim-login) .er-connexion-fond--photos { display: block; gap: 0; }
-/* Le voile est porté par chaque photo, entre l'image et sa légende, pour que la légende reste au-dessus. */
-body.login:not(.interim-login) .er-connexion-fond--photos::after { display: none; }
-body.login:not(.interim-login) .er-connexion-photo::after {
-	content: "";
-	position: absolute;
-	inset: 0;
-	z-index: 1;
-	background: linear-gradient(180deg, rgba(28, 28, 28, 0.35) 0%, rgba(28, 28, 28, 0.2) 30%, rgba(28, 28, 28, 0.55) 58%, #1C1C1C 80%, #1C1C1C 100%);
-}
-body.login:not(.interim-login) .er-connexion-photo {
-	position: absolute;
-	inset: 0;
-	margin: 0;
-	opacity: 0;
-	animation: er-connexion-fondu 42s linear infinite;
-	/* La première déjà là au chargement (et sans animation) : chacune part un peu en avance. */
-	animation-delay: calc(var(--i) * 7s - 1.68s);
-}
-/* Seule la photo à l'écran se laisse toucher (sa légende est un lien) : les autres sont cachées, pas seulement
-   transparentes. */
-body.login:not(.interim-login) .er-connexion-photo { visibility: hidden; }
-body.login:not(.interim-login) .er-connexion-photo:first-child { opacity: 1; visibility: visible; }
-body.login:not(.interim-login) .er-connexion-photo img {
-	display: block;
-	width: 100%;
-	height: 80%;
-	object-fit: cover;
-	object-position: center 35%;
-	animation: er-connexion-approche 42s linear infinite;
-	animation-delay: calc(var(--i) * 7s - 1.68s);
-}
-body.login:not(.interim-login) .er-connexion-photo figcaption {
-	position: absolute;
-	right: var(--er-marge);
-	bottom: 196px;
-	z-index: 2;
-	max-width: 50%;
-	font-family: Inter, system-ui, sans-serif;
+	top: 100%;
+	right: 0;
+	margin: 24px 0 0;
+	padding: 0;
 	font-size: 13px;
-	line-height: 1.4;
-	text-align: right;
-	color: var(--er-papier);
-	pointer-events: auto;
+	font-weight: 500;
 }
-body.login:not(.interim-login) .er-connexion-photo figcaption a { color: var(--er-papier); text-decoration: none; }
-body.login:not(.interim-login) .er-connexion-photo figcaption a:hover,
-body.login:not(.interim-login) .er-connexion-photo figcaption a:focus-visible { text-decoration: underline; text-underline-offset: 3px; }
-body.login:not(.interim-login) .er-connexion-photo figcaption a:focus-visible { outline: 2px solid #9DB5F5; outline-offset: 3px; }
-@keyframes er-connexion-fondu {
-	0% { opacity: 0; visibility: visible; }
-	4% { opacity: 1; }
-	16.67% { opacity: 1; }
-	20.67% { opacity: 0; visibility: visible; }
-	20.7% { visibility: hidden; }
-	100% { opacity: 0; visibility: hidden; }
-}
-@keyframes er-connexion-approche {
-	0% { transform: scale(1.08); }
-	20.67% { transform: scale(1); }
-	100% { transform: scale(1); }
-}
-@media (prefers-reduced-motion: reduce) {
-	body.login:not(.interim-login) .er-connexion-photo, body.login:not(.interim-login) .er-connexion-photo img { animation: none; }
-	/* Seule la photo à l'écran se laisse toucher (sa légende est un lien) : les autres sont cachées, pas seulement
-   transparentes. */
-body.login:not(.interim-login) .er-connexion-photo { visibility: hidden; }
-body.login:not(.interim-login) .er-connexion-photo:first-child { opacity: 1; visibility: visible; }
+body.login:not(.interim-login) #backtoblog a { color: var(--er-encre-2); text-decoration: none; }
+body.login:not(.interim-login) #backtoblog a:hover, body.login:not(.interim-login) #backtoblog a:focus-visible { color: var(--er-perv-profonde); }
+body.login:not(.interim-login) .privacy-policy-page-link, body.login:not(.interim-login) .language-switcher { display: none; }
+
+/* Le nouveau mot de passe : les libellés restent, en petit, au-dessus des champs. */
+body.login:not(.interim-login) #resetpassform .user-pass1-wrap, body.login:not(.interim-login) #resetpassform .user-pass2-wrap { margin: 0 0 18px; }
+body.login:not(.interim-login) #resetpassform label { display: block; margin: 0 0 6px; }
+body.login:not(.interim-login) #resetpassform .description, body.login:not(.interim-login) #pass-strength-result {
+	margin: 10px 0 0;
+	color: var(--er-encre-2);
+	background: transparent;
+	border-color: var(--er-champ);
 }
 
 /*
- * Au téléphone (19 déc. 2026, « léger redesign ») : la photo garde le haut de l'écran, sans rien dessus que sa légende,
- * en petit, en haut à droite ; tout le reste s'empile en bas, sur l'encre : le logo à toute la largeur, les deux champs,
- * « Se connecter » et « Rester connecté » sur la même ligne, puis « Mot de passe oublié ? » et les langues. Les éléments
- * suivent le fil de la page au lieu d'être posés à des hauteurs fixes : rien ne se chevauche, même avec un message
- * d'erreur ou un petit écran.
+ * La lueur (A 3, retenue par André le 20 déc.) : la page est là dès l'ouverture ; une lueur parcourt le nom de gauche
+ * à droite, lettre après lettre, et s'attarde en halo sur l'« IA » ; puis, de loin en loin, un souffle de halo sur l'IA
+ * (« la lumière qui passe »). Rien d'autre ne bouge.
  */
+@media (prefers-reduced-motion: no-preference) {
+	body.login:not(.interim-login) .er-connexion-l { animation: er-lueur 900ms ease-in-out calc(400ms + var(--i, 0) * 110ms) backwards; }
+	body.login:not(.interim-login) .er-connexion-ia .er-connexion-l { animation: er-halo 1900ms ease-in-out 840ms backwards; }
+	body.login:not(.interim-login) .er-connexion-ia { animation: er-souffle 10s ease-in-out 4s infinite; }
+
+	/* Après un mot de passe faux, la page revient : pas de lueur ; le champ rougit doucement, la phrase paraît,
+	   BerdIAev penche à peine la tête. */
+	body.login:not(.interim-login):has(#login_error) .er-connexion-l { animation: none; }
+	body.login:not(.interim-login):has(#login_error [data-champ="user_pass"]) #user_pass,
+	body.login:not(.interim-login):has(#login_error [data-champ="user_login"]) #user_login { animation: er-rougit 450ms ease both; }
+	body.login:not(.interim-login) #loginform #login_error { animation: er-paraitre 450ms ease 100ms both; }
+	body.login:not(.interim-login):has(#login_error) .er-connexion-perso { animation: er-non 1100ms ease-in-out 150ms both; }
+
+	/* Pendant qu'on vérifie le mot de passe : le halo respire sur l'IA. */
+	body.login:not(.interim-login).er-attend .er-connexion-ia { animation: er-respire 900ms ease-in-out infinite alternate; }
+}
+@keyframes er-lueur {
+	0%, 100% { text-shadow: 0 0 0 rgba(255, 255, 255, 0); }
+	50% { text-shadow: 0 0 7px rgba(255, 255, 255, 0.6); }
+}
+@keyframes er-halo {
+	0% { text-shadow: 0 0 0 rgba(255, 255, 255, 0); }
+	45% { color: #FFFFFF; text-shadow: 0 0 9px rgba(255, 255, 255, 0.8), 0 0 22px rgba(255, 255, 255, 0.3); }
+	100% { text-shadow: 0 0 0 rgba(255, 255, 255, 0); }
+}
+@keyframes er-souffle {
+	0%, 60%, 100% { text-shadow: 0 0 0 rgba(255, 255, 255, 0); }
+	80% { text-shadow: 0 0 7px rgba(255, 255, 255, 0.42); }
+}
+@keyframes er-respire { to { color: #FFFFFF; text-shadow: 0 0 8px rgba(255, 255, 255, 0.7); } }
+@keyframes er-rougit { from { border-color: var(--er-perv); } }
+@keyframes er-paraitre { from { opacity: 0; } }
+@keyframes er-non {
+	25% { transform: rotate(-1.4deg); }
+	55% { transform: rotate(1.2deg); }
+	80% { transform: rotate(-0.5deg); }
+	100% { transform: none; }
+}
+
 /*
- * Sur ordinateur, la ligne du bas suit les colonnes du formulaire (piste A, 19 déc.) : « Rester connecté » sous
- * l'identifiant, « Mot de passe oublié ? » sous le mot de passe, les langues sous « Se connecter ».
+ * Le passage à l'accueil : une transition entre les deux pages, là où le navigateur sait la faire (sinon, la page
+ * change simplement). La bande devient la scène de l'accueil, la boîte devient sa grande boîte de recherche ; le reste
+ * fond. L'accueil porte la même règle et les mêmes noms (accueil.php), et c'est lui qui règle la durée.
  */
+@media (prefers-reduced-motion: no-preference) {
+	@view-transition { navigation: auto; }
+}
 @media (min-width: 782px) {
-	body.login:not(.interim-login) #loginform {
-		display: grid;
-		grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
-		gap: 26px 40px;
-		bottom: 34px;
-	}
-	body.login:not(.interim-login) #loginform > p:first-of-type { grid-column: 1; grid-row: 1; }
-	body.login:not(.interim-login) #loginform .user-pass-wrap { grid-column: 2; grid-row: 1; }
-	body.login:not(.interim-login) #loginform .submit { grid-column: 3; grid-row: 1; align-self: end; }
-	body.login:not(.interim-login) #loginform .forgetmenot {
-		position: static;
-		grid-column: 1;
-		grid-row: 2;
-		align-self: end;
-		min-height: 0;
-	}
-	body.login:not(.interim-login) .er-connexion-oubli-champ {
-		grid-column: 2;
-		grid-row: 2;
-		align-self: end;
-		margin: 0;
-		font-size: 13px;
-		line-height: 19px;
-	}
-	body.login:not(.interim-login) .er-connexion-oubli-champ a { color: #9DB5F5; text-decoration: none; }
-	body.login:not(.interim-login) .er-connexion-oubli-champ a:hover, body.login:not(.interim-login) .er-connexion-oubli-champ a:focus { color: var(--er-papier); }
-	body.login-action-login:not(.interim-login) .er-connexion-pied .er-connexion-oubli { display: none; }
-	body.login-action-login:not(.interim-login) .er-connexion-pied { bottom: 34px; }
-	/* Le formulaire monte d'une ligne : la légende de la photo et les messages aussi. */
-	body.login-action-login:not(.interim-login) .er-connexion-photo figcaption { bottom: 212px; }
-	body.login-action-login:not(.interim-login) #login_error, body.login-action-login:not(.interim-login) .message,
-	body.login-action-login:not(.interim-login) .notice, body.login-action-login:not(.interim-login) .success { bottom: 176px; }
+	body.login:not(.interim-login) .er-connexion-bande { view-transition-name: er-pervenche; }
+	body.login:not(.interim-login) #login { view-transition-name: er-boite; }
+}
+::view-transition-group(er-pervenche), ::view-transition-group(er-boite) {
+	animation-duration: 900ms;
+	animation-timing-function: cubic-bezier(0.65, 0, 0.25, 1);
 }
 
+/*
+ * Au téléphone : la bande en haut, le nom et les langues dessus ; BerdIAev, plus petit, ne montre que le haut du corps
+ * au-dessus de la boîte, qui prend toute la largeur ; « Aller sur le site → » dessous.
+ */
 @media (max-width: 781px) {
+	/* La place au-dessus de la boîte est prise par le corps de la page : une marge sur la boîte passerait au-travers
+	   (elle descendrait la page entière, bande comprise). */
 	body.login:not(.interim-login) {
-		--er-marge: 24px;
-		--er-pile: 340px; /* La hauteur de ce qui s'empile en bas, à peu près : là où la photo finit de fondre. */
-		display: flex;
-		flex-direction: column;
 		box-sizing: border-box;
-		min-height: 100vh;
-		min-height: 100svh;
-		padding: 0 var(--er-marge) 30px;
+		padding: 196px 20px 72px;
 	}
-	body.login:not(.interim-login) .er-connexion-logo, body.login:not(.interim-login) #login,
-	body.login:not(.interim-login) .er-connexion-pied {
+	body.login:not(.interim-login) .er-connexion-bande { height: 300px; }
+	body.login:not(.interim-login) .er-connexion-tete { left: 20px; right: 20px; top: 26px; width: auto; }
+	body.login:not(.interim-login) .er-connexion-perso { left: auto; right: 6px; top: 58px; height: 250px; }
+	body.login:not(.interim-login) #login {
 		position: relative;
-		z-index: 1;
-		inset: auto;
-	}
-	body.login:not(.interim-login) .er-connexion-logo {
-		margin: auto 0 48px; /* L'espace d'avant le retrait du filet (43 px), et le logo un peu plus haut. */
-		font-size: calc((100vw - 2 * var(--er-marge)) / 8.09);
-	}
-
-	/* La photo : cadrée sur ce qui reste visible, fondue dans l'encre juste au-dessus du logo. */
-	body.login:not(.interim-login) .er-connexion-photo img { height: calc(100% - var(--er-pile) + 40px); min-height: 45%; object-position: center 30%; }
-	/* Les paliers se comptent depuis le bas ; le max() les garde dans l'ordre sur un petit écran (sinon, une marche). */
-	body.login:not(.interim-login) .er-connexion-photo::after {
-		background: linear-gradient(0deg, #1C1C1C 0, #1C1C1C var(--er-pile), rgba(28, 28, 28, 0.7) calc(var(--er-pile) + 70px), rgba(28, 28, 28, 0.1) max(62%, calc(var(--er-pile) + 190px)), rgba(28, 28, 28, 0.35) 100%);
-	}
-	body.login:not(.interim-login) .er-connexion-photo figcaption {
-		top: 16px;
-		right: var(--er-marge);
-		bottom: auto;
 		left: auto;
-		max-width: 70%;
-		font-size: 12px;
-		text-align: right;
-	}
-	/* Les couvertures d'YMCA-Press (?fond=couvertures) : trois colonnes, le même fondu. */
-	body.login:not(.interim-login) .er-connexion-colonne { flex-basis: calc((100vw - 24px) / 3); }
-	body.login:not(.interim-login) .er-connexion-colonne:nth-child(n+4) { display: none; }
-	body.login:not(.interim-login) .er-connexion-fond::after {
-		background: linear-gradient(0deg, #1C1C1C 0, #1C1C1C var(--er-pile), rgba(28, 28, 28, 0.8) calc(var(--er-pile) + 80px), rgba(28, 28, 28, 0.5) 100%);
-	}
-
-	/* Les messages, au-dessus des champs. */
-	body.login:not(.interim-login) #login_error, body.login:not(.interim-login) .message,
-	body.login:not(.interim-login) .notice, body.login:not(.interim-login) .success {
-		position: static;
-		max-width: none;
-		margin: 0 0 18px;
-	}
-
-	/* Les champs l'un sous l'autre ; « Rester connecté » à gauche, « Se connecter » à droite, sur la même ligne. */
-	body.login:not(.interim-login) #loginform, body.login:not(.interim-login) #lostpasswordform,
-	body.login-action-rp:not(.interim-login) #resetpassform, body.login-action-resetpass:not(.interim-login) #resetpassform {
-		position: static;
-		display: grid;
-		grid-template-columns: minmax(0, 1fr) auto;
-		align-items: center;
-		gap: 20px 16px;
+		top: auto;
 		width: auto;
-		padding-top: 0;
+		margin: 0;
+		padding: 26px 22px 28px;
+		box-shadow: 0 16px 40px rgba(28, 28, 28, 0.14);
 	}
-	body.login:not(.interim-login) #loginform > p:first-of-type, body.login:not(.interim-login) #loginform .user-pass-wrap,
-	body.login:not(.interim-login) #lostpasswordform > p:first-of-type, body.login:not(.interim-login) #resetpassform > * {
-		grid-column: 1 / -1;
-	}
-	body.login:not(.interim-login) form .submit { grid-column: 1; justify-self: start; }
-	body.login:not(.interim-login) #loginform .submit { grid-column: 2; grid-row: 3; justify-self: end; }
-	body.login:not(.interim-login) #loginform .forgetmenot {
-		position: static;
-		grid-column: 1;
-		grid-row: 3;
-		height: auto;
-	}
-
-	/* En bas, plus calme et plus aéré (piste B, 19 déc.) : « Mot de passe oublié ? » en gris à gauche, les langues à droite. */
-	body.login:not(.interim-login) .er-connexion-oubli-champ { display: none; }
-	body.login:not(.interim-login) .er-connexion-pied {
-		flex-wrap: wrap;
-		justify-content: space-between;
-		gap: 6px 18px;
-		height: auto;
-		margin-top: 36px;
-	}
-	body.login:not(.interim-login) .er-connexion-pied a.er-connexion-oubli { color: var(--er-gris); }
-	body.login:not(.interim-login) .er-connexion-pied a.er-connexion-oubli:hover, body.login:not(.interim-login) .er-connexion-pied a.er-connexion-oubli:focus { color: var(--er-papier); }
+	body.login:not(.interim-login) .er-connexion-titre { font-size: 22px; margin-bottom: 20px; }
+	body.login:not(.interim-login) #loginform > p:first-of-type { margin-bottom: 16px; }
+	body.login:not(.interim-login) #loginform .user-pass-wrap { margin-bottom: 30px; }
+	body.login:not(.interim-login) #loginform .notice { margin: -23px 0 9px; }
+	/* 16 px : l'iPhone n'agrandit pas la page quand on touche le champ. */
+	body.login:not(.interim-login) form .input, body.login:not(.interim-login) form input[type="text"],
+	body.login:not(.interim-login) form input[type="email"], body.login:not(.interim-login) form input[type="password"] { height: 50px; font-size: 16px; }
+	body.login:not(.interim-login) #loginform .forgetmenot label { font-size: 13.5px; }
 }

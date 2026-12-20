@@ -1,12 +1,19 @@
 <?php
 /**
- * La page de connexion (17 déc. 2026, planche « Connexion 2 · le logo à pleine largeur ») : sur l'encre, le logo tel
- * qu'il est défini (le dessin calé sur le C, puis « Centre Soljenitsyne » en EB Garamond, sur une ligne, comme dans
- * l'en-tête du site et sur les publications), à toute la largeur ; en bas, sur une ligne, les deux champs et
- * « Se connecter → ». Sur l'encre, le trait du dessin est le papier : l'image sert de masque.
+ * La page de connexion de Berdiaev, A « La scène » (20 déc. 2026, retouchée par André dans Figma) : une bande de
+ * pervenche en haut, une boîte blanche au milieu (« Se connecter », les deux champs sans libellés, « Se souvenir de
+ * moi » et « Mot de passe oublié ? », le bouton), BerdIAev debout derrière elle, à droite ; au-dessus de la boîte, le
+ * nom et les langues ; dessous, « Aller sur le site → ».
  *
- * L'image n'est pas dans le dépôt : c'est centre-soljenitsyne-dessin, dans la médiathèque (le thème la trouve, voir
- * er_logo_image() dans inc/logo.php du thème). Sans elle, le nom reste seul.
+ * L'animation, « 3 · La lueur » avec « la lumière qui passe » (André, 20 déc.) : à l'arrivée, une lueur parcourt le nom
+ * lettre après lettre et s'attarde en halo sur l'« IA » ; ensuite, de loin en loin, un souffle de halo sur l'IA. Un mot
+ * de passe faux : rien ne tremble ; le cadre du champ rougit, la phrase paraît dessous, BerdIAev penche à peine la tête.
+ * En se connectant, le halo respire sur l'IA le temps de vérifier ; puis, là où le navigateur sait le faire (transition
+ * entre deux pages), la bande devient la scène de l'accueil et la boîte, la grande boîte de recherche, et BerdIAev fait
+ * de nouveau son entrée (accueil.php).
+ *
+ * L'image de BerdIAev n'est pas dans le dépôt : c'est berdiaev-en-pied, dans la médiathèque (er_ia_images()). Sans
+ * elle, la page reste sans personnage. La fenêtre de reconnexion (interim-login) garde la page de WordPress.
  *
  * @package er-librairie
  */
@@ -14,14 +21,22 @@
 defined( 'ABSPATH' ) || exit;
 
 /**
- * L'adresse du dessin du logo, ou une chaîne vide.
+ * L'action en cours sur wp-login.php (« login », « lostpassword », « rp »…).
+ *
+ * @return string
  */
-function er_connexion_dessin() {
-	if ( ! function_exists( 'er_logo_image' ) ) {
-		return '';
-	}
-	list( $id ) = er_logo_image( array( 'centre-soljenitsyne-dessin' => false ), 'er_logo_dessin' );
-	return $id ? (string) wp_get_attachment_image_url( $id, 'medium' ) : '';
+function er_connexion_action() {
+	$action = isset( $_REQUEST['action'] ) ? sanitize_key( wp_unslash( $_REQUEST['action'] ) ) : 'login'; // phpcs:ignore WordPress.Security.NonceVerification
+	return '' === $action ? 'login' : $action;
+}
+
+/**
+ * La fenêtre de reconnexion, qui garde la page de WordPress ?
+ *
+ * @return bool
+ */
+function er_connexion_reconnexion() {
+	return isset( $_REQUEST['interim-login'] ); // phpcs:ignore WordPress.Security.NonceVerification
 }
 
 add_action(
@@ -31,292 +46,135 @@ add_action(
 		if ( function_exists( 'er_bo_caracteres' ) ) {
 			wp_add_inline_style( 'er-connexion', er_bo_caracteres() );
 		}
+		if ( er_connexion_reconnexion() ) {
+			return;
+		}
+		wp_enqueue_script( 'er-connexion', plugins_url( 'assets/js/connexion.js', dirname( __DIR__ ) ), array(), er_bo_version( 'assets/js/connexion.js' ), true );
+		wp_localize_script(
+			'er-connexion',
+			'erConnexion',
+			array(
+				'adresse' => __( 'Adresse e-mail', 'er-librairie' ),
+				'mdp'     => __( 'Mot de passe', 'er-librairie' ),
+			)
+		);
 	}
 );
 
 /**
- * Les couvertures du fond de la page (« 3 · Les colonnes », 18 déc. 2026) : toutes celles des livres d'YMCA-Press
- * (André), publiés ; l'éditeur sous ses trois noms (YMCA-Press, ИМКА-Пресс, IMKA-Press). La liste est gardée une
- * demi-journée ; le tirage, lui, change à chaque chargement de la page (er_connexion_fond).
+ * Le nom, lettre par lettre (la lueur passe sur chacune, à son rang --i), l'« IA » à part.
  *
- * @return array array( 'couvertures' => adresses, 'photos' => array() ).
+ * @return string Du HTML.
  */
-function er_connexion_images() {
-	$cache = get_transient( 'er_connexion_images_ymca2' );
-	if ( is_array( $cache ) ) {
-		return $cache;
-	}
-	$images = array(
-		'couvertures' => array(),
-		'photos'      => array(),
-	);
-	$maisons = array( 'ymcapress', 'имкапресс', 'imkapress' );
-	$termes  = get_terms(
-		array(
-			'taxonomy'   => 'er_editeur',
-			'hide_empty' => true,
-			'lang'       => '',
-		)
-	);
-	$ids_maison = array();
-	foreach ( is_array( $termes ) ? $termes : array() as $terme ) {
-		$cle = function_exists( 'er_editeur_cle' ) ? er_editeur_cle( $terme->name ) : strtolower( preg_replace( '/[^\p{L}\p{N}]+/u', '', $terme->name ) );
-		if ( in_array( $cle, $maisons, true ) ) {
-			$ids_maison[] = (int) $terme->term_id;
-		}
-	}
-	if ( $ids_maison ) {
-		$ids = get_posts(
-			array(
-				'post_type'      => 'product',
-				'post_status'    => 'publish',
-				'posts_per_page' => 400,
-				'orderby'        => 'date',
-				'fields'         => 'ids',
-				'no_found_rows'  => true,
-				'lang'           => '',
-				'meta_key'       => '_thumbnail_id', // phpcs:ignore WordPress.DB.SlowDBQuery
-				'tax_query'      => array( // phpcs:ignore WordPress.DB.SlowDBQuery
-					array(
-						'taxonomy' => 'er_editeur',
-						'terms'    => $ids_maison,
-					),
-				),
-			)
-		);
-		foreach ( $ids as $id ) {
-			$adresse = get_the_post_thumbnail_url( $id, 'medium' );
-			if ( $adresse ) {
-				$images['couvertures'][] = $adresse;
-			}
-		}
-	}
-	set_transient( 'er_connexion_images_ymca2', $images, 12 * HOUR_IN_SECONDS );
-	return $images;
-}
-
-/**
- * Le fond : six colonnes de couvertures, chacune écrite deux fois pour défiler sans fin (une photo toutes les trois
- * images, s'il y en avait). Rien s'il y a trop peu de couvertures.
- *
- * @param array $images Les images (er_connexion_images()).
- */
-function er_connexion_fond( $images ) {
-	$couvertures = array_values( (array) ( $images['couvertures'] ?? array() ) );
-	$photos      = array_values( (array) ( $images['photos'] ?? array() ) );
-	if ( count( $couvertures ) < 6 ) {
-		return '';
-	}
-	// À chaque chargement, d'autres couvertures, dans un autre ordre (André, 18 déc.).
-	shuffle( $couvertures );
-	shuffle( $photos );
-	$couvertures = array_slice( $couvertures, 0, 36 );
-	$colonnes = '';
-	for ( $k = 0; $k < 6; $k++ ) {
-		$suite = '';
-		for ( $r = 0; $r < 6; $r++ ) {
-			if ( $photos && 0 === ( $k + $r ) % 3 ) {
-				$suite .= '<img class="est-photo" src="' . esc_url( $photos[ ( $k * 2 + $r ) % count( $photos ) ] ) . '" alt="" decoding="async">';
-			} else {
-				$suite .= '<img class="est-couverture" src="' . esc_url( $couvertures[ ( $k * 5 + $r ) % count( $couvertures ) ] ) . '" alt="" decoding="async">';
-			}
-		}
-		$colonnes .= '<div class="er-connexion-colonne">' . $suite . $suite . '</div>';
-	}
-	return '<div class="er-connexion-fond" aria-hidden="true">' . $colonnes . '</div>';
-}
-
-/**
- * Les grandes photos du site, le fond de la page « à la Comédie-Française » (retenu par André le 18 déc. 2026). Les
- * images à la une des événements sont surtout des affiches, en hauteur : on prend les photos en largeur (au moins
- * 1 200 px, un tiers plus larges que hautes) de la médiathèque, celles d'un événement, d'une exposition, d'un article ou
- * d'une page publiés, ou rattachées à rien ; la légende dit d'où elles viennent. Gardées une demi-journée ; le tirage
- * change à chaque chargement.
- *
- * @return array[] Des array( 'adresse' => …, 'legende' => …, 'lien' => l'article ou la page d'où vient la photo ).
- */
-function er_connexion_photos() {
-	$cache = get_transient( 'er_connexion_photos_4' );
-	if ( is_array( $cache ) ) {
-		return $cache;
-	}
-	$types  = array( 'er_evenement', 'er_exposition', 'post', 'page' );
-	$images = get_posts(
-		array(
-			'post_type'      => 'attachment',
-			'post_mime_type' => array( 'image/jpeg', 'image/webp' ),
-			'post_status'    => 'inherit',
-			'posts_per_page' => 600,
-			'orderby'        => 'date',
-			'order'          => 'DESC',
-			'fields'         => 'ids',
-			'no_found_rows'  => true,
-			'lang'           => '',
-		)
-	);
-	update_meta_cache( 'post', $images );
-	$photos = er_connexion_photos_maisons();
-	foreach ( $images as $image ) {
-		$mesure = wp_get_attachment_metadata( $image );
-		if ( empty( $mesure['width'] ) || empty( $mesure['height'] ) || $mesure['width'] < 1200 || $mesure['width'] < 1.33 * $mesure['height'] ) {
-			continue;
-		}
-		$parent  = (int) wp_get_post_parent_id( $image );
-		$legende = '';
-		$lien    = '';
-		if ( $parent ) {
-			$type = get_post_type( $parent );
-			if ( 'publish' !== get_post_status( $parent ) || ! in_array( $type, $types, true ) ) {
-				continue;
-			}
-			$objet   = get_post_type_object( $type );
-			$genre   = 'post' === $type ? __( 'Journal', 'er-librairie' ) : ( 'page' === $type ? '' : ( $objet ? $objet->labels->singular_name : '' ) );
-			$legende = ( '' !== $genre ? $genre . ' · ' : '' ) . html_entity_decode( get_the_title( $parent ), ENT_QUOTES, 'UTF-8' );
-			$lien    = (string) get_permalink( $parent );
-		}
-		$adresse = wp_get_attachment_image_url( $image, '1536x1536' );
-		$adresse = $adresse ? $adresse : wp_get_attachment_image_url( $image, 'full' );
-		if ( $adresse && ! in_array( $adresse, wp_list_pluck( $photos, 'adresse' ), true ) ) {
-			$photos[] = array(
-				'adresse' => $adresse,
-				'legende' => $legende,
-				'lien'    => $lien,
-			);
-		}
-		if ( count( $photos ) >= 70 ) {
-			break;
-		}
-	}
-	set_transient( 'er_connexion_photos_4', $photos, 12 * HOUR_IN_SECONDS );
-	return $photos;
-}
-
-/**
- * Les photos des pages d'YMCA-Press et de son histoire (« Un siècle d'histoire », l'ancienne « Notre histoire ») :
- * celles du thème que ces pages montrent (leurs triptyques ; pas les filés de la Comédie-Française, qui ne sont que des
- * références), et les photos en largeur de leur texte et de leurs sous-pages, prises dans la médiathèque. La légende
- * mène à la page (André, 18 déc.).
- *
- * @return array[] Des array( 'adresse', 'legende', 'lien', 'maison' => true ).
- */
-function er_connexion_photos_maisons() {
-	$theme  = array(
-		'ymca-press'          => array( 'triptyques/vermont.jpg', 'une-imprimerie.jpg' ),
-		'ymca-press/histoire' => array( 'triptyques/groupe.jpg' ),
-	);
-	$photos = array();
-	$vues   = array();
-	foreach ( array( 'ymca-press', 'ymca-press/histoire', 'ymca-press/catalogue' ) as $chemin ) {
-		$page = get_page_by_path( $chemin );
-		if ( ! $page || 'publish' !== $page->post_status ) {
-			continue;
-		}
-		$titre   = html_entity_decode( get_the_title( $page ), ENT_QUOTES, 'UTF-8' );
-		$legende = false === stripos( $titre, 'YMCA' ) ? 'YMCA-Press · ' . $titre : $titre;
-		$lien    = (string) get_permalink( $page );
-		foreach ( $theme[ $chemin ] ?? array() as $nom ) {
-			$fichier = get_theme_file_path( 'assets/images/' . $nom );
-			$taille  = is_readable( $fichier ) ? wp_getimagesize( $fichier ) : false;
-			if ( $taille && $taille[0] >= 1000 && ! isset( $vues[ $nom ] ) ) {
-				$vues[ $nom ] = true;
-				$photos[]     = array(
-					'adresse' => get_theme_file_uri( 'assets/images/' . $nom ),
-					'legende' => $legende,
-					'lien'    => $lien,
-					'maison'  => true,
-				);
-			}
-		}
-		// Les photos du texte de la page et de ses sous-pages.
-		$textes = array( $page );
-		foreach ( get_pages( array( 'child_of' => $page->ID, 'post_status' => 'publish' ) ) as $sous ) {
-			$textes[] = $sous;
-		}
-		foreach ( $textes as $texte ) {
-			if ( ! preg_match_all( '/wp-image-(\d+)/', (string) $texte->post_content, $m ) ) {
-				continue;
-			}
-			$sous_legende = $texte->ID === $page->ID ? $legende : 'YMCA-Press · ' . html_entity_decode( get_the_title( $texte ), ENT_QUOTES, 'UTF-8' );
-			foreach ( array_unique( array_map( 'intval', $m[1] ) ) as $image ) {
-				$mesure = wp_get_attachment_metadata( $image );
-				if ( isset( $vues[ 'media-' . $image ] ) || empty( $mesure['width'] ) || empty( $mesure['height'] ) || $mesure['width'] < 1000 || $mesure['width'] < 1.2 * $mesure['height'] ) {
-					continue;
-				}
-				$adresse = wp_get_attachment_image_url( $image, '1536x1536' );
-				$adresse = $adresse ? $adresse : wp_get_attachment_image_url( $image, 'full' );
-				if ( $adresse ) {
-					$vues[ 'media-' . $image ] = true;
-					$photos[]                  = array(
-						'adresse' => $adresse,
-						'legende' => $sous_legende,
-						'lien'    => (string) get_permalink( $texte ),
-						'maison'  => true,
-					);
-				}
-			}
-		}
-	}
-	return $photos;
-}
-
-/**
- * Le fond « à la Comédie-Française » : une grande photo à la fois, en plein écran, qui fond dans la suivante en
- * s'approchant lentement ; sa légende en bas à droite, un lien vers l'article ou la page. Six photos tirées au hasard, à
- * chaque chargement.
- *
- * @param array[] $photos Les photos (er_connexion_photos()).
- */
-function er_connexion_fond_photos( $photos ) {
-	if ( count( $photos ) < 2 ) {
-		return '';
-	}
-	// Jusqu'à trois photos d'YMCA-Press et de son histoire, le reste d'ailleurs ; puis on mêle.
-	$maisons = array_values( array_filter( $photos, fn( $p ) => ! empty( $p['maison'] ) ) );
-	$autres  = array_values( array_filter( $photos, fn( $p ) => empty( $p['maison'] ) ) );
-	shuffle( $maisons );
-	shuffle( $autres );
-	$tirage = array_slice( $maisons, 0, 3 );
-	$tirage = array_merge( $tirage, array_slice( $autres, 0, 6 - count( $tirage ) ) );
-	if ( count( $tirage ) < 6 ) {
-		$tirage = array_merge( $tirage, array_slice( $maisons, 3, 6 - count( $tirage ) ) );
-	}
-	shuffle( $tirage );
+function er_connexion_nom_html() {
 	$html = '';
-	foreach ( $tirage as $i => $photo ) {
-		$legende = '';
-		if ( '' !== $photo['legende'] ) {
-			// La légende mène à l'article ou à la page d'où vient la photo (André, 18 déc.).
-			$lien    = (string) ( $photo['lien'] ?? '' );
-			$legende = '<figcaption>' . ( '' !== $lien ? '<a href="' . esc_url( $lien ) . '">' . esc_html( $photo['legende'] ) . '</a>' : esc_html( $photo['legende'] ) ) . '</figcaption>';
+	foreach ( array( 'B', 'e', 'r', 'd', 'I', 'A', 'e', 'v' ) as $i => $lettre ) {
+		$span = '<span class="er-connexion-l" style="--i:' . (int) $i . '">' . esc_html( $lettre ) . '</span>';
+		if ( 4 === $i ) {
+			$html .= '<span class="er-connexion-ia">';
 		}
-		$html .= '<figure class="er-connexion-photo" style="--i: ' . (int) $i . '"><img src="' . esc_url( $photo['adresse'] ) . '" alt="" decoding="async"'
-			. ( $i > 1 ? ' loading="lazy"' : '' ) . '>' . $legende . '</figure>';
+		$html .= $span;
+		if ( 5 === $i ) {
+			$html .= '</span>';
+		}
 	}
-	return '<div class="er-connexion-fond er-connexion-fond--photos">' . $html . '</div>';
+	return '<span class="er-connexion-nom" aria-hidden="true">' . $html . '</span>';
 }
 
-// Le fond d'images, puis le logo, avant le formulaire ; le titre de WordPress (son logo) devient le nom du site, pour
-// les lecteurs d'écran.
+/**
+ * Les langues, en deux lettres (« fr · ru ») : la langue de la page, puis des liens (wp-login.php retient la langue
+ * choisie par ?wp_lang=). Rien s'il n'y en a qu'une.
+ *
+ * @return string Du HTML.
+ */
+function er_connexion_langues_html() {
+	$langues = er_connexion_langues();
+	if ( count( $langues ) < 2 ) {
+		return '';
+	}
+	$ici  = determine_locale();
+	$mots = array();
+	foreach ( $langues as $code => $nom ) {
+		$court  = substr( $code, 0, 2 );
+		$mots[] = $code === $ici
+			? '<span aria-current="true" title="' . esc_attr( $nom ) . '">' . esc_html( $court ) . '</span>'
+			: '<a href="' . esc_url( add_query_arg( 'wp_lang', $code, wp_login_url() ) ) . '" lang="' . esc_attr( $court ) . '" title="' . esc_attr( $nom ) . '">' . esc_html( $court ) . '</a>';
+	}
+	return '<span class="er-connexion-langues">' . implode( '<span class="er-connexion-point" aria-hidden="true">·</span>', $mots ) . '</span>';
+}
+
+// Avant la boîte : la bande, le nom et les langues, BerdIAev.
 add_action(
 	'login_header',
 	function () {
-		if ( ! isset( $_GET['interim-login'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification -- la fenêtre de reconnexion garde la page de WordPress.
-			// Les grandes photos du site, retenues le 18 déc. (« ça rend bien ») ; les couvertures d'YMCA-Press restent à
-			// « wp-login.php?fond=couvertures », et prennent le relais s'il n'y a pas assez de photos.
-			$couvertures = isset( $_GET['fond'] ) && 'couvertures' === sanitize_key( wp_unslash( $_GET['fond'] ) ); // phpcs:ignore WordPress.Security.NonceVerification
-			$fond        = $couvertures ? '' : er_connexion_fond_photos( er_connexion_photos() );
-			echo '' !== $fond ? $fond : er_connexion_fond( er_connexion_images() ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- échappé dans ces fonctions.
+		if ( er_connexion_reconnexion() ) {
+			return;
 		}
-		$dessin = er_connexion_dessin();
-		echo '<div class="er-connexion-logo" aria-hidden="true">'
-			. ( $dessin ? '<span class="er-connexion-dessin" style="' . esc_attr( "--er-dessin: url('" . esc_url( $dessin ) . "')" ) . '"></span>' : '' )
-			. esc_html_x( 'Centre Soljenitsyne', 'logo en Garamond', 'er-librairie' ) . '</div>';
+		$images  = function_exists( 'er_ia_images' ) ? er_ia_images() : array();
+		$en_pied = (string) ( $images['en_pied'] ?? '' );
+		echo '<div class="er-connexion-bande" aria-hidden="true"></div>'
+			. '<div class="er-connexion-tete">' . er_connexion_nom_html() . er_connexion_langues_html() . '</div>' // phpcs:ignore WordPress.Security.EscapeOutput -- échappé dans ces fonctions.
+			. ( '' !== $en_pied ? '<img class="er-connexion-perso" src="' . esc_url( $en_pied ) . '" alt="" decoding="async">' : '' );
 	}
 );
+// Le titre de WordPress (son logo) devient le nom de l'outil, pour les lecteurs d'écran ; on le cache à l'œil.
 add_filter( 'login_headerurl', fn() => home_url( '/' ) );
-add_filter( 'login_headertext', fn() => get_bloginfo( 'name' ) );
+add_filter( 'login_headertext', fn() => function_exists( 'er_ia_nom' ) ? er_ia_nom() : 'BerdIAev' );
 
-// Les mots de la planche, sur cette page seulement : « Rester connecté », « Adresse e-mail ou identifiant ».
+// Le titre de la boîte, selon ce qu'on y fait.
+add_filter(
+	'login_message',
+	function ( $message ) {
+		if ( er_connexion_reconnexion() ) {
+			return $message;
+		}
+		$titres = array(
+			'login'            => __( 'Se connecter', 'er-librairie' ),
+			'lostpassword'     => __( 'Mot de passe oublié', 'er-librairie' ),
+			'retrievepassword' => __( 'Mot de passe oublié', 'er-librairie' ),
+			'rp'               => __( 'Nouveau mot de passe', 'er-librairie' ),
+			'resetpass'        => __( 'Nouveau mot de passe', 'er-librairie' ),
+		);
+		$action = er_connexion_action();
+		return isset( $titres[ $action ] ) ? '<h2 class="er-connexion-titre">' . esc_html( $titres[ $action ] ) . '</h2>' . $message : $message;
+	}
+);
+
+// Les erreurs, en une phrase courte, sous le champ en cause (connexion.js l'y place ; le champ rougit, connexion.css).
+add_filter(
+	'wp_login_errors',
+	function ( $erreurs ) {
+		if ( ! is_wp_error( $erreurs ) || er_connexion_reconnexion() ) {
+			return $erreurs;
+		}
+		$mots = array(
+			'incorrect_password' => array( 'user_pass', __( 'Ce mot de passe ne va pas.', 'er-librairie' ) ),
+			'empty_password'     => array( 'user_pass', __( 'Il manque le mot de passe.', 'er-librairie' ) ),
+			'invalid_username'   => array( 'user_login', __( 'Personne ne se connecte sous ce nom.', 'er-librairie' ) ),
+			'invalid_email'      => array( 'user_login', __( 'Personne ne se connecte avec cette adresse.', 'er-librairie' ) ),
+			'empty_username'     => array( 'user_login', __( 'Il manque l’adresse e-mail.', 'er-librairie' ) ),
+		);
+		foreach ( $mots as $code => list( $champ, $texte ) ) {
+			if ( in_array( $code, $erreurs->get_error_codes(), true ) ) {
+				$erreurs->remove( $code );
+				$erreurs->add( $code, '<span data-champ="' . esc_attr( $champ ) . '">' . esc_html( $texte ) . '</span>' );
+			}
+		}
+		return $erreurs;
+	}
+);
+// Rien ne tremble (la boîte de WordPress secoue le formulaire) ; pas de bulle d'aide à côté de « Se souvenir de moi ».
+add_filter( 'shake_error_codes', '__return_empty_array' );
+add_filter( 'login_remember_me_help_text', '__return_empty_string' );
+
+// Sous la boîte : « Aller sur le site → ».
+add_filter(
+	'login_site_html_link',
+	fn() => '<a href="' . esc_url( home_url( '/' ) ) . '">' . esc_html__( 'Aller sur le site →', 'er-librairie' ) . '</a>'
+);
+
+// Les mots de la boîte, sur cette page seulement : « Se souvenir de moi », « Adresse e-mail ou identifiant » (caché à
+// l'œil, lu par les lecteurs d'écran).
 add_filter(
 	'gettext',
 	function ( $traduction, $texte, $domaine ) {
@@ -328,7 +186,7 @@ add_filter(
 			return $traduction;
 		}
 		$dedans     = true;
-		$traduction = 'Remember Me' === $texte ? __( 'Rester connecté', 'er-librairie' ) : __( 'Adresse e-mail ou identifiant', 'er-librairie' );
+		$traduction = 'Remember Me' === $texte ? __( 'Se souvenir de moi', 'er-librairie' ) : __( 'Adresse e-mail ou identifiant', 'er-librairie' );
 		$dedans     = false;
 		return $traduction;
 	},
@@ -336,53 +194,27 @@ add_filter(
 	3
 );
 
-// Les langues : en mots, en bas à droite, à côté de « Mot de passe oublié ? » (la liste déroulante de WordPress est
-// remplacée ; wp-login.php retient la langue choisie par ?wp_lang=).
+// Les langues sont au-dessus de la boîte : pas de liste déroulante.
 add_filter( 'login_display_language_dropdown', '__return_false' );
 
 /**
- * Les langues du back-office installées sur le site, dans leur propre langue.
+ * Les langues du back-office installées sur le site, dans leur propre langue : le français et le russe (A, « fr · ru »).
  *
  * @return array<string, string> Code de la langue => son nom.
  */
 function er_connexion_langues() {
-	$noms    = array( 'fr_FR' => 'Français', 'ru_RU' => 'Русский', 'en_GB' => 'English', 'en_US' => 'English' );
-	$langues = array();
-	$installees = array_merge( array( 'fr_FR', 'en_US' ), get_available_languages() );
-	foreach ( array_keys( $noms ) as $code ) { // L'ordre de la planche : français, russe, anglais.
-		if ( in_array( $code, $installees, true ) && ! in_array( $noms[ $code ], $langues, true ) ) {
-			$langues[ $code ] = $noms[ $code ];
-		}
-	}
-	return $langues;
+	$noms       = array( 'fr_FR' => 'Français', 'ru_RU' => 'Русский' );
+	$installees = array_merge( array( 'fr_FR' ), get_available_languages() );
+	return array_intersect_key( $noms, array_flip( $installees ) );
 }
 
-// « Mot de passe oublié ? » sous le champ du mot de passe, sur ordinateur (le pied garde le sien pour le téléphone).
+// « Mot de passe oublié ? » sur la ligne de « Se souvenir de moi », à droite.
 add_action(
 	'login_form',
 	function () {
-		global $interim_login;
-		if ( $interim_login ) {
+		if ( er_connexion_reconnexion() ) {
 			return;
 		}
-		echo '<p class="er-connexion-oubli-champ"><a class="er-connexion-oubli" href="' . esc_url( wp_lostpassword_url() ) . '">' . esc_html__( 'Mot de passe oublié ?', 'er-librairie' ) . '</a></p>';
-	}
-);
-
-add_action(
-	'login_footer',
-	function () {
-		$action = isset( $_REQUEST['action'] ) ? sanitize_key( wp_unslash( $_REQUEST['action'] ) ) : 'login'; // phpcs:ignore WordPress.Security.NonceVerification
-		$lien   = 'login' === $action
-			? '<a class="er-connexion-oubli" href="' . esc_url( wp_lostpassword_url() ) . '">' . esc_html__( 'Mot de passe oublié ?', 'er-librairie' ) . '</a>'
-			: '<a class="er-connexion-oubli" href="' . esc_url( wp_login_url() ) . '">' . esc_html__( 'Revenir à la connexion', 'er-librairie' ) . '</a>';
-		$ici    = determine_locale();
-		$mots   = array();
-		foreach ( er_connexion_langues() as $code => $nom ) {
-			$mots[] = $code === $ici
-				? '<span aria-current="true">' . esc_html( $nom ) . '</span>'
-				: '<a href="' . esc_url( add_query_arg( 'wp_lang', $code, wp_login_url() ) ) . '" lang="' . esc_attr( substr( $code, 0, 2 ) ) . '">' . esc_html( $nom ) . '</a>';
-		}
-		echo '<div class="er-connexion-pied">' . $lien . ( count( $mots ) > 1 ? '<span class="er-connexion-langues">' . implode( ' · ', $mots ) . '</span>' : '' ) . '</div>'; // phpcs:ignore WordPress.Security.EscapeOutput
+		echo '<p class="er-connexion-oubli"><a href="' . esc_url( wp_lostpassword_url() ) . '">' . esc_html__( 'Mot de passe oublié ?', 'er-librairie' ) . '</a></p>';
 	}
 );
