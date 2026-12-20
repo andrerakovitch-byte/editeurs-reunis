@@ -194,6 +194,31 @@ body.toplevel_page_er-accueil.ia-actif #wpbody-content { padding-bottom: 0; }
 /* Le personnage, debout derrière la boîte, coupé par son bord. */
 .ia-corps { position: absolute; right: 30px; bottom: 100%; width: 236px; height: 262px; overflow: hidden; pointer-events: none; }
 .ia-corps img { display: block; width: 236px; height: auto; }
+.wrap.ia-accueil .er-mot { display: inline-block; }
+
+/* Sur ordinateur, « BerdIAev parle » (C, 20 déc.) : il passe à gauche, le doigt levé vers son bonjour ; le bonjour et
+   sa phrase, en clair, se posent à 34 px de la boîte. Sa taille suit la largeur (--berd : 214 px sur un grand écran). */
+@media (min-width: 783px) {
+	.ia-accueil .ia-scene__dans { --berd: clamp(140px, 14.9vw, 214px); }
+	.wrap.ia-accueil h1.er-accueil__bonjour, .wrap.ia-accueil p.er-accueil__phrase { margin-left: calc(var(--berd) + 56px); }
+	.wrap.ia-accueil h1.er-accueil__bonjour { font-size: clamp(52px, 5.2vw, 74px); }
+	.wrap.ia-accueil p.er-accueil__phrase { font-size: 20px; line-height: 1.45; color: var(--er-papier); }
+	.wrap.ia-accueil .er-chercher--accueil.ia-boite { margin-top: 34px; }
+	.ia-accueil .ia-corps { left: 24px; right: auto; width: var(--berd); height: calc(var(--berd) * 0.96); }
+	.ia-accueil .ia-corps img { width: var(--berd); }
+}
+
+/* L'entrée, une fois par session (la classe er-entree, accueil.php) : il sort de derrière la boîte en se redressant ;
+   son bonjour vient mot après mot ; puis sa phrase ; à la fin, il se penche une fois. Au ralenti (André, 20 déc.) :
+   un peu moins de cinq secondes en tout. La boîte ne bouge pas : on peut écrire tout de suite. */
+@media (prefers-reduced-motion: no-preference) {
+	.er-entree .ia-accueil .ia-corps img { transform-origin: 50% 100%; animation: ia-monter 1860ms cubic-bezier(0.22, 1, 0.36, 1) both, ia-pencher 1560ms ease-in-out 3150ms; }
+	.er-entree .ia-accueil .er-mot { animation: ia-venir 1380ms cubic-bezier(0.22, 1, 0.36, 1) both; animation-delay: calc(1020ms + var(--i, 0) * 360ms); }
+	.er-entree .ia-accueil .er-accueil__phrase { animation: ia-venir 1260ms ease-out 2280ms both; --ia-venir-y: 6px; }
+}
+@keyframes ia-monter { from { transform: translateY(72%) rotate(-4deg); } to { transform: none; } }
+@keyframes ia-pencher { 0%, 100% { transform: none; } 45% { transform: rotate(1.6deg); } }
+@keyframes ia-venir { from { opacity: 0; transform: translateY(var(--ia-venir-y, 14px)); } to { opacity: 1; transform: none; } }
 
 .ia-accueil__bas { display: grid; grid-template-columns: 0.85fr 1.3fr 1fr; grid-template-rows: auto 1fr; column-gap: 52px; width: calc(100% - 80px); max-width: 1080px; margin: 56px auto 0; text-align: left; }
 .ia-bloc--vite { grid-column: 1; grid-row: 1 / span 2; }
@@ -616,7 +641,7 @@ body.toplevel_page_er-accueil.ia-actif #wpbody-content { padding-bottom: 0; }
 	.wrap.ia-accueil h1.er-accueil__bonjour { font-size: 40px; }
 	.wrap.ia-accueil .er-chercher--accueil.ia-boite { margin-top: 84px; padding: 14px 12px 10px 14px; box-shadow: 0 10px 24px rgba(20, 30, 90, 0.22); }
 	.wrap.ia-accueil .er-chercher--accueil.ia-boite textarea.er-chercher-champ { min-height: 48px; font-size: 16px; }
-	.ia-corps { right: 6px; width: 104px; height: 80px; }
+	.ia-corps { left: auto; right: 6px; width: 104px; height: 80px; }
 	.ia-corps img { width: 104px; }
 	.ia-accueil__bas { display: flex; flex-direction: column; width: auto; margin: 0; }
 	.ia-bloc { padding: 26px 16px 0; }

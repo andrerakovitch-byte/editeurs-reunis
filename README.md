@@ -887,10 +887,10 @@ Dessiné sur le canevas « Le site au propre », page « Le back-office » (17 d
   `ER_ANTHROPIC_CLE` dans wp-config.php, ou `ANTHROPIC_API_KEY` dans l'environnement), le modèle, la réflexion, le
   plafond de dépense du mois (40 $ par défaut), le web ; la dépense du mois et le journal des gestes confirmés.
   Il s'appelle **BerdIAev** (19 déc., piste M3 « L'encre ») : le nom tout en Inter, « IA » à la pervenche ; la
-  pervenche pour ce qui est à lui (le lanceur, qui devient une bulle au téléphone, la tête du panneau, la scène de
+  pervenche pour ce qui est à lui (le lanceur, remplacé au téléphone par son entrée dans la barre du bas, la tête du panneau, la scène de
   l'accueil au téléphone), l'encre pour ce qu'écrit la personne, la couleur de l'espace pour confirmer. Un nombre
   (`data-ia-badge`) dit combien de conversations attendent une réponse : sur le carré de l'accueil dans le rail
-  (filtre `er_nav_rail_badge`), sur le lanceur, sur l'horloge du panneau, à côté de « Menu » au téléphone ; une carte
+  (filtre `er_nav_rail_badge`), sur le lanceur, sur l'horloge du panneau, sur son entrée au téléphone ; une carte
   prévient quand une réponse arrive le panneau fermé. Le personnage vient de la médiathèque, reconnu à son nom de
   fichier (`berdiaev-portrait.png`, `berdiaev-en-pied.png`) : il ne va pas dans ce dépôt public ; sans lui, un picto.
   L'accueil devient sa maison, « la scène » (piste 2, retenue le 19 déc.) : l'espace Accueil passe à la pervenche
@@ -898,7 +898,10 @@ Dessiné sur le canevas « Le site au propre », page « Le back-office » (17 d
   bonjour, la boîte et le personnage debout derrière ; dessous, trois colonnes : « Aller vite » (les gestes), « Ce
   qui attend » (les commandes à préparer, les conversations à confirmer, la recherche restée vide, avec de quoi agir)
   et ce que BerdIAev peut prendre en charge, avec « À venir » (les deux prochaines rencontres). Sans clé, l'accueil
-  d'avant.
+  d'avant. Sur ordinateur, « BerdIAev parle » (C, 20 déc.) : il se tient à gauche, le doigt levé vers son bonjour,
+  posé à 34 px de la boîte ; à l'arrivée, une fois par session (`sessionStorage`), il sort de derrière la boîte, son
+  bonjour vient mot après mot, puis sa phrase, au ralenti (un peu moins de cinq secondes) ; la boîte ne bouge pas, et
+  rien ne bouge pour qui a demandé moins d'animations.
 
 ## Déployer chez Kinsta
 

@@ -20,3 +20,9 @@ function test_accueil_en_tete_du_menu() {
 		'l’accueil, puis le tableau de bord, puis la librairie'
 	);
 }
+
+function test_accueil_le_bonjour_vient_mot_apres_mot() {
+	egal( '<span class="er-mot" style="--i:0">Bonjour,</span> <span class="er-mot" style="--i:1">André</span>', er_accueil_mots( 'Bonjour, André' ) );
+	egal( 3, substr_count( er_accueil_mots( "Bonjour,  Jean  Pierre " ), 'class="er-mot"' ), 'un prénom composé : un mot de plus, sans mot vide' );
+	vrai( false !== strpos( er_accueil_mots( 'Bonjour, <b>' ), '&lt;b&gt;' ), 'le prénom est échappé' );
+}

@@ -144,7 +144,27 @@ function er_accueil_page() {
  * derrière ; dessous, sur le papier, trois colonnes : les gestes (« Aller vite »), ce qui attend, et ce que BerdIAev
  * peut prendre en charge avec ce qui vient. Au téléphone, une seule colonne : la scène, ce que BerdIAev peut prendre
  * en charge (toujours sur la pervenche), ce qui attend, les gestes, ce qui vient.
+ *
+ * Sur ordinateur, « BerdIAev parle » (C, 20 déc. ; Figma, « Accueil sur ordi — le bonjour ») : il se tient à gauche,
+ * le doigt levé vers son bonjour, posé juste au-dessus de la boîte. À l'arrivée, une fois par session, il sort de
+ * derrière la boîte et son bonjour vient mot après mot, puis sa phrase (la page « L'accueil, C : l'entrée de
+ * BerdIAev », au ralenti : André, 20 déc., « je préfère le ralenti »). La boîte, elle, ne bouge jamais.
  */
+
+/**
+ * Un texte mot à mot, pour l'entrée : chaque mot dans son <span>, avec son rang (--i), qui règle son retard.
+ *
+ * @param string $texte Le texte (« Bonjour, André »).
+ * @return string Du HTML échappé.
+ */
+function er_accueil_mots( $texte ) {
+	$mots = preg_split( '/\s+/u', trim( (string) $texte ), -1, PREG_SPLIT_NO_EMPTY );
+	$h    = array();
+	foreach ( $mots as $i => $mot ) {
+		$h[] = '<span class="er-mot" style="--i:' . (int) $i . '">' . esc_html( $mot ) . '</span>';
+	}
+	return implode( ' ', $h );
+}
 
 /**
  * La page avec BerdIAev.
@@ -157,7 +177,7 @@ function er_accueil_scene( $invite, $livres ) {
 	/* translators: %s: le prénom */
 	$bonjour = sprintf( __( 'Bonjour, %s', 'er-librairie' ), er_tdb_prenom( wp_get_current_user() ) );
 	return '<div class="wrap er-accueil ia-accueil">'
-		. '<div class="ia-scene"><div class="ia-scene__dans"><h1 class="er-accueil__bonjour">' . esc_html( $bonjour ) . '</h1>'
+		. '<div class="ia-scene"><div class="ia-scene__dans"><h1 class="er-accueil__bonjour" aria-label="' . esc_attr( $bonjour ) . '">' . er_accueil_mots( $bonjour ) . '</h1>'
 		. '<p class="er-accueil__phrase">' . esc_html( er_tdb_phrase() ) . '</p>' . er_ia_accueil_boite( $invite, $livres ) . '</div></div>'
 		. '<div class="ia-accueil__bas">'
 		// La recherche restée vide et les commandes viennent dans « Ce qui attend » : pas deux fois.
@@ -338,6 +358,18 @@ add_action(
 		if ( 'toplevel_page_er-accueil' === $ecran ) {
 			wp_enqueue_style( 'er-accueil', plugins_url( 'assets/css/accueil.css', dirname( __DIR__ ) ), array( 'er-back-office' ), er_bo_version( 'assets/css/accueil.css' ) );
 		}
+	}
+);
+
+// L'entrée de BerdIAev, une fois par session : la classe est posée avant que la page se dessine, pour qu'on ne voie
+// pas d'abord la scène toute faite. Sans sessionStorage (navigation privée stricte), pas d'entrée.
+add_action(
+	'admin_head',
+	function () {
+		if ( ! er_accueil_ici() || ! function_exists( 'er_ia_peut' ) || ! er_ia_peut() ) {
+			return;
+		}
+		wp_print_inline_script_tag( "try{if(!sessionStorage.getItem('er-entree')){document.documentElement.classList.add('er-entree');sessionStorage.setItem('er-entree','1');}}catch(e){}" );
 	}
 );
 
