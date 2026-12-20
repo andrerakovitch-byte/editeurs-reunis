@@ -182,7 +182,7 @@
 					return x.ref === r;
 				} )[ 0 ];
 				return el( 'li', { key: r },
-					el( 'span', { className: 'er-fiche__picto est-livre' }, el( Picto, { nom: 'livre' } ) ),
+					l && l.image ? el( 'img', { className: 'er-fiche__couv', src: l.image, alt: '' } ) : el( 'span', { className: 'er-fiche__picto est-livre' }, el( Picto, { nom: 'livre' } ) ),
 					el( 'span', { className: 'er-fiche__mots' }, el( 'span', null, l ? l.titre : r ), l && l.auteurs ? el( 'span', { className: 'er-fiche__discret' }, l.auteurs ) : null ),
 					el( 'button', { type: 'button', className: 'er-fiche__retirer', 'aria-label': M.retirer + ' : ' + ( l ? l.titre : r ), onClick: function () {
 						ecrire( refs.filter( function ( x ) {
@@ -534,12 +534,16 @@
 	var MG = R.marge || {};
 	var MM = MG.mots || {};
 	var MARGE = 'er-journal-marge/er-marge';
-	var ONGLETS = [ 'relecture', 'notes', 'langues', 'diffusion', 'publication' ];
+	var ONGLETS = [ 'relecture', 'notes', 'autour', 'langues', 'diffusion', 'publication' ];
 	var COULEURS = { orthographe: '#C0392B', grammaire: '#B07A1E', typographie: '#3F6E98', style: '#6E5B9E' };
 
 	var DESSINS = {
 		relecture: [ 'M3.75 13.5 6 7.5l2.25 6M4.5 11.75h3M10.5 7.5v6h2.25a1.5 1.5 0 0 0 0-3H10.5h1.9a1.5 1.5 0 0 0 0-3zM20.25 8.25a2.6 2.6 0 0 0-4.5 2.25 2.6 2.6 0 0 0 4.5 2.25', 'M9 17.25l2.25 2.25 4.5-4.5' ],
 		notes: [ 'M4.5 5.25h15v10.5h-8.25L7.5 19.5v-3.75h-3z' ],
+		autour: [ 'M10.5 13.5a3.75 3.75 0 0 0 5.3 0l3-3a3.75 3.75 0 0 0-5.3-5.3l-1 1', 'M13.5 10.5a3.75 3.75 0 0 0-5.3 0l-3 3a3.75 3.75 0 0 0 5.3 5.3l1-1' ],
+		livre: [ 'M6 3.75h11.25v16.5H7.5A1.5 1.5 0 0 1 6 18.75z', 'M6 17.25h11.25', 'M9.75 7.5h4.5' ],
+		personne: [ 'M12 4.75a3.5 3.5 0 1 1 0 7 3.5 3.5 0 0 1 0-7z', 'M5.25 20c0-3.75 3-6.25 6.75-6.25S18.75 16.25 18.75 20' ],
+		photo: [ 'M3.75 5.25h16.5v13.5H3.75z', 'M3.75 16.5l4.5-4.5 3.75 3.75 2.25-2.25 6 5.25', 'M15.75 7.75a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3z' ],
 		langues: [ 'M4.5 6h8.25M8.6 4.25V6M11 6c-.75 3.25-2.75 5.75-6.5 7M6.5 8.5c1 1.9 2.75 3.4 5 4.25', 'M12.75 20.25l3.75-9 3.75 9M14 17.25h5' ],
 		diffusion: [ 'M4.5 10v4h3l7.5 4.5v-13L7.5 10z', 'M18.25 9.5a3.5 3.5 0 0 1 0 5' ],
 		publication: [ 'M3.75 5.25h16.5v15H3.75z', 'M3.75 9.75h16.5M8.25 3v4.5M15.75 3v4.5' ],
@@ -1048,6 +1052,164 @@
 			gestes );
 	}
 
+	/* Autour : les livres et les personnes que le site liera, leur stock, les rencontres à venir ---------------- */
+
+	// Ce que le texte cite, lu par le serveur avec les règles du site (journal-marge.php) : partagé par la marge et le
+	// rail (son compteur).
+	var autour = { livres: [], personnes: [], rencontres: [], enCours: false, lu: null, quand: null, erreur: '' };
+	var ecoutesAutour = new Set();
+	function changerAutour( p ) {
+		autour = Object.assign( {}, autour, p );
+		ecoutesAutour.forEach( function ( f ) {
+			f();
+		} );
+	}
+	function useAutour() {
+		return useSync( function ( f ) {
+			ecoutesAutour.add( f );
+			return function () {
+				ecoutesAutour.delete( f );
+			};
+		}, function () {
+			return autour;
+		} );
+	}
+	function texteAutour() {
+		var ed = wp.data.select( 'core/editor' );
+		return ( ed.getEditedPostAttribute( 'excerpt' ) || '' ) + '\n' + ( ed.getEditedPostContent() || '' );
+	}
+	function lireAutour( forcer ) {
+		var html = texteAutour();
+		if ( autour.enCours || ( ! forcer && html === autour.lu ) ) {
+			return;
+		}
+		changerAutour( { enCours: true, erreur: '' } );
+		wp.apiFetch( { path: '/er/v1/journal/autour', method: 'POST', data: { html: html } } ).then( function ( r ) {
+			changerAutour( { enCours: false, lu: html, quand: new Date(), livres: r.livres || [], personnes: r.personnes || [], rencontres: r.rencontres || [] } );
+		}, function ( e ) {
+			changerAutour( { enCours: false, erreur: ( e && e.message ) || '' } );
+		} );
+	}
+
+	// Ce qui est déjà dans la fiche : les références des livres (er_livres), les personnes (la taxonomie « auteur »).
+	function useDansFiche() {
+		return useSelect( function ( s ) {
+			var t = s( 'core' ).getTaxonomy( 'auteur' );
+			var base = t && t.rest_base ? t.rest_base : 'auteur';
+			var ed = s( 'core/editor' );
+			return {
+				base: base,
+				refs: String( ( ed.getEditedPostAttribute( 'meta' ) || {} ).er_livres || '' ).split( ',' ).map( function ( r ) {
+					return r.trim();
+				} ).filter( Boolean ),
+				personnes: ed.getEditedPostAttribute( base ) || []
+			};
+		}, [] );
+	}
+	function livreDansFiche( f, l ) {
+		return f.refs.indexOf( l.ref ) >= 0 || f.refs.indexOf( String( l.id ) ) >= 0;
+	}
+	function ajouterALaFiche( f, livres, personnes ) {
+		var refs = f.refs.slice();
+		livres.forEach( function ( l ) {
+			if ( ! livreDansFiche( { refs: refs }, l ) ) {
+				refs.push( l.ref );
+			}
+		} );
+		var champs = { meta: { er_livres: refs.join( ',' ) } };
+		var ids = f.personnes.slice();
+		personnes.forEach( function ( p ) {
+			if ( ids.indexOf( p.id ) < 0 ) {
+				ids.push( p.id );
+			}
+		} );
+		champs[ f.base ] = ids;
+		editer( champs );
+	}
+
+	function MargeAutour() {
+		var x = useAutour();
+		var f = useDansFiche();
+		var sous = useState( 'tout' );
+		var contenu = useSelect( function ( s ) {
+			return s( 'core/editor' ).getEditedPostContent() + '|' + ( s( 'core/editor' ).getEditedPostAttribute( 'excerpt' ) || '' );
+		}, [] );
+		// Le texte change : on le relit deux secondes et demie après la dernière frappe.
+		useEffect( function () {
+			var t = window.setTimeout( function () {
+				lireAutour( false );
+			}, null === autour.lu ? 0 : 2500 );
+			return function () {
+				window.clearTimeout( t );
+			};
+		}, [ contenu ] );
+		var hors = {
+			livres: x.livres.filter( function ( l ) {
+				return ! livreDansFiche( f, l );
+			} ),
+			personnes: x.personnes.filter( function ( p ) {
+				return f.personnes.indexOf( p.id ) < 0;
+			} )
+		};
+		var alertes = x.livres.filter( function ( l ) {
+			return l.stock && l.stock.alerte;
+		} );
+		var items = [
+			{ cle: 'tout', mot: MM.tout },
+			{ cle: 'liens', mot: MM.liens, n: x.livres.length + x.personnes.length },
+			{ cle: 'agenda', mot: MM.agenda, n: x.rencontres.length },
+			{ cle: 'stock', mot: MM.stock, n: alertes.length || '' }
+		];
+		var voir = function ( c ) {
+			return 'tout' === sous[ 0 ] || c === sous[ 0 ];
+		};
+		var dans = function ( oui, ajouter ) {
+			return oui ? el( 'span', { className: 'er-autour__dans' }, el( Dessin, { nom: 'coche', taille: 14, trait: 2 } ), MM.dansLaFiche )
+				: el( 'button', { type: 'button', className: 'er-marge__lien', onClick: ajouter }, MM.ajouterFiche );
+		};
+		var vignette = function ( l ) {
+			return l.image ? el( 'img', { className: 'er-autour__couv', src: l.image, alt: '' } ) : el( 'span', { className: 'er-autour__couv est-vide' }, el( Dessin, { nom: 'livre', taille: 13 } ) );
+		};
+		var rien = ! x.enCours && null !== x.lu && ! x.livres.length && ! x.personnes.length;
+		return el( 'div', null,
+			el( SousMenu, { items: items, actif: sous[ 0 ], choisir: sous[ 1 ] } ),
+			el( 'p', { className: 'er-marge__ligne' },
+				el( 'span', { className: 'er-marge__discret' }, x.enCours ? MM.lecture : ( x.quand ? MM.reluFautes.replace( '%s', lHeure( x.quand ) ) : '' ) ),
+				hors.livres.length + hors.personnes.length > 1 ? el( 'button', { type: 'button', className: 'er-marge__lien', onClick: function () {
+					ajouterALaFiche( f, hors.livres, hors.personnes );
+				} }, MM.toutAjouter ) : null ),
+			x.erreur ? el( 'p', { className: 'er-marge__alerte' }, x.erreur ) : null,
+			rien ? el( 'p', { className: 'er-marge__vide' }, MM.rienAutour ) : null,
+			voir( 'liens' ) && x.livres.length ? el( 'div', null, el( 'h3', { className: 'er-marge__titre' }, MM.livresCites ),
+				x.livres.map( function ( l ) {
+					return el( 'div', { key: l.id, className: 'er-autour' }, vignette( l ),
+						el( 'span', { className: 'er-autour__mots' }, el( 'em', { className: 'er-autour__titre' }, l.titre ), el( 'span', { className: 'er-autour__sous' }, l.auteurs ) ),
+						dans( livreDansFiche( f, l ), function () {
+							ajouterALaFiche( f, [ l ], [] );
+						} ) );
+				} ) ) : null,
+			voir( 'liens' ) && x.personnes.length ? el( 'div', null, el( 'h3', { className: 'er-marge__titre' }, MM.personnesCitees ),
+				x.personnes.map( function ( p ) {
+					return el( 'div', { key: p.id, className: 'er-autour' }, el( 'span', { className: 'er-autour__visage' }, el( Dessin, { nom: 'personne', taille: 14 } ) ),
+						el( 'span', { className: 'er-autour__mots' }, el( 'span', null, p.nom ), p.lien ? el( 'a', { className: 'er-autour__sous', href: p.lien, target: '_blank', rel: 'noopener' }, MM.encyclopedie ) : null ),
+						dans( f.personnes.indexOf( p.id ) >= 0, function () {
+							ajouterALaFiche( f, [], [ p ] );
+						} ) );
+				} ) ) : null,
+			voir( 'agenda' ) && ( x.rencontres.length || 'agenda' === sous[ 0 ] ) ? el( 'div', null, el( 'h3', { className: 'er-marge__titre' }, MM.agenda ),
+				x.rencontres.length ? x.rencontres.map( function ( r ) {
+					return el( 'div', { key: r.id, className: 'er-autour' }, el( 'span', { className: 'er-autour__visage' }, el( Dessin, { nom: 'publication', taille: 14 } ) ),
+						el( 'span', { className: 'er-autour__mots' }, el( 'span', null, r.titre ), el( 'span', { className: 'er-autour__sous' }, r.quand ) ),
+						r.lien ? el( 'a', { className: 'er-marge__lien', href: r.lien, target: '_blank', rel: 'noopener' }, MM.ouvrir ) : null );
+				} ) : el( 'p', { className: 'er-marge__discret' }, MM.aucuneRencontre ) ) : null,
+			voir( 'stock' ) && x.livres.length ? el( 'div', null, el( 'h3', { className: 'er-marge__titre' }, MM.stock ),
+				x.livres.map( function ( l ) {
+					return el( 'div', { key: l.id, className: 'er-autour' }, vignette( l ),
+						el( 'span', { className: 'er-autour__mots' }, el( 'em', { className: 'er-autour__titre' }, l.titre ),
+							el( 'span', { className: 'er-autour__sous' + ( l.stock && l.stock.alerte ? ' est-alerte' : '' ) }, l.stock ? l.stock.texte : '' ) ) );
+				} ) ) : null );
+	}
+
 	/* La marge : son contenu, son rail ------------------------------------------------------------------------ */
 
 	function useComptes() {
@@ -1057,8 +1219,15 @@
 			return 'ici' === l.etat;
 		} )[ 0 ];
 		var autre = ici && 'ru' === ici.code ? 'fr' : 'ru';
+		var x = useAutour();
+		var f = useDansFiche();
 		return {
 			relecture: rem.items.length,
+			autour: x.livres.filter( function ( l ) {
+				return ! livreDansFiche( f, l );
+			} ).length + x.personnes.filter( function ( p ) {
+				return f.personnes.indexOf( p.id ) < 0;
+			} ).length,
 			notes: RL && 'pending' === a.statutEnregistre && RL.relecteur && ! RL.moi ? 1 : 0,
 			langues: ( R.langues || [] ).filter( function ( l ) {
 				return 'a_traduire' === l.etat && autre === l.code;
@@ -1071,7 +1240,7 @@
 	function Marge() {
 		var o = useOnglet();
 		var n = useComptes();
-		var contenus = { relecture: MargeRelecture, notes: MargeNotes, langues: MargeLangues, diffusion: MargeDiffusion, publication: MargePublication };
+		var contenus = { relecture: MargeRelecture, notes: MargeNotes, autour: MargeAutour, langues: MargeLangues, diffusion: MargeDiffusion, publication: MargePublication };
 		return el( 'div', { className: 'er-marge' },
 			el( 'div', { className: 'er-marge__corps', role: 'tabpanel' }, el( contenus[ o ] || MargeRelecture ) ),
 			el( 'nav', { className: 'er-marge__rail', 'aria-label': MM.marge }, ONGLETS.map( function ( cle ) {
@@ -1092,6 +1261,214 @@
 			return el( wp.element.Fragment, null,
 				PluginSidebarMoreMenuItem ? el( PluginSidebarMoreMenuItem, { target: 'er-marge', icon: el( Dessin, { nom: 'marge' } ) }, MM.marge ) : null,
 				el( PluginSidebar, { name: 'er-marge', title: MM.marge, icon: el( Dessin, { nom: 'marge' } ), className: 'er-marge-panneau' }, el( Marge ) ) );
+		}
+	} );
+
+	/* La fiche à gauche du texte ; le genre, le chapô, la photo de une dans la page (proposition E) ------------- */
+
+	// La colonne de gauche vit hors du cadre de la page, posée sur sa marge gauche, et ne défile pas (comme la fiche
+	// d'un article sur le site) ; le genre, le chapô et la photo vivent dans le cadre, autour du titre.
+	var noeudColonne = null;
+	function trouverColonne() {
+		var ve = document.querySelector( '.editor-visual-editor' );
+		if ( ! ve ) {
+			return null;
+		}
+		if ( ! noeudColonne || noeudColonne.parentNode !== ve ) {
+			noeudColonne = noeudColonne || document.createElement( 'div' );
+			noeudColonne.className = 'er-colonne';
+			ve.appendChild( noeudColonne );
+		}
+		return noeudColonne;
+	}
+	var noeudsPage = null;
+	function trouverPage() {
+		var cadre = document.querySelector( 'iframe[name="editor-canvas"]' );
+		var doc = cadre ? cadre.contentDocument : document;
+		var h1 = doc ? doc.querySelector( '.editor-post-title, .wp-block-post-title' ) : null;
+		if ( ! h1 ) {
+			return null;
+		}
+		var titre = h1.closest( '.editor-editor-canvas__post-title-wrapper, .edit-post-visual-editor__post-title-wrapper' ) || h1;
+		var n = noeudsPage && noeudsPage.doc === doc ? noeudsPage : { doc: doc, dessus: doc.createElement( 'div' ), dessous: doc.createElement( 'div' ) };
+		n.dessus.className = 'er-dans-page est-dessus';
+		n.dessous.className = 'er-dans-page est-dessous';
+		if ( titre.previousSibling !== n.dessus ) {
+			titre.parentNode.insertBefore( n.dessus, titre );
+		}
+		if ( titre.nextSibling !== n.dessous ) {
+			titre.parentNode.insertBefore( n.dessous, titre.nextSibling );
+		}
+		noeudsPage = n;
+		return n;
+	}
+	function useNoeud( trouver ) {
+		var s = useState( null );
+		useEffect( function () {
+			var verifier = function () {
+				var n = trouver();
+				s[ 1 ]( function ( avant ) {
+					return avant === n ? avant : n;
+				} );
+			};
+			verifier();
+			var t = window.setInterval( verifier, 800 );
+			return function () {
+				window.clearInterval( t );
+			};
+		}, [] );
+		return s[ 0 ];
+	}
+
+	function paraitraTexte( a ) {
+		var etat = etatDe( a.statutEnregistre );
+		if ( 'publie' === etat || 'programme' === etat ) {
+			var d = String( a.date || '' );
+			return ( 'publie' === etat ? MM.paruCourt : MM.programmeCourt ).replace( '%s', jourLong( d.slice( 0, 10 ) ) + ', ' + heureCourte( d.slice( 11, 16 ) ) );
+		}
+		if ( a.meta.er_prevu ) {
+			return jourLong( a.meta.er_prevu ) + ', ' + heureCourte( a.meta.er_heure || MG.heure || '09:00' );
+		}
+		return MM.pasDeDate;
+	}
+
+	function Colonne() {
+		var a = useArticle();
+		var Termes = E.PostTaxonomiesFlatTermSelector;
+		return el( 'div', { className: 'er-colonne__corps' },
+			el( 'div', { className: 'er-colonne__ligne' },
+				el( 'label', { className: 'er-colonne__etiquette', htmlFor: 'er-colonne-signature' }, MM.texteDe ),
+				el( 'input', { id: 'er-colonne-signature', className: 'er-colonne__valeur', type: 'text', placeholder: MM.signature, value: a.meta.er_signature || '', onChange: function ( e ) {
+					editerMeta( 'er_signature', e.target.value );
+				} } ) ),
+			el( 'div', { className: 'er-colonne__ligne' },
+				el( 'span', { className: 'er-colonne__etiquette' }, MM.paraitraCol ),
+				el( 'button', { type: 'button', className: 'er-colonne__valeur est-bouton', onClick: function () {
+					ouvrirMarge( 'publication' );
+				} }, paraitraTexte( a ) ) ),
+			el( 'div', { className: 'er-colonne__livres' }, el( Livres, { a: a } ) ),
+			Termes ? el( 'div', { className: 'er-colonne__termes' }, el( Termes, { slug: 'auteur' } ) ) : null,
+			Termes ? el( 'div', { className: 'er-colonne__termes' }, el( Termes, { slug: 'er_sujet' } ) ) : null );
+	}
+
+	// Le genre, au-dessus du titre : « Critique ⌄ ».
+	function Genre_page() {
+		var a = useArticle();
+		return el( 'label', { className: 'er-genre-page' },
+			el( 'span', { className: 'screen-reader-text' }, M.genre ),
+			el( 'select', { value: a.genres.length ? String( a.genres[ 0 ] ) : '', onChange: function ( e ) {
+				editer( { er_genre: e.target.value ? [ parseInt( e.target.value, 10 ) ] : [] } );
+			} },
+				el( 'option', { value: '' }, MM.genreVide ),
+				a.listeGenres.map( function ( t ) {
+					return el( 'option', { key: t.id, value: String( t.id ) }, t.name );
+				} ) ) );
+	}
+
+	// Une zone de texte qui grandit avec ce qu'on y écrit.
+	function Grandit( props ) {
+		var ref = wp.element.useRef( null );
+		useEffect( function () {
+			var t = ref.current;
+			if ( t ) {
+				t.style.height = 'auto';
+				t.style.height = t.scrollHeight + 'px';
+			}
+		} );
+		return el( 'textarea', Object.assign( { ref: ref, rows: 1 }, props ) );
+	}
+
+	function Une_page() {
+		var a = useArticle();
+		var m = a.media;
+		var legende = m && m.caption ? ( undefined !== m.caption.raw ? m.caption.raw : String( m.caption.rendered || '' ).replace( /<[^>]+>/g, '' ).trim() ) : '';
+		var credit = m && m.meta ? ( m.meta.er_credit || '' ) : '';
+		var l = useState( legende );
+		var c = useState( credit );
+		useEffect( function () {
+			l[ 1 ]( legende );
+			c[ 1 ]( credit );
+		}, [ a.image, legende, credit ] );
+		var choisir = function () {
+			var media = window.wp && window.wp.media;
+			if ( ! media ) {
+				return;
+			}
+			var cadre = media( { title: MM.choisirImage, button: { text: MM.utiliser }, library: { type: 'image' }, multiple: false } );
+			cadre.on( 'select', function () {
+				var x = cadre.state().get( 'selection' ).first();
+				if ( x ) {
+					editer( { featured_media: x.get( 'id' ) } );
+				}
+			} );
+			cadre.open();
+		};
+		var garder = function ( champs ) {
+			wp.data.dispatch( 'core' ).saveEntityRecord( 'root', 'media', Object.assign( { id: a.image }, champs ) );
+		};
+		if ( ! a.image ) {
+			return el( 'button', { type: 'button', className: 'er-une-page est-vide', onClick: choisir }, el( Dessin, { nom: 'photo', taille: 26 } ), el( 'span', null, MM.choisirImage ) );
+		}
+		var src = m ? ( ( m.media_details && m.media_details.sizes && ( m.media_details.sizes.large || m.media_details.sizes.medium_large ) ) || {} ).source_url || m.source_url : '';
+		return el( 'figure', { className: 'er-une-page' },
+			src ? el( 'img', { src: src, alt: '' } ) : el( 'div', { className: 'er-une-page__vide' } ),
+			el( 'figcaption', { className: 'er-une-page__bas' },
+				el( 'input', { className: 'er-une-page__legende', type: 'text', placeholder: MM.legende, value: l[ 0 ], onChange: function ( e ) {
+					l[ 1 ]( e.target.value );
+				}, onBlur: function () {
+					if ( l[ 0 ].trim() !== legende ) {
+						garder( { caption: l[ 0 ].trim() } );
+					}
+				} } ),
+				el( 'input', { className: 'er-une-page__credit' + ( credit ? '' : ' est-manque' ), type: 'text', placeholder: MM.creditPlace, value: c[ 0 ], onChange: function ( e ) {
+					c[ 1 ]( e.target.value );
+				}, onBlur: function () {
+					if ( c[ 0 ].trim() !== credit ) {
+						garder( { meta: { er_credit: c[ 0 ].trim() } } );
+					}
+				} } ),
+				el( 'span', { className: 'er-une-page__gestes' },
+					el( 'button', { type: 'button', onClick: choisir }, MM.changer ),
+					el( 'button', { type: 'button', onClick: function () {
+						editer( { featured_media: 0 } );
+					} }, MM.retirerImage ) ) ) );
+	}
+
+	function Dessous_page() {
+		var a = useArticle();
+		return el( wp.element.Fragment, null,
+			el( Grandit, { className: 'er-chapo-page', placeholder: MM.chapo, value: a.chapo.replace( /<[^>]+>/g, '' ), 'aria-label': MM.chapo, onChange: function ( e ) {
+				editer( { excerpt: e.target.value } );
+			} } ),
+			el( Une_page ) );
+	}
+
+	function DansLaPage() {
+		var colonne = useNoeud( trouverColonne );
+		var page = useNoeud( trouverPage );
+		// La colonne ne s'affiche que si la page a la place de la porter (la même mesure, dans le cadre, la décale).
+		useEffect( function () {
+			if ( ! colonne || ! window.ResizeObserver ) {
+				return undefined;
+			}
+			var o = new window.ResizeObserver( function () {
+				colonne.classList.toggle( 'est-visible', colonne.parentNode && colonne.parentNode.clientWidth >= 960 );
+			} );
+			o.observe( colonne.parentNode );
+			return function () {
+				o.disconnect();
+			};
+		}, [ colonne ] );
+		var createPortal = wp.element.createPortal;
+		return el( wp.element.Fragment, null,
+			colonne ? createPortal( el( Colonne ), colonne ) : null,
+			page ? createPortal( el( Genre_page ), page.dessus ) : null,
+			page ? createPortal( el( Dessous_page ), page.dessous ) : null );
+	}
+
+	wp.plugins.registerPlugin( 'er-journal-page', {
+		render: function () {
+			return el( DansLaPage );
 		}
 	} );
 
@@ -1135,6 +1512,10 @@
 				if ( relecture.notes.length ) {
 					souligner();
 				}
+				// Ce que le texte cite, pour le compteur d'« Autour ».
+				window.setTimeout( function () {
+					lireAutour( false );
+				}, 1500 );
 			}, 300 );
 		} );
 	} );

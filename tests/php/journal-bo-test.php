@@ -104,8 +104,9 @@ function test_journal_bo_les_livres_de_la_fiche() {
 	$GLOBALS['er_test_termes_de'][9101]['auteur'] = array( 'Alexandre Soljenitsyne' );
 	$livres = er_jnl_livres_de( '9101, 9101, 404' );
 	egal( 2, count( $livres ), 'une référence en double ne compte qu’une fois' );
+	unset( $livres[0]['image'] );
 	egal( array( 'ref' => '9101', 'id' => 9101, 'titre' => 'L’Archipel du Goulag', 'auteurs' => 'Alexandre Soljenitsyne' ), $livres[0], 'la référence sous laquelle l’article le cite' );
-	egal( array( 'ref' => '404', 'id' => 0, 'titre' => '404', 'auteurs' => '' ), $livres[1], 'une référence qui ne mène à rien reste' );
+	egal( array( 'ref' => '404', 'id' => 0, 'titre' => '404', 'auteurs' => '', 'image' => '' ), $livres[1], 'une référence qui ne mène à rien reste' );
 	egal( '9782020021180', er_jnl_livre( 9101 )['ref'], 'un livre ajouté se cite par sa référence' );
 	unset( $GLOBALS['er_test_articles'][9101], $GLOBALS['er_test_termes_de'][9101] );
 }
@@ -179,4 +180,24 @@ function test_journal_bo_les_boutons_de_wordpress_s_appellent_enregistrer() {
 	vrai( false !== strpos( $js, 'i18n.gettext_default' ), 'le filtre des traductions de WordPress' );
 	vrai( false !== strpos( $js, '"Save draft"' ) && false !== strpos( $js, '"Update"' ), 'les boutons du brouillon et de l’article paru' );
 	vrai( false !== strpos( $js, 'Enregistrer' ), 'leur nouveau nom' );
+}
+
+function test_journal_bo_autour_ce_que_le_texte_cite() {
+	$html = '<p>Lire <em><a class="er-lien-livre" href="https://x.test/l/" data-livre="12">L’Archipel</a></em> de '
+		. '<a class="er-lien-nom" href="https://er.invalid/personne/7">Soljenitsyne</a>, puis '
+		. '<a class="er-lien-livre" href="https://x.test/m/" data-livre="30">Tchevengour</a> et encore '
+		. '<a class="er-lien-nom" href="https://er.invalid/personne/7">Soljenitsyne</a>.</p>';
+	egal( array( 'livres' => array( 12, 30 ), 'personnes' => array( 7 ) ), er_jnl_autour_lus( $html ), 'dans l’ordre, chacun une fois' );
+	egal( array( 'livres' => array(), 'personnes' => array() ), er_jnl_autour_lus( '<p>Rien.</p>' ) );
+}
+
+function test_journal_bo_autour_le_stock_d_un_livre() {
+	egal( 'épuisé', er_jnl_stock_texte( 'outofstock', null )['texte'] );
+	vrai( er_jnl_stock_texte( 'outofstock', null )['alerte'], 'un livre épuisé alerte' );
+	egal( 'en stock', er_jnl_stock_texte( 'instock', null )['texte'], 'la boutique ne compte pas ses livres' );
+	egal( '1 exemplaire', er_jnl_stock_texte( 'instock', 1 )['texte'] );
+	vrai( er_jnl_stock_texte( 'instock', 1 )['alerte'], 'un seul exemplaire alerte' );
+	egal( '4 exemplaires', er_jnl_stock_texte( 'instock', 4 )['texte'] );
+	vrai( ! er_jnl_stock_texte( 'instock', 4 )['alerte'], 'quatre, non' );
+	egal( 'en commande', er_jnl_stock_texte( 'onbackorder', null )['texte'] );
 }

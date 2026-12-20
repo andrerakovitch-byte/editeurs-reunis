@@ -34,6 +34,7 @@ function er_jnl_livre( $id, $ref = '' ) {
 		'id'      => (int) $id,
 		'titre'   => html_entity_decode( (string) $p->post_title, ENT_QUOTES, 'UTF-8' ),
 		'auteurs' => is_wp_error( $auteurs ) ? '' : implode( ', ', $auteurs ),
+		'image'   => (string) get_the_post_thumbnail_url( $id, 'thumbnail' ),
 	);
 }
 
@@ -53,6 +54,7 @@ function er_jnl_livres_de( $refs ) {
 			'id'      => 0,
 			'titre'   => $ref,
 			'auteurs' => '',
+			'image'   => '',
 		);
 	}
 	return $livres;
@@ -262,6 +264,25 @@ add_action(
 			. '.editor-styles-wrapper :is(em,i,cite){font-family:' . $gar . ';font-style:italic}'
 			. '.editor-styles-wrapper blockquote{border-left:1px solid #DBD9D4;padding-left:20px}.editor-styles-wrapper blockquote p{font-style:italic;text-align:start}'
 			. '.editor-styles-wrapper :is(strong,b){font-weight:600}'
+			// La fiche, à gauche de la page quand elle a la place (journal-editeur.js, « Colonne ») : le texte se décale.
+			. '@media (min-width:960px){.editor-styles-wrapper{padding-left:250px!important}}'
+			// Le genre au-dessus du titre, le chapô et la photo de une dessous : sur la colonne du texte.
+			. '.er-dans-page{box-sizing:border-box;max-width:calc(662px + var(--wp--style--root--padding-left,0px) + var(--wp--style--root--padding-right,0px));margin:0 auto;padding:0 var(--wp--style--root--padding-right,0px) 0 var(--wp--style--root--padding-left,0px);font-family:Inter,system-ui,sans-serif}'
+			. '.er-dans-page.est-dessus{padding-top:8px}'
+			. '.er-genre-page select{appearance:none;-webkit-appearance:none;margin:0;padding:0 18px 0 0;border:0;background:transparent url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2712%27 height=%2712%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27%236B6B66%27 stroke-width=%272.4%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Cpath d=%27M7 10l5 5 5-5%27/%3E%3C/svg%3E") no-repeat right center;font:600 13px/1.4 Inter,system-ui,sans-serif;color:#6B6B66;cursor:pointer}'
+			. '.er-genre-page select:focus-visible{outline:2px solid #4F6AD8;outline-offset:2px}'
+			. '.er-chapo-page{display:block;box-sizing:border-box;width:100%;margin:18px 0 0;padding:0;border:0;background:transparent;resize:none;overflow:hidden;font-family:' . $gar . ';font-size:28px;line-height:1.18;letter-spacing:-.012em;color:#1C1C1C}'
+			. '.er-chapo-page::placeholder{color:#A8A59E}.er-chapo-page:focus{outline:0}'
+			. '.er-une-page{margin:24px 0 8px;padding:0}.er-une-page img{display:block;width:100%;height:auto}'
+			. '.er-une-page.est-vide{display:flex;align-items:center;justify-content:center;gap:10px;box-sizing:border-box;width:100%;height:120px;border:1px dashed #B9B5AC;background:transparent;font:500 13.5px Inter,system-ui,sans-serif;color:#6B6B66;cursor:pointer}'
+			. '.er-une-page.est-vide:hover{border-style:solid;border-color:#3F6E98;color:#3F6E98}'
+			. '.er-une-page__bas{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin-top:9px}'
+			. '.er-une-page__bas input{min-width:0;margin:0;padding:2px 0;border:0;border-bottom:1px dashed transparent;background:transparent;font:13px/1.4 Inter,system-ui,sans-serif;color:#4A4A48}'
+			. '.er-une-page__bas input:hover,.er-une-page__bas input:focus{border-bottom-color:#A8A59E;outline:0}'
+			. '.er-une-page__legende{flex:1 1 200px;font-family:' . $gar . '!important;font-size:16px!important;font-style:italic;color:#6B6B66!important}'
+			. '.er-une-page__credit{flex:0 1 220px}.er-une-page__credit.est-manque{border-bottom-color:#B07A1E!important}'
+			. '.er-une-page__gestes{display:flex;gap:12px;margin-left:auto}'
+			. '.er-une-page__gestes button{padding:0;border:0;background:none;font:600 12.5px Inter,system-ui,sans-serif;color:#3F6E98;cursor:pointer}'
 			// Les remarques de BerdIAev (J4) : un fond ocre sur un fait à vérifier, un souligné bleu sur une tournure.
 			. '.editor-styles-wrapper mark.annotation-text-er-ia-fait{background:#F6E7C8;color:inherit;box-shadow:inset 0 -1.5px 0 #B07A1E}'
 			. '.editor-styles-wrapper mark.annotation-text-er-ia-langue{background:transparent;color:inherit;text-decoration:underline;text-decoration-color:#4F6AD8;text-decoration-thickness:1.5px;text-underline-offset:4px}';

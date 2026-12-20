@@ -844,9 +844,14 @@ Dessiné sur le canevas « Le site au propre », page « Le back-office » (17 d
   `journal-marge.php`, `assets/css/journal-editeur.css`, `assets/js/journal-editeur.js`) : la page qu'on écrit comme
   sur le site, le titre et le texte en Garamond, le texte justifié et coupé, sur 662 px. « Fiche » : le genre, les
   sujets, la signature, le jour prévu ; l'image de une et son crédit ; les livres du catalogue (cherchés par titre ou
-  ISBN, gardés dans `er_livres`) et les personnes ; les langues. « Marge », à droite du texte, avec un rail
-  d'onglets : **Relecture** (les fautes et les remarques de BerdIAev dans un seul fil, dans l'ordre du texte, avec un
-  sous-menu tout, fautes, BerdIAev, style), **Notes** (le mot de qui propose, le renvoi avec ses notes, les versions),
+  ISBN, gardés dans `er_livres`) et les personnes ; les langues. Quand la page a la place (960 px), la fiche se pose
+  à gauche du texte et ne défile pas : le texte (la signature), « Paraîtra » (qui ouvre la marge « Publication »), les
+  livres avec leur couverture, les personnes, les sujets ; dans la page, le genre au-dessus du titre, le chapô sous le
+  titre, la photo de une avec sa légende et son crédit. « Marge », à droite du texte, avec un rail d'onglets :
+  **Relecture** (les fautes et les remarques de BerdIAev dans un seul fil, dans l'ordre du texte, avec un
+  sous-menu tout, fautes, BerdIAev, style), **Notes** (le mot de qui propose, le renvoi avec ses notes, les versions), **Autour** (les livres du catalogue
+  et les personnes que le site liera dans le texte, lus par les mêmes règles que le site, à ajouter à la fiche d'un
+  geste ; leur stock ; les rencontres à venir qui s'y rattachent : `er/v1/journal/autour`),
   **Langues**, **Diffusion** (la lettre `er_lettre`, les réseaux `er_reseaux`), **Publication** (l'état, les créneaux
   de parution des trois semaines qui viennent avec ce qui y est déjà prévu, le jour et l'heure `er_prevu`
   `er_heure`, les versions traduites qui paraissent en même temps, la une, ce qui manque ; « Programmer pour… »,

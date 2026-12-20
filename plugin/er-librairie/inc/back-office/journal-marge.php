@@ -190,6 +190,7 @@ function er_jnl_marge_donnees( $post ) {
 			'onglets'      => array(
 				'relecture'   => __( 'Relecture', 'er-librairie' ),
 				'notes'       => __( 'Notes', 'er-librairie' ),
+				'autour'      => __( 'Autour', 'er-librairie' ),
 				'langues'     => __( 'Langues', 'er-librairie' ),
 				'diffusion'   => __( 'Diffusion', 'er-librairie' ),
 				'publication' => __( 'Publication', 'er-librairie' ),
@@ -245,7 +246,231 @@ function er_jnl_marge_donnees( $post ) {
 			'comparer'     => __( 'Comparer', 'er-librairie' ),
 			'aucuneVersion' => __( 'Une seule version pour l’instant.', 'er-librairie' ),
 			'lettreReseaux' => __( 'où l’annoncer', 'er-librairie' ),
+			// Autour.
+			'liens'        => __( 'liens', 'er-librairie' ),
+			'agenda'       => __( 'agenda', 'er-librairie' ),
+			'stock'        => __( 'stock', 'er-librairie' ),
+			'livresCites'  => __( 'livres du catalogue', 'er-librairie' ),
+			'personnesCitees' => __( 'personnes', 'er-librairie' ),
+			'dansLaFiche'  => __( 'dans la fiche', 'er-librairie' ),
+			'ajouterFiche' => __( 'Ajouter à la fiche', 'er-librairie' ),
+			'toutAjouter'  => __( 'Tout ajouter à la fiche', 'er-librairie' ),
+			'encyclopedie' => __( 'l’encyclopédie', 'er-librairie' ),
+			'ouvrir'       => __( 'Ouvrir', 'er-librairie' ),
+			'lecture'      => __( 'lecture du texte…', 'er-librairie' ),
+			'rienAutour'   => __( 'Ni livre du catalogue ni personne du site dans le texte.', 'er-librairie' ),
+			'aucuneRencontre' => __( 'Pas de rencontre à venir autour de ces livres ni de ces personnes.', 'er-librairie' ),
+			// La fiche à gauche, et dans la page.
+			'texteDe'      => __( 'Texte', 'er-librairie' ),
+			'signature'    => __( 'la signature', 'er-librairie' ),
+			'paraitraCol'  => __( 'Paraîtra', 'er-librairie' ),
+			'pasDeDate'    => __( 'pas encore de date', 'er-librairie' ),
+			/* translators: %s: la date */
+			'paruCourt'    => __( 'paru le %s', 'er-librairie' ),
+			/* translators: %s: la date */
+			'programmeCourt' => __( 'programmé pour le %s', 'er-librairie' ),
+			'genreVide'    => __( 'Genre', 'er-librairie' ),
+			'chapo'        => __( 'Le chapô', 'er-librairie' ),
+			'choisirImage' => __( 'Choisir l’image de une', 'er-librairie' ),
+			'utiliser'     => __( 'Utiliser cette image', 'er-librairie' ),
+			'changer'      => __( 'Changer', 'er-librairie' ),
+			'retirerImage' => __( 'Retirer', 'er-librairie' ),
+			'legende'      => __( 'Légende de la photo', 'er-librairie' ),
+			'creditPlace'  => __( 'Photo : …', 'er-librairie' ),
 			'notesEquipe'  => __( 'le mot', 'er-librairie' ),
 		),
 	);
 }
+
+/* Autour : ce que l'article cite (les livres du catalogue, les personnes), leur stock, les rencontres à venir -------- */
+
+/**
+ * Les livres et les personnes qu'un texte lié cite, dans l'ordre, chacun une fois : les liens qu'y ont posés les titres
+ * liés (data-livre) et les noms liés (une adresse en https://er.invalid/personne/…, voir er_jnl_autour()).
+ *
+ * @param string $html Le texte, ses liens posés.
+ * @return array{livres: int[], personnes: int[]}
+ */
+function er_jnl_autour_lus( $html ) {
+	$livres    = array();
+	$personnes = array();
+	if ( preg_match_all( '#<a class="er-lien-livre"[^>]*\bdata-livre="(\d+)"#', (string) $html, $m ) ) {
+		$livres = array_values( array_unique( array_map( 'intval', $m[1] ) ) );
+	}
+	if ( preg_match_all( '#<a class="er-lien-nom" href="https://er\.invalid/personne/(\d+)"#', (string) $html, $m ) ) {
+		$personnes = array_values( array_unique( array_map( 'intval', $m[1] ) ) );
+	}
+	return array(
+		'livres'    => $livres,
+		'personnes' => $personnes,
+	);
+}
+
+/**
+ * Ce qu'on sait du stock d'un livre : en stock (et combien, si la boutique les compte), épuisé, en commande.
+ *
+ * @param string   $statut  instock, outofstock, onbackorder.
+ * @param int|null $nombre  Combien, si la boutique les compte.
+ * @return array{etat: string, texte: string, alerte: bool}
+ */
+function er_jnl_stock_texte( $statut, $nombre ) {
+	if ( 'outofstock' === $statut ) {
+		return array(
+			'etat'   => 'epuise',
+			'texte'  => __( 'épuisé', 'er-librairie' ),
+			'alerte' => true,
+		);
+	}
+	if ( 'onbackorder' === $statut ) {
+		return array(
+			'etat'   => 'commande',
+			'texte'  => __( 'en commande', 'er-librairie' ),
+			'alerte' => true,
+		);
+	}
+	if ( null !== $nombre ) {
+		return array(
+			'etat'   => 'stock',
+			/* translators: %d: un nombre d'exemplaires */
+			'texte'  => sprintf( _n( '%d exemplaire', '%d exemplaires', max( 1, (int) $nombre ), 'er-librairie' ), (int) $nombre ),
+			'alerte' => (int) $nombre <= 1,
+		);
+	}
+	return array(
+		'etat'   => 'stock',
+		'texte'  => __( 'en stock', 'er-librairie' ),
+		'alerte' => false,
+	);
+}
+
+/**
+ * Les rencontres à venir qui touchent aux livres ou aux personnes d'un article : un livre lié à la rencontre, un
+ * intervenant qui est l'une des personnes.
+ *
+ * @param int[] $livres    Les livres.
+ * @param int[] $personnes Les personnes (termes « auteur »).
+ * @return array[] id, titre, quand, lien.
+ */
+function er_jnl_rencontres_liees( $livres, $personnes ) {
+	if ( ! defined( 'ER_EVT' ) || ( ! $livres && ! $personnes ) ) {
+		return array();
+	}
+	$seuil = function_exists( 'er_bo_evt_seuil' ) ? er_bo_evt_seuil() : gmdate( 'Y-m-d H:i' );
+	$ids   = get_posts(
+		array(
+			'post_type'   => ER_EVT,
+			'post_status' => array( 'publish', 'future' ),
+			'numberposts' => 60,
+			'fields'      => 'ids',
+			'lang'        => '',
+			'meta_key'    => 'er_debut', // phpcs:ignore WordPress.DB.SlowDBQuery
+			'orderby'     => 'meta_value',
+			'order'       => 'ASC',
+			'meta_query'  => array( array( 'key' => 'er_debut', 'value' => $seuil, 'compare' => '>=' ) ), // phpcs:ignore WordPress.DB.SlowDBQuery
+		)
+	);
+	$liees = array();
+	foreach ( $ids as $id ) {
+		$touche = false;
+		foreach ( er_jnl_livres_de( (string) get_post_meta( $id, 'er_livres', true ) ) as $l ) {
+			$touche = $touche || in_array( (int) $l['id'], $livres, true );
+		}
+		$intervenants = wp_get_post_terms( $id, 'er_intervenant' );
+		foreach ( is_wp_error( $intervenants ) ? array() : $intervenants as $t ) {
+			$auteur = function_exists( 'er_evt_personne' ) ? er_evt_personne( $t ) : null;
+			$touche = $touche || ( $auteur && in_array( (int) $auteur->term_id, $personnes, true ) );
+		}
+		if ( $touche ) {
+			$liees[] = array(
+				'id'    => (int) $id,
+				'titre' => html_entity_decode( get_the_title( $id ), ENT_QUOTES, 'UTF-8' ),
+				'quand' => function_exists( 'er_evt_quand' ) ? er_evt_quand( $id ) : '',
+				'lien'  => (string) get_edit_post_link( $id, 'raw' ),
+			);
+		}
+		if ( count( $liees ) >= 4 ) {
+			break;
+		}
+	}
+	return $liees;
+}
+
+/**
+ * Autour d'un article : les livres et les personnes que le site liera dans son texte (les mêmes règles que sur le
+ * site : liens-livres.php, liens-personnes.php), le stock de chaque livre, les rencontres à venir qui s'y rattachent.
+ *
+ * @param string $html Le texte de l'article (ses blocs, le chapô).
+ * @return array{livres: array[], personnes: array[], rencontres: array[]}
+ */
+function er_jnl_autour( $html ) {
+	$lie = (string) $html;
+	if ( function_exists( 'er_lier_titres' ) ) {
+		er_liens_deja( null, true );
+		$lie = er_lier_titres( $lie );
+	}
+	if ( function_exists( 'er_noms_morceau' ) && function_exists( 'er_liens_parcourir' ) ) {
+		er_noms_deja( null, true );
+		$sommier = er_noms_sommier();
+		// L'adresse de chaque nom dit qui il est : on la relit au lieu de chercher la page de la personne.
+		$lie = er_liens_parcourir(
+			$lie,
+			function ( $texte ) use ( $sommier ) {
+				return er_noms_morceau( $texte, $sommier, fn( $id ) => 'https://er.invalid/personne/' . (int) $id );
+			}
+		);
+	}
+	$lus    = er_jnl_autour_lus( $lie );
+	$livres = array();
+	foreach ( $lus['livres'] as $id ) {
+		$l = er_jnl_livre( $id );
+		if ( ! $l ) {
+			continue;
+		}
+		$produit     = function_exists( 'wc_get_product' ) ? wc_get_product( $id ) : null;
+		$l['stock']  = er_jnl_stock_texte(
+			$produit ? (string) $produit->get_stock_status() : 'instock',
+			$produit && $produit->managing_stock() ? (int) $produit->get_stock_quantity() : null
+		);
+		$l['image']  = (string) get_the_post_thumbnail_url( $id, 'thumbnail' );
+		$livres[]    = $l;
+	}
+	$personnes = array();
+	foreach ( $lus['personnes'] as $id ) {
+		$t = get_term( $id, 'auteur' );
+		if ( ! $t || is_wp_error( $t ) ) {
+			continue;
+		}
+		$lien        = get_term_link( $t );
+		$personnes[] = array(
+			'id'   => (int) $t->term_id,
+			'nom'  => html_entity_decode( $t->name, ENT_QUOTES, 'UTF-8' ),
+			'lien' => is_wp_error( $lien ) ? '' : (string) $lien,
+		);
+	}
+	return array(
+		'livres'     => $livres,
+		'personnes'  => $personnes,
+		'rencontres' => er_jnl_rencontres_liees( $lus['livres'], $lus['personnes'] ),
+	);
+}
+
+add_action(
+	'rest_api_init',
+	function () {
+		register_rest_route(
+			'er/v1',
+			'/journal/autour',
+			array(
+				'methods'             => 'POST',
+				'permission_callback' => fn() => current_user_can( 'edit_posts' ),
+				'args'                => array(
+					'html' => array(
+						'type'    => 'string',
+						'default' => '',
+					),
+				),
+				'callback'            => fn( WP_REST_Request $r ) => er_jnl_autour( (string) $r['html'] ),
+			)
+		);
+	}
+);
