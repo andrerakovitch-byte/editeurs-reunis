@@ -173,7 +173,12 @@
 					lignes.push( a );
 				} );
 			} );
-			var tout = element( 'button', 'er-chercher-tout', ( reglages.tout || '' ).replace( '%s', q ) );
+			var texteTout = ( reglages.tout || '' ).replace( '%s', q );
+			if ( blocAjout && reglages.entree ) {
+				// Entrée ajoute le livre (le bloc d'en haut) : « Tous les livres » ne la promet plus.
+				texteTout = texteTout.replace( ' · ' + reglages.entree, '' );
+			}
+			var tout = element( 'button', 'er-chercher-tout', texteTout );
 			tout.type = 'submit';
 			panneau.appendChild( tout );
 			if ( blocAjout ) {

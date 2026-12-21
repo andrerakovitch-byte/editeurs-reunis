@@ -48,12 +48,13 @@ function er_fiche_noms( $texte ) {
 	return array_values( array_filter( array_map( 'trim', (array) $noms ), 'strlen' ) );
 }
 
-// La page, cachée du menu : on y arrive par les liens des livres.
+// La page, cachée du menu : on y arrive par les liens des livres. Une page sans parent (comme celle de BerdIAev) :
+// rangée sous « Livres » puis retirée du sous-menu, admin.php?page=er-fiche ne la retrouvait plus (« La page
+// demandée n'existe pas », 21 déc. 2026). Le menu la rattache aux livres par parent_file et submenu_file.
 add_action(
 	'admin_menu',
 	function () {
-		add_submenu_page( 'edit.php?post_type=product', __( 'La fiche du livre', 'er-librairie' ), __( 'La fiche du livre', 'er-librairie' ), 'edit_products', 'er-fiche', 'er_fiche_page' );
-		remove_submenu_page( 'edit.php?post_type=product', 'er-fiche' );
+		add_submenu_page( '', __( 'La fiche du livre', 'er-librairie' ), __( 'La fiche du livre', 'er-librairie' ), 'edit_products', 'er-fiche', 'er_fiche_page' );
 	},
 	50
 );
