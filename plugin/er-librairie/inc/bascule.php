@@ -39,6 +39,74 @@ function er_bascule_pages() {
 }
 
 /**
+ * Les redirections que la maison avait réglées dans Wix (Marketing › SEO › Gestionnaire de redirection d'URL, relevées
+ * le 21 déc. 2026, les mêmes pour les trois langues) : l'ancienne adresse et celle où Wix l'envoyait. La bascule suit
+ * ensuite celle-ci comme une autre adresse de Wix.
+ *
+ * @return string[] Chemin (décodé, sans les barres du bout) → chemin chez Wix ('' : l'accueil).
+ */
+function er_bascule_redirections_wix() {
+	return array(
+		'2020/03/26/nouvelle-parution-ymca-press-anthologie-de-la-poesie-russe-du-debut-du-xxie-siecle-bilingue' => 'post/nouveauté-anthologie-de-la-poésie-russe-du-début-du-xxie-siècle',
+		'50-e-anniversaire-de-la-parution-de-l-archipel-du-goulag-en-exclusivité-le-témoignage-de-boris-ako' => 'boris-akounine-archipel-goulag-soljenitsyne',
+		'a-propos'                                => '',
+		'amis-ymca-press'                         => 'nous-soutenir',
+		'association-des-amis-dymca-press'        => 'amis-ymca-press',
+		'les-editeurs-reunis'                     => '',
+		'podcasts'                                => 'podcast',
+		'post/les-secrets-de-la-maison-igoumnov-episode-1-la-femme-emmurée' => 'post/secrets-maison-igoumnov-1-femme-emmurée',
+		'post/nikita-struve-à-propos-de-l-archipel-du-goulag' => 'post/archipel-du-goulag-50-ans-soljenitsyne',
+		'product-page/anthologie-de-la-poésie-russe-du-xixe-siècle' => 'product-page/anthologie-poesie-russe-xixe',
+		'product-page/anthologie-de-la-poésie-russe-la-renaissance-du-xxe-siècle' => 'product-page/anthologie-poesie-russe-xxe',
+		'product-page/anthologie-de-la-poésie-russe-la-renaissance-du-xxe-siècle-1' => 'product-page/anthologie-poesie-russe-xxe',
+		'product-page/anthologie-de-la-poésie-russe-xixe-siècle' => 'product-page/anthologie-poesie-russe-xixe',
+		'product-page/l-archipel-du-goulag-cinquante-ans-après-alexandre-soljénitsyne' => 'product-page/l-archipel-du-goulag--alexandre-soljénitsyne',
+		'search-results'                          => 'recherche',
+		'shop'                                    => 'librairie',
+		'videotheque'                             => 'videos',
+	);
+}
+
+/**
+ * Où mène une redirection de Wix : l'article de son nouveau nom (« post/… »), sinon où mène ce nom comme une autre
+ * ancienne adresse, sinon une page du même chemin, sinon la recherche du site sur ses mots.
+ *
+ * @param string $cible      Le chemin chez Wix ('' : l'accueil).
+ * @param int    $profondeur Combien de redirections de Wix on a déjà suivies.
+ * @return array{0: string, 1: int}
+ */
+function er_bascule_suivre_wix( $cible, $profondeur ) {
+	if ( '' === $cible ) {
+		return array( home_url( '/' ), 301 );
+	}
+	if ( preg_match( '#^post/(.+)$#', $cible, $m ) ) {
+		$articles = get_posts(
+			array(
+				'post_type'   => 'post',
+				'meta_key'    => 'er_wix_slug', // phpcs:ignore WordPress.DB.SlowDBQuery
+				'meta_value'  => $m[1], // phpcs:ignore WordPress.DB.SlowDBQuery
+				'numberposts' => 1,
+				'fields'      => 'ids',
+				'lang'        => '',
+			)
+		);
+		if ( $articles ) {
+			return array( get_permalink( $articles[0] ), 301 );
+		}
+	}
+	$suite = er_bascule_destination( $cible, $profondeur + 1 );
+	if ( $suite && 410 !== $suite[1] ) {
+		return $suite;
+	}
+	$page = get_page_by_path( $cible );
+	if ( $page ) {
+		return array( get_permalink( $page ), 301 );
+	}
+	$mots = trim( str_replace( array( '-', '/' ), ' ', (string) preg_replace( '#^(?:post|product-page)/#', '', $cible ) ) );
+	return array( add_query_arg( 's', rawurlencode( $mots ), home_url( '/' ) ), 302 );
+}
+
+/**
  * Le livre que désigne le nom d'une page de livre de Wix, parmi des livres donnés par leurs clés. Dans l'ordre :
  * le titre qui ouvre le nom (« titre-auteur », le cas courant) ; le titre ailleurs dans le nom (« auteur-titre ») ;
  * un titre à une ou deux lettres près (les fautes de frappe de Wix : « la-sonate-à-kreutzner »). Le titre le plus
@@ -147,11 +215,19 @@ function er_bascule_livre_du_site( $nom ) {
  * Où mène une ancienne adresse de Wix : l'adresse, et le code (301 pour la même chose, 302 pour une recherche), ou
  * rien.
  *
- * @param string $chemin Le chemin demandé, sans les barres du bout.
+ * @param string $chemin     Le chemin demandé, sans les barres du bout.
+ * @param int    $profondeur Combien de redirections de Wix on a déjà suivies (elles s'enchaînent : « association-des-
+ *                           amis-dymca-press » → « amis-ymca-press » → « nous-soutenir »).
  * @return array{0: string, 1: int}|null
  */
-function er_bascule_destination( $chemin ) {
+function er_bascule_destination( $chemin, $profondeur = 0 ) {
 	$chemin = preg_replace( '#^(?:ru|en)/#', '', $chemin );
+	// Une redirection que la maison avait réglée dans Wix : on la suit.
+	$wix = er_bascule_redirections_wix();
+	$cle = urldecode( $chemin );
+	if ( isset( $wix[ $cle ] ) && $profondeur < 4 ) {
+		return er_bascule_suivre_wix( $wix[ $cle ], $profondeur );
+	}
 	// Les profils, le forum et les membres de Wix (98 profils, surtout des comptes de pourriel) : partis pour de bon.
 	if ( preg_match( '#^(?:profile|forum|members)(?:/|$)#', $chemin ) ) {
 		return array( '', 410 );

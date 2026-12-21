@@ -72,3 +72,20 @@ function test_bascule_auteur_en_tete_fautes_de_frappe_et_langues() {
 	egal( 23, er_bascule_livre( 'патриот-алексей-навальный', $livres ), 'le livre en russe pour un nom en cyrillique' );
 	egal( 24, er_bascule_livre( 'copie-de-les-russes-blancs-contexte-d-un-exil-forcé-volume-1-nicolas-zname', $livres ), '« copie de » : une copie de fiche dans Wix' );
 }
+
+/** Les redirections réglées dans Wix : aucune ne tourne en rond, et celles des pages aboutissent à une page connue. */
+function test_bascule_redirections_de_wix() {
+	$wix   = er_bascule_redirections_wix();
+	$pages = er_bascule_pages();
+	foreach ( $wix as $depart => $cible ) {
+		vrai( '/' !== $depart[0] && '/' !== substr( $depart, -1 ), 'sans barre au bout : ' . $depart );
+		$vus = array( $depart );
+		while ( isset( $wix[ $cible ] ) ) {
+			vrai( ! in_array( $cible, $vus, true ), 'pas de boucle : ' . $depart );
+			$vus[] = $cible;
+			$cible = $wix[ $cible ];
+		}
+	}
+	egal( 'nous-soutenir', $wix[ $wix['association-des-amis-dymca-press'] ], 'les amis d’YMCA-Press, en deux sauts' );
+	vrai( isset( $pages['nous-soutenir'], $pages['podcast'], $pages['librairie'], $pages['videos'] ), 'les pages où mènent les redirections de Wix' );
+}

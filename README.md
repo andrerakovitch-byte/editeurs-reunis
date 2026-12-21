@@ -756,6 +756,8 @@ les rencontres (`/events-1/…`), le journal (`/post/…`), les livres (`/produc
 `/notre-histoire`…, la table de `plugin/er-librairie/inc/bascule.php`). Un livre de Wix est retrouvé par le nom de sa
 page, que `wp er bascule livres appliquer` a lu dans le plan du site de Wix et retenu dans la fiche (831 sur 847) ;
 une adresse sans livre mène à la recherche de la librairie. `wp er bascule pages` montre où mène chaque page.
+Les 17 redirections que la maison avait réglées dans Wix (`er_bascule_redirections_wix()`, relevées le 21 déc. 2026)
+sont suivies jusqu'au bout : l'ancienne adresse va là où Wix l'envoyait, puis là où cette adresse mène désormais.
 
 Les données structurées (`inc/donnees-structurees.php`) disent aux moteurs de recherche ce qu'est chaque page : un
 livre (son prix, sa disponibilité, son ISBN, ses auteurs et traducteurs), une rencontre ou une exposition (sa date,
