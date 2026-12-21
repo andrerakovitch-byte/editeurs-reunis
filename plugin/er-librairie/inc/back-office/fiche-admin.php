@@ -58,6 +58,18 @@ add_action(
 	},
 	50
 );
+// Sans parent, WordPress ne sait pas où est la page : le menu par espaces, le chemin de la barre et le titre de
+// l'onglet lisent ces trois valeurs avant les filtres du menu. On les pose dès le chargement de la page.
+add_action(
+	'load-admin_page_er-fiche',
+	function () {
+		global $parent_file, $submenu_file, $title;
+		$id           = isset( $_GET['livre'] ) ? absint( $_GET['livre'] ) : 0; // phpcs:ignore WordPress.Security.NonceVerification
+		$parent_file  = 'edit.php?post_type=product'; // phpcs:ignore WordPress.WP.GlobalVariablesOverride
+		$submenu_file = $id ? 'edit.php?post_type=product' : 'post-new.php?post_type=product'; // phpcs:ignore WordPress.WP.GlobalVariablesOverride
+		$title        = $id && get_the_title( $id ) ? wp_strip_all_tags( get_the_title( $id ) ) : __( 'Un nouveau livre', 'er-librairie' ); // phpcs:ignore WordPress.WP.GlobalVariablesOverride
+	}
+);
 add_filter(
 	'parent_file',
 	function ( $parent ) {
