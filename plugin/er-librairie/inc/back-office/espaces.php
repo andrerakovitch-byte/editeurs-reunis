@@ -108,13 +108,13 @@ function er_nav_espaces_de_base() {
 
 /**
  * Ce qu'on peut ajouter, espace par espace : le libellé dans le panneau du « + » (« Un livre »), celui du bouton en tête
- * de la colonne (« Ajouter un livre »), l'adresse et le droit qu'il faut. Le premier de chaque espace est son bouton.
+ * de la colonne (« Ajouter un produit »), l'adresse et le droit qu'il faut. Le premier de chaque espace est son bouton.
  *
  * @return array[]
  */
 function er_nav_ajouts() {
 	return array(
-		'livre'      => array( 'boutique', __( 'Un livre', 'er-librairie' ), __( 'Ajouter un livre', 'er-librairie' ), 'post-new.php?post_type=product', 'edit_products' ),
+		'livre'      => array( 'boutique', __( 'Un produit', 'er-librairie' ), __( 'Ajouter un produit', 'er-librairie' ), 'post-new.php?post_type=product', 'edit_products' ),
 		'article'    => array( 'journal', __( 'Un article', 'er-librairie' ), __( 'Écrire un article', 'er-librairie' ), 'post-new.php', 'edit_posts' ),
 		'rencontre'  => array( 'evenements', __( 'Une rencontre', 'er-librairie' ), __( 'Annoncer une rencontre', 'er-librairie' ), 'edit.php?post_type=er_evenement&page=er-annoncer', 'edit_posts' ),
 		'exposition' => array( 'evenements', __( 'Une exposition', 'er-librairie' ), __( 'Ajouter une exposition', 'er-librairie' ), 'post-new.php?post_type=er_exposition', 'edit_posts' ),

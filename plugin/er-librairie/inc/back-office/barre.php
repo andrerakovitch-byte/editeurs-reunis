@@ -719,6 +719,12 @@ add_action(
 	function () {
 		check_ajax_referer( 'er_barre', 'jeton' );
 		$q = isset( $_GET['q'] ) ? trim( sanitize_text_field( wp_unslash( $_GET['q'] ) ) ) : '';
-		wp_send_json_success( array( 'groupes' => mb_strlen( $q ) < 2 ? array() : er_barre_groupes( $q ) ) );
+		$donnees = array( 'groupes' => mb_strlen( $q ) < 2 ? array() : er_barre_groupes( $q ) );
+		// Un ISBN qui n'est pas à la librairie : la barre propose de l'ajouter (ajout.php, C).
+		$ajout = function_exists( 'er_ajout_pour_barre' ) ? er_ajout_pour_barre( $q ) : null;
+		if ( $ajout ) {
+			$donnees['ajout'] = $ajout;
+		}
+		wp_send_json_success( $donnees );
 	}
 );

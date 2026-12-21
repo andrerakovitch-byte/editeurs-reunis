@@ -809,7 +809,7 @@ Dessiné sur le canevas « Le site au propre », page « Le back-office » (17 d
   carrés à pictos pour changer d'espace, les pages de l'espace à côté, le carré choisi rattaché à la colonne comme un
   onglet. La page où l'on est prend la couleur profonde de son espace, comme la barre du haut ; le chemin commence par
   l'espace (« La boutique › Livres »). Ce qu'une extension ajouterait au menu va dans les réglages. Le menu de
-  WordPress reste calculé, mais caché. En tête de chaque colonne, le bouton de l'espace (« + Ajouter un livre »,
+  WordPress reste calculé, mais caché. En tête de chaque colonne, le bouton de l'espace (« + Ajouter un produit »,
   « + Annoncer une rencontre »…) ; sous les réglages, le « + » ouvre tout ce qu'on peut ajouter. Dans la case de la
   barre qui coiffe le rail, la flèche du retour (R1) ramène à la page du back-office d'avant
   (`assets/js/back-office-retour.js` : une pile par onglet, avec le nom des pages) ; le logo prend la largeur de la
@@ -906,6 +906,14 @@ Dessiné sur le canevas « Le site au propre », page « Le back-office » (17 d
 - **La fiche d'un livre** C, « comme sur le site » (`fiche-admin.php`) : la page du livre, où l'on clique sur un texte
   pour le changer ; elle remplace le formulaire de WooCommerce pour ouvrir et créer un livre. Le formulaire reste à
   l'administrateur (« Formulaire complet »), et sert pour ajouter une traduction avec Polylang.
+- **Ajouter un produit** (21 déc. 2026, Figma « Boutique — ajouter un produit », A, C et D ; `ajout.php`,
+  `assets/js/ajout.js`, `assets/css/ajout.css`) : avant la fiche, un pré-module. Tout lien vers l'ajout d'un livre
+  ouvre une fenêtre par-dessus la page (A) : on tape un ISBN ou un titre ; ce que la librairie a déjà s'affiche, avec
+  « + exemplaires » (le stock monte d'autant) ; puis « Laisser faire BerdIAev » (il fait la fiche, qu'on relit en
+  grand) ou « Remplir moi-même » (la fiche, l'ISBN ou le titre et les exemplaires déjà dedans). Dans la recherche de la
+  barre (C), un ISBN valable qui n'est pas à la librairie propose de l'ajouter (Entrée : BerdIAev ; Maj Entrée : à la
+  main). Au téléphone (D), la fenêtre est plein écran et l'appareil photo lit le code-barres : `BarcodeDetector` là
+  où il existe, sinon ZXing (`assets/zxing`, licence Apache 2.0, chargé à la demande : l'iPhone).
 - **Les événements** M1, « l'agenda et le mois à côté » (`evenements-liste.php`, `assets/css/evenements.css`) : les
   rencontres à venir en cartes (la date, la forme et le cycle, les intervenants, l'horaire, l'entrée et la jauge des
   places réservées ; modifier, voir sur le site, les inscrits, dupliquer), les brouillons sans date à part (« Fixer la

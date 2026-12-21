@@ -1145,6 +1145,10 @@
 		basculer: function () {
 			window.location.href = R.accueil + '#demander';
 		},
+		// Une demande toute faite (« Ajouter un produit », ajout.js) : une nouvelle conversation.
+		demander: function ( texte ) {
+			return demarrer( texte, [] );
+		},
 		joindre: function ( fichiers ) {
 			lirePieces( fichiers ).then( function ( pieces ) {
 				if ( pieces.length ) {
@@ -1155,6 +1159,9 @@
 	};
 	function pourBoite( boite, avant ) {
 		return {
+			demander: function ( texte ) {
+				return demarrer( texte, [], boite.form );
+			},
 			basculer: function () {
 				if ( avant ) {
 					avant();
@@ -1616,9 +1623,15 @@
 	} );
 
 	// La barre du téléphone : BerdIAev ouvre et ferme le panneau ; une photo de l'objectif commence une conversation.
+	// Une demande toute faite (« Ajouter un produit », ajout.js) part dans une nouvelle conversation du panneau.
 	window.erIA = {
 		basculer: function () {
 			ouvrir( panneau.hidden );
+		},
+		demander: function ( texte ) {
+			ouvrir( true );
+			nouvelle();
+			return boitePanneau.envoyer( texte );
 		},
 		joindre: function ( fichiers ) {
 			ouvrir( true );

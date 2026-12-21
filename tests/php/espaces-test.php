@@ -112,7 +112,7 @@ function test_espaces_ajouter() {
 	$libraire = er_nav_ajouts_permis( fn( $droit ) => in_array( $droit, array( 'edit_products', 'upload_files' ), true ) );
 	egal( array( 'livre', 'article', 'rencontre', 'exposition', 'video', 'page', 'media', 'compte' ), array_keys( $tout ), 'l’administrateur peut tout ajouter' );
 	egal( array( 'livre', 'media' ), array_keys( $libraire ), 'la libraire : un livre, un média' );
-	egal( 'Ajouter un livre', er_nav_ajout_de( 'editions', $tout )['bouton'], 'les éditions ajoutent un livre' );
+	egal( 'Ajouter un produit', er_nav_ajout_de( 'editions', $tout )['bouton'], 'les éditions ajoutent un livre' );
 	egal( 'Annoncer une rencontre', er_nav_ajout_de( 'evenements', $tout )['bouton'], 'les événements : une rencontre d’abord' );
 	egal( null, er_nav_ajout_de( 'accueil', $tout ), 'pas de bouton à l’accueil' );
 	egal( 'https://exemple.test/wp-admin/edit.php?post_type=er_evenement&page=er-annoncer', $tout['rencontre']['adresse'], 'annoncer une rencontre' );

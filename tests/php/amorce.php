@@ -600,6 +600,7 @@ foreach ( array(
 	'plugin/er-librairie/inc/back-office/journal-relire.php',
 	'plugin/er-librairie/inc/back-office/journal-marge.php',
 	'plugin/er-librairie/inc/back-office/evenements-annoncer.php',
+	'plugin/er-librairie/inc/back-office/ajout.php',
 	'plugin/er-librairie/inc/assistant/assistant.php',
 	'theme/editeurs-reunis/inc/bande.php',
 	'theme/editeurs-reunis/inc/tete.php',

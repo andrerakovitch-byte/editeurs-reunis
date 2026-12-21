@@ -224,7 +224,9 @@ function er_fiche_page() {
 	$meta    = fn( $cle ) => $produit ? (string) $produit->get_meta( $cle ) : '';
 	$termes  = fn( $tax ) => ( $id && taxonomy_exists( $tax ) ) ? array_map( 'intval', (array) wp_get_post_terms( $id, $tax, array( 'fields' => 'ids' ) ) ) : array();
 	$noms    = fn( $tax ) => ( $id && taxonomy_exists( $tax ) ) ? implode( ', ', (array) wp_get_post_terms( $id, $tax, array( 'fields' => 'names' ) ) ) : '';
-	$titre   = $produit ? html_entity_decode( $produit->get_name(), ENT_QUOTES, 'UTF-8' ) : '';
+	// Un nouveau livre venu de « Ajouter un produit » (ajout.php) : le titre ou l'ISBN tapé, et les exemplaires.
+	$pre     = fn( $cle ) => ( $id || ! isset( $_GET[ 'pre_' . $cle ] ) ) ? '' : trim( sanitize_text_field( wp_unslash( $_GET[ 'pre_' . $cle ] ) ) ); // phpcs:ignore WordPress.Security.NonceVerification
+	$titre   = $produit ? html_entity_decode( $produit->get_name(), ENT_QUOTES, 'UTF-8' ) : $pre( 'titre' );
 	$russe   = preg_match( '/\p{Cyrillic}/u', $titre ) ? ' lang="ru"' : '';
 	$image   = $produit ? (int) $produit->get_image_id() : 0;
 	$gere    = $produit && $produit->get_manage_stock();
@@ -265,7 +267,7 @@ function er_fiche_page() {
 	echo '<input class="er-fiche__titre"' . $russe . ' name="titre" value="' . esc_attr( $titre ) . '" placeholder="' . esc_attr__( 'Le titre du livre', 'er-librairie' ) . '" aria-label="' . esc_attr__( 'Titre', 'er-librairie' ) . '" required>'; // phpcs:ignore WordPress.Security.EscapeOutput
 	echo '<input class="er-fiche__auteurs" name="auteurs" value="' . esc_attr( $noms( 'auteur' ) ) . '" list="er-fiche-auteurs" placeholder="' . esc_attr__( 'L’auteur (plusieurs : séparés par des virgules)', 'er-librairie' ) . '" aria-label="' . esc_attr__( 'Auteurs', 'er-librairie' ) . '">';
 	echo '<div class="er-fiche__vente"><label class="er-fiche__prix"><input name="prix" inputmode="decimal" value="' . esc_attr( $produit ? str_replace( '.', ',', (string) $produit->get_regular_price() ) : '' ) . '" placeholder="0,00" aria-label="' . esc_attr__( 'Prix', 'er-librairie' ) . '"> €</label>'
-		. '<span class="er-fiche__point">·</span><label class="er-fiche__stock"><input name="stock" type="number" min="0" step="1" value="' . esc_attr( $gere ? (string) (int) $produit->get_stock_quantity() : '' ) . '" placeholder="—" aria-label="' . esc_attr__( 'En stock', 'er-librairie' ) . '"> ' . esc_html__( 'en stock', 'er-librairie' ) . '</label>'
+		. '<span class="er-fiche__point">·</span><label class="er-fiche__stock"><input name="stock" type="number" min="0" step="1" value="' . esc_attr( $gere ? (string) (int) $produit->get_stock_quantity() : ( ctype_digit( $pre( 'stock' ) ) ? (string) min( 999, (int) $pre( 'stock' ) ) : '' ) ) . '" placeholder="—" aria-label="' . esc_attr__( 'En stock', 'er-librairie' ) . '"> ' . esc_html__( 'en stock', 'er-librairie' ) . '</label>'
 		. '<span class="er-fiche__point">·</span><select name="statut" class="er-fiche__statut" aria-label="' . esc_attr__( 'Statut', 'er-librairie' ) . '">';
 	$statut = $produit ? $produit->get_status() : 'publish';
 	foreach ( array( 'publish' => __( 'En ligne', 'er-librairie' ), 'draft' => __( 'Brouillon', 'er-librairie' ), 'private' => __( 'Caché', 'er-librairie' ) ) as $valeur => $libelle ) {
@@ -317,7 +319,7 @@ function er_fiche_page() {
 	$ligne( __( 'Parution', 'er-librairie' ), $texte( 'annee', $meta( 'er_annee' ), 'inputmode="numeric"' ) );
 	$ligne( __( 'Pages', 'er-librairie' ), $texte( 'pages', $meta( 'er_pages' ), 'inputmode="numeric"' ) );
 	$ligne( __( 'Format', 'er-librairie' ), $texte( 'format', $meta( 'er_format' ), 'placeholder="' . esc_attr__( 'Poche, broché, relié…', 'er-librairie' ) . '"' ) );
-	$ligne( __( 'ISBN', 'er-librairie' ), $texte( 'isbn', $produit && function_exists( 'er_isbn' ) ? er_isbn( $produit ) : '', 'inputmode="numeric"' ) );
+	$ligne( __( 'ISBN', 'er-librairie' ), $texte( 'isbn', $produit && function_exists( 'er_isbn' ) ? er_isbn( $produit ) : preg_replace( '/[^0-9Xx]/', '', $pre( 'isbn' ) ), 'inputmode="numeric"' ) );
 	$ligne( __( 'Sujets', 'er-librairie' ), $texte( 'sujets', $noms( 'er_sujet' ), 'list="er-fiche-sujets"' ) );
 	$ligne( __( 'Autour de', 'er-librairie' ), $texte( 'autour', ( $id && function_exists( 'er_autour_de' ) ) ? implode( ', ', wp_list_pluck( er_autour_de( $id ), 'name' ) ) : '', 'list="er-fiche-auteurs"' ) );
 	$ligne( __( 'Époque d’écriture', 'er-librairie' ), er_fiche_cases( 'er_ecriture', 'ecriture', $termes( 'er_ecriture' ) ) );

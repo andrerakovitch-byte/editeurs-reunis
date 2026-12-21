@@ -1222,7 +1222,7 @@ function er_tdb_carte_langues() {
  */
 function er_tdb_carte_raccourcis() {
 	$raccourcis = array(
-		array( __( 'Ajouter un livre', 'er-librairie' ), 'post-new.php?post_type=product', current_user_can( 'edit_products' ) ),
+		array( __( 'Ajouter un produit', 'er-librairie' ), 'post-new.php?post_type=product', current_user_can( 'edit_products' ) ),
 		array( __( 'Annoncer une rencontre', 'er-librairie' ), 'post-new.php?post_type=er_evenement', current_user_can( 'edit_posts' ) && post_type_exists( 'er_evenement' ) ),
 		array( __( 'Écrire dans le journal', 'er-librairie' ), 'post-new.php', current_user_can( 'edit_posts' ) ),
 		array( __( 'Ajouter une vidéo', 'er-librairie' ), 'post-new.php?post_type=er_media', current_user_can( 'edit_posts' ) && post_type_exists( 'er_media' ) ),

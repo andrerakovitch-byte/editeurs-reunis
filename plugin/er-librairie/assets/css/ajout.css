@@ -1,0 +1,435 @@
+/*
+ * « Ajouter un produit » (21 déc. 2026 ; Figma, « Boutique — ajouter un produit », A, C, D) : la fenêtre par-dessus
+ * la page (A), plein écran au téléphone avec l'appareil photo (D), et le bloc de la recherche de la barre (C).
+ * Le papier, l'encre, la couleur de la boutique (--er-ajout-c) pour ce qui touche au stock, la pervenche pour
+ * BerdIAev. Inter partout, jamais en italique ; des angles droits.
+ */
+
+html.er-ajout-ouvert, html.er-ajout-ouvert body { overflow: hidden; }
+
+.er-ajout { --er-ajout-c: #A9564D; --er-ajout-p: var(--er-pervenche, #4F6AD8); --er-ajout-champ: #CFCBC2; --er-ajout-vert: #3F7E5C; }
+.er-ajout[hidden] { display: none; }
+
+.er-ajout__voile {
+	position: fixed;
+	inset: var(--wp-admin--admin-bar--height, 32px) 0 0 0;
+	z-index: 99990;
+	background: rgba(28, 28, 28, 0.42);
+}
+
+.er-ajout__boite {
+	position: fixed;
+	z-index: 99991;
+	top: calc(var(--wp-admin--admin-bar--height, 32px) + 70px);
+	left: 50%;
+	width: 600px;
+	max-width: calc(100vw - 40px);
+	max-height: calc(100vh - var(--wp-admin--admin-bar--height, 32px) - 100px);
+	overflow: auto;
+	transform: translateX(-50%);
+	box-sizing: border-box;
+	background: var(--er-papier, #FEFCF8);
+	box-shadow: 0 30px 80px rgba(0, 0, 0, 0.28);
+	font-family: var(--er-inter, Inter, sans-serif);
+	font-style: normal;
+	color: var(--er-encre, #1C1C1C);
+	outline: none;
+}
+
+.er-ajout__tete { display: flex; align-items: center; justify-content: space-between; padding: 22px 20px 0 28px; }
+.er-ajout__titre { margin: 0; padding: 0; font-family: var(--er-inter, Inter, sans-serif); font-size: 20px; font-weight: 600; line-height: 1.3; color: var(--er-encre, #1C1C1C); }
+.er-ajout__fermer {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 36px;
+	height: 36px;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	border-radius: 0;
+	background: none;
+	color: var(--er-discret, #6B6B66);
+	cursor: pointer;
+}
+.er-ajout__fermer:hover, .er-ajout__fermer:focus-visible { color: var(--er-encre, #1C1C1C); background: var(--er-beige, #F3F2EE); }
+
+.er-ajout__corps { padding: 18px 28px 22px; }
+
+/* Le viseur. */
+.er-ajout__viseur { display: none; position: relative; height: 300px; margin: 18px 0 0; overflow: hidden; background: #2A2826; }
+.er-ajout[data-mode="scan"] .er-ajout__viseur { display: block; }
+.er-ajout__video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.er-ajout__cadre {
+	position: absolute;
+	left: 50%;
+	top: 50%;
+	width: min(250px, 66%);
+	height: 110px;
+	transform: translate(-50%, -50%);
+	border: 2px solid var(--er-papier, #FEFCF8);
+	box-sizing: border-box;
+	box-shadow: 0 0 0 9999px rgba(20, 19, 18, 0.34);
+}
+.er-ajout__trait { position: absolute; left: 0; right: 0; top: 50%; height: 2px; margin-top: -1px; background: var(--er-ajout-p); }
+.er-ajout__dit { position: absolute; left: 20px; right: 20px; bottom: 16px; margin: 0; text-align: center; font-size: 14px; line-height: 1.45; color: var(--er-papier, #FEFCF8); }
+.er-ajout__dit:empty { display: none; }
+.er-ajout.est-sans-camera .er-ajout__cadre { display: none; }
+.er-ajout.est-sans-camera .er-ajout__dit { top: 50%; bottom: auto; transform: translateY(-50%); }
+
+/* La boîte. */
+.er-ajout__ou { display: none; margin: 0 0 6px; font-size: 12.5px; font-weight: 600; color: var(--er-discret, #6B6B66); }
+.er-ajout[data-mode="scan"] .er-ajout__ou { display: block; }
+.er-ajout__champ {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	height: 52px;
+	padding: 0 6px 0 14px;
+	box-sizing: border-box;
+	border: 1px solid var(--er-ajout-p);
+	box-shadow: inset 0 0 0 1px var(--er-ajout-p);
+	background: #FFF;
+	color: var(--er-discret, #6B6B66);
+	cursor: text;
+}
+.er-ajout[data-mode="scan"] .er-ajout__champ { border-color: var(--er-ajout-champ); box-shadow: none; height: 50px; }
+.er-ajout .er-ajout__champ .er-ajout__saisie {
+	flex: 1;
+	min-width: 0;
+	height: 100%;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	border-radius: 0;
+	box-shadow: none;
+	outline: none;
+	background: transparent;
+	font-family: var(--er-inter, Inter, sans-serif);
+	font-size: 17px;
+	color: var(--er-encre, #1C1C1C);
+}
+.er-ajout .er-ajout__champ .er-ajout__saisie::placeholder { color: #8C8C87; }
+.er-ajout__scanner {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	flex: none;
+	width: 40px;
+	height: 40px;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	border-radius: 0;
+	background: none;
+	color: var(--er-encre-2, #4A4A48);
+	cursor: pointer;
+}
+.er-ajout__scanner[hidden] { display: none; }
+.er-ajout__scanner:hover, .er-ajout__scanner:focus-visible { background: var(--er-beige, #F3F2EE); color: var(--er-encre, #1C1C1C); }
+.er-ajout__scanner svg { width: 20px; height: 20px; }
+.er-ajout[data-mode="scan"] .er-ajout__scanner { display: none; }
+
+.er-ajout__etat { display: flex; flex-wrap: wrap; align-items: center; gap: 0 4px; margin: 12px 0 0; font-size: 13.5px; line-height: 1.45; color: var(--er-encre-2, #4A4A48); }
+.er-ajout__etat[hidden] { display: none; }
+.er-ajout__ok { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; color: var(--er-ajout-vert); }
+.er-ajout__etat.est-faux { color: #A33A2E; font-weight: 500; }
+
+/* Ce que la librairie a déjà. */
+.er-ajout__deja { margin: 18px 0 0; }
+.er-ajout__deja[hidden] { display: none; }
+.er-ajout__lab { margin: 0 0 6px; font-size: 12.5px; font-weight: 600; line-height: 1.4; color: var(--er-discret, #6B6B66); }
+.er-ajout__lab--espace { color: var(--er-ajout-c); }
+.er-ajout__ligne { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid #EEECE7; }
+.er-ajout__couv { position: relative; flex: none; width: 28px; height: 40px; overflow: hidden; box-sizing: border-box; background: #E6E3DC; border: 1px solid #D6D2C9; }
+.er-ajout__couv img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.er-ajout__couv:has(img) { border: 0; }
+.er-ajout .er-ajout__textes { flex: 1; min-width: 0; text-decoration: none; color: inherit; }
+.er-ajout__textes:hover .er-ajout__livre, .er-ajout__textes:focus-visible .er-ajout__livre { text-decoration: underline; text-underline-offset: 3px; }
+.er-ajout__livre { display: block; font-size: 14px; font-weight: 500; line-height: 1.35; color: var(--er-encre, #1C1C1C); }
+.er-ajout__sous { display: block; margin-top: 2px; font-size: 12.5px; line-height: 1.35; color: var(--er-encre-2, #4A4A48); }
+.er-ajout__plus {
+	flex: none;
+	display: inline-flex;
+	align-items: center;
+	gap: 5px;
+	height: 32px;
+	margin: 0;
+	padding: 0 10px;
+	border: 0;
+	border-radius: 0;
+	background: none;
+	font-family: var(--er-inter, Inter, sans-serif);
+	font-size: 13px;
+	font-weight: 600;
+	white-space: nowrap;
+	color: var(--er-ajout-c);
+	cursor: pointer;
+}
+.er-ajout__plus:hover:not(:disabled), .er-ajout__plus:focus-visible { background: color-mix(in srgb, var(--er-ajout-c) 12%, transparent); }
+.er-ajout__plus.est-fait { color: var(--er-ajout-vert); }
+.er-ajout__plus:disabled { cursor: default; }
+
+/* Les exemplaires. */
+.er-ajout__nombre { display: flex; align-items: center; justify-content: space-between; margin: 22px 0 0; }
+.er-ajout__nombre-mot { font-size: 14px; color: var(--er-encre-2, #4A4A48); }
+.er-ajout-compteur { display: inline-flex; align-items: center; }
+.er-ajout-compteur__bouton {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 38px;
+	height: 38px;
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+	border: 1px solid var(--er-ajout-champ, #CFCBC2);
+	border-radius: 0;
+	background: #FFF;
+	color: var(--er-encre, #1C1C1C);
+	cursor: pointer;
+}
+.er-ajout-compteur__bouton:hover:not(:disabled) { background: var(--er-beige, #F3F2EE); }
+.er-ajout-compteur__bouton:disabled { color: #BDBAB3; cursor: default; }
+.er-ajout .er-ajout-compteur .er-ajout-compteur__n {
+	width: 46px;
+	height: 38px;
+	min-height: 0;
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+	border: 1px solid var(--er-ajout-champ, #CFCBC2);
+	border-width: 1px 0;
+	border-radius: 0;
+	box-shadow: none;
+	background: #FFF;
+	text-align: center;
+	font-family: var(--er-inter, Inter, sans-serif);
+	font-size: 15px;
+	font-weight: 600;
+	color: var(--er-encre, #1C1C1C);
+}
+.er-ajout .er-ajout-compteur .er-ajout-compteur__n:focus { outline: 2px solid var(--er-ajout-p, #4F6AD8); outline-offset: -2px; }
+
+/* Les deux façons de faire. */
+.er-ajout__actions { display: flex; gap: 10px; margin: 24px 0 0; }
+.er-ajout-bouton {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 9px;
+	height: 46px;
+	margin: 0;
+	padding: 0 16px;
+	box-sizing: border-box;
+	border: 1px solid var(--er-ajout-champ, #CFCBC2);
+	border-radius: 0;
+	background: #FFF;
+	font-family: var(--er-inter, Inter, sans-serif);
+	font-size: 14px;
+	font-weight: 500;
+	white-space: nowrap;
+	color: var(--er-encre, #1C1C1C);
+	cursor: pointer;
+}
+.er-ajout__actions .er-ajout-bouton { flex: 1; }
+.er-ajout-bouton[hidden] { display: none; }
+.er-ajout-bouton:hover:not(:disabled) { background: var(--er-beige, #F3F2EE); }
+.er-ajout-bouton:disabled { opacity: 0.45; cursor: default; }
+.er-ajout-bouton--ia { padding: 0 14px 0 12px; border-color: var(--er-ajout-p, #4F6AD8); background: var(--er-ajout-p, #4F6AD8); color: var(--er-papier, #FEFCF8); font-weight: 600; }
+.er-ajout-bouton--ia:hover:not(:disabled) { background: #3A50B4; border-color: #3A50B4; }
+.er-ajout-bouton--petit { height: 38px; padding: 0 14px; font-size: 13.5px; }
+.er-ajout-bouton--ia.er-ajout-bouton--petit { padding: 0 12px 0 8px; }
+.er-ajout-bouton__mots { display: inline; white-space: nowrap; }
+.er-ajout-nom { font-family: var(--er-inter, Inter, sans-serif); font-weight: 600; font-style: normal; white-space: nowrap; }
+.er-ajout-nom__ia { color: #C9D3FA; }
+.er-ajout-nom--sombre .er-ajout-nom__ia { color: var(--er-pervenche, #4F6AD8); }
+.er-ajout-av { flex: none; display: block; width: 22px; height: 22px; background-color: var(--er-ajout-p, #4F6AD8); background-position: center 18%; background-size: 150%; background-repeat: no-repeat; box-shadow: 0 0 0 1px rgba(254, 252, 248, 0.5); }
+
+.er-ajout__bas { display: flex; align-items: center; justify-content: space-between; margin: 16px 0 0; }
+.er-ajout .er-ajout__autre { font-size: 13px; color: var(--er-encre-2, #4A4A48); text-decoration: none; }
+.er-ajout .er-ajout__autre:hover, .er-ajout .er-ajout__autre:focus-visible { color: var(--er-encre, #1C1C1C); text-decoration: underline; text-underline-offset: 3px; }
+.er-ajout__autre[hidden] { display: none; }
+.er-ajout__encore {
+	display: none;
+	margin: 0;
+	padding: 6px 0;
+	border: 0;
+	border-radius: 0;
+	background: none;
+	font-family: var(--er-inter, Inter, sans-serif);
+	font-size: 14px;
+	color: var(--er-encre-2, #4A4A48);
+	cursor: pointer;
+}
+
+/* Le livre est déjà là (son ISBN) : on n'en crée pas un second, on ajoute des exemplaires. */
+.er-ajout.est-existant .er-ajout__actions { display: none; }
+
+/* Ce qu'on a lu. */
+.er-ajout__lu { display: none; align-items: center; gap: 14px; }
+.er-ajout__couv--grande { width: 52px; height: 76px; }
+.er-ajout__petit { display: block; font-size: 12.5px; color: var(--er-discret, #6B6B66); }
+.er-ajout__lu-isbn { display: block; margin-top: 2px; font-size: 17px; font-weight: 600; letter-spacing: 0.01em; font-variant-numeric: tabular-nums; }
+
+/* Les modes : au viseur, seulement la boîte ; l'ISBN lu, sans la boîte. */
+.er-ajout[data-mode="scan"] .er-ajout__etat,
+.er-ajout[data-mode="scan"] .er-ajout__deja,
+.er-ajout[data-mode="scan"] .er-ajout__nombre,
+.er-ajout[data-mode="scan"] .er-ajout__actions,
+.er-ajout[data-mode="scan"] .er-ajout__bas { display: none; }
+.er-ajout[data-mode="lu"] .er-ajout__lu { display: flex; }
+.er-ajout[data-mode="lu"] .er-ajout__champ,
+.er-ajout[data-mode="lu"] .er-ajout__autre { display: none; }
+.er-ajout[data-mode="lu"] .er-ajout__etat { margin: 6px 0 0; }
+.er-ajout[data-mode="lu"] .er-ajout__lu-textes .er-ajout__etat { margin-top: 6px; }
+.er-ajout[data-mode="lu"] .er-ajout__encore { display: inline-block; }
+.er-ajout[data-mode="lu"] .er-ajout__bas { justify-content: center; }
+
+/* Au téléphone (D) : plein écran, la croix à gauche, le titre au milieu, l'appareil photo d'abord. */
+@media screen and (max-width: 782px) {
+	.er-ajout__voile { display: none; }
+	.er-ajout__boite {
+		inset: 0;
+		top: 0;
+		left: 0;
+		z-index: 100020;
+		width: 100%;
+		max-width: none;
+		height: 100%;
+		max-height: none;
+		transform: none;
+		box-shadow: none;
+		padding-bottom: env(safe-area-inset-bottom, 0);
+	}
+	.er-ajout__tete { position: sticky; top: 0; z-index: 2; height: 56px; padding: 0 14px 0 8px; box-sizing: border-box; border-bottom: 1px solid var(--er-filet, #DBD9D4); background: var(--er-papier, #FEFCF8); }
+	.er-ajout__tete::after { content: ""; width: 40px; }
+	.er-ajout__fermer { order: -1; width: 40px; height: 40px; color: var(--er-encre, #1C1C1C); }
+	.er-ajout__titre { font-size: 16px; }
+	.er-ajout__viseur { height: min(50vh, 420px); margin: 0; }
+	.er-ajout__corps { padding: 20px; }
+	.er-ajout .er-ajout__champ .er-ajout__saisie { font-size: 16px; }
+	.er-ajout__nombre { margin-top: 26px; padding: 14px 0; border-top: 1px solid var(--er-filet, #DBD9D4); border-bottom: 1px solid var(--er-filet, #DBD9D4); }
+	.er-ajout__nombre-mot { font-size: 15px; color: var(--er-encre, #1C1C1C); }
+	.er-ajout-compteur__bouton { width: 44px; height: 44px; }
+	.er-ajout .er-ajout-compteur .er-ajout-compteur__n { width: 50px; height: 44px; font-size: 16px; }
+	.er-ajout__actions { flex-direction: column; margin-top: 28px; }
+	.er-ajout__actions .er-ajout-bouton { flex: none; height: 54px; font-size: 15px; }
+	.er-ajout__bas { flex-direction: column; gap: 10px; margin-top: 18px; }
+	.er-ajout__plus { height: 40px; }
+}
+
+/* C : dans la recherche de la barre. La barre est dans #wpadminbar, dont la remise à zéro (#wpadminbar *) touche
+   tout : chaque règle passe par :is(#wpadminbar, .er-chercher), qui pèse un identifiant partout. */
+#wpadminbar #wp-admin-bar-er-chercher .er-chercher-resultats.a-un-ajout { width: 520px; }
+:is(#wpadminbar, .er-chercher) .er-ajout-barre {
+	--er-ajout-p: var(--er-pervenche, #4F6AD8);
+	--er-ajout-vert: #3F7E5C;
+	--er-ajout-champ: #CFCBC2;
+	display: block;
+	margin: 0 0 4px;
+	padding: 14px 16px 16px;
+	border-bottom: 1px solid var(--er-filet, #DBD9D4);
+	background: #FFF;
+	text-align: left;
+}
+:is(#wpadminbar, .er-chercher) .er-ajout-barre * {
+	box-sizing: border-box;
+	font-family: var(--er-inter, Inter, sans-serif);
+	font-style: normal;
+	line-height: 1.35;
+	letter-spacing: normal;
+	text-transform: none;
+	-webkit-font-smoothing: antialiased;
+}
+:is(#wpadminbar, .er-chercher) .er-ajout-barre svg { flex: none; width: 15px; height: 15px; }
+:is(#wpadminbar, .er-chercher) .er-ajout-barre .er-ajout__lab { display: block; margin: 0 0 6px; padding: 0; font-size: 12.5px; font-weight: 600; line-height: 1.4; color: var(--er-ajout-c, #A9564D); }
+:is(#wpadminbar, .er-chercher) .er-ajout-barre .er-ajout__etat { display: flex; flex-wrap: wrap; align-items: center; margin: 0; padding: 0; font-size: 13.5px; color: var(--er-encre-2, #4A4A48); }
+:is(#wpadminbar, .er-chercher) .er-ajout-barre .er-ajout__etat span { font-size: 13.5px; }
+:is(#wpadminbar, .er-chercher) .er-ajout-barre .er-ajout__ok { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; color: var(--er-ajout-vert); }
+:is(#wpadminbar, .er-chercher) .er-ajout-barre .er-ajout__ok span { font-weight: 600; color: var(--er-ajout-vert); }
+:is(#wpadminbar, .er-chercher) .er-ajout-barre .er-ajout__point { margin-left: 4px; color: var(--er-encre-2, #4A4A48); }
+:is(#wpadminbar, .er-chercher) .er-ajout-barre__rangee { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin: 14px 0 0; padding: 0; }
+:is(#wpadminbar, .er-chercher) .er-ajout-barre__vide { display: block; flex: 1; }
+:is(#wpadminbar, .er-chercher) .er-ajout-barre .er-ajout-bouton {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	width: auto;
+	height: 38px;
+	margin: 0;
+	padding: 0 14px;
+	border: 1px solid var(--er-ajout-champ);
+	border-radius: 0;
+	background: #FFF;
+	font-size: 13.5px;
+	font-weight: 500;
+	line-height: 1;
+	white-space: nowrap;
+	color: var(--er-encre, #1C1C1C);
+	cursor: pointer;
+}
+:is(#wpadminbar, .er-chercher) .er-ajout-barre .er-ajout-bouton span { font-size: 13.5px; font-weight: inherit; line-height: 1; color: inherit; }
+:is(#wpadminbar, .er-chercher) .er-ajout-barre .er-ajout-bouton:hover { background: var(--er-beige, #F3F2EE); }
+:is(#wpadminbar, .er-chercher) .er-ajout-barre .er-ajout-bouton--ia { padding: 0 12px 0 8px; border-color: var(--er-ajout-p); background: var(--er-ajout-p); font-weight: 600; color: var(--er-papier, #FEFCF8); }
+:is(#wpadminbar, .er-chercher) .er-ajout-barre .er-ajout-bouton--ia:hover { border-color: #3A50B4; background: #3A50B4; }
+:is(#wpadminbar, .er-chercher) .er-ajout-barre .er-ajout-bouton--ia .er-ajout-nom__ia { color: #C9D3FA; }
+:is(#wpadminbar, .er-chercher) .er-ajout-barre .er-ajout-av { display: block; width: 22px; height: 22px; margin: 0; padding: 0; }
+:is(#wpadminbar, .er-chercher) .er-ajout-barre .er-ajout-compteur { display: inline-flex; align-items: center; }
+:is(#wpadminbar, .er-chercher) .er-ajout-barre .er-ajout-compteur__bouton {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 34px;
+	height: 34px;
+	margin: 0;
+	padding: 0;
+	border: 1px solid var(--er-ajout-champ);
+	border-radius: 0;
+	background: #FFF;
+	color: var(--er-encre, #1C1C1C);
+	cursor: pointer;
+}
+:is(#wpadminbar, .er-chercher) .er-ajout-barre .er-ajout-compteur__bouton:disabled { color: #BDBAB3; cursor: default; }
+:is(#wpadminbar, .er-chercher) .er-ajout-barre .er-ajout-compteur .er-ajout-compteur__n {
+	width: 42px;
+	height: 34px;
+	min-height: 0;
+	margin: 0;
+	padding: 0;
+	border: 1px solid var(--er-ajout-champ);
+	border-width: 1px 0;
+	border-radius: 0;
+	box-shadow: none;
+	background: #FFF;
+	text-align: center;
+	font-size: 14px;
+	font-weight: 600;
+	line-height: 32px;
+	color: var(--er-encre, #1C1C1C);
+}
+:is(#wpadminbar, .er-chercher) .er-ajout-barre__touches {
+	display: flex;
+	justify-content: space-between;
+	gap: 12px;
+	margin: 8px 0 -8px;
+	padding: 10px 16px;
+	background: var(--er-beige, #F3F2EE);
+	font-family: var(--er-inter, Inter, sans-serif);
+	font-size: 12px;
+	line-height: 1.4;
+	color: var(--er-discret, #6B6B66);
+}
+:is(#wpadminbar, .er-chercher) .er-ajout-barre__touches span { font-family: var(--er-inter, Inter, sans-serif); font-size: 12px; line-height: 1.4; color: var(--er-discret, #6B6B66); }
+:is(#wpadminbar, .er-chercher) .er-ajout-barre__touches .er-ajout-nom, :is(#wpadminbar, .er-chercher) .er-ajout-barre__touches .er-ajout-nom span { font-weight: 600; }
+:is(#wpadminbar, .er-chercher) .er-ajout-barre__touches .er-ajout-nom__ia { color: var(--er-pervenche, #4F6AD8); }
+@media screen and (max-width: 782px) {
+	:is(#wpadminbar, .er-chercher) .er-ajout-barre__touches { display: none; }
+	#wpadminbar #wp-admin-bar-er-chercher .er-chercher-resultats.a-un-ajout { width: auto; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.er-ajout__boite { animation: er-ajout-entree 160ms ease-out; }
+	@keyframes er-ajout-entree { from { opacity: 0; } to { opacity: 1; } }
+}

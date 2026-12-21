@@ -34,6 +34,7 @@
 		var lignes = [];
 		var choix = -1;
 		var dernier = '';
+		var blocAjout = null;
 
 		function ouvrir( oui ) {
 			panneau.hidden = ! oui;
@@ -120,9 +121,20 @@
 			lignes.push( a );
 		}
 
-		function afficher( groupes, q ) {
+		function afficher( groupes, q, ajout ) {
 			panneau.textContent = '';
 			lignes = [];
+			blocAjout = null;
+			// Un ISBN valable qui n'est pas à la librairie : on propose de l'ajouter (ajout.js, « Ajouter un produit », C).
+			if ( ajout && ajout.isbn && ! ajout.existe && window.erAjout && window.erAjout.blocBarre ) {
+				blocAjout = window.erAjout.blocBarre( ajout.isbn );
+				blocAjout.noeud.addEventListener( 'click', function ( e ) {
+					if ( e.target.closest( '.er-ajout-bouton' ) ) {
+						ouvrir( false );
+					}
+				} );
+				panneau.appendChild( blocAjout.noeud );
+			}
 			if ( formulaire.hasAttribute( 'data-demander' ) ) {
 				ligneDemander( q );
 			}
@@ -164,6 +176,10 @@
 			var tout = element( 'button', 'er-chercher-tout', ( reglages.tout || '' ).replace( '%s', q ) );
 			tout.type = 'submit';
 			panneau.appendChild( tout );
+			if ( blocAjout ) {
+				panneau.appendChild( blocAjout.touches );
+			}
+			panneau.classList.toggle( 'a-un-ajout', !! blocAjout );
 			marquer( -1 );
 			ouvrir( true );
 		}
@@ -191,7 +207,7 @@
 				} )
 				.then( function ( reponse ) {
 					if ( reponse && reponse.success && champ.value.trim() === q ) {
-						afficher( reponse.data.groupes || [], q );
+						afficher( reponse.data.groupes || [], q, reponse.data.ajout );
 					}
 				} )
 				.catch( function () {} );
@@ -223,6 +239,11 @@
 					demander( champ.value.trim() );
 				}
 				return;
+			} else if ( 'Enter' === e.key && blocAjout && choix < 0 && ! panneau.hidden && ! e.isComposing ) {
+				// L'ISBN d'un livre qui n'est pas à la librairie : Entrée le confie à BerdIAev, Maj Entrée ouvre la fiche.
+				e.preventDefault();
+				ouvrir( false );
+				blocAjout.entree( e.shiftKey );
 			} else if ( 'Enter' === e.key && choix >= 0 && lignes[ choix ] && ! panneau.hidden ) {
 				e.preventDefault();
 				if ( lignes[ choix ].dataset.demander ) {

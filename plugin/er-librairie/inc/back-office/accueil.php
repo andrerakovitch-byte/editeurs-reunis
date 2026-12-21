@@ -70,7 +70,7 @@ function er_accueil_gestes() {
 	$redaction = current_user_can( 'edit_posts' );
 	$a_faire   = current_user_can( 'edit_shop_orders' ) && function_exists( 'wc_orders_count' ) ? (int) wc_orders_count( 'processing' ) : 0;
 	$gestes    = array(
-		array( 'livre', __( 'Ajouter un livre', 'er-librairie' ), 'post-new.php?post_type=product', current_user_can( 'edit_products' ), 'boutique' ),
+		array( 'livre', __( 'Ajouter un produit', 'er-librairie' ), 'post-new.php?post_type=product', current_user_can( 'edit_products' ), 'boutique' ),
 		array( 'commandes', __( 'Préparer les commandes', 'er-librairie' ), 'admin.php?page=wc-orders&status=wc-processing', current_user_can( 'edit_shop_orders' ), 'boutique' ),
 		array( 'rencontre', __( 'Annoncer une rencontre', 'er-librairie' ), 'admin.php?page=er-annoncer', $redaction && post_type_exists( 'er_evenement' ), 'evenements' ),
 		array( 'exposition', __( 'Ajouter une exposition', 'er-librairie' ), 'post-new.php?post_type=er_exposition', $redaction && post_type_exists( 'er_exposition' ), 'evenements' ),
