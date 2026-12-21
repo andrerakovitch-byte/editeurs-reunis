@@ -769,6 +769,49 @@ livre (son prix, sa disponibilité, son ISBN, ses auteurs et traducteurs), une r
 son lieu, son entrée), une personne (ses dates, son nom russe), la librairie à l'accueil, et le fil d'Ariane de chaque
 tête de page. `wp er ld` les relève sur quelques pages et essaie les anciennes adresses.
 
+## L'historique des ventes de Wix
+
+Les 1 233 commandes de la boutique Wix (avril 2020 – décembre 2026) entrent dans WooCommerce, pour que les statistiques
+de WooCommerce et celles de Berdiaev partent de 2020 (décisions du 21 déc. 2026). **Ni l'export de Wix, ni le fichier
+converti, ni aucun relevé de ventes ne vont dans ce dépôt**, qui est public, ni dans GitHub : le journal du déploiement
+et la branche `wix-pages` sont publics eux aussi, et l'import n'y écrit que des comptes.
+
+- **Une commande Wix = une commande WooCommerce, sans compte client**, avec son numéro de Wix (10001…). Les commandes du
+  site continuent la même suite sans trou : une commande reçoit le numéro suivant quand elle devient réelle (payée, en
+  attente d'un virement ou terminée), pas un panier abandonné (`plugin/…/inc/ventes.php`). La recherche des commandes
+  trouve une commande par ce numéro.
+- **Les clients** : les coordonnées sont gardées pour ceux qui ont acheté depuis trois ans ; pour les autres (la
+  recommandation de la CNIL), seuls restent le pays et le département, et la commande est marquée anonymisée.
+- **Les statuts** : payée → terminée ; remboursée en entier → remboursée, avec un remboursement WooCommerce du total
+  (livres et port) ; remboursée en partie → terminée, avec le remboursement des livres concernés (ou du port, ou d'un
+  montant libre quand rien ne tombe juste). Wix ne donne pas la date d'un remboursement : c'est celle de la commande. La
+  commande d'essai à 0 € (10046) est laissée de côté.
+- **Les montants** : le port se calcule par différence avec le total (la colonne de Wix est tantôt HT, tantôt TTC) ;
+  « Prix » est déjà remisé de la réduction de l'article ; la TVA est celle que Wix a facturée, sans recalcul.
+- **Les titres** : `outils/ventes/titres.tsv` relie chaque nom vendu sur Wix à sa fiche (`WIX-…`) ; quand plusieurs
+  éditions portent le même nom, chaque vente va à l'édition de son prix. Un titre sans fiche devient une **ligne libre**
+  (le nom, le prix, la quantité), comptée dans le chiffre d'affaires mais pas dans les classements par livre ; quand une
+  fiche de même titre et de même auteur est publiée, elle reprend ses lignes d'elle-même.
+- **Les meilleures ventes** : le compteur de ventes de chaque livre (`total_sales`, que lit le tri « Les meilleures
+  ventes ») compte les douze derniers mois, recomptés chaque nuit ; les billets gardent le leur (les places prises).
+- **Ce que l'import ne fait jamais** : envoyer un courriel (tout envoi est coupé pendant l'import, et compté), toucher au
+  stock (relevé avant et après : l'import s'arrête s'il a bougé), appeler Stripe (le moyen de paiement est « wix »).
+
+Le mode d'emploi, à refaire juste avant la bascule avec des exports frais :
+
+1. Exporter, dans Wix, **toutes** les commandes (Commandes → Exporter, `Commandes.csv`) et le catalogue (`catalog_products.csv`) ;
+   sur la bêta, les produits avec leurs métadonnées (Produits → Exporter, « toutes les métadonnées personnalisées »).
+   Fermer le paiement sur Wix au moment de l'export, pour qu'aucune commande ne tombe entre l'export et la bascule.
+2. `python3 outils/ventes/relier_titres.py Commandes.csv catalog_products.csv wc-product-export.csv` complète la table
+   des titres (à pousser) et écrit à côté `titres-a-revoir.md` : les rapprochements à trancher, les titres sans fiche.
+3. `python3 outils/ventes/commandes_wix.py Commandes.csv ventes-wix.json` écrit le fichier à importer (et
+   `ventes-a-revoir.md`), avec des comptes à l'écran.
+4. Déposer `ventes-wix.json` par SFTP dans `private/` sur Kinsta (à côté des sauvegardes, hors du site public).
+5. Le déploiement, champ « Une commande de l'extension » : `ventes importer a-blanc` (rien n'est écrit), puis
+   `ventes importer`. La base est sauvegardée avant ; le fichier est effacé du serveur après l'import. Chaque fichier ne
+   passe qu'une fois ; un nouvel export repasse sur tout : une commande inchangée est laissée, une commande changée
+   chez Wix (un statut, un remboursement tardif) est refaite, une nouvelle est ajoutée.
+
 ## Le paiement
 
 Par l'extension WooCommerce Stripe Payment Gateway, reliée au compte Stripe de la maison par son bouton de connexion

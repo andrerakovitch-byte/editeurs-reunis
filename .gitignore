@@ -29,3 +29,9 @@ composer.lock
 *orders*.csv
 # La feuille de style assemblée au déploiement (outils/feuilles.py) : faite par le workflow, jamais dans le dépôt.
 /theme/editeurs-reunis/assets/site/feuille.css
+# L'historique des ventes de Wix (outils/ventes/) : l'export, le fichier converti et les relevés, jamais dans ce dépôt.
+Commandes*.csv
+wc-product-export*.csv
+ventes-wix*.json
+ventes-a-revoir.md
+titres-a-revoir.md

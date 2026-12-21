@@ -591,6 +591,7 @@ foreach ( array(
 	'plugin/er-librairie/inc/back-office/telephone.php',
 	'plugin/er-librairie/inc/back-office/relecture.php',
 	'plugin/er-librairie/inc/back-office/tableau.php',
+	'plugin/er-librairie/inc/ventes.php',
 	'plugin/er-librairie/inc/back-office/vitesse.php',
 	'plugin/er-librairie/inc/back-office/espace.php',
 	'plugin/er-librairie/inc/back-office/accueil.php',

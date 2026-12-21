@@ -323,6 +323,8 @@ function er_tdb_ventes() {
 		foreach ( $commande->get_items() as $ligne ) {
 			$produit = $ligne->get_product();
 			if ( ! $produit ) {
+				// Une ligne libre (un livre vendu sur Wix sans fiche ici) : un livre, sans classement par titre.
+				$livres += max( 0, (int) $ligne->get_quantity() - abs( (int) $commande->get_qty_refunded_for_item( $ligne->get_id() ) ) );
 				continue;
 			}
 			$livre = $produit->get_parent_id() ? $produit->get_parent_id() : $produit->get_id();

@@ -110,6 +110,10 @@ function er_tableau_mode( $commande ) {
 		if ( $produit && ! $produit->is_virtual() ) {
 			return 'envoi';
 		}
+		// Une ligne libre (un livre vendu sur Wix sans fiche ici) part par la poste dès que la commande a un port.
+		if ( ! $produit && $commande->get_shipping_methods() ) {
+			return 'envoi';
+		}
 	}
 	return 'billet';
 }
