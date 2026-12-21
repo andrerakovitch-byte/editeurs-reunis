@@ -696,3 +696,144 @@ body.toplevel_page_er-accueil.ia-actif #wpbody-content { padding-bottom: 0; }
 	.ia-changements__valeur { margin-top: 1px; }
 	.ia-changements__source:not(:empty) { margin-top: 3px; }
 }
+
+/*
+ * Un nouveau livre (D « La fiche en grand », 21 déc. 2026). La carte : courte, la couverture en vignette, le titre,
+ * auteurs · éditeur · prix · exemplaires, ce qu'il a trouvé et ce qui est à voir ; « Relire la fiche » ouvre la fiche
+ * entière par-dessus la page : la couverture sur le beige, la page du livre (chaque valeur se corrige sur place),
+ * les notes de BerdIAev en marge, et le pied (mettre en vente ou non, créer).
+ */
+.ia-action--livre .ia-action__type { font-size: 12.5px; letter-spacing: 0; text-transform: none; }
+.ia-livre-carte { display: flex; align-items: center; gap: 12px; }
+.ia-livre-carte__couv { flex: none; width: 40px; height: 58px; overflow: hidden; background: #E6E3DC; border: 1px solid #D6D2C9; box-sizing: border-box; }
+.ia-livre-carte__couv img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.ia-livre-carte__couv.est-vide, .ia-fiche__couv.est-vide { background: #E6E3DC url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%23A09C93' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.75 5.25h16.5v13.5H3.75z'/%3E%3Cpath d='M3.75 16.5l4.5-4.5 3.75 3.75 2.25-2.25 6 5.25'/%3E%3Ccircle cx='15.75' cy='9.25' r='1.5'/%3E%3C/svg%3E") center / 22px no-repeat; }
+.ia-fiche__couv.est-vide { background-size: 30px; }
+.ia-livre-carte__texte { min-width: 0; }
+.ia-livre-carte__texte .ia-action__titre { margin: 0; }
+.ia-livre-carte__resume { margin: 3px 0 0; font-size: 13px; color: var(--er-encre-2); }
+.ia-livre-carte__compte { margin: 12px 0 0; font-size: 13px; color: var(--er-encre-2); }
+.ia-livre-carte__a-voir { font-weight: 600; color: #B07A1E; }
+.ia-bouton--encre { display: inline-flex; align-items: center; gap: 7px; border-color: var(--er-encre); background: var(--er-encre); color: var(--er-papier); font-weight: 600; }
+.ia-bouton--petit { height: 28px; padding: 0 10px; border-color: #CFCBC2; font-size: 12.5px; }
+
+body.ia-fiche-ouverte { overflow: hidden; }
+.ia-fiche-voile { position: fixed; inset: 0; z-index: 100010; background: rgba(28, 28, 28, 0.42); }
+.ia-fiche {
+	position: fixed;
+	z-index: 100011;
+	left: 50%;
+	top: 50%;
+	display: flex;
+	flex-direction: column;
+	box-sizing: border-box;
+	width: min(940px, calc(100vw - 48px));
+	max-height: calc(100vh - 64px);
+	transform: translate(-50%, -50%);
+	background: var(--er-papier);
+	box-shadow: 0 30px 80px rgba(0, 0, 0, 0.28);
+	font-family: var(--er-inter);
+	color: var(--er-encre);
+	container-type: inline-size;
+}
+.ia-fiche__tete { flex: none; display: flex; align-items: center; justify-content: space-between; height: 54px; padding: 0 12px 0 28px; border-bottom: 1px solid var(--er-filet); }
+.ia-fiche__quoi { display: flex; align-items: center; gap: 10px; margin: 0; font-size: 14px; }
+.ia-fiche__quoi b { font-weight: 600; }
+.ia-fiche__par { color: var(--er-discret); }
+.ia-fiche__fermer { display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; padding: 0; border: 0; background: none; color: var(--er-discret); cursor: pointer; }
+.ia-fiche__fermer:hover { color: var(--er-encre); }
+.ia-fiche__milieu { flex: 1; min-height: 0; display: grid; grid-template-columns: 250px minmax(0, 1fr) 236px; overflow-y: auto; }
+.ia-fiche__cote { display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 34px 20px 24px; background: var(--er-beige); }
+.ia-fiche__couv { width: 168px; aspect-ratio: 2 / 3; overflow: hidden; background: #E6E3DC; border: 1px solid #D6D2C9; box-sizing: border-box; }
+.ia-fiche__couv img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.ia-fiche__lien { padding: 0; border: 0; background: none; font-family: var(--er-inter); font-size: 13px; color: var(--er-encre-2); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+.ia-fiche__lien[hidden] { display: none; }
+.ia-fiche__page { padding: 32px 30px 30px 32px; }
+.ia-fiche__marge { padding: 34px 24px 24px 0; }
+
+/* Une valeur se corrige sur place : elle a l'air d'un texte, souligné de points ; on clique, c'est une case. (Le
+   sélecteur est long pour passer devant les champs de WordPress et du back-office.) */
+.ia-fiche .ia-fiche__milieu .ia-fiche__saisie {
+	display: block;
+	box-sizing: border-box;
+	width: 100%;
+	min-height: 0;
+	margin: 0;
+	padding: 3px 4px;
+	border: 1px solid transparent;
+	border-bottom: 1px dotted #A9A59C;
+	border-radius: 0;
+	background: transparent;
+	box-shadow: none;
+	color: var(--er-encre);
+	font-family: var(--er-inter);
+	font-size: 14px;
+	line-height: 1.45;
+}
+.ia-fiche .ia-fiche__milieu .ia-fiche__saisie::placeholder { color: #9A968E; opacity: 1; }
+.ia-fiche .ia-fiche__milieu .ia-fiche__saisie:hover { border-bottom-color: var(--er-encre-2); }
+.ia-fiche .ia-fiche__milieu .ia-fiche__saisie:focus { border-color: var(--er-pervenche); box-shadow: inset 0 0 0 1px var(--er-pervenche); background: var(--er-blanc); outline: none; }
+.ia-fiche .ia-fiche__milieu .ia-fiche__titre { font-size: 28px; font-weight: 600; line-height: 1.2; letter-spacing: -0.01em; }
+.ia-fiche .ia-fiche__milieu .ia-fiche__auteurs { margin-top: 8px; font-size: 16px; color: var(--er-encre-2); }
+.ia-fiche__prix { display: flex; align-items: baseline; gap: 18px; margin-top: 16px; }
+.ia-fiche__unite { display: inline-flex; align-items: baseline; gap: 6px; font-size: 14px; color: var(--er-encre-2); }
+.ia-fiche .ia-fiche__milieu .ia-fiche__euros { width: 96px; font-size: 22px; font-weight: 600; color: var(--er-encre); }
+.ia-fiche__unite:first-child > span { font-size: 22px; font-weight: 600; color: var(--er-encre); }
+.ia-fiche .ia-fiche__milieu .ia-fiche__nombre { width: 52px; }
+.ia-fiche .ia-fiche__milieu .ia-fiche__presentation { margin-top: 16px; resize: vertical; color: var(--er-encre-2); }
+.ia-fiche__details { margin: 18px 0 0; border-top: 1px solid var(--er-encre); }
+.ia-fiche__ligne { display: grid; grid-template-columns: 110px minmax(0, 1fr); column-gap: 12px; align-items: center; padding: 5px 0; border-bottom: 1px solid #EEECE7; }
+.ia-fiche__ligne dt { font-size: 14px; color: var(--er-discret); }
+.ia-fiche__ligne dd { margin: 0; }
+
+/* Les notes : ce dont il doute (ocre), ce qu'il n'a pas trouvé (gris), d'où viennent les valeurs (vert). */
+.ia-fiche__marge-titre { margin: 0 0 10px; font-size: 12px; font-weight: 600; color: var(--er-discret); }
+.ia-fiche__note { margin: 0 0 8px; padding: 11px 12px 11px 15px; background: var(--er-blanc); border: 1px solid var(--er-filet); box-shadow: inset 3px 0 0 var(--ia-note, #9A968E); }
+.ia-fiche__note--doute { --ia-note: #B07A1E; }
+.ia-fiche__note--source { --ia-note: #3F7E5C; }
+.ia-fiche__note.est-reglee { --ia-note: #3F7E5C; }
+.ia-fiche__note-titre { display: flex; align-items: center; gap: 7px; margin: 0; font-size: 12.5px; font-weight: 600; color: var(--ia-note, var(--er-encre-2)); }
+.ia-fiche__note-n { display: flex; align-items: center; justify-content: center; width: 18px; height: 18px; background: #F3E6CC; font-size: 11px; }
+.ia-fiche__note.est-reglee .ia-fiche__note-n { background: #D8E3D9; }
+.ia-fiche__note-texte { display: block; margin: 5px 0 0; font-size: 12.5px; line-height: 1.45; color: var(--er-encre-2); overflow-wrap: anywhere; }
+a.ia-fiche__note-texte { color: var(--er-encre-2); }
+.ia-fiche__note-gestes { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 9px; }
+.ia-fiche__note-regle { display: flex; align-items: center; gap: 5px; margin: 7px 0 0; font-size: 12.5px; color: #3F7E5C; }
+
+.ia-fiche__pied { flex: none; display: flex; align-items: center; gap: 10px; min-height: 72px; padding: 12px 26px 12px 282px; box-sizing: border-box; border-top: 1px solid var(--er-filet); }
+.ia-fiche__vendre { display: flex; align-items: center; gap: 8px; font-size: 13.5px; color: var(--er-encre-2); cursor: pointer; }
+.ia-fiche__vendre input { margin: 0; }
+.ia-fiche__message { flex: 1; margin: 0; font-size: 13px; color: #A9564D; }
+.ia-fiche__pied .ia-bouton { height: 40px; }
+.ia-fiche__pied .ia-bouton--plein { border-color: var(--er-c, var(--er-encre)); background: var(--er-c, var(--er-encre)); font-weight: 600; }
+
+/* Le panneau ouvert à côté (grand écran) : la fiche se pose sur la page, à gauche du panneau, qui reste visible avec
+   sa carte ; la barre du haut aussi. */
+@media (min-width: 1280px) {
+	body.ia-ouvert .ia-fiche-voile { top: 32px; right: 440px; z-index: 9990; }
+	body.ia-ouvert .ia-fiche { left: calc((100vw - 440px) / 2); z-index: 9992; width: min(940px, calc(100vw - 440px - 48px)); max-height: calc(100vh - 32px - 48px); margin-top: 16px; }
+}
+
+/* Plus étroit : la marge passe sous la page ; au téléphone, la fiche prend tout l'écran. */
+@container (max-width: 900px) {
+	.ia-fiche__milieu { grid-template-columns: 200px minmax(0, 1fr); }
+	.ia-fiche__marge { grid-column: 2; padding: 0 30px 24px 32px; }
+	.ia-fiche__couv { width: 140px; }
+	.ia-fiche__pied { padding-left: 26px; }
+}
+@media (max-width: 781px) {
+	.ia-fiche { inset: 0; width: auto; max-height: none; transform: none; }
+	.ia-fiche__tete { padding-left: 18px; }
+	.ia-fiche__par { display: none; }
+	.ia-fiche__milieu { display: block; }
+	.ia-fiche__cote { flex-direction: row; justify-content: flex-start; padding: 16px 18px; }
+	.ia-fiche__couv { width: 72px; }
+	.ia-fiche__page { padding: 18px; }
+	.ia-fiche__marge { padding: 0 18px 18px; }
+	.ia-fiche .ia-fiche__titre { font-size: 22px; }
+	.ia-fiche .ia-fiche__saisie { font-size: 16px; }
+	.ia-fiche__pied { flex-wrap: wrap; padding: 10px 18px 14px; }
+	.ia-fiche__vendre { flex-basis: 100%; }
+	.ia-fiche__message { flex-basis: 100%; }
+	.ia-fiche__pied .ia-bouton { flex: 1; }
+}

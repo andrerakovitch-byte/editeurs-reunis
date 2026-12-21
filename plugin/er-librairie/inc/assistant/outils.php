@@ -185,7 +185,7 @@ function er_ia_outils() {
 		'creer_livre'               => array(
 			'genre'       => 'ecriture',
 			'droit'       => 'edit_products',
-			'description' => 'Propose de créer la fiche d’un livre qui n’est pas encore à la librairie. Le livre est créé en brouillon : il n’est pas en vente avant que la personne le publie depuis sa fiche. Vérifie d’abord avec chercher (titre, ISBN) qu’il n’y est pas déjà ; s’il y est, propose ajouter_exemplaires. Donne ce que tu as vérifié (titre, auteurs, éditeur, collection, année, ISBN, pages, format, traduction, langue, rayon), le prix public de l’éditeur pour un livre neuf (jamais pour un livre d’occasion) et le nombre d’exemplaires. Chaque valeur trouvée sur le web a sa source dans sources ; un prix sans source est écarté. La personne voit la fiche et confirme.',
+			'description' => 'Propose la fiche entière d’un livre qui n’est pas encore à la librairie. Vérifie d’abord avec chercher (titre, ISBN) qu’il n’y est pas déjà ; s’il y est, propose ajouter_exemplaires. Remplis tout ce que tu as vérifié : titre, auteurs, traduction, éditeur, collection, année, ISBN, pages, format, langue, rayon, le prix public de l’éditeur pour un livre neuf (jamais pour un livre d’occasion), le nombre d’exemplaires, une présentation dans tes mots et l’adresse de l’image de couverture chez l’éditeur. Chaque valeur trouvée sur le web a sa source dans sources ; un prix sans source est écarté. Ce dont tu n’es pas sûr va dans doutes. La personne relit la fiche en grand, corrige, choisit de la mettre en vente ou de la garder en brouillon, et valide.',
 			'schema'      => $objet(
 				array(
 					'titre'       => $texte( 'Le titre, tel qu’il est sur le livre.' ),
@@ -201,6 +201,13 @@ function er_ia_outils() {
 					'rayon'       => $texte( 'Facultatif : un rayon de la librairie, par son nom exact.' ),
 					'prix'        => $texte( 'Le prix public de l’éditeur, en euros (« 27,00 »), pour un livre neuf.' ),
 					'exemplaires' => $entier( 'Le nombre d’exemplaires à la librairie.' ),
+					'presentation' => $texte( 'Deux à quatre phrases qui présentent le livre, écrites par toi d’après ce que tu as lu (jamais recopiées).' ),
+					'couverture'  => $texte( 'L’adresse de l’image de la couverture (https://…), sur le site de l’éditeur ; sa page va dans sources.couverture.' ),
+					'doutes'      => array(
+						'type'                 => 'object',
+						'description'          => 'Pour chaque champ dont tu n’es pas sûr, en une phrase : { "isbn": "Une seule source, qui ne le rattache pas clairement à ce titre." }.',
+						'additionalProperties' => array( 'type' => 'string' ),
+					),
 					'sources'     => array(
 						'type'                 => 'object',
 						'description'          => 'Pour chaque champ trouvé sur le web, l’adresse de la source : { "isbn": "https://…", "prix": "https://…" }.',
@@ -1244,6 +1251,8 @@ function er_ia_champs_creation() {
 		'rayon'       => __( 'Rayon', 'er-librairie' ),
 		'prix'        => __( 'Prix', 'er-librairie' ),
 		'exemplaires' => __( 'Exemplaires', 'er-librairie' ),
+		'presentation' => __( 'Présentation', 'er-librairie' ),
+		'couverture'  => __( 'Couverture', 'er-librairie' ),
 	);
 }
 
@@ -1251,22 +1260,36 @@ function er_ia_champs_creation() {
  * Les valeurs d'un livre à créer, vérifiées une à une, sans la base : ce qui tient, ses sources, ce qu'on écarte.
  * Un prix n'est retenu qu'avec sa source (le prix de l'éditeur, pas une estimation).
  *
+ * Ce que la personne a corrigé dans la fiche (_saisis) n'a plus de source, et son prix vaut sans source.
+ *
  * @param array $e Les paramètres de l'outil.
- * @return array array( valeurs, sources, ecartes ) ; valeurs : champ => texte (prix en « 27.00 », exemplaires en entier).
+ * @return array array( valeurs, sources, ecartes, doutes ) ; valeurs : champ => texte (prix en « 27.00 », exemplaires
+ *               en entier) ; doutes : champ => phrase.
  */
 function er_ia_creation_valeurs( $e ) {
 	$valeurs = array();
 	$sources = array();
 	$ecartes = array();
+	$saisis  = array_map( 'strval', (array) ( $e['_saisis'] ?? array() ) );
 	foreach ( (array) ( $e['sources'] ?? array() ) as $champ => $adresse ) {
 		$adresse = trim( (string) $adresse );
 		if ( preg_match( '#^https?://[^\s]+$#i', $adresse ) ) {
 			$sources[ (string) $champ ] = function_exists( 'esc_url_raw' ) ? esc_url_raw( $adresse ) : $adresse;
 		}
 	}
+	foreach ( $saisis as $champ ) {
+		unset( $sources[ $champ ] );
+	}
+	$doutes = array();
+	foreach ( (array) ( $e['doutes'] ?? array() ) as $champ => $phrase ) {
+		$phrase = trim( sanitize_text_field( (string) $phrase ) );
+		if ( '' !== $phrase && ! in_array( (string) $champ, $saisis, true ) ) {
+			$doutes[ (string) $champ ] = mb_substr( $phrase, 0, 300 );
+		}
+	}
 	$titre = trim( sanitize_text_field( (string) ( $e['titre'] ?? '' ) ) );
 	if ( '' === $titre || mb_strlen( $titre ) > 300 ) {
-		return array( array(), $sources, array( 'il faut un titre' ) );
+		return array( array(), $sources, array( 'il faut un titre' ), $doutes );
 	}
 	$valeurs['titre'] = $titre;
 	foreach ( array( 'auteurs', 'traducteur' ) as $champ ) {
@@ -1300,7 +1323,7 @@ function er_ia_creation_valeurs( $e ) {
 		$nombre = str_replace( ',', '.', $nombre );
 		if ( ! is_numeric( $nombre ) || (float) $nombre <= 0 || (float) $nombre > 10000 ) {
 			$ecartes[] = 'prix « ' . $prix . ' » invalide';
-		} elseif ( empty( $sources['prix'] ) ) {
+		} elseif ( empty( $sources['prix'] ) && ! in_array( 'prix', $saisis, true ) ) {
 			$ecartes[] = 'prix sans source';
 		} else {
 			$valeurs['prix'] = number_format( round( (float) $nombre, 2 ), 2, '.', '' );
@@ -1314,7 +1337,44 @@ function er_ia_creation_valeurs( $e ) {
 			$valeurs['exemplaires'] = $n;
 		}
 	}
-	return array( $valeurs, array_intersect_key( $sources, $valeurs ), $ecartes );
+	$presentation = trim( function_exists( 'sanitize_textarea_field' ) ? sanitize_textarea_field( (string) ( $e['presentation'] ?? '' ) ) : strip_tags( (string) ( $e['presentation'] ?? '' ) ) );
+	if ( '' !== $presentation ) {
+		$valeurs['presentation'] = mb_substr( $presentation, 0, 2000 );
+	}
+	$couverture = trim( (string) ( $e['couverture'] ?? '' ) );
+	if ( '' !== $couverture ) {
+		if ( preg_match( '#^https://[^\s"<>]+$#i', $couverture ) ) {
+			$valeurs['couverture'] = function_exists( 'esc_url_raw' ) ? esc_url_raw( $couverture ) : $couverture;
+		} else {
+			$ecartes[] = 'couverture : adresse invalide';
+		}
+	}
+	return array( $valeurs, array_intersect_key( $sources, $valeurs ), $ecartes, array_intersect_key( $doutes, $valeurs + array_flip( array_keys( er_ia_champs_creation() ) ) ) );
+}
+
+/**
+ * Les corrections de la fiche, à la place de ce que l'assistant proposait : un champ changé par la personne (une
+ * valeur vide l'efface), qu'on note comme saisi par elle ; et son choix de mettre le livre en vente.
+ *
+ * @param array $entree  Les paramètres proposés.
+ * @param mixed $modifs  champ => valeur, depuis la fiche.
+ * @param bool  $publier Mettre en vente ?
+ * @return array
+ */
+function er_ia_entree_corrigee( $entree, $modifs, $publier ) {
+	$champs = er_ia_champs_creation();
+	$saisis = array_map( 'strval', (array) ( $entree['_saisis'] ?? array() ) );
+	foreach ( is_array( $modifs ) ? $modifs : array() as $champ => $valeur ) {
+		$champ = (string) $champ;
+		if ( ! isset( $champs[ $champ ] ) || ! is_scalar( $valeur ) ) {
+			continue;
+		}
+		$entree[ $champ ] = 'exemplaires' === $champ && '' !== trim( (string) $valeur ) ? (int) $valeur : (string) $valeur;
+		$saisis[]         = $champ;
+	}
+	$entree['_saisis']  = array_values( array_unique( $saisis ) );
+	$entree['_publier'] = (bool) $publier;
+	return $entree;
 }
 
 /**
@@ -1385,7 +1445,7 @@ function er_ia_livres_existants( $champ, $valeur ) {
  * @return array
  */
 function er_ia_livre_a_creer( $e ) {
-	list( $valeurs, $sources, $ecartes ) = er_ia_creation_valeurs( $e );
+	list( $valeurs, $sources, $ecartes, $doutes ) = er_ia_creation_valeurs( $e );
 	if ( empty( $valeurs['titre'] ) ) {
 		return array( 'erreur' => 'Il faut au moins un titre.' );
 	}
@@ -1409,13 +1469,37 @@ function er_ia_livre_a_creer( $e ) {
 		}
 	}
 	$meme_titre = er_ia_livres_existants( 'titre', $valeurs['titre'] );
+	$manquants  = array_values( array_diff( array( 'auteurs', 'editeur', 'annee', 'isbn', 'pages', 'format', 'langue', 'rayon', 'prix', 'presentation', 'couverture' ), array_keys( $valeurs ) ) );
 	return array(
 		'valeurs'    => $valeurs,
 		'sources'    => $sources,
 		'termes'     => $termes,
 		'ecartes'    => $ecartes,
+		'doutes'     => $doutes,
+		'manquants'  => $manquants,
 		'meme_titre' => $meme_titre,
 	);
+}
+
+/**
+ * Les noms d'une taxonomie (les rayons, les langues), pour qu'on les choisisse dans la fiche.
+ *
+ * @param string $taxonomie La taxonomie.
+ * @return string[]
+ */
+function er_ia_noms_termes( $taxonomie ) {
+	if ( ! taxonomy_exists( $taxonomie ) ) {
+		return array();
+	}
+	$termes = get_terms(
+		array(
+			'taxonomy'   => $taxonomie,
+			'hide_empty' => false,
+			'lang'       => '',
+			'number'     => 300,
+		)
+	);
+	return is_array( $termes ) ? array_values( array_unique( array_map( fn( $t ) => er_ia_clair( $t->name ), $termes ) ) ) : array();
 }
 
 /**
@@ -1428,23 +1512,19 @@ function er_ia_proposer_creer_livre( $e ) {
 	if ( isset( $l['erreur'] ) ) {
 		return $l;
 	}
-	$lignes = array();
-	foreach ( er_ia_champs_creation() as $champ => $libelle ) {
-		if ( ! isset( $l['valeurs'][ $champ ] ) ) {
-			continue;
-		}
-		$v        = $l['valeurs'][ $champ ];
-		$source   = $l['sources'][ $champ ] ?? '';
-		$lignes[] = array(
-			'titre'  => '',
-			'champ'  => $libelle,
-			'avant'  => '',
-			'apres'  => 'prix' === $champ ? er_ia_euros( $v ) : (string) $v,
-			'source' => $source,
-			'hote'   => $source ? preg_replace( '/^www\./', '', (string) wp_parse_url( $source, PHP_URL_HOST ) ) : '',
+	$v       = $l['valeurs'];
+	$sources = array();
+	foreach ( $l['sources'] as $champ => $adresse ) {
+		$sources[ $champ ] = array(
+			'adresse' => $adresse,
+			'hote'    => preg_replace( '/^www\./', '', (string) wp_parse_url( $adresse, PHP_URL_HOST ) ),
 		);
 	}
-	$notes = array( __( 'Le livre sera créé en brouillon, sans couverture : tu le relis et le mets en vente depuis sa fiche.', 'er-librairie' ) );
+	$valeurs = $v;
+	if ( isset( $valeurs['prix'] ) ) {
+		$valeurs['prix'] = str_replace( '.', ',', $valeurs['prix'] );
+	}
+	$notes = array();
 	if ( $l['meme_titre'] ) {
 		/* translators: %s : les identifiants des livres. */
 		$notes[] = sprintf( __( 'Un livre de ce titre est déjà à la librairie (%s) : vérifie que ce n’est pas le même.', 'er-librairie' ), implode( ', ', array_map( fn( $id ) => 'n° ' . $id, $l['meme_titre'] ) ) );
@@ -1453,17 +1533,27 @@ function er_ia_proposer_creer_livre( $e ) {
 		/* translators: %s : ce qui est écarté. */
 		$notes[] = sprintf( __( 'Écarté : %s.', 'er-librairie' ), implode( ' ; ', $l['ecartes'] ) );
 	}
+	$resume = array_filter( array( $v['auteurs'] ?? '', $v['editeur'] ?? '', isset( $v['prix'] ) ? er_ia_euros( $v['prix'] ) : '', isset( $v['exemplaires'] ) ? $v['exemplaires'] . ' ex.' : '' ) );
 	return array(
 		'genre' => 'action',
 		'carte' => array(
 			'espace'    => 'boutique',
-			'etiquette' => __( 'Nouveau livre · à confirmer', 'er-librairie' ),
-			/* translators: %s : le titre du livre. */
-			'titre'     => sprintf( __( 'Créer la fiche de « %s »', 'er-librairie' ), $l['valeurs']['titre'] ),
-			'lignes'    => $lignes,
+			'etiquette' => __( 'nouveau livre', 'er-librairie' ),
+			'titre'     => $v['titre'],
 			'note'      => implode( ' ', $notes ),
-			'oui'       => __( 'Créer le livre en brouillon', 'er-librairie' ),
+			'oui'       => __( 'Créer le livre', 'er-librairie' ),
 			'non'       => __( 'Annuler', 'er-librairie' ),
+			'livre'     => array(
+				'resume'      => implode( ' · ', $resume ),
+				'champs'      => er_ia_champs_creation(),
+				'valeurs'     => $valeurs,
+				'sources'     => $sources,
+				'doutes'      => $l['doutes'],
+				'manquants'   => $l['manquants'],
+				'rayons'      => er_ia_noms_termes( 'product_cat' ),
+				'langues'     => er_ia_noms_termes( 'langue' ),
+				'peutPublier' => current_user_can( 'publish_products' ),
+			),
 		),
 	);
 }
@@ -1511,7 +1601,11 @@ function er_ia_faire_creer_livre( $e ) {
 			$note_isbn = ' L’ISBN n’a pas été enregistré (' . $ex->getMessage() . ').';
 		}
 	}
-	$produit->set_status( 'draft' );
+	if ( isset( $v['presentation'] ) ) {
+		$produit->set_description( wp_kses_post( wpautop( esc_html( $v['presentation'] ) ) ) );
+	}
+	$publier = ! empty( $e['_publier'] ) && current_user_can( 'publish_products' );
+	$produit->set_status( $publier ? 'publish' : 'draft' );
 	$id = $produit->save();
 	if ( ! $id ) {
 		return array(
@@ -1546,22 +1640,61 @@ function er_ia_faire_creer_livre( $e ) {
 	if ( isset( $l['termes']['rayon'] ) ) {
 		wp_set_object_terms( $id, array( $l['termes']['rayon'] ), 'product_cat' );
 	}
+	$note_couv = '';
+	if ( isset( $v['couverture'] ) ) {
+		$note_couv = er_ia_poser_couverture( $id, $v['couverture'], $v['titre'] );
+	}
 	clean_post_cache( $id );
 	do_action( 'er_fiche_enregistree', $id );
 	delete_transient( 'er_tableau_manques' );
 	$adresse = function_exists( 'er_fiche_adresse' ) ? er_fiche_adresse( $id ) : (string) get_edit_post_link( $id, 'raw' );
 	$stock   = isset( $v['exemplaires'] ) ? ', ' . $v['exemplaires'] . ' exemplaire(s)' : '';
+	$etat    = $publier ? 'mis en vente' : 'en brouillon (non publié)';
+	$saisis  = array_intersect( (array) ( $e['_saisis'] ?? array() ), array_keys( $v ) );
+	$recap   = array();
+	foreach ( $v as $champ => $valeur ) {
+		if ( 'presentation' !== $champ ) {
+			$recap[] = $champ . ' : ' . $valeur;
+		}
+	}
 	return array(
 		'ok'       => true,
-		'texte'    => 'Livre créé en brouillon (id ' . $id . $stock . ', non publié) : ' . $adresse . '.' . $note_isbn,
+		'texte'    => 'Livre créé ' . $etat . ' (id ' . $id . $stock . ') : ' . $adresse . '. Valeurs enregistrées : ' . implode( ' ; ', $recap ) . '.'
+			. ( $saisis ? ' Corrigé par la personne : ' . implode( ', ', $saisis ) . '.' : '' )
+			. ( $l['ecartes'] ? ' Écarté : ' . implode( ' ; ', $l['ecartes'] ) . '.' : '' ) . $note_isbn . $note_couv,
 		'resultat' => array(
-			'texte'      => __( 'Livre créé en brouillon.', 'er-librairie' ) . ( $note_isbn ? ' ' . __( 'L’ISBN n’a pas pu être enregistré.', 'er-librairie' ) : '' ),
+			'texte'      => ( $publier ? __( 'Livre créé et mis en vente.', 'er-librairie' ) : __( 'Livre créé en brouillon.', 'er-librairie' ) )
+				. ( $note_isbn ? ' ' . __( 'L’ISBN n’a pas pu être enregistré.', 'er-librairie' ) : '' )
+				. ( $note_couv ? ' ' . __( 'La couverture n’a pas pu être reprise.', 'er-librairie' ) : '' ),
 			'lien'       => $adresse,
 			'lien_texte' => __( 'Ouvrir la fiche →', 'er-librairie' ),
 		),
-		'dernier'  => __( 'livre créé en brouillon', 'er-librairie' ),
-		'journal'  => 'Livre « ' . $v['titre'] . ' » créé en brouillon (id ' . $id . $stock . ')',
+		'dernier'  => $publier ? __( 'livre mis en vente', 'er-librairie' ) : __( 'livre créé en brouillon', 'er-librairie' ),
+		'journal'  => 'Livre « ' . $v['titre'] . ' » créé ' . $etat . ' (id ' . $id . $stock . ')',
 	);
+}
+
+/**
+ * La couverture : l'image, reprise dans la médiathèque et mise à la une du livre. Rien ne se passe si l'image ne vient
+ * pas (adresse privée, pas une image) : on le dit.
+ *
+ * @param int    $id      Le livre.
+ * @param string $adresse L'adresse de l'image.
+ * @param string $titre   Le titre, pour la légende.
+ * @return string Une phrase pour l'assistant si cela n'a pas marché, sinon ''.
+ */
+function er_ia_poser_couverture( $id, $adresse, $titre ) {
+	if ( ! function_exists( 'media_sideload_image' ) ) {
+		require_once ABSPATH . 'wp-admin/includes/media.php';
+		require_once ABSPATH . 'wp-admin/includes/file.php';
+		require_once ABSPATH . 'wp-admin/includes/image.php';
+	}
+	$image = media_sideload_image( $adresse, $id, $titre, 'id' );
+	if ( is_wp_error( $image ) ) {
+		return ' La couverture n’a pas été reprise (' . $image->get_error_message() . ').';
+	}
+	set_post_thumbnail( $id, (int) $image );
+	return '';
 }
 
 /**

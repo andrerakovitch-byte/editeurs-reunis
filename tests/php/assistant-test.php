@@ -401,3 +401,44 @@ function test_assistant_outils_livres() {
 	egal( 'ecriture', $outils['ajouter_exemplaires']['genre'], 'changer un stock aussi' );
 	egal( array( 'titre' ), $outils['creer_livre']['schema']['required'], 'le titre seul est requis' );
 }
+
+/** La fiche d'un nouveau livre revient corrigée : les champs changés remplacent la proposition et sont « saisis ». */
+function test_assistant_creer_livre_corrections() {
+	$entree = er_ia_entree_corrigee(
+		array(
+			'titre'   => 'Un livre',
+			'prix'    => '12',
+			'sources' => array( 'prix' => 'https://exemple.fr/' ),
+			'doutes'  => array( 'isbn' => 'Une seule source.' ),
+		),
+		array(
+			'prix'        => '14,50',
+			'pages'       => '312',
+			'exemplaires' => '4',
+			'inconnu'     => 'x',
+			'auteurs'     => array( 'pas une valeur' ),
+		),
+		true
+	);
+	egal( '14,50', $entree['prix'], 'le prix corrigé' );
+	egal( 4, $entree['exemplaires'], 'les exemplaires, en nombre' );
+	vrai( ! isset( $entree['inconnu'] ) && ! isset( $entree['auteurs'] ), 'ni champ inconnu, ni valeur qui n’en est pas une' );
+	egal( array( 'prix', 'pages', 'exemplaires' ), $entree['_saisis'], 'ce que la personne a saisi' );
+	vrai( $entree['_publier'], 'mettre en vente' );
+
+	list( $v, $s, $ecartes ) = er_ia_creation_valeurs( array_merge( $entree, array( 'prix' => '9' ) ) );
+	egal( '9.00', $v['prix'], 'un prix saisi par la personne vaut sans source' );
+	egal( array(), $s, 'et n’a plus la source de l’assistant' );
+	egal( array(), $ecartes, 'rien d’écarté' );
+
+	list( , , , $doutes ) = er_ia_creation_valeurs(
+		array(
+			'titre'      => 'Un livre',
+			'doutes'     => array( 'isbn' => 'Une seule source.' ),
+			'couverture' => 'http://exemple.fr/image.jpg',
+		)
+	);
+	egal( array( 'isbn' => 'Une seule source.' ), $doutes, 'le doute reste tant qu’on n’a pas corrigé' );
+	list( $v, , $ecartes ) = er_ia_creation_valeurs( array( 'titre' => 'Un livre', 'couverture' => 'http://exemple.fr/image.jpg' ) );
+	vrai( ! isset( $v['couverture'] ) && 1 === count( $ecartes ), 'une couverture sans https est écartée' );
+}

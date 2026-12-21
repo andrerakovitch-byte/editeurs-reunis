@@ -310,7 +310,388 @@
 		}
 	};
 
+	/*
+	 * Un nouveau livre (D « La fiche en grand », 21 déc. 2026) : la carte est courte ; « Relire la fiche » ouvre la
+	 * fiche entière par-dessus la page, comme sur le site. On y corrige chaque valeur, les notes de BerdIAev sont en
+	 * marge (ce dont il doute, ce qu'il n'a pas trouvé, d'où viennent les valeurs), et l'on crée le livre, en
+	 * brouillon ou mis en vente. La fiche garde ce qu'on y a changé quand on la referme.
+	 */
+	var FICHES = {};
+
+	function couvertureNoeud( adresse, classe ) {
+		var boite = el( 'div', classe );
+		if ( adresse ) {
+			var img = el( 'img' );
+			img.src = adresse;
+			img.alt = '';
+			img.referrerPolicy = 'no-referrer';
+			img.addEventListener( 'error', function () {
+				img.remove();
+				boite.classList.add( 'est-vide' );
+			} );
+			boite.appendChild( img );
+		} else {
+			boite.classList.add( 'est-vide' );
+		}
+		return boite;
+	}
+
+	function carteLivre( item, rappels ) {
+		var L = item.livre;
+		var V = L.valeurs || {};
+		var doutes = Object.keys( L.doutes || {} ).length;
+		var carte = el( 'div', 'ia-action ia-action--attente ia-action--livre' );
+		colorer( carte, item.espace );
+		var type = el( 'p', 'ia-action__type' );
+		type.appendChild( el( 'span', 'ia-carre' ) );
+		type.appendChild( el( 'span', '', item.etiquette ) );
+		carte.appendChild( type );
+		var corps = el( 'div', 'ia-livre-carte' );
+		corps.appendChild( couvertureNoeud( V.couverture, 'ia-livre-carte__couv' ) );
+		var texte = el( 'div', 'ia-livre-carte__texte' );
+		texte.appendChild( el( 'p', 'ia-action__titre', item.titre ) );
+		if ( L.resume ) {
+			texte.appendChild( el( 'p', 'ia-livre-carte__resume', L.resume ) );
+		}
+		corps.appendChild( texte );
+		carte.appendChild( corps );
+		var n = Object.keys( V ).length;
+		var compte = el( 'p', 'ia-livre-carte__compte', ( 1 === n ? M.trouve1 : M.trouves ).replace( '%d', n ) );
+		if ( doutes ) {
+			compte.appendChild( document.createTextNode( ', ' ) );
+			compte.appendChild( el( 'b', 'ia-livre-carte__a-voir', M.aVoir.replace( '%d', doutes ) ) );
+		}
+		compte.appendChild( document.createTextNode( '.' ) );
+		carte.appendChild( compte );
+		if ( item.note ) {
+			carte.appendChild( el( 'p', 'ia-action__note', item.note ) );
+		}
+		var boutons = el( 'div', 'ia-action__boutons' );
+		var relire = el( 'button', 'ia-bouton ia-bouton--encre', M.relireFiche );
+		relire.type = 'button';
+		relire.appendChild( svg( 'agrandir', 15 ) );
+		var non = el( 'button', 'ia-bouton', item.non );
+		non.type = 'button';
+		relire.addEventListener( 'click', function () {
+			ouvrirFiche( item, rappels, relire );
+		} );
+		non.addEventListener( 'click', function () {
+			relire.disabled = true;
+			non.disabled = true;
+			fermerFiche( item.id, true );
+			rappels.decider( item.id, false );
+		} );
+		boutons.appendChild( relire );
+		boutons.appendChild( non );
+		carte.appendChild( boutons );
+		return carte;
+	}
+
+	function fermerFiche( id, oublier ) {
+		var f = FICHES[ id ];
+		if ( ! f ) {
+			return;
+		}
+		f.voile.remove();
+		f.fiche.remove();
+		document.removeEventListener( 'keydown', f.clavier );
+		document.body.classList.remove( 'ia-fiche-ouverte' );
+		if ( f.retour && document.body.contains( f.retour ) ) {
+			f.retour.focus();
+		}
+		if ( oublier ) {
+			delete FICHES[ id ];
+		}
+	}
+
+	function ouvrirFiche( item, rappels, retour ) {
+		var f = FICHES[ item.id ] || construireFiche( item, rappels );
+		FICHES[ item.id ] = f;
+		f.retour = retour;
+		document.body.appendChild( f.voile );
+		document.body.appendChild( f.fiche );
+		document.body.classList.add( 'ia-fiche-ouverte' );
+		document.addEventListener( 'keydown', f.clavier );
+		f.premier.focus();
+	}
+
+	function construireFiche( item, rappels ) {
+		var L = item.livre;
+		var V = L.valeurs || {};
+		var C = L.champs || {};
+		var S = L.sources || {};
+		var D = L.doutes || {};
+		var f = { saisies: {}, notes: {} };
+		f.voile = el( 'div', 'ia-fiche-voile' );
+		f.fiche = el( 'div', 'ia-fiche' );
+		colorer( f.fiche, item.espace );
+		f.fiche.setAttribute( 'role', 'dialog' );
+		f.fiche.setAttribute( 'aria-modal', 'true' );
+		f.fiche.setAttribute( 'aria-labelledby', 'ia-fiche-quoi-' + item.id );
+		f.voile.addEventListener( 'click', function () {
+			fermerFiche( item.id );
+		} );
+		f.clavier = function ( e ) {
+			if ( 'Escape' === e.key ) {
+				fermerFiche( item.id );
+			}
+		};
+
+		// La tête.
+		var tete = el( 'div', 'ia-fiche__tete' );
+		var quoi = el( 'p', 'ia-fiche__quoi' );
+		quoi.id = 'ia-fiche-quoi-' + item.id;
+		quoi.appendChild( el( 'span', 'ia-carre' ) );
+		quoi.appendChild( el( 'b', '', M.nouveauLivre ) );
+		quoi.appendChild( el( 'span', 'ia-fiche__par', M.proposePar.replace( '%s', R.nom ) ) );
+		var fermer = el( 'button', 'ia-fiche__fermer' );
+		fermer.type = 'button';
+		fermer.setAttribute( 'aria-label', M.fermer );
+		fermer.appendChild( svg( 'croix', 18 ) );
+		fermer.addEventListener( 'click', function () {
+			fermerFiche( item.id );
+		} );
+		tete.appendChild( quoi );
+		tete.appendChild( fermer );
+		f.fiche.appendChild( tete );
+
+		var milieu = el( 'div', 'ia-fiche__milieu' );
+
+		// La couverture, sur le beige.
+		var cote = el( 'div', 'ia-fiche__cote' );
+		var adresseCouv = V.couverture || '';
+		var couv = el( 'div' );
+		var retirer = el( 'button', 'ia-fiche__lien', M.retirerCouv );
+		retirer.type = 'button';
+		function dessinerCouv() {
+			var neuf = couvertureNoeud( adresseCouv, 'ia-fiche__couv' );
+			couv.replaceWith( neuf );
+			couv = neuf;
+			retirer.hidden = ! adresseCouv;
+		}
+		retirer.addEventListener( 'click', function () {
+			adresseCouv = '';
+			dessinerCouv();
+			noter( 'couverture' );
+		} );
+		cote.appendChild( couv );
+		cote.appendChild( retirer );
+		dessinerCouv();
+		milieu.appendChild( cote );
+
+		// Une valeur qu'on change sur place.
+		function saisie( champ, classe, liste ) {
+			var long = 'presentation' === champ;
+			var n = el( long ? 'textarea' : 'input', 'ia-fiche__saisie' + ( classe ? ' ' + classe : '' ) );
+			if ( ! long ) {
+				n.type = 'text';
+			} else {
+				n.rows = 4;
+			}
+			n.value = undefined === V[ champ ] || null === V[ champ ] ? '' : String( V[ champ ] );
+			n.placeholder = M.aCompleter;
+			n.setAttribute( 'aria-label', C[ champ ] || champ );
+			if ( liste ) {
+				n.setAttribute( 'list', liste );
+			}
+			if ( 'exemplaires' === champ || 'pages' === champ || 'annee' === champ ) {
+				n.inputMode = 'numeric';
+			}
+			n.addEventListener( 'input', function () {
+				noter( champ );
+			} );
+			f.saisies[ champ ] = n;
+			return n;
+		}
+		function liste( id, noms ) {
+			var d = el( 'datalist' );
+			d.id = id;
+			( noms || [] ).forEach( function ( nom ) {
+				var o = el( 'option' );
+				o.value = nom;
+				d.appendChild( o );
+			} );
+			return d;
+		}
+
+		var page = el( 'div', 'ia-fiche__page' );
+		page.appendChild( saisie( 'titre', 'ia-fiche__titre' ) );
+		page.appendChild( saisie( 'auteurs', 'ia-fiche__auteurs' ) );
+		var prix = el( 'div', 'ia-fiche__prix' );
+		var p1 = el( 'label', 'ia-fiche__unite' );
+		p1.appendChild( saisie( 'prix', 'ia-fiche__euros' ) );
+		p1.appendChild( el( 'span', '', '€' ) );
+		var p2 = el( 'label', 'ia-fiche__unite ia-fiche__unite--ex' );
+		p2.appendChild( saisie( 'exemplaires', 'ia-fiche__nombre' ) );
+		p2.appendChild( el( 'span', '', M.exemplaires ) );
+		prix.appendChild( p1 );
+		prix.appendChild( p2 );
+		page.appendChild( prix );
+		page.appendChild( saisie( 'presentation', 'ia-fiche__presentation' ) );
+		var details = el( 'dl', 'ia-fiche__details' );
+		[ 'traducteur', 'editeur', 'collection', 'annee', 'isbn', 'pages', 'format', 'langue', 'rayon' ].forEach( function ( champ ) {
+			var ligne = el( 'div', 'ia-fiche__ligne' );
+			ligne.appendChild( el( 'dt', '', C[ champ ] || champ ) );
+			var dd = el( 'dd' );
+			var idListe = 'rayon' === champ ? 'ia-fiche-rayons-' + item.id : ( 'langue' === champ ? 'ia-fiche-langues-' + item.id : '' );
+			dd.appendChild( saisie( champ, '', idListe ) );
+			ligne.appendChild( dd );
+			details.appendChild( ligne );
+		} );
+		page.appendChild( details );
+		page.appendChild( liste( 'ia-fiche-rayons-' + item.id, L.rayons ) );
+		page.appendChild( liste( 'ia-fiche-langues-' + item.id, L.langues ) );
+		milieu.appendChild( page );
+
+		// Les notes de BerdIAev, en marge.
+		var marge = el( 'div', 'ia-fiche__marge' );
+		marge.appendChild( el( 'p', 'ia-fiche__marge-titre', M.notes.replace( '%s', R.nom ) ) );
+		var numero = 0;
+		Object.keys( D ).forEach( function ( champ ) {
+			numero += 1;
+			var note = el( 'div', 'ia-fiche__note ia-fiche__note--doute' );
+			var titre = el( 'p', 'ia-fiche__note-titre' );
+			titre.appendChild( el( 'span', 'ia-fiche__note-n', String( numero ) ) );
+			titre.appendChild( el( 'span', '', C[ champ ] || champ ) );
+			note.appendChild( titre );
+			note.appendChild( el( 'p', 'ia-fiche__note-texte', D[ champ ] ) );
+			var gestes = el( 'div', 'ia-fiche__note-gestes' );
+			var bon = el( 'button', 'ia-bouton ia-bouton--petit', M.cestLeBon );
+			var corriger = el( 'button', 'ia-bouton ia-bouton--petit', M.corriger );
+			bon.type = 'button';
+			corriger.type = 'button';
+			bon.addEventListener( 'click', function () {
+				regler( champ, M.verifie );
+			} );
+			corriger.addEventListener( 'click', function () {
+				var s = f.saisies[ champ ];
+				if ( s ) {
+					s.focus();
+					s.select();
+				}
+			} );
+			gestes.appendChild( bon );
+			gestes.appendChild( corriger );
+			note.appendChild( gestes );
+			f.notes[ champ ] = note;
+			marge.appendChild( note );
+		} );
+		var manquent = ( L.manquants || [] ).filter( function ( champ ) {
+			return ! D[ champ ];
+		} );
+		if ( manquent.length ) {
+			var vide = el( 'div', 'ia-fiche__note ia-fiche__note--vide' );
+			vide.appendChild( el( 'p', 'ia-fiche__note-titre', M.pasTrouves ) );
+			vide.appendChild( el( 'p', 'ia-fiche__note-texte', manquent.map( function ( champ ) {
+				return C[ champ ] || champ;
+			} ).join( ', ' ) + '.' ) );
+			marge.appendChild( vide );
+		}
+		var parHote = {};
+		Object.keys( S ).forEach( function ( champ ) {
+			var h = S[ champ ].hote || S[ champ ].adresse;
+			parHote[ h ] = parHote[ h ] || { adresse: S[ champ ].adresse, champs: [] };
+			parHote[ h ].champs.push( C[ champ ] || champ );
+		} );
+		Object.keys( parHote ).forEach( function ( h ) {
+			var note = el( 'div', 'ia-fiche__note ia-fiche__note--source' );
+			var titre = el( 'p', 'ia-fiche__note-titre' );
+			titre.appendChild( svg( 'coche', 13 ) );
+			titre.appendChild( el( 'span', '', parHote[ h ].champs.join( ', ' ) ) );
+			note.appendChild( titre );
+			var a = el( 'a', 'ia-fiche__note-texte', h );
+			a.href = parHote[ h ].adresse;
+			a.target = '_blank';
+			a.rel = 'noopener noreferrer';
+			note.appendChild( a );
+			marge.appendChild( note );
+		} );
+		if ( item.note ) {
+			var autre = el( 'div', 'ia-fiche__note ia-fiche__note--vide' );
+			autre.appendChild( el( 'p', 'ia-fiche__note-texte', item.note ) );
+			marge.appendChild( autre );
+		}
+		milieu.appendChild( marge );
+		f.fiche.appendChild( milieu );
+
+		function regler( champ, mot ) {
+			var note = f.notes[ champ ];
+			if ( ! note || note.classList.contains( 'est-reglee' ) ) {
+				return;
+			}
+			note.classList.add( 'est-reglee' );
+			var gestes = note.querySelector( '.ia-fiche__note-gestes' );
+			if ( gestes ) {
+				var fait = el( 'p', 'ia-fiche__note-regle' );
+				fait.appendChild( svg( 'coche', 13 ) );
+				fait.appendChild( el( 'span', '', mot ) );
+				gestes.replaceWith( fait );
+			}
+		}
+		function noter( champ ) {
+			regler( champ, M.corrige );
+			message.textContent = '';
+		}
+
+		// Le pied : mettre en vente ou non, annuler, créer.
+		var pied = el( 'div', 'ia-fiche__pied' );
+		var vendre = null;
+		if ( L.peutPublier ) {
+			var case_ = el( 'label', 'ia-fiche__vendre' );
+			vendre = el( 'input' );
+			vendre.type = 'checkbox';
+			case_.appendChild( vendre );
+			case_.appendChild( el( 'span', '', M.enVente ) );
+			pied.appendChild( case_ );
+		}
+		var message = el( 'p', 'ia-fiche__message' );
+		message.setAttribute( 'role', 'alert' );
+		pied.appendChild( message );
+		var annuler = el( 'button', 'ia-bouton', M.fermerFiche );
+		annuler.type = 'button';
+		annuler.addEventListener( 'click', function () {
+			fermerFiche( item.id );
+		} );
+		var creer = el( 'button', 'ia-bouton ia-bouton--plein', item.oui );
+		creer.type = 'button';
+		creer.addEventListener( 'click', function () {
+			var modifs = {};
+			Object.keys( f.saisies ).forEach( function ( champ ) {
+				var avant = undefined === V[ champ ] || null === V[ champ ] ? '' : String( V[ champ ] );
+				var apres = f.saisies[ champ ].value.trim();
+				if ( apres !== avant ) {
+					modifs[ champ ] = apres;
+				}
+			} );
+			if ( adresseCouv !== ( V.couverture || '' ) ) {
+				modifs.couverture = adresseCouv;
+			}
+			var publier = !! ( vendre && vendre.checked );
+			if ( ! f.saisies.titre.value.trim() ) {
+				message.textContent = M.titreRequis;
+				f.saisies.titre.focus();
+				return;
+			}
+			if ( publier && ! f.saisies.prix.value.trim() ) {
+				message.textContent = M.prixPourVendre;
+				f.saisies.prix.focus();
+				return;
+			}
+			creer.disabled = true;
+			fermerFiche( item.id, true );
+			rappels.decider( item.id, true, { modifs: modifs, publier: publier } );
+		} );
+		pied.appendChild( annuler );
+		pied.appendChild( creer );
+		f.fiche.appendChild( pied );
+		f.premier = f.saisies.titre;
+		return f;
+	}
+
 	function carteAction( item, rappels ) {
+		if ( item.livre && 'attente' === item.etat ) {
+			return carteLivre( item, rappels );
+		}
 		var carte = el( 'div', 'ia-action ia-action--' + item.etat );
 		colorer( carte, item.espace );
 		var type = el( 'p', 'ia-action__type' );
@@ -404,8 +785,8 @@
 		this.rappels = rappels || {};
 		this.fil = new Fil( fil, {
 			vide: this.rappels.vide,
-			decider: function ( id, oui ) {
-				moi.decider( id, oui );
+			decider: function ( id, oui, plus ) {
+				moi.decider( id, oui, plus );
 			},
 			reprendre: function () {
 				moi.avancer();
@@ -531,9 +912,14 @@
 		} );
 	};
 
-	Conversation.prototype.decider = function ( id, oui ) {
+	Conversation.prototype.decider = function ( id, oui, plus ) {
 		var moi = this;
-		return api( 'POST', 'conversations/' + this.conv.id + '/decision', { action: id, oui: oui } ).then( function ( conv ) {
+		var corps = { action: id, oui: oui };
+		if ( plus ) {
+			corps.modifs = plus.modifs || {};
+			corps.publier = !! plus.publier;
+		}
+		return api( 'POST', 'conversations/' + this.conv.id + '/decision', corps ).then( function ( conv ) {
 			moi.charger( conv );
 		}, function ( e ) {
 			moi.signaler( e.message );

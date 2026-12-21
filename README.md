@@ -935,9 +935,13 @@ Dessiné sur le canevas « Le site au propre », page « Le back-office » (17 d
   incomplètes, les commandes, les ventes, les recherches sans résultat, les rencontres, le journal, un contenu), cherche
   et lit sur le web, montre des livres ou des commandes en cartes. Il ne change rien sans un clic : enregistrer un
   brouillon d'article ou de page, terminer une commande, compléter des fiches (année, ISBN, éditeur…, chaque valeur avec
-  sa source), créer un livre (en brouillon, après avoir vérifié qu'il n'y est pas : titre, auteurs, éditeur, ISBN…,
-  le prix de l'éditeur s'il a sa source, les exemplaires), ajouter des exemplaires à un livre ou fixer son stock. Il ne
-  publie pas, ne supprime pas, ne change le prix d'aucun livre en vente et n'écrit à personne. Le serveur avance un pas
+  sa source), créer un livre, ajouter des exemplaires à un livre ou fixer son stock. Pour un livre, il fait la fiche
+  entière (après avoir vérifié qu'il n'y est pas : titre, auteurs, éditeur, ISBN…, le prix de l'éditeur s'il a sa
+  source, les exemplaires, une présentation dans ses mots, la couverture de l'éditeur) ; sa carte est courte, et
+  « Relire la fiche » ouvre la fiche en grand par-dessus la page (D, 21 déc. 2026) : on corrige chaque valeur sur
+  place, ses notes sont en marge (ce dont il doute, ce qu'il n'a pas trouvé, d'où viennent les valeurs), et l'on crée
+  le livre en brouillon ou, si on coche « Mettre en vente tout de suite », en vente. Il ne supprime rien, ne change le
+  prix d'aucun livre en vente et n'écrit à personne. Le serveur avance un pas
   à la fois (`moteur.php`, éprouvé sans réseau par `tests/php/assistant-test.php`) ; les conversations sont des
   contenus privés (`er_conversation`) que seule leur autrice voit. Réglages › L'assistant : la clé (ou
   `ER_ANTHROPIC_CLE` dans wp-config.php, ou `ANTHROPIC_API_KEY` dans l'environnement), le modèle, la réflexion, le
