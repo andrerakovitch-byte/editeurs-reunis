@@ -10,7 +10,8 @@
  *
  * Une routine unique : chaque fichier ne passe qu'une fois (son empreinte est gardée). Le dernier export, juste avant
  * la bascule, repasse sur tout : une commande Wix déjà là et inchangée est laissée, une commande changée (un statut, un
- * remboursement tardif) est refaite, une nouvelle est ajoutée.
+ * remboursement tardif) est refaite, une nouvelle est ajoutée. Un import interrompu se relance avec le même fichier,
+ * qui n'est effacé (et marqué comme passé) qu'à la fin : il reprend sans doublon.
  *
  * Ce que l'import ne fait jamais :
  * - envoyer un courriel : tout envoi est coupé (pre_wp_mail et l'envoi de WooCommerce), et compté ;
@@ -212,7 +213,6 @@ function er_ventes_wix_creer( $c, $taux, &$fiches ) {
 	$o->set_total( (string) $c['total'] );
 	$o->update_meta_data( '_er_wix', (string) $c['wix'] );
 	$o->update_meta_data( '_er_numero', (string) (int) $c['numero'] );
-	$o->update_meta_data( '_er_wix_empreinte', md5( wp_json_encode( $c ) ) );
 	$o->set_status( 'completed' );
 	$o->save();
 
@@ -253,6 +253,10 @@ function er_ventes_wix_creer( $c, $taux, &$fiches ) {
 			wc_get_order( $o->get_id() )->update_status( 'refunded' );
 		}
 	}
+	// L'empreinte en dernier : une commande interrompue avant son remboursement sera refaite si l'on relance.
+	$fin = wc_get_order( $o->get_id() );
+	$fin->update_meta_data( '_er_wix_empreinte', md5( wp_json_encode( $c ) ) );
+	$fin->save_meta_data();
 	return array( $o->get_id(), $reliees, $libres );
 }
 
