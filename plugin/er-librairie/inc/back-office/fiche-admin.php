@@ -68,6 +68,10 @@ add_action(
 		$parent_file  = 'edit.php?post_type=product'; // phpcs:ignore WordPress.WP.GlobalVariablesOverride
 		$submenu_file = $id ? 'edit.php?post_type=product' : 'post-new.php?post_type=product'; // phpcs:ignore WordPress.WP.GlobalVariablesOverride
 		$title        = $id && get_the_title( $id ) ? wp_strip_all_tags( get_the_title( $id ) ) : __( 'Un nouveau livre', 'er-librairie' ); // phpcs:ignore WordPress.WP.GlobalVariablesOverride
+		// Le menu de WordPress refiltre ces valeurs (menu-header.php) : on a le dernier mot, après les autres filtres.
+		$sous = $submenu_file;
+		add_filter( 'parent_file', fn() => 'edit.php?post_type=product', PHP_INT_MAX );
+		add_filter( 'submenu_file', fn() => $sous, PHP_INT_MAX );
 	}
 );
 add_filter(
