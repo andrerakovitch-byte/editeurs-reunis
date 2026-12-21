@@ -72,6 +72,15 @@ add_action(
 		$sous = $submenu_file;
 		add_filter( 'parent_file', fn() => 'edit.php?post_type=product', PHP_INT_MAX );
 		add_filter( 'submenu_file', fn() => $sous, PHP_INT_MAX );
+		// Diagnostic provisoire (21 déc.) : où en sont les valeurs au pied de la page.
+		add_action(
+			'admin_footer',
+			function () {
+				global $parent_file, $submenu_file, $plugin_page, $pagenow, $typenow;
+				echo '<!-- er-fiche-diag ' . esc_html( wp_json_encode( array( $parent_file, $submenu_file, $plugin_page, $pagenow, $typenow, function_exists( 'er_nav_ou' ) ? er_nav_ou() : null ) ) ) . ' -->';
+			},
+			1
+		);
 	}
 );
 add_filter(
