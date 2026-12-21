@@ -58,8 +58,8 @@ add_action(
 	},
 	50
 );
-// Sans parent, WordPress ne sait pas où est la page : le menu par espaces, le chemin de la barre et le titre de
-// l'onglet lisent ces trois valeurs avant les filtres du menu. On les pose dès le chargement de la page.
+// Sans parent, WordPress ne sait pas où est la page : on pose dès le chargement l'entrée du menu, la page du
+// sous-menu et le titre de l'onglet.
 add_action(
 	'load-admin_page_er-fiche',
 	function () {
@@ -68,19 +68,9 @@ add_action(
 		$parent_file  = 'edit.php?post_type=product'; // phpcs:ignore WordPress.WP.GlobalVariablesOverride
 		$submenu_file = $id ? 'edit.php?post_type=product' : 'post-new.php?post_type=product'; // phpcs:ignore WordPress.WP.GlobalVariablesOverride
 		$title        = $id && get_the_title( $id ) ? wp_strip_all_tags( get_the_title( $id ) ) : __( 'Un nouveau livre', 'er-librairie' ); // phpcs:ignore WordPress.WP.GlobalVariablesOverride
-		// Le menu de WordPress refiltre ces valeurs (menu-header.php) : on a le dernier mot, après les autres filtres.
-		$sous = $submenu_file;
-		add_filter( 'parent_file', fn() => 'edit.php?post_type=product', PHP_INT_MAX );
-		add_filter( 'submenu_file', fn() => $sous, PHP_INT_MAX );
-		// Diagnostic provisoire (21 déc.) : où en sont les valeurs au pied de la page.
-		add_action(
-			'admin_footer',
-			function () {
-				global $parent_file, $submenu_file, $plugin_page, $pagenow, $typenow;
-				echo '<!-- er-fiche-diag ' . esc_html( wp_json_encode( array( $parent_file, $submenu_file, $plugin_page, $pagenow, $typenow, function_exists( 'er_nav_ou' ) ? er_nav_ou() : null ) ) ) . ' -->';
-			},
-			1
-		);
+		// WordPress remet pourtant $parent_file à vide pour une page sans parent : le menu par espaces et le chemin de
+		// la barre la demandent à er_bo_parent_ici() (barre.php).
+		add_filter( 'er_parent_ici', fn() => 'edit.php?post_type=product' );
 	}
 );
 add_filter(

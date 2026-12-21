@@ -598,8 +598,9 @@ function er_nav_catalogue() {
  * @return string[] array( entrée, page du sous-menu ).
  */
 function er_nav_ou() {
-	global $menu, $parent_file, $submenu_file, $plugin_page, $self, $typenow, $pagenow;
-	$moi = isset( $self ) ? (string) $self : (string) $pagenow;
+	global $menu, $submenu_file, $plugin_page, $self, $typenow, $pagenow;
+	$moi         = isset( $self ) ? (string) $self : (string) $pagenow;
+	$parent_ici  = function_exists( 'er_bo_parent_ici' ) ? er_bo_parent_ici() : (string) ( $GLOBALS['parent_file'] ?? '' );
 	// phpcs:disable WordPress.Security.NonceVerification -- On lit l'adresse pour marquer le menu, sans rien changer.
 	if ( 'edit.php' === $pagenow && 'product' === $typenow && ! empty( $_GET['er_editeur'] ) && '' !== er_nav_catalogue() ) {
 		$terme = get_term_by( 'name', 'YMCA-Press', 'er_editeur' );
@@ -619,9 +620,9 @@ function er_nav_ou() {
 	$haut = '';
 	foreach ( (array) $menu as $item ) {
 		$slug = (string) ( $item[2] ?? '' );
-		if ( '' !== $slug && ( ( $parent_file && $slug === $parent_file ) || ( empty( $typenow ) && $slug === $moi ) ) ) {
+		if ( '' !== $slug && ( ( $parent_ici && $slug === $parent_ici ) || ( empty( $typenow ) && $slug === $moi ) ) ) {
 			$haut = $slug;
-			if ( $parent_file && $slug === $parent_file ) {
+			if ( $parent_ici && $slug === $parent_ici ) {
 				break;
 			}
 		}

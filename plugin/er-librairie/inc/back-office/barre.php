@@ -168,12 +168,23 @@ function er_barre_objet() {
 }
 
 /**
+ * L'entrée du menu où l'on est ($parent_file). Une page sans parent (la fiche du livre) la perd en route : elle la
+ * donne par le filtre « er_parent_ici » (fiche-admin.php).
+ *
+ * @return string
+ */
+function er_bo_parent_ici() {
+	global $parent_file;
+	return (string) apply_filters( 'er_parent_ici', (string) $parent_file );
+}
+
+/**
  * Le chemin de la page en cours. Le menu est déjà calculé quand la barre s'écrit (menu-header.php passe avant).
  */
 function er_barre_chemin() {
-	global $menu, $submenu, $parent_file, $submenu_file, $plugin_page;
+	global $menu, $submenu, $submenu_file, $plugin_page;
 	$sous   = $submenu_file ? $submenu_file : (string) $plugin_page;
-	$etapes = er_barre_etapes( $menu, $submenu, (string) $parent_file, (string) $sous, er_barre_objet() );
+	$etapes = er_barre_etapes( $menu, $submenu, er_bo_parent_ici(), (string) $sous, er_barre_objet() );
 	if ( ! $etapes && function_exists( 'get_admin_page_title' ) ) {
 		$titre = er_barre_libelle( get_admin_page_title() );
 		if ( '' !== $titre ) {
