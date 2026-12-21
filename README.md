@@ -758,6 +758,11 @@ page, que `wp er bascule livres appliquer` a lu dans le plan du site de Wix et r
 une adresse sans livre mène à la recherche de la librairie. `wp er bascule pages` montre où mène chaque page.
 Les 17 redirections que la maison avait réglées dans Wix (`er_bascule_redirections_wix()`, relevées le 21 déc. 2026)
 sont suivies jusqu'au bout : l'ancienne adresse va là où Wix l'envoyait, puis là où cette adresse mène désormais.
+Les visites de Wix depuis 2020 (exportées le même jour) ont donné les autres anciennes adresses encore fréquentées :
+d'anciens noms de pages (`/magasin`, `/galerie`, `/cotiser`…), des familles (`/schedule/…`, `/journal/page/…`,
+`/amis-ymca/payment/…`, `er_bascule_familles()`), les étiquettes du blog et les articles du site d'avant Wix. Les
+anciens domaines, une fois reliés au site chez Kinsta, mènent au même chemin dans la bonne langue
+(`er_bascule_ancien_domaine()`) : `ru.` et `en.editeurs-reunis.fr`, `editeursreunis.com` et ses sous-domaines.
 
 Les données structurées (`inc/donnees-structurees.php`) disent aux moteurs de recherche ce qu'est chaque page : un
 livre (son prix, sa disponibilité, son ISBN, ses auteurs et traducteurs), une rencontre ou une exposition (sa date,

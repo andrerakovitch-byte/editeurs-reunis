@@ -35,6 +35,41 @@ function er_bascule_pages() {
 		'nous-soutenir'            => 'ymca-press/amis-ymca-press',
 		'store-policy'             => 'conditions-generales-de-vente',
 		'politique-confidentialite' => 'politique-de-confidentialite',
+		// Relevées dans les visites de l'ancien site (export de Wix, 21 déc. 2026) : des pages encore visitées,
+		// d'anciens noms. '' : l'accueil.
+		'nos-evenements'           => 'centre-culturel/evenements',
+		'galerie'                  => 'centre-culturel/expositions',
+		'accueil'                  => '',
+		'editeursreunis'           => '',
+		'la-librairie'             => 'librairie',
+		'magasin'                  => 'librairie',
+		'editeursreunis/magasin'   => 'librairie',
+		'editeursreunis/bookstore' => 'librairie',
+		'fidelite'                 => 'librairie',
+		'cotiser'                  => 'ymca-press/amis-ymca-press',
+		'donner'                   => 'ymca-press/amis-ymca-press',
+		'amis-ymca'                => 'ymca-press/amis-ymca-press',
+		'plans-pricing'            => 'ymca-press/amis-ymca-press',
+		'cart'                     => 'panier',
+		'checkout'                 => 'panier',
+		'thank-you-page'           => 'librairie',
+		'account'                  => 'mon-compte',
+		'my-account'               => 'mon-compte',
+	);
+}
+
+/**
+ * Les familles d'anciennes adresses (relevées dans les visites de Wix, 21 déc. 2026) : un motif, et la page où elles
+ * mènent ('' : l'accueil).
+ *
+ * @return string[] Motif → chemin de la page.
+ */
+function er_bascule_familles() {
+	return array(
+		'#^amis-ymca/payment/#'                          => 'ymca-press/amis-ymca-press', // Le paiement d'une cotisation, commencé chez Wix.
+		'#^schedule/#'                                   => 'centre-culturel/evenements', // Les séances d'un cycle, dans l'agenda de Wix.
+		'#^account/#'                                    => 'mon-compte',
+		'#^journal/(?:page/\d+|archive/[\d/]+|search(?:/.*)?)$#' => 'journal',      // Les pages, archives et recherches du blog de Wix.
 	);
 }
 
@@ -243,8 +278,26 @@ function er_bascule_destination( $chemin, $profondeur = 0 ) {
 		$journal = get_page_by_path( 'journal' );
 		return array( $journal ? get_permalink( $journal ) : home_url( '/' ), 301 );
 	}
-	if ( 'recherche' === $chemin ) {
+	if ( 'recherche' === $chemin || 'search' === $chemin ) {
 		return array( add_query_arg( 's', '', home_url( '/' ) ), 301 );
+	}
+	// Les étiquettes du blog de Wix (« journal/tags/poésie ») : l'étiquette du même nom, sinon le journal.
+	if ( preg_match( '#^journal/tags/([^/]+)#', $chemin, $m ) ) {
+		$etiquette = get_term_by( 'slug', sanitize_title( urldecode( $m[1] ) ), 'post_tag' );
+		$lien      = $etiquette ? get_term_link( $etiquette ) : '';
+		if ( $lien && ! is_wp_error( $lien ) ) {
+			return array( $lien, 301 );
+		}
+		$journal = get_page_by_path( 'journal' );
+		return array( $journal ? get_permalink( $journal ) : home_url( '/' ), 301 );
+	}
+	// Les articles du site d'avant Wix (« 2019/10/27/programme-de-conferences-… ») : la recherche sur leurs mots.
+	if ( preg_match( '#^(?:19|20)\d\d/\d\d/\d\d/([^/]+)#', $chemin, $m ) ) {
+		return array( add_query_arg( 's', rawurlencode( str_replace( '-', ' ', urldecode( $m[1] ) ) ), home_url( '/' ) ), 302 );
+	}
+	// Le Messager orthodoxe (Вестник) : ses numéros, à la librairie.
+	if ( preg_match( '#^(?:copie-de-)?(?:le-messager-orthodoxe|anciensnumeros|vestnik)$#', $chemin ) ) {
+		return array( add_query_arg( array( 's' => rawurlencode( 'Вестник' ), 'post_type' => 'product' ), home_url( '/' ) ), 302 );
 	}
 	if ( preg_match( '#^product-page/([^/]+)#', $chemin, $m ) ) {
 		$nom = urldecode( $m[1] );
@@ -256,14 +309,73 @@ function er_bascule_destination( $chemin, $profondeur = 0 ) {
 		return array( add_query_arg( array( 's' => rawurlencode( $mots ), 'post_type' => 'product' ), home_url( '/' ) ), 302 );
 	}
 	$pages = er_bascule_pages();
-	if ( isset( $pages[ $chemin ] ) ) {
-		$page = get_page_by_path( $pages[ $chemin ] );
+	$cible = $pages[ $chemin ] ?? null;
+	if ( null === $cible ) {
+		foreach ( er_bascule_familles() as $motif => $page ) {
+			if ( preg_match( $motif, $chemin ) ) {
+				$cible = $page;
+				break;
+			}
+		}
+	}
+	if ( '' === $cible ) {
+		return array( home_url( '/' ), 301 );
+	}
+	if ( null !== $cible ) {
+		$page = get_page_by_path( $cible );
 		if ( $page ) {
 			return array( get_permalink( $page ), 301 );
 		}
 	}
 	return null;
 }
+
+/**
+ * L'adresse où mène une page demandée sur un ancien nom de domaine du site : les langues de Wix étaient des
+ * sous-domaines (ru.editeurs-reunis.fr : 15 600 pages vues, en.… : 1 700), et editeursreunis.com un second domaine
+ * (10 800 pages vues). Le même chemin sur le site, la langue devant ; '' si le domaine n'est pas un ancien nom.
+ *
+ * @param string $hote   Le domaine demandé.
+ * @param string $chemin Le chemin et la requête demandés (« /product-page/zoo?lang=ru »).
+ * @param string $site   Le domaine du site.
+ * @return string
+ */
+function er_bascule_ancien_domaine( $hote, $chemin, $site ) {
+	$hote = strtolower( (string) $hote );
+	if ( '' === $hote || strtolower( (string) $site ) === $hote ) {
+		return '';
+	}
+	if ( ! preg_match( '/^(?:(ru|en)\.|www\.)?(?:editeurs-reunis\.fr|editeursreunis\.com)$/', $hote, $m ) ) {
+		return '';
+	}
+	$langue = $m[1] ?? '';
+	$chemin = '/' . ltrim( (string) $chemin, '/' );
+	if ( $langue && ! preg_match( '#^/' . $langue . '(?:/|$)#', $chemin ) ) {
+		$chemin = '/' . $langue . ( '/' === $chemin ? '/' : $chemin );
+	}
+	return 'https://' . $site . $chemin;
+}
+
+// Un ancien domaine (une fois relié au site chez l'hébergeur) mène au même chemin sur le site, dans sa langue ; la
+// bascule fait ensuite le reste.
+add_action(
+	'init',
+	function () {
+		if ( is_admin() || wp_doing_ajax() || wp_doing_cron() || ( defined( 'REST_REQUEST' ) && REST_REQUEST ) ) {
+			return;
+		}
+		$aller = er_bascule_ancien_domaine(
+			sanitize_text_field( wp_unslash( $_SERVER['HTTP_HOST'] ?? '' ) ),
+			esc_url_raw( wp_unslash( $_SERVER['REQUEST_URI'] ?? '/' ) ),
+			(string) wp_parse_url( home_url(), PHP_URL_HOST )
+		);
+		if ( '' !== $aller ) {
+			wp_redirect( $aller, 301 ); // phpcs:ignore WordPress.Security.SafeRedirect -- vers le domaine du site lui-même.
+			exit;
+		}
+	},
+	1
+);
 
 // Avant la devinette de WordPress (redirect_canonical, priorité 10), qui envoyait en 301 vers n'importe quel contenu
 // dont le slug commence par le dernier mot de l'adresse (« /expo » vers un livre « Exposition… ») ; et la devinette,

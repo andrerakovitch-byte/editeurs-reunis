@@ -89,3 +89,51 @@ function test_bascule_redirections_de_wix() {
 	egal( 'nous-soutenir', $wix[ $wix['association-des-amis-dymca-press'] ], 'les amis d’YMCA-Press, en deux sauts' );
 	vrai( isset( $pages['nous-soutenir'], $pages['podcast'], $pages['librairie'], $pages['videos'] ), 'les pages où mènent les redirections de Wix' );
 }
+
+/** Les anciennes pages encore visitées (export des visites de Wix) et les familles d'adresses mènent quelque part. */
+function test_bascule_pages_encore_visitees() {
+	$pages = er_bascule_pages();
+	egal( array( 'https://exemple.test/', 301 ), er_bascule_destination( 'accueil' ), '« accueil » : l’accueil' );
+	egal( array( 'https://exemple.test/', 301 ), er_bascule_destination( 'ru/editeursreunis' ), 'un ancien nom du site, en russe' );
+	foreach ( array( 'nos-evenements', 'galerie', 'magasin', 'cotiser', 'cart', 'account' ) as $ancien ) {
+		vrai( isset( $pages[ $ancien ] ), 'une page encore visitée : ' . $ancien );
+	}
+	$familles = er_bascule_familles();
+	foreach (
+		array(
+			'amis-ymca/payment/eyjwbgfuswqioiizm2i1mdk4ny1jngmxltqzntetogi0zi05nzi5nwvhyme0zwyilcjpbnrlz3jhdglvbkrhdgeiont9fq' => 'ymca-press/amis-ymca-press',
+			'schedule/les-mercredis-des-editeurs-cycles-de-conferences-sur-les-mondes-russes-2021-10-20-19-00-1' => 'centre-culturel/evenements',
+			'journal/page/2'          => 'journal',
+			'journal/archive/2020/06' => 'journal',
+			'journal/search/iv'       => 'journal',
+		) as $chemin => $attendu
+	) {
+		$trouve = null;
+		foreach ( $familles as $motif => $page ) {
+			if ( preg_match( $motif, $chemin ) ) {
+				$trouve = $page;
+				break;
+			}
+		}
+		egal( $attendu, $trouve, 'la famille de ' . $chemin );
+	}
+	$avant_wix = er_bascule_destination( '2019/10/27/programme-de-conferences-autour-de-lexposition-polenov-et-sa-famille' );
+	egal( 302, $avant_wix[1], 'un article d’avant Wix : une recherche' );
+	vrai( false !== strpos( $avant_wix[0], 'polenov' ), 'la recherche porte sur ses mots' );
+	$messager = er_bascule_destination( 'le-messager-orthodoxe' );
+	egal( 302, $messager[1], 'le Messager orthodoxe : ses numéros à la librairie' );
+	egal( 'https://exemple.test/', er_bascule_destination( 'journal/tags/poésie' )[0], 'une étiquette inconnue : le journal, sinon l’accueil' );
+}
+
+/** Les anciens noms de domaine (sous-domaines de langue de Wix, editeursreunis.com) mènent au même chemin, dans la langue. */
+function test_bascule_anciens_domaines() {
+	$site = 'editeurs-reunis.fr';
+	egal( 'https://editeurs-reunis.fr/ru/product-page/zoo', er_bascule_ancien_domaine( 'ru.editeurs-reunis.fr', '/product-page/zoo', $site ), 'le sous-domaine russe' );
+	egal( 'https://editeurs-reunis.fr/en/', er_bascule_ancien_domaine( 'en.editeursreunis.com', '/', $site ), 'l’accueil anglais du second domaine' );
+	egal( 'https://editeurs-reunis.fr/ru/librairie', er_bascule_ancien_domaine( 'ru.editeurs-reunis.fr', '/ru/librairie', $site ), 'pas deux fois la langue' );
+	egal( 'https://editeurs-reunis.fr/librairie?q=1', er_bascule_ancien_domaine( 'EditeursReunis.com', '/librairie?q=1', $site ), 'le second domaine, la requête gardée' );
+	egal( 'https://editeurs-reunis.fr/', er_bascule_ancien_domaine( 'www.editeurs-reunis.fr', '/', $site ), 'www' );
+	egal( '', er_bascule_ancien_domaine( 'editeurs-reunis.fr', '/librairie', $site ), 'le domaine du site lui-même' );
+	egal( '', er_bascule_ancien_domaine( 'editeursreunis.kinsta.cloud', '/', $site ), 'un autre domaine' );
+	egal( '', er_bascule_ancien_domaine( 'de.editeurs-reunis.fr', '/', $site ), 'une langue que le site n’a pas' );
+}
