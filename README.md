@@ -821,6 +821,23 @@ la fiche du livre, le panier et la page Commande. WooPayments, qui ferait doublo
 est retiré par le workflow. Les billets des rencontres se paient comme les livres ; virtuels, ils n'ont jamais de
 livraison.
 
+## La mesure d'audience
+
+Par Matomo pour WordPress (choix du 21 déc. 2026) : les visites, les pages vues et les provenances, dont les données
+restent dans la base du site. Le workflow l'installe et l'active ; il ne mesure rien avant le clic « Activer le
+suivi ». Avant ce clic, dans l'administration (Matomo) :
+
+- exclure du suivi tous les rôles de l'équipe, pour ne compter que le public ;
+- laisser éteints le suivi e-commerce et l'identifiant des personnes connectées : les ventes se lisent déjà dans
+  WooCommerce, et l'exemption de consentement de la CNIL ne les couvre pas ;
+- dans Confidentialité, lancer la vérification de conformité CNIL et appliquer ses réglages ; à défaut, à la main :
+  les deux derniers octets de l'adresse IP masqués, des cookies de treize mois au plus, des données gardées vingt-cinq
+  mois au plus ;
+- poser le bloc « Matomo opt out » dans la politique de confidentialité, pour que chacun puisse refuser la mesure.
+
+Ainsi réglé, Matomo se passe de bandeau de cookies. Les visites de Wix (mars 2020 à décembre 2026) n'y entrent pas :
+elles iront dans les statistiques de Berdiaev comme une table fixe, sans donnée personnelle.
+
 ## Les règles du livre
 
 La boutique applique elle-même les lois du livre (`plugin/er-librairie/inc/prix-du-livre.php`, qui les cite) :

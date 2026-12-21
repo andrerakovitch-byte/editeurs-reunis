@@ -125,11 +125,13 @@ jobs:
       # Polylang Pro et Polylang pour WooCommerce sont payants : téléversés à la main dans l'administration, jamais
       # par ce dépôt ; activés ici dès qu'ils sont là (wp er langues installer règle ensuite les trois langues).
       # WooPayments ferait doublon avec Stripe (Apple Pay et Google Pay deux fois) : retiré.
+      # Matomo (la mesure d'audience, dont les données restent sur le site) : installé et activé ici, mais il ne
+      # mesure rien avant le clic « Activer le suivi » dans l'administration, une fois les réglages CNIL faits (README).
       # Pas d'apostrophe droite dans la commande ci-dessous : elle est entre guillemets simples.
       - name: Les extensions
         run: |
           $SSH "$QUI@$HOTE" 'cd public && set -e
-            for e in woocommerce woocommerce-gateway-stripe er-librairie er-bascule; do
+            for e in woocommerce woocommerce-gateway-stripe matomo er-librairie er-bascule; do
               wp plugin is-installed "$e" || wp plugin install "$e"
               wp plugin is-active "$e" || wp plugin activate "$e"
             done
