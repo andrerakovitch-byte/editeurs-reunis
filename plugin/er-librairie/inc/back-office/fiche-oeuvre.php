@@ -253,7 +253,7 @@ function er_fiche_oeuvre_zone( $id ) {
 
 	// Les classements communs à ses éditions.
 	echo '<div class="er-fiche-oeuvre__classements">' . er_fiche_oeuvre_classements( $id ) . '</div>'; // phpcs:ignore WordPress.Security.EscapeOutput
-	echo '</div></div>';
+	echo '</div>';
 
 	// Les éditions, et ce qu'elles ne disent pas toutes.
 	if ( $commune ) {
