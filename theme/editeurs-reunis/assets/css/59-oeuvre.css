@@ -73,6 +73,7 @@
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
+	box-sizing: border-box;
 	min-height: 3rem;
 	margin-top: 28px;
 	padding: 0 2em;
@@ -90,7 +91,16 @@
 
 /* Les éditions : l'ancre arrive sous le haut de l'écran. */
 .er-oeuvre-editions { scroll-margin-top: 24px; }
-.er-oeuvre-edition .er-pl-module__ligne { color: var(--wp--preset--color--encre-2); }
+/* Sous la langue, ce qui distingue l'édition (« Paru chez YMCA-Press en 1989. 581 pages. ») : la page d'un livre
+   n'a pas cette ligne (le titre et les livres y suffisent), mais ici c'est elle qui aide à choisir. */
+.er-fiche-c.er-oeuvre .er-oeuvre-edition .er-pl-module__ligne {
+	display: block;
+	max-width: 22rem;
+	margin: 16px 0 0;
+	font-size: 0.875rem;
+	line-height: 1.5;
+	color: var(--wp--preset--color--encre-2);
+}
 
 @media (max-width: 1099px) {
 	.er-oeuvre-triptyque > .er-fiche-gauche:not(:has(> *)) { display: none; }
