@@ -138,7 +138,8 @@ function er_exports_fichier( $nom, $forcer = false ) {
 	}
 	$dossier = trailingslashit( $envoi['basedir'] ) . 'er-donnees';
 	$fichier = $dossier . '/' . $nom;
-	$version = (int) get_option( 'er_donnees_version', 0 );
+	// Le catalogue a changé, ou le code qui écrit les fichiers (un déploiement) : à refaire.
+	$version = max( (int) get_option( 'er_donnees_version', 0 ), (int) filemtime( __FILE__ ), (int) filemtime( __DIR__ . '/donnees.php' ) );
 	if ( ! $forcer && is_readable( $fichier ) && filemtime( $fichier ) >= $version ) {
 		return $fichier;
 	}
