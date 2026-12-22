@@ -497,30 +497,23 @@ function er_oeuvre_page_ld( $o, $auteurs, $editions ) {
 			'@id'         => $lien . '#oeuvre',
 			'url'         => $lien,
 			'name'        => html_entity_decode( $o->name, ENT_QUOTES, 'UTF-8' ),
-			'author'      => array_map(
-				function ( $a ) {
-					$l = get_term_link( $a );
-					return array(
-						'@type' => 'Person',
-						'name'  => html_entity_decode( $a->name, ENT_QUOTES, 'UTF-8' ),
-						'url'   => is_wp_error( $l ) ? '' : $l,
-					);
-				},
-				$auteurs
-			),
+			// Les mêmes @id que sur leurs pages : la personne, chaque édition (donnees-structurees.php).
+			'author'      => array_map( 'er_ld_nom', $auteurs ),
 			'workExample' => array_map(
 				function ( $e ) {
-					$p = wc_get_product( $e );
-					$l = wp_get_post_terms( $e, 'langue', array( 'fields' => 'slugs' ) );
-					$codes = array( 'francais' => 'fr', 'russe' => 'ru', 'anglais' => 'en' );
+					$p       = wc_get_product( $e );
+					$langues = function_exists( 'er_donnees_langues_livre' ) ? er_donnees_langues_livre( $e ) : array();
+					$annee   = function_exists( 'er_nouveaute_annee' ) ? (int) er_nouveaute_annee( $e ) : 0;
 					return array_filter(
 						array(
-							'@type'      => 'Book',
-							'@id'        => get_permalink( $e ) . '#livre',
-							'url'        => get_permalink( $e ),
-							'name'       => html_entity_decode( $p->get_name(), ENT_QUOTES, 'UTF-8' ),
-							'inLanguage' => $l && ! is_wp_error( $l ) ? ( $codes[ $l[0] ] ?? '' ) : '',
-							'isbn'       => function_exists( 'er_isbn' ) ? er_isbn( $p ) : '',
+							'@type'         => 'Book',
+							'@id'           => get_permalink( $e ) . '#livre',
+							'url'           => get_permalink( $e ),
+							'name'          => html_entity_decode( $p->get_name(), ENT_QUOTES, 'UTF-8' ),
+							'inLanguage'    => 1 === count( $langues ) ? $langues[0] : $langues,
+							'isbn'          => function_exists( 'er_isbn' ) ? er_isbn( $p ) : '',
+							'publisher'     => function_exists( 'er_ld_editeur' ) ? er_ld_editeur( $e ) : '',
+							'datePublished' => $annee ? (string) $annee : '',
 						)
 					);
 				},

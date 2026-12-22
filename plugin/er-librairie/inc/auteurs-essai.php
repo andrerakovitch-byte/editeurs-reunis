@@ -78,6 +78,11 @@ function er_fiche_lire( $texte ) {
 		'nom russe'              => 'er_nom_russe',
 		'biographie rédigée par' => 'er_biographie_par',
 		'pour aller plus loin'   => 'er_liens',
+		'wikidata'               => 'er_wikidata',
+		'bnf'                    => 'er_bnf',
+		'viaf'                   => 'er_viaf',
+		'idref'                  => 'er_idref',
+		'isni'                   => 'er_isni',
 	);
 	$champs   = array();
 	$section  = '';

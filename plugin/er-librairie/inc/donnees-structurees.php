@@ -4,8 +4,10 @@
  * avec son prix et sa disponibilité, une rencontre avec sa date et son lieu, une personne avec ses dates.
  *
  * - Un livre : Book et Product à la fois (un calendrier, un objet : Product seul), avec l'offre (le prix que la règle du livre laisse payer, la disponibilité,
- *   neuf ou d'occasion), l'ISBN, les auteurs et les traducteurs, l'éditeur, la langue, l'année, les pages, et son fil
- *   d'Ariane. Celles de WooCommerce sont éteintes : une seule description du livre.
+ *   neuf ou d'occasion), l'ISBN, les auteurs et les traducteurs, l'éditeur, la langue, l'année, les pages, le format,
+ *   abrégé ou non, son œuvre (et l'œuvre qu'il traduit). Les personnes et les éditeurs portent un @id, le même sur
+ *   toutes les pages, et leurs référentiels (Wikidata, BnF, VIAF, IdRef). Celles de WooCommerce sont éteintes : une
+ *   seule description du livre ; son fil d'Ariane vient du bloc du fil du thème.
  * - Une rencontre : Event ; une exposition : ExhibitionEvent. La date à l'heure de Paris, le lieu, l'état (annulée),
  *   les intervenants, l'entrée (libre ou le billet).
  * - Une personne (la page d'un auteur) : Person, avec son nom russe, ses dates et lieux de naissance et de mort, son
@@ -79,13 +81,45 @@ function er_ld_centre() {
  */
 function er_ld_nom( $terme ) {
 	$lien = get_term_link( $terme );
+	$lien = is_wp_error( $lien ) ? '' : $lien;
+	// Le même @id que sur sa page (er_ld_personne) : la même personne partout, avec ses référentiels (22 déc. 2026).
+	$memes = 'auteur' === $terme->taxonomy && function_exists( 'er_donnees_ids_personne' ) ? er_donnees_liens_ids( er_donnees_ids_personne( $terme->term_id ) ) : array();
 	return array_filter(
 		array(
-			'@type' => 'Person',
-			'name'  => html_entity_decode( $terme->name, ENT_QUOTES, 'UTF-8' ),
-			'url'   => is_wp_error( $lien ) ? '' : $lien,
+			'@type'  => 'Person',
+			'@id'    => '' !== $lien && 'auteur' === $terme->taxonomy ? $lien . '#personne' : '',
+			'name'   => html_entity_decode( $terme->name, ENT_QUOTES, 'UTF-8' ),
+			'url'    => $lien,
+			'sameAs' => $memes,
 		)
 	);
+}
+
+/**
+ * L'éditeur d'un livre : sa fiche quand il en a une (avec un @id, le même d'un livre à l'autre), sinon son nom.
+ *
+ * @param int $id Le livre.
+ * @return array|string
+ */
+function er_ld_editeur( $id ) {
+	$ed = function_exists( 'er_editeur_du_livre' ) ? er_editeur_du_livre( $id ) : array( 'termes' => array(), 'texte' => '' );
+	if ( $ed['termes'] ) {
+		$t    = $ed['termes'][0];
+		$lien = get_term_link( $t );
+		return array_filter(
+			array(
+				'@type' => 'Organization',
+				'@id'   => is_wp_error( $lien ) ? '' : $lien . '#editeur',
+				'name'  => html_entity_decode( $t->name, ENT_QUOTES, 'UTF-8' ),
+				'url'   => is_wp_error( $lien ) ? '' : $lien,
+			)
+		);
+	}
+	$nom = html_entity_decode( trim( (string) $ed['texte'] ), ENT_QUOTES, 'UTF-8' );
+	return '' !== $nom ? array(
+		'@type' => 'Organization',
+		'name'  => $nom,
+	) : '';
 }
 
 /**
@@ -102,6 +136,7 @@ function er_ld_langue( $slug ) {
 		'allemand' => 'de',
 		'italien'  => 'it',
 		'ukrainien' => 'uk',
+		'slavon'   => 'cu',
 		'bilingue' => array( 'ru', 'fr' ),
 	);
 	foreach ( $codes as $debut => $code ) {
@@ -150,13 +185,15 @@ function er_ld_date_lieu( $texte ) {
 function er_ld_livre( $produit ) {
 	$id       = $produit->get_id();
 	$auteurs  = wp_get_post_terms( $id, 'auteur' );
-	$langues  = wp_get_post_terms( $id, 'langue', array( 'fields' => 'slugs' ) );
-	$langue   = $langues && ! is_wp_error( $langues ) ? er_ld_langue( $langues[0] ) : '';
+	// Toutes ses langues (un livre bilingue en a deux), en codes BCP 47.
+	$langues  = function_exists( 'er_donnees_langues_livre' ) ? er_donnees_langues_livre( $id ) : array();
+	$langue   = 1 === count( $langues ) ? $langues[0] : $langues;
 	$annee    = preg_match( '/\b(1[4-9]\d\d|20\d\d)\b/', (string) $produit->get_meta( 'er_annee' ), $m ) ? $m[1] : '';
-	$editeur  = function_exists( 'er_editeur_du_livre' ) ? er_editeur_du_livre( $id ) : array( 'termes' => array(), 'texte' => '' );
-	// Les noms de termes s'enregistrent avec leurs entités (« Lis &amp; Parle ») : décodées pour le JSON.
-	$editeur  = html_entity_decode( $editeur['termes'] ? $editeur['termes'][0]->name : trim( (string) $editeur['texte'] ), ENT_QUOTES, 'UTF-8' );
+	$editeur  = er_ld_editeur( $id );
 	$occasion = has_term( 'occasion', 'product_tag', $id );
+	$sorte    = (string) $produit->get_meta( 'er_texte' );
+	$format   = function_exists( 'er_donnees_format' ) ? er_donnees_format( (string) $produit->get_meta( 'er_format' ) ) : '';
+	$sku      = (string) $produit->get_sku();
 	$image    = wp_get_attachment_image_url( $produit->get_image_id(), 'large' );
 	$isbn     = er_isbn( $produit );
 	$texte    = $produit->get_short_description() ? $produit->get_short_description() : $produit->get_description();
@@ -172,15 +209,19 @@ function er_ld_livre( $produit ) {
 		'name'          => html_entity_decode( $produit->get_name(), ENT_QUOTES, 'UTF-8' ),
 		'url'           => get_permalink( $id ),
 		'image'         => $image ? $image : '',
-		'description'   => wp_html_excerpt( html_entity_decode( wp_strip_all_tags( $texte ), ENT_QUOTES, 'UTF-8' ), 300, '…' ),
-		'sku'           => $produit->get_sku(),
+		// Les blocs séparés : « Soljénitsyne. Fayard », jamais « SoljénitsyneFayard » (22 déc. 2026).
+		'description'   => function_exists( 'er_donnees_texte' ) ? er_donnees_court( er_donnees_texte( $texte ), 300 ) : wp_html_excerpt( html_entity_decode( wp_strip_all_tags( $texte ), ENT_QUOTES, 'UTF-8' ), 300, '…' ),
+		// Les références de l'ancien site (« WIX-… ») ne veulent rien dire ailleurs : elles ne sortent pas.
+		'sku'           => 0 === stripos( $sku, 'WIX-' ) ? '' : $sku,
 		'isbn'          => $isbn,
 		'gtin13'        => preg_match( '/^\d{13}$/', $isbn ) ? $isbn : '',
 		'author'        => is_wp_error( $auteurs ) ? array() : array_map( 'er_ld_nom', $auteurs ),
-		'publisher'     => '' !== $editeur ? array( '@type' => 'Organization', 'name' => $editeur ) : '',
+		'publisher'     => $editeur,
 		'inLanguage'    => $langue,
 		'datePublished' => $annee,
 		'numberOfPages' => (int) $produit->get_meta( 'er_pages' ),
+		'bookFormat'    => '' !== $format ? 'https://schema.org/' . $format : '',
+		'abridged'      => 'abrege' === $sorte ? true : ( 'integral' === $sorte ? false : '' ),
 		'offers'        => array(
 			'@type'         => 'Offer',
 			'url'           => get_permalink( $id ),
@@ -203,11 +244,15 @@ function er_ld_livre( $produit ) {
 	// L'œuvre dont ce livre est une édition (oeuvres.php) : ses titres, sa première parution, Wikidata, la BnF.
 	if ( function_exists( 'er_oeuvre_ld' ) ) {
 		$livre['exampleOfWork'] = er_oeuvre_ld( $id );
+		// Une traduction (le livre a un traducteur) : la traduction de cette œuvre.
+		if ( $livre['exampleOfWork'] && ! empty( $livre['translator'] ) ) {
+			$livre['translationOfWork'] = isset( $livre['exampleOfWork']['@id'] ) ? array( '@id' => $livre['exampleOfWork']['@id'] ) : $livre['exampleOfWork'];
+		}
 	}
 	// Un calendrier, un objet (oeuvres-collectives.php) : un produit, sans ce qui ne se dit que d'un livre.
 	if ( function_exists( 'er_nature_du_livre' ) && er_nature_hors_livre( er_nature_du_livre( $id ) ) ) {
 		$livre['@type'] = 'Product';
-		$livre          = array_diff_key( $livre, array_flip( array( 'isbn', 'author', 'publisher', 'inLanguage', 'datePublished', 'numberOfPages', 'translator', 'editor', 'illustrator', 'contributor', 'exampleOfWork' ) ) );
+		$livre          = array_diff_key( $livre, array_flip( array( 'isbn', 'author', 'publisher', 'inLanguage', 'datePublished', 'numberOfPages', 'translator', 'editor', 'illustrator', 'contributor', 'exampleOfWork', 'translationOfWork', 'bookFormat', 'abridged' ) ) );
 	}
 	// Sans prix (« prix à confirmer »), pas d'offre : une offre à « 0.00 » ou sans prix, Google la refuse ou l'affiche
 	// telle quelle ; un livre seul reste valable (audit du 27 nov. 2026).
@@ -217,7 +262,7 @@ function er_ld_livre( $produit ) {
 			$livre['@type'] = 'Book';
 		}
 	}
-	return array_filter( $livre, fn( $v ) => '' !== $v && array() !== $v && 0 !== $v );
+	return array_filter( $livre, fn( $v ) => '' !== $v && array() !== $v && 0 !== $v && null !== $v );
 }
 
 /**
@@ -377,11 +422,15 @@ function er_ld_personne( $terme ) {
 			$memes[] = $lien;
 		}
 	}
+	if ( function_exists( 'er_donnees_ids_personne' ) ) {
+		$memes = array_values( array_unique( array_merge( er_donnees_liens_ids( er_donnees_ids_personne( $terme->term_id ) ), $memes ) ) );
+	}
 	$lien    = get_term_link( $terme );
 	$premier = preg_split( '/\R\s*\R|<\/p>/u', trim( (string) $terme->description ) )[0];
 	return array_filter(
 		array(
 			'@type'         => 'Person',
+			'@id'           => is_wp_error( $lien ) ? '' : $lien . '#personne',
 			'name'          => html_entity_decode( $terme->name, ENT_QUOTES, 'UTF-8' ),
 			'alternateName' => $russe,
 			'url'           => is_wp_error( $lien ) ? '' : $lien,
@@ -410,8 +459,9 @@ add_action(
 		if ( function_exists( 'is_product' ) && is_product() ) {
 			$produit = wc_get_product( get_queried_object_id() );
 			if ( $produit && ! $produit->get_meta( 'er_evenement' ) ) {
+				// Le fil d'Ariane vient du bloc du fil (inc/fil.php du thème), le même que celui qu'on voit : un seul par
+				// page (22 déc. 2026).
 				$donnees[] = er_ld_livre( $produit );
-				$donnees[] = er_ld_fil_livre( $produit );
 			}
 		} elseif ( is_singular( array( 'er_evenement', 'er_exposition' ) ) ) {
 			$donnees[] = er_ld_rencontre( get_queried_object() );

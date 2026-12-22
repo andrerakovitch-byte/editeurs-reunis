@@ -65,7 +65,8 @@ function er_oeuvre_qid( $texte ) {
  * @param string $texte La saisie.
  */
 function er_oeuvre_bnf( $texte ) {
-	return preg_match( '/\b(cb\d{8}[\dx])\b/i', (string) $texte, $m ) ? strtolower( $m[1] ) : '';
+	// La clé de contrôle : un chiffre ou une lettre de l'alphabet NOID (« cb11924607h »), pas seulement x.
+	return preg_match( '/\b(cb\d{8}[0-9bcdfghjkmnpqrstvwxz])\b/i', (string) $texte, $m ) ? strtolower( $m[1] ) : '';
 }
 
 add_action(
@@ -331,6 +332,8 @@ function er_oeuvre_ld( $id ) {
 		$memes[] = 'https://catalogue.bnf.fr/ark:/12148/' . $bnf;
 	}
 	$annee = (string) get_term_meta( $o->term_id, 'er_premiere_parution', true );
+	$langue = trim( (string) get_term_meta( $o->term_id, 'er_langue_originale', true ) );
+	$langue = '' !== $langue && function_exists( 'er_ld_langue' ) ? er_ld_langue( sanitize_title( $langue ) ) : '';
 	// La page de l'œuvre, quand elle en a une (deux éditions en ligne, inc/oeuvre-page.php) : le même @id des deux côtés.
 	$page = function_exists( 'er_oeuvre_page_lien' ) ? er_oeuvre_page_lien( $o ) : '';
 	return array_filter(
@@ -341,11 +344,109 @@ function er_oeuvre_ld( $id ) {
 			'name'          => $nom,
 			'alternateName' => $autres,
 			'datePublished' => preg_match( '/^\d{4}$/', $annee ) ? $annee : '',
+			'inLanguage'    => $langue,
 			'sameAs'        => $memes,
 		),
 		fn( $v ) => '' !== $v && array() !== $v
 	);
 }
+
+/* Les anciennes adresses ----------------------------------------------------------------------------------------- */
+
+/*
+ * Une adresse publiée ne doit pas casser (22 déc. 2026) : une œuvre fondue dans une autre, ou renommée, garde son
+ * ancien identifiant dans er_anciens (« ,ancien-slug,autre-slug, », le format des personnes, personnes.php), et son
+ * ancienne adresse mène, pour toujours, à la page d'aujourd'hui. Une personne renommée aussi : son ancien identifiant
+ * rejoint er_anciens, que er_personne_trouver() lit déjà (auteurs.php).
+ */
+
+/**
+ * Les anciens identifiants d'un terme.
+ *
+ * @param int $terme Le terme.
+ * @return string[]
+ */
+function er_termes_anciens( $terme ) {
+	return array_values( array_filter( explode( ',', (string) get_term_meta( (int) $terme, 'er_anciens', true ) ) ) );
+}
+
+/**
+ * Ajoute des anciens identifiants à un terme (sans le sien).
+ *
+ * @param int      $terme Le terme.
+ * @param string[] $slugs Les identifiants.
+ */
+function er_termes_anciens_ajouter( $terme, $slugs ) {
+	$t = get_term( (int) $terme );
+	if ( ! $t instanceof WP_Term ) {
+		return;
+	}
+	$anciens = array_values( array_unique( array_filter( array_merge( er_termes_anciens( $t->term_id ), array_map( 'strval', (array) $slugs ) ), fn( $s ) => '' !== $s && $s !== $t->slug ) ) );
+	update_term_meta( $t->term_id, 'er_anciens', $anciens ? ',' . implode( ',', $anciens ) . ',' : '' );
+}
+
+// Renommer une œuvre ou une personne garde l'ancien identifiant.
+add_action(
+	'edit_terms',
+	function ( $terme, $taxonomie ) {
+		if ( in_array( $taxonomie, array( 'er_oeuvre', 'auteur' ), true ) ) {
+			$t                                       = get_term( (int) $terme, $taxonomie );
+			$GLOBALS['er_termes_avant'][ (int) $terme ] = $t instanceof WP_Term ? $t->slug : '';
+		}
+	},
+	10,
+	2
+);
+add_action(
+	'edited_term',
+	function ( $terme, $tt, $taxonomie ) {
+		unset( $tt );
+		$avant = $GLOBALS['er_termes_avant'][ (int) $terme ] ?? '';
+		if ( '' === $avant || ! in_array( $taxonomie, array( 'er_oeuvre', 'auteur' ), true ) ) {
+			return;
+		}
+		$t = get_term( (int) $terme, $taxonomie );
+		if ( $t instanceof WP_Term && $t->slug !== $avant ) {
+			er_termes_anciens_ajouter( $t->term_id, array( $avant ) );
+		}
+	},
+	10,
+	3
+);
+
+// L'ancienne adresse d'une œuvre : vers l'œuvre d'aujourd'hui.
+add_action(
+	'template_redirect',
+	function () {
+		if ( ! is_404() ) {
+			return;
+		}
+		$chemin = trim( (string) wp_parse_url( isset( $_SERVER['REQUEST_URI'] ) ? wp_unslash( $_SERVER['REQUEST_URI'] ) : '', PHP_URL_PATH ), '/' ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput
+		if ( ! preg_match( '#(?:^|/)oeuvre/([^/]+)$#', $chemin, $m ) ) {
+			return;
+		}
+		$slug    = strtolower( sanitize_title( rawurldecode( $m[1] ) ) );
+		$termes  = get_terms(
+			array(
+				'taxonomy'   => 'er_oeuvre',
+				'hide_empty' => false,
+				'number'     => 1,
+				'meta_query' => array( // phpcs:ignore WordPress.DB.SlowDBQuery
+					array(
+						'key'     => 'er_anciens',
+						'value'   => ',' . $slug . ',',
+						'compare' => 'LIKE',
+					),
+				),
+			)
+		);
+		$lien = $termes && ! is_wp_error( $termes ) ? get_term_link( $termes[0] ) : '';
+		if ( $lien && ! is_wp_error( $lien ) ) {
+			wp_safe_redirect( $lien, 301 );
+			exit;
+		}
+	}
+);
 
 /* Le regroupement des fiches existantes ------------------------------------------------------------------------- */
 
@@ -1045,6 +1146,11 @@ function er_oeuvres_fusionner( $garde, $absorbee ) {
 	foreach ( get_objects_in_term( $absorbee, 'er_oeuvre' ) as $objet ) {
 		// Les articles, rencontres et vidéos qui parlaient de la seconde parlent de la première.
 		wp_set_object_terms( (int) $objet, array( $garde ), 'er_oeuvre', true );
+	}
+	// Son adresse, et celles qu'elle avait déjà gardées, mènent pour toujours à l'œuvre gardée.
+	$fondue = get_term( $absorbee, 'er_oeuvre' );
+	if ( $fondue instanceof WP_Term ) {
+		er_termes_anciens_ajouter( $garde, array_merge( array( $fondue->slug ), er_termes_anciens( $absorbee ) ) );
 	}
 	wp_delete_term( $absorbee, 'er_oeuvre' );
 	foreach ( $ecrire as $cle => $valeur ) {

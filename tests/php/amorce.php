@@ -570,6 +570,7 @@ foreach ( array(
 	'plugin/er-librairie/inc/recherches-vides.php',
 	'plugin/er-librairie/inc/bascule.php',
 	'plugin/er-librairie/inc/donnees-structurees.php',
+	'plugin/er-librairie/inc/donnees.php',
 	'plugin/er-librairie/inc/personnes.php',
 	'plugin/er-librairie/inc/liens-personnes.php',
 	'plugin/er-librairie/inc/auteurs-essai.php',

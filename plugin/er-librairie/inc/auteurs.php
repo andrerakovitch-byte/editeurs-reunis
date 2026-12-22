@@ -27,6 +27,12 @@ function er_auteur_champs() {
 		'er_photos'         => array( __( 'Photos', 'er-librairie' ), 'images', __( 'Leur légende est celle de la médiathèque.', 'er-librairie' ) ),
 		'er_liens'          => array( __( 'Pour aller plus loin', 'er-librairie' ), 'liens', __( 'Un lien par ligne : « Titre | lien ».', 'er-librairie' ) ),
 		'er_page'           => array( __( 'Page de l’encyclopédie', 'er-librairie' ), 'page', __( 'La page qui lui est consacrée, s’il y en a une : elle mène à celle-ci, et celle-ci à elle.', 'er-librairie' ) ),
+		// Ses identifiants dans les référentiels (22 déc. 2026) : ce qui relie sa fiche aux autres catalogues (donnees.php).
+		'er_wikidata'       => array( __( 'Wikidata', 'er-librairie' ), 'texte', __( 'L’identifiant (« Q181883 ») ou le lien.', 'er-librairie' ) ),
+		'er_bnf'            => array( __( 'BnF', 'er-librairie' ), 'texte', __( 'La notice d’autorité : son lien, ou « cb11924607h ».', 'er-librairie' ) ),
+		'er_viaf'           => array( __( 'VIAF', 'er-librairie' ), 'texte', __( 'Le numéro, ou le lien.', 'er-librairie' ) ),
+		'er_idref'          => array( __( 'IdRef', 'er-librairie' ), 'texte', __( 'Le numéro (« 026799693 »), ou le lien.', 'er-librairie' ) ),
+		'er_isni'           => array( __( 'ISNI', 'er-librairie' ), 'texte', __( 'Les seize chiffres.', 'er-librairie' ) ),
 	);
 }
 
