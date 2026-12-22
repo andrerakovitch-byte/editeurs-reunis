@@ -557,6 +557,17 @@ if ( ! function_exists( 'did_action' ) ) {
 	}
 }
 
+if ( ! function_exists( 'wp_list_pluck' ) ) {
+	function wp_list_pluck( $liste, $champ ) {
+		return array_map( fn( $e ) => is_array( $e ) ? ( $e[ $champ ] ?? null ) : ( $e->$champ ?? null ), (array) $liste );
+	}
+}
+if ( ! function_exists( 'get_option' ) ) {
+	function get_option( $nom, $defaut = false ) {
+		return $GLOBALS['er_test_options'][ $nom ] ?? $defaut;
+	}
+}
+
 /* Les fichiers testés ------------------------------------------------------------------------------------------ */
 
 foreach ( array(
@@ -572,6 +583,7 @@ foreach ( array(
 	'plugin/er-librairie/inc/donnees-structurees.php',
 	'plugin/er-librairie/inc/donnees.php',
 	'plugin/er-librairie/inc/identifiants.php',
+	'plugin/er-librairie/inc/exports.php',
 	'plugin/er-librairie/inc/personnes.php',
 	'plugin/er-librairie/inc/liens-personnes.php',
 	'plugin/er-librairie/inc/auteurs-essai.php',

@@ -106,12 +106,15 @@ function er_ld_editeur( $id ) {
 	if ( $ed['termes'] ) {
 		$t    = $ed['termes'][0];
 		$lien = get_term_link( $t );
+		// YMCA-Press, la maison : son élément de Wikidata (Q4195152, exports.php).
+		$ymca = false !== stripos( remove_accents( $t->name ), 'ymca' ) && defined( 'ER_WIKIDATA_YMCA_PRESS' );
 		return array_filter(
 			array(
-				'@type' => 'Organization',
-				'@id'   => is_wp_error( $lien ) ? '' : $lien . '#editeur',
-				'name'  => html_entity_decode( $t->name, ENT_QUOTES, 'UTF-8' ),
-				'url'   => is_wp_error( $lien ) ? '' : $lien,
+				'@type'  => 'Organization',
+				'@id'    => is_wp_error( $lien ) ? '' : $lien . '#editeur',
+				'name'   => html_entity_decode( $t->name, ENT_QUOTES, 'UTF-8' ),
+				'url'    => is_wp_error( $lien ) ? '' : $lien,
+				'sameAs' => $ymca ? array( 'https://www.wikidata.org/wiki/' . ER_WIKIDATA_YMCA_PRESS ) : array(),
 			)
 		);
 	}

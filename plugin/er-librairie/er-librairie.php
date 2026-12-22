@@ -43,6 +43,7 @@ require __DIR__ . '/inc/bascule.php';
 require __DIR__ . '/inc/donnees-structurees.php';
 require __DIR__ . '/inc/donnees.php';
 require __DIR__ . '/inc/identifiants.php';
+require __DIR__ . '/inc/exports.php';
 require __DIR__ . '/inc/liens-livres.php';
 require __DIR__ . '/inc/liens-personnes.php';
 require __DIR__ . '/inc/reglages.php';
