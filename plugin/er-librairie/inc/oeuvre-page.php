@@ -229,6 +229,28 @@ add_filter(
 );
 
 /**
+ * Ce qui décrit une édition sur la page de l'œuvre (editions.php) : sa parution (« Inculte, 2020 », '' quand on ne
+ * la connaît pas) et ce qui la distingue, sans sa langue, que la page dit à part.
+ *
+ * @param int $e L'édition.
+ * @return array{parution: string, details: string[]}
+ */
+function er_oeuvre_description( $e ) {
+	if ( ! function_exists( 'er_editions_description' ) ) {
+		return array(
+			'parution' => '',
+			'details'  => array(),
+		);
+	}
+	$sienne = wp_get_post_terms( $e, 'langue', array( 'fields' => 'ids' ) );
+	$d      = er_editions_description( $e, is_wp_error( $sienne ) ? array() : array_map( 'intval', $sienne ) );
+	if ( __( 'Une autre édition', 'er-librairie' ) === $d['parution'] ) {
+		$d['parution'] = '';
+	}
+	return $d;
+}
+
+/**
  * La bande : les couvertures de toutes ses éditions, côte à côte, avec leur langue et leur éditeur.
  *
  * @param int[] $editions Les éditions.
@@ -240,10 +262,10 @@ function er_oeuvre_page_bande( $editions ) {
 		$image  = function_exists( 'er_carte_couverture' ) ? er_carte_couverture( $p, '(max-width: 781px) 40vw, 280px' ) : get_the_post_thumbnail( $e, 'large' );
 		$langue = wp_get_post_terms( $e, 'langue', array( 'fields' => 'names' ) );
 		$langue = $langue && ! is_wp_error( $langue ) ? (string) $langue[0] : '';
-		$d      = function_exists( 'er_editions_description' ) ? er_editions_description( $e, array() ) : array( 'parution' => '' );
+		$d      = er_oeuvre_description( $e );
 		$figures .= '<figure class="er-oeuvre-couv"><a href="' . esc_url( get_permalink( $e ) ) . '" tabindex="-1" aria-hidden="true">' . $image . '</a>'
 			. '<figcaption>' . ( '' !== $langue ? '<span class="er-oeuvre-couv__langue">' . esc_html( $langue ) . '</span>' : '' )
-			. '<span class="er-oeuvre-couv__edition">' . er_oeuvre_lang( esc_html( $d['parution'] ) ) . '</span></figcaption></figure>';
+			. ( '' !== $d['parution'] ? '<span class="er-oeuvre-couv__edition">' . er_oeuvre_lang( esc_html( $d['parution'] ) ) . '</span>' : '' ) . '</figcaption></figure>';
 	}
 	return '<section class="er-fiche-bande er-oeuvre-bande alignfull" aria-label="' . esc_attr__( 'Les éditions', 'er-librairie' ) . '"><div class="er-oeuvre-couvs">' . $figures . '</div></section>';
 }
@@ -370,7 +392,7 @@ function er_oeuvre_page_editions_html( $o, $auteurs, $editions ) {
 		$p       = wc_get_product( $e );
 		$langue  = wp_get_post_terms( $e, 'langue', array( 'fields' => 'names' ) );
 		$langue  = $langue && ! is_wp_error( $langue ) ? (string) $langue[0] : '';
-		$d       = function_exists( 'er_editions_description' ) ? er_editions_description( $e, array() ) : array( 'parution' => '', 'details' => array() );
+		$d       = er_oeuvre_description( $e );
 		$bouts   = array();
 		$sorte   = (string) get_post_meta( $e, 'er_texte', true );
 		if ( isset( $textes[ $sorte ] ) ) {
