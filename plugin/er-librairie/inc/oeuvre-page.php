@@ -125,6 +125,29 @@ function er_oeuvre_lang( $texte ) {
 }
 
 /**
+ * La présentation d'une édition, sans ce qui n'appartient qu'à elle : les paragraphes courts qui disent la traduction,
+ * la préface, la collection, le nombre de pages (« Traduit du russe, préface inédite de… », « Fayard, collection
+ * Points, 910 p. »). Le reste, tel quel.
+ *
+ * @param string $html La description de l'édition.
+ */
+function er_oeuvre_sans_edition( $html ) {
+	$paragraphes = preg_split( '/\n\s*\n|<\/p>\s*/u', trim( (string) $html ) );
+	$garde       = array();
+	foreach ( $paragraphes as $p ) {
+		$nu = trim( wp_strip_all_tags( (string) $p ) );
+		if ( '' === $nu ) {
+			continue;
+		}
+		$propre = mb_strlen( $nu, 'UTF-8' ) < 160 && preg_match( '/\b(traduit|traduction|traduits|préface|préfacé|postface|collection|édition|éditions|ISBN|\d+\s*(p\.|pages))/iu', $nu );
+		if ( ! $propre ) {
+			$garde[] = trim( preg_replace( '/^<p[^>]*>/u', '', trim( (string) $p ) ) );
+		}
+	}
+	return implode( "\n\n", $garde );
+}
+
+/**
  * « de » ou « d’ » devant un nom : « de Soljenitsyne », « d’Ivan Bounine ».
  *
  * @param string $nom Le nom.
@@ -132,6 +155,26 @@ function er_oeuvre_lang( $texte ) {
 function er_oeuvre_de( $nom ) {
 	$nom = html_entity_decode( (string) $nom, ENT_QUOTES, 'UTF-8' );
 	return ( function_exists( 'er_continuer_voyelle' ) ? er_continuer_voyelle( $nom ) : (bool) preg_match( '/^[aeiouyàâéèêëîïôöùûüœhAEIOUYÀÂÉÈÊËÎÏÔÖÙÛÜŒ]/u', $nom ) ) ? 'd’' : 'de ';
+}
+
+/**
+ * La première lettre en capitale.
+ *
+ * @param string $texte Le texte.
+ */
+function er_oeuvre_maj( $texte ) {
+	$texte = (string) $texte;
+	return mb_strtoupper( mb_substr( $texte, 0, 1, 'UTF-8' ), 'UTF-8' ) . mb_substr( $texte, 1, null, 'UTF-8' );
+}
+
+/**
+ * Une phrase : la capitale au début, le point à la fin.
+ *
+ * @param string $texte Le texte.
+ */
+function er_oeuvre_phrase( $texte ) {
+	$texte = trim( (string) $texte );
+	return '' === $texte ? '' : er_oeuvre_maj( $texte ) . ( preg_match( '/[.!?…]$/u', $texte ) ? '' : '.' );
 }
 
 /**
@@ -268,7 +311,7 @@ function er_oeuvre_page_triptyque( $o, $auteurs, $editions ) {
 	$texte = trim( (string) $o->description );
 	if ( '' === $texte ) {
 		foreach ( $editions as $e ) {
-			$texte = trim( (string) get_post_field( 'post_content', $e ) );
+			$texte = er_oeuvre_sans_edition( (string) get_post_field( 'post_content', $e ) );
 			if ( '' !== $texte ) {
 				break;
 			}
@@ -331,7 +374,7 @@ function er_oeuvre_page_editions_html( $o, $auteurs, $editions ) {
 		$bouts   = array();
 		$sorte   = (string) get_post_meta( $e, 'er_texte', true );
 		if ( isset( $textes[ $sorte ] ) ) {
-			$bouts[] = 'extraits' === $sorte ? __( 'Extraits', 'er-librairie' ) : sprintf( /* translators: %s: intégral, abrégé. */ __( 'Texte %s', 'er-librairie' ), mb_strtolower( $textes[ $sorte ] ) );
+			$bouts[] = 'extraits' === $sorte ? __( 'des extraits', 'er-librairie' ) : sprintf( /* translators: %s: intégral, abrégé. */ __( 'texte %s', 'er-librairie' ), mb_strtolower( $textes[ $sorte ] ) );
 		}
 		if ( function_exists( 'er_personnes_du_livre' ) ) {
 			$trad = wp_list_pluck( er_personnes_du_livre( $e, 'er_traduction' ), 'name' );
@@ -345,11 +388,25 @@ function er_oeuvre_page_editions_html( $o, $auteurs, $editions ) {
 			/* translators: %d: le nombre de pages. */
 			$bouts[] = sprintf( __( '%d pages', 'er-librairie' ), $pages );
 		}
+		// « Paru chez Fayard en 2014. » ; puis ce qui distingue l'édition : sa collection, son format, d'occasion, le
+		// texte, la traduction, les pages.
+		$ed      = function_exists( 'er_editeur_du_livre' ) ? er_editeur_du_livre( $e ) : array( 'termes' => array(), 'texte' => '' );
+		$editeur = $ed['termes'] ? html_entity_decode( $ed['termes'][0]->name, ENT_QUOTES, 'UTF-8' ) : trim( (string) $ed['texte'] );
+		$annee   = function_exists( 'er_nouveaute_annee' ) ? (int) er_nouveaute_annee( $e ) : 0;
+		$paru    = '' === $editeur ? '' : ( $annee
+			/* translators: 1: l'éditeur, 2: l'année. */
+			? sprintf( __( 'Paru chez %1$s en %2$d.', 'er-librairie' ), $editeur, $annee )
+			/* translators: %s: l'éditeur. */
+			: sprintf( __( 'Paru chez %s.', 'er-librairie' ), $editeur ) );
+		$details = array_values( array_filter( $d['details'] ?? array(), fn( $x ) => false === mb_stripos( er_oeuvre_en_langue( $langue ), mb_strtolower( (string) $x, 'UTF-8' ) ) ) );
+		$reste   = array_merge( $details, $bouts );
+		$ligne   = trim( $paru . ( $reste ? ' ' . er_oeuvre_phrase( implode( ', ', $reste ) ) : '' ) );
+		$titre   = '' !== $langue ? er_oeuvre_maj( er_oeuvre_en_langue( $langue ) ) : ( '' !== $d['parution'] ? $d['parution'] : html_entity_decode( $p->get_name(), ENT_QUOTES, 'UTF-8' ) );
 		$id_titre = 'er-oeuvre-edition-' . ( $k + 1 );
 		$modules .= '<section class="er-pl-module er-pl-module--vedette er-oeuvre-edition' . ( 0 === $k ? ' er-pl-module--fond' : '' ) . '" aria-labelledby="' . esc_attr( $id_titre ) . '"><div class="er-pl-module__g">'
-			. '<div class="er-pl-module__tete"><p class="er-pl-module__sur">' . esc_html( $langue ) . '</p>'
-			. '<h3 class="er-pl-module__titre" id="' . esc_attr( $id_titre ) . '">' . er_oeuvre_lang( esc_html( '' !== $d['parution'] ? $d['parution'] : html_entity_decode( $p->get_name(), ENT_QUOTES, 'UTF-8' ) ) ) . '</h3>'
-			. ( $bouts ? '<p class="er-pl-module__ligne">' . esc_html( function_exists( 'er_continuer_maj' ) ? er_continuer_maj( implode( ' · ', $bouts ) ) : implode( ' · ', $bouts ) ) . '</p>' : '' )
+			. '<div class="er-pl-module__tete"><p class="er-pl-module__sur">' . esc_html__( 'Une édition', 'er-librairie' ) . '</p>'
+			. '<h3 class="er-pl-module__titre" id="' . esc_attr( $id_titre ) . '">' . er_oeuvre_lang( esc_html( $titre ) ) . '</h3>'
+			. ( '' !== $ligne ? '<p class="er-pl-module__ligne">' . er_oeuvre_lang( esc_html( $ligne ) ) . '</p>' : '' )
 			. '</div><div class="er-pl-module__corps">' . ( function_exists( 'er_continuer_vedette' ) ? er_continuer_vedette( $e ) : '' ) . '</div></div></section>';
 	}
 
@@ -367,20 +424,22 @@ function er_oeuvre_page_editions_html( $o, $auteurs, $editions ) {
 				'tax_query'   => array( array( 'taxonomy' => 'auteur', 'terms' => array( (int) $auteurs[0]->term_id ) ) ), // phpcs:ignore WordPress.DB.SlowDBQuery
 			)
 		);
-		$items = '';
+		$ordre = array( 'francais' => 0, 'bilingue-russe-francais' => 1, 'russe' => 2 );
 		foreach ( $ids as $autre ) {
 			$ao = er_oeuvre_du_livre( (int) $autre );
 			$k  = $ao ? 'o' . $ao->term_id : 'l' . $autre;
-			if ( ( $ao && (int) $ao->term_id === (int) $o->term_id ) || isset( $vues[ $k ] ) || count( $vues ) >= 4 ) {
+			$p  = wc_get_product( (int) $autre );
+			if ( ( $ao && (int) $ao->term_id === (int) $o->term_id ) || ! $p || ! $p->is_visible() ) {
 				continue;
 			}
-			$p = wc_get_product( (int) $autre );
-			if ( ! $p || ! $p->is_visible() ) {
-				continue;
+			$l    = wp_get_post_terms( (int) $autre, 'langue', array( 'fields' => 'slugs' ) );
+			$rang = array( $p->is_in_stock() ? 0 : 1, $ordre[ $l && ! is_wp_error( $l ) ? $l[0] : '' ] ?? 3, (int) $autre );
+			if ( ! isset( $vues[ $k ] ) || $rang < $vues[ $k ] ) {
+				$vues[ $k ] = $rang;
 			}
-			$vues[ $k ] = true;
-			$items     .= er_continuer_vignette( (int) $autre );
 		}
+		uasort( $vues, fn( $a, $b ) => $a <=> $b );
+		$items = implode( '', array_map( fn( $r ) => er_continuer_vignette( $r[2] ), array_slice( array_values( $vues ), 0, 4 ) ) );
 		if ( '' !== $items ) {
 			$lien    = get_term_link( $auteurs[0] );
 			$autres  = '<section class="er-pl-module er-pl-module--vignettes er-oeuvre-autres" aria-labelledby="er-oeuvre-autres"><div class="er-pl-module__g">'

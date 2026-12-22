@@ -245,3 +245,14 @@ function test_oeuvre_page_les_mots_de_la_tete() {
 	egal( 'de ', er_oeuvre_de( 'Iouri Mamleïev' ), 'Iouri se dit avec une consonne' );
 	egal( 'de ', er_oeuvre_de( 'Fiodor Dostoïevski' ) );
 }
+
+function test_oeuvre_page_la_presentation_sans_l_edition() {
+	$html = "<p>Traduit du russe, préface inédite de Natalia Soljénitsyne</p>\n\n<p>Fayard, collection Points poche n° 3281, 910 p.</p>\n\n<p>Immense fresque de l’univers concentrationnaire soviétique, écrite dans la clandestinité, à partir des milliers de lettres et de témoignages reçus après la publication d’<em>Une journée d’Ivan Denissovitch</em>.</p>";
+	$texte = er_oeuvre_sans_edition( $html );
+	vrai( false === strpos( $texte, 'Traduit' ), 'la traduction est celle d’une édition' );
+	vrai( false === strpos( $texte, '910 p.' ), 'la collection et les pages aussi' );
+	vrai( false !== strpos( $texte, '<em>Une journée d’Ivan Denissovitch</em>' ), 'la présentation reste, avec son italique' );
+	egal( 'Une phrase courte, sans point', er_oeuvre_sans_edition( 'Une phrase courte, sans point' ), 'un paragraphe court qui ne parle pas de l’édition reste' );
+	egal( 'Texte abrégé, traduit par X.', er_oeuvre_phrase( 'texte abrégé, traduit par X' ) );
+}
+

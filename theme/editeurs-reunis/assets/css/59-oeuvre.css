@@ -67,6 +67,7 @@
 	font-size: 0.9375rem;
 	line-height: 1.5;
 	color: var(--wp--preset--color--encre-2);
+	text-wrap: balance;
 }
 .er-oeuvre .er-oeuvre-choisir {
 	display: inline-flex;
