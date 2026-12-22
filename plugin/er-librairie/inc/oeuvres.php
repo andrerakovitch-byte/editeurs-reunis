@@ -87,9 +87,10 @@ add_action(
 					'menu_name'     => __( 'Œuvres', 'er-librairie' ),
 					'back_to_items' => __( '← Toutes les œuvres', 'er-librairie' ),
 				),
-				// Pas encore de page publique : elle viendra avec sa maquette.
-				'public'             => false,
-				'publicly_queryable' => false,
+				// La page publique (22 déc. 2026, inc/oeuvre-page.php) : /oeuvre/<slug>/, ouverte dès deux éditions en
+				// ligne ; sinon, son adresse mène au livre.
+				'public'             => true,
+				'publicly_queryable' => true,
 				'show_ui'            => true,
 				'show_in_menu'       => true,
 				'show_in_nav_menus'  => false,
@@ -97,8 +98,11 @@ add_action(
 				'show_admin_column'  => true,
 				'show_in_rest'       => true,
 				'hierarchical'       => false,
-				'rewrite'            => false,
-				'query_var'          => false,
+				'rewrite'            => array(
+					'slug'       => 'oeuvre',
+					'with_front' => false,
+				),
+				'query_var'          => 'er_oeuvre',
 				// Le compte d'une œuvre, ce sont ses éditions : pas les articles ni les rencontres qui en parlent.
 				'update_count_callback' => function_exists( 'er_compter_livres' ) ? 'er_compter_livres' : '',
 			)
@@ -327,9 +331,13 @@ function er_oeuvre_ld( $id ) {
 		$memes[] = 'https://catalogue.bnf.fr/ark:/12148/' . $bnf;
 	}
 	$annee = (string) get_term_meta( $o->term_id, 'er_premiere_parution', true );
+	// La page de l'œuvre, quand elle en a une (deux éditions en ligne, inc/oeuvre-page.php) : le même @id des deux côtés.
+	$page = function_exists( 'er_oeuvre_page_lien' ) ? er_oeuvre_page_lien( $o ) : '';
 	return array_filter(
 		array(
 			'@type'         => 'Book',
+			'@id'           => '' !== $page ? $page . '#oeuvre' : '',
+			'url'           => $page,
 			'name'          => $nom,
 			'alternateName' => $autres,
 			'datePublished' => preg_match( '/^\d{4}$/', $annee ) ? $annee : '',

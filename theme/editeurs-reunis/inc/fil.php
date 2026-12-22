@@ -200,6 +200,18 @@ function er_fil_de_la_page() {
 			// Un sujet traverse les trois maisons : « Sujet », sans maison.
 			return array( '', array( array( 'texte' => __( 'Sujet', 'editeurs-reunis' ) ) ) );
 		}
+		// Une œuvre (22 déc. 2026) : la librairie, puis son auteur.
+		if ( 'er_oeuvre' === $objet->taxonomy ) {
+			$auteurs = function_exists( 'er_oeuvre_auteurs' ) ? er_oeuvre_auteurs( $objet->term_id ) : array();
+			$lien    = $auteurs ? get_term_link( $auteurs[0] ) : '';
+			$etapes  = $auteurs && ! is_wp_error( $lien ) ? array(
+				array(
+					'texte' => html_entity_decode( $auteurs[0]->name, ENT_QUOTES, 'UTF-8' ),
+					'lien'  => $lien,
+				),
+			) : array();
+			return array( 'librairie', $etapes );
+		}
 		if ( in_array( $objet->taxonomy, get_object_taxonomies( 'product' ), true ) ) {
 			return array( 'librairie', er_fil_ancetres_terme( $objet ) );
 		}

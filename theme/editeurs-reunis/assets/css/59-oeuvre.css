@@ -1,0 +1,107 @@
+/* --------------------------------------------------------------------------
+   La page d'une œuvre (22 déc. 2026, maquette « L'œuvre — page publique » ; patterns/oeuvre.php, er/oeuvre de
+   l'extension). Elle reprend la page d'un livre (38-fiche-c.css, 39-fiche-bas.css) : la bande beige, la tête centrée,
+   le triptyque, puis les modules de « Pour aller plus loin ». Ce qui change :
+   - la bande montre les couvertures de ses éditions côte à côte, posées sur une même ligne, chacune avec sa langue
+     et son éditeur dessous ;
+   - la tête dit « Une œuvre de … » au-dessus du titre, le titre original en gris dessous, une ligne (première
+     parution, éditions et langues) et « Choisir une édition », qui descend aux éditions ;
+   - le mot du libraire n'a pas de case : la colonne de gauche reste vide sur ordinateur, et disparaît au téléphone.
+   -------------------------------------------------------------------------- */
+
+/* La bande : les couvertures sur une même ligne de pied. */
+.er-oeuvre > .er-oeuvre-bande { padding-top: 56px; padding-bottom: 48px; }
+.er-oeuvre-couvs {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-end;
+	justify-content: center;
+	gap: 32px clamp(28px, 4vw, 64px);
+	max-width: 1200px;
+	margin: 0 auto;
+}
+.er-oeuvre-couv { display: flex; flex-direction: column; align-items: center; margin: 0; }
+.er-oeuvre-couv > a { display: block; }
+.er-oeuvre-couv img {
+	display: block;
+	width: auto;
+	height: auto;
+	max-width: clamp(130px, 17vw, 240px);
+	max-height: clamp(200px, 25vw, 350px);
+	background: var(--wp--preset--color--doux);
+	box-shadow: var(--er-ombre-livre);
+}
+.er-oeuvre-couv .er-couverture-typo { width: clamp(130px, 15vw, 220px); }
+.er-oeuvre-couv figcaption {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	max-width: 240px;
+	margin-top: 16px;
+	font-size: 0.8125rem;
+	line-height: 1.4;
+	text-align: center;
+}
+.er-oeuvre-couv__langue { font-weight: 500; color: var(--wp--preset--color--contrast); }
+.er-oeuvre-couv__edition { color: var(--wp--preset--color--discret); }
+
+/* La tête. */
+.er-oeuvre .er-oeuvre-sur {
+	margin: 0 0 14px !important;
+	font-size: 0.875rem;
+	font-weight: 500;
+	line-height: 1.4;
+	color: var(--wp--preset--color--encre-2);
+}
+.er-oeuvre .er-oeuvre-sur a { color: inherit; }
+.er-oeuvre .er-oeuvre-original {
+	margin: clamp(10px, 1.2vw, 18px) 0 0 !important;
+	font-family: "EB Garamond", Garamond, "Times New Roman", serif;
+	font-size: clamp(1.25rem, 2.2vw, 2rem);
+	line-height: 1.2;
+	color: var(--wp--preset--color--discret);
+}
+.er-oeuvre .er-oeuvre-ligne {
+	max-width: 34rem;
+	margin: 28px auto 0 !important;
+	font-size: 0.9375rem;
+	line-height: 1.5;
+	color: var(--wp--preset--color--encre-2);
+}
+.er-oeuvre .er-oeuvre-choisir {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 3rem;
+	margin-top: 28px;
+	padding: 0 2em;
+	border-radius: 0;
+	background: var(--wp--preset--color--contrast);
+	color: var(--wp--preset--color--base);
+	font-size: var(--wp--preset--font-size--small);
+	font-weight: 600;
+	text-decoration: none;
+}
+.er-oeuvre .er-oeuvre-choisir:is(:hover, :focus-visible) { background: var(--wp--preset--color--encre-2); }
+
+/* Le triptyque : la colonne du libraire reste vide tant que l'œuvre n'a pas de mot. */
+.er-oeuvre-triptyque > .er-fiche-gauche:not(:has(> *)) { min-height: 1px; }
+
+/* Les éditions : l'ancre arrive sous le haut de l'écran. */
+.er-oeuvre-editions { scroll-margin-top: 24px; }
+.er-oeuvre-edition .er-pl-module__ligne { color: var(--wp--preset--color--encre-2); }
+
+@media (max-width: 1099px) {
+	.er-oeuvre-triptyque > .er-fiche-gauche:not(:has(> *)) { display: none; }
+}
+
+@media (max-width: 781px) {
+	.er-oeuvre > .er-oeuvre-bande { padding-top: 36px; padding-bottom: 32px; }
+	.er-oeuvre-couvs { gap: 24px 20px; }
+	.er-oeuvre-couv { width: calc(50% - 10px); }
+	.er-oeuvre-couv img { max-width: 100%; max-height: 220px; }
+	.er-oeuvre-couv .er-couverture-typo { width: 100%; }
+	.er-oeuvre .er-oeuvre-original { font-size: 1.25rem; }
+	.er-oeuvre .er-oeuvre-ligne { margin-top: 24px !important; font-size: 0.875rem; }
+	.er-oeuvre .er-oeuvre-choisir { width: 100%; max-width: 320px; }
+}

@@ -59,6 +59,7 @@ require __DIR__ . '/inc/doublons.php';
 require __DIR__ . '/inc/ventes.php';
 require __DIR__ . '/inc/editions.php';
 require __DIR__ . '/inc/oeuvres.php';
+require __DIR__ . '/inc/oeuvre-page.php';
 require __DIR__ . '/inc/journal.php';
 require __DIR__ . '/inc/journal-une.php';
 require __DIR__ . '/inc/lettre.php';

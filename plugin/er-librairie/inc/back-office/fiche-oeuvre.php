@@ -282,12 +282,12 @@ function er_fiche_oeuvre_zone( $id ) {
 	}
 
 	// Sur le site, et les gestes.
-	$publiees = $oeuvre ? count( er_oeuvre_editions( $oeuvre->term_id ) ) : 0;
-	echo '<div class="er-fiche-oeuvre__pied"><p><strong>' . esc_html__( 'Sur le site :', 'er-librairie' ) . '</strong> ' . esc_html(
-		$publiees > 1
-			? __( 'chaque édition montre les autres (« Autres éditions ») ; la page de l’œuvre s’ouvrira ici quand elle sera en place.', 'er-librairie' )
-			: __( 'une seule édition, la page du livre est aussi celle de l’œuvre.', 'er-librairie' )
-	) . '</p>';
+	$page = $oeuvre && function_exists( 'er_oeuvre_page_lien' ) ? er_oeuvre_page_lien( $oeuvre ) : '';
+	echo '<div class="er-fiche-oeuvre__pied"><p><strong>' . esc_html__( 'Sur le site :', 'er-librairie' ) . '</strong> '
+		. ( '' !== $page
+			? esc_html__( 'chaque édition montre les autres, et l’œuvre a sa page :', 'er-librairie' ) . ' <a href="' . esc_url( $page ) . '" target="_blank" rel="noopener">' . esc_html( rawurldecode( (string) wp_parse_url( $page, PHP_URL_PATH ) ) ) . '</a>'
+			: esc_html__( 'une seule édition en ligne, la page du livre est aussi celle de l’œuvre ; la page de l’œuvre s’ouvre dès la deuxième.', 'er-librairie' ) )
+		. '</p>';
 	if ( $id ) {
 		echo '<span class="er-fiche-oeuvre__changer"><input name="oeuvre_changer" list="er-fiche-oeuvres" placeholder="' . esc_attr__( 'Changer d’œuvre : tapez son titre', 'er-librairie' ) . '" aria-label="' . esc_attr__( 'Changer d’œuvre', 'er-librairie' ) . '"></span>';
 		if ( $commune ) {

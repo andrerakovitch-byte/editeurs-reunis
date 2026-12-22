@@ -52,6 +52,9 @@
 .er-fiche-c .er-editions__prix { margin-top: 6px; }
 .er-fiche-c .er-editions__prix .er-reco-prix { font-weight: 500; color: var(--wp--preset--color--contrast); }
 .er-fiche-c .er-editions__prix .er-reco-epuise { font-size: 0.8125rem; color: var(--wp--preset--color--discret); }
+/* La page de l'œuvre, quand elle en a une (22 déc. 2026). */
+.er-fiche-c .er-editions__oeuvre { margin: 22px 0 0; font-size: 0.875rem; text-align: center; }
+.er-fiche-c .er-editions__oeuvre a { font-weight: 500; color: var(--wp--preset--color--contrast); text-underline-offset: 3px; }
 
 @media (max-width: 781px) {
 	.er-fiche-c .er-editions { margin-top: 36px; }

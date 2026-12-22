@@ -124,9 +124,13 @@ function er_fiche_editions( $id ) {
 			. '</span></a></li>';
 	}
 	$titre = 1 === count( $editions ) ? __( 'Une autre édition', 'er-librairie' ) : __( 'Autres éditions', 'er-librairie' );
+	// La page de l'œuvre, quand elle en a une (deux éditions en ligne, 22 déc. 2026, inc/oeuvre-page.php).
+	$oeuvre = function_exists( 'er_oeuvre_du_livre' ) && function_exists( 'er_oeuvre_page_lien' ) ? er_oeuvre_page_lien( er_oeuvre_du_livre( $id ) ) : '';
 	return '<section class="er-editions" aria-labelledby="er-editions-titre">'
 		. '<h2 class="er-editions__titre er-petit-titre" id="er-editions-titre">' . esc_html( $titre ) . '</h2>'
-		. '<ul class="er-editions__liste">' . $livres . '</ul></section>';
+		. '<ul class="er-editions__liste">' . $livres . '</ul>'
+		. ( '' !== $oeuvre ? '<p class="er-editions__oeuvre"><a href="' . esc_url( $oeuvre ) . '">' . esc_html__( 'Toutes les éditions de l’œuvre', 'er-librairie' ) . ' →</a></p>' : '' )
+		. '</section>';
 }
 
 add_action(

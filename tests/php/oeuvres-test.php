@@ -233,3 +233,15 @@ function test_oeuvres_candidats_par_la_notice_d_oeuvre() {
 	);
 	egal( array( 'uniforme' ), er_oeuvres_candidats_calcul( 1, $livres )[0]['raisons'] ?? array(), 'le même identifiant suffit, même translittéré autrement' );
 }
+
+function test_oeuvre_page_les_mots_de_la_tete() {
+	egal( 'en russe', er_oeuvre_en_langue( 'En russe' ), 'le terme dit déjà « En »' );
+	egal( 'en anglais', er_oeuvre_en_langue( 'Anglais' ), 'un nom de langue nu prend « en »' );
+	egal( 'bilingue russe-français', er_oeuvre_en_langue( 'Bilingue russe-français' ) );
+	egal( 'en slavon d’Église', er_oeuvre_en_langue( 'Slavon d’Église' ), 'seule l’initiale passe en bas de casse' );
+	egal( 'en français et en russe', er_oeuvre_liste( array( 'en français', 'en russe' ) ) );
+	egal( 'A, B et C', er_oeuvre_liste( array( 'A', 'B', '', 'C' ) ), 'les vides tombent' );
+	egal( 'd’', er_oeuvre_de( 'Alexandre Soljenitsyne' ) );
+	egal( 'de ', er_oeuvre_de( 'Iouri Mamleïev' ), 'Iouri se dit avec une consonne' );
+	egal( 'de ', er_oeuvre_de( 'Fiodor Dostoïevski' ) );
+}
