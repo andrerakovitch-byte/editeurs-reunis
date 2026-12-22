@@ -11,7 +11,8 @@
 # pages, la chaîne YouTube, SoundCloud, le flux du podcast), convertis (outils/wix/*.py) et importés ; les rapports
 # vont sur la branche « wix-pages ». Si Wix refuse trop de demandes (429), « importer les fichiers de la branche
 # wix-pages » importe des fichiers déjà convertis. Avec « er » : une commande de l'extension (« sujets deviner »).
-# Avec « boutique » : une commande de la boutique (« catalogue », « couvertures »), dont le rapport va sur la branche
+# Avec « identifiants » : les identifiants des œuvres et des personnes dans Wikidata (outils/catalogue/identifiants.py),
+# à valider dans Berdiaev. Avec « boutique » : une commande de la boutique (« catalogue », « couvertures »), dont le rapport va sur la branche
 # « boutique ». Avec « notices » : les notices des livres dans les catalogues des bibliothèques (outils/catalogue/notices.py).
 # Avec « proches » : les livres proches par le sens, lus par un modèle multilingue (bge-m3) qui tourne ici, gratuitement
 # (outils/proches.py) ; « Pour aller plus loin » s'en sert pour choisir les livres de ses modules (inc/proches.php).
@@ -51,6 +52,10 @@ on:
         type: choice
         options: ['non', 'chercher', 'chercher et poser']
         default: 'non'
+      identifiants:
+        description: "Les identifiants des œuvres et des personnes (Wikidata, et la BnF, VIAF, IdRef qui en découlent) : les chercher ; ils attendent la validation dans Berdiaev (Livres › Identifiants)"
+        type: boolean
+        default: false
       proches:
         description: "Les livres proches par le sens (IA, bge-m3) : les calculer et les poser"
         type: boolean
@@ -118,7 +123,7 @@ jobs:
       # dernières gardées. Le retour arrière ne dépend plus de la sauvegarde de la nuit, qui effacerait les commandes
       # passées depuis.
       - name: Une sauvegarde de la base
-        if: inputs.installer || inputs.ancien_site != 'non' && inputs.ancien_site != '' || inputs.er != '' || inputs.notices == 'chercher et poser' || inputs.proches || inputs.extraits != '' || inputs.videos != ''
+        if: inputs.installer || inputs.ancien_site != 'non' && inputs.ancien_site != '' || inputs.er != '' || inputs.notices == 'chercher et poser' || inputs.identifiants || inputs.proches || inputs.extraits != '' || inputs.videos != ''
         run: |
           $SSH "$QUI@$HOTE" 'mkdir -p private/sauvegardes && cd public && wp db export "../private/sauvegardes/avant-$(date +%Y%m%d-%H%M%S).sql" --porcelain && ls -1t ../private/sauvegardes/*.sql | tail -n +8 | xargs -r rm --'
 
@@ -293,6 +298,21 @@ jobs:
           rsync -z -e "$SSH" notices/notices.json "$QUI@$HOTE:private/notices.json"
           if [ "$QUOI" = 'chercher et poser' ]; then POSER=appliquer; else POSER=''; fi
           $SSH "$QUI@$HOTE" "cd public && wp er notices importer ../private/notices.json $POSER"
+
+      # Les identifiants : les fiches sortent du site, Wikidata est interrogé ici (SPARQL), les propositions retournent
+      # au site (private/) et attendent la validation dans Berdiaev. Rien ne va dans le dépôt ; le journal ne garde que
+      # des comptes.
+      - name: Les identifiants des œuvres et des personnes
+        if: inputs.identifiants
+        run: |
+          set -o pipefail
+          mkdir -p identifiants
+          $SSH "$QUI@$HOTE" 'cd public && wp er identifiants exporter' | sed -n '/^{/,$p' > identifiants/fiches.json
+          python3 outils/catalogue/identifiants.py identifiants/fiches.json identifiants/propositions.json --rapport identifiants/rapport.md
+          cat identifiants/rapport.md >> "$GITHUB_STEP_SUMMARY"
+          $SSH "$QUI@$HOTE" 'mkdir -p private'
+          rsync -z -e "$SSH" identifiants/propositions.json "$QUI@$HOTE:private/identifiants.json"
+          $SSH "$QUI@$HOTE" "cd public && wp er identifiants importer ../private/identifiants.json"
 
       # Le modèle (2 Go) se garde d'un passage à l'autre.
       - name: Le modèle des livres proches

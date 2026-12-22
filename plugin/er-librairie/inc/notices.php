@@ -172,6 +172,24 @@ if ( defined( 'WP_CLI' ) && WP_CLI ) {
 					$candidates[] = trim( sprintf( '%s %s %s %sp %s', $c['editeur'] ?? '', $c['annee'] ?? '', implode( ',', (array) ( $c['isbn'] ?? array() ) ), $c['pages'] ?? '', $c['lien'] ?? '' ) );
 				}
 				WP_CLI::log( sprintf( 'REVOIR #%d %s || %s', $p->get_id(), html_entity_decode( $p->get_name(), ENT_QUOTES, 'UTF-8' ), implode( ' || ', $candidates ) ) );
+				// Avec « appliquer », les éditions possibles attendent dans Berdiaev (Livres › Identifiants, onglet ISBN) :
+				// un humain choisit la bonne, ou aucune (identifiants.php).
+				if ( $appliquer && function_exists( 'er_ident_poser' ) ) {
+					$choix = array();
+					foreach ( $n['a_revoir'] as $c ) {
+						foreach ( (array) ( $c['isbn'] ?? array() ) as $isbn ) {
+							$choix[ (string) $isbn ] = array_merge( $c, array( 'isbn' => (string) $isbn ) );
+						}
+					}
+					er_ident_poser(
+						array(
+							'type'      => 'isbn',
+							'id'        => $p->get_id(),
+							'niveau'    => 'a_voir',
+							'candidats' => array_values( $choix ),
+						)
+					);
+				}
 			}
 		}
 	);

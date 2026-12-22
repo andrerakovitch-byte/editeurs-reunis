@@ -24,10 +24,18 @@ defined( 'ABSPATH' ) || exit;
  * @param string $html Le HTML.
  */
 function er_donnees_texte( $html ) {
-	$html = preg_replace( '#<br\s*/?>|</(p|div|li|h[1-6]|blockquote|figcaption|td|th|tr|dd|dt)>#i', '$0 ', (string) $html );
 	$html = preg_replace( '#<!--.*?-->#s', '', (string) $html );
-	$text = html_entity_decode( wp_strip_all_tags( (string) $html ), ENT_QUOTES, 'UTF-8' );
-	return trim( (string) preg_replace( '/\s+/u', ' ', $text ) );
+	$html = preg_replace( '#<br\s*/?>#i', ' ', (string) $html );
+	// La fin d'un bloc sépare deux phrases : un point s'il n'y en a pas (« Soljénitsyne. Fayard »).
+	$html     = preg_replace( '#</(p|div|li|h[1-6]|blockquote|figcaption|td|th|tr|dd|dt)>#i', "\x1F", (string) $html );
+	$text     = html_entity_decode( wp_strip_all_tags( (string) $html ), ENT_QUOTES, 'UTF-8' );
+	$morceaux = array_values( array_filter( array_map( fn( $m ) => trim( (string) preg_replace( '/\s+/u', ' ', $m ) ), explode( "\x1F", $text ) ), 'strlen' ) );
+	foreach ( $morceaux as $i => $m ) {
+		if ( $i < count( $morceaux ) - 1 && ! preg_match( '/[.!?…:;»"”)]$/u', $m ) ) {
+			$morceaux[ $i ] = $m . '.';
+		}
+	}
+	return implode( ' ', $morceaux );
 }
 
 /**
@@ -409,9 +417,14 @@ function er_donnees_tete() {
 		if ( ! $d || ( function_exists( 'er_nature_hors_livre' ) && er_nature_hors_livre( $d['nature'] ) ) ) {
 			return array();
 		}
-		$qui    = implode( ', ', wp_list_pluck( $d['auteurs'], 'nom' ) );
+		$qui     = implode( ', ', wp_list_pluck( $d['auteurs'], 'nom' ) );
 		$parties = array_filter( array( $qui, $d['editeur']['nom'] ?? '', $d['annee'] ? (string) $d['annee'] : '' ) );
-		$desc   = '' !== $d['resume'] ? er_donnees_court( $d['resume'], 200 ) : implode( ', ', $parties ) . '.';
+		// La présentation, sans les lignes propres à l'édition (traduction, collection, pages : oeuvre-page.php).
+		$p       = wc_get_product( $d['id'] );
+		$brut    = $p->get_short_description() ? $p->get_short_description() : $p->get_description();
+		$texte   = function_exists( 'er_oeuvre_sans_edition' ) ? er_donnees_texte( er_oeuvre_sans_edition( $brut ) ) : '';
+		$texte   = '' !== $texte ? $texte : $d['resume'];
+		$desc    = '' !== $texte ? er_donnees_court( $texte, 200 ) : implode( ', ', $parties ) . '.';
 		$og     = array(
 			'og:type'         => 'book',
 			'og:title'        => $d['titre'] . ( '' !== $qui ? ' — ' . $qui : '' ),

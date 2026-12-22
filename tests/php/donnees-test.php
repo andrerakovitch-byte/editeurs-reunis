@@ -6,7 +6,8 @@
  */
 
 function test_donnees_le_texte_garde_ses_blancs() {
-	egal( 'Traduit du russe par Natalia Soljénitsyne Fayard, 910 p.', er_donnees_texte( '<p>Traduit du russe par Natalia Soljénitsyne</p><p>Fayard, 910&nbsp;p.</p>' ), 'deux paragraphes ne se collent pas' );
+	egal( 'Traduit du russe par Natalia Soljénitsyne. Fayard, 910 p.', er_donnees_texte( '<p>Traduit du russe par Natalia Soljénitsyne</p><p>Fayard, 910&nbsp;p.</p>' ), 'deux paragraphes ne se collent pas : un point entre eux' );
+	egal( 'Une question ? Une réponse', er_donnees_texte( '<p>Une question ?</p><p>Une réponse</p>' ), 'pas de point après une ponctuation' );
 	egal( 'Une ligne puis une autre', er_donnees_texte( "Une ligne<br>puis\n\n une autre<!-- wp:paragraph -->" ) );
 }
 
@@ -34,4 +35,10 @@ function test_donnees_le_format() {
 	egal( 'Paperback', er_donnees_format( 'Broché' ) );
 	egal( 'Hardcover', er_donnees_format( 'Relié sous jaquette' ) );
 	egal( '', er_donnees_format( '14 × 21 cm' ), 'une mesure ne dit pas le format' );
+}
+
+function test_identifiants_les_champs_que_valider_remplit() {
+	egal( array( 'er_wikidata', 'er_bnf', 'er_viaf', 'er_idref', 'er_isni' ), array_keys( er_ident_champs( 'personne' ) ) );
+	vrai( isset( er_ident_champs( 'oeuvre' )['er_premiere_parution'] ), 'une œuvre : aussi sa première parution' );
+	vrai( ! isset( er_ident_champs( 'personne' )['er_premiere_parution'] ), 'jamais pour une personne' );
 }
