@@ -208,10 +208,12 @@ function er_fiche_oeuvre_zone( $id ) {
 		. '</div><div class="er-fiche-oeuvre__grille">';
 
 	// Le titre de l'œuvre, ses autres titres de parution, sa présentation.
-	$aussi = array();
+	// Les titres des éditions qui ne sont ni celui de l'œuvre ni l'un de ses titres en champ (russe, anglais, original).
+	$connus = array_map( 'trim', array( $nom, $champs['er_titre_ru'] ?? '', $champs['er_titre_en'] ?? '', $champs['er_titre_original'] ?? '' ) );
+	$aussi  = array();
 	foreach ( $editions as $e ) {
 		$t = trim( er_fiche_oeuvre_texte( get_the_title( $e ) ) );
-		if ( '' !== $t && $t !== $nom && ! in_array( $t, $aussi, true ) ) {
+		if ( '' !== $t && ! in_array( $t, $connus, true ) && ! in_array( $t, $aussi, true ) ) {
 			$aussi[] = $t;
 		}
 	}
