@@ -3,15 +3,16 @@
     python3 outils/catalogue/notices.py <livres.json> <notices.json> [--rapport rapport.md] [--limite N]
 
 <livres.json> vient de `wp er librairie exporter` (le workflow « Déployer chez Kinsta », « notices ») ; il ne va
-jamais dans le dépôt. Pour chaque livre, trois catalogues sont interrogés : la BnF (SRU, Dublin Core), Google Books et
+jamais dans le dépôt. Pour chaque livre, trois catalogues sont interrogés : la BnF (SRU, UNIMARC), Google Books et
 Open Library. Chaque réponse est notée contre la fiche : le titre, l'auteur, l'éditeur, l'année, la langue.
 
 Deux niveaux, parce qu'un classique a cent éditions :
 - l'édition (ISBN, pages, année, éditeur) : posée seulement quand l'éditeur de la fiche concorde avec celui de la
   notice, ou quand la fiche n'en dit rien mais qu'une seule édition de ce titre, de cet auteur, dans cette langue, est
   connue ; sinon, la notice est « à revoir » ;
-- l'œuvre (première parution, sujets Rameau de la BnF, sujets d'Open Library) : dès que le titre et l'auteur
-  concordent.
+- l'œuvre (première parution, sujets Rameau de la BnF, sujets d'Open Library, titre uniforme de la BnF ou du Sudoc) :
+  dès que le titre et l'auteur concordent. La BnF répond en UNIMARC complet (22 déc. 2026) : la zone 500, le titre
+  uniforme, dit l'œuvre que publie une traduction (« Arhipelag GULAG »), avec l'identifiant de sa notice d'œuvre.
 
 Écrit <notices.json> (identifiant du livre → ce qui est sûr, ce qui est à revoir, les sources) et un rapport en comptes.
 """
@@ -159,9 +160,10 @@ def simples(t):
 
 
 def bnf_requete(requete, maximum=8):
+    """Les notices complètes de la BnF (UNIMARC) : tout ce que donnait le Dublin Core, et le titre uniforme."""
     url = 'https://catalogue.bnf.fr/api/SRU?' + urllib.parse.urlencode({
         'version': '1.2', 'operation': 'searchRetrieve', 'query': requete,
-        'recordSchema': 'dublincore', 'maximumRecords': str(maximum)})
+        'recordSchema': 'unimarcXchange', 'maximumRecords': str(maximum)})
     xml = lire(url)
     try:
         return ET.fromstring(xml) if xml else None
@@ -169,8 +171,72 @@ def bnf_requete(requete, maximum=8):
         return None
 
 
+def unimarc_champs(rec):
+    """Les zones d'une notice UNIMARC (marcxchange ou SRU du Sudoc) : étiquette → liste de {code: [valeurs]}, et les
+    zones de contrôle."""
+    champs, controle = {}, {}
+    for e in rec:
+        nom = e.tag.split('}')[-1]
+        if nom == 'controlfield':
+            controle[e.get('tag')] = (e.text or '').strip()
+        elif nom == 'datafield':
+            sous = {}
+            for sf in e:
+                if sf.text and sf.text.strip():
+                    sous.setdefault(sf.get('code'), []).append(sf.text.strip())
+            champs.setdefault(e.get('tag'), []).append(sous)
+    return champs, controle
+
+
+def unimarc_premier(champs, tag, code):
+    return next((v[0] for f in champs.get(tag, []) for v in [f.get(code)] if v), '')
+
+
+# Les codes de langue qui n'en sont pas : indéterminée, sans contenu linguistique, plusieurs.
+SANS_LANGUE = {'xxx', 'und', 'zxx', 'mis', 'mul'}
+
+
+def unimarc_titre(champs):
+    """Le titre (zone 200) comme le donnait le Dublin Core : « Titre : sous-titre. 2, Parties III-IV »."""
+    p = lambda code: unimarc_premier(champs, '200', code)  # noqa: E731
+    t = p('a') + (' : ' + p('e') if p('e') else '')
+    if p('h') or p('i'):
+        t += '. ' + ', '.join(x for x in (p('h'), p('i')) if x)
+    return re.sub(r'\s+', ' ', t).strip()
+
+
+def unimarc_uniforme(champs):
+    """Le titre uniforme (zone 500) : le titre de l'œuvre que la notice publie, quelle que soit la traduction, avec
+    l'identifiant de la notice d'œuvre ($3) et la mention d'extraits ($l). Vide si la notice n'en a pas."""
+    for f in champs.get('500', []):
+        titre = (f.get('a') or [''])[0]
+        if titre:
+            return {'uniforme': titre, 'uniforme_id': (f.get('3') or [''])[0],
+                    'extrait': any('extrait' in x.lower() for x in f.get('l', []))}
+    return {'uniforme': '', 'uniforme_id': '', 'extrait': False}
+
+
+def unimarc_sujets(champs):
+    """Les sujets Rameau (zones 600 à 608) : « Léonard de Vinci (1452-1519) -- Romans, nouvelles, etc. »."""
+    sujets = []
+    for tag in ('600', '601', '602', '604', '605', '606', '607', '608'):
+        for f in champs.get(tag, []):
+            tete = (f.get('a') or [''])[0]
+            if not tete:
+                continue
+            if tag == '600' and f.get('b'):
+                tete += ', ' + f['b'][0]
+            if f.get('f'):
+                tete += f' ({f["f"][0]})'
+            suite = [v for code in ('x', 'y', 'z', 'j') for v in f.get(code, [])]
+            texte = ' -- '.join([tete] + suite)
+            if texte not in sujets:
+                sujets.append(texte)
+    return sujets
+
+
 def bnf(titre, auteur, maximum=8):
-    """Les notices de la BnF (Dublin Core) pour ce titre et cet auteur ; sans résultat, pour ce titre seul."""
+    """Les notices de la BnF (UNIMARC) pour ce titre et cet auteur ; sans résultat, pour ce titre seul."""
     t = ' '.join(simples(titre_court(titre))[:6])
     a = (simples(auteur) or [''])[-1] if auteur else ''
     if not t:
@@ -180,33 +246,33 @@ def bnf(titre, auteur, maximum=8):
         racine = bnf_requete(f'bib.title all "{t}"', maximum)
     if racine is None:
         return []
-    dc = '{http://purl.org/dc/elements/1.1/}'
     notices = []
-    for rec in racine.iter('{http://www.loc.gov/zing/srw/}recordData'):
-        champs = {}
-        for e in rec.iter():
-            if e.tag.startswith(dc) and e.text:
-                champs.setdefault(e.tag[len(dc):], []).append(e.text.strip())
-        if not champs.get('title'):
+    for rec in racine.iter('{info:lc/xmlns/marcxchange-v2}record'):
+        champs, controle = unimarc_champs(rec)
+        if '200' not in champs:
             continue
-        ids = champs.get('identifier', [])
-        isbns = [isbn13(re.sub(r'^ISBN\s*', '', i)) for i in ids if i.upper().startswith('ISBN')]
-        ark = next((i for i in ids if 'ark:' in i), '')
+        p = lambda tag, code, champs=champs: unimarc_premier(champs, tag, code)  # noqa: E731
+        ark = rec.get('id') or ''
+        lien = ('https://catalogue.bnf.fr/' + ark) if ark.startswith('ark:') else controle.get('003', '').replace('http://', 'https://')
         pages = 0
-        for f in champs.get('format', []):
-            m = re.search(r'(\d{2,4})\s*(?:p\.|с\.|pages)', f)
-            if m:
-                pages = int(m.group(1))
-                break
-        annee = next((m.group(0) for d in champs.get('date', []) for m in [re.search(r'1[4-9]\d\d|20[0-2]\d', d)] if m), '')
+        m = re.search(r'(\d{2,4})\s*(?:p\.|с\.|pages)', p('215', 'a'))
+        if m:
+            pages = int(m.group(1))
+        date = p('214', 'd') or p('210', 'd') or controle.get('100', '') or p('100', 'a')[9:13]
+        annee = (re.search(r'1[4-9]\d\d|20[0-2]\d', date) or [''])[0]
+        isbns = [isbn13(v) for f in champs.get('010', []) for v in f.get('a', [])]
+        auteurs = [', '.join(f.get('a', [])[:1] + f.get('b', [])[:1]) for tag in ('700', '701') for f in champs.get(tag, [])]
+        auteurs += [f.get('a', [''])[0] for tag in ('710', '711') for f in champs.get(tag, []) if f.get('a')]
         notices.append({
-            'source': 'bnf', 'lien': ark,
-            'titre': champs['title'][0].split(' / ')[0],
-            'auteurs': champs.get('creator', []),
-            'editeur': (champs.get('publisher') or [''])[0],
+            'source': 'bnf', 'lien': lien,
+            'titre': unimarc_titre(champs),
+            'auteurs': [x for x in auteurs if x],
+            'editeur': p('214', 'c') or p('210', 'c'),
             'annee': annee, 'pages': pages, 'isbn': [i for i in isbns if i],
-            'langues': sorted({LANGUES.get(lang, lang) for lang in champs.get('language', [])}),
-            'sujets': champs.get('subject', []),
+            'langues': sorted({LANGUES.get(lang, lang) for f in champs.get('101', []) for lang in f.get('a', [])
+                               if lang not in SANS_LANGUE}),
+            'sujets': unimarc_sujets(champs),
+            **unimarc_uniforme(champs),
         })
     return notices
 
@@ -297,6 +363,7 @@ def sudoc(titre, auteur, maximum=15):
             'editeur': premier('210', 'c') or premier('214', 'c'),
             'annee': annee, 'pages': pages, 'isbn': [i for i in isbns if i],
             'langues': [], 'sujets': [],
+            **unimarc_uniforme(champs),
         })
     if a and not notices:
         return sudoc(titre, '', maximum)
@@ -367,6 +434,20 @@ def langues_du_livre(livre):
     return out
 
 
+def titre_uniforme(notices, source):
+    """Le titre uniforme le plus porté par ces notices (celles de l'œuvre du livre), et l'identifiant de la notice
+    d'œuvre (« bnf:12005128 »). Rien si aucune n'en a."""
+    comptes = {}
+    for n in notices:
+        if n.get('uniforme'):
+            k = (n['uniforme'], n.get('uniforme_id', ''))
+            comptes[k] = comptes.get(k, 0) + 1
+    if not comptes:
+        return {}
+    (titre, ident), _n = max(comptes.items(), key=lambda kv: (kv[1], bool(kv[0][1])))
+    return {'uniforme': titre, 'uniforme_id': f'{source}:{ident}' if ident else ''}
+
+
 def chercher(livre):
     auteur = livre['auteurs'][0] if livre['auteurs'] else ''
     resultat = {'id': livre['id'], 'sur': {}, 'oeuvre': {}, 'a_revoir': [], 'sources': []}
@@ -392,6 +473,19 @@ def chercher(livre):
     for _s, n in notees:
         if n['source'] == 'bnf':
             rameau += [x for x in n['sujets'] if x not in rameau]
+    # Le titre uniforme : l'œuvre que publient ces notices, quelle que soit la traduction (la BnF d'abord, le Sudoc
+    # sinon, riche en livres russes et de l'émigration). Il relie les éditions d'une même œuvre (oeuvres.php).
+    uniforme = titre_uniforme([n for _s, n in notees if n['source'] == 'bnf'], 'bnf')
+    if not uniforme:
+        try:
+            trouvees_sudoc = sudoc(livre['titre'], auteur)
+        except Exception as erreur:
+            trouvees_sudoc = []
+            resultat.setdefault('erreurs', []).append(f'sudoc : {erreur}')
+        uniforme = titre_uniforme([n for n in trouvees_sudoc
+                                   if note(livre, n)['titre'] >= 0.8 and note(livre, n)['auteur'] >= 0.5], 'sudoc')
+    if uniforme:
+        resultat['oeuvre'].update(uniforme)
     if rameau:
         resultat['oeuvre']['rameau'] = rameau[:20]
     resultat['sources'] = sorted({n['lien'] for s, n in notees if n.get('lien')})[:6]
@@ -426,6 +520,8 @@ def chercher(livre):
             sur['editeur'] = n['editeur']
         if n['langues']:
             sur['langues'] = n['langues']
+        if n.get('extrait'):
+            sur['extrait'] = True
         resultat['sur'] = sur
     elif not resultat['a_revoir'] and livre.get('editeur'):
         autres = [(s, n) for s, n in editions if s['titre'] >= 0.9 and s['auteur'] == 1.0]
@@ -539,7 +635,8 @@ def main():
         f'- à revoir (plusieurs éditions possibles) : {sum(1 for r in resultats if r["a_revoir"])}',
         f'- l\'œuvre retrouvée : {sum(1 for r in resultats if r["oeuvre"])} (première parution : '
         f'{sum(1 for r in resultats if r["oeuvre"].get("premiere_parution"))}, sujets Rameau : '
-        f'{sum(1 for r in resultats if r["oeuvre"].get("rameau"))})',
+        f'{sum(1 for r in resultats if r["oeuvre"].get("rameau"))}, titre uniforme : '
+        f'{sum(1 for r in resultats if r["oeuvre"].get("uniforme"))})',
         f'- rien trouvé : {sum(1 for r in resultats if not r["sur"] and not r["oeuvre"] and not r["a_revoir"])}',
         f'- erreurs de catalogue : {sum(1 for r in resultats if r.get("erreurs"))}',
     ]

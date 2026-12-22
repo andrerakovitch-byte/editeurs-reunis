@@ -216,3 +216,20 @@ function test_oeuvres_candidats_pas_les_volumes() {
 	);
 	egal( array(), er_oeuvres_candidats_calcul( 1, $livres ), 'deux tomes ne sont pas deux éditions' );
 }
+
+function test_oeuvres_le_titre_uniforme_reunit() {
+	$livres = array(
+		1 => array_merge( er_test_livre_oeuvre( 'Les abeilles grises', array( 9 ) ), array( 'uniforme_id' => 'bnf:80432609' ) ),
+		2 => array_merge( er_test_livre_oeuvre( 'Серые пчелы', array( 9 ), 'russe' ), array( 'uniforme_id' => 'bnf:80432609' ) ),
+		3 => array_merge( er_test_livre_oeuvre( 'Le pingouin', array( 9 ) ), array( 'uniforme_id' => 'bnf:11111111' ) ),
+	);
+	egal( array( array( 'ids' => array( 1, 2 ), 'oeuvres' => array() ) ), er_oeuvres_regrouper( $livres )['groupes'], 'la même notice d’œuvre de la BnF : la même œuvre, sans titre français à comparer' );
+}
+
+function test_oeuvres_candidats_par_la_notice_d_oeuvre() {
+	$livres = array(
+		1 => er_test_candidat( 'L’Archipel du Goulag', array( 7 ), 1, array( 'uniforme' => 'Arhipelag GULAG', 'uniforme_id' => 'bnf:12005128' ) ),
+		2 => er_test_candidat( 'Архипелаг ГУЛаг', array( 7 ), 2, array( 'uniforme' => 'Arkhipelag GULag', 'uniforme_id' => 'bnf:12005128' ) ),
+	);
+	egal( array( 'uniforme' ), er_oeuvres_candidats_calcul( 1, $livres )[0]['raisons'] ?? array(), 'le même identifiant suffit, même translittéré autrement' );
+}

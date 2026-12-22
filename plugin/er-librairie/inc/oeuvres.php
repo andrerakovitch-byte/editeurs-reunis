@@ -378,10 +378,11 @@ function er_oeuvres_regrouper( $livres ) {
 		}
 	};
 
-	$entiers = array();
-	$bases   = array();
-	$trads   = array();
-	$oeuvres = array();
+	$entiers   = array();
+	$bases     = array();
+	$trads     = array();
+	$oeuvres   = array();
+	$uniformes = array();
 	foreach ( $livres as $id => $l ) {
 		$id            = (int) $id;
 		$parent[ $id ] = $id;
@@ -389,6 +390,10 @@ function er_oeuvres_regrouper( $livres ) {
 		sort( $auteurs );
 		if ( ! empty( $l['oeuvre'] ) ) {
 			$oeuvres[ (int) $l['oeuvre'] ][] = $id;
+		}
+		// La notice d'œuvre de la BnF ou du Sudoc (le titre uniforme, notices.py) : la même, c'est la même œuvre.
+		if ( '' !== (string) ( $l['uniforme_id'] ?? '' ) ) {
+			$uniformes[ (string) $l['uniforme_id'] ][] = $id;
 		}
 		if ( ! $auteurs ) {
 			continue;
@@ -426,7 +431,7 @@ function er_oeuvres_regrouper( $livres ) {
 			}
 		}
 	}
-	foreach ( $oeuvres as $ids ) {
+	foreach ( array_merge( array_values( $oeuvres ), array_values( $uniformes ) ) as $ids ) {
 		foreach ( $ids as $autre ) {
 			$unir( $ids[0], $autre );
 		}
@@ -537,11 +542,66 @@ function er_oeuvres_livres() {
 			'titre'   => get_the_title( $id ),
 			'fr'      => (string) get_post_meta( $id, 'er_titre_fr', true ),
 			'auteurs' => is_wp_error( $auteurs ) ? array() : $auteurs,
-			'langue'  => $langues && ! is_wp_error( $langues ) ? (string) $langues[0] : '',
-			'oeuvre'  => $oeuvre ? (int) $oeuvre->term_id : 0,
+			'langue'      => $langues && ! is_wp_error( $langues ) ? (string) $langues[0] : '',
+			'oeuvre'      => $oeuvre ? (int) $oeuvre->term_id : 0,
+			'uniforme_id' => (string) get_post_meta( $id, 'er_titre_uniforme_id', true ),
 		);
 	}
 	return $livres;
+}
+
+/**
+ * Une œuvre faite d'office et laissée telle quelle : créée pour un livre seul ou par le regroupement, sans rien
+ * d'écrit à la main (présentation, titre anglais ou original, langue, Wikidata, BnF). Une œuvre détachée à la main
+ * n'en est pas une.
+ *
+ * @param int $oeuvre L'œuvre.
+ */
+function er_oeuvre_auto_vide( $oeuvre ) {
+	if ( ! in_array( (string) get_term_meta( (int) $oeuvre, 'er_oeuvre_source', true ), array( 'propre', 'regroupement' ), true ) ) {
+		return false;
+	}
+	$c = er_oeuvre_lire( (int) $oeuvre );
+	foreach ( array( 'description', 'er_titre_en', 'er_titre_original', 'er_langue_originale', 'er_wikidata', 'er_bnf' ) as $cle ) {
+		if ( '' !== trim( (string) ( $c[ $cle ] ?? '' ) ) ) {
+			return false;
+		}
+	}
+	return true;
+}
+
+/**
+ * L'œuvre où fondre les œuvres d'un groupe, ou 0 si le groupe est à revoir à la main : deux œuvres remplies, ou un
+ * refus gardé entre deux de ses livres.
+ *
+ * @param array $groupe Le groupe (er_oeuvres_regrouper()).
+ */
+function er_oeuvres_groupe_fusionnable( $groupe ) {
+	$refus = (array) get_option( 'er_oeuvres_refus', array() );
+	$ids   = array_values( $groupe['ids'] );
+	foreach ( $ids as $i => $a ) {
+		foreach ( array_slice( $ids, $i + 1 ) as $b ) {
+			if ( isset( $refus[ er_oeuvres_paire( $a, $b ) ] ) ) {
+				return 0;
+			}
+		}
+	}
+	$remplies = array_values( array_filter( array_map( 'intval', $groupe['oeuvres'] ), fn( $o ) => ! er_oeuvre_auto_vide( $o ) ) );
+	if ( count( $remplies ) > 1 ) {
+		return 0;
+	}
+	if ( $remplies ) {
+		return $remplies[0];
+	}
+	// Toutes faites d'office : celle qui a le plus d'éditions, puis celle qui porte un titre français, puis la plus
+	// ancienne.
+	$rangs = array();
+	foreach ( array_map( 'intval', $groupe['oeuvres'] ) as $o ) {
+		$t           = get_term( $o, 'er_oeuvre' );
+		$rangs[ $o ] = array( -count( er_oeuvre_editions( $o, array( 'publish', 'draft', 'private' ) ) ), $t instanceof WP_Term && preg_match( '/\p{Cyrillic}/u', $t->name ) ? 1 : 0, $o );
+	}
+	asort( $rangs );
+	return (int) array_key_first( $rangs );
 }
 
 /**
@@ -553,7 +613,22 @@ function er_oeuvres_livres() {
  */
 function er_oeuvres_poser_groupe( $livres, $groupe ) {
 	if ( count( $groupe['oeuvres'] ) > 1 ) {
-		return 0;
+		// Plusieurs œuvres pour un même groupe : celles qu'on a faites d'office (rien d'écrit dessus) se fondent dans la
+		// seule qui a été remplie, ou dans la plus ancienne. Deux œuvres remplies, ou un refus entre deux de ses
+		// livres : à revoir à la main.
+		$garde = er_oeuvres_groupe_fusionnable( $groupe );
+		if ( ! $garde ) {
+			return 0;
+		}
+		foreach ( $groupe['oeuvres'] as $o ) {
+			if ( (int) $o !== $garde ) {
+				er_oeuvres_fusionner( $garde, (int) $o );
+			}
+		}
+		$groupe['oeuvres'] = array( $garde );
+		foreach ( $groupe['ids'] as $id ) {
+			$livres[ $id ]['oeuvre'] = er_oeuvre_du_livre( $id ) ? (int) er_oeuvre_du_livre( $id )->term_id : 0;
+		}
 	}
 	$oeuvre = $groupe['oeuvres'] ? (int) $groupe['oeuvres'][0] : 0;
 	if ( ! $oeuvre ) {
@@ -659,8 +734,9 @@ function er_oeuvre_donnees_livre( $id ) {
 		'autour'   => $autour,
 		// Le titre uniforme de la BnF ou du Sudoc (le titre original de l'œuvre, quelle que soit la traduction), quand
 		// les notices l'ont rapporté.
-		'uniforme' => (string) get_post_meta( $id, 'er_titre_uniforme', true ),
-		'original' => $oeuvre ? (string) get_term_meta( $oeuvre->term_id, 'er_titre_original', true ) : '',
+		'uniforme'    => (string) get_post_meta( $id, 'er_titre_uniforme', true ),
+		'uniforme_id' => (string) get_post_meta( $id, 'er_titre_uniforme_id', true ),
+		'original'    => $oeuvre ? (string) get_term_meta( $oeuvre->term_id, 'er_titre_original', true ) : '',
 	);
 }
 
@@ -749,11 +825,9 @@ function er_oeuvre_propre( $id ) {
 		// Une édition déjà en rayon : son œuvre ; plusieurs éditions sans œuvre encore : la leur, créée pour elles.
 		$t = er_oeuvre_trouver( $id );
 		$g = $t['groupe'];
-		if ( $g && 1 === count( $g['oeuvres'] ) ) {
-			$oeuvre  = (int) $g['oeuvres'][0];
-			$rejoint = true;
-		} elseif ( $g && ! $g['oeuvres'] ) {
-			$oeuvre = er_oeuvres_poser_groupe( $t['livres'], $g );
+		if ( $g ) {
+			$rejoint = (bool) $g['oeuvres'];
+			$oeuvre  = er_oeuvres_poser_groupe( $t['livres'], $g );
 		}
 	}
 	if ( ! $oeuvre ) {
@@ -1096,7 +1170,8 @@ function er_oeuvres_candidats_calcul( $id, $livres, $refus = array() ) {
 			continue;
 		}
 		$raisons = array();
-		if ( '' !== trim( (string) $moi['uniforme'] ) && $cle( $moi['uniforme'] ) === $cle( $l['uniforme'] ) ) {
+		$meme_id = '' !== (string) ( $moi['uniforme_id'] ?? '' ) && (string) $moi['uniforme_id'] === (string) ( $l['uniforme_id'] ?? '' );
+		if ( $meme_id || ( '' !== trim( (string) $moi['uniforme'] ) && $cle( $moi['uniforme'] ) === $cle( $l['uniforme'] ) ) ) {
 			$raisons[] = 'uniforme';
 		}
 		if ( '' !== trim( (string) $moi['original'] ) && $cle( $moi['original'] ) === $cle( $l['original'] ) ) {
@@ -1174,7 +1249,7 @@ if ( defined( 'WP_CLI' ) && WP_CLI ) {
 			return $a instanceof WP_Term ? html_entity_decode( $a->name, ENT_QUOTES, 'UTF-8' ) : '';
 		};
 		$editions = array_sum( array_map( fn( $g ) => count( $g['ids'] ), $r['groupes'] ) );
-		$conflits = array_filter( $r['groupes'], fn( $g ) => count( $g['oeuvres'] ) > 1 );
+		$conflits = array_filter( $r['groupes'], fn( $g ) => count( $g['oeuvres'] ) > 1 && ! er_oeuvres_groupe_fusionnable( $g ) );
 		WP_CLI::log( sprintf( '%d livres lus (ni revues, ni calendriers, ni objets).', count( $livres ) ) );
 		WP_CLI::log( sprintf( '%d œuvres à plusieurs éditions, %d éditions en tout ; %d groupes portent déjà plusieurs œuvres (à revoir).', count( $r['groupes'] ), $editions, count( $conflits ) ) );
 		WP_CLI::log( sprintf( '%d séries de volumes (même titre de base) laissées à part.', count( $r['volumes'] ) ) );
@@ -1185,8 +1260,8 @@ if ( defined( 'WP_CLI' ) && WP_CLI ) {
 		$posees = 0;
 		foreach ( $r['groupes'] as $g ) {
 			$titres = er_oeuvres_titres( $livres, $g['ids'] );
-			$etat   = count( $g['oeuvres'] ) > 1 ? 'À REVOIR' : ( $g['oeuvres'] ? 'œuvre existante' : 'à créer' );
-			if ( $poser && count( $g['oeuvres'] ) <= 1 ) {
+			$etat   = count( $g['oeuvres'] ) > 1 ? ( er_oeuvres_groupe_fusionnable( $g ) ? 'œuvres à fondre' : 'À REVOIR' ) : ( $g['oeuvres'] ? 'œuvre existante' : 'à créer' );
+			if ( $poser && 'À REVOIR' !== $etat ) {
 				$etat = er_oeuvres_poser_groupe( $livres, $g ) ? 'posée' : 'refusée';
 				$posees += 'posée' === $etat ? 1 : 0;
 			}

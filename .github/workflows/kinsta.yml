@@ -47,7 +47,7 @@ on:
         description: "Une commande de la boutique, sans « wp er » (catalogue, couvertures…) : son rapport va sur la branche « boutique »"
         default: ''
       notices:
-        description: "Les notices des livres (BnF, Google Books, Open Library) : les chercher, ou les chercher et poser ce qui est sûr"
+        description: "Les notices des livres (BnF, Sudoc, Google Books, Open Library ; le titre uniforme de l’œuvre) : les chercher, ou les chercher et poser ce qui est sûr"
         type: choice
         options: ['non', 'chercher', 'chercher et poser']
         default: 'non'

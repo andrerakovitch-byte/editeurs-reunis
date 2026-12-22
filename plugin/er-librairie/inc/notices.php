@@ -6,7 +6,8 @@
  * Ce qui est sûr se pose, sans jamais remplacer ce qu'on a saisi : l'ISBN (le champ GTIN de WooCommerce, ou la méta
  * er_isbn quand un autre livre a déjà ce numéro), le nombre de pages, l'année, l'éditeur. L'œuvre se garde à part :
  * l'année de première parution (er_premiere_parution), les sujets Rameau de la BnF (er_rameau), les sujets d'Open
- * Library (er_sujets_ol), qui servent aux étiquettes (inc/etiquettes.php). Chaque livre retient d'où vient sa notice
+ * Library (er_sujets_ol), qui servent aux étiquettes (inc/etiquettes.php), et le titre uniforme de la BnF ou du Sudoc
+ * (er_titre_uniforme, er_titre_uniforme_id), qui relie les éditions d'une même œuvre (oeuvres.php). Chaque livre retient d'où vient sa notice
  * et ce qu'elle a posé (er_notice) : on peut la retirer.
  *
  * Ce qui est à revoir (plusieurs éditions possibles) est listé, avec les candidates.
@@ -63,6 +64,22 @@ function er_notice_poser( $n, $appliquer ) {
 		$pose[] = 'première parution';
 		if ( $appliquer ) {
 			$p->update_meta_data( 'er_premiere_parution', (int) $oeuvre['premiere_parution'] );
+		}
+	}
+	// Le titre uniforme (22 déc. 2026) : l'œuvre que publie ce livre, pour la BnF ou le Sudoc, et l'identifiant de sa
+	// notice d'œuvre (« bnf:12005128 »). Une donnée de catalogue, pas une saisie : renouvelée à chaque passage.
+	if ( ! empty( $oeuvre['uniforme'] ) ) {
+		$pose[] = 'titre uniforme';
+		if ( $appliquer ) {
+			$p->update_meta_data( 'er_titre_uniforme', sanitize_text_field( $oeuvre['uniforme'] ) );
+			$p->update_meta_data( 'er_titre_uniforme_id', preg_match( '/^(bnf|sudoc):[0-9A-Za-z]+$/', (string) ( $oeuvre['uniforme_id'] ?? '' ) ) ? (string) $oeuvre['uniforme_id'] : '' );
+		}
+	}
+	// Des extraits de l'œuvre, d'après la notice sûre de l'édition : le champ « Texte » de la fiche, s'il est vide.
+	if ( ! empty( $sur['extrait'] ) && '' === (string) $p->get_meta( 'er_texte' ) ) {
+		$pose[] = 'texte : extraits';
+		if ( $appliquer ) {
+			$p->update_meta_data( 'er_texte', 'extraits' );
 		}
 	}
 	foreach ( array( 'rameau' => 'er_rameau', 'sujets_ol' => 'er_sujets_ol' ) as $cle => $meta ) {
