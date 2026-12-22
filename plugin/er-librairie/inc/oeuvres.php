@@ -19,6 +19,14 @@
  *   wp er oeuvres retirer (défait ce que le regroupement a posé, et lui seul). Les mêmes règles que les autres
  *   éditions : mêmes auteurs et même titre, ou le titre français d'une édition russe qui est celui d'une édition
  *   française. Les volumes (même titre de base, titres entiers différents) sont listés, jamais réunis d'office.
+ * - Tout livre a son œuvre (22 déc., « une œuvre qui n'a qu'une édition, sa page se confond avec l'édition, mais dans
+ *   l'arrière-boutique les deux sont dissociées ») : à l'enregistrement, le livre rejoint l'œuvre d'une édition déjà en
+ *   rayon (les mêmes règles), sinon il reçoit la sienne, « propre à ce livre ». wp er oeuvres completer le fait pour
+ *   les livres d'avant.
+ * - La fiche du livre (back-office/fiche-oeuvre.php) montre l'œuvre en zone à part : ce qu'on y écrit vaut pour toutes
+ *   ses éditions ; les rayons, sujets, « Autour de » et époques y sont communs (changés sur une édition, recopiés sur
+ *   les autres). BerdIAev y propose les autres éditions probables (mêmes auteurs, et même titre uniforme, même titre
+ *   original, même titre ou mêmes personnes « Autour de ») : on relie, ou on refuse, et le refus est gardé.
  *
  * @package er-librairie
  */
@@ -550,23 +558,10 @@ function er_oeuvres_poser_groupe( $livres, $groupe ) {
 	$oeuvre = $groupe['oeuvres'] ? (int) $groupe['oeuvres'][0] : 0;
 	if ( ! $oeuvre ) {
 		$titres = er_oeuvres_titres( $livres, $groupe['ids'] );
-		$slug   = sanitize_title( $titres['fr'] );
-		$base   = $slug;
-		for ( $n = 2; get_term_by( 'slug', $slug, 'er_oeuvre' ); $n++ ) {
-			$slug = $base . '-' . $n;
-		}
-		$cree = wp_insert_term( $titres['fr'], 'er_oeuvre', array( 'slug' => $slug ) );
-		if ( is_wp_error( $cree ) ) {
+		$oeuvre = er_oeuvre_creer( $titres['fr'], (array) $livres[ $groupe['ids'][0] ]['auteurs'], 'regroupement', $titres['ru'] );
+		if ( ! $oeuvre ) {
 			return 0;
 		}
-		$oeuvre = (int) $cree['term_id'];
-		update_term_meta( $oeuvre, 'er_oeuvre_source', 'regroupement' );
-		if ( '' !== $titres['ru'] ) {
-			update_term_meta( $oeuvre, 'er_titre_ru', $titres['ru'] );
-		}
-		$auteurs = array_map( 'intval', (array) $livres[ $groupe['ids'][0] ]['auteurs'] );
-		sort( $auteurs );
-		update_term_meta( $oeuvre, 'er_auteurs', $auteurs );
 		$annees = array();
 		foreach ( $groupe['ids'] as $id ) {
 			$a = (string) get_post_meta( $id, 'er_premiere_parution', true );
@@ -585,6 +580,578 @@ function er_oeuvres_poser_groupe( $livres, $groupe ) {
 		}
 	}
 	return $oeuvre;
+}
+
+/* Tout livre a son œuvre ----------------------------------------------------------------------------------------- */
+
+/**
+ * Crée une œuvre : son titre (le nom du terme, sous un slug libre), ses auteurs, d'où elle vient.
+ *
+ * @param string $titre    Le titre en français.
+ * @param int[]  $auteurs  Les fiches d'auteur.
+ * @param string $source   regroupement, propre (un livre seul), detachee.
+ * @param string $titre_ru Le titre russe, s'il diffère.
+ * @return int L'œuvre, 0 en cas d'échec.
+ */
+function er_oeuvre_creer( $titre, $auteurs, $source, $titre_ru = '' ) {
+	$titre = trim( html_entity_decode( (string) $titre, ENT_QUOTES, 'UTF-8' ) );
+	if ( '' === $titre ) {
+		return 0;
+	}
+	$slug = sanitize_title( $titre );
+	$base = '' !== $slug ? $slug : 'oeuvre';
+	$slug = $base;
+	for ( $n = 2; get_term_by( 'slug', $slug, 'er_oeuvre' ); $n++ ) {
+		$slug = $base . '-' . $n;
+	}
+	$cree = wp_insert_term( $titre, 'er_oeuvre', array( 'slug' => $slug ) );
+	if ( is_wp_error( $cree ) ) {
+		return 0;
+	}
+	$oeuvre  = (int) $cree['term_id'];
+	$auteurs = array_values( array_unique( array_map( 'intval', (array) $auteurs ) ) );
+	sort( $auteurs );
+	update_term_meta( $oeuvre, 'er_oeuvre_source', $source );
+	update_term_meta( $oeuvre, 'er_auteurs', $auteurs );
+	if ( '' !== trim( (string) $titre_ru ) && trim( (string) $titre_ru ) !== $titre ) {
+		update_term_meta( $oeuvre, 'er_titre_ru', trim( (string) $titre_ru ) );
+	}
+	return $oeuvre;
+}
+
+/**
+ * Un livre qui a droit à une œuvre : une fiche de livre, ni billet, ni revue, ni calendrier, ni objet.
+ *
+ * @param int $id Le livre.
+ */
+function er_oeuvre_eligible( $id ) {
+	if ( 'product' !== get_post_type( $id ) || in_array( get_post_status( $id ), array( 'auto-draft', 'trash', 'inherit' ), true ) ) {
+		return false;
+	}
+	if ( get_post_meta( $id, 'er_evenement', true ) ) {
+		return false;
+	}
+	$nature = function_exists( 'er_nature_du_livre' ) ? er_nature_du_livre( $id ) : '';
+	return ! in_array( $nature, array( 'revue', 'calendrier', 'objet' ), true );
+}
+
+/**
+ * Un livre pour le regroupement et les propositions : titre, titre français, auteurs, langue, œuvre.
+ *
+ * @param int $id Le livre.
+ * @return array
+ */
+function er_oeuvre_donnees_livre( $id ) {
+	$auteurs = wp_get_post_terms( $id, 'auteur', array( 'fields' => 'ids' ) );
+	$langues = taxonomy_exists( 'langue' ) ? wp_get_post_terms( $id, 'langue', array( 'fields' => 'slugs' ) ) : array();
+	$autour  = taxonomy_exists( 'er_autour' ) ? wp_get_post_terms( $id, 'er_autour', array( 'fields' => 'slugs' ) ) : array();
+	$oeuvre  = er_oeuvre_du_livre( $id );
+	$auteurs = is_wp_error( $auteurs ) ? array() : array_map( 'intval', $auteurs );
+	sort( $auteurs );
+	$autour = is_wp_error( $autour ) ? array() : $autour;
+	sort( $autour );
+	return array(
+		'titre'    => get_the_title( $id ),
+		'fr'       => (string) get_post_meta( $id, 'er_titre_fr', true ),
+		'auteurs'  => $auteurs,
+		'langue'   => $langues && ! is_wp_error( $langues ) ? (string) $langues[0] : '',
+		'oeuvre'   => $oeuvre ? (int) $oeuvre->term_id : 0,
+		'autour'   => $autour,
+		// Le titre uniforme de la BnF ou du Sudoc (le titre original de l'œuvre, quelle que soit la traduction), quand
+		// les notices l'ont rapporté.
+		'uniforme' => (string) get_post_meta( $id, 'er_titre_uniforme', true ),
+		'original' => $oeuvre ? (string) get_term_meta( $oeuvre->term_id, 'er_titre_original', true ) : '',
+	);
+}
+
+/**
+ * Les livres qui partagent un auteur avec celui-ci (lui compris), pour les règles du regroupement.
+ *
+ * @param int   $id      Le livre.
+ * @param int[] $auteurs Ses auteurs.
+ * @return array Identifiant → er_oeuvre_donnees_livre().
+ */
+function er_oeuvre_voisins( $id, $auteurs ) {
+	$livres = array( (int) $id => er_oeuvre_donnees_livre( $id ) );
+	if ( ! $auteurs ) {
+		return $livres;
+	}
+	$ids = get_posts(
+		array(
+			'post_type'   => 'product',
+			'post_status' => array( 'publish', 'draft', 'private' ),
+			'numberposts' => 400,
+			'fields'      => 'ids',
+			'lang'        => '',
+			'exclude'     => array( (int) $id ),
+			'tax_query'   => array( array( 'taxonomy' => 'auteur', 'terms' => array_map( 'intval', $auteurs ) ) ), // phpcs:ignore WordPress.DB.SlowDBQuery
+		)
+	);
+	update_object_term_cache( $ids, 'product' );
+	update_postmeta_cache( $ids );
+	foreach ( $ids as $autre ) {
+		if ( er_oeuvre_eligible( (int) $autre ) ) {
+			$livres[ (int) $autre ] = er_oeuvre_donnees_livre( (int) $autre );
+		}
+	}
+	return $livres;
+}
+
+/**
+ * Le groupe d'un livre selon les règles du regroupement (mêmes auteurs et même titre, ou la traduction par le titre
+ * français), parmi les livres de ses auteurs : les éditions, et les œuvres qu'elles portent déjà.
+ *
+ * @param int $id Le livre.
+ * @return array{livres: array, groupe: array{ids:int[], oeuvres:int[]}|null}
+ */
+function er_oeuvre_trouver( $id ) {
+	$livre = er_oeuvre_donnees_livre( $id );
+	if ( ! $livre['auteurs'] ) {
+		return array( 'livres' => array(), 'groupe' => null );
+	}
+	$livres = er_oeuvre_voisins( $id, $livre['auteurs'] );
+	foreach ( er_oeuvres_regrouper( $livres )['groupes'] as $g ) {
+		if ( in_array( (int) $id, $g['ids'], true ) ) {
+			return array( 'livres' => $livres, 'groupe' => $g );
+		}
+	}
+	return array( 'livres' => $livres, 'groupe' => null );
+}
+
+/**
+ * Donne une œuvre au livre qui n'en a pas : celle de sa traduction (Polylang), sinon celle d'une édition déjà en rayon,
+ * sinon une œuvre à lui. Un livre détaché à la main ne rejoint rien d'office.
+ *
+ * @param int $id Le livre.
+ * @return int L'œuvre (0 : pas de livre, ou pas d'œuvre pour lui).
+ */
+function er_oeuvre_propre( $id ) {
+	$id = (int) $id;
+	if ( ! taxonomy_exists( 'er_oeuvre' ) || ! er_oeuvre_eligible( $id ) ) {
+		return 0;
+	}
+	$deja = er_oeuvre_du_livre( $id );
+	if ( $deja ) {
+		return (int) $deja->term_id;
+	}
+	$oeuvre = 0;
+	if ( function_exists( 'pll_get_post_translations' ) ) {
+		foreach ( (array) pll_get_post_translations( $id ) as $trad ) {
+			$o = (int) $trad !== $id ? er_oeuvre_du_livre( (int) $trad ) : null;
+			if ( $o ) {
+				$oeuvre = (int) $o->term_id;
+				break;
+			}
+		}
+	}
+	$rejoint = false;
+	if ( ! $oeuvre && ! get_post_meta( $id, 'er_oeuvre_detache', true ) ) {
+		// Une édition déjà en rayon : son œuvre ; plusieurs éditions sans œuvre encore : la leur, créée pour elles.
+		$t = er_oeuvre_trouver( $id );
+		$g = $t['groupe'];
+		if ( $g && 1 === count( $g['oeuvres'] ) ) {
+			$oeuvre  = (int) $g['oeuvres'][0];
+			$rejoint = true;
+		} elseif ( $g && ! $g['oeuvres'] ) {
+			$oeuvre = er_oeuvres_poser_groupe( $t['livres'], $g );
+		}
+	}
+	if ( ! $oeuvre ) {
+		$l      = er_oeuvre_donnees_livre( $id );
+		$titres = er_oeuvres_titres( array( $id => $l ), array( $id ) );
+		$oeuvre = er_oeuvre_creer( $titres['fr'], $l['auteurs'], 'propre', $titres['ru'] );
+	}
+	if ( $oeuvre && ! er_oeuvre_du_livre( $id ) ) {
+		wp_set_object_terms( $id, array( $oeuvre ), 'er_oeuvre', false );
+	}
+	// La nouvelle édition hérite de ce que disent les autres (rayons, sujets, « Autour de », époques), et le leur apporte.
+	if ( $rejoint ) {
+		er_oeuvre_harmoniser( $oeuvre );
+	}
+	return $oeuvre;
+}
+
+// Après l'enregistrement d'un livre (par la fiche, BerdIAev, un import), une fois ses auteurs posés : son œuvre. Les
+// auteurs se posent souvent après l'enregistrement du livre lui-même : on attend la fin de la requête.
+add_action(
+	'save_post_product',
+	function ( $id, $post ) {
+		static $file = null;
+		if ( wp_is_post_revision( $id ) || wp_is_post_autosave( $id ) || 'auto-draft' === $post->post_status ) {
+			return;
+		}
+		if ( null === $file ) {
+			$file = array();
+			add_action(
+				'shutdown',
+				function () use ( &$file ) {
+					foreach ( array_keys( $file ) as $livre ) {
+						er_oeuvre_propre( (int) $livre );
+					}
+				}
+			);
+		}
+		$file[ (int) $id ] = true;
+	},
+	30,
+	2
+);
+
+/**
+ * Les classements que l'œuvre partage entre ses éditions : les rayons, les sujets, « Autour de », les époques.
+ *
+ * @return string[]
+ */
+function er_oeuvre_facettes() {
+	return array_values( array_filter( array( 'product_cat', 'er_sujet', 'er_autour', 'er_ecriture', 'er_periode' ), 'taxonomy_exists' ) );
+}
+
+/**
+ * Les classements communs d'un livre : taxonomie → identifiants des termes, triés.
+ *
+ * @param int $id Le livre.
+ * @return array<string,int[]>
+ */
+function er_oeuvre_facettes_de( $id ) {
+	$f = array();
+	foreach ( er_oeuvre_facettes() as $tax ) {
+		$t = $id ? wp_get_post_terms( (int) $id, $tax, array( 'fields' => 'ids' ) ) : array();
+		$t = is_wp_error( $t ) ? array() : array_map( 'intval', $t );
+		sort( $t );
+		$f[ $tax ] = $t;
+	}
+	return $f;
+}
+
+/**
+ * Les autres éditions d'un livre, par son œuvre (brouillons et fiches cachées compris).
+ *
+ * @param int $id Le livre.
+ * @return int[]
+ */
+function er_oeuvre_soeurs( $id ) {
+	$o = er_oeuvre_du_livre( $id );
+	return $o ? array_values( array_diff( er_oeuvre_editions( $o->term_id, array( 'publish', 'draft', 'private' ) ), array( (int) $id ) ) ) : array();
+}
+
+/**
+ * Recopie les classements communs d'un livre sur les autres éditions de son œuvre.
+ *
+ * @param int $id Le livre.
+ * @return int Combien d'éditions ont changé.
+ */
+function er_oeuvre_propager( $id ) {
+	$f = er_oeuvre_facettes_de( $id );
+	$n = 0;
+	foreach ( er_oeuvre_soeurs( $id ) as $autre ) {
+		if ( er_oeuvre_facettes_de( $autre ) === $f ) {
+			continue;
+		}
+		foreach ( $f as $tax => $termes ) {
+			wp_set_object_terms( $autre, $termes, $tax, false );
+		}
+		clean_post_cache( $autre );
+		++$n;
+	}
+	return $n;
+}
+
+/**
+ * Ce que les éditions d'une œuvre ne disent pas toutes : taxonomie → termes qu'une édition porte et pas une autre.
+ *
+ * @param array<int,array<string,int[]>> $facettes Livre → er_oeuvre_facettes_de().
+ * @return array<string,int[]>
+ */
+function er_oeuvre_ecarts( $facettes ) {
+	$ecarts = array();
+	if ( count( $facettes ) < 2 ) {
+		return $ecarts;
+	}
+	$taxes = array();
+	foreach ( $facettes as $f ) {
+		$taxes = array_unique( array_merge( $taxes, array_keys( $f ) ) );
+	}
+	foreach ( $taxes as $tax ) {
+		$tous     = array();
+		$communs  = null;
+		foreach ( $facettes as $f ) {
+			$t       = array_map( 'intval', (array) ( $f[ $tax ] ?? array() ) );
+			$tous    = array_merge( $tous, $t );
+			$communs = null === $communs ? $t : array_intersect( $communs, $t );
+		}
+		$diff = array_values( array_diff( array_unique( $tous ), (array) $communs ) );
+		if ( $diff ) {
+			sort( $diff );
+			$ecarts[ $tax ] = $diff;
+		}
+	}
+	return $ecarts;
+}
+
+/**
+ * Réunit sur toutes les éditions d'une œuvre ce que l'une d'elles dit : les classements communs mis en commun.
+ *
+ * @param int $oeuvre L'œuvre.
+ */
+function er_oeuvre_harmoniser( $oeuvre ) {
+	$editions = er_oeuvre_editions( $oeuvre, array( 'publish', 'draft', 'private' ) );
+	$union    = array();
+	foreach ( $editions as $id ) {
+		foreach ( er_oeuvre_facettes_de( $id ) as $tax => $t ) {
+			$union[ $tax ] = array_values( array_unique( array_merge( $union[ $tax ] ?? array(), $t ) ) );
+		}
+	}
+	foreach ( $editions as $id ) {
+		foreach ( $union as $tax => $t ) {
+			wp_set_object_terms( $id, $t, $tax, false );
+		}
+		clean_post_cache( $id );
+	}
+}
+
+/**
+ * Deux fiches d'œuvre en une : les champs de la première, complétés par ceux de la seconde là où ils manquent.
+ *
+ * @param array $garde    Champ → valeur (er_oeuvre_champs(), description).
+ * @param array $absorbee Champ → valeur.
+ * @return array Les champs à écrire sur l'œuvre gardée (ceux qui changent).
+ */
+function er_oeuvre_meta_fusion( $garde, $absorbee ) {
+	$ecrire = array();
+	foreach ( $absorbee as $cle => $valeur ) {
+		if ( '' === trim( (string) ( $garde[ $cle ] ?? '' ) ) && '' !== trim( (string) $valeur ) ) {
+			$ecrire[ $cle ] = $valeur;
+		}
+	}
+	return $ecrire;
+}
+
+/**
+ * Les champs d'une œuvre, pour la fusion : ses métadonnées et sa présentation.
+ *
+ * @param int $oeuvre L'œuvre.
+ * @return array
+ */
+function er_oeuvre_lire( $oeuvre ) {
+	$t = get_term( (int) $oeuvre, 'er_oeuvre' );
+	$c = array( 'description' => $t instanceof WP_Term ? (string) $t->description : '' );
+	foreach ( array_keys( er_oeuvre_champs() ) as $cle ) {
+		$c[ $cle ] = (string) get_term_meta( (int) $oeuvre, $cle, true );
+	}
+	return $c;
+}
+
+/**
+ * Réunit deux œuvres : les éditions de la seconde passent à la première, ses champs complètent les manques, la seconde
+ * disparaît. Un identifiant ne peut pas exister deux fois : la seconde rend les siens avant.
+ *
+ * @param int $garde    L'œuvre gardée.
+ * @param int $absorbee L'œuvre réunie à la première.
+ * @return int L'œuvre gardée, 0 si rien n'a été fait.
+ */
+function er_oeuvres_fusionner( $garde, $absorbee ) {
+	$garde    = (int) $garde;
+	$absorbee = (int) $absorbee;
+	if ( ! $garde || ! $absorbee || $garde === $absorbee || ! get_term( $garde, 'er_oeuvre' ) instanceof WP_Term ) {
+		return 0;
+	}
+	$ecrire = er_oeuvre_meta_fusion( er_oeuvre_lire( $garde ), er_oeuvre_lire( $absorbee ) );
+	foreach ( er_oeuvre_editions( $absorbee, array( 'publish', 'draft', 'private' ) ) as $id ) {
+		wp_set_object_terms( $id, array( $garde ), 'er_oeuvre', false );
+		delete_post_meta( $id, 'er_oeuvre_detache' );
+	}
+	foreach ( get_objects_in_term( $absorbee, 'er_oeuvre' ) as $objet ) {
+		// Les articles, rencontres et vidéos qui parlaient de la seconde parlent de la première.
+		wp_set_object_terms( (int) $objet, array( $garde ), 'er_oeuvre', true );
+	}
+	wp_delete_term( $absorbee, 'er_oeuvre' );
+	foreach ( $ecrire as $cle => $valeur ) {
+		if ( 'description' === $cle ) {
+			wp_update_term( $garde, 'er_oeuvre', array( 'description' => $valeur ) );
+		} else {
+			update_term_meta( $garde, $cle, $valeur );
+		}
+	}
+	return $garde;
+}
+
+/**
+ * L'œuvre gardée quand deux se réunissent : celle qui a le plus d'éditions, puis celle qu'on a remplie à la main
+ * (présentation, identifiants), puis la plus ancienne.
+ *
+ * @param array $a array( 'id', 'editions', 'remplie' ).
+ * @param array $b Idem.
+ * @return int
+ */
+function er_oeuvres_laquelle_garder( $a, $b ) {
+	foreach ( array( 'editions', 'remplie' ) as $cle ) {
+		if ( (int) $a[ $cle ] !== (int) $b[ $cle ] ) {
+			return (int) $a[ $cle ] > (int) $b[ $cle ] ? (int) $a['id'] : (int) $b['id'];
+		}
+	}
+	return min( (int) $a['id'], (int) $b['id'] );
+}
+
+/**
+ * Relie deux livres : leurs œuvres n'en font plus qu'une.
+ *
+ * @param int $id    Le livre.
+ * @param int $autre L'autre édition.
+ * @return int L'œuvre commune, 0 si rien n'a été fait.
+ */
+function er_oeuvres_relier( $id, $autre ) {
+	$a = er_oeuvre_propre( $id );
+	$b = er_oeuvre_propre( $autre );
+	if ( ! $a || ! $b ) {
+		return 0;
+	}
+	if ( $a === $b ) {
+		return $a;
+	}
+	$fiche = function ( $o ) {
+		$c = er_oeuvre_lire( $o );
+		return array(
+			'id'       => $o,
+			'editions' => count( er_oeuvre_editions( $o, array( 'publish', 'draft', 'private' ) ) ),
+			'remplie'  => ( '' !== trim( $c['description'] ) || '' !== $c['er_wikidata'] || '' !== $c['er_bnf'] ) ? 1 : 0,
+		);
+	};
+	$garde = er_oeuvres_laquelle_garder( $fiche( $a ), $fiche( $b ) );
+	return er_oeuvres_fusionner( $garde, $garde === $a ? $b : $a );
+}
+
+/**
+ * Détache un livre de son œuvre : il reçoit la sienne, et ne rejoindra plus les autres éditions d'office.
+ *
+ * @param int $id Le livre.
+ * @return int Sa nouvelle œuvre.
+ */
+function er_oeuvre_detacher( $id ) {
+	foreach ( er_oeuvre_soeurs( $id ) as $autre ) {
+		er_oeuvres_refuser( $id, $autre );
+	}
+	wp_set_object_terms( (int) $id, array(), 'er_oeuvre', false );
+	update_post_meta( (int) $id, 'er_oeuvre_detache', 1 );
+	$l      = er_oeuvre_donnees_livre( $id );
+	$titres = er_oeuvres_titres( array( (int) $id => $l ), array( (int) $id ) );
+	$oeuvre = er_oeuvre_creer( $titres['fr'], $l['auteurs'], 'detachee', $titres['ru'] );
+	if ( $oeuvre ) {
+		wp_set_object_terms( (int) $id, array( $oeuvre ), 'er_oeuvre', false );
+	}
+	return $oeuvre;
+}
+
+/**
+ * La clé d'une paire de livres, dans un ordre fixe.
+ *
+ * @param int $a Un livre.
+ * @param int $b L'autre.
+ */
+function er_oeuvres_paire( $a, $b ) {
+	return min( (int) $a, (int) $b ) . '-' . max( (int) $a, (int) $b );
+}
+
+/**
+ * Garde le refus : « ces deux livres ne sont pas la même œuvre ». BerdIAev ne le proposera plus.
+ *
+ * @param int $a Un livre.
+ * @param int $b L'autre.
+ */
+function er_oeuvres_refuser( $a, $b ) {
+	$refus = (array) get_option( 'er_oeuvres_refus', array() );
+	$refus[ er_oeuvres_paire( $a, $b ) ] = gmdate( 'Y-m-d' );
+	update_option( 'er_oeuvres_refus', $refus, false );
+}
+
+/**
+ * Les propositions de BerdIAev pour un livre, sans rien lire ni écrire : les livres des mêmes auteurs, d'une autre
+ * œuvre, qui en sont probablement une autre édition, et pourquoi.
+ *
+ * - Mêmes auteurs, toujours (une œuvre n'a pas deux listes d'auteurs).
+ * - Puis l'une de ces raisons, de la plus sûre à la moins sûre : le même titre uniforme (BnF, Sudoc), le même titre
+ *   original sur leurs œuvres, le même titre, ou la traduction par le titre français, les mêmes personnes « Autour de ».
+ *
+ * @param int   $id     Le livre.
+ * @param array $livres Identifiant → er_oeuvre_donnees_livre() (le livre compris).
+ * @param array $refus  Paires refusées (er_oeuvres_paire() → date).
+ * @return array<int,array{id:int, raisons:string[], score:int}> Une proposition par œuvre, la meilleure d'abord.
+ */
+function er_oeuvres_candidats_calcul( $id, $livres, $refus = array() ) {
+	$id = (int) $id;
+	if ( empty( $livres[ $id ] ) || empty( $livres[ $id ]['auteurs'] ) ) {
+		return array();
+	}
+	$moi   = $livres[ $id ];
+	$cle   = fn( $t ) => er_cle_recherche( er_oeuvres_base( trim( (string) $t, " «»\"\t" ) ) );
+	$poids = array( 'uniforme' => 4, 'original' => 4, 'titre' => 3, 'autour' => 2 );
+	$par   = array();
+	foreach ( $livres as $autre => $l ) {
+		$autre = (int) $autre;
+		if ( $autre === $id || isset( $refus[ er_oeuvres_paire( $id, $autre ) ] ) ) {
+			continue;
+		}
+		if ( ( (int) $moi['oeuvre'] && (int) $moi['oeuvre'] === (int) $l['oeuvre'] ) || (array) $l['auteurs'] !== (array) $moi['auteurs'] ) {
+			continue;
+		}
+		$raisons = array();
+		if ( '' !== trim( (string) $moi['uniforme'] ) && $cle( $moi['uniforme'] ) === $cle( $l['uniforme'] ) ) {
+			$raisons[] = 'uniforme';
+		}
+		if ( '' !== trim( (string) $moi['original'] ) && $cle( $moi['original'] ) === $cle( $l['original'] ) ) {
+			$raisons[] = 'original';
+		}
+		$titres_moi   = array_filter( array( $cle( $moi['titre'] ), $cle( $moi['fr'] ) ), fn( $k ) => strlen( $k ) >= 4 );
+		$titres_autre = array_filter( array( $cle( $l['titre'] ), $cle( $l['fr'] ) ), fn( $k ) => strlen( $k ) >= 4 );
+		if ( array_intersect( $titres_moi, $titres_autre ) ) {
+			$raisons[] = 'titre';
+		}
+		if ( $moi['autour'] && (array) $moi['autour'] === (array) $l['autour'] ) {
+			$raisons[] = 'autour';
+		}
+		if ( ! $raisons ) {
+			continue;
+		}
+		$score = array_sum( array_map( fn( $r ) => $poids[ $r ], $raisons ) );
+		$o     = (int) $l['oeuvre'] ? 'o' . (int) $l['oeuvre'] : 'l' . $autre;
+		if ( ! isset( $par[ $o ] ) || $score > $par[ $o ]['score'] ) {
+			$par[ $o ] = array(
+				'id'      => $autre,
+				'raisons' => $raisons,
+				'score'   => $score,
+			);
+		}
+	}
+	$liste = array_values( $par );
+	usort( $liste, fn( $a, $b ) => array( $b['score'], $a['id'] ) <=> array( $a['score'], $b['id'] ) );
+	return $liste;
+}
+
+/**
+ * Les propositions de BerdIAev pour un livre (er_oeuvres_candidats_calcul()), sur le catalogue.
+ *
+ * @param int $id  Le livre.
+ * @param int $max Combien au plus.
+ * @return array
+ */
+function er_oeuvres_candidats( $id, $max = 3 ) {
+	if ( ! er_oeuvre_eligible( $id ) ) {
+		return array();
+	}
+	$moi = er_oeuvre_donnees_livre( $id );
+	if ( ! $moi['auteurs'] ) {
+		return array();
+	}
+	$livres = er_oeuvre_voisins( $id, $moi['auteurs'] );
+	return array_slice( er_oeuvres_candidats_calcul( $id, $livres, (array) get_option( 'er_oeuvres_refus', array() ) ), 0, $max );
+}
+
+/**
+ * L'œuvre choisie dans la liste « Changer d'œuvre » : « Titre — Auteur (n° 123) » → 123.
+ *
+ * @param string $texte Ce qui a été choisi ou tapé.
+ */
+function er_oeuvre_choix_id( $texte ) {
+	return preg_match( '/\(n°\s*(\d+)\)\s*$/u', trim( (string) $texte ), $m ) ? (int) $m[1] : 0;
 }
 
 if ( defined( 'WP_CLI' ) && WP_CLI ) {
@@ -640,6 +1207,108 @@ if ( defined( 'WP_CLI' ) && WP_CLI ) {
 
 	WP_CLI::add_command( 'er oeuvres proposer', fn() => $er_oeuvres_commande( false ) );
 	WP_CLI::add_command( 'er oeuvres poser', fn() => $er_oeuvres_commande( true ) );
+
+	/**
+	 * Donne son œuvre à chaque livre qui n'en a pas : celle d'une édition déjà en rayon (les règles du regroupement),
+	 * sinon la sienne.
+	 */
+	WP_CLI::add_command(
+		'er oeuvres completer',
+		function () {
+			$rejoint = 0;
+			$creees  = 0;
+			$avant   = (int) wp_count_terms( array( 'taxonomy' => 'er_oeuvre', 'hide_empty' => false ) );
+			foreach ( er_librairie_ids() as $id ) {
+				if ( er_oeuvre_du_livre( $id ) || ! er_oeuvre_eligible( $id ) ) {
+					continue;
+				}
+				$n = (int) wp_count_terms( array( 'taxonomy' => 'er_oeuvre', 'hide_empty' => false ) );
+				if ( er_oeuvre_propre( $id ) ) {
+					if ( (int) wp_count_terms( array( 'taxonomy' => 'er_oeuvre', 'hide_empty' => false ) ) > $n ) {
+						++$creees;
+					} else {
+						++$rejoint;
+					}
+				}
+			}
+			if ( function_exists( 'er_continuer_perimer' ) ) {
+				er_continuer_perimer();
+			}
+			WP_CLI::success( sprintf( '%d livres ont reçu leur œuvre, %d ont rejoint une œuvre existante ; %d œuvres avant, %d maintenant.', $creees, $rejoint, $avant, (int) wp_count_terms( array( 'taxonomy' => 'er_oeuvre', 'hide_empty' => false ) ) ) );
+		}
+	);
+
+	/**
+	 * Défait « completer » : les œuvres propres à un livre, sauf celles qu'on a remplies depuis (une présentation, un
+	 * titre, une date, un identifiant).
+	 */
+	WP_CLI::add_command(
+		'er oeuvres retirer-propres',
+		function () {
+			$termes = get_terms(
+				array(
+					'taxonomy'   => 'er_oeuvre',
+					'hide_empty' => false,
+					'fields'     => 'ids',
+					'meta_query' => array( array( 'key' => 'er_oeuvre_source', 'value' => 'propre' ) ), // phpcs:ignore WordPress.DB.SlowDBQuery
+				)
+			);
+			$n      = 0;
+			$gardes = 0;
+			foreach ( is_array( $termes ) ? $termes : array() as $t ) {
+				$c = er_oeuvre_lire( (int) $t );
+				unset( $c['er_titre_ru'] ); // Posé à la création, depuis le titre russe du livre.
+				$remplie = array_filter( $c, fn( $v ) => '' !== trim( (string) $v ) );
+				if ( $remplie ) {
+					++$gardes;
+					continue;
+				}
+				foreach ( er_oeuvre_editions( (int) $t, array( 'publish', 'draft', 'private' ) ) as $id ) {
+					wp_set_object_terms( $id, array(), 'er_oeuvre', false );
+				}
+				if ( ! is_wp_error( wp_delete_term( (int) $t, 'er_oeuvre' ) ) ) {
+					++$n;
+				}
+			}
+			WP_CLI::success( sprintf( '%d œuvres propres retirées ; %d remplies depuis, gardées.', $n, $gardes ) );
+		}
+	);
+
+	/**
+	 * Le relevé des propositions de BerdIAev sur tout le catalogue : les paires de livres probablement de la même œuvre,
+	 * et pourquoi. Rien ne change.
+	 */
+	WP_CLI::add_command(
+		'er oeuvres a-relier',
+		function () {
+			$refus  = (array) get_option( 'er_oeuvres_refus', array() );
+			$vues   = array();
+			$noms   = array(
+				'uniforme' => 'même titre uniforme',
+				'original' => 'même titre original',
+				'titre'    => 'même titre',
+				'autour'   => 'mêmes personnes « Autour de »',
+			);
+			$titre  = fn( $id ) => html_entity_decode( get_the_title( $id ), ENT_QUOTES, 'UTF-8' );
+			$lignes = array();
+			foreach ( er_librairie_ids() as $id ) {
+				foreach ( er_oeuvres_candidats( $id, 5 ) as $c ) {
+					$p = er_oeuvres_paire( $id, $c['id'] );
+					if ( isset( $vues[ $p ] ) ) {
+						continue;
+					}
+					$vues[ $p ] = true;
+					$lignes[]   = array( $c['score'], sprintf( '— %s  ⟷  %s · %s', $titre( $id ), $titre( $c['id'] ), implode( ', ', array_map( fn( $r ) => $noms[ $r ], $c['raisons'] ) ) ) );
+				}
+			}
+			usort( $lignes, fn( $a, $b ) => $b[0] <=> $a[0] );
+			WP_CLI::log( sprintf( '%d paires à relier (ou à refuser) ; %d refus gardés.', count( $lignes ), count( $refus ) ) );
+			WP_CLI::log( '' );
+			foreach ( $lignes as $l ) {
+				WP_CLI::log( $l[1] );
+			}
+		}
+	);
 
 	/**
 	 * Défait le regroupement, et lui seul : les œuvres qu'il a créées (er_oeuvre_source), sauf celles qu'on a depuis

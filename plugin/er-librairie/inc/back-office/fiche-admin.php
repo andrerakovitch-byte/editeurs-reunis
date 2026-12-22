@@ -7,6 +7,9 @@
  * traduction, éditeur, parution, pages, format, ISBN…). On clique sur un texte pour le changer ; ce que la page ne
  * montre pas (prix réduit, disponibilité, sujets, époques, mentions) est dans le même tableau.
  *
+ * Sous ses trois colonnes, l'œuvre (22 déc. 2026, fiche-oeuvre.php) : ce qui vaut pour toutes les éditions, rayons,
+ * sujets, « Autour de » et époques compris ; le tableau des détails ne garde que ce qui est propre à cette édition.
+ *
  * Il remplace le formulaire de WooCommerce pour ouvrir et créer un livre ; ce formulaire reste, pour l'administrateur,
  * derrière « Formulaire complet » (et pour ajouter une traduction avec Polylang).
  *
@@ -35,6 +38,19 @@ function er_fiche_prix( $texte ) {
 	$texte = str_replace( array( ' ', "\u{00A0}", "\u{202F}", '€' ), '', trim( (string) $texte ) );
 	$texte = str_replace( ',', '.', $texte );
 	return is_numeric( $texte ) ? wc_format_decimal( $texte, 2 ) : '';
+}
+
+/**
+ * Ce qu'une édition donne du texte : intégral, abrégé, extraits.
+ *
+ * @return array<string,string>
+ */
+function er_fiche_textes() {
+	return array(
+		'integral' => __( 'Intégral', 'er-librairie' ),
+		'abrege'   => __( 'Abrégé', 'er-librairie' ),
+		'extraits' => __( 'Extraits, choix de textes', 'er-librairie' ),
+	);
 }
 
 /**
@@ -254,6 +270,9 @@ function er_fiche_page() {
 	if ( ! empty( $_GET['enregistree'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification
 		echo '<div class="notice notice-success is-dismissible"><p>' . esc_html__( 'La fiche est enregistrée.', 'er-librairie' ) . ( $id && 'publish' === get_post_status( $id ) ? ' <a href="' . esc_url( get_permalink( $id ) ) . '">' . esc_html__( 'Voir la page', 'er-librairie' ) . '</a>' : '' ) . '</p></div>';
 	}
+	if ( function_exists( 'er_fiche_oeuvre_avis' ) ) {
+		er_fiche_oeuvre_avis();
+	}
 	if ( ! empty( $_GET['isbn'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification
 		echo '<div class="notice notice-error"><p>' . esc_html__( 'L’ISBN n’a pas été enregistré : un autre livre l’a déjà, ou il n’est pas valable.', 'er-librairie' ) . '</p></div>';
 	}
@@ -317,7 +336,6 @@ function er_fiche_page() {
 		echo '<div class="er-fiche__champ"><span class="er-fiche__libelle">' . esc_html( $libelle ) . '</span><span class="er-fiche__valeur">' . $champ . '</span></div>'; // phpcs:ignore WordPress.Security.EscapeOutput
 	};
 	$texte = fn( $nom, $valeur, $extra = '' ) => '<input name="' . esc_attr( $nom ) . '" value="' . esc_attr( $valeur ) . '" ' . $extra . '>';
-	$ligne( __( 'Rayon', 'er-librairie' ), er_fiche_cases( 'product_cat', 'rayons', $termes( 'product_cat' ) ) );
 	$langues = taxonomy_exists( 'langue' ) ? get_terms( array( 'taxonomy' => 'langue', 'hide_empty' => false ) ) : array();
 	$la      = $termes( 'langue' );
 	$choix   = '<select name="langue"><option value="">—</option>';
@@ -335,11 +353,13 @@ function er_fiche_page() {
 	$ligne( __( 'Parution', 'er-librairie' ), $texte( 'annee', $meta( 'er_annee' ), 'inputmode="numeric"' ) );
 	$ligne( __( 'Pages', 'er-librairie' ), $texte( 'pages', $meta( 'er_pages' ), 'inputmode="numeric"' ) );
 	$ligne( __( 'Format', 'er-librairie' ), $texte( 'format', $meta( 'er_format' ), 'placeholder="' . esc_attr__( 'Poche, broché, relié…', 'er-librairie' ) . '"' ) );
+	// Le texte de cette édition (22 déc. 2026, la page de l'œuvre : ce qui aide le plus à choisir une édition).
+	$sorte = '<select name="nature_texte"><option value="">—</option>';
+	foreach ( er_fiche_textes() as $valeur => $libelle ) {
+		$sorte .= '<option value="' . esc_attr( $valeur ) . '"' . selected( $meta( 'er_texte' ), $valeur, false ) . '>' . esc_html( $libelle ) . '</option>';
+	}
+	$ligne( __( 'Texte', 'er-librairie' ), $sorte . '</select>' );
 	$ligne( __( 'ISBN', 'er-librairie' ), $texte( 'isbn', $produit && function_exists( 'er_isbn' ) ? er_isbn( $produit ) : preg_replace( '/[^0-9Xx]/', '', $pre( 'isbn' ) ), 'inputmode="numeric"' ) );
-	$ligne( __( 'Sujets', 'er-librairie' ), $texte( 'sujets', $noms( 'er_sujet' ), 'list="er-fiche-sujets"' ) );
-	$ligne( __( 'Autour de', 'er-librairie' ), $texte( 'autour', ( $id && function_exists( 'er_autour_de' ) ) ? implode( ', ', wp_list_pluck( er_autour_de( $id ), 'name' ) ) : '', 'list="er-fiche-auteurs"' ) );
-	$ligne( __( 'Époque d’écriture', 'er-librairie' ), er_fiche_cases( 'er_ecriture', 'ecriture', $termes( 'er_ecriture' ) ) );
-	$ligne( __( 'Époque traitée', 'er-librairie' ), er_fiche_cases( 'er_periode', 'periode', $termes( 'er_periode' ) ) );
 	$ligne( __( 'Mentions', 'er-librairie' ), er_fiche_cases( 'product_tag', 'mentions', $termes( 'product_tag' ) ) );
 	$ligne( __( 'Prix réduit', 'er-librairie' ), $texte( 'prix_reduit', $produit ? str_replace( '.', ',', (string) $produit->get_sale_price() ) : '', 'inputmode="decimal" placeholder="' . esc_attr__( 'Loi Lang : 5 % au plus sur un livre neuf', 'er-librairie' ) . '"' ) );
 	$dispo = $produit ? $produit->get_stock_status() : 'instock';
@@ -349,6 +369,10 @@ function er_fiche_page() {
 		. '<small>' . esc_html__( 'Quand le stock est compté, il décide.', 'er-librairie' ) . '</small>'
 	);
 	echo '</div></div>';
+	// L'œuvre, commune à toutes ses éditions (fiche-oeuvre.php).
+	if ( function_exists( 'er_fiche_oeuvre_zone' ) ) {
+		er_fiche_oeuvre_zone( $id );
+	}
 	echo er_fiche_suggestions( 'er-fiche-auteurs', 'auteur' ) . er_fiche_suggestions( 'er-fiche-editeurs', 'er_editeur', 800 ) . er_fiche_suggestions( 'er-fiche-collections', 'er_collection', 800 ) . er_fiche_suggestions( 'er-fiche-sujets', 'er_sujet', 800 ); // phpcs:ignore WordPress.Security.EscapeOutput
 	echo '</form></div>';
 }
@@ -413,6 +437,7 @@ add_action(
 		foreach ( array( 'titre_fr' => 'er_titre_fr', 'annee' => 'er_annee', 'pages' => 'er_pages', 'format' => 'er_format' ) as $champ => $cle ) {
 			$produit->update_meta_data( $cle, $v( $champ ) );
 		}
+		$produit->update_meta_data( 'er_texte', isset( er_fiche_textes()[ $v( 'nature_texte' ) ] ) ? $v( 'nature_texte' ) : '' );
 		$isbn = strtoupper( preg_replace( '/[^0-9Xx]/', '', $v( 'isbn' ) ) );
 		if ( method_exists( $produit, 'set_global_unique_id' ) ) {
 			try {
@@ -429,6 +454,8 @@ add_action(
 		}
 		$produit->set_status( $statut );
 		$id = $produit->save();
+		// Les classements communs à l'œuvre, avant : changés ici, ils passeront aux autres éditions (fiche-oeuvre.php).
+		$avant = function_exists( 'er_oeuvre_facettes_de' ) ? er_oeuvre_facettes_de( $id ) : array();
 
 		wp_set_object_terms( $id, $ids( 'rayons' ), 'product_cat' );
 		wp_set_object_terms( $id, $ids( 'mentions' ), 'product_tag' );
@@ -464,6 +491,9 @@ add_action(
 		er_fiche_poser_nom( $id, 'er_editeur', $v( 'editeur' ) );
 		er_fiche_poser_nom( $id, 'er_collection', $v( 'collection' ) );
 		clean_post_cache( $id );
+		if ( function_exists( 'er_fiche_oeuvre_enregistrer' ) ) {
+			$erreur = array_merge( $erreur, er_fiche_oeuvre_enregistrer( $id, $avant ) );
+		}
 		do_action( 'er_fiche_enregistree', $id );
 
 		wp_safe_redirect( add_query_arg( array_merge( array( 'enregistree' => 1 ), $erreur ), er_fiche_adresse( $id ) ) );

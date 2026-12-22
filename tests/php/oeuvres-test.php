@@ -112,3 +112,99 @@ function test_oeuvres_identifiants() {
 	egal( '', er_oeuvre_qid( 'Archipel' ), 'pas d’identifiant' );
 	egal( 'cb12345678x', er_oeuvre_bnf( 'https://catalogue.bnf.fr/ark:/12148/CB12345678X' ), 'la BnF, depuis le lien ARK' );
 }
+
+/**
+ * Un livre pour les propositions de BerdIAev.
+ *
+ * @param string $titre   Le titre.
+ * @param int[]  $auteurs Les auteurs.
+ * @param int    $oeuvre  Son œuvre.
+ * @param array  $plus    Le reste : autour, uniforme, original, fr.
+ */
+function er_test_candidat( $titre, $auteurs, $oeuvre, $plus = array() ) {
+	return array_merge(
+		array(
+			'titre'    => $titre,
+			'fr'       => '',
+			'auteurs'  => $auteurs,
+			'langue'   => 'francais',
+			'oeuvre'   => $oeuvre,
+			'autour'   => array(),
+			'uniforme' => '',
+			'original' => '',
+		),
+		$plus
+	);
+}
+
+function test_oeuvres_candidats_merejkovski_par_autour_de() {
+	// Le cas de la bêta (22 déc.) : le même roman sous deux titres français, que le regroupement par titre n'a pas vu.
+	$livres = array(
+		10 => er_test_candidat( 'Le roman de Léonard de Vinci', array( 5 ), 100, array( 'autour' => array( 'leonard-de-vinci' ) ) ),
+		11 => er_test_candidat( 'La Résurrection des Dieux', array( 5 ), 101, array( 'autour' => array( 'leonard-de-vinci' ) ) ),
+		12 => er_test_candidat( 'Naissance des Dieux', array( 5 ), 102 ),
+	);
+	$c = er_oeuvres_candidats_calcul( 10, $livres );
+	egal( 1, count( $c ), 'une seule proposition : le roman sur Léonard' );
+	egal( 11, $c[0]['id'] ?? 0, 'La Résurrection des Dieux' );
+	egal( array( 'autour' ), $c[0]['raisons'] ?? array(), 'par les personnes « Autour de »' );
+}
+
+function test_oeuvres_candidats_le_titre_uniforme_d_abord() {
+	$livres = array(
+		1 => er_test_candidat( 'L’Archipel du Goulag', array( 7 ), 1, array( 'uniforme' => 'Arhipelag GULag' ) ),
+		2 => er_test_candidat( 'Архипелаг ГУЛаг', array( 7 ), 2, array( 'uniforme' => 'Arhipelag GULag', 'langue' => 'russe' ) ),
+		3 => er_test_candidat( 'L’Archipel du Goulag', array( 7 ), 3 ),
+	);
+	$c = er_oeuvres_candidats_calcul( 1, $livres );
+	egal( array( 2, 3 ), array_column( $c, 'id' ), 'le titre uniforme passe avant le même titre' );
+	egal( array( 'uniforme' ), $c[0]['raisons'], 'par le titre uniforme' );
+}
+
+function test_oeuvres_candidats_ni_autres_auteurs_ni_meme_oeuvre_ni_refus() {
+	$livres = array(
+		1 => er_test_candidat( 'Poèmes', array( 3 ), 1 ),
+		2 => er_test_candidat( 'Poèmes', array( 4 ), 2 ),
+		3 => er_test_candidat( 'Poèmes', array( 3 ), 1 ),
+		4 => er_test_candidat( 'Poèmes', array( 3 ), 4 ),
+	);
+	egal( array( 4 ), array_column( er_oeuvres_candidats_calcul( 1, $livres ), 'id' ), 'autres auteurs, même œuvre : rien' );
+	egal( array(), er_oeuvres_candidats_calcul( 1, $livres, array( er_oeuvres_paire( 4, 1 ) => '2026-12-22' ) ), 'un refus gardé ne revient pas' );
+	egal( array(), er_oeuvres_candidats_calcul( 1, array( 1 => er_test_candidat( 'Poèmes', array(), 1 ), 2 => er_test_candidat( 'Poèmes', array(), 2 ) ) ), 'sans auteur, pas de proposition' );
+}
+
+function test_oeuvres_candidats_une_proposition_par_oeuvre() {
+	$livres = array(
+		1 => er_test_candidat( 'Récits de la Kolyma', array( 8 ), 1 ),
+		2 => er_test_candidat( 'Récits de la Kolyma', array( 8 ), 9 ),
+		3 => er_test_candidat( 'Récits de la Kolyma', array( 8 ), 9 ),
+	);
+	egal( array( 2 ), array_column( er_oeuvres_candidats_calcul( 1, $livres ), 'id' ), 'deux éditions de la même autre œuvre : une proposition' );
+}
+
+function test_oeuvres_ecarts_entre_editions() {
+	$facettes = array(
+		10 => array( 'er_sujet' => array( 1, 2 ), 'product_cat' => array( 5 ) ),
+		11 => array( 'er_sujet' => array( 1, 2, 3 ), 'product_cat' => array( 5 ) ),
+	);
+	egal( array( 'er_sujet' => array( 3 ) ), er_oeuvre_ecarts( $facettes ), 'Orthodoxie n’est que sur l’édition de 1926' );
+	egal( array(), er_oeuvre_ecarts( array( 10 => $facettes[10] ) ), 'une seule édition : pas d’écart' );
+}
+
+function test_oeuvres_fusion_complete_les_manques() {
+	$garde    = array( 'er_titre_ru' => 'Воскресшие боги', 'er_wikidata' => '', 'description' => '' );
+	$absorbee = array( 'er_titre_ru' => 'Autre', 'er_wikidata' => 'Q42', 'description' => 'Le roman de Léonard.' );
+	egal( array( 'er_wikidata' => 'Q42', 'description' => 'Le roman de Léonard.' ), er_oeuvre_meta_fusion( $garde, $absorbee ), 'ce qui manque vient de l’autre, rien n’est écrasé' );
+}
+
+function test_oeuvres_laquelle_garder() {
+	egal( 2, er_oeuvres_laquelle_garder( array( 'id' => 1, 'editions' => 1, 'remplie' => 1 ), array( 'id' => 2, 'editions' => 2, 'remplie' => 0 ) ), 'la plus éditée' );
+	egal( 1, er_oeuvres_laquelle_garder( array( 'id' => 1, 'editions' => 1, 'remplie' => 1 ), array( 'id' => 2, 'editions' => 1, 'remplie' => 0 ) ), 'puis la remplie' );
+	egal( 3, er_oeuvres_laquelle_garder( array( 'id' => 5, 'editions' => 1, 'remplie' => 0 ), array( 'id' => 3, 'editions' => 1, 'remplie' => 0 ) ), 'puis la plus ancienne' );
+}
+
+function test_oeuvres_choix_et_paire() {
+	egal( 123, er_oeuvre_choix_id( 'La Résurrection des dieux — Dmitri Merejkovski (n° 123)' ), 'le numéro de la liste' );
+	egal( 0, er_oeuvre_choix_id( 'La Résurrection des dieux' ), 'un titre tapé sans numéro' );
+	egal( '4-9', er_oeuvres_paire( 9, 4 ), 'la paire dans un ordre fixe' );
+}

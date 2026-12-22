@@ -41,6 +41,13 @@
 			dispo.prop( 'disabled', '' !== stock.val() );
 		} );
 
+		// Détacher une édition de son œuvre : on demande d'abord (fiche-oeuvre.php).
+		fiche.on( 'click', 'button[data-confirmer]', function ( e ) {
+			if ( ! window.confirm( $( this ).data( 'confirmer' ) ) ) {
+				e.preventDefault();
+			}
+		} );
+
 		// Ctrl+S, ⌘S.
 		$( document ).on( 'keydown', function ( e ) {
 			if ( ( e.ctrlKey || e.metaKey ) && 's' === String( e.key ).toLowerCase() ) {
