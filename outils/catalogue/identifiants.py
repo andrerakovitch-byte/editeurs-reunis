@@ -338,7 +338,7 @@ def main():
     a.add_argument('--rapport')
     a.add_argument('--limite', type=int, default=0)
     a.add_argument('--pause', type=float, default=0.2)
-    a.add_argument('--ensemble', type=int, default=3)
+    a.add_argument('--ensemble', type=int, default=1)
     args = a.parse_args()
     fiches = json.load(open(args.fiches, encoding='utf-8'))
     personnes = [p for p in fiches.get('personnes', []) if not p.get('wikidata')]
@@ -348,8 +348,9 @@ def main():
     connus = {p['id']: p['wikidata'] for p in fiches.get('personnes', []) if p.get('wikidata')}
     propositions, comptes = [], {}
 
-    # Trois requêtes à la fois au plus (Wikidata en admet cinq par adresse) : les personnes d'abord, parce qu'une
-    # œuvre se reconnaît mieux quand on connaît déjà son auteur.
+    # Une requête après l'autre (« garde la version lente et sûre », André, 22 déc. 2026) ; --ensemble 3 irait trois
+    # fois plus vite (Wikidata en admet cinq à la fois). Les personnes d'abord : une œuvre se reconnaît mieux quand on
+    # connaît déjà son auteur.
     def une_personne(p):
         time.sleep(args.pause)
         return juger_personne(p, candidats_personne(p))
