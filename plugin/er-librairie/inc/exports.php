@@ -319,6 +319,7 @@ function er_exports_ligne_livre( $d ) {
 		'collection'        => $d['collection'],
 		'annee'             => $d['annee'] ?? '',
 		'isbn'              => $d['isbn'],
+		'sans_isbn'         => ! empty( $d['sans_isbn'] ),
 		'pages'             => $d['pages'] ?? '',
 		'format'            => $d['format'],
 		'langues'           => implode( ' ; ', $d['langues'] ),

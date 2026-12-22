@@ -81,6 +81,7 @@ function er_librairie_fiche( $id ) {
 		'annee'      => trim( (string) $p->get_meta( 'er_annee' ) ),
 		'pages'      => (int) $p->get_meta( 'er_pages' ),
 		'isbn'       => er_isbn( $p ),
+		'sans_isbn'  => '' !== (string) $p->get_meta( 'er_sans_isbn' ),
 		'en_stock'   => $p->is_in_stock(),
 		'langues'    => er_librairie_slugs( $id, 'langue' ),
 		'rayons'     => er_librairie_slugs( $id, 'product_cat' ),

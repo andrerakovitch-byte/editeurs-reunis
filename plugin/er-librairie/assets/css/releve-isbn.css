@@ -1,0 +1,104 @@
+/* --------------------------------------------------------------------------
+   Livres › ISBN à relever (22 déc. 2026, inc/back-office/releve-isbn.php, assets/js/releve-isbn.js) : d'abord pour
+   le téléphone, à la librairie. La barre (recherche, compte) reste en haut ; une ligne par livre : la couverture, le
+   titre, puis les gestes en dessous (lire le code-barres, le numéro, l'année, enregistrer, pas d'ISBN). Le lecteur
+   prend tout l'écran. Inter partout, coins droits.
+   -------------------------------------------------------------------------- */
+
+.er-releve { max-width: 920px; font-family: var(--er-inter, Inter, system-ui, sans-serif); }
+.er-releve__intro { max-width: 44rem; margin: 0 0 16px; font-size: 14px; line-height: 1.55; color: var(--er-discret, #6B6B66); }
+
+.er-releve__barre {
+	position: sticky;
+	top: 32px;
+	z-index: 5;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px 16px;
+	padding: 10px 0;
+	background: var(--er-papier, #FEFCF8);
+	border-bottom: 1px solid var(--er-filet, #DBD9D4);
+}
+.er-releve__chercher { flex: 1 1 260px; min-height: 40px; padding: 0 12px; font-size: 15px; border: 1px solid var(--er-filet, #DBD9D4); border-radius: 0; background: var(--er-blanc, #FFF); }
+.er-releve__chercher:focus { border-color: var(--er-pervenche, #4F6AD8); box-shadow: 0 0 0 1px var(--er-pervenche, #4F6AD8); outline: none; }
+.er-releve__compte { margin: 0; font-size: 13px; color: var(--er-discret, #6B6B66); }
+
+.er-releve__rayon { margin: 24px 0 8px; font-size: 13px; font-weight: 600; color: var(--er-encre, #1C1C1C); }
+
+.er-releve__livre {
+	display: grid;
+	grid-template-columns: 44px minmax(0, 1fr);
+	gap: 4px 12px;
+	padding: 12px;
+	margin-bottom: -1px;
+	background: var(--er-blanc, #FFF);
+	border: 1px solid var(--er-filet, #DBD9D4);
+}
+.er-releve__couv { grid-row: span 2; width: 44px; height: 64px; background: var(--er-beige, #ECEAE4); overflow: hidden; }
+.er-releve__couv img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.er-releve__textes { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.er-releve__titre { font-size: 14px; font-weight: 600; line-height: 1.35; color: var(--er-encre, #1C1C1C); }
+.er-releve__plus { font-size: 12px; line-height: 1.4; color: var(--er-discret, #6B6B66); }
+
+.er-releve__gestes { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 6px 0 0; }
+.er-releve__gestes[hidden] { display: none; }
+.er-releve .button, .er-releve__isbn, .er-releve__annee { min-height: 40px; border-radius: 0; font-size: 14px; }
+.er-releve__lire { display: inline-flex !important; align-items: center; justify-content: center; width: 44px; padding: 0 !important; }
+.er-releve__lire[hidden] { display: none !important; }
+.er-releve__isbn { flex: 1 1 150px; min-width: 0; padding: 0 10px; font-variant-numeric: tabular-nums; letter-spacing: 0.02em; border: 1px solid var(--er-filet, #DBD9D4); }
+.er-releve__annee { width: 72px; padding: 0 8px; border: 1px solid var(--er-filet, #DBD9D4); }
+.er-releve__isbn:focus, .er-releve__annee:focus { border-color: var(--er-pervenche, #4F6AD8); box-shadow: 0 0 0 1px var(--er-pervenche, #4F6AD8); outline: none; }
+
+.er-releve__dit { grid-column: 2; margin: 4px 0 0; font-size: 13px; line-height: 1.45; color: var(--er-encre, #1C1C1C); }
+.er-releve__dit:empty { display: none; }
+.er-releve__dit.est-erreur { color: #A9564D; }
+.er-releve__coche { color: var(--er-pervenche, #4F6AD8); font-weight: 600; }
+.er-releve__note { color: var(--er-discret, #6B6B66); }
+.er-releve__erreur { color: #A9564D; }
+.er-releve__annuler { font-size: 13px; }
+.er-releve__livre.est-fait { background: var(--er-beige, #F3F2EE); }
+.er-releve__livre.est-fait .er-releve__titre { color: var(--er-discret, #6B6B66); }
+.er-releve__vide { margin-top: 24px; color: var(--er-discret, #6B6B66); }
+
+/* Le lecteur : tout l'écran, l'image de la caméra, le cadre et son trait, le titre du livre en haut. */
+.er-releve__lecteur { position: fixed; inset: 0; z-index: 100000; background: #1C1C1C; }
+.er-releve__lecteur[hidden] { display: none; }
+.er-releve-ouvert, .er-releve-ouvert body { overflow: hidden; }
+.er-releve__video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.er-releve__cadre {
+	position: absolute;
+	left: 7%;
+	right: 7%;
+	top: 50%;
+	height: 34%;
+	transform: translateY(-50%);
+	border: 2px solid rgba(255, 255, 255, 0.92);
+	box-shadow: 0 0 0 100vmax rgba(28, 28, 28, 0.45);
+}
+.er-releve__trait { position: absolute; left: 0; right: 0; top: 50%; height: 2px; margin-top: -1px; background: #A9564D; }
+.er-releve__lecteur-titre { position: absolute; top: 0; left: 0; right: 56px; margin: 0; padding: calc(14px + env(safe-area-inset-top)) 16px 14px; font-size: 15px; font-weight: 600; line-height: 1.35; color: #FFF; }
+.er-releve__fermer { position: absolute; top: env(safe-area-inset-top); right: 0; width: 56px; height: 56px; font-size: 30px; line-height: 1; color: #FFF; background: none; border: 0; cursor: pointer; }
+.er-releve__lecteur-dit { position: absolute; left: 0; right: 0; bottom: 0; margin: 0; padding: 16px 16px calc(20px + env(safe-area-inset-bottom)); font-size: 14px; text-align: center; color: #FFF; }
+
+@media (min-width: 783px) {
+	.er-releve__livre { grid-template-columns: 44px minmax(0, 1fr) auto; align-items: center; }
+	.er-releve__couv { grid-row: span 1; }
+	.er-releve__gestes { margin: 0; flex-wrap: nowrap; }
+	.er-releve__isbn { flex: 0 0 170px; }
+	.er-releve__dit { grid-column: 2 / -1; }
+}
+
+@media (max-width: 782px) {
+	.er-releve__barre { top: 46px; }
+	/* Au téléphone, deux rangs toujours pareils : lire, le numéro, l'année ; puis enregistrer, pas d'ISBN. */
+	.er-releve__gestes { display: grid; grid-template-columns: 44px minmax(0, 1fr) 76px; grid-column: 1 / -1; }
+	.er-releve__gestes[hidden] { display: none; }
+	.er-releve__gestes.est-sans-annee .er-releve__isbn { grid-column: span 2; }
+	.er-releve__gestes.est-sans-lecteur .er-releve__isbn { grid-column: 1 / span 2; }
+	.er-releve__gestes.est-sans-lecteur.est-sans-annee .er-releve__isbn { grid-column: 1 / -1; }
+	.er-releve__annee { width: auto; }
+	.er-releve__poser { grid-column: 1 / span 2; }
+	.er-releve__sans { grid-column: 3; padding: 0 6px !important; font-size: 13px !important; white-space: nowrap; }
+	.er-releve__dit { grid-column: 1 / -1; }
+}

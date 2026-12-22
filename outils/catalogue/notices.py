@@ -582,7 +582,8 @@ def releve_candidates(livres, seulement=None):
 
     def sans_isbn(x):
         annee = re.search(r'\d{4}', str(x.get('annee') or ''))
-        return not x.get('isbn') and x.get('nature') not in ('revue', *HORS_LIVRE) and (not annee or int(annee.group(0)) >= 1970)
+        # « Pas d'ISBN » (Livres › ISBN à relever) : quelqu'un a eu le livre en main, inutile de chercher.
+        return not x.get('isbn') and not x.get('sans_isbn') and x.get('nature') not in ('revue', *HORS_LIVRE) and (not annee or int(annee.group(0)) >= 1970)
 
     durs = [x for x in livres if sans_isbn(x) and (not seulement or x['id'] in seulement)]
     print(f'CANDIDATES : {len(durs)} livres sans ISBN depuis 1970', flush=True)

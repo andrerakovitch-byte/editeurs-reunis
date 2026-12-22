@@ -92,6 +92,7 @@ require __DIR__ . '/inc/back-office/evenements-annoncer.php';
 require __DIR__ . '/inc/back-office/fiche-admin.php';
 require __DIR__ . '/inc/back-office/fiche-oeuvre.php';
 require __DIR__ . '/inc/back-office/ajout.php';
+require __DIR__ . '/inc/back-office/releve-isbn.php';
 // L'assistant (19 déc. 2026) : Claude, dans le back-office.
 require __DIR__ . '/inc/assistant/assistant.php';
 

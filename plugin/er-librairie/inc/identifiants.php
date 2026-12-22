@@ -95,7 +95,7 @@ function er_ident_poser( $p ) {
 	}
 	if ( 'isbn' === $genre ) {
 		$produit = wc_get_product( $id );
-		if ( ! $produit || ( function_exists( 'er_isbn' ) && '' !== er_isbn( $produit ) ) ) {
+		if ( ! $produit || ( function_exists( 'er_isbn' ) && '' !== er_isbn( $produit ) ) || '' !== (string) $produit->get_meta( 'er_sans_isbn' ) ) {
 			return false;
 		}
 		$refus          = er_ident_refus( 'isbn', $id );

@@ -283,6 +283,8 @@ function er_donnees_livre( $id ) {
 			'collection'   => $co['termes'] ? html_entity_decode( $co['termes'][0]->name, ENT_QUOTES, 'UTF-8' ) : trim( (string) $co['texte'] ),
 			'annee'        => $annee ? $annee : null,
 			'isbn'         => $isbn,
+			// Un livre qui ne porte pas d'ISBN, de l'aveu de qui l'a eu en main (Livres › ISBN à relever).
+			'sans_isbn'    => '' === $isbn && '' !== (string) $p->get_meta( 'er_sans_isbn' ),
 			'pages'        => (int) $p->get_meta( 'er_pages' ) ? (int) $p->get_meta( 'er_pages' ) : null,
 			'format'       => trim( (string) $p->get_meta( 'er_format' ) ),
 			'langues'      => er_donnees_langues_livre( $id ),
