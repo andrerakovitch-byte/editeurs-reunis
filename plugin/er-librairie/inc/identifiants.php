@@ -433,6 +433,15 @@ add_action(
 					$notes  = array_merge( $notes, $r['refuses'] );
 				}
 			}
+		} elseif ( isset( $_POST['valider_lot'] ) ) {
+			// Les lignes cochées : chacune avec le candidat choisi et les cases « remplacer » de sa ligne.
+			foreach ( array_map( 'absint', (array) wp_unslash( $_POST['lot'] ?? array() ) ) as $id ) {
+				$choix     = isset( $_POST['choix'][ $id ] ) ? sanitize_text_field( wp_unslash( $_POST['choix'][ $id ] ) ) : '';
+				$remplacer = isset( $_POST['remplacer'][ $id ] ) ? array_map( 'sanitize_key', (array) wp_unslash( $_POST['remplacer'][ $id ] ) ) : array();
+				$r         = er_ident_valider( $genre, $id, $choix, $remplacer );
+				$poses    += $r['poses'] ? 1 : 0;
+				$notes     = array_merge( $notes, $r['refuses'] );
+			}
 		} elseif ( isset( $_POST['valider'] ) ) {
 			$id        = absint( wp_unslash( $_POST['valider'] ) );
 			$choix     = isset( $_POST['choix'][ $id ] ) ? sanitize_text_field( wp_unslash( $_POST['choix'][ $id ] ) ) : '';
@@ -586,9 +595,12 @@ function er_ident_page() {
 			/* translators: %d: un nombre de propositions. */
 			echo '<p class="er-ident__plus">' . esc_html__( 'Le nom et une date concordent, ou la notice d’œuvre de la BnF : un seul candidat possible.', 'er-librairie' ) . ' <button class="button button-primary" name="toutes_sures" value="1">' . esc_html( sprintf( __( 'Valider les %d', 'er-librairie' ), count( $par_niveau[ $niveau ] ) ) ) . '</button></p>';
 		}
-		echo '<table class="er-ident__table"><thead><tr><th>' . esc_html__( 'La fiche', 'er-librairie' ) . '</th><th>' . esc_html( 'isbn' === $genre ? __( 'Les éditions trouvées', 'er-librairie' ) : __( 'Wikidata propose', 'er-librairie' ) ) . '</th><th>' . esc_html__( 'Ce qui sera rempli', 'er-librairie' ) . '</th><th></th></tr></thead><tbody>';
+		// Cocher des lignes, puis « Valider les lignes cochées » : pour parcourir une longue liste et signer d'un coup
+		// celles qu'on a lues.
+		echo '<p class="er-ident__lot"><button class="button" name="valider_lot" value="' . esc_attr( $niveau ) . '">' . esc_html__( 'Valider les lignes cochées', 'er-librairie' ) . '</button></p>';
+		echo '<table class="er-ident__table"><thead><tr><th class="er-ident__case"><input type="checkbox" class="er-ident__tout" aria-label="' . esc_attr__( 'Tout cocher', 'er-librairie' ) . '"></th><th>' . esc_html__( 'La fiche', 'er-librairie' ) . '</th><th>' . esc_html( 'isbn' === $genre ? __( 'Les éditions trouvées', 'er-librairie' ) : __( 'Wikidata propose', 'er-librairie' ) ) . '</th><th>' . esc_html__( 'Ce qui sera rempli', 'er-librairie' ) . '</th><th></th></tr></thead><tbody>';
 		foreach ( $par_niveau[ $niveau ] as $id => $p ) {
-			echo '<tr><td>' . er_ident_fiche( $genre, $id ) . '</td>'; // phpcs:ignore WordPress.Security.EscapeOutput -- échappé dans la fonction.
+			echo '<tr><td class="er-ident__case"><input type="checkbox" name="lot[]" value="' . (int) $id . '" aria-label="' . esc_attr__( 'Cocher', 'er-librairie' ) . '"></td><td>' . er_ident_fiche( $genre, $id ) . '</td>'; // phpcs:ignore WordPress.Security.EscapeOutput -- échappé dans la fonction.
 			if ( 'isbn' === $genre ) {
 				echo '<td colspan="2"><ul class="er-ident__choix">';
 				foreach ( (array) $p['candidats'] as $i => $c ) {
@@ -618,4 +630,6 @@ function er_ident_page() {
 		echo '</tbody></table></section>';
 	}
 	echo '</form></div>';
+	// « Tout cocher » : les cases de son tableau seulement.
+	echo '<script>document.querySelectorAll(".er-ident__tout").forEach(function(t){t.addEventListener("change",function(){t.closest("table").querySelectorAll("tbody input[name=\'lot[]\']").forEach(function(c){c.checked=t.checked;});});});</script>';
 }
