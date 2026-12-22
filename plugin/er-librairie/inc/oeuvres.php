@@ -1069,7 +1069,8 @@ function er_oeuvres_refuser( $a, $b ) {
  *
  * - Mêmes auteurs, toujours (une œuvre n'a pas deux listes d'auteurs).
  * - Puis l'une de ces raisons, de la plus sûre à la moins sûre : le même titre uniforme (BnF, Sudoc), le même titre
- *   original sur leurs œuvres, le même titre, ou la traduction par le titre français, les mêmes personnes « Autour de ».
+ *   original sur leurs œuvres, le même titre entier (pas les volumes d'une série), ou la traduction par le titre
+ *   français, les mêmes personnes « Autour de ».
  *
  * @param int   $id     Le livre.
  * @param array $livres Identifiant → er_oeuvre_donnees_livre() (le livre compris).
@@ -1082,7 +1083,8 @@ function er_oeuvres_candidats_calcul( $id, $livres, $refus = array() ) {
 		return array();
 	}
 	$moi   = $livres[ $id ];
-	$cle   = fn( $t ) => er_cle_recherche( er_oeuvres_base( trim( (string) $t, " «»\"\t" ) ) );
+	$cle    = fn( $t ) => er_cle_recherche( er_oeuvres_base( trim( (string) $t, " «»\"\t" ) ) );
+	$entier = fn( $t ) => er_cle_recherche( html_entity_decode( trim( (string) $t, " «»\"\t" ), ENT_QUOTES, 'UTF-8' ) );
 	$poids = array( 'uniforme' => 4, 'original' => 4, 'titre' => 3, 'autour' => 2 );
 	$par   = array();
 	foreach ( $livres as $autre => $l ) {
@@ -1100,8 +1102,9 @@ function er_oeuvres_candidats_calcul( $id, $livres, $refus = array() ) {
 		if ( '' !== trim( (string) $moi['original'] ) && $cle( $moi['original'] ) === $cle( $l['original'] ) ) {
 			$raisons[] = 'original';
 		}
-		$titres_moi   = array_filter( array( $cle( $moi['titre'] ), $cle( $moi['fr'] ) ), fn( $k ) => strlen( $k ) >= 4 );
-		$titres_autre = array_filter( array( $cle( $l['titre'] ), $cle( $l['fr'] ) ), fn( $k ) => strlen( $k ) >= 4 );
+		// Les titres entiers : deux volumes (« tome 1 », « tome 2 ») ne sont pas deux éditions.
+		$titres_moi   = array_filter( array( $entier( $moi['titre'] ), $entier( $moi['fr'] ) ), fn( $k ) => strlen( $k ) >= 4 );
+		$titres_autre = array_filter( array( $entier( $l['titre'] ), $entier( $l['fr'] ) ), fn( $k ) => strlen( $k ) >= 4 );
 		if ( array_intersect( $titres_moi, $titres_autre ) ) {
 			$raisons[] = 'titre';
 		}
@@ -1235,6 +1238,25 @@ if ( defined( 'WP_CLI' ) && WP_CLI ) {
 				er_continuer_perimer();
 			}
 			WP_CLI::success( sprintf( '%d livres ont reçu leur œuvre, %d ont rejoint une œuvre existante ; %d œuvres avant, %d maintenant.', $creees, $rejoint, $avant, (int) wp_count_terms( array( 'taxonomy' => 'er_oeuvre', 'hide_empty' => false ) ) ) );
+		}
+	);
+
+	/**
+	 * L'aperçu de la zone de l'œuvre d'un livre, en HTML (sans la liste des œuvres) : pour la relire hors du
+	 * back-office. wp er oeuvres apercu <slug du livre>.
+	 *
+	 * @param array $args Le slug du livre.
+	 */
+	WP_CLI::add_command(
+		'er oeuvres apercu',
+		function ( $args ) {
+			$livre = get_page_by_path( (string) ( $args[0] ?? '' ), OBJECT, 'product' );
+			if ( ! $livre || ! function_exists( 'er_fiche_oeuvre_zone' ) ) {
+				WP_CLI::error( 'Pas de livre à ce slug.' );
+			}
+			ob_start();
+			er_fiche_oeuvre_zone( (int) $livre->ID );
+			WP_CLI::log( (string) preg_replace( '#<datalist id="er-fiche-oeuvres">.*?</datalist>#s', '', (string) ob_get_clean() ) );
 		}
 	);
 

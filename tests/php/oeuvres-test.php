@@ -208,3 +208,11 @@ function test_oeuvres_choix_et_paire() {
 	egal( 0, er_oeuvre_choix_id( 'La Résurrection des dieux' ), 'un titre tapé sans numéro' );
 	egal( '4-9', er_oeuvres_paire( 9, 4 ), 'la paire dans un ordre fixe' );
 }
+
+function test_oeuvres_candidats_pas_les_volumes() {
+	$livres = array(
+		1 => er_test_candidat( 'Красное Колесо – Март Семнадцатого том 1', array( 7 ), 1, array( 'langue' => 'russe' ) ),
+		2 => er_test_candidat( 'Красное Колесо – Март Семнадцатого том 2', array( 7 ), 2, array( 'langue' => 'russe' ) ),
+	);
+	egal( array(), er_oeuvres_candidats_calcul( 1, $livres ), 'deux tomes ne sont pas deux éditions' );
+}
