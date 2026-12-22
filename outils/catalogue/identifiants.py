@@ -20,6 +20,7 @@ première parution, son titre et sa langue originale).
   comme sûr), probable si seul son nom concorde.
 """
 import argparse
+import concurrent.futures
 import json
 import re
 import sys
@@ -337,6 +338,7 @@ def main():
     a.add_argument('--rapport')
     a.add_argument('--limite', type=int, default=0)
     a.add_argument('--pause', type=float, default=0.2)
+    a.add_argument('--ensemble', type=int, default=3)
     args = a.parse_args()
     fiches = json.load(open(args.fiches, encoding='utf-8'))
     personnes = [p for p in fiches.get('personnes', []) if not p.get('wikidata')]
@@ -346,28 +348,29 @@ def main():
     connus = {p['id']: p['wikidata'] for p in fiches.get('personnes', []) if p.get('wikidata')}
     propositions, comptes = [], {}
 
-    for i, p in enumerate(personnes, 1):
-        prop = juger_personne(p, candidats_personne(p))
-        if prop:
-            propositions.append(prop)
-            comptes[('personne', prop['niveau'])] = comptes.get(('personne', prop['niveau']), 0) + 1
-            if prop['niveau'] == 'sur':
-                connus[p['id']] = prop['champs']['er_wikidata']
-        if i % 50 == 0:
-            print(f'{i}/{len(personnes)} personnes', file=sys.stderr, flush=True)
+    # Trois requêtes à la fois au plus (Wikidata en admet cinq par adresse) : les personnes d'abord, parce qu'une
+    # œuvre se reconnaît mieux quand on connaît déjà son auteur.
+    def une_personne(p):
         time.sleep(args.pause)
+        return juger_personne(p, candidats_personne(p))
 
-    for i, o in enumerate(oeuvres, 1):
+    def une_oeuvre(o):
+        time.sleep(args.pause)
         qids = [connus[a] for a in o.get('auteurs', []) if a in connus]
         numeros = [u.split(':', 1)[1] for u in o.get('uniformes', []) if u.startswith('bnf:') and re.fullmatch(r'\d{8}', u.split(':', 1)[1])]
         par_bnf = oeuvres_par_bnf(numeros) if numeros else []
-        prop = juger_oeuvre(o, [] if len(par_bnf) == 1 else candidats_oeuvre(o), qids, par_bnf)
-        if prop:
-            propositions.append(prop)
-            comptes[('oeuvre', prop['niveau'])] = comptes.get(('oeuvre', prop['niveau']), 0) + 1
-        if i % 50 == 0:
-            print(f'{i}/{len(oeuvres)} œuvres', file=sys.stderr, flush=True)
-        time.sleep(args.pause)
+        return juger_oeuvre(o, [] if len(par_bnf) == 1 else candidats_oeuvre(o), qids, par_bnf)
+
+    for genre, fiches_, faire in (('personne', personnes, une_personne), ('oeuvre', oeuvres, une_oeuvre)):
+        with concurrent.futures.ThreadPoolExecutor(max_workers=args.ensemble) as pool:
+            for i, (fiche, prop) in enumerate(zip(fiches_, pool.map(faire, fiches_)), 1):
+                if prop:
+                    propositions.append(prop)
+                    comptes[(genre, prop['niveau'])] = comptes.get((genre, prop['niveau']), 0) + 1
+                    if genre == 'personne' and prop['niveau'] == 'sur':
+                        connus[fiche['id']] = prop['champs']['er_wikidata']
+                if i % 100 == 0:
+                    print(f'{i}/{len(fiches_)} {genre}s', file=sys.stderr, flush=True)
 
     json.dump(propositions, open(args.sortie, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     lignes = ['## Les identifiants proposés (Wikidata)', '',
