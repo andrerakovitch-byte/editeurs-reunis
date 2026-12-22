@@ -608,11 +608,14 @@ if ( defined( 'WP_CLI' ) && WP_CLI ) {
 		WP_CLI::log( sprintf( '%d livres lus (ni revues, ni calendriers, ni objets).', count( $livres ) ) );
 		WP_CLI::log( sprintf( '%d œuvres à plusieurs éditions, %d éditions en tout ; %d groupes portent déjà plusieurs œuvres (à revoir).', count( $r['groupes'] ), $editions, count( $conflits ) ) );
 		WP_CLI::log( sprintf( '%d séries de volumes (même titre de base) laissées à part.', count( $r['volumes'] ) ) );
+		// La limite du regroupement : une édition russe n'est reliée à sa traduction que par son titre français.
+		$sans_fr = count( array_filter( $livres, fn( $l ) => 'russe' === $l['langue'] && '' === trim( (string) $l['fr'] ) ) );
+		WP_CLI::log( sprintf( '%d livres en russe sans titre français connu : leurs traductions ne peuvent pas encore être reconnues.', $sans_fr ) );
 		WP_CLI::log( '' );
 		$posees = 0;
 		foreach ( $r['groupes'] as $g ) {
 			$titres = er_oeuvres_titres( $livres, $g['ids'] );
-			$etat   = count( $g['oeuvres'] ) > 1 ? 'À REVOIR' : ( $g['oeuvres'] ? 'complète' : 'nouvelle' );
+			$etat   = count( $g['oeuvres'] ) > 1 ? 'À REVOIR' : ( $g['oeuvres'] ? 'œuvre existante' : 'à créer' );
 			if ( $poser && count( $g['oeuvres'] ) <= 1 ) {
 				$etat = er_oeuvres_poser_groupe( $livres, $g ) ? 'posée' : 'refusée';
 				$posees += 'posée' === $etat ? 1 : 0;
