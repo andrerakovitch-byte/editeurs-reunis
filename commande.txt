@@ -1,1 +1,3 @@
-Success: À la corbeille : « Sergueï Guriev » (2224).
+oeuvre      67  {"sur":14,"probable":52,"a_voir":1}
+personne   604  {"sur":4,"probable":447,"a_voir":153}
+isbn        16  {"a_voir":16}
