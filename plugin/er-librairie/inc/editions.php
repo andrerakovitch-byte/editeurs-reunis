@@ -22,8 +22,10 @@ defined( 'ABSPATH' ) || exit;
  * @return int[]
  */
 function er_editions_du_livre( $id ) {
-	$ids = er_autres_editions( $id )['editions'];
-	if ( function_exists( 'er_continuer_index' ) && function_exists( 'er_continuer_editions' ) ) {
+	// L'œuvre du livre (oeuvres.php), quand il en a une : ses éditions, telles qu'on les a réunies.
+	$oeuvre = function_exists( 'er_oeuvre_du_livre' ) ? er_oeuvre_du_livre( $id ) : null;
+	$ids    = $oeuvre ? er_oeuvre_editions( $oeuvre->term_id ) : er_autres_editions( $id )['editions'];
+	if ( ! $oeuvre && function_exists( 'er_continuer_index' ) && function_exists( 'er_continuer_editions' ) ) {
 		$ix = er_continuer_index();
 		if ( isset( $ix['livres'][ $id ] ) ) {
 			$ids = array_merge( $ids, er_continuer_editions( $id, $ix )['editions'] );

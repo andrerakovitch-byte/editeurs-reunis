@@ -21,5 +21,7 @@
 		<taxonomy translate="1">langue</taxonomy>
 		<taxonomy translate="1">er_ecriture</taxonomy>
 		<taxonomy translate="1">er_periode</taxonomy>
+		<!-- Une seule fiche par œuvre, ses titres dans les trois langues en champs (inc/oeuvres.php). -->
+		<taxonomy translate="0">er_oeuvre</taxonomy>
 	</taxonomies>
 </wpml-config>

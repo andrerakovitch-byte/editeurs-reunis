@@ -108,7 +108,7 @@ add_filter(
 function er_bo_ordre_sous_menu_livres( $entrees ) {
 	$ordre = array(
 		'edit.php?post_type=product', 'post-new.php?post_type=product', 'taxonomy=product_cat', 'taxonomy=product_tag',
-		'taxonomy=auteur', 'taxonomy=er_editeur', 'taxonomy=er_collection', 'taxonomy=er_sujet', 'taxonomy=er_ecriture',
+		'taxonomy=auteur', 'taxonomy=er_oeuvre', 'taxonomy=er_editeur', 'taxonomy=er_collection', 'taxonomy=er_sujet', 'taxonomy=er_ecriture',
 		'taxonomy=er_periode', 'taxonomy=langue', 'er-couvertures', 'er-phrases',
 	);
 	$rang  = function ( $entree ) use ( $ordre ) {

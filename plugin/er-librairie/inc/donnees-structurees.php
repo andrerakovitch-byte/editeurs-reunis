@@ -200,10 +200,14 @@ function er_ld_livre( $produit ) {
 			$livre[ $propriete ] = array_map( 'er_ld_nom', er_personnes_du_livre( $id, $taxonomie ) );
 		}
 	}
+	// L'œuvre dont ce livre est une édition (oeuvres.php) : ses titres, sa première parution, Wikidata, la BnF.
+	if ( function_exists( 'er_oeuvre_ld' ) ) {
+		$livre['exampleOfWork'] = er_oeuvre_ld( $id );
+	}
 	// Un calendrier, un objet (oeuvres-collectives.php) : un produit, sans ce qui ne se dit que d'un livre.
 	if ( function_exists( 'er_nature_du_livre' ) && er_nature_hors_livre( er_nature_du_livre( $id ) ) ) {
 		$livre['@type'] = 'Product';
-		$livre          = array_diff_key( $livre, array_flip( array( 'isbn', 'author', 'publisher', 'inLanguage', 'datePublished', 'numberOfPages', 'translator', 'editor', 'illustrator', 'contributor' ) ) );
+		$livre          = array_diff_key( $livre, array_flip( array( 'isbn', 'author', 'publisher', 'inLanguage', 'datePublished', 'numberOfPages', 'translator', 'editor', 'illustrator', 'contributor', 'exampleOfWork' ) ) );
 	}
 	// Sans prix (« prix à confirmer »), pas d'offre : une offre à « 0.00 » ou sans prix, Google la refuse ou l'affiche
 	// telle quelle ; un livre seul reste valable (audit du 27 nov. 2026).

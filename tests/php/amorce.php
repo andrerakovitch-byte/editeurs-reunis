@@ -564,6 +564,7 @@ foreach ( array(
 	'plugin/er-librairie/inc/collections.php',
 	'plugin/er-librairie/inc/traducteurs-editeurs.php',
 	'plugin/er-librairie/inc/oeuvres-collectives.php',
+	'plugin/er-librairie/inc/oeuvres.php',
 	'plugin/er-librairie/inc/prix-du-livre.php',
 	'plugin/er-librairie/inc/vente-a-distance.php',
 	'plugin/er-librairie/inc/recherches-vides.php',
