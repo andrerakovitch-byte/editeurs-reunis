@@ -1,6 +1,18 @@
 <!-- wp:template-part {"slug":"header","tagName":"header","className":"er-haut"} /-->
 
 
-<!-- wp:pattern {"slug":"editeurs-reunis/oeuvre"} /-->
+<!-- wp:group {"tagName":"main","className":"er-fiche er-fiche-c er-oeuvre","style":{"spacing":{"padding":{"bottom":"var:preset|spacing|60"}}},"layout":{"type":"constrained"}} -->
+<main class="wp-block-group er-fiche er-fiche-c er-oeuvre" style="padding-bottom:var(--wp--preset--spacing--60)">
+	<!-- wp:group {"align":"full","className":"er-fiche-ariane","layout":{"type":"default"}} -->
+	<div class="wp-block-group alignfull er-fiche-ariane">
+		<!-- wp:editeurs-reunis/fil {"bande":false} /-->
+
+		<!-- wp:woocommerce/store-notices /-->
+	</div>
+	<!-- /wp:group -->
+
+	<!-- wp:er/oeuvre /-->
+</main>
+<!-- /wp:group -->
 
 <!-- wp:template-part {"slug":"footer","tagName":"footer"} /-->

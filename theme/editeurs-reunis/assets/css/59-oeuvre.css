@@ -1,6 +1,6 @@
 /* --------------------------------------------------------------------------
-   La page d'une œuvre (22 déc. 2026, maquette « L'œuvre — page publique » ; patterns/oeuvre.php, er/oeuvre de
-   l'extension). Elle reprend la page d'un livre (38-fiche-c.css, 39-fiche-bas.css) : la bande beige, la tête centrée,
+   La page d'une œuvre (22 déc. 2026, maquette « L'œuvre — page publique » ; templates/taxonomy-er_oeuvre.html, er/oeuvre
+   de l'extension). Elle reprend la page d'un livre (38-fiche-c.css, 39-fiche-bas.css) : la bande beige, la tête centrée,
    le triptyque, puis les modules de « Pour aller plus loin ». Ce qui change :
    - la bande montre les couvertures de ses éditions côte à côte, posées sur une même ligne, chacune avec sa langue
      et son éditeur dessous ;

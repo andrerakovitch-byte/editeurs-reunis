@@ -11,8 +11,8 @@
  * - Chaque édition y renvoie (« Toutes les éditions de l'œuvre », editions.php) ; le plan du site ne la donne qu'à
  *   partir de deux éditions ; les moteurs lisent l'œuvre et la liste de ses éditions (workExample).
  *
- * Le dessin : assets/css/59-oeuvre.css du thème ; le gabarit : templates/taxonomy-er_oeuvre.html, le motif
- * editeurs-reunis/oeuvre.
+ * Le dessin : assets/css/59-oeuvre.css du thème ; le gabarit : templates/taxonomy-er_oeuvre.html (le fil, puis ce
+ * bloc, écrits dans le gabarit même : un nouveau motif du thème ne se voit qu'après un changement de version).
  *
  * @package er-librairie
  */
