@@ -226,7 +226,7 @@ function er_id_fiche( $genre, $n ) {
 function er_id_page( $f ) {
 	if ( $f instanceof WP_Term && 'er_expression' === $f->taxonomy ) {
 		$o = get_term( (int) get_term_meta( $f->term_id, 'er_oeuvre_id', true ), 'er_oeuvre' );
-		return $o instanceof WP_Term && function_exists( 'er_oeuvre_page_lien' ) ? er_oeuvre_page_lien( $o ) : '';
+		return $o instanceof WP_Term ? er_id_page( $o ) : ''; // La page de l'œuvre, ou celle de son livre.
 	}
 	if ( $f instanceof WP_Post && 'er_exemplaire' === $f->post_type ) {
 		$livre = (int) get_post_meta( $f->ID, 'er_livre', true );
