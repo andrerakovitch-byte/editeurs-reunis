@@ -207,7 +207,14 @@ function er_id_fiche( $genre, $n ) {
 		return $t instanceof WP_Term ? $t : null;
 	}
 	$p = get_post( (int) $n );
-	return $p instanceof WP_Post && $p->post_type === $g[1] && 'publish' === $p->post_status ? $p : null;
+	if ( ! $p instanceof WP_Post || $p->post_type !== $g[1] || 'publish' !== $p->post_status ) {
+		return null;
+	}
+	// Un exemplaire n'existe au public que si on l'a voulu (exemplaires.php).
+	if ( 'er_exemplaire' === $p->post_type && ! ( function_exists( 'er_exemplaire_public' ) && er_exemplaire_public( $p->ID ) ) ) {
+		return null;
+	}
+	return $p;
 }
 
 /**

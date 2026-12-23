@@ -308,8 +308,23 @@ function er_donnees_livre( $id ) {
 			'resume'       => $resume,
 			'modifie'      => get_post_modified_time( 'c', true, $id ),
 			'sources'      => er_donnees_sources( get_post( $id ) ),
+			// Le texte qu'il imprime : l'original, ou telle traduction (traductions.php).
+			'traduction'   => er_donnees_traduction( $id ),
 		)
 	);
+}
+
+/**
+ * La traduction d'un livre (traductions.php), en bref ; null s'il n'en a pas.
+ *
+ * @param int $id Le livre.
+ */
+function er_donnees_traduction( $id ) {
+	if ( ! function_exists( 'er_trad_courte' ) || ! taxonomy_exists( ER_TRAD ) ) {
+		return null;
+	}
+	$t = wp_get_post_terms( $id, ER_TRAD );
+	return $t && ! is_wp_error( $t ) ? er_trad_courte( $t[0] ) : null;
 }
 
 /**
@@ -325,7 +340,8 @@ function er_donnees_sources( $objet ) {
 	return array_map(
 		fn( $s ) => array(
 			'champ'  => $s['libelle'],
-			'source' => $s['nom'],
+			'source' => $s['source'],
+			'nom'    => er_prov_titre( $s['nom'] ),
 			'lien'   => $s['lien'],
 			'date'   => $s['date'],
 		),

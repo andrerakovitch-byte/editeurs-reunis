@@ -65,6 +65,8 @@ function test_provenance_les_adresses_et_les_phrases() {
 	egal( 'd’Open Library', er_prov_de( 'Open Library' ) );
 	egal( 'de l’ancien site', er_prov_de( 'l’ancien site' ) );
 	egal( 'de la saisie de l’équipe', er_prov_de( 'la saisie de l’équipe' ) );
+	egal( 'Catalogue de la BnF', er_prov_titre( 'le catalogue de la BnF' ) );
+	egal( 'Ancien site', er_prov_titre( 'l’ancien site' ) );
 	egal( 'De Wikidata (Q34474), sûre', er_prov_phrase( array( 's' => 'wikidata', 'r' => 'Q34474', 'c' => 'sure', 'p' => 0, 'd' => '' ) ) );
 	egal( 'Du catalogue de la BnF, sûre', er_prov_phrase( array( 's' => 'bnf', 'r' => 'https://catalogue.bnf.fr/x', 'c' => 'sure', 'p' => 0, 'd' => '' ) ) );
 }

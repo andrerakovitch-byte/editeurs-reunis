@@ -3,7 +3,8 @@
  * Les exports du catalogue (22 déc. 2026, « fais les 3 », André) : ce que d'autres systèmes téléchargent, à des
  * adresses stables, /donnees/<nom>.<format>.
  *
- * - livres, oeuvres, personnes : en CSV (RFC 4180, UTF-8, virgules) et en JSON, tirés de donnees.php ;
+ * - livres, oeuvres, personnes, traductions : en CSV (RFC 4180, UTF-8, virgules) et en JSON, tirés de donnees.php
+ *   (et de traductions.php) ;
  * - unimarc.xml : les livres en UNIMARC (MARCXML), pour les catalogues des bibliothèques (Koha, PMB, MarcEdit) ;
  * - onix.xml : les titres d'YMCA-Press qui ont un ISBN, en ONIX 3.0, pour le commerce du livre (Dilicom, Electre) ;
  * - wikidata.txt : les éditions d'YMCA-Press à créer dans Wikidata, en QuickStatements, pour celles dont l'œuvre a
@@ -33,6 +34,8 @@ function er_exports_liste() {
 		'oeuvres.json'   => __( 'Les œuvres, en JSON.', 'er-librairie' ),
 		'personnes.csv'  => __( 'Les personnes : noms, dates, livres et rencontres, Wikidata, BnF, VIAF, IdRef, ISNI.', 'er-librairie' ),
 		'personnes.json' => __( 'Les personnes, en JSON.', 'er-librairie' ),
+		'traductions.csv'  => __( 'Les traductions : le texte d’une œuvre dans une langue, ses traducteurs, ses éditions (le modèle IFLA LRM).', 'er-librairie' ),
+		'traductions.json' => __( 'Les traductions, en JSON.', 'er-librairie' ),
 		'unimarc.xml'    => __( 'Les livres en UNIMARC (MARCXML), pour les catalogues des bibliothèques.', 'er-librairie' ),
 		'onix.xml'       => __( 'Les titres d’YMCA-Press en ONIX 3.0, pour le commerce du livre.', 'er-librairie' ),
 		'wikidata.txt'   => __( 'Les éditions d’YMCA-Press à créer dans Wikidata (QuickStatements).', 'er-librairie' ),
@@ -175,6 +178,9 @@ function er_exports_construire( $nom ) {
 		case 'personnes':
 			$lignes = array_map( 'er_donnees_personne', er_exports_personnes() );
 			return 'csv' === $format ? er_exports_csv( array_map( 'er_exports_ligne_personne', $lignes ) ) : er_exports_json( $lignes );
+		case 'traductions':
+			$lignes = function_exists( 'er_trad_toutes' ) ? array_map( 'er_trad_donnees', er_trad_toutes() ) : array();
+			return 'csv' === $format ? er_exports_csv( array_map( 'er_exports_ligne_traduction', $lignes ) ) : er_exports_json( $lignes );
 		case 'unimarc':
 			return er_exports_unimarc( array_map( 'er_donnees_livre', er_exports_livres() ) );
 		case 'onix':
@@ -330,6 +336,8 @@ function er_exports_ligne_livre( $d ) {
 		'oeuvre_titre'      => $d['oeuvre']['titre'] ?? '',
 		'oeuvre_url'        => $d['oeuvre']['url'] ?? '',
 		'oeuvre_wikidata'   => $d['oeuvre']['wikidata'] ?? '',
+		'traduction'        => $d['traduction']['nom'] ?? '',
+		'traduction_uri'    => $d['traduction']['uri'] ?? '',
 		'rayons'            => implode( ' ; ', $d['rayons'] ),
 		'sujets'            => implode( ' ; ', $d['sujets'] ),
 		'prix'              => null === $d['prix'] ? '' : number_format( (float) $d['prix'], 2, '.', '' ),
@@ -362,6 +370,27 @@ function er_exports_ligne_oeuvre( $d ) {
 		'wikidata'          => $d['wikidata'],
 		'bnf'               => $d['bnf'],
 		'editions'          => implode( ' ; ', $d['editions'] ),
+	);
+}
+
+/**
+ * Une traduction en ligne de CSV.
+ *
+ * @param array $d La traduction (er_trad_donnees).
+ */
+function er_exports_ligne_traduction( $d ) {
+	return array(
+		'id'                    => $d['id'],
+		'uri'                   => $d['uri'],
+		'nom'                   => $d['nom'],
+		'oeuvre'                => $d['oeuvre']['titre'] ?? '',
+		'oeuvre_uri'            => $d['oeuvre']['uri'] ?? '',
+		'langues'               => implode( '+', $d['langues'] ),
+		'texte_original'        => $d['original'],
+		'texte'                 => $d['texte'],
+		'traducteurs'           => er_exports_noms( $d['traducteurs'] ),
+		'traducteurs_wikidata'  => er_exports_noms( $d['traducteurs'], 'wikidata' ),
+		'editions'              => implode( '|', wp_list_pluck( $d['editions'], 'uri' ) ),
 	);
 }
 

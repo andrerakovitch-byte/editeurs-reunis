@@ -437,6 +437,16 @@ function er_prov_de( $nom ) {
 }
 
 /**
+ * Le nom d'une source comme un titre, sans son article : « Catalogue de la BnF », « Sudoc », « Ancien site ».
+ *
+ * @param string $nom Le nom de la source (er_prov_sources()).
+ */
+function er_prov_titre( $nom ) {
+	$t = preg_replace( '/^(le |la |les |l’|l\')/u', '', $nom );
+	return mb_strtoupper( mb_substr( $t, 0, 1 ) ) . mb_substr( $t, 1 );
+}
+
+/**
  * Une valeur notée, en une phrase pour le back-office : « De Wikidata (Q34474), vérifiée par l'équipe, par André,
  * le 23 décembre 2026 » ; « Saisie par André, le 23 décembre 2026 ».
  *

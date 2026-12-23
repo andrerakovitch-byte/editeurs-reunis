@@ -172,6 +172,7 @@ class WP_Post {
 	public $post_excerpt = '';
 	public $post_content = '';
 	public $post_type    = '';
+	public $post_status  = 'publish';
 	public function __construct( $champs = array() ) {
 		foreach ( $champs as $k => $v ) {
 			$this->$k = $v;
@@ -202,6 +203,11 @@ function er_test_article( $id, $champs ) {
 	);
 }
 
+if ( ! function_exists( 'get_post_status' ) ) {
+	function get_post_status( $id = 0 ) {
+		return $GLOBALS['er_test_articles'][ $id ]['post']->post_status ?? false;
+	}
+}
 function get_post_type( $id = 0 ) {
 	return $GLOBALS['er_test_articles'][ $id ]['post']->post_type ?? '';
 }
@@ -603,6 +609,8 @@ foreach ( array(
 	'plugin/er-librairie/inc/identifiants-perennes.php',
 	'plugin/er-librairie/inc/rapprochement.php',
 	'plugin/er-librairie/inc/provenance.php',
+	'plugin/er-librairie/inc/traductions.php',
+	'plugin/er-librairie/inc/exemplaires.php',
 	'plugin/er-librairie/inc/personnes.php',
 	'plugin/er-librairie/inc/intervenants.php',
 	'plugin/er-librairie/inc/journal-auteurs.php',
