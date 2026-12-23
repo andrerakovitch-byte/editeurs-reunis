@@ -1,1 +1,1 @@
-Success: 844 candidats demandés à Wikidata, 744 avec au moins une année ; 557 propositions complétées.
+Success: 345 livres, 580 champs dont la source est connue (rien d’écrit : « appliquer » pour le faire).
