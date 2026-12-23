@@ -478,6 +478,24 @@ function er_donnees_tete() {
 			'locale'      => $locales[ $langue ] ?? 'fr_FR',
 		);
 	}
+	// Une vidéo ou un podcast : sa description seulement (son aperçu de partage vient du thème, inc/image-partage.php).
+	if ( is_singular( 'er_media' ) ) {
+		$p = get_queried_object();
+		if ( ! $p instanceof WP_Post ) {
+			return array();
+		}
+		$texte = has_excerpt( $p ) ? html_entity_decode( wp_strip_all_tags( $p->post_excerpt ), ENT_QUOTES, 'UTF-8' ) : '';
+		if ( '' === $texte && function_exists( 'er_media_texte_minute' ) && function_exists( 'er_vid_transcription' ) ) {
+			$minute = er_media_texte_minute( $p->ID );
+			$texte  = $minute ? str_replace( "\n\n", ' ', er_vid_transcription( $minute ) ) : '';
+		}
+		return array(
+			'canonique'   => '',
+			'description' => '' !== $texte ? er_donnees_court( str_replace( '*', '', $texte ), 200 ) : '',
+			'og'          => array(),
+			'locale'      => $locales[ $langue ] ?? 'fr_FR',
+		);
+	}
 	// Un article du journal, une exposition (23 déc. 2026) : leur description et leur aperçu de partage. L'adresse de
 	// référence d'une page seule, WordPress la donne déjà.
 	if ( is_singular( array( 'post', 'er_exposition' ) ) ) {
@@ -532,6 +550,9 @@ add_action(
 		}
 		if ( '' !== $t['description'] ) {
 			echo '<meta name="description" content="' . esc_attr( $t['description'] ) . '">' . "\n";
+		}
+		if ( ! $t['og'] ) {
+			return; // L'aperçu de partage vient d'ailleurs (une vidéo : le thème).
 		}
 		$og = array_merge(
 			array(

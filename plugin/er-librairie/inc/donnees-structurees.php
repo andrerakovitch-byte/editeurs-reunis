@@ -407,6 +407,7 @@ function er_ld_rencontre( $post ) {
 			);
 		}
 		$donnees['workFeatured'] = er_ld_expo_oeuvres( $id, $intervenants );
+		$donnees['about']        = er_ld_expo_artistes( $id, true );
 		$donnees['keywords']     = er_ld_mots( $id, array( 'er_technique', 'er_sujet' ) );
 	}
 	$billet = function_exists( 'er_evt_billet' ) ? er_evt_billet( $id ) : null;
@@ -501,13 +502,27 @@ function er_ld_article( $post ) {
 }
 
 /**
- * Les artistes d'une exposition : ses auteurs (la boîte « Auteurs »), chacun avec sa page et ses référentiels.
+ * Les artistes d'une exposition : les personnes de la ligne des artistes (« Paul Kichilov ») parmi ses auteurs (la
+ * boîte « Auteurs », qui compte aussi ceux dont elle parle : Pasternak pour les gravures du Docteur Jivago), chacun
+ * avec sa page et ses référentiels ; ou bien, sans ligne, tous ses auteurs. Les autres sont ce dont elle parle.
  *
- * @param int $id L'exposition.
+ * @param int  $id    L'exposition.
+ * @param bool $autres Les autres personnes, plutôt que les artistes.
  */
-function er_ld_expo_artistes( $id ) {
+function er_ld_expo_artistes( $id, $autres = false ) {
 	$termes = wp_get_post_terms( $id, 'auteur' );
-	return array_values( array_map( 'er_ld_nom', is_wp_error( $termes ) ? array() : $termes ) );
+	$termes = is_wp_error( $termes ) ? array() : $termes;
+	$ligne  = trim( (string) get_post_meta( $id, 'er_artistes', true ) );
+	$noms   = '' !== $ligne ? array_filter( array_map( 'trim', preg_split( '/,|\s+et\s+/u', $ligne ) ) ) : array();
+	$ids    = array();
+	foreach ( $noms as $nom ) {
+		$p = function_exists( 'er_personne_trouver' ) ? er_personne_trouver( $nom ) : null;
+		if ( $p ) {
+			$ids[] = (int) $p->term_id;
+		}
+	}
+	$garder = array_filter( $termes, fn( $t ) => ( '' === $ligne || in_array( (int) $t->term_id, $ids, true ) ) !== $autres );
+	return array_values( array_map( 'er_ld_nom', $garder ) );
 }
 
 /**

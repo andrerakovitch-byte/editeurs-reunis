@@ -178,7 +178,8 @@ function er_vid_objet( $v ) {
 	$yt       = (string) ( $v['youtube'] ?? '' );
 	$extraits = $texte ? er_vid_extraits( $texte, $adresse ) : array();
 	$transcr  = $texte ? er_vid_transcription( $texte, $langue ) : '';
-	$desc     = trim( (string) ( $v['description'] ?? '' ) );
+	// Les titres d'œuvres du chapô sont entre astérisques (*L'Archipel du Goulag*) : pas dans les données.
+	$desc     = trim( str_replace( '*', '', (string) ( $v['description'] ?? '' ) ) );
 	if ( '' === $desc && '' !== $transcr ) {
 		$desc = function_exists( 'er_donnees_court' ) ? er_donnees_court( str_replace( "\n\n", ' ', $transcr ), 300 ) : mb_substr( $transcr, 0, 300 );
 	}
@@ -186,7 +187,7 @@ function er_vid_objet( $v ) {
 	$objet     = array(
 		'@type'        => 'VideoObject',
 		'@id'          => '' !== $adresse ? $adresse . '#video' . ( '' !== $yt ? '-' . $yt : '' ) : '',
-		'name'         => (string) ( $v['nom'] ?? '' ),
+		'name'         => str_replace( '*', '', (string) ( $v['nom'] ?? '' ) ),
 		'description'  => $desc,
 		'url'          => $adresse,
 		'thumbnailUrl' => $vignettes,
@@ -211,7 +212,8 @@ function er_vid_objet( $v ) {
 			$objet['subtitleLanguage'] = $autres;
 		}
 	}
-	if ( ! $extraits && ! empty( $v['cherchable'] ) && '' !== $adresse && $duree >= 120 ) {
+	// Une durée inconnue (un enregistrement de rencontre sans texte) : une rencontre dure plus de deux minutes.
+	if ( ! $extraits && ! empty( $v['cherchable'] ) && '' !== $adresse && ( $duree >= 120 || $duree <= 0 ) ) {
 		$objet['potentialAction'] = array(
 			'@type'             => 'SeekToAction',
 			'target'            => $adresse . ( false === strpos( $adresse, '?' ) ? '?' : '&' ) . 't={seek_to_second_number}',

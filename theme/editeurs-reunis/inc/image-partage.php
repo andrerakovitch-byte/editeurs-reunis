@@ -370,7 +370,7 @@ function er_partage_balises() {
 	$local_t = function_exists( 'er_media_en_langue' ) ? er_media_en_langue( $p->ID, 'titre', $langue ) : '';
 	$local_c = function_exists( 'er_media_en_langue' ) ? er_media_en_langue( $p->ID, 'chapo', $langue ) : '';
 	$titre   = '' !== $local_t ? str_replace( '*', '', $local_t ) : $titre;
-	$chapo   = '' !== $local_c ? str_replace( '*', '', $local_c ) : $chapo;
+	$chapo   = str_replace( '*', '', '' !== $local_c ? $local_c : $chapo ); // Les titres d'œuvres entre astérisques.
 	$image   = er_partage_image( $p );
 	$balises = array(
 		'og:type'      => 'video.other',
