@@ -381,6 +381,7 @@ function er_exports_ligne_personne( $d ) {
 		'mort'           => $d['mort'],
 		'lieu_mort'      => $d['lieu_mort'],
 		'livres'         => $d['livres'],
+		'rencontres'     => $d['rencontres'] ?? 0,
 		'wikidata'       => $d['wikidata'],
 		'bnf'            => $d['bnf'],
 		'viaf'           => $d['viaf'],
