@@ -52,4 +52,4 @@
   1  rattachée
  37  présentation
  14  fiche complétée
-Success: Rien n’a changé ; avec « appliquer », c’est fait.
+Success: Les auteurs des articles sont des données.
