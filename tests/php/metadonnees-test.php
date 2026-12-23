@@ -99,7 +99,7 @@ function test_videos_l_objet_video() {
  * @param array $lignes [ nom, texte ].
  */
 function er_test_blocs( $lignes ) {
-	return array_map( fn( $l ) => array( 'nom' => $l[0], 'texte' => $l[1], 'bloc' => array( 'innerHTML' => '<p>' . $l[1] . '</p>' ) ), $lignes );
+	return array_map( fn( $l ) => array( 'nom' => $l[0], 'texte' => $l[1], 'html' => '<p>' . $l[1] . '</p>', 'bloc' => array( 'innerHTML' => '<p>' . $l[1] . '</p>' ) ), $lignes );
 }
 
 function test_journal_la_presentation_de_qui_signe() {
@@ -125,12 +125,19 @@ function test_journal_la_presentation_de_qui_signe() {
 		)
 	);
 	egal( array(), er_jnl_bio_rangs( $legende, 'Yves Hamant' ), 'la légende d’une photo' );
+	$melange = er_test_blocs( array( array( 'core/paragraph', 'Yves Hamant. Photographies prises à Zagorsk en 1966. Professeur émérite d’études slaves, Yves Hamant fut le premier traducteur.' ) ) );
+	egal( array(), er_jnl_bio_rangs( $melange, 'Yves Hamant' ), 'une légende mêlée à la présentation : on n’y touche pas' );
+	$citation = er_test_blocs( array( array( 'core/paragraph', str_repeat( 'Le texte. ', 12 ) ), array( 'core/quote', $bio ), array( 'core/image', '' ) ) );
+	egal( array( 1 ), er_jnl_bio_rangs( $citation, 'Georges Nivat' ), 'une présentation en citation, son portrait après' );
 	$sans  = er_jnl_sans_bio( $blocs, array( 4, 5 ) );
 	egal( 3, count( $sans ), 'le filet part avec elle' );
 }
 
 function test_journal_la_presentation_en_texte() {
 	egal( "Georges Nivat, traducteur de *Docteur Jivago*.\nGenève\n\nSite internet", er_jnl_bio_texte( array( '<p>Georges Nivat , traducteur de <em>Docteur Jivago</em>.<br>Genève</p>', '<p>Site internet</p>' ) ) );
+	egal( 'Yves Hamant, premier traducteur de *L’Archipel du goulag*, a été un maillon.', er_jnl_bio_texte( array( '<p><em>Yves Hamant, premier traducteur de </em>L’Archipel du goulag<em>, a été un maillon.</em></p>' ) ), 'tout en italique : le titre seul y reste' );
+	egal( 'Cécile Vaissié est professeur des universités à Rennes 2.', er_jnl_bio_texte( array( '<p><em>Cécile Vaissié est professeur des universités à Rennes 2.</em></p>' ) ) );
+	egal( "Un.\n\nDeux.", er_jnl_bio_texte( array( '<blockquote class="wp-block-quote"><p>Un.</p><p>Deux.</p></blockquote>' ) ), 'une citation, paragraphe par paragraphe' );
 	vrai( er_jnl_cyrillique( 'Никита Струве, издатель' ), 'en russe' );
 	vrai( ! er_jnl_cyrillique( 'Nikita Struve, éditeur' ), 'en français' );
 }

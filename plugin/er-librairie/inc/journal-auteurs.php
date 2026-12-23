@@ -27,6 +27,11 @@ const ER_JNL_PAS_UNE_BIO = '/^\s*(\[\d+\]|\(\d+\)|\d+[.)]\s|\*|notes?\b|sources?
  * Les mots qui disent qui est quelqu'un : un paragraphe qui nomme la signature sans aucun d'eux n'est pas sa
  * présentation (une date, une référence, une légende).
  */
+/**
+ * Une légende de photo, pas une présentation.
+ */
+const ER_JNL_LEGENDE = '/photograph|\bici au\b|tenant un|sur la photo|de gauche à droite/iu';
+
 const ER_JNL_MOTS_BIO = '/\b(est|fut|était|a été|né|née|professeure?|maître de conférences?|agrégée?|docteure?|historienne?|traductrice|traducteur|slavisante?|écrivaine?|poète|poétesse|philosophe|journaliste|universitaire|essayiste|prêtre|autrice|auteure?|chercheuse|chercheur|critique|membre|spécialiste|directrice|directeur|enseigne|ancienne? élève)\b/iu';
 
 /**
@@ -41,9 +46,12 @@ function er_jnl_blocs( $contenu ) {
 		if ( null === $b['blockName'] && '' === trim( (string) $b['innerHTML'] ) ) {
 			continue;
 		}
+		// Le bloc entier (une citation garde ses paragraphes dans ses blocs intérieurs).
+		$html    = null === $b['blockName'] ? (string) $b['innerHTML'] : serialize_block( $b );
 		$blocs[] = array(
 			'nom'   => (string) $b['blockName'],
-			'texte' => trim( preg_replace( '/\s+/u', ' ', html_entity_decode( wp_strip_all_tags( (string) $b['innerHTML'] ), ENT_QUOTES, 'UTF-8' ) ) ),
+			'texte' => trim( preg_replace( '/\s+/u', ' ', html_entity_decode( wp_strip_all_tags( $html ), ENT_QUOTES, 'UTF-8' ) ) ),
+			'html'  => $html,
 			'bloc'  => $b,
 		);
 	}
@@ -51,7 +59,7 @@ function er_jnl_blocs( $contenu ) {
 }
 
 /**
- * Les blocs qui présentent qui signe, à la fin du texte : le dernier paragraphe des douze derniers blocs qui nomme la
+ * Les blocs qui présentent qui signe, à la fin du texte : le dernier paragraphe (ou la citation) des douze derniers blocs qui nomme la
  * signature au début (dans ses deux cents premiers signes) et dit qui elle est, puis les paragraphes courts qui le
  * suivent (trois cents signes au plus : un site, une dernière parution), jusqu'au premier qui n'en est pas un. Pas un paragraphe qui suit une image
  * (sa légende), ni une note.
@@ -69,7 +77,7 @@ function er_jnl_bio_rangs( $blocs, $signature ) {
 	$debut = null;
 	for ( $i = $n - 1; $i >= max( 0, $n - 12 ); $i-- ) {
 		$b = $blocs[ $i ];
-		if ( 'core/paragraph' !== $b['nom'] || mb_strlen( $b['texte'] ) < 60 || mb_strlen( $b['texte'] ) > 1500 || preg_match( ER_JNL_PAS_UNE_BIO, $b['texte'] ) ) {
+		if ( ! in_array( $b['nom'], array( 'core/paragraph', 'core/quote' ), true ) || mb_strlen( $b['texte'] ) < 60 || mb_strlen( $b['texte'] ) > 1500 || preg_match( ER_JNL_PAS_UNE_BIO, $b['texte'] ) || preg_match( ER_JNL_LEGENDE, $b['texte'] ) ) {
 			continue;
 		}
 		if ( $i > 0 && in_array( $blocs[ $i - 1 ]['nom'], array( 'core/image', 'core/gallery' ), true ) ) {
@@ -105,22 +113,63 @@ function er_jnl_bio_rangs( $blocs, $signature ) {
 
 /**
  * Des paragraphes en texte pour er_bio : l'italique entre astérisques (*un titre*), un retour à la ligne gardé, un
- * paragraphe par bloc, séparés d'une ligne vide (er_jnl_bio_html les remet en paragraphes).
+ * paragraphe par paragraphe, séparés d'une ligne vide (er_jnl_bio_html les remet en paragraphes). Une présentation
+ * toute en italique (l'usage de Wix) repasse en romain, et ce qui y était en romain (un titre) passe en italique.
  *
- * @param string[] $html Les paragraphes, en HTML.
+ * @param string[] $html Les blocs, en HTML.
  */
 function er_jnl_bio_texte( $html ) {
 	$paragraphes = array();
 	foreach ( $html as $h ) {
-		$t = preg_replace( '#<(em|i)\b[^>]*>(.*?)</\1>#su', '*$2*', (string) $h );
-		$t = preg_replace( '#<br\s*/?>#i', "\n", $t );
-		$t = html_entity_decode( wp_strip_all_tags( $t ), ENT_QUOTES, 'UTF-8' );
-		$t = trim( preg_replace( array( '/[ \t]+/u', '/ *\n */u', '/\*\s*\*/u', '/\s+([,.;:])/u' ), array( ' ', "\n", '', '$1' ), $t ) );
-		if ( '' !== $t ) {
-			$paragraphes[] = $t;
+		foreach ( preg_split( '#</p>#i', (string) $h ) as $p ) {
+			$t = er_jnl_bio_paragraphe( $p );
+			if ( '' !== $t ) {
+				$paragraphes[] = $t;
+			}
 		}
 	}
 	return implode( "\n\n", $paragraphes );
+}
+
+/**
+ * Un paragraphe en texte (er_jnl_bio_texte).
+ *
+ * @param string $h Le paragraphe, en HTML.
+ */
+function er_jnl_bio_paragraphe( $h ) {
+	// strip_tags et non wp_strip_all_tags, qui rogne les espaces : entre deux morceaux, elles comptent.
+	$nu   = fn( $x ) => html_entity_decode( strip_tags( preg_replace( '#<br\s*/?>#i', "\n", (string) $x ) ), ENT_QUOTES, 'UTF-8' ); // phpcs:ignore WordPress.WP.AlternativeFunctions.strip_tags_strip_tags
+	$tout = trim( preg_replace( '/\s+/u', ' ', $nu( $h ) ) );
+	if ( '' === $tout ) {
+		return '';
+	}
+	$morceaux = preg_split( '#(<(?:em|i)\b[^>]*>.*?</(?:em|i)>)#su', (string) $h, -1, PREG_SPLIT_DELIM_CAPTURE | PREG_SPLIT_NO_EMPTY );
+	$italique = 0;
+	$premier  = null;
+	foreach ( $morceaux as $m ) {
+		$penche = (bool) preg_match( '#^<(em|i)\b#i', $m );
+		if ( null === $premier && preg_match( '/\p{L}/u', $nu( $m ) ) ) {
+			$premier = $penche;
+		}
+		if ( $penche ) {
+			$italique += mb_strlen( trim( $nu( $m ) ) );
+		}
+	}
+	// Toute en italique : elle commence en italique, et l'italique en fait plus de la moitié.
+	$inverser = $premier && $italique > 0.5 * mb_strlen( $tout );
+	$t        = '';
+	foreach ( $morceaux as $m ) {
+		$texte  = $nu( $m );
+		$penche = (bool) preg_match( '#^<(em|i)\b#i', $m );
+		if ( $penche !== $inverser && preg_match( '/\p{L}{2,}/u', $texte ) ) {
+			// En italique : ce qu'il faut distinguer, ses espaces gardées autour.
+			preg_match( '/^(\s*)(.*?)(\s*)$/su', $texte, $e );
+			$t .= $e[1] . '*' . $e[2] . '*' . $e[3];
+		} else {
+			$t .= $texte;
+		}
+	}
+	return trim( preg_replace( array( '/[ \t]+/u', '/ *\n */u', '/\*\s*\*/u', '/\s+([,.;:])/u' ), array( ' ', "\n", '', '$1' ), $t ) );
 }
 
 /**
@@ -234,7 +283,7 @@ if ( defined( 'WP_CLI' ) && WP_CLI ) {
 					$blocs = er_jnl_blocs( $p->post_content );
 					$rangs = er_jnl_bio_rangs( $blocs, $nom );
 					if ( $rangs ) {
-						$bio = er_jnl_bio_texte( array_map( fn( $i ) => (string) $blocs[ $i ]['bloc']['innerHTML'], $rangs ) );
+						$bio = er_jnl_bio_texte( array_map( fn( $i ) => (string) $blocs[ $i ]['html'], $rangs ) );
 						$lignes[] = 'présentation : « ' . mb_substr( str_replace( "\n", ' ', $bio ), 0, 110 ) . '… »';
 						++$comptes['présentation'];
 						if ( $appliquer ) {
