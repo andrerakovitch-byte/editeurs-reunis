@@ -335,9 +335,10 @@ if ( defined( 'WP_CLI' ) && WP_CLI ) {
 				$compte[ $r['fait'] ] = ( $compte[ $r['fait'] ] ?? 0 ) + 1;
 				if ( 'deja' !== $r['fait'] ) {
 					$lignes[ $r['fait'] ][] = sprintf(
-						'    %s (%d rencontres)%s',
+						'    %s (%d %s)%s',
 						html_entity_decode( $t->name, ENT_QUOTES, 'UTF-8' ),
 						(int) $t->count,
+						1 < (int) $t->count ? 'rencontres' : 'rencontre',
 						$r['personne'] && 'creer' !== $r['fait'] ? ' → ' . html_entity_decode( $r['personne']->name, ENT_QUOTES, 'UTF-8' ) : ''
 					);
 				}
