@@ -7,7 +7,8 @@
  * probables et à voir, elles attendent ici qu'un humain les valide. Les ISBN à revoir des notices (BnF, Sudoc :
  * notices.php) arrivent dans la même file.
  *
- * - « Valider » remplit les champs vides (Wikidata, BnF, VIAF, IdRef, ISNI ; pour une œuvre, aussi sa première
+ * - « Valider » remplit les champs vides (Wikidata, BnF, VIAF, IdRef, ISNI, les années de naissance et de mort ; pour
+ *   une œuvre, aussi sa première
  *   parution, sa langue et son titre originaux) ; une valeur déjà saisie n'est remplacée que si l'on coche sa case.
  * - « Non » est retenu (er_ident_refus) : le même candidat ne sera plus proposé pour cette fiche. La mémoire des
  *   décisions, un axe de Berdiaev.
@@ -35,9 +36,12 @@ function er_ident_champs( $genre ) {
 	);
 	if ( 'personne' === $genre ) {
 		return $communs + array(
-			'er_viaf'  => __( 'VIAF', 'er-librairie' ),
-			'er_idref' => __( 'IdRef', 'er-librairie' ),
-			'er_isni'  => __( 'ISNI', 'er-librairie' ),
+			'er_viaf'      => __( 'VIAF', 'er-librairie' ),
+			'er_idref'     => __( 'IdRef', 'er-librairie' ),
+			'er_isni'      => __( 'ISNI', 'er-librairie' ),
+			// Les années seulement (23 déc. 2026) : le jour et le lieu restent à saisir, Wikidata n'en dit pas assez sûr.
+			'er_naissance' => __( 'Naissance', 'er-librairie' ),
+			'er_deces'     => __( 'Mort', 'er-librairie' ),
 		);
 	}
 	if ( 'oeuvre' === $genre ) {
@@ -120,6 +124,117 @@ function er_ident_poser( $p ) {
 }
 
 /**
+ * La fiche dit-elle déjà ce que propose Wikidata ? Le même identifiant sous une autre forme (un lien, « cb » ou non),
+ * ou, pour une naissance ou une mort, la même année dans le texte saisi (« Kislovodsk, 11 décembre 1918 » pour 1918).
+ *
+ * @param string $cle    Le champ.
+ * @param string $avant  Ce que la fiche porte.
+ * @param string $valeur Ce que propose Wikidata.
+ */
+function er_ident_deja( $cle, $avant, $valeur ) {
+	$avant  = trim( (string) $avant );
+	$valeur = trim( (string) $valeur );
+	if ( '' === $avant ) {
+		return false;
+	}
+	if ( $avant === $valeur ) {
+		return true;
+	}
+	if ( 'er_wikidata' === $cle ) {
+		return er_donnees_qid( $avant ) === $valeur;
+	}
+	if ( 'er_bnf' === $cle ) {
+		return er_donnees_bnf( $avant ) === er_donnees_bnf( $valeur );
+	}
+	if ( in_array( $cle, array( 'er_naissance', 'er_deces' ), true ) && preg_match( '/^\d{4}$/', $valeur ) ) {
+		return (bool) preg_match( '/(?<!\d)' . $valeur . '(?!\d)/', $avant );
+	}
+	return false;
+}
+
+/**
+ * L'année d'une liste de dates de Wikidata (« 1918-12-11T00:00:00Z ») quand elles n'en donnent qu'une ; vide si elles
+ * se contredisent (deux années : à un humain de trancher), ou avant l'an 1000.
+ *
+ * @param string[] $dates Les dates.
+ */
+function er_ident_annee_unique( $dates ) {
+	$annees = array();
+	foreach ( (array) $dates as $d ) {
+		if ( preg_match( '/^\s*(-?)(\d{4})-\d\d-\d\d/', (string) $d, $m ) && '' === $m[1] && (int) $m[2] >= 1000 ) {
+			$annees[ $m[2] ] = true;
+		}
+	}
+	return 1 === count( $annees ) ? (string) array_key_first( $annees ) : '';
+}
+
+/**
+ * Ajoute à une proposition les années de ses candidats (naissance, mort), sans écraser ce qu'elle porte déjà.
+ *
+ * @param array $p      La proposition (genre personne).
+ * @param array $annees QID → [ er_naissance => année, er_deces => année ].
+ * @return array
+ */
+function er_ident_avec_annees( $p, $annees ) {
+	$qid = (string) ( $p['candidat']['qid'] ?? '' );
+	if ( isset( $annees[ $qid ] ) ) {
+		$p['champs'] = (array) ( $p['champs'] ?? array() ) + array_filter( $annees[ $qid ], 'strlen' );
+	}
+	foreach ( (array) ( $p['autres'] ?? array() ) as $i => $a ) {
+		$q = (string) ( $a['qid'] ?? '' );
+		if ( isset( $annees[ $q ] ) ) {
+			$p['autres'][ $i ]['champs'] = (array) ( $a['champs'] ?? array() ) + array_filter( $annees[ $q ], 'strlen' );
+		}
+	}
+	return $p;
+}
+
+/**
+ * Les années de naissance et de mort de personnes, demandées à Wikidata (SPARQL), cent par cent.
+ *
+ * @param string[] $qids Les identifiants.
+ * @return array QID → [ er_naissance => année, er_deces => année ] ; null si Wikidata ne répond pas.
+ */
+function er_ident_annees_wikidata( $qids ) {
+	$annees = array();
+	foreach ( array_chunk( array_values( array_unique( array_filter( $qids ) ) ), 100 ) as $paquet ) {
+		$requete = 'SELECT ?item ?n ?m WHERE { VALUES ?item { ' . implode( ' ', array_map( fn( $q ) => 'wd:' . preg_replace( '/[^Q0-9]/', '', $q ), $paquet ) ) . ' } '
+			. 'OPTIONAL { ?item wdt:P569 ?n } OPTIONAL { ?item wdt:P570 ?m } }';
+		$reponse = wp_remote_post(
+			'https://query.wikidata.org/sparql',
+			array(
+				'timeout' => 60,
+				'headers' => array(
+					'Accept'     => 'application/sparql-results+json',
+					'User-Agent' => 'EditeursReunis/1.0 (' . home_url( '/' ) . ')',
+				),
+				'body'    => array( 'query' => $requete ),
+			)
+		);
+		if ( is_wp_error( $reponse ) || 200 !== (int) wp_remote_retrieve_response_code( $reponse ) ) {
+			return null;
+		}
+		$dates = array();
+		foreach ( (array) ( json_decode( wp_remote_retrieve_body( $reponse ), true )['results']['bindings'] ?? array() ) as $l ) {
+			$q = basename( (string) ( $l['item']['value'] ?? '' ) );
+			foreach ( array( 'n' => 'er_naissance', 'm' => 'er_deces' ) as $var => $cle ) {
+				if ( isset( $l[ $var ]['value'] ) ) {
+					$dates[ $q ][ $cle ][] = $l[ $var ]['value'];
+				}
+			}
+		}
+		foreach ( $paquet as $q ) {
+			$annees[ $q ] = array(
+				'er_naissance' => er_ident_annee_unique( $dates[ $q ]['er_naissance'] ?? array() ),
+				'er_deces'     => er_ident_annee_unique( $dates[ $q ]['er_deces'] ?? array() ),
+			);
+		}
+		sleep( 1 );
+	}
+	return $annees;
+}
+
+/**
  * Valide une proposition : remplit les champs vides de la fiche, et ceux qu'on a cochés.
  *
  * @param string   $genre     personne, oeuvre ou isbn.
@@ -169,7 +284,7 @@ function er_ident_valider( $genre, $id, $choix, $remplacer = array() ) {
 			continue;
 		}
 		$avant = trim( (string) get_term_meta( $id, $cle, true ) );
-		if ( '' !== $avant && ! in_array( $cle, (array) $remplacer, true ) ) {
+		if ( er_ident_deja( $cle, $avant, $valeur ) || ( '' !== $avant && ! in_array( $cle, (array) $remplacer, true ) ) ) {
 			continue;
 		}
 		// Un identifiant d'œuvre ne se porte qu'une fois : sinon, deux fiches pour la même œuvre.
@@ -380,6 +495,38 @@ if ( defined( 'WP_CLI' ) && WP_CLI ) {
 	);
 
 	/**
+	 * Les années de naissance et de mort des candidats qui attendent, demandées à Wikidata et ajoutées à leurs
+	 * propositions (celles du premier passage n'en portaient pas) : wp er identifiants annees.
+	 */
+	WP_CLI::add_command(
+		'er identifiants annees',
+		function () {
+			$file = er_ident_file()['personne'];
+			$qids = array();
+			foreach ( $file as $p ) {
+				$qids[] = (string) ( $p['candidat']['qid'] ?? '' );
+				foreach ( (array) ( $p['autres'] ?? array() ) as $a ) {
+					$qids[] = (string) ( $a['qid'] ?? '' );
+				}
+			}
+			$annees = er_ident_annees_wikidata( $qids );
+			if ( null === $annees ) {
+				WP_CLI::error( 'Wikidata ne répond pas : rien n’a changé.' );
+			}
+			$n = 0;
+			foreach ( $file as $id => $p ) {
+				$avec = er_ident_avec_annees( $p, $annees );
+				if ( $avec !== $p ) {
+					update_term_meta( $id, ER_IDENT_META, $avec );
+					++$n;
+				}
+			}
+			$datees = count( array_filter( $annees, fn( $a ) => '' !== $a['er_naissance'] || '' !== $a['er_deces'] ) );
+			WP_CLI::success( sprintf( '%d candidats demandés à Wikidata, %d avec au moins une année ; %d propositions complétées.', count( $annees ), $datees, $n ) );
+		}
+	);
+
+	/**
 	 * Ce qui attend : wp er identifiants etat.
 	 */
 	WP_CLI::add_command(
@@ -519,8 +666,7 @@ function er_ident_rempli( $genre, $id, $champs ) {
 			continue;
 		}
 		$avant = trim( (string) get_term_meta( $id, $cle, true ) );
-		$egal  = '' !== $avant && ( $avant === (string) $valeur || ( 'er_wikidata' === $cle && er_donnees_qid( $avant ) === $valeur ) || ( 'er_bnf' === $cle && er_donnees_bnf( $avant ) === $valeur ) );
-		if ( $egal ) {
+		if ( er_ident_deja( $cle, $avant, (string) $valeur ) ) {
 			continue;
 		}
 		$lignes .= '<li><span class="er-ident__cle">' . esc_html( $libelles[ $cle ] ) . '</span> ' . esc_html( (string) $valeur )

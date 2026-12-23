@@ -118,8 +118,13 @@ def regrouper(lignes, multiples):
             if k in multiples:
                 if v and v not in e.setdefault(k, []):
                     e[k].append(v)
-            elif v and k not in e:
-                e[k] = v
+            elif v:
+                # La première date fait foi pour juger ; toutes sont gardées, pour voir si elles se contredisent.
+                if k in ('naissance', 'mort'):
+                    toutes = e.setdefault('_toutes', {}).setdefault(k, [])
+                    if v not in toutes:
+                        toutes.append(v)
+                e.setdefault(k, v)
     for e in elements.values():
         for k in multiples:
             e.setdefault(k, [])
@@ -268,8 +273,19 @@ def juger_oeuvre(o, candidats, qids_auteurs, par_bnf=()):
     return proposition('oeuvre', o['id'], niveau, raisons, c, champs_oeuvre(c, o), [r[2] for r in retenus[1:3]])
 
 
+def annee_unique(dates):
+    """L'année que donnent des dates, si elles n'en donnent qu'une ; '' si elles se contredisent ou n'en ont pas."""
+    annees = {annee(d) for d in dates if annee(d)}
+    return str(annees.pop()) if len(annees) == 1 else ''
+
+
 def champs_personne(c):
     champs = {'er_wikidata': c['qid']}
+    # Les années seulement : le jour et le lieu restent à saisir sur la fiche (23 déc. 2026).
+    for cle_, prop in (('er_naissance', 'naissance'), ('er_deces', 'mort')):
+        a = annee_unique(c.get('_toutes', {}).get(prop) or [c.get(prop, '')])
+        if a:
+            champs[cle_] = a
     for cle_, prop in (('er_bnf', 'bnf'), ('er_viaf', 'viaf'), ('er_idref', 'idref'), ('er_isni', 'isni')):
         if c.get(prop):
             champs[cle_] = c[prop][0].replace(' ', '')

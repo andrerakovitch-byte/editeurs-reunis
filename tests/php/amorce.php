@@ -589,6 +589,8 @@ foreach ( array(
 	'plugin/er-librairie/inc/exports.php',
 	'plugin/er-librairie/inc/personnes.php',
 	'plugin/er-librairie/inc/intervenants.php',
+	'plugin/er-librairie/inc/journal-auteurs.php',
+	'plugin/er-librairie/inc/videos-donnees.php',
 	'plugin/er-librairie/inc/liens-personnes.php',
 	'plugin/er-librairie/inc/auteurs-essai.php',
 	'plugin/er-librairie/inc/epoques.php',

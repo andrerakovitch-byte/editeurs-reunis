@@ -38,7 +38,7 @@ function test_donnees_le_format() {
 }
 
 function test_identifiants_les_champs_que_valider_remplit() {
-	egal( array( 'er_wikidata', 'er_bnf', 'er_viaf', 'er_idref', 'er_isni' ), array_keys( er_ident_champs( 'personne' ) ) );
+	egal( array( 'er_wikidata', 'er_bnf', 'er_viaf', 'er_idref', 'er_isni', 'er_naissance', 'er_deces' ), array_keys( er_ident_champs( 'personne' ) ) );
 	vrai( isset( er_ident_champs( 'oeuvre' )['er_premiere_parution'] ), 'une œuvre : aussi sa première parution' );
 	vrai( ! isset( er_ident_champs( 'personne' )['er_premiere_parution'] ), 'jamais pour une personne' );
 }

@@ -368,3 +368,26 @@ add_action(
 		);
 	}
 );
+
+// Une vidéo dont le gabarit n'a pas de fil (un Reel, un entretien en surtitres) : le chemin pour les moteurs seulement,
+// le même que celui des autres vidéos (23 déc. 2026).
+add_action(
+	'wp_head',
+	function () {
+		if ( ! is_singular( 'er_media' ) || ! function_exists( 'er_tete_fil_ld' ) ) {
+			return;
+		}
+		$id     = (int) get_queried_object_id();
+		$debout = function_exists( 'er_media_vertical' ) && er_media_vertical( $id );
+		$st     = function_exists( 'er_surtitres_video' ) && '' !== er_surtitres_video( $id );
+		if ( ! $debout && ! $st ) {
+			return;
+		}
+		$page = er_fil_de_la_page();
+		if ( ! $page ) {
+			return;
+		}
+		$fil = er_fil_chemin( $page[0], $page[1], true );
+		echo er_tete_fil_ld( $fil['etapes'], html_entity_decode( get_the_title( $id ), ENT_QUOTES, 'UTF-8' ) ) . "\n"; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- JSON encodé, balises échappées.
+	}
+);

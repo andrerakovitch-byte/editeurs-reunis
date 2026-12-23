@@ -297,6 +297,22 @@
 		poserSegments();
 	}
 
+	// Une adresse ?t=90 (un chapitre, dans les résultats de Google) : la vidéo attend à ce moment-là qu'on la lance.
+	var depart = parseInt( new URLSearchParams( window.location.search ).get( 't' ), 10 );
+	if ( depart > 0 ) {
+		var poser = function () {
+			try {
+				video.currentTime = depart;
+			} catch ( e ) {}
+			maj();
+		};
+		if ( video.readyState >= 1 ) {
+			poser();
+		} else {
+			video.addEventListener( 'loadedmetadata', poser, { once: true } );
+		}
+	}
+
 	function basculer() {
 		if ( video.paused ) {
 			lire();

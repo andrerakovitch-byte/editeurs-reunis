@@ -303,6 +303,11 @@ function er_ja_signature( $id ) {
 function er_ja_detacher_fin( $html ) {
 	$GLOBALS['er_ja_note']  = '';
 	$GLOBALS['er_ja_signe'] = '';
+	// La présentation est un champ (er_bio, 23 déc. 2026 : celle des articles de Wix y est passée) : la fin du texte
+	// reste au texte.
+	if ( '' !== trim( (string) get_post_meta( (int) get_the_ID(), 'er_bio', true ) ) ) {
+		return $html;
+	}
 	if ( ! preg_match_all( '#<hr\b[^>]*\bwp-block-separator\b[^>]*>#', $html, $m, PREG_OFFSET_CAPTURE ) ) {
 		return $html;
 	}
@@ -316,6 +321,10 @@ function er_ja_detacher_fin( $html ) {
 	$sans   = preg_replace( '#<aside\b.*?</aside>#s', '', $note );
 	$lettre = trim( preg_replace( '/\s+/u', ' ', wp_strip_all_tags( $sans ) ) );
 	if ( '' === $note || mb_strlen( $lettre ) < 40 || mb_strlen( $lettre ) > 1200 || preg_match( '#<(h[1-6]|figure|ul|ol|blockquote|iframe|table|video)\b#i', $sans ) ) {
+		return $html;
+	}
+	// Des notes (« [1] », « (1) ») ne sont pas une présentation : elles restent au bout du texte.
+	if ( preg_match( '/^(\[\d+\]|\(\d+\)|\d+[.)]\s)/u', $lettre ) ) {
 		return $html;
 	}
 	$avant = substr( $html, 0, $hr[1] );

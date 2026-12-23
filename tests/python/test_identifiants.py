@@ -1,5 +1,5 @@
 """Les identifiants proposés par Wikidata (outils/catalogue/identifiants.py) : les jugements, sans réseau."""
-from identifiants import annee, champs_oeuvre, juger_oeuvre, juger_personne, memes_noms, regrouper
+from identifiants import annee, annee_unique, champs_oeuvre, champs_personne, juger_oeuvre, juger_personne, memes_noms, regrouper
 
 
 def candidat_personne(qid, nom, naissance='', mort='', bnf=()):
@@ -24,7 +24,7 @@ def test_une_personne_sure_par_le_nom_et_les_dates():
     p = {'id': 86, 'nom': 'Alexandre Soljenitsyne', 'graphies': [], 'naissance': 1918, 'mort': 2008}
     prop = juger_personne(p, [candidat_personne('Q34474', 'Alexandre Soljenitsyne', '1918-12-11T00:00:00Z', '2008-08-03T00:00:00Z', ['119251102'])])
     assert prop['niveau'] == 'sur'
-    assert prop['champs'] == {'er_wikidata': 'Q34474', 'er_bnf': 'cb119251102'}
+    assert prop['champs'] == {'er_wikidata': 'Q34474', 'er_naissance': '1918', 'er_deces': '2008', 'er_bnf': 'cb119251102'}
 
 
 def test_une_date_qui_ne_concorde_pas_ecarte_le_candidat():
@@ -89,3 +89,16 @@ def test_regrouper_les_lignes_de_sparql():
         {'item': {'value': 'http://www.wikidata.org/entity/Q1'}, 'itemLabel': {'value': 'A'}, 'bnf': {'value': '2'}},
     ]
     assert regrouper(lignes, ('bnf',)) == [{'qid': 'Q1', 'itemLabel': 'A', 'bnf': ['1', '2']}]
+
+
+def test_les_annees_de_naissance_et_de_mort_seulement_si_wikidata_n_en_donne_qu_une():
+    assert annee_unique(['1918-12-11T00:00:00Z', '1918-01-01T00:00:00Z']) == '1918'
+    assert annee_unique(['1967-01-01T00:00:00Z', '1928-01-01T00:00:00Z']) == ''
+    assert annee_unique(['']) == ''
+    lignes = [
+        {'item': {'value': 'http://www.wikidata.org/entity/Q1'}, 'naissance': {'value': '1890-01-01T00:00:00Z'}},
+        {'item': {'value': 'http://www.wikidata.org/entity/Q1'}, 'naissance': {'value': '1891-01-01T00:00:00Z'}, 'mort': {'value': '1960-05-30T00:00:00Z'}},
+    ]
+    c = regrouper(lignes, ('bnf', 'viaf', 'idref', 'isni'))[0]
+    assert c['naissance'] == '1890-01-01T00:00:00Z'
+    assert champs_personne(c) == {'er_wikidata': 'Q1', 'er_deces': '1960'}

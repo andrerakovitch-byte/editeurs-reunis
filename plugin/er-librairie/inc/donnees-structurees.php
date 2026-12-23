@@ -360,11 +360,20 @@ function er_ld_rencontre( $post ) {
 			array( 'name' => html_entity_decode( $t->name, ENT_QUOTES, 'UTF-8' ) )
 		);
 	}
+	// Une exposition (23 déc. 2026) : ses artistes, ses œuvres, ses techniques et ses sujets, l'entrée libre.
+	if ( $expo ) {
+		$intervenants = er_ld_expo_artistes( $id );
+	}
+	$description = has_excerpt( $id ) ? html_entity_decode( wp_strip_all_tags( get_the_excerpt( $id ) ), ENT_QUOTES, 'UTF-8' ) : '';
+	if ( '' === $description && function_exists( 'er_donnees_texte' ) ) {
+		$description = er_donnees_court( er_donnees_texte( (string) get_post_field( 'post_content', $id ) ), 300 );
+	}
 	$donnees     = array(
 		'@type'               => $expo ? 'ExhibitionEvent' : 'Event',
+		'@id'                 => get_permalink( $id ) . ( $expo ? '#exposition' : '#rencontre' ),
 		'name'                => html_entity_decode( get_the_title( $id ), ENT_QUOTES, 'UTF-8' ),
 		'url'                 => get_permalink( $id ),
-		'description'         => has_excerpt( $id ) ? html_entity_decode( wp_strip_all_tags( get_the_excerpt( $id ) ), ENT_QUOTES, 'UTF-8' ) : '',
+		'description'         => $description,
 		'image'               => $image ? $image : '',
 		'startDate'           => er_ld_date( $id, 'er_debut' ),
 		'endDate'             => er_ld_date( $id, 'er_fin' ),
@@ -385,6 +394,21 @@ function er_ld_rencontre( $post ) {
 		'performer'           => $intervenants,
 		'isAccessibleForFree' => in_array( $inscription, array( 'gratuite', 'libre' ), true ) ? true : '',
 	);
+	if ( $expo ) {
+		$entree = (string) get_post_meta( $id, 'er_entree', true );
+		if ( preg_match( '/libre|gratuit/iu', $entree ) ) {
+			$donnees['isAccessibleForFree'] = true;
+			$donnees['offers']              = array(
+				'@type'         => 'Offer',
+				'url'           => get_permalink( $id ),
+				'price'         => '0',
+				'priceCurrency' => 'EUR',
+				'availability'  => 'https://schema.org/InStock',
+			);
+		}
+		$donnees['workFeatured'] = er_ld_expo_oeuvres( $id, $intervenants );
+		$donnees['keywords']     = er_ld_mots( $id, array( 'er_technique', 'er_sujet' ) );
+	}
 	$billet = function_exists( 'er_evt_billet' ) ? er_evt_billet( $id ) : null;
 	if ( $billet && '' !== (string) $billet->get_price() ) {
 		$donnees['offers'] = array(
@@ -396,6 +420,144 @@ function er_ld_rencontre( $post ) {
 		);
 	}
 	return array_filter( $donnees, fn( $v ) => '' !== $v && array() !== $v );
+}
+
+/**
+ * Les données d'un article du journal (23 déc. 2026) : qui le signe (sa fiche, sa présentation), de qui et de quoi il
+ * parle, sa rubrique, ses dates, sa langue, le journal du centre qui le publie, les livres qu'il cite.
+ *
+ * @param WP_Post $post L'article.
+ */
+function er_ld_article( $post ) {
+	$id      = $post->ID;
+	$adresse = get_permalink( $id );
+	$auteur  = function_exists( 'er_jnl_auteur' ) ? er_jnl_auteur( $id ) : array( 'nom' => '', 'personne' => null, 'bio' => '' );
+	$qui     = array();
+	if ( $auteur['personne'] ) {
+		$qui = er_ld_nom( $auteur['personne'] );
+	} elseif ( '' !== $auteur['nom'] ) {
+		$qui = array( '@type' => 'Person', 'name' => $auteur['nom'] );
+	}
+	if ( $qui && '' !== $auteur['bio'] ) {
+		$qui['description'] = er_donnees_court( str_replace( array( '*', "\n\n", "\n" ), array( '', ' ', ' ' ), $auteur['bio'] ), 400 );
+	}
+	// De qui et de quoi il parle : les personnes rattachées, sauf qui signe ; ses sujets.
+	$sujets = array();
+	$termes = wp_get_post_terms( $id, 'auteur' );
+	foreach ( is_wp_error( $termes ) ? array() : $termes as $t ) {
+		if ( ! $auteur['personne'] || (int) $t->term_id !== (int) $auteur['personne']->term_id ) {
+			$sujets[] = er_ld_nom( $t );
+		}
+	}
+	$noms = taxonomy_exists( 'er_sujet' ) ? wp_get_post_terms( $id, 'er_sujet', array( 'fields' => 'names' ) ) : array();
+	foreach ( is_wp_error( $noms ) ? array() : $noms as $nom ) {
+		$sujets[] = array( '@type' => 'Thing', 'name' => html_entity_decode( $nom, ENT_QUOTES, 'UTF-8' ) );
+	}
+	// Les livres qu'il nomme (er_livres).
+	$livres = array();
+	foreach ( array_filter( array_map( 'trim', explode( ',', (string) get_post_meta( $id, 'er_livres', true ) ) ) ) as $ref ) {
+		$pid = ctype_digit( $ref ) ? (int) $ref : ( function_exists( 'wc_get_product_id_by_sku' ) ? (int) wc_get_product_id_by_sku( $ref ) : 0 );
+		if ( $pid && 'publish' === get_post_status( $pid ) ) {
+			$livres[] = array(
+				'@type' => 'Book',
+				'@id'   => get_permalink( $pid ) . '#livre',
+				'name'  => html_entity_decode( get_the_title( $pid ), ENT_QUOTES, 'UTF-8' ),
+				'url'   => get_permalink( $pid ),
+			);
+		}
+	}
+	$texte   = er_donnees_texte( (string) $post->post_content );
+	$langues = array_values( array_filter( array_map( 'trim', explode( ',', (string) get_post_meta( $id, 'er_langues', true ) ) ) ) );
+	$genres  = taxonomy_exists( 'er_genre' ) ? wp_get_post_terms( $id, 'er_genre', array( 'fields' => 'names' ) ) : array();
+	$image   = get_the_post_thumbnail_url( $id, 'large' );
+	$mots    = array_filter( array_map( 'trim', explode( ',', (string) get_post_meta( $id, 'er_mots', true ) ) ) );
+	return array_filter(
+		array(
+			'@type'            => 'Article',
+			'@id'              => $adresse . '#article',
+			'headline'         => er_donnees_court( html_entity_decode( wp_strip_all_tags( get_the_title( $id ) ), ENT_QUOTES, 'UTF-8' ), 110 ),
+			'description'      => has_excerpt( $id ) ? html_entity_decode( wp_strip_all_tags( $post->post_excerpt ), ENT_QUOTES, 'UTF-8' ) : er_donnees_court( $texte, 300 ),
+			'url'              => $adresse,
+			'mainEntityOfPage' => $adresse,
+			'image'            => $image ? $image : '',
+			'datePublished'    => get_the_date( 'c', $id ),
+			'dateModified'     => get_the_modified_date( 'c', $id ),
+			'author'           => $qui,
+			'publisher'        => er_ld_centre(),
+			'isPartOf'         => array(
+				'@type' => 'Periodical',
+				'name'  => __( 'Le journal du centre', 'er-librairie' ),
+				'url'   => home_url( '/journal/' ),
+			),
+			'inLanguage'       => 1 === count( $langues ) ? $langues[0] : $langues,
+			'articleSection'   => is_wp_error( $genres ) ? '' : implode( ', ', array_map( fn( $g ) => html_entity_decode( $g, ENT_QUOTES, 'UTF-8' ), $genres ) ),
+			'keywords'         => implode( ', ', $mots ),
+			'about'            => $sujets,
+			'mentions'         => $livres,
+			'wordCount'        => '' !== $texte ? count( preg_split( '/\s+/u', $texte ) ) : '',
+		),
+		fn( $v ) => '' !== $v && array() !== $v && null !== $v
+	);
+}
+
+/**
+ * Les artistes d'une exposition : ses auteurs (la boîte « Auteurs »), chacun avec sa page et ses référentiels.
+ *
+ * @param int $id L'exposition.
+ */
+function er_ld_expo_artistes( $id ) {
+	$termes = wp_get_post_terms( $id, 'auteur' );
+	return array_values( array_map( 'er_ld_nom', is_wp_error( $termes ) ? array() : $termes ) );
+}
+
+/**
+ * Les œuvres d'une exposition (VisualArtwork) : l'image et le cartel, la légende de la médiathèque (« le titre,
+ * l'artiste, la date, la technique ») ; le titre est ce qui précède la première virgule. Une exposition d'un seul
+ * artiste lui donne ses œuvres.
+ *
+ * @param int   $id       L'exposition.
+ * @param array $artistes Ses artistes (er_ld_expo_artistes).
+ */
+function er_ld_expo_oeuvres( $id, $artistes ) {
+	$oeuvres = array();
+	foreach ( array_filter( array_map( 'absint', explode( ',', (string) get_post_meta( $id, 'er_oeuvres', true ) ) ) ) as $o ) {
+		$image = wp_get_attachment_image_url( $o, 'large' );
+		if ( ! $image ) {
+			continue;
+		}
+		$cartel    = trim( html_entity_decode( wp_strip_all_tags( (string) wp_get_attachment_caption( $o ) ), ENT_QUOTES, 'UTF-8' ) );
+		$titre     = '' !== $cartel ? trim( explode( ',', $cartel )[0] ) : '';
+		$oeuvres[] = array_filter(
+			array(
+				'@type'       => 'VisualArtwork',
+				'name'        => $titre,
+				'description' => $cartel !== $titre ? $cartel : '',
+				'image'       => $image,
+				'creator'     => 1 === count( $artistes ) && ! empty( $artistes[0]['@id'] ) ? array( '@id' => $artistes[0]['@id'] ) : '',
+			)
+		);
+	}
+	return $oeuvres;
+}
+
+/**
+ * Les mots-clés d'un contenu : les noms de ses termes dans les classements donnés, séparés par des virgules.
+ *
+ * @param int      $id          Le contenu.
+ * @param string[] $taxonomies Les classements.
+ */
+function er_ld_mots( $id, $taxonomies ) {
+	$mots = array();
+	foreach ( $taxonomies as $taxonomie ) {
+		if ( ! taxonomy_exists( $taxonomie ) ) {
+			continue;
+		}
+		$noms = wp_get_post_terms( $id, $taxonomie, array( 'fields' => 'names' ) );
+		foreach ( is_wp_error( $noms ) ? array() : $noms as $nom ) {
+			$mots[] = html_entity_decode( $nom, ENT_QUOTES, 'UTF-8' );
+		}
+	}
+	return implode( ', ', array_unique( $mots ) );
 }
 
 /* Une personne ----------------------------------------------------------------------------------------------- */
@@ -468,6 +630,17 @@ add_action(
 			}
 		} elseif ( is_singular( array( 'er_evenement', 'er_exposition' ) ) ) {
 			$donnees[] = er_ld_rencontre( get_queried_object() );
+			// Ses enregistrements (videos-donnees.php).
+			if ( function_exists( 'er_vid_rencontre' ) ) {
+				$donnees = array_merge( $donnees, er_vid_rencontre( get_queried_object() ) );
+			}
+		} elseif ( is_singular( 'post' ) ) {
+			$donnees[] = er_ld_article( get_queried_object() );
+		} elseif ( is_singular( 'er_media' ) && function_exists( 'er_vid_media' ) ) {
+			$video = er_vid_media( get_queried_object() );
+			if ( $video ) {
+				$donnees[] = $video;
+			}
 		} elseif ( is_tax( 'auteur' ) ) {
 			$donnees[] = er_ld_personne( get_queried_object() );
 		} elseif ( is_front_page() ) {

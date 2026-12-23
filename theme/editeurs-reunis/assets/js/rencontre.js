@@ -118,10 +118,12 @@
 		montrerSousTitres();
 	}
 
+	// Une adresse ?t=90 (un chapitre, dans les résultats de Google) : la vidéo part de ce moment-là.
+	var depart = parseInt( new URLSearchParams( window.location.search ).get( 't' ), 10 );
 	if ( lien ) {
 		lien.addEventListener( 'click', function ( e ) {
 			e.preventDefault();
-			lancer();
+			lancer( depart > 0 ? depart : undefined );
 		} );
 	}
 

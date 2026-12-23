@@ -478,6 +478,45 @@ function er_donnees_tete() {
 			'locale'      => $locales[ $langue ] ?? 'fr_FR',
 		);
 	}
+	// Un article du journal, une exposition (23 déc. 2026) : leur description et leur aperçu de partage. L'adresse de
+	// référence d'une page seule, WordPress la donne déjà.
+	if ( is_singular( array( 'post', 'er_exposition' ) ) ) {
+		$p = get_queried_object();
+		if ( ! $p instanceof WP_Post ) {
+			return array();
+		}
+		$titre = html_entity_decode( wp_strip_all_tags( get_the_title( $p ) ), ENT_QUOTES, 'UTF-8' );
+		$texte = has_excerpt( $p ) ? html_entity_decode( wp_strip_all_tags( $p->post_excerpt ), ENT_QUOTES, 'UTF-8' ) : er_donnees_texte( (string) $p->post_content );
+		$desc  = er_donnees_court( $texte, 200 );
+		$image = get_the_post_thumbnail_url( $p, 'large' );
+		$og    = array(
+			'og:type'        => 'article',
+			'og:title'       => $titre,
+			'og:description' => $desc,
+			'og:url'         => get_permalink( $p ),
+			'og:image'       => $image ? $image : '',
+			'og:image:alt'   => $titre,
+		);
+		if ( 'post' === $p->post_type ) {
+			$auteur  = function_exists( 'er_jnl_auteur' ) ? er_jnl_auteur( $p->ID ) : array( 'personne' => null );
+			$lien    = $auteur['personne'] ? get_term_link( $auteur['personne'] ) : '';
+			$genres  = taxonomy_exists( 'er_genre' ) ? wp_get_post_terms( $p->ID, 'er_genre', array( 'fields' => 'names' ) ) : array();
+			$sujets  = taxonomy_exists( 'er_sujet' ) ? wp_get_post_terms( $p->ID, 'er_sujet', array( 'fields' => 'names' ) ) : array();
+			$og     += array(
+				'article:published_time' => get_the_date( 'c', $p ),
+				'article:modified_time'  => get_the_modified_date( 'c', $p ),
+				'article:author'         => $lien && ! is_wp_error( $lien ) ? $lien : '',
+				'article:section'        => $genres && ! is_wp_error( $genres ) ? html_entity_decode( $genres[0], ENT_QUOTES, 'UTF-8' ) : '',
+				'article:tag'            => is_wp_error( $sujets ) ? array() : array_map( fn( $n ) => html_entity_decode( $n, ENT_QUOTES, 'UTF-8' ), $sujets ),
+			);
+		}
+		return array(
+			'canonique'   => '',
+			'description' => $desc,
+			'og'          => $og,
+			'locale'      => $locales[ $langue ] ?? 'fr_FR',
+		);
+	}
 	return array();
 }
 
