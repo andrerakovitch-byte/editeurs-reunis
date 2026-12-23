@@ -1,4 +1,4 @@
 446 livres ont une traduction, en 445 traductions (1 partagées par plusieurs éditions).
   93 sans traduction : sans œuvre
   319 sans traduction : traducteur inconnu
-Success: Rien d’écrit : « appliquer » pour le faire.
+Success: 446 livres rattachés ou changés.
