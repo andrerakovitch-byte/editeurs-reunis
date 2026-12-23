@@ -7,7 +7,7 @@
  * garde, en champs (méta) : le début et la fin (heure de Paris, « AAAA-MM-JJ HH:MM »), le lieu, l'état (annulée,
  * complète), l'inscription (billetterie, gratuite sur inscription, entrée libre), le prix et le nombre de places, la
  * langue, la forme (rencontre, conférence…), les vidéos et les enregistrements (un lien par ligne), les livres liés.
- * Le cycle et les intervenants sont des classements. Une rencontre payante ou sur inscription a son billet : un
+ * Le cycle et les intervenants sont des classements ; un intervenant est une personne (inc/intervenants.php). Une rencontre payante ou sur inscription a son billet : un
  * produit virtuel de WooCommerce, caché de la librairie, tenu à jour à chaque enregistrement (le prix, les places).
  *
  * @package er-librairie
@@ -85,7 +85,9 @@ add_action(
 					'menu_name'     => __( 'Intervenants', 'er-librairie' ),
 				),
 				'public'             => true,
-				'publicly_queryable' => false, // Un intervenant qui est aussi un auteur renvoie à sa page d'auteur.
+				'publicly_queryable' => false, // Un intervenant renvoie à sa page de personne.
+				// Le miroir d'une personne (inc/intervenants.php) : pas d'écran à lui, on renomme la personne.
+				'show_ui'            => false,
 				'rewrite'            => false,
 				'show_in_rest'       => true,
 				'show_admin_column'  => true,

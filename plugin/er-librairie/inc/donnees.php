@@ -354,6 +354,7 @@ function er_donnees_personne( $t ) {
 	$naissance = function_exists( 'er_ld_date_lieu' ) ? er_ld_date_lieu( get_term_meta( $t->term_id, 'er_naissance', true ) ) : array( 'date' => '', 'lieu' => '' );
 	$deces     = function_exists( 'er_ld_date_lieu' ) ? er_ld_date_lieu( get_term_meta( $t->term_id, 'er_deces', true ) ) : array( 'date' => '', 'lieu' => '' );
 	$graphies  = function_exists( 'er_autres_graphies' ) ? array_values( (array) er_autres_graphies( $t->term_id ) ) : array();
+	$intervenu = function_exists( 'er_intervenant_de' ) ? er_intervenant_de( $t ) : null;
 	return array_merge(
 		er_donnees_personne_courte( $t ),
 		array(
@@ -365,6 +366,7 @@ function er_donnees_personne( $t ) {
 			'mort'           => $deces['date'],
 			'lieu_mort'      => $deces['lieu'],
 			'livres'         => (int) $t->count,
+			'rencontres'     => $intervenu ? (int) $intervenu->count : 0, // Où elle est intervenue (inc/intervenants.php).
 		),
 		array_diff_key( er_donnees_ids_personne( $t->term_id ), array( 'wikidata' => 1 ) ),
 		array( 'presentation' => er_donnees_texte( preg_split( '/\R\s*\R|<\/p>/u', trim( (string) $t->description ) )[0] ) )

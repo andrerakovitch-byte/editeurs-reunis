@@ -31,7 +31,7 @@ function er_exports_liste() {
 		'livres.json'    => __( 'Les livres, en JSON, avec leur présentation.', 'er-librairie' ),
 		'oeuvres.csv'    => __( 'Les œuvres : titres, auteurs, première parution, Wikidata, BnF, éditions.', 'er-librairie' ),
 		'oeuvres.json'   => __( 'Les œuvres, en JSON.', 'er-librairie' ),
-		'personnes.csv'  => __( 'Les personnes : noms, dates, Wikidata, BnF, VIAF, IdRef, ISNI.', 'er-librairie' ),
+		'personnes.csv'  => __( 'Les personnes : noms, dates, livres et rencontres, Wikidata, BnF, VIAF, IdRef, ISNI.', 'er-librairie' ),
 		'personnes.json' => __( 'Les personnes, en JSON.', 'er-librairie' ),
 		'unimarc.xml'    => __( 'Les livres en UNIMARC (MARCXML), pour les catalogues des bibliothèques.', 'er-librairie' ),
 		'onix.xml'       => __( 'Les titres d’YMCA-Press en ONIX 3.0, pour le commerce du livre.', 'er-librairie' ),

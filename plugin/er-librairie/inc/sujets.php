@@ -566,17 +566,11 @@ function er_autour_sections( $terme ) {
 	}
 	// Les rencontres : la personne y est liée ou y intervient.
 	$tax_rencontres = $sienne;
-	if ( ! $sujet && taxonomy_exists( 'er_intervenant' ) ) {
-		// L'intervenant qui est cette personne : même identifiant, ou son nom sous l'une de ses graphies (er_evt_personne).
-		$siens = array();
-		foreach ( get_terms( array( 'taxonomy' => 'er_intervenant', 'hide_empty' => true ) ) as $it ) {
-			$p = function_exists( 'er_evt_personne' ) ? er_evt_personne( $it ) : get_term_by( 'slug', $it->slug, 'auteur' );
-			if ( $p && (int) $p->term_id === (int) $terme->term_id ) {
-				$siens[] = (int) $it->term_id;
-			}
-		}
-		if ( $siens ) {
-			$tax_rencontres = array( 'relation' => 'OR', $sienne[0], array( 'taxonomy' => 'er_intervenant', 'terms' => $siens ) );
+	if ( ! $sujet && taxonomy_exists( 'er_intervenant' ) && function_exists( 'er_intervenant_de' ) ) {
+		// Son intervenant : le miroir de la personne, sous le même identifiant (inc/intervenants.php).
+		$sien = er_intervenant_de( $terme );
+		if ( $sien ) {
+			$tax_rencontres = array( 'relation' => 'OR', $sienne[0], array( 'taxonomy' => 'er_intervenant', 'terms' => (int) $sien->term_id ) );
 		}
 	}
 	$rencontres = er_contenus_etiquetes( ER_EVT, $tax_rencontres, $sujet ? 60 : 24, array( 'meta_key' => 'er_debut', 'orderby' => 'meta_value', 'order' => 'DESC' ) ); // phpcs:ignore WordPress.DB.SlowDBQuery

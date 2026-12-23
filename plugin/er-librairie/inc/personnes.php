@@ -282,7 +282,20 @@ function er_personnes_ecarts_du_site() {
 			$miroirs[ $taxonomie ][ $t->slug ] = html_entity_decode( $t->name, ENT_QUOTES, 'UTF-8' );
 		}
 	}
-	return er_personnes_ecarts( $personnes, $miroirs );
+	$ecarts = er_personnes_ecarts( $personnes, $miroirs );
+	// Les intervenants gardent leur nom affiché : seul compte qu'ils aient leur personne.
+	if ( taxonomy_exists( 'er_intervenant' ) ) {
+		$intervenants = array();
+		foreach ( get_terms( array( 'taxonomy' => 'er_intervenant', 'hide_empty' => false, 'lang' => '' ) ) as $t ) {
+			$intervenants[ $t->slug ] = html_entity_decode( $t->name, ENT_QUOTES, 'UTF-8' );
+		}
+		foreach ( er_personnes_ecarts( $personnes, array( 'er_intervenant' => $intervenants ) ) as $e ) {
+			if ( 'sans personne' === $e['probleme'] ) {
+				$ecarts[] = $e;
+			}
+		}
+	}
+	return $ecarts;
 }
 
 /**
@@ -392,6 +405,13 @@ function er_personne_separer( $double, $noms ) {
 		$gs = array_filter( array_map( fn( $p ) => er_personnes_miroir( $p, $taxonomie ), $personnes ) );
 		er_personnes_remplacer( $m->term_id, wp_list_pluck( $gs, 'term_id' ), $taxonomie );
 		wp_delete_term( $m->term_id, $taxonomie );
+	}
+	// L'intervenant des rencontres : chacune reçoit les deux personnes.
+	$i = taxonomy_exists( 'er_intervenant' ) ? get_term_by( 'slug', $double->slug, 'er_intervenant' ) : null;
+	if ( $i && function_exists( 'er_intervenant_pour' ) ) {
+		$is = array_filter( array_map( 'er_intervenant_pour', $personnes ) );
+		er_personnes_remplacer( $i->term_id, wp_list_pluck( $is, 'term_id' ), 'er_intervenant' );
+		wp_delete_term( $i->term_id, 'er_intervenant' );
 	}
 	er_personnes_retenir( $personnes[0], array(), array( $double->slug ) );
 	if ( function_exists( 'er_index_oter' ) ) {
@@ -599,6 +619,11 @@ if ( defined( 'WP_CLI' ) && WP_CLI ) {
 						$miroirs[ $tax ] = $m;
 						$restes         += (int) $m->count;
 					}
+				}
+				$intervenant = function_exists( 'er_intervenant_de' ) ? er_intervenant_de( $t ) : null;
+				if ( $intervenant ) {
+					$miroirs['er_intervenant'] = $intervenant;
+					$restes                   += (int) $intervenant->count; // Ses rencontres la gardent.
 				}
 				if ( $livres['tous'] || $livres['autour'] || $restes || get_term_meta( $t->term_id, 'er_page', true ) ) {
 					WP_CLI::warning( $t->name . ' a encore des livres, des contenus ou une page : laissée.' );

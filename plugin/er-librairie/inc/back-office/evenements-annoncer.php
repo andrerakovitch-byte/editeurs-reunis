@@ -274,6 +274,38 @@ function er_ann_formes() {
 }
 
 /**
+ * Les noms proposés dans les champs « Intervenants » et « Anime la rencontre » : les personnes déjà intervenues, puis
+ * toutes les autres (er_intervenants_proposes).
+ *
+ * @return string[]
+ */
+function er_ann_noms_proposes() {
+	$intervenants = array();
+	$termes       = get_terms(
+		array(
+			'taxonomy'   => 'er_intervenant',
+			'hide_empty' => true,
+			'lang'       => '',
+		)
+	);
+	foreach ( is_wp_error( $termes ) ? array() : $termes as $t ) {
+		$intervenants[ $t->slug ] = array( html_entity_decode( $t->name, ENT_QUOTES, 'UTF-8' ), (int) $t->count );
+	}
+	$personnes = array();
+	$termes    = get_terms(
+		array(
+			'taxonomy'   => 'auteur',
+			'hide_empty' => false,
+			'lang'       => '',
+		)
+	);
+	foreach ( is_wp_error( $termes ) ? array() : $termes as $t ) {
+		$personnes[ $t->slug ] = html_entity_decode( $t->name, ENT_QUOTES, 'UTF-8' );
+	}
+	return er_intervenants_proposes( $intervenants, $personnes );
+}
+
+/**
  * La langue des contenus nouveaux (Polylang) : celle de la rencontre, sinon la langue par défaut.
  *
  * @param int $id La rencontre.
@@ -286,43 +318,58 @@ function er_ann_langue_contenu( $id ) {
 }
 
 /**
- * Les intervenants, retrouvés par leur nom dans la langue de la rencontre, créés s'il le faut.
+ * Les intervenants : des personnes, retrouvées sous toutes leurs graphies, sinon une fiche nouvelle
+ * (inc/intervenants.php). Les fiches créées et les noms qui désignent plusieurs personnes sont retenus un moment, pour
+ * que la page suivante le dise.
  *
- * @param string[] $noms   Les noms.
- * @param string   $langue La langue (Polylang).
+ * @param string[] $noms Les noms.
  * @return int[]
  */
-function er_ann_termes( $noms, $langue ) {
-	$ids = array();
-	foreach ( $noms as $nom ) {
-		$trouves = get_terms(
+function er_ann_termes( $noms ) {
+	$r = er_intervenants_depuis_noms( $noms );
+	if ( $r['nouvelles'] || $r['ambigus'] ) {
+		set_transient(
+			'er_ann_personnes_' . get_current_user_id(),
 			array(
-				'taxonomy'   => 'er_intervenant',
-				'name'       => $nom,
-				'hide_empty' => false,
-				'number'     => 1,
-				'fields'     => 'ids',
-				'lang'       => $langue,
-			)
+				'nouvelles' => array_map( fn( $p ) => (int) $p->term_id, $r['nouvelles'] ),
+				'ambigus'   => $r['ambigus'],
+			),
+			10 * MINUTE_IN_SECONDS
 		);
-		if ( $trouves && ! is_wp_error( $trouves ) ) {
-			$ids[] = (int) $trouves[0];
-			continue;
-		}
-		$t = wp_insert_term( $nom, 'er_intervenant' );
-		if ( is_wp_error( $t ) ) {
-			$existe = $t->get_error_data( 'term_exists' );
-			if ( $existe ) {
-				$ids[] = (int) $existe;
-			}
-			continue;
-		}
-		$ids[] = (int) $t['term_id'];
-		if ( $langue && function_exists( 'pll_set_term_language' ) ) {
-			pll_set_term_language( (int) $t['term_id'], $langue );
+	}
+	return $r['ids'];
+}
+
+/**
+ * Ce que la page dit des intervenants qu'on vient d'enregistrer : les fiches de personnes créées (à relire, pour
+ * qu'aucune ne double une fiche qui existait sous un autre nom), les noms écartés.
+ *
+ * @param int[]    $nouvelles Les personnes créées.
+ * @param string[] $ambigus   Les noms qui désignent plusieurs personnes.
+ */
+function er_ann_avis_personnes( $nouvelles, $ambigus ) {
+	$h = '';
+	$liens = array();
+	foreach ( $nouvelles as $id ) {
+		$t = get_term( (int) $id, 'auteur' );
+		if ( $t instanceof WP_Term ) {
+			$liens[] = '<a href="' . esc_url( (string) get_edit_term_link( $t->term_id, 'auteur' ) ) . '">' . esc_html( $t->name ) . '</a>';
 		}
 	}
-	return array_values( array_unique( $ids ) );
+	if ( $liens ) {
+		$h .= '<div class="notice notice-info is-dismissible"><p>' . esc_html( _n( 'Nouvelle fiche de personne :', 'Nouvelles fiches de personnes :', count( $liens ), 'er-librairie' ) ) . ' ' . implode( ', ', $liens ) . '. '
+			. esc_html__( 'Si elle existait déjà sous un autre nom, ajoute ce nom à ses autres graphies et réunis les deux fiches.', 'er-librairie' ) . '</p></div>';
+	}
+	if ( $ambigus ) {
+		$h .= '<div class="notice notice-warning"><p>' . esc_html(
+			sprintf(
+				/* translators: %s: les noms */
+				_n( '« %s » désigne plusieurs personnes : choisis la bonne dans la liste.', '« %s » désignent chacun plusieurs personnes : choisis les bonnes dans la liste.', count( $ambigus ), 'er-librairie' ),
+				implode( ' », « ', $ambigus )
+			)
+		) . '</p></div>';
+	}
+	return $h;
 }
 
 /* La page -------------------------------------------------------------------------------------------------------- */
@@ -465,23 +512,12 @@ function er_ann_champs( $etape, $v, $p ) {
 			break;
 
 		case 2:
-			$noms = get_terms(
-				array(
-					'taxonomy'   => 'er_intervenant',
-					'hide_empty' => true,
-					'orderby'    => 'count',
-					'order'      => 'DESC',
-					'number'     => 400,
-					'fields'     => 'names',
-					'lang'       => er_ann_langue_contenu( $p ? $p->ID : 0 ),
-				)
-			);
-			$h  .= '<datalist id="er-ann-intervenants">';
-			foreach ( is_wp_error( $noms ) ? array() : $noms as $n ) {
+			$h .= '<datalist id="er-ann-intervenants">';
+			foreach ( er_ann_noms_proposes() as $n ) {
 				$h .= '<option value="' . esc_attr( $n ) . '"></option>';
 			}
 			$h .= '</datalist>';
-			$h .= er_ann_champ( 'intervenants', __( 'Intervenants', 'er-librairie' ), implode( ', ', $v['intervenants'] ), array( 'list' => 'er-ann-intervenants', 'data-er-jetons' => true, 'autocomplete' => 'off' ) );
+			$h .= er_ann_champ( 'intervenants', __( 'Intervenants', 'er-librairie' ), implode( ', ', $v['intervenants'] ), array( 'list' => 'er-ann-intervenants', 'data-er-jetons' => true, 'autocomplete' => 'off', 'aide' => __( 'un nom nouveau reçoit sa fiche de personne', 'er-librairie' ) ) );
 			$h .= er_ann_champ( 'animation', __( 'Anime la rencontre', 'er-librairie' ), implode( ', ', $v['animation'] ), array( 'list' => 'er-ann-intervenants', 'data-er-jetons' => true, 'autocomplete' => 'off', 'aide' => __( 'facultatif', 'er-librairie' ) ) );
 			$cycles = get_terms(
 				array(
@@ -633,6 +669,11 @@ function er_ann_page() {
 	if ( ! empty( $_GET['double'] ) ) {
 		echo '<div class="notice notice-success is-dismissible"><p>' . esc_html__( 'Rencontre dupliquée.', 'er-librairie' ) . '</p></div>';
 	}
+	$avis = get_transient( 'er_ann_personnes_' . get_current_user_id() );
+	if ( is_array( $avis ) ) {
+		delete_transient( 'er_ann_personnes_' . get_current_user_id() );
+		echo er_ann_avis_personnes( (array) ( $avis['nouvelles'] ?? array() ), (array) ( $avis['ambigus'] ?? array() ) ); // phpcs:ignore WordPress.Security.EscapeOutput -- échappé dans er_ann_avis_personnes.
+	}
 	// phpcs:enable
 
 	echo '<form class="er-ann__formulaire" method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '">';
@@ -771,8 +812,7 @@ add_action(
 			case 2:
 				$intervenants = er_ann_noms( sanitize_text_field( (string) $champ( 'intervenants' ) ) );
 				$animation    = er_ann_noms( sanitize_text_field( (string) $champ( 'animation' ) ) );
-				$langue       = er_ann_langue_contenu( $id );
-				wp_set_post_terms( $id, er_ann_termes( array_merge( $intervenants, $animation ), $langue ), 'er_intervenant' );
+				wp_set_post_terms( $id, er_ann_termes( array_merge( $intervenants, $animation ) ), 'er_intervenant' );
 				update_post_meta( $id, 'er_animation', implode( ', ', $animation ) );
 				$cycle = absint( $champ( 'cycle' ) );
 				wp_set_post_terms( $id, $cycle ? array( $cycle ) : array(), 'er_cycle' );

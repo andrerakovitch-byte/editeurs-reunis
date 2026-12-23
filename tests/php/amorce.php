@@ -402,6 +402,9 @@ if ( ! function_exists( 'home_url' ) ) {
 		return 'https://exemple.test' . $chemin;
 	}
 }
+function get_edit_term_link( $terme, $taxonomie = '' ) {
+	return 'https://exemple.test/wp-admin/term.php?taxonomy=' . $taxonomie . '&tag_ID=' . (int) $terme;
+}
 function get_term_link( $terme ) {
 	return 'https://exemple.test/auteur/' . ( is_object( $terme ) ? $terme->slug : $terme ) . '/';
 }
@@ -585,6 +588,7 @@ foreach ( array(
 	'plugin/er-librairie/inc/identifiants.php',
 	'plugin/er-librairie/inc/exports.php',
 	'plugin/er-librairie/inc/personnes.php',
+	'plugin/er-librairie/inc/intervenants.php',
 	'plugin/er-librairie/inc/liens-personnes.php',
 	'plugin/er-librairie/inc/auteurs-essai.php',
 	'plugin/er-librairie/inc/epoques.php',
