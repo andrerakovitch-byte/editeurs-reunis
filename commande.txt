@@ -1,1 +1,1 @@
-Success: 345 livres, 580 champs dont la source est connue (rien d’écrit : « appliquer » pour le faire).
+Success: 345 livres, 580 champs dont la source est connue : notés.
