@@ -1164,13 +1164,22 @@ function er_oeuvres_fusionner( $garde, $absorbee ) {
 	if ( function_exists( 'er_id_fusionner' ) ) {
 		er_id_fusionner( 'oeuvre', $absorbee, $garde );
 	}
+	// Ce que la gardée reprend garde sa source (provenance.php) : lue avant que l'absorbée ne disparaisse.
+	$origine = function_exists( 'er_prov_lire' ) ? er_prov_lire( 'term', $absorbee ) : array();
 	wp_delete_term( $absorbee, 'er_oeuvre' );
+	if ( function_exists( 'er_prov_ouvrir' ) ) {
+		er_prov_ouvrir( 'fusion', (string) $absorbee, 'sure' );
+	}
 	foreach ( $ecrire as $cle => $valeur ) {
 		if ( 'description' === $cle ) {
 			wp_update_term( $garde, 'er_oeuvre', array( 'description' => $valeur ) );
-		} else {
+		} elseif ( 'er_provenance' !== $cle ) {
 			update_term_meta( $garde, $cle, $valeur );
 		}
+	}
+	if ( function_exists( 'er_prov_fermer' ) ) {
+		er_prov_fermer();
+		er_prov_fusionner( 'term', $absorbee, $garde, $origine );
 	}
 	return $garde;
 }

@@ -355,9 +355,12 @@ function er_personne_fondre( $garde, $fondu ) {
 			$faits[] = 'intervenant';
 		}
 	}
-	// La fiche : ce que la personne gardée n'a pas.
+	// La fiche : ce que la personne gardée n'a pas, avec sa source (provenance.php).
+	if ( function_exists( 'er_prov_ouvrir' ) ) {
+		er_prov_ouvrir( 'fusion', (string) $fondu->term_id, 'sure' );
+	}
 	foreach ( get_term_meta( $fondu->term_id ) as $cle => $valeurs ) {
-		if ( in_array( $cle, array( 'er_graphies', 'er_anciens' ), true ) || '' === (string) $valeurs[0] ) {
+		if ( in_array( $cle, array( 'er_graphies', 'er_anciens', 'er_provenance' ), true ) || '' === (string) $valeurs[0] ) {
 			continue;
 		}
 		if ( '' === (string) get_term_meta( $garde->term_id, $cle, true ) ) {
@@ -367,6 +370,10 @@ function er_personne_fondre( $garde, $fondu ) {
 	}
 	if ( '' === trim( $garde->description ) && '' !== trim( $fondu->description ) ) {
 		wp_update_term( $garde->term_id, 'auteur', array( 'description' => $fondu->description ) );
+	}
+	if ( function_exists( 'er_prov_fermer' ) ) {
+		er_prov_fermer();
+		er_prov_fusionner( 'term', $fondu->term_id, $garde->term_id );
 	}
 	$anciens = array_filter( explode( ',', (string) get_term_meta( $fondu->term_id, 'er_anciens', true ) ) );
 	er_personnes_retenir( $garde, array_merge( array( $fondu->name ), er_autres_graphies( $fondu->term_id ) ), array_merge( array( $fondu->slug ), $anciens ) );

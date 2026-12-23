@@ -6,11 +6,11 @@
  */
 
 function test_ld_dates_et_lieux_ecrits_en_francais() {
-	egal( array( 'date' => '1918-12-11', 'lieu' => 'Kislovodsk' ), er_ld_date_lieu( 'Kislovodsk, 11 décembre 1918' ) );
-	egal( array( 'date' => '2008-08', 'lieu' => 'Moscou' ), er_ld_date_lieu( 'Moscou, août 2008' ) );
-	egal( array( 'date' => '1881-02-01', 'lieu' => 'Saint-Pétersbourg' ), er_ld_date_lieu( 'Saint-Pétersbourg, 1er février 1881' ) );
-	egal( array( 'date' => '1937', 'lieu' => '' ), er_ld_date_lieu( '1937' ) );
-	egal( array( 'date' => '', 'lieu' => 'Paris' ), er_ld_date_lieu( 'Paris' ) );
+	egal( array( 'date' => '1918-12-11', 'lieu' => 'Kislovodsk' ), array_intersect_key( er_ld_date_lieu( 'Kislovodsk, 11 décembre 1918' ), array( 'date' => 1, 'lieu' => 1 ) ) );
+	egal( array( 'date' => '2008-08', 'lieu' => 'Moscou' ), array_intersect_key( er_ld_date_lieu( 'Moscou, août 2008' ), array( 'date' => 1, 'lieu' => 1 ) ) );
+	egal( array( 'date' => '1881-02-01', 'lieu' => 'Saint-Pétersbourg' ), array_intersect_key( er_ld_date_lieu( 'Saint-Pétersbourg, 1er février 1881' ), array( 'date' => 1, 'lieu' => 1 ) ) );
+	egal( array( 'date' => '1937', 'lieu' => '' ), array_intersect_key( er_ld_date_lieu( '1937' ), array( 'date' => 1, 'lieu' => 1 ) ) );
+	egal( array( 'date' => '', 'lieu' => 'Paris' ), array_intersect_key( er_ld_date_lieu( 'Paris' ), array( 'date' => 1, 'lieu' => 1 ) ) );
 }
 
 function test_ld_langues_des_livres() {

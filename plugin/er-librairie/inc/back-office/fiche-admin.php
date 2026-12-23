@@ -332,8 +332,18 @@ function er_fiche_page() {
 	);
 	echo '</div><div class="er-fiche__champs">';
 
-	$ligne = function ( $libelle, $champ ) {
-		echo '<div class="er-fiche__champ"><span class="er-fiche__libelle">' . esc_html( $libelle ) . '</span><span class="er-fiche__valeur">' . $champ . '</span></div>'; // phpcs:ignore WordPress.Security.EscapeOutput
+	// D'où vient la valeur d'un champ (provenance.php) : au survol de son libellé, « De le catalogue de la BnF, sûre,
+	// le 22 décembre 2026 ».
+	$provenance = $id && function_exists( 'er_prov_lire' ) ? er_prov_lire( 'post', $id ) : array();
+	$ligne      = function ( $libelle, $champ, $cles = array() ) use ( $provenance ) {
+		$source = '';
+		foreach ( (array) $cles as $cle ) {
+			if ( isset( $provenance[ $cle ][0] ) && '' !== (string) $provenance[ $cle ][0]['v'] ) {
+				$source = ' title="' . esc_attr( er_prov_phrase( $provenance[ $cle ][0] ) ) . '"';
+				break;
+			}
+		}
+		echo '<div class="er-fiche__champ"><span class="er-fiche__libelle"' . $source . '>' . esc_html( $libelle ) . '</span><span class="er-fiche__valeur">' . $champ . '</span></div>'; // phpcs:ignore WordPress.Security.EscapeOutput
 	};
 	$texte = fn( $nom, $valeur, $extra = '' ) => '<input name="' . esc_attr( $nom ) . '" value="' . esc_attr( $valeur ) . '" ' . $extra . '>';
 	$langues = taxonomy_exists( 'langue' ) ? get_terms( array( 'taxonomy' => 'langue', 'hide_empty' => false ) ) : array();
@@ -348,18 +358,18 @@ function er_fiche_page() {
 		$personnes = ( $id && function_exists( 'er_personnes_du_livre' ) ) ? implode( ', ', wp_list_pluck( er_personnes_du_livre( $id, $taxonomie ), 'name' ) ) : '';
 		$ligne( $role['fiche'], $texte( 'role_' . $taxonomie, $personnes, 'list="er-fiche-auteurs"' ) );
 	}
-	$ligne( __( 'Éditeur', 'er-librairie' ), $texte( 'editeur', $editeur['termes'] ? $editeur['termes'][0]->name : $editeur['texte'], 'list="er-fiche-editeurs"' ) );
+	$ligne( __( 'Éditeur', 'er-librairie' ), $texte( 'editeur', $editeur['termes'] ? $editeur['termes'][0]->name : $editeur['texte'], 'list="er-fiche-editeurs"' ), 'er_editeur' );
 	$ligne( __( 'Collection', 'er-librairie' ), $texte( 'collection', $collec['termes'] ? $collec['termes'][0]->name : $collec['texte'], 'list="er-fiche-collections"' ) );
-	$ligne( __( 'Parution', 'er-librairie' ), $texte( 'annee', $meta( 'er_annee' ), 'inputmode="numeric"' ) );
-	$ligne( __( 'Pages', 'er-librairie' ), $texte( 'pages', $meta( 'er_pages' ), 'inputmode="numeric"' ) );
+	$ligne( __( 'Parution', 'er-librairie' ), $texte( 'annee', $meta( 'er_annee' ), 'inputmode="numeric"' ), 'er_annee' );
+	$ligne( __( 'Pages', 'er-librairie' ), $texte( 'pages', $meta( 'er_pages' ), 'inputmode="numeric"' ), 'er_pages' );
 	$ligne( __( 'Format', 'er-librairie' ), $texte( 'format', $meta( 'er_format' ), 'placeholder="' . esc_attr__( 'Poche, broché, relié…', 'er-librairie' ) . '"' ) );
 	// Le texte de cette édition (22 déc. 2026, la page de l'œuvre : ce qui aide le plus à choisir une édition).
 	$sorte = '<select name="nature_texte"><option value="">—</option>';
 	foreach ( er_fiche_textes() as $valeur => $libelle ) {
 		$sorte .= '<option value="' . esc_attr( $valeur ) . '"' . selected( $meta( 'er_texte' ), $valeur, false ) . '>' . esc_html( $libelle ) . '</option>';
 	}
-	$ligne( __( 'Texte', 'er-librairie' ), $sorte . '</select>' );
-	$ligne( __( 'ISBN', 'er-librairie' ), $texte( 'isbn', $produit && function_exists( 'er_isbn' ) ? er_isbn( $produit ) : preg_replace( '/[^0-9Xx]/', '', $pre( 'isbn' ) ), 'inputmode="numeric"' ) );
+	$ligne( __( 'Texte', 'er-librairie' ), $sorte . '</select>', 'er_texte' );
+	$ligne( __( 'ISBN', 'er-librairie' ), $texte( 'isbn', $produit && function_exists( 'er_isbn' ) ? er_isbn( $produit ) : preg_replace( '/[^0-9Xx]/', '', $pre( 'isbn' ) ), 'inputmode="numeric"' ), array( '_global_unique_id', 'er_isbn' ) );
 	$ligne( __( 'Mentions', 'er-librairie' ), er_fiche_cases( 'product_tag', 'mentions', $termes( 'product_tag' ) ) );
 	$ligne( __( 'Prix réduit', 'er-librairie' ), $texte( 'prix_reduit', $produit ? str_replace( '.', ',', (string) $produit->get_sale_price() ) : '', 'inputmode="decimal" placeholder="' . esc_attr__( 'Loi Lang : 5 % au plus sur un livre neuf', 'er-librairie' ) . '"' ) );
 	$dispo = $produit ? $produit->get_stock_status() : 'instock';

@@ -31,6 +31,11 @@ function er_notice_poser( $n, $appliquer ) {
 	}
 	$pose = array();
 	$sur  = $n['sur'] ?? array();
+	// Ce qui se pose vient de cette notice (provenance.php), jusqu'à l'enregistrement du livre.
+	$note = $appliquer && function_exists( 'er_prov_ouvrir' ) && ! empty( $sur['source'] );
+	if ( $note ) {
+		er_prov_ouvrir( sanitize_key( $sur['source'] ), (string) ( $sur['lien'] ?? '' ), (string) ( $n['certitude'] ?? 'sure' ) );
+	}
 	if ( ! empty( $sur['isbn'] ) && '' === er_isbn( $p ) ) {
 		$pose[] = 'isbn';
 		if ( $appliquer ) {
@@ -108,6 +113,9 @@ function er_notice_poser( $n, $appliquer ) {
 			)
 		);
 		$p->save();
+	}
+	if ( $note ) {
+		er_prov_fermer();
 	}
 	return $pose;
 }

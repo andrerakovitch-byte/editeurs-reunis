@@ -307,7 +307,29 @@ function er_donnees_livre( $id ) {
 			'image'        => $image ? $image : '',
 			'resume'       => $resume,
 			'modifie'      => get_post_modified_time( 'c', true, $id ),
+			'sources'      => er_donnees_sources( get_post( $id ) ),
 		)
+	);
+}
+
+/**
+ * D'où viennent les données d'une fiche (provenance.php) : champ par champ, la source publique, son adresse, la date.
+ *
+ * @param WP_Term|WP_Post|null $objet La fiche.
+ * @return array
+ */
+function er_donnees_sources( $objet ) {
+	if ( ! $objet || ! function_exists( 'er_prov_publiques' ) ) {
+		return array();
+	}
+	return array_map(
+		fn( $s ) => array(
+			'champ'  => $s['libelle'],
+			'source' => $s['nom'],
+			'lien'   => $s['lien'],
+			'date'   => $s['date'],
+		),
+		er_prov_publiques( $objet )
 	);
 }
 
@@ -340,6 +362,7 @@ function er_donnees_oeuvre( $o ) {
 		'auteurs'           => array_map( 'er_donnees_personne_courte', function_exists( 'er_oeuvre_auteurs' ) ? er_oeuvre_auteurs( $o->term_id ) : array() ),
 		'editions'          => function_exists( 'er_oeuvre_editions' ) ? er_oeuvre_editions( $o->term_id ) : array(),
 		'presentation'      => er_donnees_texte( $o->description ),
+		'sources'           => er_donnees_sources( $o ),
 	);
 }
 
@@ -372,7 +395,10 @@ function er_donnees_personne( $t ) {
 			'rencontres'     => $intervenu ? (int) $intervenu->count : 0, // Où elle est intervenue (inc/intervenants.php).
 		),
 		array_diff_key( er_donnees_ids_personne( $t->term_id ), array( 'wikidata' => 1 ) ),
-		array( 'presentation' => er_donnees_texte( preg_split( '/\R\s*\R|<\/p>/u', trim( (string) $t->description ) )[0] ) )
+		array(
+			'presentation' => er_donnees_texte( preg_split( '/\R\s*\R|<\/p>/u', trim( (string) $t->description ) )[0] ),
+			'sources'      => er_donnees_sources( $t ),
+		)
 	);
 }
 

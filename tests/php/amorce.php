@@ -249,7 +249,8 @@ function get_term_meta( $id, $cle = '', $seul = false ) {
 	return $GLOBALS['er_test_metas_termes'][ $id ][ $cle ] ?? '';
 }
 function update_term_meta( $id, $cle, $valeur ) {
-	$GLOBALS['er_test_metas_termes'][ $id ][ $cle ] = $valeur;
+	// Comme WordPress, qui ôte les barres obliques d'une valeur texte (wp_unslash).
+	$GLOBALS['er_test_metas_termes'][ $id ][ $cle ] = is_string( $valeur ) ? stripslashes( $valeur ) : $valeur;
 	return true;
 }
 function get_terms( $a ) {
@@ -594,12 +595,14 @@ foreach ( array(
 	'plugin/er-librairie/inc/vente-a-distance.php',
 	'plugin/er-librairie/inc/recherches-vides.php',
 	'plugin/er-librairie/inc/bascule.php',
+	'plugin/er-librairie/inc/dates.php',
 	'plugin/er-librairie/inc/donnees-structurees.php',
 	'plugin/er-librairie/inc/donnees.php',
 	'plugin/er-librairie/inc/identifiants.php',
 	'plugin/er-librairie/inc/exports.php',
 	'plugin/er-librairie/inc/identifiants-perennes.php',
 	'plugin/er-librairie/inc/rapprochement.php',
+	'plugin/er-librairie/inc/provenance.php',
 	'plugin/er-librairie/inc/personnes.php',
 	'plugin/er-librairie/inc/intervenants.php',
 	'plugin/er-librairie/inc/journal-auteurs.php',

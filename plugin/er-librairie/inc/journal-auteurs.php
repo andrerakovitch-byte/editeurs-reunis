@@ -287,7 +287,9 @@ if ( defined( 'WP_CLI' ) && WP_CLI ) {
 						$lignes[] = 'présentation : « ' . mb_substr( str_replace( "\n", ' ', $bio ), 0, 110 ) . '… »';
 						++$comptes['présentation'];
 						if ( $appliquer ) {
+							er_prov_ouvrir( 'journal', (string) $p->ID, 'sure' );
 							update_post_meta( $p->ID, 'er_bio', wp_slash( $bio ) );
+							er_prov_fermer();
 							wp_update_post(
 								array(
 									'ID'           => $p->ID,
@@ -303,7 +305,9 @@ if ( defined( 'WP_CLI' ) && WP_CLI ) {
 					$lignes[]                         = 'sa fiche reçoit cette présentation';
 					++$comptes['fiche complétée'];
 					if ( $appliquer ) {
+						er_prov_ouvrir( 'journal', (string) $p->ID, 'sure' );
 						wp_update_term( $personne->term_id, 'auteur', array( 'description' => str_replace( '*', '', $bio ) ) );
+						er_prov_fermer();
 					}
 				}
 				if ( $lignes ) {

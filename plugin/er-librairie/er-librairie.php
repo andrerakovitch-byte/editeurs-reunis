@@ -40,6 +40,7 @@ require __DIR__ . '/inc/oeuvres-collectives.php';
 require __DIR__ . '/inc/prix-du-livre.php';
 require __DIR__ . '/inc/vente-a-distance.php';
 require __DIR__ . '/inc/bascule.php';
+require __DIR__ . '/inc/dates.php';
 require __DIR__ . '/inc/donnees-structurees.php';
 require __DIR__ . '/inc/donnees.php';
 require __DIR__ . '/inc/identifiants.php';
@@ -73,6 +74,7 @@ require __DIR__ . '/inc/collections.php';
 require __DIR__ . '/inc/personnes.php';
 require __DIR__ . '/inc/identifiants-perennes.php';
 require __DIR__ . '/inc/rapprochement.php';
+require __DIR__ . '/inc/provenance.php';
 require __DIR__ . '/inc/intervenants.php';
 require __DIR__ . '/inc/audit.php';
 // Le back-office (17 déc. 2026) : les profils, le menu, l'habillage, la connexion, le tableau de bord, la fiche d'un livre.

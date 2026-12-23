@@ -257,8 +257,9 @@ function er_ident_valider( $genre, $id, $choix, $remplacer = array() ) {
 			if ( (string) $c['isbn'] === (string) $choix && function_exists( 'er_notice_poser' ) ) {
 				$retour['poses'] = er_notice_poser(
 					array(
-						'id'  => $id,
-						'sur' => $c,
+						'id'        => $id,
+						'sur'       => $c,
+						'certitude' => 'verifiee',
 					),
 					true
 				);
@@ -278,6 +279,10 @@ function er_ident_valider( $genre, $id, $choix, $remplacer = array() ) {
 		return $retour;
 	}
 	$champs = er_ident_champs( $genre );
+	// Ce qui se pose vient de l'entité Wikidata choisie, vérifiée par qui valide (provenance.php).
+	if ( function_exists( 'er_prov_ouvrir' ) ) {
+		er_prov_ouvrir( 'wikidata', (string) $retenu['qid'], 'verifiee' );
+	}
 	foreach ( (array) $retenu['champs'] as $cle => $valeur ) {
 		$valeur = trim( (string) $valeur );
 		if ( ! isset( $champs[ $cle ] ) || '' === $valeur ) {
@@ -303,6 +308,9 @@ function er_ident_valider( $genre, $id, $choix, $remplacer = array() ) {
 		}
 		update_term_meta( $id, $cle, $valeur );
 		$retour['poses'][] = $cle;
+	}
+	if ( function_exists( 'er_prov_fermer' ) ) {
+		er_prov_fermer();
 	}
 	delete_term_meta( $id, ER_IDENT_META );
 	return $retour;

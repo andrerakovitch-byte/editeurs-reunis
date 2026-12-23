@@ -159,23 +159,13 @@ function er_ld_langue( $slug ) {
  * @return array{date: string, lieu: string}
  */
 function er_ld_date_lieu( $texte ) {
-	$texte = trim( wp_strip_all_tags( (string) $texte ) );
-	$mois  = array( 'janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre' );
-	$date  = '';
-	$lieu  = $texte;
-	if ( preg_match( '/(?:(\d{1,2})(?:er)?\s+)?(?:(' . implode( '|', $mois ) . ')\s+)?(\d{4})\s*$/iu', $texte, $m ) ) {
-		$date = $m[3];
-		if ( ! empty( $m[2] ) ) {
-			$date .= '-' . sprintf( '%02d', array_search( mb_strtolower( $m[2], 'UTF-8' ), $mois, true ) + 1 );
-			if ( ! empty( $m[1] ) ) {
-				$date .= '-' . sprintf( '%02d', (int) $m[1] );
-			}
-		}
-		$lieu = trim( (string) substr( $texte, 0, -strlen( $m[0] ) ), " ,\t" );
-	}
+	// La date se lit dans dates.php : le calendrier julien, « vers 1874 », « 1874 ? » (23 déc. 2026).
+	$d = er_date_lire( $texte );
 	return array(
-		'date' => $date,
-		'lieu' => $lieu,
+		'date'   => $d['iso'],
+		'lieu'   => $d['reste'],
+		'edtf'   => $d['edtf'],
+		'julien' => $d['julien'],
 	);
 }
 
