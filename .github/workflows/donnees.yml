@@ -1,0 +1,53 @@
+# Les données ouvertes, en versions datées (outils/donnees/zenodo.py) : les fichiers de /donnees/ dans une archive avec
+# leur LISEZMOI, gardée trente jours comme artefact ; avec « déposer », une nouvelle version sur Zenodo, qui lui donne un
+# DOI (il faut le secret ZENODO_JETON, posé par André). « essai » dépose sur le bac à sable de Zenodo.
+name: Publier les données ouvertes
+
+on:
+  workflow_dispatch:
+    inputs:
+      site:
+        description: "Le site"
+        default: "https://editeursreunis.kinsta.cloud"
+      licence:
+        description: "La licence des données"
+        type: choice
+        options: [etalab-2.0, odbl-1.0]
+      deposer:
+        description: "Déposer sur Zenodo"
+        type: boolean
+        default: false
+      depot:
+        description: "Le numéro du dépôt Zenodo, pour en faire une nouvelle version (vide : un nouveau dépôt)"
+        default: ""
+      essai:
+        description: "Sur le bac à sable de Zenodo"
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+jobs:
+  donnees:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - name: L'archive, et le dépôt s'il est demandé
+        env:
+          SITE: ${{ inputs.site }}
+          LICENCE: ${{ inputs.licence }}
+          DEPOT: ${{ inputs.depot }}
+          ZENODO_JETON: ${{ secrets.ZENODO_JETON }}
+        run: |
+          options=""
+          if [ "${{ inputs.deposer }}" = "true" ]; then options="--deposer"; fi
+          if [ "${{ inputs.essai }}" = "true" ]; then options="$options --essai"; fi
+          if [ -n "$DEPOT" ]; then options="$options --depot $DEPOT"; fi
+          python3 -I -u outils/donnees/zenodo.py --site "$SITE" --licence "$LICENCE" --sortie donnees-ouvertes $options | tee -a "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: donnees-ouvertes
+          path: donnees-ouvertes/*.zip
+          retention-days: 30

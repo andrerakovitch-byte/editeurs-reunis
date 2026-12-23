@@ -373,6 +373,10 @@ function er_personne_fondre( $garde, $fondu ) {
 	if ( function_exists( 'er_index_oter' ) ) {
 		er_index_oter( 'auteur', $fondu->term_id );
 	}
+	// Son identifiant pérenne mène pour toujours à la personne gardée (identifiants-perennes.php).
+	if ( function_exists( 'er_id_fusionner' ) ) {
+		er_id_fusionner( 'personne', $fondu->term_id, $garde->term_id );
+	}
 	wp_delete_term( $fondu->term_id, 'auteur' );
 	return implode( ', ', $faits );
 }

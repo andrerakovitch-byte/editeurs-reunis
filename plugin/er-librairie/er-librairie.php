@@ -71,6 +71,8 @@ require __DIR__ . '/inc/lettre.php';
 require __DIR__ . '/inc/expositions.php';
 require __DIR__ . '/inc/collections.php';
 require __DIR__ . '/inc/personnes.php';
+require __DIR__ . '/inc/identifiants-perennes.php';
+require __DIR__ . '/inc/rapprochement.php';
 require __DIR__ . '/inc/intervenants.php';
 require __DIR__ . '/inc/audit.php';
 // Le back-office (17 déc. 2026) : les profils, le menu, l'habillage, la connexion, le tableau de bord, la fiche d'un livre.

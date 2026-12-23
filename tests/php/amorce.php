@@ -402,6 +402,11 @@ if ( ! function_exists( 'home_url' ) ) {
 		return 'https://exemple.test' . $chemin;
 	}
 }
+if ( ! function_exists( 'rest_url' ) ) {
+	function rest_url( $chemin = '' ) {
+		return 'https://exemple.test/wp-json/' . ltrim( $chemin, '/' );
+	}
+}
 function get_edit_term_link( $terme, $taxonomie = '' ) {
 	return 'https://exemple.test/wp-admin/term.php?taxonomy=' . $taxonomie . '&tag_ID=' . (int) $terme;
 }
@@ -565,6 +570,12 @@ if ( ! function_exists( 'wp_list_pluck' ) ) {
 		return array_map( fn( $e ) => is_array( $e ) ? ( $e[ $champ ] ?? null ) : ( $e->$champ ?? null ), (array) $liste );
 	}
 }
+if ( ! function_exists( 'update_option' ) ) {
+	function update_option( $nom, $valeur, $autoload = null ) {
+		$GLOBALS['er_test_options'][ $nom ] = $valeur;
+		return true;
+	}
+}
 if ( ! function_exists( 'get_option' ) ) {
 	function get_option( $nom, $defaut = false ) {
 		return $GLOBALS['er_test_options'][ $nom ] ?? $defaut;
@@ -587,6 +598,8 @@ foreach ( array(
 	'plugin/er-librairie/inc/donnees.php',
 	'plugin/er-librairie/inc/identifiants.php',
 	'plugin/er-librairie/inc/exports.php',
+	'plugin/er-librairie/inc/identifiants-perennes.php',
+	'plugin/er-librairie/inc/rapprochement.php',
 	'plugin/er-librairie/inc/personnes.php',
 	'plugin/er-librairie/inc/intervenants.php',
 	'plugin/er-librairie/inc/journal-auteurs.php',

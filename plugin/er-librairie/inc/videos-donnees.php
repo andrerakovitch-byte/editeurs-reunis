@@ -186,7 +186,7 @@ function er_vid_objet( $v ) {
 	$vignettes = array_values( array_unique( array_filter( array_merge( (array) ( $v['vignettes'] ?? array() ), '' !== $yt ? array( 'https://i.ytimg.com/vi/' . $yt . '/maxresdefault.jpg', 'https://i.ytimg.com/vi/' . $yt . '/hqdefault.jpg' ) : array() ) ) ) );
 	$objet     = array(
 		'@type'        => 'VideoObject',
-		'@id'          => '' !== $adresse ? $adresse . '#video' . ( '' !== $yt ? '-' . $yt : '' ) : '',
+		'@id'          => '' !== (string) ( $v['id'] ?? '' ) ? (string) $v['id'] : ( '' !== $adresse ? $adresse . '#video' . ( '' !== $yt ? '-' . $yt : '' ) : '' ),
 		'name'         => str_replace( '*', '', (string) ( $v['nom'] ?? '' ) ),
 		'description'  => $desc,
 		'url'          => $adresse,
@@ -256,6 +256,7 @@ function er_vid_media( $p ) {
 	$vertical = function_exists( 'er_media_vertical' ) && er_media_vertical( $id );
 	return er_vid_objet(
 		array(
+			'id'          => function_exists( 'er_id_uri' ) ? er_id_uri( 'video', $id ) : '',
 			'nom'         => $titre,
 			'description' => has_excerpt( $id ) ? html_entity_decode( wp_strip_all_tags( $p->post_excerpt ), ENT_QUOTES, 'UTF-8' ) : '',
 			'adresse'     => $adresse,
@@ -317,7 +318,8 @@ function er_vid_rencontre( $p ) {
 				'texte'       => $premier ? $texte : null,
 				'personnes'   => $gens,
 				'mots'        => function_exists( 'er_ld_mots' ) ? er_ld_mots( $id, array( 'er_sujet', 'er_cycle' ) ) : '',
-				'rencontre'   => $adresse . '#rencontre',
+				'rencontre'   => function_exists( 'er_id_uri' ) ? er_id_uri( 'rencontre', $id ) : $adresse,
+				'id'          => ( function_exists( 'er_id_uri' ) ? er_id_uri( 'rencontre', $id ) : $adresse ) . '#video-' . $yt,
 				'cherchable'  => $premier,
 			)
 		);

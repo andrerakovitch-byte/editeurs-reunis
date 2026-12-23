@@ -189,6 +189,7 @@ function er_donnees_personne_courte( $t ) {
 	$ids  = er_donnees_ids_personne( $t->term_id );
 	return array(
 		'id'       => (int) $t->term_id,
+		'uri'      => function_exists( 'er_id_uri' ) ? er_id_uri( 'personne', $t->term_id ) : '',
 		'nom'      => html_entity_decode( $t->name, ENT_QUOTES, 'UTF-8' ),
 		'url'      => is_wp_error( $lien ) ? '' : $lien,
 		'wikidata' => $ids['wikidata'],
@@ -264,6 +265,7 @@ function er_donnees_livre( $id ) {
 	return array_merge(
 		array(
 			'id'     => (int) $id,
+			'uri'    => function_exists( 'er_id_uri' ) ? er_id_uri( 'livre', $id ) : '',
 			'url'    => get_permalink( $id ),
 			'titre'  => html_entity_decode( $p->get_name(), ENT_QUOTES, 'UTF-8' ),
 			'titre_fr' => trim( (string) $p->get_meta( 'er_titre_fr' ), ' «»"' ),
@@ -325,6 +327,7 @@ function er_donnees_oeuvre( $o ) {
 	$code = '' !== $lang && function_exists( 'er_ld_langue' ) ? er_ld_langue( sanitize_title( $lang ) ) : '';
 	return array(
 		'id'                => (int) $o->term_id,
+		'uri'               => function_exists( 'er_id_uri' ) ? er_id_uri( 'oeuvre', $o->term_id ) : '',
 		'titre'             => html_entity_decode( $o->name, ENT_QUOTES, 'UTF-8' ),
 		'url'               => function_exists( 'er_oeuvre_page_lien' ) ? er_oeuvre_page_lien( $o ) : '',
 		'titre_ru'          => $meta( 'er_titre_ru' ),

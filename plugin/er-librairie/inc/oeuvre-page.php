@@ -494,7 +494,7 @@ function er_oeuvre_page_ld( $o, $auteurs, $editions ) {
 		array( '@context' => 'https://schema.org' ),
 		$base,
 		array(
-			'@id'         => $lien . '#oeuvre',
+			'@id'         => function_exists( 'er_id_uri' ) ? er_id_uri( 'oeuvre', $o->term_id ) : $lien,
 			'url'         => $lien,
 			'name'        => html_entity_decode( $o->name, ENT_QUOTES, 'UTF-8' ),
 			// Les mêmes @id que sur leurs pages : la personne, chaque édition (donnees-structurees.php).
@@ -507,7 +507,7 @@ function er_oeuvre_page_ld( $o, $auteurs, $editions ) {
 					return array_filter(
 						array(
 							'@type'         => 'Book',
-							'@id'           => get_permalink( $e ) . '#livre',
+							'@id'           => function_exists( 'er_id_uri' ) ? er_id_uri( 'livre', $e ) : get_permalink( $e ),
 							'url'           => get_permalink( $e ),
 							'name'          => html_entity_decode( $p->get_name(), ENT_QUOTES, 'UTF-8' ),
 							'inLanguage'    => 1 === count( $langues ) ? $langues[0] : $langues,

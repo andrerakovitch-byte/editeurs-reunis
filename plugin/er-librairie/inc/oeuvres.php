@@ -311,9 +311,17 @@ function er_oeuvre_editions( $oeuvre, $statuts = array( 'publish' ) ) {
  */
 function er_oeuvre_ld( $id ) {
 	$o = er_oeuvre_du_livre( $id );
-	if ( ! $o ) {
-		return array();
-	}
+	return $o ? er_oeuvre_ld_terme( $o ) : array();
+}
+
+/**
+ * Une œuvre pour les moteurs de recherche : son titre, ses autres titres, sa première parution, sa langue, ses
+ * identifiants, et son identifiant pérenne (identifiants-perennes.php).
+ *
+ * @param WP_Term $o L'œuvre.
+ * @return array
+ */
+function er_oeuvre_ld_terme( $o ) {
 	$nom    = html_entity_decode( $o->name, ENT_QUOTES, 'UTF-8' );
 	$autres = array();
 	foreach ( array( 'er_titre_ru', 'er_titre_en', 'er_titre_original' ) as $cle ) {
@@ -339,7 +347,7 @@ function er_oeuvre_ld( $id ) {
 	return array_filter(
 		array(
 			'@type'         => 'Book',
-			'@id'           => '' !== $page ? $page . '#oeuvre' : '',
+			'@id'           => function_exists( 'er_id_uri' ) ? er_id_uri( 'oeuvre', $o->term_id ) : ( '' !== $page ? $page . '#oeuvre' : '' ),
 			'url'           => $page,
 			'name'          => $nom,
 			'alternateName' => $autres,
@@ -1151,6 +1159,10 @@ function er_oeuvres_fusionner( $garde, $absorbee ) {
 	$fondue = get_term( $absorbee, 'er_oeuvre' );
 	if ( $fondue instanceof WP_Term ) {
 		er_termes_anciens_ajouter( $garde, array_merge( array( $fondue->slug ), er_termes_anciens( $absorbee ) ) );
+	}
+	// Son identifiant pérenne mène pour toujours à l'œuvre gardée (identifiants-perennes.php).
+	if ( function_exists( 'er_id_fusionner' ) ) {
+		er_id_fusionner( 'oeuvre', $absorbee, $garde );
 	}
 	wp_delete_term( $absorbee, 'er_oeuvre' );
 	foreach ( $ecrire as $cle => $valeur ) {

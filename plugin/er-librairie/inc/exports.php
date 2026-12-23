@@ -308,6 +308,7 @@ function er_exports_noms( $personnes, $cle = 'nom' ) {
 function er_exports_ligne_livre( $d ) {
 	return array(
 		'id'                => $d['id'],
+		'uri'               => $d['uri'] ?? '',
 		'url'               => $d['url'],
 		'titre'             => $d['titre'],
 		'titre_fr'          => $d['titre_fr'],
@@ -348,6 +349,7 @@ function er_exports_ligne_livre( $d ) {
 function er_exports_ligne_oeuvre( $d ) {
 	return array(
 		'id'                => $d['id'],
+		'uri'               => $d['uri'] ?? '',
 		'titre'             => $d['titre'],
 		'url'               => $d['url'],
 		'titre_ru'          => $d['titre_ru'],
@@ -371,6 +373,7 @@ function er_exports_ligne_oeuvre( $d ) {
 function er_exports_ligne_personne( $d ) {
 	return array(
 		'id'             => $d['id'],
+		'uri'            => $d['uri'] ?? '',
 		'nom'            => $d['nom'],
 		'url'            => $d['url'],
 		'nom_russe'      => $d['nom_russe'],

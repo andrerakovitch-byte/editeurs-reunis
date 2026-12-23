@@ -87,7 +87,8 @@ function er_ld_nom( $terme ) {
 	return array_filter(
 		array(
 			'@type'  => 'Person',
-			'@id'    => '' !== $lien && 'auteur' === $terme->taxonomy ? $lien . '#personne' : '',
+			// L'identifiant pérenne (identifiants-perennes.php), le même partout et pour toujours.
+			'@id'    => 'auteur' === $terme->taxonomy && function_exists( 'er_id_uri' ) ? er_id_uri( 'personne', $terme->term_id ) : '',
 			'name'   => html_entity_decode( $terme->name, ENT_QUOTES, 'UTF-8' ),
 			'url'    => $lien,
 			'sameAs' => $memes,
@@ -111,7 +112,7 @@ function er_ld_editeur( $id ) {
 		return array_filter(
 			array(
 				'@type'  => 'Organization',
-				'@id'    => is_wp_error( $lien ) ? '' : $lien . '#editeur',
+				'@id'    => function_exists( 'er_id_uri' ) ? er_id_uri( 'editeur', $t->term_id ) : '',
 				'name'   => html_entity_decode( $t->name, ENT_QUOTES, 'UTF-8' ),
 				'url'    => is_wp_error( $lien ) ? '' : $lien,
 				'sameAs' => $ymca ? array( 'https://www.wikidata.org/wiki/' . ER_WIKIDATA_YMCA_PRESS ) : array(),
@@ -208,7 +209,7 @@ function er_ld_livre( $produit ) {
 	);
 	$livre    = array(
 		'@type'         => array( 'Book', 'Product' ),
-		'@id'           => get_permalink( $id ) . '#livre',
+		'@id'           => function_exists( 'er_id_uri' ) ? er_id_uri( 'livre', $id ) : get_permalink( $id ) . '#livre',
 		'name'          => html_entity_decode( $produit->get_name(), ENT_QUOTES, 'UTF-8' ),
 		'url'           => get_permalink( $id ),
 		'image'         => $image ? $image : '',
@@ -370,7 +371,7 @@ function er_ld_rencontre( $post ) {
 	}
 	$donnees     = array(
 		'@type'               => $expo ? 'ExhibitionEvent' : 'Event',
-		'@id'                 => get_permalink( $id ) . ( $expo ? '#exposition' : '#rencontre' ),
+		'@id'                 => function_exists( 'er_id_uri' ) ? er_id_uri( $expo ? 'exposition' : 'rencontre', $id ) : get_permalink( $id ),
 		'name'                => html_entity_decode( get_the_title( $id ), ENT_QUOTES, 'UTF-8' ),
 		'url'                 => get_permalink( $id ),
 		'description'         => $description,
@@ -461,7 +462,7 @@ function er_ld_article( $post ) {
 		if ( $pid && 'publish' === get_post_status( $pid ) ) {
 			$livres[] = array(
 				'@type' => 'Book',
-				'@id'   => get_permalink( $pid ) . '#livre',
+				'@id'   => function_exists( 'er_id_uri' ) ? er_id_uri( 'livre', $pid ) : get_permalink( $pid ),
 				'name'  => html_entity_decode( get_the_title( $pid ), ENT_QUOTES, 'UTF-8' ),
 				'url'   => get_permalink( $pid ),
 			);
@@ -475,7 +476,7 @@ function er_ld_article( $post ) {
 	return array_filter(
 		array(
 			'@type'            => 'Article',
-			'@id'              => $adresse . '#article',
+			'@id'              => function_exists( 'er_id_uri' ) ? er_id_uri( 'article', $id ) : $adresse,
 			'headline'         => er_donnees_court( html_entity_decode( wp_strip_all_tags( get_the_title( $id ) ), ENT_QUOTES, 'UTF-8' ), 110 ),
 			'description'      => has_excerpt( $id ) ? html_entity_decode( wp_strip_all_tags( $post->post_excerpt ), ENT_QUOTES, 'UTF-8' ) : er_donnees_court( $texte, 300 ),
 			'url'              => $adresse,
@@ -610,7 +611,7 @@ function er_ld_personne( $terme ) {
 	return array_filter(
 		array(
 			'@type'         => 'Person',
-			'@id'           => is_wp_error( $lien ) ? '' : $lien . '#personne',
+			'@id'           => function_exists( 'er_id_uri' ) ? er_id_uri( 'personne', $terme->term_id ) : '',
 			'name'          => html_entity_decode( $terme->name, ENT_QUOTES, 'UTF-8' ),
 			'alternateName' => $russe,
 			'url'           => is_wp_error( $lien ) ? '' : $lien,
