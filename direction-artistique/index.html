@@ -1123,7 +1123,12 @@ function rendre() {
   document.title = (R.vue === 'regard' ? 'Le regard' : R.vue === 'charte' ? 'La charte' : CHAP[R.chap].titre) + ' · ' + nom + ' · Direction artistique';
   scrollTo(0, 0);
   brancher();
-  if (R.sec) setTimeout(() => allerA(R.sec, false), 60);
+  if (R.sec) setTimeout(() => {
+    allerA(R.sec, false);
+    // Les polices arrivent parfois après le saut et changent les hauteurs : on recale, si l'on n'a pas bougé entre-temps
+    const y0 = scrollY;
+    if (document.fonts && document.fonts.status !== 'loaded') document.fonts.ready.then(() => { if (Math.abs(scrollY - y0) < 2) allerA(R.sec, false); });
+  }, 60);
 }
 
 function allerA(slug, doux) {
