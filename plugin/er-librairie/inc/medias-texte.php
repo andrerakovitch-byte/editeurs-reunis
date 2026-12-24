@@ -82,7 +82,8 @@ function er_media_texte_lire( $source ) {
 				$texte[] = trim( wp_strip_all_tags( $ligne ) );
 			}
 		}
-		$texte = trim( preg_replace( '/\s+/u', ' ', implode( ' ', $texte ) ) );
+		// Les espaces insécables du fichier restent : un « ? » ou un « » » ne commence pas une ligne.
+		$texte = trim( preg_replace( '/[ \t]+/', ' ', implode( ' ', $texte ) ) );
 		if ( null !== $debut && '' !== $texte ) {
 			$sous[] = array( $debut, $fin, $texte, $ouvre );
 			$ouvre  = false;

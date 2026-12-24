@@ -609,7 +609,8 @@ touche ni le titre, ni la date, ni la présentation) : l'entrée ne porte alors 
 apporte. `"transcription"` : le fichier du texte, un WebVTT dont la première ligne est `WEBVTT - répliques` (chaque
 sous-titre reste une réplique, `NOTE paragraphe` ouvre un paragraphe ; sans cette mention, les sous-titres se recousent
 en phrases) ; `"relu": true` le montre sur la page (la phrase qu'on entend, en grand, et « Lire tout le texte »). Une
-réplique tient en une centaine de signes : au-delà, elle déborde sous les ondes. Un nouveau paquet remplace le texte du
+réplique tient en une centaine de signes : au-delà, elle déborde sous les ondes. Les espaces insécables du fichier
+restent : un « ? » ou un guillemet fermant ne commence pas une ligne. Un nouveau paquet remplace le texte du
 précédent, jamais un texte corrigé depuis dans la fiche. `"generique"` : une ligne ajoutée au bas de la présentation, si
 elle n'y est pas. `"remplacer": true`, avec `"son"` : un montage refait prend la place de l'ancien, à la même adresse.
 

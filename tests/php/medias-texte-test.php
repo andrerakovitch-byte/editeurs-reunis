@@ -54,6 +54,13 @@ function test_un_texte_deja_cale_garde_sa_coupe() {
 	egal( 2, count( $sans['cues'] ), 'un WebVTT ordinaire se recoud toujours en phrases' );
 }
 
+function test_les_espaces_insecables_du_fichier_restent() {
+	$vtt   = "WEBVTT - répliques\n\n00:00:01.000 --> 00:00:02.000\n«\u{202F}*Quand  donc\u{202F}?*\u{202F}»\n\n00:00:02.000 --> 00:00:03.000\nÉpisode\u{00A0}3\u{00A0}: \tLe roman";
+	$texte = er_media_texte_lire( $vtt );
+	egal( "«\u{202F}*Quand donc\u{202F}?*\u{202F}»", $texte['cues'][0]['fr'], 'la ponctuation tient à son mot' );
+	egal( "Épisode\u{00A0}3\u{00A0}: Le roman", $texte['cues'][1]['fr'], 'seules les espaces ordinaires se resserrent' );
+}
+
 function test_un_paquet_complete_un_episode_qui_a_son_fichier() {
 	$dossier = sys_get_temp_dir();
 	$vtt     = "WEBVTT - répliques\n\n00:00:01.000 --> 00:00:02.000\nLa prison ne serait pas pour moi un gouffre.";
