@@ -738,7 +738,7 @@ function er_autour_picto( $nom, $taille = 20 ) {
 	foreach ( $chemins[ $nom ] ?? array() as $d ) {
 		$traits .= '<path d="' . esc_attr( $d ) . '"/>';
 	}
-	return '<svg class="er-picto er-picto--' . esc_attr( $nom ) . '" width="' . (int) $taille . '" height="' . (int) $taille . '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="' . ( 'pause' === $nom ? '2.2' : '1.7' ) . '" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' . $traits . '</svg>';
+	return '<svg class="er-lecteur__picto er-lecteur__picto--' . esc_attr( $nom ) . '" width="' . (int) $taille . '" height="' . (int) $taille . '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="' . ( 'pause' === $nom ? '2.2' : '1.7' ) . '" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' . $traits . '</svg>';
 }
 
 /**
@@ -914,14 +914,14 @@ function er_autour_ligne_html( $l ) {
 	$lecture = $l['lecture'];
 	$jeu     = '';
 	if ( $lecture && ! $lecture['audio'] ) {
-		$jeu = '<template class="er-autour__jeu"><div class="er-lecteur er-autour__lecteur' . ( $lecture['debout'] ? ' est-debout' : '' ) . '"' . er_autour_attributs( $lecture ) . '>'
+		$jeu = '<template class="er-autourde__jeu"><div class="er-lecteur er-autourde__lecteur' . ( $lecture['debout'] ? ' est-debout' : '' ) . '"' . er_autour_attributs( $lecture ) . '>'
 			. er_autour_cadre( $lecture, $l['image'], $l['texte'] )
-			. '<p class="er-autour__jeu-titre">' . $l['titre'] . '</p>'
+			. '<p class="er-autourde__jeu-titre">' . $l['titre'] . '</p>'
 			. er_autour_defile( $lecture )
 			. er_autour_fleche( $lecture['page'], 'er_evenement' === $l['type'] ? __( 'La page de la rencontre', 'er-librairie' ) : __( 'La page de la vidéo', 'er-librairie' ) )
 			. '</div></template>';
 	}
-	$vignette = $l['image'] ? '<span class="er-autour__vignette" aria-hidden="true">' . wp_get_attachment_image(
+	$vignette = $l['image'] ? '<span class="er-autourde__vignette" aria-hidden="true">' . wp_get_attachment_image(
 		$l['image'],
 		'thumbnail',
 		false,
@@ -930,11 +930,11 @@ function er_autour_ligne_html( $l ) {
 			'loading' => 'lazy',
 		)
 	) . '</span>' : '';
-	return '<li class="er-autour__ligne' . ( $jeu ? ' est-jouable' : '' ) . '"' . ( $l['image'] ? ' data-vue="' . (int) $l['cid'] . '"' : '' ) . '>'
-		. '<a class="er-autour__lien" href="' . esc_url( $l['lien'] ) . '">'
-		. '<span class="er-autour__mots"><span class="er-autour__ligne-sur">' . esc_html( $l['sur'] ) . '</span>'
-		. '<span class="er-autour__ligne-titre">' . $l['titre'] . '</span></span>'
-		. '<span class="er-autour__droite" data-moment="' . esc_attr( $l['droite'] ) . '"' . ( $jeu ? ' data-en-lecture="' . esc_attr__( 'En lecture', 'er-librairie' ) . '"' : '' ) . '>' . esc_html( $l['droite'] ) . '</span>'
+	return '<li class="er-autourde__ligne' . ( $jeu ? ' est-jouable' : '' ) . '"' . ( $l['image'] ? ' data-vue="' . (int) $l['cid'] . '"' : '' ) . '>'
+		. '<a class="er-autourde__lien" href="' . esc_url( $l['lien'] ) . '">'
+		. '<span class="er-autourde__mots"><span class="er-autourde__ligne-sur">' . esc_html( $l['sur'] ) . '</span>'
+		. '<span class="er-autourde__ligne-titre">' . $l['titre'] . '</span></span>'
+		. '<span class="er-autourde__droite" data-moment="' . esc_attr( $l['droite'] ) . '"' . ( $jeu ? ' data-en-lecture="' . esc_attr__( 'En lecture', 'er-librairie' ) . '"' : '' ) . '>' . esc_html( $l['droite'] ) . '</span>'
 		. $vignette . '</a>' . $jeu . '</li>';
 }
 
@@ -960,7 +960,7 @@ function er_autour_bloc( $id ) {
 			++$n;
 			if ( $l['image'] && ! isset( $vus[ $l['cid'] ] ) ) {
 				$vus[ $l['cid'] ] = true;
-				$vues            .= '<figure class="er-autour__vue' . ( 1 === count( $vus ) ? ' est-vue' : '' ) . '" data-vue="' . (int) $l['cid'] . '">' . wp_get_attachment_image(
+				$vues            .= '<figure class="er-autourde__vue' . ( 1 === count( $vus ) ? ' est-vue' : '' ) . '" data-vue="' . (int) $l['cid'] . '">' . wp_get_attachment_image(
 					$l['image'],
 					'medium_large',
 					false,
@@ -972,14 +972,14 @@ function er_autour_bloc( $id ) {
 				) . '<figcaption>' . $l['titre'] . '</figcaption></figure>';
 			}
 		}
-		$titre_id = 'er-autour-groupe-' . ( $k + 1 );
-		$listes  .= '<section class="er-autour__groupe" data-groupe="' . esc_attr( $g['cle'] ) . '" aria-labelledby="' . esc_attr( $titre_id ) . '">'
-			. '<h3 class="er-autour__groupe-titre" id="' . esc_attr( $titre_id ) . '">' . esc_html( $g['titre'] ) . '</h3>'
-			. '<ul class="er-autour__lignes">' . $lignes . '</ul></section>';
+		$titre_id = 'er-autourde-groupe-' . ( $k + 1 );
+		$listes  .= '<section class="er-autourde__groupe" data-groupe="' . esc_attr( $g['cle'] ) . '" aria-labelledby="' . esc_attr( $titre_id ) . '">'
+			. '<h3 class="er-autourde__groupe-titre" id="' . esc_attr( $titre_id ) . '">' . esc_html( $g['titre'] ) . '</h3>'
+			. '<ul class="er-autourde__lignes">' . $lignes . '</ul></section>';
 	}
 	$menu = '';
 	if ( $n >= 6 && count( $groupes ) >= 2 ) {
-		$menu = '<div class="er-autour__menu" role="group" aria-label="' . esc_attr__( 'Montrer', 'er-librairie' ) . '" hidden>'
+		$menu = '<div class="er-autourde__menu" role="group" aria-label="' . esc_attr__( 'Montrer', 'er-librairie' ) . '" hidden>'
 			. '<button type="button" aria-pressed="true" data-groupe="">' . esc_html__( 'Tout', 'er-librairie' ) . '</button>';
 		foreach ( $groupes as $g ) {
 			$menu .= '<button type="button" aria-pressed="false" data-groupe="' . esc_attr( $g['cle'] ) . '">' . esc_html( $g['titre'] ) . '</button>';
@@ -990,11 +990,11 @@ function er_autour_bloc( $id ) {
 		? er_continuer_html( 'Autour ' . er_fiche_de_titre( $a['nom'] ) )
 		/* translators: %s: le titre du livre. */
 		: sprintf( esc_html__( 'Autour de %s', 'er-librairie' ), '<em>' . esc_html( $a['nom'] ) . '</em>' );
-	return '<section class="er-autour alignfull' . ( '' === $vues ? ' sans-images' : '' ) . '" aria-labelledby="er-autour-titre">'
-		. '<div class="er-autour__tete"><p class="er-autour__sur">' . esc_html__( 'Sur le site et dans le journal', 'er-librairie' ) . '</p>'
-		. '<h2 class="er-autour__titre" id="er-autour-titre">' . $titre . '</h2>' . $menu . '</div>'
-		. '<div class="er-autour__g"><div class="er-autour__liste">' . $listes . '</div>'
-		. ( '' !== $vues ? '<aside class="er-autour__cote" aria-label="' . esc_attr__( 'Aperçu', 'er-librairie' ) . '"><div class="er-autour__colle">' . $vues . '<div class="er-autour__lecture" hidden></div></div></aside>' : '' )
+	return '<section class="er-autourde alignfull' . ( '' === $vues ? ' sans-images' : '' ) . '" aria-labelledby="er-autourde-titre">'
+		. '<div class="er-autourde__tete"><p class="er-autourde__sur">' . esc_html__( 'Sur le site et dans le journal', 'er-librairie' ) . '</p>'
+		. '<h2 class="er-autourde__titre" id="er-autourde-titre">' . $titre . '</h2>' . $menu . '</div>'
+		. '<div class="er-autourde__g"><div class="er-autourde__liste">' . $listes . '</div>'
+		. ( '' !== $vues ? '<aside class="er-autourde__cote" aria-label="' . esc_attr__( 'Aperçu', 'er-librairie' ) . '"><div class="er-autourde__colle">' . $vues . '<div class="er-autourde__lecture" hidden></div></div></aside>' : '' )
 		. '</div></section>';
 }
 

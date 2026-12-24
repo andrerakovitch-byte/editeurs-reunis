@@ -254,9 +254,10 @@ add_action(
 				},
 			)
 		);
-		// La bande « Autour de ce livre » et l'étagère, retirées le 25 nov. 2026 : leurs blocs restent connus, vides,
-		// pour qu'un modèle enregistré qui les porterait encore n'affiche rien plutôt qu'une erreur.
-		foreach ( array( 'er/fiche-autour', 'er/fiche-rayon' ) as $nom ) {
+		// L'étagère, retirée le 25 nov. 2026 : son bloc reste connu, vide, pour qu'un modèle enregistré qui le porterait
+		// encore n'affiche rien plutôt qu'une erreur. (Le nom de la bande « Autour de ce livre », er/fiche-autour, est
+		// repris par l'index de la piste A, le 24 déc. 2026 : fiche-autour.php.)
+		foreach ( array( 'er/fiche-rayon' ) as $nom ) {
 			register_block_type(
 				$nom,
 				array(

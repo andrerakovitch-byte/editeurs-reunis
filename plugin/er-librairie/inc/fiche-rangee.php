@@ -46,12 +46,12 @@ function er_rangee_carte( $pid, $auteurs_page = array() ) {
 	}
 	$noms    = array_filter( $noms, 'strlen' );
 	$meme    = $ids && ! array_diff( $ids, array_map( 'intval', (array) $auteurs_page ) );
-	$auteur  = $noms && ( '' === $glose || ! $meme ) ? '<span class="er-rangee__auteur">' . er_continuer_cyrillique( esc_html( implode( ', ', $noms ) ) ) . '</span>' : '';
+	$auteur  = $noms && ( '' === $glose || ! $meme ) ? '<span class="er-alautre__auteur">' . er_continuer_cyrillique( esc_html( implode( ', ', $noms ) ) ) . '</span>' : '';
 	$image   = function_exists( 'er_carte_couverture' ) ? er_carte_couverture( $p, '(max-width: 781px) 42vw, 200px' ) : '';
-	return '<li class="er-rangee__livre"><a href="' . esc_url( $p->get_permalink() ) . '">'
-		. '<span class="er-rangee__case">' . $image . '</span>'
-		. '<span class="er-rangee__titre"' . ( $russe ? ' lang="ru"' : '' ) . '>' . esc_html( wptexturize( $titre ) ) . '</span>'
-		. ( '' !== $glose ? '<span class="er-rangee__glose" lang="fr">' . esc_html( $glose ) . '</span>' : '' )
+	return '<li class="er-alautre__livre"><a href="' . esc_url( $p->get_permalink() ) . '">'
+		. '<span class="er-alautre__case">' . $image . '</span>'
+		. '<span class="er-alautre__titre"' . ( $russe ? ' lang="ru"' : '' ) . '>' . esc_html( wptexturize( $titre ) ) . '</span>'
+		. ( '' !== $glose ? '<span class="er-alautre__glose" lang="fr">' . esc_html( $glose ) . '</span>' : '' )
 		. $auteur
 		. ( function_exists( 'er_reco_prix' ) ? er_reco_prix( $p ) : '' )
 		. '</a></li>';
@@ -189,22 +189,22 @@ function er_rangee_bloc( $id ) {
 		foreach ( $r['livres'] as $pid ) {
 			$cartes .= er_rangee_carte( $pid, $auteurs );
 		}
-		$titre_id = 'er-rangee-raison-' . ( $k + 1 );
-		$groupes .= '<div class="er-rangee__groupe" role="group" aria-labelledby="' . esc_attr( $titre_id ) . '">'
-			. '<h3 class="er-rangee__raison" id="' . esc_attr( $titre_id ) . '">' . ( function_exists( 'er_continuer_html' ) ? er_continuer_html( $r['titre'] ) : esc_html( $r['titre'] ) ) . '</h3>'
-			. '<ul class="er-rangee__livres">' . $cartes . '</ul></div>';
+		$titre_id = 'er-alautre-raison-' . ( $k + 1 );
+		$groupes .= '<div class="er-alautre__groupe" role="group" aria-labelledby="' . esc_attr( $titre_id ) . '">'
+			. '<h3 class="er-alautre__raison" id="' . esc_attr( $titre_id ) . '">' . ( function_exists( 'er_continuer_html' ) ? er_continuer_html( $r['titre'] ) : esc_html( $r['titre'] ) ) . '</h3>'
+			. '<ul class="er-alautre__livres">' . $cartes . '</ul></div>';
 	}
 	$phrase = er_fiche_phrase_raisons( array_column( $raisons, 'mots' ) );
 	$fleche = function ( $sens, $etiquette, $chemin ) {
-		return '<button type="button" class="er-rangee__fleche" data-sens="' . esc_attr( $sens ) . '" aria-label="' . esc_attr( $etiquette ) . '" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="' . esc_attr( $chemin ) . '"/></svg></button>';
+		return '<button type="button" class="er-alautre__fleche" data-sens="' . esc_attr( $sens ) . '" aria-label="' . esc_attr( $etiquette ) . '" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="' . esc_attr( $chemin ) . '"/></svg></button>';
 	};
-	return '<section class="er-rangee alignfull" aria-labelledby="er-rangee-titre">'
-		. '<div class="er-rangee__tete"><p class="er-rangee__sur">' . esc_html__( 'Pour aller plus loin', 'er-librairie' ) . '</p>'
-		. '<h2 class="er-rangee__titre" id="er-rangee-titre">' . esc_html__( 'D’un livre à l’autre', 'er-librairie' ) . '</h2>'
-		. ( '' !== $phrase ? '<p class="er-rangee__phrase">' . ( function_exists( 'er_continuer_html' ) ? er_continuer_html( $phrase ) : esc_html( $phrase ) ) . '</p>' : '' ) . '</div>'
-		. '<div class="er-rangee__piste" tabindex="0" role="region" aria-label="' . esc_attr__( 'Les livres proposés, à faire défiler', 'er-librairie' ) . '">' . $groupes . '</div>'
-		. '<div class="er-rangee__bas"><div class="er-rangee__barre" aria-hidden="true"><span></span></div>'
-		. '<div class="er-rangee__fleches">' . $fleche( '-1', __( 'Livres précédents', 'er-librairie' ), 'M15 5l-7 7 7 7' ) . $fleche( '1', __( 'Livres suivants', 'er-librairie' ), 'M9 5l7 7-7 7' ) . '</div></div>'
+	return '<section class="er-alautre alignfull" aria-labelledby="er-alautre-titre">'
+		. '<div class="er-alautre__tete"><p class="er-alautre__sur">' . esc_html__( 'Pour aller plus loin', 'er-librairie' ) . '</p>'
+		. '<h2 class="er-alautre__titre" id="er-alautre-titre">' . esc_html__( 'D’un livre à l’autre', 'er-librairie' ) . '</h2>'
+		. ( '' !== $phrase ? '<p class="er-alautre__phrase">' . ( function_exists( 'er_continuer_html' ) ? er_continuer_html( $phrase ) : esc_html( $phrase ) ) . '</p>' : '' ) . '</div>'
+		. '<div class="er-alautre__piste" tabindex="0" role="region" aria-label="' . esc_attr__( 'Les livres proposés, à faire défiler', 'er-librairie' ) . '">' . $groupes . '</div>'
+		. '<div class="er-alautre__bas"><div class="er-alautre__barre" aria-hidden="true"><span></span></div>'
+		. '<div class="er-alautre__fleches">' . $fleche( '-1', __( 'Livres précédents', 'er-librairie' ), 'M15 5l-7 7 7 7' ) . $fleche( '1', __( 'Livres suivants', 'er-librairie' ), 'M9 5l7 7-7 7' ) . '</div></div>'
 		. '</section>';
 }
 

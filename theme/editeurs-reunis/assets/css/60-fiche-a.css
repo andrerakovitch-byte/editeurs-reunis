@@ -133,12 +133,12 @@
 
 /* Les livres en carte habituelle (la rangée, la scène de la maison) ---------------------------------------------------- */
 
-.er-rangee__livre { flex: none; width: 200px; margin: 0; scroll-snap-align: start; }
-.er-rangee__livre > a { display: flex; flex-direction: column; color: inherit; text-decoration: none; }
-.er-rangee__case { display: flex; align-items: center; justify-content: center; height: 240px; background: var(--er-fa-beige, #F3F2EE); }
-.er-rangee__case img { display: block; width: auto !important; height: 76% !important; max-width: 72%; object-fit: contain; box-shadow: var(--er-ombre-livre); }
-.er-rangee__case .er-couverture-typo { width: auto; height: 76%; max-width: 72%; }
-.er-rangee__titre {
+.er-alautre__livre { flex: none; width: 200px; margin: 0; scroll-snap-align: start; }
+.er-alautre__livre > a { display: flex; flex-direction: column; color: inherit; text-decoration: none; }
+.er-alautre__case { display: flex; align-items: center; justify-content: center; height: 240px; background: var(--er-fa-beige, #F3F2EE); }
+.er-alautre__case img { display: block; width: auto !important; height: 76% !important; max-width: 72%; object-fit: contain; box-shadow: var(--er-ombre-livre); }
+.er-alautre__case .er-couverture-typo { width: auto; height: 76%; max-width: 72%; }
+.er-alautre__titre {
 	margin-top: 14px;
 	padding-right: 8px;
 	font-family: var(--er-fa-gar, "EB Garamond", Garamond, serif);
@@ -149,16 +149,16 @@
 	line-height: 1.12;
 	text-wrap: balance;
 }
-.er-rangee__glose,
-.er-rangee__auteur { margin-top: 6px; padding-right: 8px; font-size: 0.875rem; line-height: 1.35; color: var(--wp--preset--color--discret); }
-.er-rangee__glose { font-style: italic; }
-.er-rangee__livre :is(.er-reco-prix, .er-reco-epuise) { display: block; margin-top: 6px; font-size: 0.875rem; font-weight: 400; color: var(--wp--preset--color--encre-2); }
-.er-rangee__livre > a:is(:hover, :focus-visible) .er-rangee__titre { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.er-alautre__glose,
+.er-alautre__auteur { margin-top: 6px; padding-right: 8px; font-size: 0.875rem; line-height: 1.35; color: var(--wp--preset--color--discret); }
+.er-alautre__glose { font-style: italic; }
+.er-alautre__livre :is(.er-reco-prix, .er-reco-epuise) { display: block; margin-top: 6px; font-size: 0.875rem; font-weight: 400; color: var(--wp--preset--color--encre-2); }
+.er-alautre__livre > a:is(:hover, :focus-visible) .er-alautre__titre { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
 
 /* La scène -------------------------------------------------------------------------------------------------------- */
 
 .er-fiche-c > .er-scene {
-	margin: 0 !important;
+	margin-block: 0 !important;
 	padding: 88px var(--wp--style--root--padding-right) 80px var(--wp--style--root--padding-left);
 	background: var(--er-fa-beige);
 }
@@ -189,7 +189,7 @@
 .er-scene__titre a { color: inherit; text-decoration: none; }
 .er-scene__titre a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.16em; }
 .er-scene__titre em em,
-.er-autour__ligne-titre em em { font-style: normal; }
+.er-autourde__ligne-titre em em { font-style: normal; }
 .er-scene__meta { margin: 12px 0 0; font-size: 0.875rem; line-height: 1.5; color: var(--wp--preset--color--encre-2); }
 .er-scene__chapo { margin: 18px 0 0; font-size: 1.1875rem; font-weight: 500; line-height: 1.42; color: var(--wp--preset--color--encre-2); }
 .er-scene__lien { margin: 24px 0 0; font-size: 0.9375rem; font-weight: 500; line-height: 1.4; }
@@ -236,9 +236,9 @@
 }
 .er-scene__collection em { font-style: italic; }
 .er-scene__livres { display: flex; flex-wrap: wrap; gap: 24px 16px; margin: 0; padding: 0; list-style: none; }
-.er-scene__livres .er-rangee__livre { width: 168px; }
+.er-scene__livres .er-alautre__livre { width: 168px; }
 /* Sur la bande beige, les fonds s'inversent : le cadre de la couverture en clair. */
-.er-scene .er-rangee__case { height: 210px; background: var(--wp--preset--color--base); }
+.er-scene .er-alautre__case { height: 210px; background: var(--wp--preset--color--base); }
 
 /* Les lecteurs sobres (la scène, la colonne de l'index) ------------------------------------------------------------ */
 
@@ -275,12 +275,12 @@
 .er-lecteur__bouton:focus-visible { outline: 2px solid var(--wp--preset--color--accent); outline-offset: 0; }
 .er-lecteur__pause { left: 6px; }
 .er-lecteur__son { right: 6px; }
-.er-lecteur__pause .er-picto--lire,
-.er-lecteur__pause.est-arrete .er-picto--pause,
-.er-lecteur__son .er-picto--son,
-.er-lecteur__son[aria-pressed="true"] .er-picto--muet { display: none; }
-.er-lecteur__pause.est-arrete .er-picto--lire,
-.er-lecteur__son[aria-pressed="true"] .er-picto--son { display: block; }
+.er-lecteur__pause .er-lecteur__picto--lire,
+.er-lecteur__pause.est-arrete .er-lecteur__picto--pause,
+.er-lecteur__son .er-lecteur__picto--son,
+.er-lecteur__son[aria-pressed="true"] .er-lecteur__picto--muet { display: none; }
+.er-lecteur__pause.est-arrete .er-lecteur__picto--lire,
+.er-lecteur__son[aria-pressed="true"] .er-lecteur__picto--son { display: block; }
 /* Un podcast : le bouton au milieu de son image, sur un rond sombre. */
 .est-carre .er-lecteur__pause {
 	inset: 50% auto auto 50%;
@@ -320,11 +320,11 @@
 
 /* « Autour de… », l'index ------------------------------------------------------------------------------------------ */
 
-.er-fiche-c > .er-autour { margin: 0 !important; padding: 96px var(--wp--style--root--padding-right) 104px var(--wp--style--root--padding-left); }
-.er-autour__sur,
-.er-rangee__sur { margin: 0; font-size: 0.8125rem; line-height: 1.4; color: var(--wp--preset--color--discret); }
-.er-autour__titre,
-.er-rangee__titre {
+.er-fiche-c > .er-autourde { margin-block: 0 !important; padding: 96px var(--wp--style--root--padding-right) 104px var(--wp--style--root--padding-left); }
+.er-autourde__sur,
+.er-alautre__sur { margin: 0; font-size: 0.8125rem; line-height: 1.4; color: var(--wp--preset--color--discret); }
+.er-autourde__titre,
+.er-alautre__titre {
 	margin: 16px 0 0;
 	font-family: var(--er-fa-gar);
 	-webkit-font-smoothing: auto;
@@ -335,9 +335,9 @@
 	letter-spacing: -0.02em;
 	text-wrap: balance;
 }
-.er-autour__menu { display: flex; flex-wrap: wrap; gap: 6px 28px; margin-top: 32px; border-bottom: 1px solid var(--wp--preset--color--filet); }
-.er-autour__menu[hidden] { display: none; }
-.er-autour__menu button {
+.er-autourde__menu { display: flex; flex-wrap: wrap; gap: 6px 28px; margin-top: 32px; border-bottom: 1px solid var(--wp--preset--color--filet); }
+.er-autourde__menu[hidden] { display: none; }
+.er-autourde__menu button {
 	margin: 0 0 -1px;
 	padding: 6px 0 10px;
 	border: 0;
@@ -349,19 +349,19 @@
 	color: var(--wp--preset--color--discret);
 	cursor: pointer;
 }
-.er-autour__menu button:hover { color: var(--wp--preset--color--contrast); }
-.er-autour__menu button[aria-pressed="true"] { border-bottom-color: var(--wp--preset--color--contrast); color: var(--wp--preset--color--contrast); }
-.er-autour__g {
+.er-autourde__menu button:hover { color: var(--wp--preset--color--contrast); }
+.er-autourde__menu button[aria-pressed="true"] { border-bottom-color: var(--wp--preset--color--contrast); color: var(--wp--preset--color--contrast); }
+.er-autourde__g {
 	display: grid;
 	grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
 	column-gap: clamp(40px, 6vw, 96px);
 	align-items: start;
 	margin-top: 40px;
 }
-.er-autour__groupe { margin: 0; }
-.er-autour__groupe[hidden] { display: none; }
-.er-autour__groupe + .er-autour__groupe { margin-top: 36px; }
-.er-autour__groupe-titre {
+.er-autourde__groupe { margin: 0; }
+.er-autourde__groupe[hidden] { display: none; }
+.er-autourde__groupe + .er-autourde__groupe { margin-top: 36px; }
+.er-autourde__groupe-titre {
 	margin: 0;
 	padding-bottom: 10px;
 	border-bottom: 1px solid var(--wp--preset--color--filet);
@@ -372,9 +372,9 @@
 	line-height: 1.4;
 	letter-spacing: 0;
 }
-.er-autour__lignes { margin: 0; padding: 0; list-style: none; }
-.er-autour__ligne { margin: 0; border-bottom: 1px solid var(--wp--preset--color--filet); }
-.er-autour__lien {
+.er-autourde__lignes { margin: 0; padding: 0; list-style: none; }
+.er-autourde__ligne { margin: 0; border-bottom: 1px solid var(--wp--preset--color--filet); }
+.er-autourde__lien {
 	display: grid;
 	grid-template-columns: minmax(0, 1fr) auto;
 	column-gap: 24px;
@@ -383,8 +383,8 @@
 	color: inherit;
 	text-decoration: none;
 }
-.er-autour__ligne-sur { display: block; font-size: 0.78125rem; line-height: 1.4; color: var(--wp--preset--color--discret); }
-.er-autour__ligne-titre {
+.er-autourde__ligne-sur { display: block; font-size: 0.78125rem; line-height: 1.4; color: var(--wp--preset--color--discret); }
+.er-autourde__ligne-titre {
 	display: block;
 	margin-top: 6px;
 	max-width: 34em;
@@ -396,18 +396,18 @@
 	letter-spacing: -0.01em;
 	text-wrap: pretty;
 }
-.er-autour__lien:is(:hover, :focus-visible) .er-autour__ligne-titre { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
-.er-autour__droite { padding-bottom: 5px; font-size: 0.78125rem; line-height: 1.4; white-space: nowrap; color: var(--wp--preset--color--contrast); }
-.er-autour__ligne.est-en-lecture .er-autour__droite { font-weight: 600; }
-.er-autour__vignette { display: none; }
+.er-autourde__lien:is(:hover, :focus-visible) .er-autourde__ligne-titre { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
+.er-autourde__droite { padding-bottom: 5px; font-size: 0.78125rem; line-height: 1.4; white-space: nowrap; color: var(--wp--preset--color--contrast); }
+.er-autourde__ligne.est-en-lecture .er-autourde__droite { font-weight: 600; }
+.er-autourde__vignette { display: none; }
 
 /* À droite : l'image de la ligne survolée, ou la vidéo lancée, collée pendant qu'on descend. */
-.er-autour__cote { position: sticky; top: 112px; align-self: start; }
-.er-autour__vue { display: none; margin: 0; }
-.er-autour__vue.est-vue { display: block; }
-.er-autour__vue img { display: block; width: auto; max-width: 100%; height: auto; max-height: min(60vh, 520px); object-fit: contain; }
-.er-autour__vue figcaption,
-.er-autour__jeu-titre {
+.er-autourde__cote { position: sticky; top: 112px; align-self: start; }
+.er-autourde__vue { display: none; margin: 0; }
+.er-autourde__vue.est-vue { display: block; }
+.er-autourde__vue img { display: block; width: auto; max-width: 100%; height: auto; max-height: min(60vh, 520px); object-fit: contain; }
+.er-autourde__vue figcaption,
+.er-autourde__jeu-titre {
 	margin: 12px 0 0;
 	font-family: var(--er-fa-gar);
 	-webkit-font-smoothing: auto;
@@ -415,18 +415,18 @@
 	font-size: 1.125rem;
 	line-height: 1.25;
 }
-.er-autour.est-en-lecture .er-autour__vue { display: none; }
-.er-autour__lecture[hidden] { display: none; }
-.er-autour__lecteur .er-lecteur__cadre.est-debout { width: 240px; }
-.er-autour__lecteur .er-lecteur__defile { height: 10em; margin-top: 10px; font-size: 1.0625rem; }
-.er-autour__lecteur .er-scene__lien { margin-top: 12px; font-size: 0.875rem; }
+.er-autourde.est-en-lecture .er-autourde__vue { display: none; }
+.er-autourde__lecture[hidden] { display: none; }
+.er-autourde__lecteur .er-lecteur__cadre.est-debout { width: 240px; }
+.er-autourde__lecteur .er-lecteur__defile { height: 10em; margin-top: 10px; font-size: 1.0625rem; }
+.er-autourde__lecteur .er-scene__lien { margin-top: 12px; font-size: 0.875rem; }
 
 /* « D'un livre à l'autre », la rangée --------------------------------------------------------------------------------- */
 
-.er-fiche-c > .er-rangee { margin: 0 !important; padding: 96px 0 96px; border-top: 1px solid var(--wp--preset--color--filet); }
-.er-rangee__tete { margin: 0 var(--wp--style--root--padding-right) 0 var(--wp--style--root--padding-left); }
-.er-rangee__phrase { margin: 16px 0 0; max-width: 44em; font-size: 1.0625rem; line-height: 1.5; color: var(--wp--preset--color--encre-2); }
-.er-rangee__piste {
+.er-fiche-c > .er-alautre { margin-block: 0 !important; padding: 96px 0 96px; border-top: 1px solid var(--wp--preset--color--filet); }
+.er-alautre__tete { margin: 0 var(--wp--style--root--padding-right) 0 var(--wp--style--root--padding-left); }
+.er-alautre__phrase { margin: 16px 0 0; max-width: 44em; font-size: 1.0625rem; line-height: 1.5; color: var(--wp--preset--color--encre-2); }
+.er-alautre__piste {
 	display: flex;
 	align-items: flex-start;
 	gap: 40px;
@@ -438,10 +438,10 @@
 	scroll-padding-inline: var(--wp--style--root--padding-left) var(--wp--style--root--padding-right);
 	scrollbar-width: none;
 }
-.er-rangee__piste::-webkit-scrollbar { display: none; }
-.er-rangee__piste:focus-visible { outline: 2px solid var(--wp--preset--color--accent-texte); outline-offset: 4px; }
-.er-rangee__groupe { flex: none; min-width: 0; margin: 0; }
-.er-rangee__raison {
+.er-alautre__piste::-webkit-scrollbar { display: none; }
+.er-alautre__piste:focus-visible { outline: 2px solid var(--wp--preset--color--accent-texte); outline-offset: 4px; }
+.er-alautre__groupe { flex: none; min-width: 0; margin: 0; }
+.er-alautre__raison {
 	display: flex;
 	align-items: flex-end;
 	min-height: 2.7em;
@@ -455,15 +455,15 @@
 	line-height: 1.35;
 	letter-spacing: 0;
 }
-.er-rangee__raison em { font-style: italic; }
-.er-rangee__livres { display: flex; gap: 24px; margin: 20px 0 0; padding: 0; list-style: none; }
+.er-alautre__raison em { font-style: italic; }
+.er-alautre__livres { display: flex; gap: 24px; margin: 20px 0 0; padding: 0; list-style: none; }
 
 /* En bas : le trait qui avance (sa longueur, la part qu'on voit ; sa place, où l'on en est) et les deux flèches. */
-.er-rangee__bas { display: flex; align-items: center; gap: 32px; margin: 48px var(--wp--style--root--padding-right) 0 var(--wp--style--root--padding-left); }
-.er-rangee:not(.est-pilotee) .er-rangee__bas,
-.er-rangee.est-courte .er-rangee__bas { display: none; }
-.er-rangee__barre { position: relative; flex: 1; height: 2px; background: var(--wp--preset--color--filet); }
-.er-rangee__barre > span {
+.er-alautre__bas { display: flex; align-items: center; gap: 32px; margin: 48px var(--wp--style--root--padding-right) 0 var(--wp--style--root--padding-left); }
+.er-alautre:not(.est-pilotee) .er-alautre__bas,
+.er-alautre.est-courte .er-alautre__bas { display: none; }
+.er-alautre__barre { position: relative; flex: 1; height: 2px; background: var(--wp--preset--color--filet); }
+.er-alautre__barre > span {
 	position: absolute;
 	top: 0;
 	left: var(--er-rg-x, 0%);
@@ -472,8 +472,8 @@
 	background: var(--wp--preset--color--contrast);
 	transition: left 0.15s linear;
 }
-.er-rangee__fleches { display: flex; align-items: center; gap: 12px; }
-.er-rangee__fleche {
+.er-alautre__fleches { display: flex; align-items: center; gap: 12px; }
+.er-alautre__fleche {
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
@@ -487,14 +487,14 @@
 	cursor: pointer;
 	transition: background-color 0.2s ease, color 0.2s ease;
 }
-.er-rangee__fleche[hidden] { display: none; }
-.er-rangee__fleche:hover:not(:disabled) { background: var(--wp--preset--color--contrast); color: var(--wp--preset--color--base); }
-.er-rangee__fleche:disabled { border-color: var(--wp--preset--color--filet); color: #B5B5B0; cursor: default; }
-.er-rangee__fleche:focus-visible { outline: 2px solid var(--wp--preset--color--accent-texte); outline-offset: 4px; }
+.er-alautre__fleche[hidden] { display: none; }
+.er-alautre__fleche:hover:not(:disabled) { background: var(--wp--preset--color--contrast); color: var(--wp--preset--color--base); }
+.er-alautre__fleche:disabled { border-color: var(--wp--preset--color--filet); color: #B5B5B0; cursor: default; }
+.er-alautre__fleche:focus-visible { outline: 2px solid var(--wp--preset--color--accent-texte); outline-offset: 4px; }
 
 @media (prefers-reduced-motion: reduce) {
 	.er-lecteur__trait > span,
-	.er-rangee__barre > span,
+	.er-alautre__barre > span,
 	.er-lecteur__vers { transition: none; }
 }
 
@@ -507,13 +507,13 @@
 	.er-scene--rencontre .er-scene__g,
 	.er-scene--maison .er-scene__g { grid-template-columns: minmax(0, 1fr); row-gap: 32px; }
 	.er-scene__visuel { max-width: 560px; }
-	.er-autour__g { grid-template-columns: minmax(0, 1fr); }
-	.er-autour__cote { display: none; }
-	.er-autour__lien { grid-template-columns: minmax(0, 1fr) 64px; column-gap: 16px; align-items: start; }
-	.er-autour__mots { grid-column: 1; grid-row: 1; }
-	.er-autour__droite { grid-column: 1; grid-row: 2; margin-top: 8px; padding: 0; color: var(--wp--preset--color--discret); }
-	.er-autour__vignette { display: block; grid-column: 2; grid-row: 1 / span 2; width: 64px; height: 64px; overflow: hidden; background: var(--wp--preset--color--pierre); }
-	.er-autour__vignette img { display: block; width: 100%; height: 100%; object-fit: cover; }
+	.er-autourde__g { grid-template-columns: minmax(0, 1fr); }
+	.er-autourde__cote { display: none; }
+	.er-autourde__lien { grid-template-columns: minmax(0, 1fr) 64px; column-gap: 16px; align-items: start; }
+	.er-autourde__mots { grid-column: 1; grid-row: 1; }
+	.er-autourde__droite { grid-column: 1; grid-row: 2; margin-top: 8px; padding: 0; color: var(--wp--preset--color--discret); }
+	.er-autourde__vignette { display: block; grid-column: 2; grid-row: 1 / span 2; width: 64px; height: 64px; overflow: hidden; background: var(--wp--preset--color--pierre); }
+	.er-autourde__vignette img { display: block; width: 100%; height: 100%; object-fit: cover; }
 }
 
 /* Au téléphone ------------------------------------------------------------------------------------------------------ */
@@ -529,14 +529,14 @@
 	.er-lecteur__cadre.est-carre { width: min(62vw, 300px); }
 	.er-lecteur__defile { height: 132px; font-size: 1.25rem; }
 	.er-scene__chapo { font-size: 1.0625rem; }
-	.er-scene__livres .er-rangee__livre { width: calc(50% - 8px); }
-	.er-fiche-c > .er-autour { padding-top: 64px; padding-bottom: 72px; }
-	.er-autour__ligne-titre { font-size: 1.375rem; }
-	.er-fiche-c > .er-rangee { padding-top: 64px; padding-bottom: 72px; }
-	.er-rangee__piste { gap: 28px; margin-top: 32px; }
-	.er-rangee__livres { gap: 16px; }
-	.er-rangee__livre { width: 168px; }
-	.er-rangee__case { height: 210px; }
-	.er-rangee__bas { margin-top: 32px; }
-	.er-rangee__fleches { display: none; }
+	.er-scene__livres .er-alautre__livre { width: calc(50% - 8px); }
+	.er-fiche-c > .er-autourde { padding-top: 64px; padding-bottom: 72px; }
+	.er-autourde__ligne-titre { font-size: 1.375rem; }
+	.er-fiche-c > .er-alautre { padding-top: 64px; padding-bottom: 72px; }
+	.er-alautre__piste { gap: 28px; margin-top: 32px; }
+	.er-alautre__livres { gap: 16px; }
+	.er-alautre__livre { width: 168px; }
+	.er-alautre__case { height: 210px; }
+	.er-alautre__bas { margin-top: 32px; }
+	.er-alautre__fleches { display: none; }
 }

@@ -167,12 +167,12 @@
 
 	/* L'index ------------------------------------------------------------------------------------------------------ */
 
-	document.querySelectorAll( '.er-autour' ).forEach( function ( index ) {
-		var menu = index.querySelector( '.er-autour__menu' );
-		var groupes = index.querySelectorAll( '.er-autour__groupe' );
-		var cote = index.querySelector( '.er-autour__cote' );
-		var lecture = index.querySelector( '.er-autour__lecture' );
-		var vues = index.querySelectorAll( '.er-autour__vue' );
+	document.querySelectorAll( '.er-autourde' ).forEach( function ( index ) {
+		var menu = index.querySelector( '.er-autourde__menu' );
+		var groupes = index.querySelectorAll( '.er-autourde__groupe' );
+		var cote = index.querySelector( '.er-autourde__cote' );
+		var lecture = index.querySelector( '.er-autourde__lecture' );
+		var vues = index.querySelectorAll( '.er-autourde__vue' );
 		var enLecture = null;
 
 		if ( menu ) {
@@ -203,7 +203,7 @@
 				v.classList.toggle( 'est-vue', v.getAttribute( 'data-vue' ) === cle );
 			} );
 		}
-		index.querySelectorAll( '.er-autour__ligne[data-vue]' ).forEach( function ( ligne ) {
+		index.querySelectorAll( '.er-autourde__ligne[data-vue]' ).forEach( function ( ligne ) {
 			var cle = ligne.getAttribute( 'data-vue' );
 			ligne.addEventListener( 'mouseenter', function () {
 				montrer( cle );
@@ -213,10 +213,10 @@
 			} );
 		} );
 
-		index.querySelectorAll( '.er-autour__ligne.est-jouable' ).forEach( function ( ligne ) {
-			var lien = ligne.querySelector( '.er-autour__lien' );
-			var modele = ligne.querySelector( 'template.er-autour__jeu' );
-			var droite = ligne.querySelector( '.er-autour__droite' );
+		index.querySelectorAll( '.er-autourde__ligne.est-jouable' ).forEach( function ( ligne ) {
+			var lien = ligne.querySelector( '.er-autourde__lien' );
+			var modele = ligne.querySelector( 'template.er-autourde__jeu' );
+			var droite = ligne.querySelector( '.er-autourde__droite' );
 			if ( ! lien || ! modele || ! lecture ) {
 				return;
 			}
@@ -226,7 +226,7 @@
 				}
 				e.preventDefault();
 				if ( enLecture ) {
-					var avant = enLecture.querySelector( '.er-autour__droite' );
+					var avant = enLecture.querySelector( '.er-autourde__droite' );
 					enLecture.classList.remove( 'est-en-lecture' );
 					if ( avant ) {
 						avant.textContent = avant.getAttribute( 'data-moment' );
@@ -255,15 +255,15 @@
 
 	/* La rangée « D'un livre à l'autre » --------------------------------------------------------------------------- */
 
-	document.querySelectorAll( '.er-rangee' ).forEach( function ( rangee ) {
-		var piste = rangee.querySelector( '.er-rangee__piste' );
-		var fleches = rangee.querySelectorAll( '.er-rangee__fleche' );
+	document.querySelectorAll( '.er-alautre' ).forEach( function ( rangee ) {
+		var piste = rangee.querySelector( '.er-alautre__piste' );
+		var fleches = rangee.querySelectorAll( '.er-alautre__fleche' );
 		if ( ! piste || 2 !== fleches.length ) {
 			return;
 		}
 		function pas() {
-			var livre = piste.querySelector( '.er-rangee__livre' );
-			var liste = piste.querySelector( '.er-rangee__livres' );
+			var livre = piste.querySelector( '.er-alautre__livre' );
+			var liste = piste.querySelector( '.er-alautre__livres' );
 			var ecart = liste ? parseFloat( window.getComputedStyle( liste ).columnGap ) || 0 : 0;
 			return livre ? livre.getBoundingClientRect().width + ecart : piste.clientWidth * 0.8;
 		}
