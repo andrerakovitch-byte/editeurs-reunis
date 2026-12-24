@@ -1,0 +1,64 @@
+# Met en ligne le site de la direction artistique sur la bêta, à /direction-artistique/ : « Le regard » (le PDF
+# « Direction artistique photo », recomposé pour l'écran), puis la charte en onze chapitres, dans les trois pistes à
+# comparer (L'écrin, La revue, Le défilé). À chaque poussée sur main qui touche direction-artistique/, ou à la main
+# (Actions → « La direction artistique » → Run workflow).
+# Un site statique, sans WordPress ni base : nginx le sert tel quel. Les réglages sont ceux de kinsta.yml (KINSTA_HOTE,
+# KINSTA_PORT, KINSTA_UTILISATEUR, KINSTA_CLE) ; tant qu'ils manquent, rien ne part.
+name: La direction artistique
+
+on:
+  push:
+    branches: [main]
+    paths: ['direction-artistique/**', '.github/workflows/direction-artistique.yml']
+  workflow_dispatch:
+
+# Le même groupe que kinsta.yml : jamais deux envois chez Kinsta en même temps.
+concurrency: kinsta
+
+permissions:
+  contents: read
+
+jobs:
+  envoyer:
+    if: vars.KINSTA_HOTE != '' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        shell: bash
+    env:
+      HOTE: ${{ vars.KINSTA_HOTE }}
+      PORT: ${{ vars.KINSTA_PORT }}
+      QUI: ${{ vars.KINSTA_UTILISATEUR }}
+      ADRESSE: https://editeursreunis.kinsta.cloud/direction-artistique/
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: La clé SSH
+        env:
+          CLE: ${{ secrets.KINSTA_CLE }}
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$CLE" > ~/.ssh/kinsta
+          chmod 600 ~/.ssh/kinsta
+          ssh-keyscan -p "$PORT" "$HOTE" >> ~/.ssh/known_hosts 2>/dev/null
+          echo "SSH=ssh -i $HOME/.ssh/kinsta -p $PORT" >> "$GITHUB_ENV"
+
+      # Le dossier mis en place d'un coup à la fin de l'envoi : pas de page neuve avec les images d'avant.
+      - name: Le site
+        run: rsync -rlz --delete-after --delay-updates -e "$SSH" direction-artistique/ "$QUI@$HOTE:public/direction-artistique/"
+
+      - name: Le cache
+        run: $SSH "$QUI@$HOTE" 'cd public && (wp kinsta cache purge --all || wp cache flush)'
+
+      # La page, puis un fichier de chaque sorte : l'adresse doit répondre 200, et la page porter ses données.
+      - name: La vérification
+        run: |
+          code=$(curl -s -o page.html -w '%{http_code}' "$ADRESSE")
+          echo "- $ADRESSE : $code" | tee -a "$GITHUB_STEP_SUMMARY"
+          test "$code" = 200
+          grep -q 'id="donnees"' page.html
+          for f in img/dessin.png img/er-cf-or-brun.jpg fonts/inter-latin.woff2 video/survol.mp4; do
+            c=$(curl -s -o /dev/null -w '%{http_code}' "$ADRESSE$f")
+            echo "- $f : $c" | tee -a "$GITHUB_STEP_SUMMARY"
+            test "$c" = 200
+          done

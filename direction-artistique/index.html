@@ -1,0 +1,1818 @@
+<!DOCTYPE html>
+<html lang="fr" data-piste="ecrin" data-logo="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Direction artistique</title>
+<meta name="claude:search" content="Le site de direction artistique des Éditeurs réunis, d’YMCA-Press et du Centre Soljenitsyne : une présentation défilable des photos du nouveau site, puis une charte graphique en onze chapitres. Trois pistes à comparer, L’écrin, La revue et Le défilé, et un interrupteur qui remplace le logo du centre par celui d’YMCA-Press. Un guide de marque à la manière des maisons de mode, en Garamond, sur le blanc cassé et des aplats chauds.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#FEFCF8">
+<link rel="icon" href="img/dessin.png" type="image/png">
+<link rel="preload" href="fonts/eb-garamond-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* ——— Socle commun aux trois pistes ——————————————————————————————————————————————— */
+@font-face{font-family:'EB Garamond';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/eb-garamond-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2190-2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'EB Garamond';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/eb-garamond-latin-ext-400-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'EB Garamond';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/eb-garamond-cyrillic-400-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'EB Garamond';font-style:italic;font-weight:400;font-display:swap;src:url(fonts/eb-garamond-latin-400-italic.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2190-2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'EB Garamond';font-style:italic;font-weight:400;font-display:swap;src:url(fonts/eb-garamond-latin-ext-400-italic.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'EB Garamond';font-style:italic;font-weight:400;font-display:swap;src:url(fonts/eb-garamond-cyrillic-400-italic.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Inter';font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/inter-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2190-2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Inter';font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/inter-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Inter';font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/inter-cyrillic.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+
+:root{
+  --fond:#FEFCF8;--encre:#1C1C1C;--gris:#8C8C87;--encre2:#4A4A48;--filet:#DBD9D4;--papier:#F1E9DA;
+  --brun:#2C1F17;--cuir:#7A5233;--reliure:#6B2A27;--ocre:#A87F32;--nuit:#101642;--pervenche:#9DB5F5;
+  --ivoire:#EFE6D2;--creme:#F4EBDD;--noir:#161514;
+  --g:'EB Garamond',Garamond,'Times New Roman',serif;--i:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --ease:cubic-bezier(.2,.7,.1,1);--mx:clamp(16px,4vw,56px);
+  --bg:var(--fond);--ink:var(--encre);--mute:var(--gris);--line:var(--filet);
+  color-scheme:light;
+}
+html[data-piste=defile]{--bg:var(--noir);--ink:var(--creme);--mute:rgba(244,235,221,.6);--line:rgba(244,235,221,.16);color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:110px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--i);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;overflow-x:clip;transition:background-color .9s var(--ease),color .9s var(--ease)}
+h1,h2,h3,h4,p,figure,ul,ol,blockquote{margin:0;padding:0}
+ul,ol{list-style:none}
+img,video{display:block;max-width:100%;height:auto}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+em{font-style:italic}
+:focus-visible{outline:1px solid currentColor;outline-offset:4px}
+.g{color:var(--mute)}
+.lab{font:13px/1.4 var(--i);color:var(--mute)}
+.lien{display:inline-block;font:14px/1.4 var(--i);color:var(--ink);border-bottom:1px solid currentColor;padding-bottom:2px;transition:opacity .4s var(--ease)}
+.lien:hover{opacity:.6}
+.cadre{overflow:hidden;background:rgba(127,110,90,.12)}
+.cadre img{width:100%;height:100%;object-fit:cover}
+.vis{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ——— Les logos ——————————————————————————————————————————————————————————————————————————— */
+.marque{display:inline-flex;align-items:center;line-height:1;white-space:nowrap}
+.marque>span{display:inline-flex;align-items:center}
+html[data-logo=cs] .m-y,html[data-logo=ymca] .m-cs{display:none!important}
+html.bascule .marque>span{animation:apparait .9s var(--ease) both}
+@keyframes apparait{from{opacity:0;filter:blur(3px);transform:translateY(4px)}to{opacity:1;filter:none;transform:none}}
+.lg{display:inline-flex;align-items:center;font-family:var(--g);font-weight:400;line-height:1;white-space:nowrap;color:inherit}
+.lg-cs{font-size:1em;letter-spacing:-.01em}
+.lg-cs .d{display:inline-block;height:.752em;margin-right:.29em;transform:translateY(-.03em)}
+.lg-cs .d img{height:100%;width:auto}
+.lg-cs .c{display:inline-flex;align-items:center;justify-content:center;width:.86em;height:.86em;margin-right:.3em;background:var(--ivoire);transform:translateY(-.06em)}
+.lg-cs.v2 .c{background:var(--papier)}
+.lg-cs .c img{height:.72em;width:auto}
+.lg-cs.r2{align-items:stretch}
+.lg-cs.r2 .c{width:2.1em;height:2.1em;transform:none}
+.lg-cs.r2 .c img{height:1.76em}
+.lg-cs.r2 .n{display:flex;flex-direction:column;justify-content:center;line-height:1.02}
+.lg-y{font-size:1.28em;letter-spacing:-.055em}
+.lg-y span{letter-spacing:.02em}
+.lg-couv{display:inline-block;font-family:var(--g);line-height:.95;letter-spacing:-.05em;text-align:center}
+.lg-couv span{letter-spacing:.02em}
+
+/* ——— L'en-tête : les réglages (pistes, switch) et la barre du site ——————————————————————— */
+.haut{position:fixed;inset:0 0 auto;z-index:50;color:var(--ink);transition:transform .7s var(--ease),background-color .6s var(--ease),color .6s var(--ease)}
+.haut.cache{transform:translateY(-100%)}
+.haut.plein{background:var(--bg)}
+.haut.sombre{color:var(--creme)}
+.haut.sombre.plein{background:transparent}
+.reglages{display:flex;align-items:center;justify-content:space-between;gap:16px;height:36px;padding:0 var(--mx);font:12px/1 var(--i);border-bottom:1px solid var(--line)}
+.haut.sombre .reglages{border-color:rgba(244,235,221,.18)}
+.pistes{display:flex;gap:clamp(10px,2vw,26px);align-items:center;white-space:nowrap}
+.pistes::before{content:'Pistes';opacity:.55;margin-right:2px}
+.pistes a{opacity:.55;transition:opacity .3s;padding:12px 0}
+.pistes a span{display:inline-block;width:1.2em}
+.pistes a.on,.pistes a:hover{opacity:1}
+.pistes a.on{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.switch{display:inline-flex;align-items:center;gap:10px;min-height:36px;white-space:nowrap}
+.switch .s-cs,.switch .s-y{font-family:var(--g);font-size:15px;opacity:.5;transition:opacity .5s var(--ease)}
+.switch .s-y{font-size:17px;letter-spacing:-.055em}
+.switch .s-y span{letter-spacing:.02em}
+html[data-logo=cs] .switch .s-cs,html[data-logo=ymca] .switch .s-y{opacity:1}
+.s-t{position:relative;width:30px;height:15px;border:1px solid currentColor;flex:none}
+.s-t i{position:absolute;top:2px;left:2px;width:9px;height:9px;background:currentColor;transition:transform .6s var(--ease)}
+html[data-logo=ymca] .s-t i{transform:translateX(15px)}
+.entete{position:relative;display:grid;align-items:center;height:64px;padding:0 var(--mx);font:13px/1 var(--i)}
+.entete a{padding:14px 0}
+.entete .on{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
+.e-logo{font-size:22px}
+.e-logo .v1{display:none!important}
+.haut.sombre .e-logo .v5a{display:none!important}
+.haut.sombre .e-logo .v1{display:inline-flex!important}
+html[data-logo=ymca] .haut.sombre .e-logo .v1{display:none!important}
+@media (max-width:640px){
+  .pistes::before{display:none}
+  .pistes a span{display:none}
+  .switch .s-cs{display:none}
+  .switch{gap:8px}
+  .e-logo{font-size:18px}
+  .entete{height:56px}
+}
+
+/* ——— Le pied ———————————————————————————————————————————————————————————————————————————— */
+.pied{display:grid;grid-template-columns:1fr auto 1fr;gap:20px;align-items:end;padding:72px var(--mx) 36px;font:12px/1.5 var(--i);color:var(--mute)}
+.pied .p-m{color:var(--ink);font-size:20px;text-align:center}
+.pied .p-d{text-align:right}
+.pied a{color:var(--ink)}
+@media (max-width:640px){.pied{grid-template-columns:1fr;text-align:center}.pied .p-d{text-align:center}}
+
+/* ——— L'apparition au défilement (désactivée si l'appareil demande moins de mouvement) ———— */
+html.anim [data-r]{opacity:0;transform:translateY(16px);transition:opacity 1.1s var(--ease) var(--d,0ms),transform 1.2s var(--ease) var(--d,0ms)}
+html.anim [data-r].in{opacity:1;transform:none}
+html.anim [data-r=voile]{opacity:1;transform:none;clip-path:inset(100% 0 0 0);transition:clip-path 1.3s var(--ease) var(--d,0ms)}
+html.anim [data-r=voile].in{clip-path:inset(0 0 0 0)}
+html.anim [data-r=voile] img{transform:scale(1.12);transition:transform 2.6s var(--ease) var(--d,0ms)}
+html.anim [data-r=voile].in img{transform:scale(1)}
+html.anim [data-r=zoom]{opacity:1;transform:none;overflow:hidden}
+html.anim [data-r=zoom] img{transform:scale(1.16);opacity:0;transition:transform 3s var(--ease) var(--d,0ms),opacity 1.4s var(--ease) var(--d,0ms)}
+html.anim [data-r=zoom].in img{transform:scale(1);opacity:1}
+html.anim [data-r=ligne]{opacity:1;transform:none}
+.ln{display:block;overflow:hidden;padding-bottom:.08em;margin-bottom:-.08em}
+.ln>span{display:block}
+html.anim [data-r=ligne] .ln>span{transform:translateY(108%);transition:transform 1.2s var(--ease);transition-delay:calc(var(--d,0ms) + var(--k,0) * 110ms)}
+html.anim [data-r=ligne].in .ln>span{transform:none}
+html.anim [data-r=filet]{opacity:1;transform:scaleX(0);transform-origin:left;transition:transform 1.4s var(--ease) var(--d,0ms)}
+html.anim [data-r=filet].in{transform:none}
+main{animation:entree 1s var(--ease) both}
+@keyframes entree{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* ——— Le réel (lecteur d'images au rythme de la Comédie-Française) ——————————————————————— */
+.reel{position:relative;aspect-ratio:9/16;overflow:hidden;background:#0d0b0a}
+.reel img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0}
+.reel img.on{opacity:1}
+.reel .r-nom{position:absolute;left:0;right:0;bottom:9%;text-align:center;font-family:var(--g);font-size:clamp(15px,1.6vw,22px);color:#fff;opacity:0;transition:opacity .4s}
+.reel.fin .r-nom{opacity:1}
+.pellicule{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px}
+.pellicule li{font:11px/1.3 var(--i);color:var(--mute)}
+.pellicule li .cadre{aspect-ratio:9/16;margin-bottom:6px;opacity:.45;transition:opacity .25s}
+.pellicule li.on .cadre{opacity:1}
+.pellicule li.on{color:var(--ink)}
+
+/* ——— Le schéma des pages (gabarits) ——————————————————————————————————————————————————— */
+.w{position:relative;aspect-ratio:3/4;background:#fff;border:1px solid var(--filet);padding:9% 8%;display:flex;flex-direction:column;gap:6%;overflow:hidden;color:var(--encre)}
+.w-ent{display:flex;justify-content:space-between;align-items:center}
+.w-ent b{width:28%;height:5px;background:var(--encre)}
+.w-ent i{display:flex;gap:4px}
+.w-ent i::before,.w-ent i::after{content:'';width:9px;height:3px;background:var(--gris)}
+.w-t{font-family:var(--g);font-size:clamp(14px,2.1vw,26px);line-height:1}
+.w-t.c{text-align:center}
+.w-b{display:flex;flex-direction:column;gap:4px}
+.w-b i{height:3px;background:var(--filet)}
+.w-b i:nth-child(odd){width:92%}
+.w-b.c{align-items:center}
+.w-tr{display:grid;grid-template-columns:repeat(3,1fr);gap:3px}
+.w-tr img{aspect-ratio:2/3;object-fit:cover;width:100%}
+.w-sm{display:flex;justify-content:center;gap:8%;border-top:1px solid var(--filet);border-bottom:1px solid var(--filet);padding:4px 0}
+.w-sm i{width:12%;height:3px;background:var(--gris)}
+.w-li{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
+.w-li i{aspect-ratio:2/3;background:var(--papier)}
+.w-blanc{flex:1}
+
+/* ——— Les règles oui / non ——————————————————————————————————————————————————————————————— */
+.ex{display:flex;align-items:center;gap:10px;min-height:38px}
+.ex b{width:16px;font:13px/1 var(--i);color:var(--mute);flex:none}
+.x-lien{font:14px/1.3 var(--i);border-bottom:1px solid currentColor}
+.x-pilule{font:12px/1 var(--i);padding:8px 14px;border-radius:99px;background:var(--encre);color:#fff}
+.x-libelle{font:14px/1.3 var(--i)}
+.x-caps{font:11px/1 var(--i);letter-spacing:.24em}
+.x-livre{font:italic 19px/1.2 var(--g)}
+.x-gras{font:600 15px/1.2 var(--i)}
+.x-g{font:19px/1.2 var(--g)}
+.x-sousmenu{display:flex;gap:16px;font:12px/1 var(--i);border-top:1px solid currentColor;border-bottom:1px solid currentColor;padding:8px 2px;opacity:.9}
+.x-filet{display:block;width:120px;height:1px;background:currentColor;opacity:.4}
+.x-boite{display:block;width:120px;height:34px;border:1px solid currentColor;border-radius:8px;box-shadow:0 4px 10px rgba(0,0,0,.18)}
+
+/* ——— Les blocs de la charte (communs ; chaque piste les règle à sa façon) ———————————————— */
+.bl{margin:0 auto clamp(72px,12vh,140px);max-width:1180px}
+.bl-t{font:400 clamp(28px,3vw,44px)/1.1 var(--g);letter-spacing:-.01em;margin-bottom:clamp(20px,3.5vh,36px)}
+.bl-h{font:400 clamp(21px,1.8vw,26px)/1.18 var(--g);margin:4px 0 8px}
+.bl-p{font:14.5px/1.6 var(--i);color:var(--mute);max-width:560px}
+.bl-p-l{font:400 clamp(18px,1.6vw,22px)/1.45 var(--g);color:var(--ink)}
+.bl-aide{font:12px/1.5 var(--i);color:var(--mute);margin-top:18px}
+.bl-g2,.bl-g3,.bl-g4{display:grid;gap:clamp(24px,3.4vw,48px)}
+.bl-g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.bl-g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.bl-g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (max-width:900px){.bl-g4{grid-template-columns:repeat(2,minmax(0,1fr))}.bl-g3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.bl-g2,.bl-g3,.bl-g4{grid-template-columns:1fr}}
+.bl figcaption{font:13px/1.5 var(--i);color:var(--mute);margin-top:12px}
+.bl figcaption b{font-weight:400;color:var(--ink);display:block;font:400 19px/1.2 var(--g);margin-bottom:4px}
+.bl-item{border-top:1px solid var(--line);padding-top:14px}
+
+.bl-img{aspect-ratio:4/5;margin-bottom:16px}
+.bl-cit{font:400 clamp(26px,3.2vw,48px)/1.16 var(--g);letter-spacing:-.01em;max-width:980px}
+.bl-bande .cadre{aspect-ratio:4.6/1}
+.bl-bande figcaption{margin-top:10px}
+.bl-note{font:14px/1.6 var(--i);color:var(--mute);border-top:1px solid var(--line);padding-top:16px;max-width:1180px}
+
+/* Les plaques des logos */
+.bl-plaque{display:flex;align-items:center;justify-content:center;aspect-ratio:1;font-size:clamp(20px,1.9vw,27px);background:var(--fond);color:var(--encre);border:1px solid var(--filet);overflow:hidden;position:relative}
+.pl-v2,.pl-blanc{background:#fff}
+.pl-v1{background:var(--encre);color:var(--creme);border-color:var(--encre)}
+.pl-v5a,.pl-fond{background:var(--fond)}
+.pl-papier{background:#ECE5D7;border-color:#ECE5D7}
+.pl-ymca{background:#fff;font-size:clamp(30px,3vw,44px)}
+.pl-cs{background:var(--fond)}
+.pl-er{background:var(--papier)}
+.bl-er{font:400 clamp(24px,2.3vw,32px)/1 var(--g)}
+.pl-r1a,.pl-r2{aspect-ratio:16/9;font-size:clamp(24px,2.6vw,36px)}
+.pl-grand{aspect-ratio:3.4/1;font-size:clamp(54px,9vw,128px)}
+.pl-haut{aspect-ratio:1.1}
+.pl-bas{aspect-ratio:1.4;font-size:17px}
+.ev-x{position:absolute;top:12px;right:14px;font:12px/1 var(--i);color:var(--gris)}
+.ev-caps{font:11px/1 var(--i);letter-spacing:.32em}
+.ev-autre{font:600 17px/1 var(--i)}
+.ev-deforme{display:inline-flex;align-items:center;gap:8px;font-family:var(--g)}
+.ev-deforme .c{display:inline-flex;align-items:center;justify-content:center;width:42px;height:18px;background:var(--papier);overflow:hidden}
+.ev-deforme img{width:34px;height:16px}
+.ev-ombre{font-family:var(--g);text-shadow:0 2px 6px rgba(0,0,0,.45);-webkit-text-stroke:.8px #A87F32;paint-order:stroke fill}
+.zone{position:relative;padding:.9em;border:1px dashed var(--gris);font-size:clamp(24px,2.6vw,36px)}
+.zx{position:absolute;font:11px/1 var(--i);color:var(--gris)}
+.zx-h{left:0;right:0;top:.28em;text-align:center}
+.zx-g{left:.3em;top:50%;margin-top:-6px}
+.couv-m{position:relative;width:62%;aspect-ratio:2/3;background:#E7DCC4;border:1px solid #D8CBB0;color:#2A2018;display:flex;flex-direction:column;align-items:center;padding:14% 8% 9%;text-align:center;box-shadow:0 14px 28px rgba(42,32,24,.12)}
+.cm-a{font:400 13px/1.2 var(--g)}
+.cm-t{font:400 clamp(17px,1.7vw,24px)/1.08 var(--g);margin-top:14px}
+.couv-m .lg-couv{margin-top:auto;font-size:15px}
+.couv-m.p{width:44%;box-shadow:none}
+
+/* La typographie */
+.fo-ex{font-size:clamp(28px,3vw,42px);line-height:1.05;margin-bottom:14px;min-height:2.2em;display:flex;align-items:flex-end}
+.fo-g{font-family:var(--g)}
+.fo-gi{font-family:var(--g);font-style:italic}
+.fo-i{font-family:var(--i);font-size:clamp(22px,2.2vw,30px)}
+.us{border:1px solid var(--line);padding:clamp(24px,4vw,56px);text-align:center}
+.us-nom{font:400 clamp(44px,7vw,108px)/1 var(--g);letter-spacing:-.02em}
+.us-ru{font:400 clamp(20px,2.2vw,32px)/1.2 var(--g);color:var(--mute);margin-top:8px}
+.us-chapo{font:400 clamp(20px,2vw,28px)/1.3 var(--g);max-width:720px;margin:clamp(24px,4vh,40px) auto 0}
+.us-livres{font:400 clamp(18px,1.6vw,22px)/1.4 var(--g);margin-top:12px}
+.us-bas{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:baseline;gap:24px;border-top:1px solid var(--line);margin-top:clamp(28px,5vh,48px);padding-top:18px;text-align:left}
+.us-lib{font:13px/1 var(--i)}
+.us-txt{font:15px/1.5 var(--i);color:var(--mute)}
+@media (max-width:700px){.us-bas{grid-template-columns:1fr}}
+.ech{border-top:1px solid var(--line)}
+.ech-l{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);align-items:baseline;gap:24px;border-bottom:1px solid var(--line);padding:16px 0}
+.ech-ex{line-height:1.05;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ech-d{font:13px/1.45 var(--i);color:var(--mute)}
+.ech-d b{display:block;font-weight:400;color:var(--ink)}
+@media (max-width:700px){.ech-l{grid-template-columns:1fr;gap:6px}.ech-ex{white-space:normal}}
+
+/* Les couleurs */
+.acc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto 1fr auto;gap:10px 32px;min-height:clamp(220px,30vh,320px);padding:clamp(18px,2.4vw,32px);background:var(--cb);color:var(--cf)}
+.acc+.acc{margin-top:8px}
+.acc-l{font:12px/1.4 var(--i);opacity:.75;grid-column:1/-1}
+.acc-m{font:400 clamp(48px,7vw,110px)/.9 var(--g);color:var(--ca);letter-spacing:-.03em;grid-row:2/4;align-self:end}
+.acc-u{font:400 clamp(17px,1.5vw,21px)/1.35 var(--g);align-self:end}
+.acc-h{display:flex;gap:16px;flex-wrap:wrap}
+.hex{display:inline-flex;align-items:center;gap:8px;font:12px/1 var(--i);min-height:30px;opacity:.9}
+.hex i{width:14px;height:14px;border:1px solid rgba(255,255,255,.4)}
+@media (max-width:600px){.acc{grid-template-columns:1fr}.acc-m{grid-row:auto}}
+.pal{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:14px}
+.pal button{display:flex;flex-direction:column;gap:3px;width:100%;text-align:left;font:12px/1.35 var(--i)}
+.pal i{display:block;width:100%;aspect-ratio:3/4;border:1px solid var(--line);margin-bottom:8px;transition:transform .6s var(--ease)}
+.pal button:hover i{transform:translateY(-4px)}
+.copie i{outline:1px solid var(--ink);outline-offset:3px}
+.copie::after{content:'Copié';font:11px/1 var(--i);color:var(--ink)}
+.prop{display:flex;height:48px;border:1px solid var(--line)}
+.prop-l{display:flex;font:12px/1.4 var(--i);color:var(--mute);margin-top:10px}
+.prop-l span{padding-right:8px}
+
+/* La photographie, le graphisme */
+.mots-l{border-top:1px solid var(--line)}
+.mots-l li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:24px;align-items:baseline;border-bottom:1px solid var(--line);padding:16px 0 18px}
+.mots-l h3{font:400 clamp(34px,4.4vw,64px)/1 var(--g);letter-spacing:-.02em}
+.mots-l p{font:400 clamp(17px,1.5vw,20px)/1.42 var(--g)}
+@media (max-width:640px){.mots-l li{grid-template-columns:1fr;gap:8px}}
+.trip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:24px}
+.trip .cadre{aspect-ratio:2/3}
+.ref{display:block}
+.ref .cadre{aspect-ratio:3/4;margin-bottom:14px}
+.ref .cadre img{transition:transform 1.6s var(--ease)}
+.ref:hover .cadre img{transform:scale(1.04)}
+.ref b{display:block;font:400 22px/1.15 var(--g);margin:4px 0}
+.ref-t{display:block;font:13.5px/1.5 var(--i);color:var(--mute)}
+.ref-v{display:inline-block;font:13px/1.4 var(--i);border-bottom:1px solid currentColor;margin-top:10px}
+.gr-c{background:none}
+.gr-c img{height:auto}
+.bl-graph figcaption{color:var(--ink)}
+
+/* Les éléments, oui ou non */
+.bl-rg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,4vw,56px)}
+.bl-regle{border-top:1px solid var(--line);padding-top:14px}
+.bl-regle .bl-p{margin-top:10px}
+@media (max-width:640px){.bl-rg{grid-template-columns:1fr}}
+.bl-formules dl{display:grid;border-top:1px solid var(--line)}
+.bl-formules dl>div{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.6fr);gap:24px;align-items:baseline;border-bottom:1px solid var(--line);padding:16px 0}
+.bl-formules dd{margin:0;font:400 clamp(22px,2.4vw,34px)/1.15 var(--g)}
+@media (max-width:640px){.bl-formules dl>div{grid-template-columns:1fr;gap:6px}}
+
+/* Le mouvement */
+.courbe{width:120px;height:120px;margin:16px 0 8px;overflow:visible}
+.courbe .ax{fill:none;stroke:var(--line);stroke-width:1}
+.courbe .cb{fill:none;stroke:var(--ink);stroke-width:1.6}
+.courbe .poi{fill:none;stroke:var(--mute);stroke-width:.8;stroke-dasharray:2 3}
+.courbe circle{fill:var(--mute)}
+.bl code{display:block;font:12px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--mute)}
+.dm-s{position:relative;aspect-ratio:4/3;border:1px solid var(--line);overflow:hidden;background:var(--fond);color:var(--encre)}
+.dm-b{margin-top:10px;font-size:13px}
+.dm-titre{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:0 10%;font:400 clamp(22px,2.2vw,32px)/1 var(--g)}
+.dm-titre .ln>span{transform:translateY(108%)}
+.joue .dm-titre .ln>span{transform:none;transition:transform 1.1s var(--ease);transition-delay:calc(var(--k,0) * 110ms + 150ms)}
+.dm-titre .ln:nth-child(2){--k:1}
+.dm-fondu>div{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;gap:4px;padding:0 10%;font:400 clamp(18px,1.6vw,22px)/1.1 var(--g)}
+.dm-fondu b{font-weight:400}
+.dm-p1 b{font-size:clamp(20px,2vw,28px)}
+.dm-p2{opacity:0;transform:translateY(12px)}
+.joue .dm-p1{opacity:0;transition:opacity 1s var(--ease) .4s}
+.joue .dm-p2{opacity:1;transform:none;transition:opacity 1s var(--ease) .6s,transform 1.1s var(--ease) .6s}
+.dm-rideau i{position:absolute;inset:0;background:var(--reliure);transform:scaleY(0);transform-origin:bottom}
+.dm-rideau b{position:absolute;left:10%;top:42%;font:400 clamp(22px,2.2vw,32px)/1 var(--g);color:var(--creme);opacity:0}
+.joue .dm-rideau i{transform:none;transition:transform 1.1s var(--ease) .2s}
+.joue .dm-rideau b{opacity:1;transition:opacity .9s var(--ease) 1.2s}
+.dm-zoom img{width:100%;height:100%;object-fit:cover}
+.joue .dm-zoom img{transform:scale(1.03);transition:transform 6s linear}
+.bl-vid .cadre{aspect-ratio:16/9;border:1px solid var(--line)}
+.bl-vid video{width:100%;height:100%;object-fit:cover;background:#fff}
+
+/* Les applications */
+.apps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(28px,4vw,56px) clamp(18px,2.6vw,36px)}
+@media (max-width:900px){.apps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.apps{grid-template-columns:1fr}}
+.app-v{aspect-ratio:1;display:flex;align-items:center;justify-content:center;background:#EAE5DC;overflow:hidden;position:relative}
+.ap-site{width:86%;border:1px solid var(--filet);background:#fff;box-shadow:0 14px 30px rgba(28,28,28,.12)}
+.ap-site img{width:100%;aspect-ratio:1.42;object-fit:cover;object-position:top}
+.ap-affiche{width:64%;aspect-ratio:2/3;background:var(--papier);color:var(--encre);padding:6% 6% 4%;display:flex;flex-direction:column;box-shadow:0 14px 30px rgba(28,28,28,.14)}
+.ap-cit{font:400 clamp(9px,.95vw,13px)/1.12 var(--g);text-align:justify;hyphens:auto;-webkit-hyphens:auto}
+.ap-nom{font:400 clamp(13px,1.35vw,19px)/1 var(--g);margin-top:10%}
+.ap-ligne{font:5.5px/1.3 var(--i);margin-top:4%;color:var(--encre2)}
+.ap-couvs{display:grid;grid-template-columns:repeat(4,1fr);gap:4%;margin-top:auto}
+.ap-couvs img{width:100%;aspect-ratio:2/3;object-fit:cover}
+.ap-ed{font:400 clamp(24px,2.7vw,38px)/.9 var(--g);letter-spacing:-.055em;margin-top:6%}
+.ap-ed span{letter-spacing:.02em}
+.ap-yt{position:relative;width:88%;aspect-ratio:16/9;overflow:hidden;color:var(--creme)}
+.ap-yt img{width:100%;height:100%;object-fit:cover}
+.ap-yt-v{position:absolute;inset:0;background:linear-gradient(90deg,rgba(13,10,8,.78),rgba(13,10,8,.2))}
+.ap-yt-l{position:absolute;left:6%;top:9%;font-size:clamp(11px,1.15vw,16px)}
+.ap-yt-t{position:absolute;left:6%;bottom:10%;font:400 clamp(22px,2.4vw,34px)/.95 var(--g);letter-spacing:-.02em}
+.ap-partage{width:88%;aspect-ratio:1.905;background:var(--papier);display:flex;align-items:center;justify-content:center;font-size:clamp(20px,2.3vw,32px);box-shadow:0 14px 30px rgba(28,28,28,.1)}
+.ap-couv{display:flex;align-items:flex-end;justify-content:center;gap:8%;width:100%;padding:0 8%}
+.ap-couv>img{width:40%;box-shadow:0 14px 30px rgba(28,28,28,.18)}
+.ap-carte{width:76%;aspect-ratio:1.55;background:#fff;display:flex;flex-direction:column;justify-content:space-between;padding:7%;box-shadow:0 14px 30px rgba(28,28,28,.12)}
+.ap-carte-l{font-size:clamp(13px,1.35vw,19px)}
+.ap-carte-a{font:clamp(7px,.7vw,10px)/1.45 var(--i);color:var(--encre2)}
+.app-carrousel .app-v{background:#1E1916}
+.ap-car{display:flex;width:100%;padding:0 8%}
+.ap-car .cadre{flex:1;aspect-ratio:1;margin-left:-6%;box-shadow:-10px 0 22px rgba(0,0,0,.45)}
+.ap-car .cadre:first-child{margin-left:0}
+
+/* Les liens et le code */
+.liens{border-top:1px solid var(--line)}
+.liens a{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr) auto;gap:20px;align-items:baseline;padding:18px 0;border-bottom:1px solid var(--line);transition:padding .5s var(--ease)}
+.liens a:hover{padding-left:10px}
+.liens b{font:400 clamp(20px,1.9vw,26px)/1.2 var(--g)}
+.liens span{font:14px/1.5 var(--i);color:var(--mute)}
+.li-f{color:var(--ink)!important}
+@media (max-width:640px){.liens a{grid-template-columns:1fr auto}.liens span:not(.li-f){grid-column:1}}
+.code{position:relative;border:1px solid var(--line);padding:24px}
+.code pre{margin:0;overflow-x:auto;font:13px/1.65 ui-monospace,SFMono-Regular,Menlo,monospace}
+.code .lien{position:absolute;top:18px;right:20px;font-size:13px}
+
+/* La navigation entre chapitres */
+.nav-chap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;border-top:1px solid var(--line);padding-top:24px;margin:clamp(40px,8vh,96px) auto 0;max-width:1180px}
+.nav-chap a{display:flex;flex-direction:column;gap:8px}
+.nc-t{font:400 clamp(22px,2.4vw,34px)/1.1 var(--g)}
+.nc-d{text-align:right;align-items:flex-end}
+
+/* Les vignettes des sommaires */
+.flot img,.b-vign>img,.c-vign>img{width:100%;height:100%;object-fit:cover}
+.vg{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center}
+.vg-marques{background:var(--papier);color:var(--encre);font-size:clamp(17px,1.6vw,22px)}
+.vg-marques .vg-y{font-size:1.5em}
+.vg-er{font:400 1em/1 var(--g)}
+.vg-logos{background:var(--ivoire)}
+.vg-logos img{width:46%}
+.vg-typo{background:var(--fond);color:var(--encre);font:400 clamp(26px,2.6vw,38px)/1 var(--g)}
+.vg-typo em{font-size:.62em}
+.vg-typo small{font:12px/1 var(--i);color:var(--gris)}
+.vg-coul{flex-direction:row;gap:0}
+.vg-coul i{flex:1;height:100%}
+.vg-gr{background:#EAE5DC}
+.vg-gr img{width:56%;height:auto;box-shadow:0 12px 26px rgba(28,28,28,.15)}
+.vg-ecr{display:block;padding:14%;background:var(--fond);color:var(--encre);font:400 clamp(22px,2.2vw,32px)/1.18 var(--g);text-align:left}
+.vg-ecr .g{color:var(--gris)}
+.vg-res{background:var(--encre);color:var(--creme);font:400 clamp(26px,2.6vw,38px)/1 var(--g)}
+.vg-res .vg-i{font-family:var(--i);font-size:.7em}
+.vg-res small{font:11px/1.4 var(--i);opacity:.6;max-width:80%}
+
+/* ——— Chaque piste règle la largeur et la teinte des blocs ——— */
+[data-piste=ecrin] .bl-t{text-align:center}
+[data-piste=ecrin] .bl-cit{text-align:center;margin:0 auto}
+[data-piste=revue] .bl{max-width:none}
+[data-piste=revue] .bl-t{font-size:clamp(34px,4.4vw,68px);letter-spacing:-.02em}
+[data-piste=revue] .bl-cit{font-size:clamp(30px,4vw,64px)}
+[data-piste=defile] .bl-plaque{border-color:rgba(244,235,221,.12)}
+[data-piste=defile] .pl-v1{background:#000}
+[data-piste=defile] .us,[data-piste=defile] .dm-s{border-color:var(--line)}
+[data-piste=defile] .app-v{background:#24201d}
+[data-piste=defile] .prop{border-color:var(--line)}
+[data-piste=defile] .pal i{border-color:rgba(244,235,221,.18)}
+[data-piste=defile] .x-pilule{background:var(--creme);color:var(--encre)}
+
+/* ——— A · L'écrin ————————————————————————————————————————————————————————————————————————— */
+[data-piste=ecrin] .entete{grid-template-columns:1fr auto 1fr}
+[data-piste=ecrin] .e-regard{justify-self:start}
+[data-piste=ecrin] .e-charte{justify-self:end}
+.a-s{padding:clamp(96px,17vh,190px) 0;position:relative}
+.a-centre{max-width:1000px;margin:0 auto;padding:0 var(--mx);text-align:center}
+.a-s .lab,.a-som>.lab,.a-chap-t .lab{display:block;text-align:center}
+.a-titre{font:400 clamp(40px,5.4vw,82px)/1.02 var(--g);letter-spacing:-.015em;margin:.32em 0 .4em}
+.a-titre-xl{font:400 clamp(54px,9.4vw,152px)/.93 var(--g);letter-spacing:-.025em;margin:.25em 0 .3em}
+.a-lead,.a-chapo{font:400 clamp(19px,1.75vw,25px)/1.34 var(--g);max-width:760px;margin:0 auto}
+.a-chapo{font-size:clamp(21px,2vw,28px)}
+.a-filet{display:block;width:min(560px,60%);height:1px;background:var(--ink);margin:clamp(28px,5vh,52px) auto}
+.a-vers{margin-top:clamp(48px,8vh,88px)}
+.a-credit{margin-top:40px}
+
+/* La couverture : « Les photos [la photo] du nouveau site » */
+.a-couv{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(18px,3.2vh,34px);padding:120px var(--mx) 64px;text-align:center}
+.a-s-couv{padding:0!important}
+.a-couv-h{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:clamp(16px,2.4vw,44px);width:100%;max-width:1440px;font:400 clamp(36px,5.1vw,92px)/.95 var(--g);letter-spacing:-.02em}
+.a-couv-h .ln>span{white-space:nowrap}
+.a-g1{text-align:right}
+.a-g2{text-align:left}
+.a-bijou{display:block;width:clamp(150px,15.5vw,250px);aspect-ratio:3/4}
+.a-bijou img{animation:respire 14s var(--ease) infinite alternate}
+@keyframes respire{to{transform:scale(1.06)}}
+.a-sous{font:400 clamp(20px,1.9vw,26px)/1.3 var(--g)}
+.a-suite{max-width:470px}
+.a-defiler{display:flex;flex-direction:column;align-items:center;gap:10px;font-size:12px;margin-top:8px}
+.a-defiler i{width:1px;height:44px;background:var(--ink);transform-origin:top;animation:fil 2.4s var(--ease) infinite}
+@keyframes fil{0%{transform:scaleY(0)}55%{transform:scaleY(1);transform-origin:top}56%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+@media (max-width:700px){
+  .a-couv-h{grid-template-columns:1fr;gap:18px;font-size:clamp(40px,12vw,64px)}
+  .a-couv-h .ln>span{white-space:normal}
+  .a-g1,.a-g2{text-align:center}
+  .a-bijou{margin:0 auto;width:min(58vw,250px)}
+}
+
+/* Cinq mots : la scène reste au centre, les mots se succèdent */
+.a-s-mots{padding:0!important}
+.a-mots{position:relative;height:calc(var(--n) * 72vh + 28vh)}
+.a-mots-scene{position:sticky;top:0;height:100vh;height:100svh;display:grid;grid-template-rows:auto 1fr auto;justify-items:center;padding:120px var(--mx) 48px;text-align:center}
+.a-mots-pile{display:grid;place-items:center;width:100%}
+.a-mot{grid-area:1/1;max-width:820px;opacity:0;transform:translateY(22px);transition:opacity .9s var(--ease),transform 1.1s var(--ease);pointer-events:none}
+.a-mot.on{opacity:1;transform:none}
+.a-mot h3{font:400 clamp(66px,13vw,212px)/.9 var(--g);letter-spacing:-.025em}
+.a-mot p{font:400 clamp(18px,1.7vw,24px)/1.36 var(--g);max-width:600px;margin:clamp(20px,4vh,40px) auto 0}
+.a-mots-index{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 26px;font-size:13px;color:var(--mute)}
+.a-mots-index li{transition:color .5s}
+.a-mots-index li.on{color:var(--ink);text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
+html:not(.anim) .a-mots{height:auto}
+html:not(.anim) .a-mots-scene{position:static;height:auto;gap:40px}
+html:not(.anim) .a-mots-pile{gap:56px}
+html:not(.anim) .a-mot{grid-area:auto;opacity:1;transform:none}
+html:not(.anim) .a-mots-index{display:none}
+
+/* Les disques */
+.disque{text-align:left}
+.pochette{position:relative;width:82%;aspect-ratio:1}
+.vinyle{position:absolute;top:5%;left:5%;width:90%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#e8dfd2 0 3.2%,#1a1918 3.4% 14%,#c9a36a 14.3% 15.6%,#1a1918 16% 17%,transparent 17.2%),repeating-radial-gradient(circle,#141312 0 1.4px,#232120 1.6px 3px);transition:transform 1.8s var(--ease) .3s}
+html.anim .disque.in .vinyle,html:not(.anim) .vinyle{transform:translateX(24%)}
+.poch-f{position:relative;z-index:1;display:flex;flex-direction:column;justify-content:space-between;height:100%;padding:8%;background:var(--ivoire);color:var(--encre)}
+.d1 .poch-f{background:var(--encre);color:var(--creme)}
+.d1 .poch-f .lab{color:rgba(244,235,221,.62)}
+.poch-t{font:400 clamp(30px,3.2vw,50px)/1 var(--g);letter-spacing:-.01em}
+.d-t{font:400 clamp(17px,1.4vw,19px)/1.4 var(--g);margin:26px 0 14px;max-width:420px}
+.a-disques{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(36px,6vw,96px);max-width:960px;margin:clamp(48px,8vh,80px) auto 0;padding:0 var(--mx)}
+@media (max-width:700px){.a-disques{grid-template-columns:1fr}}
+
+/* Les figures */
+.a-fig figcaption,.a-ref figcaption{font:12.5px/1.5 var(--i);color:var(--mute);margin-top:12px;text-align:left}
+.a-fig figcaption b{font-weight:400;color:var(--ink)}
+.a-trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,3vw,48px);align-items:start;max-width:1180px;margin:clamp(48px,8vh,88px) auto 0;padding:0 var(--mx)}
+.a-bijoux{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) minmax(0,1fr);align-items:center}
+.a-decale>:nth-child(odd){margin-top:clamp(40px,10vh,120px)}
+.a-grille{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(28px,4vw,56px) clamp(18px,3vw,40px);max-width:1180px;margin:clamp(48px,8vh,88px) auto 0;padding:0 var(--mx)}
+.a-duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,5vw,80px);align-items:start;max-width:980px;margin:clamp(48px,8vh,88px) auto 0;padding:0 var(--mx)}
+.a-duo>:nth-child(2){margin-top:clamp(48px,14vh,160px)}
+.a-phrase{font:400 clamp(28px,3.6vw,54px)/1.14 var(--g);max-width:980px;margin:clamp(56px,10vh,110px) auto 0;padding:0 var(--mx);text-align:center;letter-spacing:-.01em}
+.a-large{max-width:1180px;margin:clamp(48px,8vh,88px) auto 0;padding:0 var(--mx)}
+.a-metro{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,4vw,56px) clamp(18px,3vw,40px);max-width:1180px;margin:clamp(48px,8vh,88px) auto 0;padding:0 var(--mx);align-items:start}
+.a-metro>:nth-child(n+4){max-width:78%;justify-self:center}
+.a-affiches{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,2vw,28px);max-width:1240px;margin:clamp(48px,8vh,88px) auto 0;padding:0 var(--mx)}
+@media (max-width:820px){
+  .a-trio,.a-grille,.a-affiches{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .a-bijoux{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .a-decale>:nth-child(odd){margin-top:0}
+  .a-trio>:nth-child(3):last-child{grid-column:1/-1;max-width:60%;justify-self:center}
+}
+@media (max-width:560px){
+  .a-trio,.a-grille,.a-duo,.a-metro,.a-bijoux{grid-template-columns:1fr}
+  .a-trio>:nth-child(3):last-child{max-width:none}
+  .a-duo>:nth-child(2){margin-top:0}
+  .a-metro>:nth-child(n+4){max-width:none}
+}
+
+/* La vidéo et les blocs */
+.a-video{max-width:1100px;margin:clamp(48px,8vh,88px) auto 0;padding:0 var(--mx)}
+.a-video video{width:100%;aspect-ratio:16/9;object-fit:cover;border:1px solid var(--line);background:#fff}
+.a-blocs,.a-prat{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:28px clamp(24px,4vw,56px);max-width:1000px;margin:clamp(40px,7vh,72px) auto 0;padding:0 var(--mx)}
+.bloc3{border-top:1px solid var(--line);padding-top:16px;text-align:left}
+.bloc3 h3{font:400 clamp(20px,1.7vw,24px)/1.2 var(--g);margin-bottom:8px}
+.bloc3 p{font:14px/1.6 var(--i);color:var(--mute)}
+.a-prat{grid-template-columns:repeat(2,minmax(0,1fr));max-width:920px}
+@media (max-width:560px){.a-prat{grid-template-columns:1fr}}
+.a-bloc{max-width:640px;margin:clamp(48px,8vh,88px) auto 0;padding:0 var(--mx);text-align:center}
+.a-bloc h3{font:400 clamp(22px,2vw,28px)/1.2 var(--g);margin-bottom:10px}
+.a-bloc p{font:400 clamp(17px,1.4vw,20px)/1.45 var(--g)}
+
+/* Typographie */
+.a-spec{padding:clamp(20px,4vh,40px) 0 clamp(36px,6vh,60px);border-bottom:1px solid var(--line);margin-bottom:clamp(28px,5vh,48px)}
+.a-spec-n{font:400 clamp(46px,8.6vw,138px)/1 var(--g);letter-spacing:-.02em}
+.a-spec-ru{font:400 clamp(22px,2.6vw,38px)/1.2 var(--g);color:var(--mute);margin-top:10px}
+.a-spec-l{font:400 clamp(18px,1.8vw,24px)/1.4 var(--g);margin-top:22px}
+.a-spec-l span{color:var(--mute)}
+.a-inter{font:15px/1.6 var(--i);color:var(--mute);max-width:520px;margin:26px auto 0}
+
+/* La couleur : quatre colonnes qui montent */
+.a-cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;max-width:1180px;margin:clamp(48px,8vh,88px) auto 0;padding:0 var(--mx)}
+.a-col{display:flex;flex-direction:column;justify-content:flex-end;gap:10px;min-height:clamp(300px,54vh,540px);padding:clamp(16px,1.8vw,26px);background:var(--cb);color:var(--cf);text-align:left}
+.a-col-l{font:12px/1.4 var(--i);opacity:.75}
+.a-col-m{font:400 clamp(30px,3.4vw,54px)/.95 var(--g);color:var(--ca)}
+.a-col-u{font:400 15px/1.35 var(--g)}
+.a-col-h{font:11px/1.4 var(--i);opacity:.75;white-space:pre}
+.a-nuanciers{display:grid;gap:32px;max-width:1180px;margin:clamp(40px,7vh,64px) auto 0;padding:0 var(--mx)}
+.nuancier ul{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:12px;margin-top:12px;text-align:left}
+.nuancier li{display:flex;flex-direction:column;gap:2px;font:11.5px/1.35 var(--i)}
+.nuancier i{display:block;aspect-ratio:4/3;border:1px solid var(--line);margin-bottom:6px}
+.nuancier .lab{text-align:left}
+@media (max-width:700px){.a-cols{grid-template-columns:repeat(2,minmax(0,1fr))}.a-col{min-height:260px}}
+
+/* Graphisme et schéma */
+.a-refs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(18px,2.6vw,40px);align-items:start;max-width:1240px;margin:clamp(48px,8vh,88px) auto 0;padding:0 var(--mx)}
+.a-ref .cadre{background:none}
+.a-ref .cadre img{height:auto}
+.a-ref figcaption{color:var(--ink)}
+.a-gabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,3vw,44px);max-width:980px;margin:clamp(48px,8vh,88px) auto 0;padding:0 var(--mx)}
+.gab figcaption{font:12.5px/1.5 var(--i);color:var(--mute);margin-top:12px}
+.gab figcaption b{font-weight:400;color:var(--ink)}
+.a-regles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;max-width:1100px;margin:clamp(48px,8vh,80px) auto 0;padding:0 var(--mx)}
+.regle{border-top:1px solid var(--line);padding-top:14px}
+.regle h3{font:400 21px/1.2 var(--g);margin-bottom:10px}
+.ex.non>:last-child{opacity:.55}
+@media (max-width:820px){.a-refs,.a-regles{grid-template-columns:repeat(2,minmax(0,1fr))}.a-gabs{grid-template-columns:1fr;max-width:340px}}
+
+/* L'ouverture d'une référence */
+.a-pastille{display:inline-block;width:9px;height:9px;margin-right:10px;vertical-align:0}
+.a-tript{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;max-width:760px;margin:clamp(28px,5vh,48px) auto clamp(36px,6vh,56px)}
+.a-tript .cadre{aspect-ratio:2/3}
+.a-traits{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 36px;max-width:1000px;margin:clamp(40px,7vh,64px) auto 0;text-align:left}
+.a-traits li{border-top:1px solid var(--line);padding-top:12px}
+.a-traits b{display:block;font:400 21px/1.2 var(--g);margin-bottom:6px}
+.a-traits span{font:13.5px/1.55 var(--i);color:var(--mute)}
+@media (max-width:700px){.a-traits{grid-template-columns:1fr}}
+
+/* Le réel */
+.a-reel{display:grid;justify-items:center;gap:36px;max-width:1000px;margin:clamp(48px,8vh,88px) auto 0;padding:0 var(--mx)}
+.a-reel-tel{width:clamp(200px,22vw,300px)}
+.a-reel-tel .reel{box-shadow:0 0 0 1px var(--line)}
+.a-reel-pel{width:100%}
+@media (max-width:560px){.pellicule{grid-template-columns:repeat(5,minmax(0,1fr));row-gap:14px}}
+
+/* Le carrousel */
+.a-bande{display:flex;justify-content:center;max-width:1100px;margin:clamp(48px,8vh,88px) auto 0;padding:clamp(28px,5vw,64px);background:#1E1916}
+.a-bande .cadre{width:25%;aspect-ratio:3/4;flex:none;margin-left:-2.5%;box-shadow:-12px 0 24px rgba(0,0,0,.35)}
+.a-bande .cadre:first-child{margin-left:0}
+
+/* La fin */
+.a-fin{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:120px var(--mx) 80px;text-align:center}
+.a-s-fin{padding:0!important}
+.a-fin-m{font:400 clamp(44px,7.2vw,116px)/.98 var(--g);letter-spacing:-.02em}
+.a-fin-logo{font-size:clamp(24px,2.4vw,32px);margin:clamp(28px,6vh,56px) 0 8px}
+
+/* Le repère, à droite */
+.a-repere{position:fixed;right:var(--mx);top:50%;transform:translateY(-50%);display:flex;flex-direction:column;align-items:flex-end;gap:9px;font:12px/1.2 var(--i);z-index:20;transition:opacity .8s var(--ease)}
+.a-repere.loin{opacity:0;pointer-events:none}
+.a-repere a{color:var(--mute);transition:color .4s}
+.a-repere a.on,.a-repere a:hover{color:var(--ink)}
+.a-repere a.on::before{content:'';display:inline-block;width:14px;height:1px;background:currentColor;vertical-align:4px;margin-right:8px}
+.a-rep-c{margin-top:12px;color:var(--ink)!important}
+.a-num{position:fixed;left:var(--mx);bottom:24px;font:12px/1 var(--i);color:var(--mute);z-index:20;transition:opacity .6s}
+.a-num.loin{opacity:0}
+@media (max-width:1180px){.a-repere{display:none}}
+
+/* Le sommaire de la charte */
+.a-som{max-width:1100px;margin:0 auto;padding:clamp(140px,20vh,200px) var(--mx) 40px;text-align:center}
+.a-som-l{margin:clamp(48px,8vh,80px) auto clamp(40px,6vh,64px);max-width:860px;border-top:1px solid var(--line)}
+.a-som-l li{border-bottom:1px solid var(--line)}
+.a-som-l a{display:grid;grid-template-columns:60px minmax(0,1fr) minmax(0,.9fr);align-items:baseline;gap:16px;padding:16px 4px;text-align:left;transition:padding .6s var(--ease)}
+.a-som-l a:hover{padding-left:18px}
+.a-som-n{font:12px/1 var(--i);color:var(--mute)}
+.a-som-t{font:400 clamp(28px,3.4vw,46px)/1.05 var(--g)}
+.a-som-d{font:13.5px/1.4 var(--i);color:var(--mute)}
+@media (max-width:640px){.a-som-l a{grid-template-columns:34px minmax(0,1fr)}.a-som-d{grid-column:2}}
+.flot{position:fixed;left:0;top:0;width:220px;aspect-ratio:3/4;pointer-events:none;opacity:0;z-index:40;transition:opacity .45s var(--ease);overflow:hidden;box-shadow:0 18px 40px rgba(28,28,28,.18)}
+.flot.on{opacity:1}
+
+/* Un chapitre de la charte */
+.a-chap{display:grid;grid-template-columns:220px minmax(0,1fr);gap:clamp(24px,4vw,64px);padding:0 var(--mx)}
+.a-index{position:sticky;top:120px;align-self:start;display:flex;flex-direction:column;gap:9px;padding-top:clamp(150px,22vh,220px);font:13px/1.3 var(--i)}
+.a-index a{color:var(--mute);transition:color .3s}
+.a-index a span{display:inline-block;width:28px}
+.a-index a.on,.a-index a:hover{color:var(--ink)}
+.a-index-s{color:var(--ink)!important;margin-bottom:10px}
+.a-chap-c{max-width:1040px;width:100%;margin:0 auto;padding-top:clamp(130px,18vh,190px)}
+.a-chap-t{text-align:center;margin-bottom:clamp(64px,10vh,110px)}
+@media (max-width:980px){.a-chap{grid-template-columns:1fr}.a-index{display:none}}
+
+/* ——— B · La revue ———————————————————————————————————————————————————————————————————————— */
+[data-piste=revue] .entete{grid-template-columns:auto 1fr auto auto;column-gap:clamp(18px,2.6vw,36px)}
+[data-piste=revue] .e-logo{grid-column:1;grid-row:1}
+[data-piste=revue] .e-regard{grid-column:3;grid-row:1}
+[data-piste=revue] .e-charte{grid-column:4;grid-row:1}
+.b-page{padding:clamp(88px,14vh,160px) var(--mx)}
+.b-sans-bas{padding-bottom:clamp(36px,6vh,64px)}
+.b-sans-haut{padding-top:16px}
+.b-tete{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:end;gap:clamp(20px,4vw,64px);margin-bottom:clamp(40px,7vh,88px)}
+.b-grand{font:400 clamp(46px,7.2vw,118px)/.92 var(--g);letter-spacing:-.03em;margin-top:.18em}
+.b-tres{font:400 clamp(62px,13.4vw,224px)/.86 var(--g);letter-spacing:-.04em;margin:.12em 0 0 -.04em}
+.b-chapo{font:400 clamp(20px,2.05vw,29px)/1.3 var(--g);max-width:640px}
+.b-moyen{font:400 clamp(24px,2.4vw,36px)/1.1 var(--g)}
+.b-2col{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,64px)}
+.b-filet{display:block;height:1px;background:var(--ink);margin:clamp(40px,7vh,72px) 0 clamp(28px,4vh,40px)}
+.b-vers{margin-top:clamp(40px,7vh,72px)}
+.b-credit{margin-top:28px}
+@media (max-width:760px){.b-tete,.b-2col{grid-template-columns:1fr}.b-2col>span:first-child{display:none}}
+
+/* La couverture, en pleine page */
+.b-couv,.b-fin{position:relative;height:100vh;height:100svh;min-height:560px;overflow:hidden;background:var(--brun);color:var(--creme)}
+.b-imgs{position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.b-ci{overflow:hidden}
+.b-ci img{width:100%;height:100%;object-fit:cover}
+.b-voile{position:absolute;inset:0;background:linear-gradient(to top,rgba(16,11,8,.78) 0%,rgba(16,11,8,.18) 58%,rgba(16,11,8,.42) 100%)}
+.b-couv-t{position:absolute;left:var(--mx);right:var(--mx);bottom:clamp(46px,8vh,72px)}
+.b-ligne{font:13px/1.4 var(--i);color:rgba(244,235,221,.75)}
+.b-geant{font:400 clamp(58px,11.4vw,186px)/.88 var(--g);letter-spacing:-.035em;margin:.15em 0 .22em -.04em}
+.b-couv-bas{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;font:400 clamp(18px,1.6vw,22px)/1.35 var(--g)}
+.b-couv-bas p{max-width:640px}
+.b-couv .g,.b-fin .g,.b-ouv .g,.b-accord .g{color:inherit;opacity:.62}
+.b-defiler{font:13px/1 var(--i);white-space:nowrap;border-bottom:1px solid currentColor;padding-bottom:3px}
+.b-fin{height:auto;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end}
+.b-fin .b-couv-t{position:relative;left:auto;right:auto;bottom:auto;padding:140px var(--mx) clamp(28px,5vh,48px)}
+.b-fin-m{font-size:clamp(42px,6.6vw,108px);line-height:.95}
+.b-fin-logo{font-size:clamp(22px,2.2vw,30px)}
+.b-fin .lien{color:var(--creme)}
+@media (max-width:640px){.b-couv-bas{flex-direction:column;align-items:flex-start}}
+
+/* Cinq mots */
+.b-mots{margin-top:clamp(24px,5vh,48px);border-bottom:1px solid var(--line)}
+.b-mots li{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-items:end;gap:clamp(16px,4vw,64px);border-top:1px solid var(--line);padding:clamp(14px,2.4vh,24px) 0 clamp(18px,3vh,30px)}
+.b-mots h3{font:400 clamp(52px,8.8vw,144px)/.92 var(--g);letter-spacing:-.03em}
+.b-mots p{font:400 clamp(17px,1.5vw,21px)/1.4 var(--g);max-width:520px}
+@media (max-width:760px){.b-mots li{grid-template-columns:1fr}}
+
+/* À écouter */
+.b-ecoute{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:start}
+.b-ecoute .b-tete{grid-template-columns:1fr;margin-bottom:24px}
+.b-disques{display:grid;gap:clamp(40px,7vh,72px)}
+.b-disques .pochette{width:72%}
+@media (max-width:760px){.b-ecoute{grid-template-columns:1fr}}
+
+/* Les écrans du site */
+.b-ecran{border:1px solid var(--line);background:#fff}
+.b-nav{display:flex;gap:6px;padding:10px 12px;border-bottom:1px solid var(--line)}
+.b-nav i{width:7px;height:7px;border-radius:50%;background:var(--filet)}
+.b-ecran .cadre{aspect-ratio:1.42;background:#f4f2ee}
+.b-ecran .cadre img{object-position:top}
+.b-ecran figcaption,.b-fig figcaption,.b-leg{font:12.5px/1.5 var(--i);color:var(--mute);padding:12px 0 0}
+.b-ecran figcaption{padding:12px 14px 14px;border-top:1px solid var(--line)}
+.b-ecran figcaption b,.b-fig figcaption b,.b-leg b{font-weight:400;color:var(--ink)}
+.b-e1{margin-bottom:clamp(20px,3vw,40px)}
+.b-e1 .cadre{aspect-ratio:1.62}
+.b-paire{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,3vw,40px);align-items:start}
+.b-paire+.b-paire{margin-top:clamp(28px,5vh,56px)}
+.b-paire-c{max-width:900px;margin-left:auto;margin-right:auto}
+.b-dec>:nth-child(2){margin-top:clamp(40px,12vh,140px)}
+.b-railw{position:relative;padding-bottom:clamp(88px,14vh,160px)}
+.b-rail{display:flex;gap:clamp(16px,2vw,28px);overflow-x:auto;scroll-snap-type:x mandatory;padding:0 var(--mx) 8px;scrollbar-width:none}
+.b-rail::-webkit-scrollbar{display:none}
+.b-rail>figure{flex:0 0 min(78vw,760px);scroll-snap-align:start}
+.b-railc{display:flex;gap:8px;justify-content:flex-end;padding:22px var(--mx) 0}
+.b-railc button{width:44px;height:44px;border:1px solid var(--line);font:16px/1 var(--i);transition:background .3s}
+.b-railc button:hover{background:var(--ink);color:var(--bg)}
+@media (max-width:640px){.b-paire{grid-template-columns:1fr}.b-dec>:nth-child(2){margin-top:0}}
+
+/* La vidéo */
+.b-video video{width:100%;aspect-ratio:16/9;object-fit:cover;border:1px solid var(--line);background:#fff}
+.b-blocs{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:28px clamp(24px,4vw,64px);margin-top:clamp(36px,6vh,64px)}
+.b-blocs-1{grid-template-columns:1fr;max-width:520px}
+
+/* La typographie, façon affiche */
+.b-justif{font:400 clamp(26px,3.7vw,60px)/1.1 var(--g);letter-spacing:-.01em;text-align:justify;hyphens:auto;-webkit-hyphens:auto}
+.b-spec{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:12px 32px;border-top:1px solid var(--ink);margin-top:clamp(40px,7vh,72px);padding-top:18px}
+.b-spec-n{font:400 clamp(40px,7.4vw,118px)/1 var(--g);letter-spacing:-.02em}
+.b-spec-ru{font:400 clamp(22px,2.6vw,40px)/1.1 var(--g);color:var(--mute)}
+.b-phrase{margin-top:clamp(56px,10vh,110px)}
+
+/* La couleur, en aplats pleine largeur */
+.b-accord{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);grid-template-rows:auto 1fr;gap:20px clamp(20px,4vw,64px);min-height:68vh;padding:clamp(28px,5vh,48px) var(--mx);background:var(--cb);color:var(--cf)}
+.b-accord .lab{grid-column:1/-1;color:inherit;opacity:.72}
+.b-accord h3{align-self:end;font:400 clamp(66px,12.6vw,206px)/.86 var(--g);letter-spacing:-.04em;color:var(--ca)}
+.b-accord-d{align-self:end;font:400 clamp(18px,1.7vw,24px)/1.35 var(--g);display:grid;gap:22px}
+.b-hex{font:12px/1 var(--i);opacity:.85;display:flex;gap:18px;align-items:center}
+.b-hex i{display:inline-block;width:14px;height:14px;border:1px solid rgba(255,255,255,.35);margin-right:-10px}
+.b-nuanc{display:grid;gap:40px}
+@media (max-width:760px){.b-accord{grid-template-columns:1fr;min-height:56vh}}
+
+/* Graphisme */
+.b-alt{display:grid;gap:clamp(48px,9vh,110px)}
+.b-alt-r{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:center}
+.b-alt-r .cadre{background:none;max-width:560px}
+.b-alt-r .cadre img{height:auto}
+.b-alt-r.inv .cadre{order:2;justify-self:end}
+.b-alt-r figcaption{display:grid;gap:16px;font:400 clamp(17px,1.4vw,20px)/1.45 var(--g);color:var(--mute);max-width:520px}
+.b-alt-r figcaption .b-moyen{color:var(--ink)}
+@media (max-width:760px){.b-alt-r{grid-template-columns:1fr}.b-alt-r.inv .cadre{order:0;justify-self:start}}
+
+/* Le schéma */
+.b-gabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,3vw,44px)}
+.b-regles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;margin-top:clamp(48px,8vh,88px)}
+@media (max-width:820px){.b-gabs{grid-template-columns:1fr;max-width:380px}.b-regles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* L'ouverture d'une référence, en aplat */
+.b-ouv{position:relative;padding:clamp(120px,18vh,170px) var(--mx) clamp(56px,9vh,96px);background:var(--cb);color:var(--cf)}
+.b-ouv>.lab{color:var(--ca)}
+.b-ouv-tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;height:clamp(320px,64vh,720px);margin-top:20px}
+.b-ouv-tr .cadre{height:100%}
+.b-ouv-nom{position:relative;z-index:2;font:400 clamp(64px,13vw,216px)/.84 var(--g);letter-spacing:-.04em;margin:-.5em 0 0 -.04em}
+.b-ouv-bas{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(24px,5vw,80px);margin-top:clamp(36px,6vh,64px)}
+.b-traits{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 36px;font:13.5px/1.55 var(--i)}
+.b-traits li{border-top:1px solid color-mix(in srgb,var(--cf) 22%,transparent);padding-top:12px;opacity:.9}
+.b-traits b{display:block;font:400 21px/1.2 var(--g);color:var(--ca);margin-bottom:6px}
+.b-ouv .b-credit{color:inherit;opacity:.65}
+@media (max-width:760px){.b-ouv-bas,.b-traits{grid-template-columns:1fr}.b-ouv-tr{height:52vh}}
+
+/* Les rangées de photos, en asymétrie */
+.b-asym{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(16px,2.6vw,40px)}
+.b-asym>:nth-child(1){grid-column:1/8;grid-row:1/3}
+.b-asym>:nth-child(1) .cadre{aspect-ratio:4/5}
+.b-asym>:nth-child(2){grid-column:8/13}
+.b-asym>:nth-child(3){grid-column:8/13;align-self:end}
+.b-asym>:nth-child(n+2) .cadre{aspect-ratio:4/3}
+.b-fig .cadre{aspect-ratio:3/4}
+@media (max-width:760px){.b-asym>*{grid-column:1/-1!important;grid-row:auto!important}}
+
+/* Le réel */
+.b-reel{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(24px,5vw,80px)}
+.b-tete-1{grid-template-columns:1fr}
+.b-reel-d{position:relative}
+.b-reel-tel{position:sticky;top:130px;width:min(100%,340px);margin-left:auto}
+.b-reel-p{grid-column:1/-1;margin-top:clamp(28px,5vh,56px)}
+@media (max-width:760px){.b-reel{grid-template-columns:1fr}.b-reel-tel{position:static;margin:0 auto}}
+
+/* Les affiches, le métro, la pleine page */
+.b-aff{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2.6vw,36px)}
+.b-aff .cadre{aspect-ratio:1}
+.b-pleine{height:min(92vh,62vw);overflow:hidden}
+.b-pleine img{width:100%;height:100%;object-fit:cover}
+.b-leg{margin-bottom:clamp(40px,7vh,72px)}
+.b-encart{max-width:680px;margin:clamp(48px,8vh,88px) 0 0 auto;border-top:1px solid var(--ink);padding-top:18px}
+.b-encart h3{font:400 clamp(24px,2.4vw,34px)/1.15 var(--g);margin-bottom:10px}
+.b-encart p{font:400 clamp(18px,1.6vw,22px)/1.4 var(--g)}
+.b-bande{display:flex;justify-content:center;padding:clamp(36px,7vw,110px) var(--mx);background:#1E1916}
+.b-bande .cadre{width:min(26%,360px);aspect-ratio:3/4;flex:none;margin-left:-3%;box-shadow:-14px 0 30px rgba(0,0,0,.4)}
+.b-bande .cadre:first-child{margin-left:0}
+.b-prat{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px}
+@media (max-width:900px){.b-prat{grid-template-columns:repeat(2,minmax(0,1fr))}.b-aff{grid-template-columns:1fr}}
+
+/* Le suivi, en bas */
+.b-suivi{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;justify-content:space-between;align-items:flex-end;padding:0 var(--mx) 14px;font:12px/1 var(--i);color:var(--ink);pointer-events:none;transition:color .5s var(--ease)}
+.b-suivi.sombre{color:var(--creme)}
+.b-suivi-l{position:absolute;left:0;right:0;bottom:0;height:2px}
+.b-suivi-l::before{content:'';position:absolute;inset:0;background:currentColor;opacity:.25}
+.b-suivi-l i{display:block;height:100%;background:currentColor;transform:scaleX(0);transform-origin:left}
+
+
+/* Le sommaire et les chapitres */
+.b-tete-som{margin-bottom:clamp(48px,8vh,96px)}
+.b-som .b-grand{font-size:clamp(62px,13vw,220px);line-height:.86}
+.b-som-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(36px,6vh,64px) clamp(16px,2.6vw,40px)}
+.b-som-g a{display:block}
+.b-vign{aspect-ratio:4/5;overflow:hidden;margin-bottom:14px}
+.b-vign>*{transition:transform 1.6s var(--ease)}
+.b-som-g a:hover .b-vign>*{transform:scale(1.04)}
+.b-som-g h2{font:400 clamp(30px,3vw,44px)/1.05 var(--g);margin:6px 0 6px}
+.b-som-g p{font:13.5px/1.45 var(--i);color:var(--mute)}
+@media (max-width:820px){.b-som-g{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.b-som-g{grid-template-columns:1fr}}
+.b-chap-t{padding-bottom:clamp(28px,5vh,48px)}
+.b-menu{border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:0 var(--mx)}
+.b-menu .scroll{display:flex;justify-content:space-between;gap:24px;overflow-x:auto;scrollbar-width:none;font:13px/1 var(--i)}
+.b-menu .scroll::-webkit-scrollbar{display:none}
+.b-menu a{flex:none;padding:17px 0;color:var(--mute);white-space:nowrap}
+.b-menu a.on{color:var(--ink);text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}
+.b-chap-l{padding-top:clamp(40px,7vh,72px);padding-bottom:clamp(40px,7vh,72px)}
+.b-chap-c{padding:0 var(--mx)}
+
+/* ——— C · Le défilé ——————————————————————————————————————————————————————————————————————— */
+[data-piste=defile] .entete{grid-template-columns:auto 1fr auto auto;column-gap:clamp(18px,2.6vw,36px)}
+[data-piste=defile] .e-logo{grid-column:1;grid-row:1}
+[data-piste=defile] .e-regard{grid-column:3;grid-row:1}
+[data-piste=defile] .e-charte{grid-column:4;grid-row:1}
+[data-piste=defile] .haut.plein{background:rgba(22,21,20,.94)}
+[data-piste=defile][data-vue=regard] .haut.plein,[data-piste=defile][data-vue=charte] .haut.plein{background:transparent}
+[data-piste=defile] .g{color:rgba(244,235,221,.58)}
+[data-piste=defile] .lien{color:var(--creme)}
+
+/* La piste : le défilement vertical fait passer les pages de côté */
+.c-piste{position:relative}
+.c-scene{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.c-rail{position:absolute;top:0;left:0;height:100%;display:flex;align-items:center;padding:104px 0 64px var(--mx);will-change:transform}
+.c-sec{display:flex;align-items:center;gap:clamp(16px,2vw,30px);padding-right:clamp(64px,9vw,150px);flex:none;height:100%}
+.c-look{flex:none;position:relative}
+.c-carton{width:clamp(270px,30vw,470px)}
+.c-mini{width:auto;min-width:140px;max-width:300px}
+.c-etroit{width:clamp(240px,21vw,330px)}
+.c-large{width:clamp(300px,40vw,620px)}
+.c-tres-l{width:clamp(310px,64vw,1060px)}
+.c-ouverture{width:clamp(300px,46vw,700px)}
+.c-final{width:calc(100vw - 2 * var(--mx));display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.c-titre{font:400 clamp(34px,4.3vw,66px)/.98 var(--g);letter-spacing:-.02em;margin:.2em 0 .35em}
+.c-geant{font:400 clamp(50px,8vw,128px)/.9 var(--g);letter-spacing:-.03em;margin:.18em 0 .3em}
+.c-tres{font:400 clamp(54px,9.4vw,156px)/.9 var(--g);letter-spacing:-.035em;margin:.15em 0 .3em}
+.c-titre-xl{font:400 clamp(54px,9vw,148px)/.9 var(--g);letter-spacing:-.03em;margin:.2em 0 .3em}
+.c-moyen{font:400 clamp(22px,2vw,30px)/1.15 var(--g);margin-bottom:10px}
+.c-texte{font:400 clamp(16px,1.35vw,20px)/1.42 var(--g);max-width:560px}
+.c-texte-l{font-size:clamp(19px,1.8vw,26px);max-width:720px}
+.c-texte+.lien,.c-palette .lien,.c-large .lien{margin-top:20px}
+.c-cue{display:flex;align-items:center;gap:14px;font:12px/1 var(--i);margin-top:28px;color:var(--mute)}
+.c-cue i{width:64px;height:1px;background:var(--creme);transform-origin:left;animation:cue 2.6s var(--ease) infinite}
+@keyframes cue{0%{transform:scaleX(0)}60%{transform:scaleX(1);opacity:1}100%{transform:scaleX(1);opacity:0}}
+
+/* Les silhouettes */
+.c-photo{width:calc(var(--h) * 1vh * var(--ar))}
+.c-photo .cadre{height:calc(var(--h) * 1vh);background:#221f1c}
+.c-photo .cadre img,.c-photo .cadre video{width:100%;height:100%;object-fit:cover;transform:scale(1.16);will-change:transform}
+.c-vid .cadre video{transform:none}
+.c-photo figcaption,.c-chapl{font:12px/1.45 var(--i);color:var(--mute)}
+.c-photo figcaption{padding-top:12px;max-width:100%}
+.c-num{display:block;font:11px/1 var(--i);color:var(--mute);margin-bottom:6px;letter-spacing:.02em}
+.c-photo figcaption b,.c-chapl b{display:block;font:400 clamp(18px,1.6vw,23px)/1.15 var(--g);color:var(--creme);margin-bottom:4px}
+.c-photo figcaption span:not(.c-num){display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.c-mot{width:clamp(230px,23vw,360px);border-left:1px solid var(--line);padding:0 0 0 clamp(16px,2vw,28px)}
+.c-mot h3{font:400 clamp(46px,5.8vw,94px)/.95 var(--g);letter-spacing:-.02em;margin-bottom:18px}
+.c-mot p{font:400 clamp(16px,1.3vw,19px)/1.42 var(--g);color:rgba(244,235,221,.8)}
+.c-disque{width:clamp(250px,24vw,360px)}
+.c-disque .pochette{width:76%}
+.c-disque .d-t{color:rgba(244,235,221,.85)}
+.c-disque .d0 .poch-f{background:var(--ivoire)}
+.c-disque .d1 .poch-f{background:#2a2622;color:var(--creme)}
+
+/* Le rideau d'une référence, les aplats */
+.c-rideau{display:flex;flex-direction:column;justify-content:space-between;gap:24px;width:clamp(300px,46vw,760px);height:66vh;padding:clamp(20px,2.4vw,36px);background:var(--cb);color:var(--cf)}
+.c-rideau .g{color:inherit;opacity:.62}
+.c-al{font:12px/1.4 var(--i);color:var(--ca)}
+.c-nom{font:400 clamp(52px,7.8vw,128px)/.88 var(--g);letter-spacing:-.035em;margin-top:auto}
+.c-rideau .c-texte{max-width:620px}
+.c-traits{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 28px;font:13px/1.5 var(--i);color:rgba(244,235,221,.72)}
+.c-traits li{border-top:1px solid var(--line);padding-top:10px}
+.c-traits b{display:block;font:400 20px/1.2 var(--g);color:var(--creme);margin-bottom:4px}
+.c-aplat{display:flex;flex-direction:column;justify-content:flex-end;gap:10px;width:clamp(210px,19vw,290px);height:64vh;padding:20px;background:var(--cb);color:var(--cf)}
+.c-aplat .c-al{color:var(--cf);opacity:.75}
+.c-aplat h3{font:400 clamp(36px,3.4vw,54px)/.95 var(--g);color:var(--ca)}
+.c-aplat p{font:400 15px/1.35 var(--g)}
+.c-hex{font:11px/1.3 var(--i);opacity:.75;white-space:pre}
+.c-palette{width:clamp(300px,34vw,520px)}
+.c-palette .nuancier+.nuancier{margin-top:24px}
+.c-palette .nuancier ul{grid-template-columns:repeat(auto-fill,minmax(70px,1fr))}
+.c-palette .nuancier i{border-color:rgba(244,235,221,.18)}
+
+/* Le typographique, le schéma, le réel, la bande */
+.c-typo .c-texte{margin-top:20px;max-width:760px;font-size:clamp(17px,1.5vw,22px)}
+.c-spec-n{font:400 clamp(46px,7.4vw,120px)/1 var(--g);letter-spacing:-.02em}
+.c-spec-ru{font:400 clamp(22px,2.4vw,36px)/1.2 var(--g);color:var(--mute);margin-top:8px}
+.c-spec-l{font:italic 400 clamp(18px,1.7vw,24px)/1.4 var(--g);margin-top:16px;color:rgba(244,235,221,.85)}
+.c-gabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;width:min(132vh,90vw)}
+.c-gabs .gab figcaption{color:var(--mute);font:12px/1.45 var(--i);margin-top:10px}
+.c-gabs .gab figcaption b{color:var(--creme);font-weight:400}
+.c-regles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 26px}
+.c-regles .regle h3{font:400 19px/1.2 var(--g)}
+[data-piste=defile] .x-pilule{background:var(--creme);color:var(--encre)}
+.c-reelbox{display:flex;align-items:center;gap:clamp(16px,2vw,32px)}
+.c-reel-tel{height:62vh;aspect-ratio:9/16}
+.c-reel-tel .reel{height:100%}
+.c-reel-pel{width:clamp(220px,20vw,300px)}
+.c-reel-pel .pellicule{grid-template-columns:repeat(5,minmax(0,1fr));row-gap:12px}
+.c-bande{display:flex;height:54vh;padding:clamp(16px,2vw,28px);background:#221d1a}
+.c-bande .cadre{height:100%;aspect-ratio:3/4;flex:none;margin-left:-4vh;box-shadow:-12px 0 26px rgba(0,0,0,.45)}
+.c-bande .cadre:first-child{margin-left:0}
+.c-phrase{font:400 clamp(26px,3vw,46px)/1.14 var(--g);letter-spacing:-.01em}
+.c-fin-m{font:400 clamp(46px,8vw,132px)/.96 var(--g);letter-spacing:-.025em}
+.c-fin-bas{display:flex;flex-direction:column;align-items:center;gap:22px;margin-top:clamp(28px,5vh,48px)}
+.c-fin-logo{font-size:clamp(22px,2.2vw,30px)}
+
+/* La barre du défilé */
+.c-barre{position:absolute;left:0;right:0;bottom:0;height:56px;display:grid;grid-template-columns:auto auto minmax(0,1fr) auto auto;align-items:center;gap:clamp(10px,1.6vw,22px);padding:0 var(--mx);font:12px/1 var(--i);color:var(--mute)}
+.c-barre #cbg{color:var(--creme);white-space:nowrap}
+.c-bl{position:relative;height:1px;background:rgba(244,235,221,.16)}
+.c-bl i{position:absolute;inset:0;background:var(--creme);transform:scaleX(0);transform-origin:left}
+.c-fl{width:44px;height:44px;font:15px/1 var(--i);color:var(--creme)}
+@media (max-width:640px){.c-barre{grid-template-columns:auto minmax(0,1fr) auto auto;gap:10px}.c-barre #cbg{display:none}}
+
+/* Le sommaire : les chapitres défilent */
+.c-chapl{display:block;width:calc(52vh * .75)}
+.c-vign{height:52vh;overflow:hidden;margin-bottom:12px}
+.c-vign>*{transition:transform 1.6s var(--ease)}
+.c-chapl .c-cd{display:block}
+.c-chapl:hover .c-vign>*{transform:scale(1.04)}
+
+/* Un chapitre de la charte, sur le noir */
+.c-chap{max-width:1180px;margin:0 auto;padding:clamp(130px,18vh,190px) var(--mx) 40px}
+.c-chap-t{margin-bottom:clamp(56px,9vh,100px)}
+.c-chap-chapo{font-size:clamp(21px,2.1vw,30px);max-width:820px}
+.c-progres{position:fixed;left:var(--mx);right:var(--mx);bottom:18px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:16px;font:12px/1 var(--i);color:var(--mute);z-index:20;pointer-events:none}
+@media (max-width:640px){
+  .c-rail{padding-top:96px}
+  .c-carton,.c-ouverture,.c-large,.c-palette{width:min(84vw,420px)}
+  .c-tres-l{width:88vw}
+  .c-rideau{width:86vw}
+  .c-traits{grid-template-columns:1fr}
+  .c-gabs{width:min(240vw,900px)}
+}
+
+.attente{min-height:100vh;display:grid;place-items:center;font:400 28px/1 var(--g);color:var(--mute)}
+</style>
+<script>(function(){var h=document.documentElement;try{if(localStorage.getItem('da-logo')==='ymca')h.dataset.logo='ymca';}catch(e){}
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver' in window)h.classList.add('anim');})();</script>
+</head>
+<body>
+<div id="app"><p class="attente">Direction artistique</p></div>
+<script type="application/json" id="donnees">{"groupes": [{"slug": "ouverture", "nom": "Ouverture"}, {"slug": "site", "nom": "Le site"}, {"slug": "style", "nom": "Le style"}, {"slug": "cf", "nom": "La Comédie-Française"}, {"slug": "sm", "nom": "Sasha Mongin"}, {"slug": "mo", "nom": "Sarah Moon"}, {"slug": "vb", "nom": "Vincent Bousserez"}, {"slug": "serie", "nom": "La série"}], "regard": [{"slug": "ouverture", "type": "couv", "groupe": "ouverture", "titre": "Les photos<br>du <em>nouveau<\/em> site", "ligne": "Direction artistique · décembre 2026", "surtitre": "Flou, artistique, nuit, parisien, couleurs chaudes.", "suite": "Pour le site des Éditeurs réunis, d’YMCA-Press et du Centre Soljenitsyne, rue de la Montagne-Sainte-Geneviève, à Paris.", "imgs": ["er-cf-or-brun", "er-cf-creme", "er-cf-orange"], "n": 1}, {"slug": "objectif", "type": "objectif", "groupe": "ouverture", "label": "L’objectif", "titre": "Évoquer plutôt que montrer", "chapo": "Une institution culturelle, et d’abord une maison de lettres : des images qui parlent de création et de poésie à mi-voix, par l’allusion et la sensation.", "suite": "L’histoire de la maison et l’exigence de son catalogue passent par la couleur, une palette retenue et toute en nuances, et par une élégance empruntée à la photographie de mode.", "n": 2}, {"slug": "cinq-mots", "type": "mots", "groupe": "ouverture", "label": "Cinq mots", "mots": [{"mot": "Flou", "texte": "Un flou de bougé, pris pendant une pose lente : l’appareil bouge, le lieu file. On devine un geste, une présence, sans jamais tout voir."}, {"mot": "Artistique", "texte": "Des images qui tiennent seules, avec l’élégance d’une série de mode : du grain, des cadrages libres, rien de lisse ni de publicitaire."}, {"mot": "Nuit", "texte": "La lumière du soir telle qu’elle est : lampes, vitrine allumée, réverbères. Des noirs profonds, des ombres franches."}, {"mot": "Parisien", "texte": "Le quartier autant que la librairie : la rue de la Montagne-Sainte-Geneviève, le Panthéon, les façades, les passants."}, {"mot": "Couleurs chaudes", "texte": "Des tons chauds et retenus, en deux accords : les bruns et l’or, pour la chaleur ; les bruns et la crème, qui rappellent le papier des livres. Jamais de blanc pur ni de lumière froide."}], "n": 3}, {"slug": "a-ecouter", "type": "ecoute", "groupe": "ouverture", "label": "La musique", "titre": "À écouter", "lead": "Deux disques qui donnent l’humeur de la série.", "disques": [{"titre": "« Vanities »", "artiste": "Malibu", "texte": "Le morceau-titre du premier album de Malibu, productrice française d’ambient (YEAR0001, 2025). À écouter pour l’humeur de la série.", "href": "https://www.youtube.com/watch?v=PHqRDtmOmA8", "lien": "Écouter sur YouTube"}, {"titre": "<em>async<\/em>", "artiste": "Ryuichi Sakamoto", "texte": "Sakamoto l’a rêvé comme la musique d’un film de Tarkovski qui n’existe pas, tissé de souvenirs de ses films (2017) : piano, nappes, sons d’objets, et un poème d’Arseni Tarkovski, le père du cinéaste.", "href": "", "lien": ""}], "n": 4}, {"slug": "ou-iront-les-photos", "type": "site1", "groupe": "site", "label": "Le site", "titre": "Où iront les photos", "lead": "La bêta du nouveau site : chaque page s’ouvre sur son titre et sur un triptyque. En attendant la série, les filés de la Comédie-Française tiennent la place.", "photos": [{"f": "site-accueil", "titre": "L’accueil", "texte": "Une phrase qui change toutes les six secondes et, dessous, bord à bord, un triptyque."}, {"f": "site-ymca", "titre": "YMCA-Press", "texte": "Le grand titre en Garamond, puis le triptyque : deux filés et une photo d’archive."}, {"f": "site-centre", "titre": "Le centre culturel", "texte": "Trois images de la même famille, sans texte, liées à la page ouverte."}], "n": 5}, {"slug": "la-photo-qui-suit", "type": "survol", "groupe": "site", "label": "Le site · en mouvement", "titre": "La photo qui suit", "lead": "Sur l’accueil, la photo de la phrase suit la souris avec un léger retard ; les mots qu’elle couvre passent en blanc par-dessus. Ici, la rencontre avec Nicolas Werth et le filé bleu nuit.", "video": "survol.mp4", "poster": "survol-5.5", "blocs": [{"titre": "L’effet", "texte": "La photo paraît dès que le pointeur passe sur la phrase, se pose à sa droite et le suit ; elle disparaît quand il s’en va."}, {"titre": "Ce que ça demande", "texte": "Des images qui tiennent en petit et en mouvement, avec une forme lisible : une silhouette, une lampe, une tache claire sur un fond sombre."}], "n": 6}, {"slug": "les-pages-du-site", "type": "site3", "groupe": "site", "label": "Le site", "titre": "Les pages du site", "lead": "Une page d’auteur est son article d’encyclopédie : le nom en très grand, puis ses livres, puis ce qui l’entoure. Les autres pages suivent le même ordre.", "photos": [{"f": "site-a-soljenitsyne", "titre": "Une page d’auteur", "texte": "Le nom en très grand, le nom russe dessous, un chapô centré."}, {"f": "site-bio", "titre": "La biographie", "texte": "Un livre plus qu’une page web : le numéro du chapitre, le titre centré en Garamond, le texte justifié, les titres de livres en italique."}, {"f": "site-a-akhmatova", "titre": "Ses livres", "texte": "Les couvertures sur le fond papier, les filtres à gauche."}, {"f": "site-a-akhmatova-2", "titre": "Autour d’elle", "texte": "Photos d’archive et couvertures, chacune à sa forme."}, {"f": "site-journal", "titre": "Le journal", "texte": "Le grand titre, le sous-menu, l’article à la une et, à droite, le fil."}, {"f": "site-rencontre", "titre": "Une rencontre", "texte": "La date et le titre d’une traite, en une phrase."}], "n": 7}, {"slug": "cahier-typographie", "type": "typo", "groupe": "style", "label": "Cahier de style · 1", "titre": "Typographie", "texte": "Deux polices pour tout le site : l’EB Garamond pour les noms, Alexandre Soljenitsyne, Anna Akhmatova, Marina Tsvetaïeva, Nikolaï Berdiaev, pour les titres des pages et, en italique, pour ceux des livres, <em>L’Archipel du Goulag<\/em>, <em>Requiem<\/em>, <em>Le Maître et Marguerite<\/em>, sans gras ni capitales.", "suite": "Les dates s’écrivent comme on les dit, lundi 30 novembre 2026, 19 h, et les liens se soulignent d’un trait, comme <u>Nos expositions<\/u>.", "inter": "Puis l’Inter, pour le texte courant et les libellés : en petit, en bas de casse, la première lettre seule en capitale.", "nom": "Alexandre Soljenitsyne", "nom_ru": "Александр Солженицын", "livres": ["L’Archipel du Goulag", "Requiem", "Le Maître et Marguerite"], "chap": "typographie", "n": 8}, {"slug": "cahier-couleur", "type": "couleur", "groupe": "style", "label": "Cahier de style · 2", "titre": "La couleur", "lead": "Quatre accords pris dans la palette du site. Les photos les reprennent ou s’y posent.", "accords": [{"l": "Les bruns et l’or", "m": "la chaleur", "bg": "#2C1F17", "fg": "#EFE4D0", "ac": "#C9A36A", "hex": ["#2C1F17", "#A87F32"], "usage": "Lampes, laiton, bois ciré : la lumière du soir dans la librairie."}, {"l": "Les bruns et la crème", "m": "le papier", "bg": "#7A5233", "fg": "#F4EBDD", "ac": "#F1E9DA", "hex": ["#7A5233", "#F1E9DA"], "usage": "Pages, couvertures, crème des livres anciens : le fond des images calmes."}, {"l": "Le rouge reliure", "m": "la reliure", "bg": "#6B2A27", "fg": "#F6E8DA", "ac": "#F0C3A0", "hex": ["#6B2A27", "#F1E9DA"], "usage": "Le rouge sombre des dos de livres, du velours, du théâtre."}, {"l": "Le bleu nuit et la pervenche", "m": "la nuit", "bg": "#101642", "fg": "#EEE8DC", "ac": "#9DB5F5", "hex": ["#101642", "#9DB5F5"], "usage": "L’aplat du site, sur lequel les photos viennent se poser."}], "photos": [{"nom": "Noir chaud", "hex": "#0D0606"}, {"nom": "Brun sombre", "hex": "#382014"}, {"nom": "Brun", "hex": "#643F22"}, {"nom": "Or", "hex": "#A97031"}, {"nom": "Taupe", "hex": "#A79580"}, {"nom": "Crème", "hex": "#CEC5BB"}], "site": [{"nom": "Fond", "hex": "#FEFCF8"}, {"nom": "Papier", "hex": "#F1E9DA"}, {"nom": "Filet", "hex": "#DBD9D4"}, {"nom": "Encre secondaire", "hex": "#4A4A48"}, {"nom": "Encre", "hex": "#1C1C1C"}, {"nom": "Ocre", "hex": "#A87F32"}, {"nom": "Cuir", "hex": "#7A5233"}, {"nom": "Reliure", "hex": "#6B2A27"}, {"nom": "Aplat brun", "hex": "#2C1F17"}, {"nom": "Aplat nuit", "hex": "#101642"}, {"nom": "Pervenche", "hex": "#9DB5F5"}], "chap": "couleurs", "n": 9}, {"slug": "cahier-graphisme", "type": "graph", "groupe": "style", "label": "Cahier de style · 3", "titre": "Graphisme", "chapo": ["Le texte fait l’image.", "Un seul caractère, l’encre sur le papier, beaucoup de blanc : une photo s’y pose comme sur la page d’un livre."], "refs": [{"f": "gr-ammann", "t": "L'affiche d'Ammann Verlag pour Ossip Mandelstam.", "d": "Une longue citation en Garamond, justifiée et coupée, en grand corps sur la moitié haute ; le nom de l’auteur plus grand dessous, une ligne minuscule, une rangée de petites couvertures, le nom de l’éditeur immense en pied. Tout en noir sur le papier."}, {"f": "gr-paris-pittoresque", "t": "« Paris Pittoresque », au Cadre d'Or, sur Instagram.", "d": "Une seule phrase : le titre en grand, puis les noms, le lieu et les dates d’une traite. Dessous, une gravure en noir, sa légende à la verticale."}, {"f": "gr-radigue", "t": "Éliane Radigue, une pochette de disque.", "d": "Le nom, petit et gris, tout en haut ; la photo posée dessous, avec sa marge blanche. Beaucoup de blanc, rien d’autre."}, {"f": "gr-radigue-occam", "t": "Éliane Radigue, OCCAM XIII, OCCAM RIVER XI, OCCAM V.", "d": "L’image posée en haut à droite, beaucoup de blanc ; en bas, le nom, puis les titres en capitales sur une seule ligne. Tout le texte d’une seule encre, un bleu-gris."}], "chap": "graphisme", "n": 10}, {"slug": "cahier-schema", "type": "schema", "groupe": "style", "label": "Cahier de style · 4", "titre": "La page, en schéma", "lead": "Trois gabarits : beaucoup de blanc, un très grand titre, puis les images bord à bord.", "gab": [{"titre": "L’accueil", "texte": "Une phrase, puis le triptyque."}, {"titre": "Une rubrique", "texte": "Le titre, le triptyque, le chapô, une colonne de texte."}, {"titre": "Un auteur", "texte": "Le nom centré, le sous-menu, les livres."}], "regles": [{"titre": "Les liens", "oui": "Voir l’exposition", "non": "Voir l’exposition"}, {"titre": "Les libellés", "oui": "Nos expositions", "non": "NOS EXPOSITIONS"}, {"titre": "Les titres de livres", "oui": "Le Maître et Marguerite", "non": "« Le Maître et Marguerite »"}, {"titre": "Les séparations", "oui": "", "non": ""}], "chap": "applications", "n": 11}, {"slug": "comedie-francaise", "type": "ouv", "groupe": "cf", "num": "Référence 1", "titre": "La Comédie-Française", "sous": "Le filé, la brume, le grain.", "texte": "Des photos prises pendant une pose lente, l’appareil en mouvement. Elles donnent la manière ; elles n’iront pas sur le site.", "traits": [{"mot": "Une dominante", "texte": "Une seule couleur par image."}, {"mot": "Les noirs", "texte": "Profonds, jamais tout à fait noirs."}, {"mot": "Le lieu", "texte": "Avant les gens : une silhouette, un geste, rarement un visage."}, {"mot": "Le grain", "texte": "Fin, le même d’une image à l’autre."}, {"mot": "Le flou", "texte": "Sur toute l’image, assumé."}], "imgs": ["er-cf-visage", "er-cf-fenetre", "er-cf-bleu-nuit"], "bg": "#2C1F17", "fg": "#EFE4D0", "ac": "#C9A36A", "credit": "", "n": 12}, {"slug": "la-chaleur", "type": "rangee", "groupe": "cf", "ref": "La Comédie-Française", "titre": "La chaleur qu’on cherche", "lead": "Des bruns profonds et de l’or : la chaleur d’une salle le soir. Ici, la manière comme la couleur sont celles qu’on cherche.", "photos": [{"f": "er-cf-or-brun", "titre": "Or et brun", "texte": "La salle, le velours, les dorures : un filé qui tourne, et l’or devient matière."}, {"f": "er-cf-orange", "titre": "Noir et orange", "texte": "Un noir franc d’un côté, une lumière orangée qui coule de l’autre : le contraste qu’on cherche la nuit."}, {"f": "er-cf-visage", "titre": "Un visage, à peine", "texte": "Cadré bas, pris entre deux bandes sombres : on devine quelqu’un sans le reconnaître."}], "n": 13}, {"slug": "le-papier", "type": "papier", "groupe": "cf", "ref": "La Comédie-Française", "titre": "La couleur du papier", "phrase": "Des bruns adoucis et de la crème, la teinte d’une page ancienne : des tons clairs qui ne tournent jamais au blanc.", "photos": [{"f": "er-cf-fenetre", "titre": "Fenêtre et silhouette", "texte": "Le lieu avant les gens : la lumière d’une fenêtre, une silhouette qui passe au premier plan."}, {"f": "er-cf-creme", "titre": "Contre-jour crème", "texte": "Presque abstrait : des blancs qui tirent sur le papier, jamais blancs purs."}], "n": 14}, {"slug": "le-geste", "type": "rangee", "groupe": "cf", "ref": "La Comédie-Française", "titre": "Le geste et la nuit", "lead": "Ces trois filés valent pour la manière, le mouvement, la silhouette, le grain, et pour leur part d’ombre : la nuit et le sombre ont aussi leur place.", "photos": [{"f": "er-cf-bleu-nuit", "titre": "Bleu nuit", "texte": "Une silhouette qui file dans la nuit : le mouvement, et une obscurité qu’on peut chercher aussi."}, {"f": "er-cf-ciel-pale", "titre": "Ciel pâle", "texte": "Le dehors en mouvement : la rue et le ciel."}, {"f": "er-cf-noir-blanc", "titre": "Noir et blanc", "texte": "La preuve que le geste tient sans la couleur."}], "n": 15}, {"slug": "le-reel", "type": "reel", "groupe": "cf", "ref": "La Comédie-Française", "titre": "Le réel de la saison", "lead": "La saison 2026-2027 de la Comédie-Française, annoncée en sept secondes : les mêmes filés, montés les uns après les autres.", "temps": ["0,3 s", "0,6 s", "0,8 s", "1,0 s", "1,2 s", "1,4 s", "1,6 s", "3,3 s", "4,4 s", "5,5 s"], "blocs": [{"titre": "Le rythme", "texte": "Six images défilent en un peu plus d’une seconde, un cinquième de seconde chacune ; trois autres sont tenues plus longtemps, et le nom de la maison se pose sur la dernière."}, {"titre": "Des photos fixes", "texte": "Rien ne bouge dans les plans : tout le mouvement tient au flou des photos et au montage. Le grain reste le même d’une image à l’autre."}, {"titre": "Pour nous", "texte": "Les photos serviront aussi aux réseaux du centre : une série dont les images se répondent se monte ainsi en réel, sans tourner de vidéo."}], "n": 16}, {"slug": "les-affiches", "type": "aff", "groupe": "cf", "ref": "La Comédie-Française", "titre": "Les affiches de la saison", "chapo": "Dans le métro, les mêmes filés deviennent des affiches : une photo en pleine page, le nom de la maison en capitales à empattements, un chiffre énorme par-dessus.", "photos": [{"f": "aff-2027", "titre": "2027", "texte": "Le filé noir et orange en pleine page ; le chiffre se pose dans sa partie la plus calme.", "l": "A"}, {"f": "aff-2026", "titre": "2026", "texte": "Le noir et blanc, avec une seule couleur ajoutée : le rose du chiffre et du tampon.", "l": "B"}, {"f": "aff-bleu", "titre": "Le bleu", "texte": "Un filé bleu et rose, presque abstrait : l’image sert de fond, le texte se lit dessus sans cadre.", "l": "C"}, {"f": "aff-brun", "titre": "La troupe", "texte": "Un filé brun, comme un bois ou un velours, sous la liste des comédiens.", "l": "D"}], "credit": "Création graphique et visuels : Bernard Lagacé et Lysandre Le Cléac’h.", "n": 17}, {"slug": "le-metro", "type": "metro", "groupe": "cf", "ref": "La Comédie-Française", "titre": "Dans le métro", "lead": "Les affiches vont par deux et se répondent, comme nos triptyques ; chaque image garde une large zone calme, où le texte peut se poser.", "photos": [{"f": "metro-2627", "titre": "26 / 27", "texte": "Deux images côte à côte, l’une chaude, l’autre en noir et blanc.", "l": "E"}, {"f": "metro-passant", "titre": "Le passant", "texte": "L’affiche dans le couloir : le flou de l’image et le pas de celui qui passe.", "l": "F"}, {"f": "metro-couloir", "titre": "Le couloir", "texte": "Le carrelage blanc et vert du métro : un décor parisien qui leur va.", "l": "G"}, {"f": "aff-saison", "titre": "La saison", "texte": "Un bleu nuit très sombre : la photo s’efface presque derrière le texte.", "l": "H"}, {"f": "aff-portraits", "titre": "Les portraits", "texte": "Le contrepoint : les portraits de la troupe sont nets, sur fonds unis. Le flou est réservé à l’atmosphère.", "l": "I"}], "bloc": {"titre": "Pour notre série", "texte": "Garder dans certaines photos une large zone calme, sombre ou unie, où un titre pourra se poser : les affiches d’événements et les réseaux du centre s’en serviront."}, "n": 18}, {"slug": "sasha-mongin", "type": "ouv", "groupe": "sm", "num": "Référence 2", "titre": "Sasha Mongin", "sous": "Éthéré, onirique, magazine, flou.", "texte": "Une seconde référence, à côté des filés : là où la Comédie-Française montre un lieu en mouvement, ces portraits font rayonner la lumière autour d’une personne.", "traits": [{"mot": "Éthéré", "texte": "Les lumières rayonnent et bavent : un voile sur toute l’image, comme prise à travers une vitre ou un filtre de diffusion. Aucun contour franc."}, {"mot": "Onirique", "texte": "Des scènes qui semblent rêvées plutôt que vues : un lieu réel, mais une lumière, des reflets et des couleurs qui le font glisser hors du temps."}, {"mot": "Magazine", "texte": "Des portraits de mode : le modèle posé, de face ou de profil, en pied ou à mi-corps, le regard tenu. Un cadrage vertical, la personne au centre."}, {"mot": "Flou", "texte": "Un flou de mise au point et de diffusion plutôt que de bougé : l’image est douce, le visage à peine plus net que le reste."}, {"mot": "La lumière", "texte": "Des sources visibles ou devinées (une lampe rouge, un trait jaune, un halo derrière la tête) et des voiles de couleur qui entrent par les bords."}, {"mot": "La couleur", "texte": "Une dominante chaude, ambre, or, rose ou bordeaux, avec des contrepoints verts ou violets dans les ombres ; des noirs profonds, un grain de pellicule."}], "imgs": ["sm-1", "sm-4", "sm-6"], "bg": "#6B2A27", "fg": "#F6E8DA", "ac": "#F0C3A0", "credit": "Sasha Mongin, sashamongin.com.", "n": 19}, {"slug": "ethere", "type": "rangee", "groupe": "sm", "ref": "Sasha Mongin", "titre": "Éthéré", "lead": "La lumière fait halo : elle bave, voile l’image et fond les contours. Une brume chaude plutôt qu’un filé.", "photos": [{"f": "sm-1", "titre": "Profil et halo", "texte": "Un profil noyé dans l’or : un disque de lumière derrière la tête, tout le reste fondu dans une brume chaude."}, {"f": "sm-3", "titre": "Rose et violet", "texte": "Une lumière rose qui glisse sur le mur, des ombres violettes ; le visage à peine plus net que le reste."}, {"f": "sm-4", "titre": "L’escalier", "texte": "Le manteau qui s’envole au-dessus d’une rampe en fer forgé, un mur qui passe de l’orange au vert : le seul bougé de la série."}], "n": 20}, {"slug": "magazine", "type": "rangee", "groupe": "sm", "ref": "Sasha Mongin", "titre": "Magazine", "lead": "Des portraits de mode, posés et frontaux, sur des fonds sombres que traversent des voiles de couleur. Le flou adoucit sans effacer la personne.", "photos": [{"f": "sm-5", "titre": "Noir sur noir", "texte": "La matière du pull sur un fond sombre, un voile ambré qui entre par le coin : les noirs restent profonds."}, {"f": "sm-6", "titre": "Le costume", "texte": "La pose de mode, tenue ; dans le fond, un dégradé de l’ambre au violet, comme une lumière parasite."}, {"f": "sm-2", "titre": "La nuit colorée", "texte": "Un monte-charge, une lampe rouge, un trait de lumière jaune : les lumières du lieu entrent dans l’image et bavent."}], "n": 21}, {"slug": "onirique", "type": "large", "groupe": "sm", "ref": "Sasha Mongin", "titre": "Onirique", "lead": "Un lieu réel, vu comme en rêve : la lumière des lampes, un reflet sur la porte, des couleurs profondes. C’est aussi l’exemple d’une horizontale.", "photo": {"f": "sm-7", "titre": "La salle rouge", "texte": "Des murs bordeaux, une lampe à deux globes qui rayonne, des fauteuils turquoise, un sol en damier et, sur la porte, un reflet flou. Une seule personne, de profil, prise dans le décor : un lieu de nuit, comme rêvé."}, "n": 22}, {"slug": "une-serie-intime", "type": "duo", "groupe": "sm", "ref": "Sasha Mongin", "titre": "Une série intime", "lead": "Deux images de « Le mourant qui ne mourait pas », sa série la plus personnelle : la lumière avale les formes, la nuit devient irréelle.", "photos": [{"f": "sm-8", "titre": "Le visage", "texte": "Un visage noyé de lumière, violet et orangé, traversé de reflets : on ne voit plus que la lumière."}, {"f": "sm-9", "titre": "La lune", "texte": "Un ciel turquoise, une lune voilée, des toits en ombre chinoise et un mur blanc : une nuit irréelle."}], "bloc": {"titre": "Ce qu’on en retient", "texte": "La lumière qui dévore la forme, les reflets qui flottent devant l’image, la nuit qui bascule dans le rêve. Le turquoise reste chez elle : notre nuit est chaude."}, "n": 23}, {"slug": "sarah-moon", "type": "ouv", "groupe": "mo", "num": "Référence 3", "titre": "Sarah Moon", "sous": "Le flou comme un souvenir.", "texte": "Photographe française, d’abord mannequin, connue depuis les années 1970 pour ses photos de mode puis ses Polaroid. La référence la plus ancienne : la source de ce flou rêveur.", "traits": [{"mot": "Le flou rêveur", "texte": "Un flou qui tient du souvenir plus que du mouvement : les modèles semblent pris dans une mémoire, pas dans l’instant."}, {"mot": "La matière", "texte": "Le grain, la trame, les accidents du Polaroid (rayures, déchirures, bords abîmés) gardés dans l’image plutôt que corrigés."}, {"mot": "La pose longue", "texte": "De longues expositions, qui défont l’image en grain ; des cadrages inattendus, presque ceux d’un peintre."}, {"mot": "La couleur", "texte": "Des couleurs volontairement fausses ou très saturées, et beaucoup de noir et blanc."}, {"mot": "Ce qu’on prend", "texte": "La matière et le flou-souvenir. La couleur, elle, reste la nôtre : les bruns, l’or, la crème."}], "imgs": ["mo-silhouette", "mo-jardin", "mo-portrait"], "bg": "#1E1916", "fg": "#E8DFD2", "ac": "#B9A58A", "credit": "", "n": 24}, {"slug": "le-souvenir", "type": "duo", "groupe": "mo", "ref": "Sarah Moon", "titre": "Le souvenir", "lead": "Des scènes de rue et des portraits qui semblent remonter de la mémoire : le flou ne cache rien, il éloigne.", "photos": [{"f": "mo-jardin", "titre": "Le jardin", "texte": "Une silhouette de dos, un chien, une chaise vide : les taches de soleil font la lumière de toute l’image."}, {"f": "mo-portrait", "titre": "Le portrait", "texte": "Les yeux fermés, une cigarette, la fenêtre floue derrière : un visage pris dans sa rêverie."}], "n": 25}, {"slug": "la-matiere", "type": "duo", "groupe": "mo", "ref": "Sarah Moon", "titre": "La matière", "lead": "Le film lui-même entre dans l’image : ses bords, son grain, ses couleurs qui dérivent.", "photos": [{"f": "mo-silhouette", "titre": "La silhouette", "texte": "Une robe noire qui bouge sur un fond gris, le visage coupé ; les bords du film restent dans l’image."}, {"f": "mo-robe", "titre": "La robe à pois", "texte": "Un vert de Polaroid, des couleurs volontairement fausses : la mode devient presque une peinture."}], "bloc": {"titre": "Ce qu’on en retient", "texte": "Le noir et blanc chaud, presque sépia ; le grain ; les bords du film gardés dans l’image ; des visages qui ne nous regardent pas. La couleur, quand elle vient, est fausse : chez nous, elle reste chaude."}, "n": 26}, {"slug": "vincent-bousserez", "type": "ouv", "groupe": "vb", "num": "Référence 4", "titre": "Vincent Bousserez", "sous": "L’impression, la sensation.", "texte": "Une nuit au club Essaim, à Paris, photographiée pour elektroclique : le cadrage reste sur le détail, et c’est l’impression de la soirée qui passe, plus que la salle.", "traits": [{"mot": "Le cadrage", "texte": "Serré, sur le détail : une main, une lampe, un sourire, un bord de table. Jamais la vue d’ensemble."}, {"mot": "L’impression", "texte": "Ce qu’on garde d’une soirée plutôt que ce qu’on y a vu : une couleur, une chaleur, un geste."}, {"mot": "La sensation", "texte": "La fumée, le grain et le flou font sentir la nuit avant de la montrer."}, {"mot": "Sur le vif", "texte": "Personne ne pose : un sourire, des yeux fermés, une main sur la table de mixage."}, {"mot": "La couleur", "texte": "Une couleur franche par image, rouge, ambre ou magenta ; quand deux se rencontrent, elles s’affrontent."}, {"mot": "Ce qu’on prend", "texte": "Le cadrage serré et la sensation, à la lumière des lampes. Pas le cyan des néons : notre nuit reste chaude."}], "imgs": ["vb-lampes", "vb-yeux", "vb-brume"], "bg": "#2E1013", "fg": "#F3DCD2", "ac": "#E98A6E", "credit": "Vincent Bousserez, pour elektroclique, à Essaim (Paris), le 24 octobre 2026.", "n": 27}, {"slug": "le-detail", "type": "rangee", "groupe": "vb", "ref": "Vincent Bousserez", "titre": "Le détail", "lead": "Cadrer serré sur un fragment : une main, une lampe, un sourire. L’impression d’une soirée plutôt que la vue de la salle.", "photos": [{"f": "vb-main", "titre": "La main", "texte": "Un geste sur la table, la lampe en arc : le détail raconte la soirée."}, {"f": "vb-lampes", "titre": "Les lampes", "texte": "Les cols de cygne au premier plan, flous, et le visage net juste derrière."}, {"f": "vb-sourire", "titre": "Le sourire", "texte": "Un rire en plein geste, la lumière rouge et ambre sur la peau."}], "n": 28}, {"slug": "la-sensation", "type": "rangee", "groupe": "vb", "ref": "Vincent Bousserez", "titre": "La sensation", "lead": "Même dans la salle, pas de vue d’ensemble : la fumée, une couleur, un visage suffisent à faire sentir la nuit.", "photos": [{"f": "vb-yeux", "titre": "Les yeux fermés", "texte": "Un portrait sans regard, rose et orangé, presque peint."}, {"f": "vb-salle", "titre": "La salle rouge", "texte": "Une seule couleur, un seul visage éclairé dans la foule."}, {"f": "vb-brume", "titre": "La brume", "texte": "Des bras levés en contre-jour dans une fumée blanche : les gens deviennent des silhouettes."}], "n": 29}, {"slug": "le-carrousel", "type": "carrousel", "groupe": "vb", "ref": "Vincent Bousserez", "titre": "Le carrousel", "lead": "Sur Instagram, la série se lit comme une bande : les photos débordent d’une vignette à la suivante, sur un fond de grain. La première et la dernière portent le titre.", "imgs": ["vb-c1", "vb-c2", "vb-c3", "vb-c17"], "bloc": {"titre": "Pour les réseaux du centre", "texte": "Une soirée, une série, une bande : c’est une forme simple à reprendre pour les rencontres, avec des photos qui se répondent d’une vignette à l’autre."}, "n": 30}, {"slug": "pour-la-serie", "type": "pratique", "groupe": "serie", "label": "En pratique", "titre": "Pour la série", "lead": "Quelques repères, à prendre comme un cadre et non comme une liste de prises de vue.", "blocs": [{"titre": "Le quartier", "texte": "Toute liberté pour se promener dans le quartier et y prendre des photos d’atmosphère : la rue de la Montagne-Sainte-Geneviève, le Panthéon, les rues voisines, les vitrines éclairées, les passants."}, {"titre": "Les formats", "texte": "Surtout des verticales, pour les triptyques en tête de page. Quelques horizontales, pour les images qui couvrent toute la largeur. Dans certaines, une zone calme où poser un titre."}, {"titre": "Les lumières", "texte": "Celles qui sont déjà là : les lampes de la librairie, la vitrine, les réverbères, les phares qui passent. Pas de flash."}, {"titre": "À éviter", "texte": "Le net et le lisse. La lumière froide, néons et LED blanches. Les dominantes bleues."}], "n": 31}, {"slug": "fin", "type": "fin", "groupe": "serie", "mots": ["Flou,", "<em>artistique,<\/em>", "nuit,", "<em>parisien,<\/em>", "couleurs chaudes."], "phrase": "Flou, artistique, nuit, parisien, couleurs chaudes.", "n": 32}], "charte": [{"slug": "maison", "titre": "La maison", "lead": ["Trois maisons, une même voix.", "Une maison d’édition centenaire, la plus vieille librairie russe de Paris et un centre culturel partagent la même adresse, rue de la Montagne-Sainte-Geneviève. La direction artistique les fait parler d’une seule voix : celle d’une institution culturelle, et d’abord d’une maison de lettres."], "blocs": [{"t": "maisons", "items": [{"nom": "YMCA-Press", "role": "La maison d’édition historique", "f": "m-couv-mm", "texte": "Un siècle d’édition russe libre à Paris, cinq prix Nobel de littérature au catalogue, et <em>L’Archipel du Goulag<\/em>, publié ici le 28 décembre 1973."}, {"nom": "Les Éditeurs réunis", "role": "La plus vieille librairie russe de Paris", "f": "m-peintre", "texte": "Des livres russes et français, neufs et anciens, et le coin des livres d’occasion, où l’on cherche longtemps."}, {"nom": "Le Centre Soljenitsyne", "role": "Pour la liberté de création littéraire", "f": "m-signature", "texte": "Ouvert en 2016, il œuvre aussi à la sauvegarde de la mémoire de la dissidence : rencontres avec des auteurs, expositions, vidéos et podcasts."}]}, {"t": "citation", "premier": "Une institution, pas une boutique.", "suite": "L’histoire de la maison et l’exigence de son catalogue passent par une palette retenue et toute en nuances, et par une élégance empruntée à la photographie de mode."}, {"t": "deux", "items": [{"titre": "Le lieu, dans son jus", "texte": "À la librairie, le lieu reste tel qu’il est, organique et un peu négligé : on le découvre en flânant."}, {"titre": "L’institution, sur les écrans et le papier", "texte": "C’est sur le site, les affiches, les réseaux et les couvertures que la maison prend toute sa place : son histoire, ses prix Nobel, son catalogue."}]}, {"t": "bande", "f": "m-facade", "legende": "La vitrine des Éditeurs réunis, rue de la Montagne-Sainte-Geneviève."}], "desc": "Trois maisons, une même voix.", "n": "01"}, {"slug": "marques", "titre": "Les marques", "lead": ["Deux marques et une enseigne.", "YMCA-Press chapeaute le site, le Centre Soljenitsyne signe la programmation, et la librairie garde son enseigne, Les Éditeurs réunis."], "blocs": [{"t": "architecture", "items": [{"marque": "ymca", "nom": "YMCA-Press", "role": "La marque ombrelle", "texte": "En tête du site, au pied des affiches, sur les couvertures : pour une maison patrimoniale, c’est le nom le plus fort."}, {"marque": "cs", "nom": "Centre Soljenitsyne", "role": "La programmation", "texte": "Les rencontres, les expositions, les vidéos, les podcasts et les réseaux du centre."}, {"marque": "er", "nom": "Les Éditeurs réunis", "role": "La librairie", "texte": "La boutique, en ligne et sur la rue : le nom s’écrit en toutes lettres, en Garamond."}]}, {"t": "regles", "titre": "Les noms dans le texte", "items": [{"titre": "YMCA-Press", "oui": "d’YMCA-Press", "non": "de Ymca Press", "texte": "Dans le texte, le nom garde ses capitales et s’élide ; en minuscules, c’est le logotype."}, {"titre": "Le centre", "oui": "le Centre Soljenitsyne", "non": "Centre Soljenitsyne pour la liberté de création", "texte": "Le nom seul, sans sous-titre."}, {"titre": "L’auteur", "oui": "Soljenitsyne", "non": "Soljénitsyne", "texte": "Sans accent, comme dans le logo, partout sur le site."}, {"titre": "La librairie", "oui": "Les Éditeurs réunis", "non": "LES EDITEURS REUNIS", "texte": "Une capitale au premier mot, et ses accents."}]}, {"t": "formules", "titre": "Les présentations", "items": [{"nom": "Les Éditeurs réunis", "texte": "la plus vieille librairie russe de Paris"}, {"nom": "YMCA-Press", "texte": "la maison d’édition historique"}, {"nom": "Le Centre Soljenitsyne", "texte": "pour la liberté de création littéraire et la sauvegarde de la mémoire de la dissidence"}]}, {"t": "note", "texte": "Le switch, en haut de chaque page, remplace le logo du centre par celui d’YMCA-Press : le même guide sert aux deux marques."}], "desc": "YMCA-Press, le centre, la librairie.", "n": "02"}, {"slug": "logos", "titre": "Les logos", "lead": ["Deux marques, tracées pour durer.", "Le portrait au fusain et le nom en Garamond pour le centre ; « ymca-press », en minuscules et lettres serrées, pour la maison d’édition. On ne les redessine jamais."], "blocs": [{"t": "logos", "items": [{"cle": "V2", "titre": "Sur le papier blanc", "texte": "Le carré parchemin : cartes, lettres, en-têtes, onglet du site."}, {"cle": "V1", "titre": "Sur le noir", "texte": "Le carré d’un ivoire plus soutenu : vignettes des vidéos, affiches de nuit."}, {"cle": "V5a", "titre": "Sur le site", "texte": "Le dessin seul, sans carré, calé sur le C du nom."}]}, {"t": "blocs", "items": [{"cle": "R1a", "titre": "Le bloc des supports", "texte": "Le carré à la hauteur des capitales, devant le nom sur une ligne : toujours celui-ci sur le papier, les cartes et les invitations."}, {"cle": "R2", "titre": "Le bloc des partenariats", "texte": "Le nom sur deux lignes, le carré couvrant les deux : quand plusieurs logos se côtoient."}]}, {"t": "ymca", "titre": "ymca-press", "texte": "Le logotype de la maison d’édition : Garamond romain, en minuscules, sur une ligne, lettres jointives, un peu d’air entre le y et le m."}, {"t": "couv-zone", "couv": {"titre": "La marque des couvertures", "texte": "« ymca-press / paris » sur deux lignes, sans point sur le i, comme sur les couvertures de la maison."}, "zone": {"titre": "La zone de protection", "texte": "Autour du logo, un vide égal au côté du carré (x). En dessous de 24 px de haut, le nom seul, sans le dessin."}}, {"t": "eviter", "titre": "À éviter", "items": ["Les capitales espacées", "Une autre police", "Le carré déformé", "Une ombre, un contour"]}, {"t": "note", "texte": "Sur les vignettes des vidéos, le logo du centre en grand, en Garamond, mais jamais plus grand que le titre : le titre reste l’information principale."}], "desc": "Le portrait au fusain, le nom en Garamond.", "n": "03"}, {"slug": "typographie", "titre": "La typographie", "lead": ["Deux polices, pas une de plus : le Garamond pour ce qui se lit comme un livre, l’Inter pour ce qui se lit comme un mode d’emploi.", ""], "blocs": [{"t": "fontes", "items": [{"nom": "EB Garamond, romain", "role": "Les titres de pages et les noms : grands, sans gras, sans capitales.", "ex": "Alexandre Soljenitsyne", "cls": "g"}, {"nom": "EB Garamond, italique", "role": "Les titres de livres, toujours, et jamais entre guillemets.", "ex": "L’Archipel du Goulag", "cls": "gi"}, {"nom": "Inter", "role": "Le texte courant et les libellés, petits, en bas de casse, la première lettre seule en capitale. Jamais en italique.", "ex": "Nos expositions", "cls": "i"}]}, {"t": "usage", "nom": "Alexandre Soljenitsyne", "nom_ru": "Александр Солженицын", "date": "Lundi 30 novembre 2026, 19 h,", "date_suite": "rencontre avec l’historien Nicolas Werth.", "livres": ["L’Archipel du Goulag", "Requiem", "Le Maître et Marguerite"], "lib": "Nos expositions", "texte": "YMCA-Press publie depuis un siècle, à Paris, ce que Moscou interdisait.", "lien": "Voir l’exposition"}, {"t": "echelle", "titre": "L’échelle, sur ordinateur", "items": [{"nom": "Le très grand titre", "police": "EB Garamond", "taille": "104 à 210 px", "usage": "Les pages types, la librairie", "px": 88}, {"nom": "Le titre", "police": "EB Garamond", "taille": "56 à 72 px", "usage": "L’accueil, les rubriques", "px": 56}, {"nom": "Le chapô", "police": "EB Garamond", "taille": "24 à 28 px", "usage": "La première phrase à l’encre, la suite en gris", "px": 26}, {"nom": "Le texte", "police": "Inter", "taille": "16 px", "usage": "Le texte courant", "px": 16}, {"nom": "Le libellé", "police": "Inter", "taille": "13 px", "usage": "Menus, sous-menus, liens", "px": 13}, {"nom": "La légende", "police": "Inter", "taille": "12 px", "usage": "En gris, sous les images", "px": 12}]}, {"t": "liste", "titre": "Les règles", "items": [{"titre": "La hiérarchie", "texte": "Ni gras ni capitales espacées : tout tient à la taille et au gris."}, {"titre": "Les espaces", "texte": "Une espace insécable avant les deux-points, le point-virgule, les points d’exclamation et d’interrogation, et à l’intérieur des guillemets."}, {"titre": "Les signes", "texte": "Les guillemets français, « comme ceci », et l’apostrophe typographique."}, {"titre": "Le cyrillique", "texte": "Les deux polices le couvrent : le nom russe se compose dans le même Garamond, sous le nom français."}]}], "desc": "Le Garamond, l’Inter, rien d’autre.", "n": "04"}, {"slug": "couleurs", "titre": "Les couleurs", "lead": ["Peu de couleur, et toujours la même.", "Le blanc cassé et l’encre portent tout. Les couleurs de la maison n’arrivent qu’en aplats, pour ouvrir un chapitre ; la chaleur, ce sont les photos qui l’apportent."], "blocs": [{"t": "accords", "items": [{"l": "Les bruns et l’or", "m": "la chaleur", "bg": "#2C1F17", "fg": "#EFE4D0", "ac": "#C9A36A", "hex": ["#2C1F17", "#A87F32"], "usage": "Lampes, laiton, bois ciré : la lumière du soir dans la librairie."}, {"l": "Les bruns et la crème", "m": "le papier", "bg": "#7A5233", "fg": "#F4EBDD", "ac": "#F1E9DA", "hex": ["#7A5233", "#F1E9DA"], "usage": "Pages, couvertures, crème des livres anciens : le fond des images calmes."}, {"l": "Le rouge reliure", "m": "la reliure", "bg": "#6B2A27", "fg": "#F6E8DA", "ac": "#F0C3A0", "hex": ["#6B2A27", "#F1E9DA"], "usage": "Le rouge sombre des dos de livres, du velours, du théâtre."}, {"l": "Le bleu nuit et la pervenche", "m": "la nuit", "bg": "#101642", "fg": "#EEE8DC", "ac": "#9DB5F5", "hex": ["#101642", "#9DB5F5"], "usage": "L’aplat du site, sur lequel les photos viennent se poser."}]}, {"t": "palette", "titre": "La palette du site", "items": [{"nom": "Fond", "hex": "#FEFCF8"}, {"nom": "Papier", "hex": "#F1E9DA"}, {"nom": "Filet", "hex": "#DBD9D4"}, {"nom": "Encre secondaire", "hex": "#4A4A48"}, {"nom": "Encre", "hex": "#1C1C1C"}, {"nom": "Ocre", "hex": "#A87F32"}, {"nom": "Cuir", "hex": "#7A5233"}, {"nom": "Reliure", "hex": "#6B2A27"}, {"nom": "Aplat brun", "hex": "#2C1F17"}, {"nom": "Aplat nuit", "hex": "#101642"}, {"nom": "Pervenche", "hex": "#9DB5F5"}]}, {"t": "proportions", "titre": "Les proportions", "items": [{"nom": "Le blanc cassé", "part": 70, "hex": "#FEFCF8"}, {"nom": "L’encre", "part": 20, "hex": "#1C1C1C"}, {"nom": "Les aplats", "part": 10, "hex": "#2C1F17"}]}, {"t": "palette", "titre": "La couleur des photos", "items": [{"nom": "Noir chaud", "hex": "#0D0606"}, {"nom": "Brun sombre", "hex": "#382014"}, {"nom": "Brun", "hex": "#643F22"}, {"nom": "Or", "hex": "#A97031"}, {"nom": "Taupe", "hex": "#A79580"}, {"nom": "Crème", "hex": "#CEC5BB"}]}, {"t": "note", "texte": "Pas de couleur attitrée à chaque maison : les aplats suivent les photos du moment, pas l’adresse de la page."}], "desc": "Le blanc, l’encre, quatre aplats.", "n": "05"}, {"slug": "photographie", "titre": "La photographie", "lead": ["Évoquer plutôt que montrer.", "Flou, artistique, nuit, parisien, couleurs chaudes : des images qui parlent de création à mi-voix, par l’allusion et la sensation."], "blocs": [{"t": "mots", "items": [{"mot": "Flou", "texte": "Un flou de bougé, pris pendant une pose lente : l’appareil bouge, le lieu file. On devine un geste, une présence, sans jamais tout voir."}, {"mot": "Artistique", "texte": "Des images qui tiennent seules, avec l’élégance d’une série de mode : du grain, des cadrages libres, rien de lisse ni de publicitaire."}, {"mot": "Nuit", "texte": "La lumière du soir telle qu’elle est : lampes, vitrine allumée, réverbères. Des noirs profonds, des ombres franches."}, {"mot": "Parisien", "texte": "Le quartier autant que la librairie : la rue de la Montagne-Sainte-Geneviève, le Panthéon, les façades, les passants."}, {"mot": "Couleurs chaudes", "texte": "Des tons chauds et retenus, en deux accords : les bruns et l’or, pour la chaleur ; les bruns et la crème, qui rappellent le papier des livres. Jamais de blanc pur ni de lumière froide."}]}, {"t": "triptyque", "titre": "Le triptyque", "texte": "Trois photos sans texte, côte à côte, en tête de chaque page du site : un triptyque lié à la page ouverte (la librairie, la maison d’édition, les expositions, les rencontres…). D’où une majorité de verticales.", "imgs": ["er-cf-creme", "er-cf-or-brun", "er-cf-visage"]}, {"t": "references", "titre": "Les références", "items": [{"sec": "comedie-francaise", "f": "er-cf-fenetre", "n": "Référence 1", "nom": "La Comédie-Française", "texte": "Le filé, la brume, le grain."}, {"sec": "sasha-mongin", "f": "sm-1", "n": "Référence 2", "nom": "Sasha Mongin", "texte": "Éthéré, onirique, magazine, flou."}, {"sec": "sarah-moon", "f": "mo-silhouette", "n": "Référence 3", "nom": "Sarah Moon", "texte": "Le flou comme un souvenir."}, {"sec": "vincent-bousserez", "f": "vb-lampes", "n": "Référence 4", "nom": "Vincent Bousserez", "texte": "L’impression, la sensation."}]}, {"t": "liste", "titre": "Pour la série", "items": [{"titre": "Le quartier", "texte": "Toute liberté pour se promener dans le quartier et y prendre des photos d’atmosphère : la rue de la Montagne-Sainte-Geneviève, le Panthéon, les rues voisines, les vitrines éclairées, les passants."}, {"titre": "Les formats", "texte": "Surtout des verticales, pour les triptyques en tête de page. Quelques horizontales, pour les images qui couvrent toute la largeur. Dans certaines, une zone calme où poser un titre."}, {"titre": "Les lumières", "texte": "Celles qui sont déjà là : les lampes de la librairie, la vitrine, les réverbères, les phares qui passent. Pas de flash."}, {"titre": "À éviter", "texte": "Le net et le lisse. La lumière froide, néons et LED blanches. Les dominantes bleues."}]}], "desc": "Flou, artistique, nuit, parisien.", "n": "06"}, {"slug": "graphisme", "titre": "Le graphisme", "lead": ["Le texte fait l’image.", "Un seul caractère, l’encre sur le papier, beaucoup de blanc : une photo s’y pose comme sur la page d’un livre."], "blocs": [{"t": "graph", "items": [{"f": "gr-ammann", "t": "L'affiche d'Ammann Verlag pour Ossip Mandelstam.", "d": "Une longue citation en Garamond, justifiée et coupée, en grand corps sur la moitié haute ; le nom de l’auteur plus grand dessous, une ligne minuscule, une rangée de petites couvertures, le nom de l’éditeur immense en pied. Tout en noir sur le papier."}, {"f": "gr-paris-pittoresque", "t": "« Paris Pittoresque », au Cadre d'Or, sur Instagram.", "d": "Une seule phrase : le titre en grand, puis les noms, le lieu et les dates d’une traite. Dessous, une gravure en noir, sa légende à la verticale."}, {"f": "gr-radigue", "t": "Éliane Radigue, une pochette de disque.", "d": "Le nom, petit et gris, tout en haut ; la photo posée dessous, avec sa marge blanche. Beaucoup de blanc, rien d’autre."}, {"f": "gr-radigue-occam", "t": "Éliane Radigue, OCCAM XIII, OCCAM RIVER XI, OCCAM V.", "d": "L’image posée en haut à droite, beaucoup de blanc ; en bas, le nom, puis les titres en capitales sur une seule ligne. Tout le texte d’une seule encre, un bleu-gris."}]}, {"t": "liste", "titre": "Les affiches", "items": [{"titre": "Une rencontre", "texte": "La citation en Garamond, justifiée et coupée, en grand corps sur la moitié haute ; le nom de l’auteur plus grand dessous ; le nom de l’éditeur immense en pied."}, {"titre": "Le programme", "texte": "« À venir » en une seule phrase justifiée ; les rencontres passées en grille d’affiches, en noir et blanc."}, {"titre": "À terme", "texte": "Une saisie, plusieurs sorties : les affiches tirées d’elles-mêmes de la fiche de l’événement."}]}, {"t": "regles", "titre": "Les éléments", "items": [{"titre": "Les liens", "oui": "Voir l’exposition →", "non": "Voir l’exposition", "cle": "lien", "texte": "Une ligne soulignée, suivie d’une flèche. Ni bulle ni bouton en pilule."}, {"titre": "Les sous-menus", "oui": "La librairie   La maison   Le centre", "non": "La librairie", "cle": "sousmenu", "texte": "Une bande sous le titre, entre deux filets, à la place des pastilles."}, {"titre": "Les séparations", "oui": "", "non": "", "cle": "filet", "texte": "Un filet fin, jamais de boîte."}]}], "desc": "Le texte fait l’image.", "n": "07"}, {"slug": "ecriture", "titre": "L’écriture", "lead": ["Écrire comme on parle à un lecteur.", "Un français simple et précis, sans jargon ni anglicismes ; les dates comme on les dit, les titres de livres en italique, et rien qu’on ne dirait pas à la librairie."], "blocs": [{"t": "regles", "titre": "Les règles", "items": [{"titre": "Les dates", "oui": "Lundi 30 novembre 2026, 19 h", "non": "30/11/2026 – 19h00", "texte": "Comme on les dit, le jour en toutes lettres."}, {"titre": "Les titres de livres", "oui": "Le Maître et Marguerite", "non": "« Le Maître et Marguerite »", "cle": "livre", "texte": "En italique, jamais entre guillemets."}, {"titre": "Les libellés", "oui": "Nos expositions", "non": "NOS EXPOSITIONS", "texte": "En bas de casse, la première lettre seule en capitale."}, {"titre": "Les intitulés", "oui": "Autour du livre", "non": "Le sujet du livre", "texte": "Des intitulés qui parlent ; jamais d’étiquette de base de données."}]}, {"t": "chapo", "titre": "Le chapô en deux tons", "premier": "Lundi 30 novembre 2026, 19 h,", "suite": "rencontre avec l’historien Nicolas Werth, autour de son dernier livre.", "texte": "La première phrase à l’encre, la suite en gris : on lit l’essentiel d’un coup d’œil."}, {"t": "liste", "titre": "Ce qu’on n’écrit pas", "items": [{"titre": "Les prix", "texte": "Le prix d’un livre ne s’affiche que dans la librairie."}, {"titre": "Les compteurs", "texte": "Ni nombre d’épisodes, ni durée, ni langue sur les vidéos : la version sous-titrée suit la langue du site."}, {"titre": "« Écrit par Claude »", "texte": "Les textes tirés des notices portent : « Suggestion automatique d’après les notices de la librairie et relue par l’équipe »."}]}, {"t": "note", "texte": "Chaque texte existe en français, en russe et en anglais."}], "desc": "Les dates comme on les dit.", "n": "08"}, {"slug": "mouvement", "titre": "Le mouvement", "lead": ["Lent, et toujours fondu.", "Rien ne rebondit, rien ne tourne : les pages se relaient comme les lumières d’une salle qui baissent, puis se rallument."], "blocs": [{"t": "principes", "items": [{"titre": "La durée", "texte": "De 0,9 à 1,2 s pour passer d’une page à l’autre ; 6 s pour le lent zoom d’une photo."}, {"titre": "La courbe", "texte": "Une seule pour tout : un départ franc, une arrivée très douce.", "code": "cubic-bezier(0.2, 0.7, 0.1, 1)"}, {"titre": "L’ordre", "texte": "L’image d’abord, puis le titre, puis le texte, à 150 ms d’écart."}, {"titre": "La lecture", "texte": "Au défilement, aux flèches, au doigt. Sans mouvement si l’appareil le demande."}]}, {"t": "demos", "titre": "En mouvement", "items": [{"cle": "titre", "titre": "Le titre", "texte": "Il monte de derrière un cache, ligne par ligne."}, {"cle": "fondu", "titre": "Le fondu enchaîné", "texte": "La page s’efface pendant que la suivante monte de 12 px."}, {"cle": "rideau", "titre": "Le rideau", "texte": "La couleur du chapitre monte du bas, puis le nom apparaît."}, {"cle": "zoom", "titre": "Le zoom lent", "texte": "La photo grandit de 3 % en 6 s, à peine."}]}, {"t": "video", "titre": "La photo qui suit", "texte": "Sur l’accueil, la photo de la phrase suit la souris avec un léger retard ; les mots qu’elle couvre passent en blanc par-dessus. Ici, la rencontre avec Nicolas Werth et le filé bleu nuit.", "video": "survol.mp4", "poster": "survol-5.5"}, {"t": "liste", "titre": "Les vidéos", "items": [{"titre": "Au téléphone", "texte": "Les Reels se lancent seuls, sans le son."}, {"titre": "En boucle", "texte": "Le fil des Reels tourne sans fin, comme une vitrine."}, {"titre": "Les entretiens", "texte": "Les sous-titres dans l’image, et la question en cours au survol de la frise."}]}], "desc": "Lent, et toujours fondu.", "n": "09"}, {"slug": "applications", "titre": "Les applications", "lead": ["La même voix partout.", "Le site, les affiches, les réseaux, les couvertures et le papier suivent les mêmes règles : le Garamond, beaucoup de blanc, un aplat, une photo."], "blocs": [{"t": "applications", "items": [{"cle": "site", "titre": "Le site", "texte": "L’en-tête blanc, le très grand titre en Garamond, le triptyque, le sous-menu."}, {"cle": "affiche", "titre": "L’affiche d’une rencontre", "texte": "La citation justifiée, le nom de l’auteur, l’éditeur immense en pied."}, {"cle": "youtube", "titre": "La vignette d’une vidéo", "texte": "Le logo du centre en grand, le titre plus grand encore."}, {"cle": "partage", "titre": "L’aperçu d’un lien", "texte": "La version papier, le logo en grand, à la même taille partout."}, {"cle": "couverture", "titre": "La couverture", "texte": "La marque « ymca-press / paris », comme sur les livres de la maison."}, {"cle": "carte", "titre": "La carte et l’invitation", "texte": "Le bloc du logo sur le blanc, le carré parchemin."}, {"cle": "carrousel", "titre": "Le carrousel", "texte": "Une soirée, une série, une bande : les photos débordent d’une vignette à l’autre."}]}], "desc": "Le site, les affiches, le papier.", "n": "10"}, {"slug": "ressources", "titre": "Les ressources", "lead": ["De quoi s’y mettre.", "Les polices, les couleurs en code, les maquettes et les crédits des images de référence."], "blocs": [{"t": "liens", "titre": "Les polices", "items": [{"titre": "EB Garamond", "texte": "Licence libre (SIL Open Font License), sur Google Fonts.", "href": "https://fonts.google.com/specimen/EB+Garamond"}, {"titre": "Inter", "texte": "Licence libre (SIL Open Font License), sur Google Fonts.", "href": "https://fonts.google.com/specimen/Inter"}]}, {"t": "code", "titre": "Les couleurs, en code", "code": ":root {\n  --fond: #FEFCF8;\n  --papier: #F1E9DA;\n  --filet: #DBD9D4;\n  --encre-secondaire: #4A4A48;\n  --encre: #1C1C1C;\n  --ocre: #A87F32;\n  --cuir: #7A5233;\n  --reliure: #6B2A27;\n  --aplat-brun: #2C1F17;\n  --aplat-nuit: #101642;\n  --pervenche: #9DB5F5;\n}"}, {"t": "liens", "titre": "Les maquettes", "items": [{"titre": "Direction artistique — le site, propositions (24 décembre)", "texte": "La page Figma des trois pistes.", "href": "https://www.figma.com/design/XMsWAZ2u9f5i9y90XJWGzK?node-id=330-712"}]}, {"t": "liste", "titre": "Les crédits", "items": [{"titre": "La Comédie-Française", "texte": "Les filés et les affiches de la saison ; création graphique et visuels : Bernard Lagacé et Lysandre Le Cléac’h."}, {"titre": "Sasha Mongin", "texte": "sashamongin.com."}, {"titre": "Sarah Moon", "texte": "Photos de mode et Polaroid."}, {"titre": "Vincent Bousserez", "texte": "Pour elektroclique, à Essaim (Paris), le 24 octobre 2026."}]}, {"t": "note", "texte": "Ces images donnent la manière ; elles n’iront pas sur le site."}], "desc": "Les polices, les codes, les crédits.", "n": "11"}], "img": {"aff-2026": [1300, 1300], "aff-2027": [1300, 1300], "aff-bleu": [1300, 1300], "aff-brun": [1300, 1300], "aff-portraits": [1300, 1300], "aff-saison": [1300, 1300], "er-cf-bleu-nuit": [640, 1098], "er-cf-ciel-pale": [640, 1082], "er-cf-creme": [640, 1076], "er-cf-fenetre": [640, 1077], "er-cf-noir-blanc": [640, 1083], "er-cf-or-brun": [640, 1097], "er-cf-orange": [640, 1096], "er-cf-visage": [640, 1072], "gr-ammann": [348, 555], "gr-paris-pittoresque": [914, 1300], "gr-radigue": [1300, 1286], "gr-radigue-occam": [600, 600], "imprimerie": [650, 786], "m-anthologie-1": [202, 327], "m-anthologie-2": [202, 326], "m-anthologie-3": [202, 332], "m-anthologie-4": [197, 315], "m-couv-mm": [619, 950], "m-deux-lecteurs": [1025, 1300], "m-facade": [1800, 391], "m-lecteur": [888, 1300], "m-peintre": [1022, 1300], "m-photographe": [865, 1300], "m-signature": [1016, 1300], "metro-2627": [1400, 931], "metro-couloir": [1400, 931], "metro-passant": [1400, 931], "mo-jardin": [1140, 641], "mo-portrait": [680, 1024], "mo-robe": [580, 735], "mo-silhouette": [960, 1200], "reel-0": [720, 1280], "reel-1": [720, 1280], "reel-2": [720, 1280], "reel-3": [720, 1280], "reel-4": [720, 1280], "reel-5": [720, 1280], "reel-6": [720, 1280], "reel-7": [720, 1280], "reel-8": [720, 1280], "reel-9": [720, 1280], "site-a-akhmatova": [1300, 1047], "site-a-akhmatova-2": [1300, 1047], "site-a-soljenitsyne": [1300, 1047], "site-a-soljenitsyne-2": [1300, 1047], "site-accueil": [1600, 1288], "site-bio": [1300, 908], "site-centre": [1600, 1288], "site-expo": [1300, 1047], "site-journal": [1300, 1047], "site-rencontre": [1300, 1047], "site-ymca": [1600, 1288], "sm-1": [533, 799], "sm-2": [533, 799], "sm-3": [533, 799], "sm-4": [533, 799], "sm-5": [533, 799], "sm-6": [533, 799], "sm-7": [1024, 683], "sm-8": [533, 800], "sm-9": [533, 799], "survol-2.5": [1300, 731], "survol-5.5": [1440, 810], "survol-7": [1300, 731], "survol-9": [1300, 731], "vb-brume": [952, 1300], "vb-c1": [900, 1200], "vb-c17": [900, 1200], "vb-c2": [900, 1200], "vb-c3": [900, 1200], "vb-lampes": [952, 1300], "vb-main": [952, 1300], "vb-salle": [952, 1300], "vb-sourire": [952, 1300], "vb-yeux": [952, 1300], "dessin": [453, 600]}}</script>
+<script>
+{
+// ——— Le socle : données, aides, logos, en-tête, routage, mouvement ————————————————————————
+'use strict';
+const D = JSON.parse(document.getElementById('donnees').textContent);
+const IM = D.img || {};
+const PISTES = [
+  { slug: 'ecrin', l: 'A', nom: 'L’écrin' },
+  { slug: 'revue', l: 'B', nom: 'La revue' },
+  { slug: 'defile', l: 'C', nom: 'Le défilé' },
+];
+const CHAP = {};
+D.charte.forEach(c => { CHAP[c.slug] = c; });
+const SEC = {};
+D.regard.forEach(s => { SEC[s.slug] = s; });
+const GR = {};
+D.groupes.forEach(g => { GR[g.slug] = g.nom; });
+const H = document.documentElement;
+const REDUIT = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const PIST = {};
+let E = { piste: 'ecrin', vue: 'regard' };
+
+const lire = k => { try { return localStorage.getItem(k); } catch (e) { return null; } };
+const garder = (k, v) => { try { localStorage.setItem(k, v); } catch (e) { /* rien */ } };
+const $ = (s, r) => (r || document).querySelector(s);
+const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+
+const src = n => 'img/' + n + (n === 'dessin' ? '.png' : '.jpg');
+const dim = n => IM[n] || [3, 4];
+const ratio = n => { const d = dim(n); return +(d[0] / d[1]).toFixed(4); };
+function im(n, cls, tot) {
+  const d = dim(n);
+  return `<img src="${src(n)}" alt="" width="${d[0]}" height="${d[1]}"${tot ? ' fetchpriority="high"' : ' loading="lazy"'} decoding="async"${cls ? ` class="${cls}"` : ''}>`;
+}
+const deuxTons = (a, b) => (b ? `${a} <span class="g">${b}</span>` : a);
+function chapo(t) {
+  const m = t.match(/^(.+?[.!?…])(\s+)(\S[\s\S]*)$/);
+  return m ? deuxTons(m[1], m[3]) : t;
+}
+const lignes = (html, k0) => html.split('<br>').map((l, k) => `<span class="ln" style="--k:${k + (k0 || 0)}"><span>${l}</span></span>`).join('');
+const L = cible => '#' + E.piste + (cible ? '-' + cible : '');
+const fleche = t => `${t}&nbsp;→`;
+const maj = t => t.charAt(0).toUpperCase() + t.slice(1);
+
+// ——— Les logos ———
+function logoCS(v) {
+  const des = '<img src="img/dessin.png" alt="" width="453" height="600">';
+  if (v === 'V5a') return `<span class="lg lg-cs v5a"><span class="d">${des}</span><span class="n">Centre Soljenitsyne</span></span>`;
+  if (v === 'R2') return `<span class="lg lg-cs r2 v2"><span class="c">${des}</span><span class="n"><span>Centre</span><span>Soljenitsyne</span></span></span>`;
+  return `<span class="lg lg-cs ${v === 'V1' ? 'v1' : 'v2'}"><span class="c">${des}</span><span class="n">Centre Soljenitsyne</span></span>`;
+}
+const logoY = () => '<span class="lg lg-y"><span>y</span>mca-press</span>';
+const marque = vs => `<span class="marque"><span class="m-cs">${vs.map(logoCS).join('')}</span><span class="m-y">${logoY()}</span></span>`;
+
+function basculer() {
+  const y = H.dataset.logo !== 'ymca';
+  H.dataset.logo = y ? 'ymca' : 'cs';
+  garder('da-logo', H.dataset.logo);
+  H.classList.remove('bascule');
+  void H.offsetWidth;
+  H.classList.add('bascule');
+  clearTimeout(basculer.t);
+  basculer.t = setTimeout(() => H.classList.remove('bascule'), 1000);
+  $$('.switch').forEach(b => b.setAttribute('aria-checked', String(y)));
+}
+
+// ——— L'en-tête et le pied ———
+function haut() {
+  const p = E.piste;
+  const suffixe = E.vue === 'chap' ? '-' + E.chap : E.vue === 'charte' ? '-charte' : '';
+  const pistes = PISTES.map(x => `<a href="#${x.slug}${suffixe}" class="${x.slug === p ? 'on' : ''}"${x.slug === p ? ' aria-current="page"' : ''}><span>${x.l}</span>${x.nom}</a>`).join('');
+  return `<header class="haut" id="haut">
+  <div class="reglages"><nav class="pistes" aria-label="Pistes">${pistes}</nav>
+  <button class="switch" type="button" role="switch" aria-checked="${H.dataset.logo === 'ymca'}" aria-label="Logo : Centre Soljenitsyne ou ymca-press"><span class="s-cs">Centre Soljenitsyne</span><span class="s-t" aria-hidden="true"><i></i></span><span class="s-y"><span>y</span>mca-press</span></button></div>
+  <div class="entete"><a class="e-regard${E.vue === 'regard' ? ' on' : ''}" href="#${p}">Le regard</a>
+  <a class="e-logo" href="#${p}" aria-label="Le regard, depuis le début">${marque(['V5a', 'V1'])}</a>
+  <a class="e-charte${E.vue !== 'regard' ? ' on' : ''}" href="#${p}-charte">La charte</a></div></header>`;
+}
+
+function pied() {
+  return `<footer class="pied"><p>Les Éditeurs réunis · YMCA-Press · Centre Soljenitsyne<br>Rue de la Montagne-Sainte-Geneviève, Paris</p>
+  <p class="p-m">${marque([E.piste === 'defile' ? 'V1' : 'V5a'])}</p>
+  <p class="p-d"><a href="#${E.piste}">Le regard</a> · <a href="#${E.piste}-charte">La charte</a><br>Direction artistique · décembre 2026</p></footer>`;
+}
+
+function navChap(c) {
+  const i = D.charte.indexOf(c);
+  const a = D.charte[i - 1];
+  const b = D.charte[i + 1];
+  return `<nav class="nav-chap" aria-label="Chapitres voisins">${a ? `<a href="${L(a.slug)}"><span class="lab">Précédent</span><span class="nc-t">←&nbsp;${a.titre}</span></a>` : `<a href="${L('charte')}"><span class="lab">Le sommaire</span><span class="nc-t">←&nbsp;La charte</span></a>`}
+  ${b ? `<a href="${L(b.slug)}" class="nc-d"><span class="lab">Suivant</span><span class="nc-t">${b.titre}&nbsp;→</span></a>` : `<a href="${L('')}" class="nc-d"><span class="lab">Retour</span><span class="nc-t">Le regard&nbsp;→</span></a>`}</nav>`;
+}
+
+// ——— Le routage : #ecrin, #ecrin-charte, #ecrin-logos, #revue-sasha-mongin… ———
+function lireRoute() {
+  const h = decodeURIComponent(location.hash.replace(/^#/, ''));
+  const i = h.indexOf('-');
+  const tete = i < 0 ? h : h.slice(0, i);
+  const ok = PISTES.some(x => x.slug === tete);
+  const memo = lire('da-piste');
+  const piste = ok ? tete : (PISTES.some(x => x.slug === memo) ? memo : 'ecrin');
+  const r = ok && i > 0 ? h.slice(i + 1) : '';
+  if (r === 'charte') return { piste, vue: 'charte' };
+  if (CHAP[r]) return { piste, vue: 'chap', chap: r };
+  return { piste, vue: 'regard', sec: SEC[r] ? r : null };
+}
+
+let vueCourante = '';
+let NETTOIE = [];
+const AU_DEFILEMENT = new Set();
+let attente = false;
+function auDefilement() {
+  if (attente) return;
+  attente = true;
+  requestAnimationFrame(() => { attente = false; AU_DEFILEMENT.forEach(f => f()); });
+}
+addEventListener('scroll', auDefilement, { passive: true });
+addEventListener('resize', auDefilement);
+
+function arreter() {
+  NETTOIE.forEach(f => { try { f(); } catch (e) { /* rien */ } });
+  NETTOIE = [];
+  AU_DEFILEMENT.clear();
+}
+
+function rendre() {
+  const R = lireRoute();
+  const cle = R.piste + '|' + R.vue + '|' + (R.chap || '');
+  E = R;
+  garder('da-piste', R.piste);
+  if (cle === vueCourante && R.vue === 'regard') {
+    if (R.sec) allerA(R.sec, true); else scrollTo({ top: 0, behavior: REDUIT ? 'auto' : 'smooth' });
+    return;
+  }
+  vueCourante = cle;
+  arreter();
+  H.dataset.piste = R.piste;
+  H.dataset.vue = R.vue;
+  const P = PIST[R.piste];
+  const corps = R.vue === 'regard' ? P.regard() : R.vue === 'charte' ? P.sommaire() : P.chapitre(CHAP[R.chap]);
+  const sansPied = P.sansPied && P.sansPied(R.vue);
+  $('#app').innerHTML = haut() + `<main id="m" class="v-${R.vue}">${corps}</main>` + (sansPied ? '' : pied());
+  const nom = PISTES.find(x => x.slug === R.piste).nom;
+  document.title = (R.vue === 'regard' ? 'Le regard' : R.vue === 'charte' ? 'La charte' : CHAP[R.chap].titre) + ' · ' + nom + ' · Direction artistique';
+  scrollTo(0, 0);
+  brancher();
+  if (R.sec) setTimeout(() => allerA(R.sec, false), 60);
+}
+
+function allerA(slug, doux) {
+  const P = PIST[E.piste];
+  if (P.allerA && P.allerA(slug, doux)) return;
+  const el = document.getElementById(slug);
+  if (!el) return;
+  const loin = Math.abs(el.getBoundingClientRect().top) > innerHeight * 2.5;
+  el.scrollIntoView({ behavior: doux && !REDUIT && !loin ? 'smooth' : 'auto', block: 'start' });
+}
+
+// ——— Ce qui s'anime ———
+function brancher() {
+  $$('.switch').forEach(b => b.addEventListener('click', basculer));
+  const haut_ = $('#haut');
+  let dernier = scrollY;
+  const P = PIST[E.piste];
+  const sombres = () => $$('[data-sombre]');
+  const majHaut = () => {
+    const y = scrollY;
+    const descend = y > dernier + 2 && y > 160;
+    const monte = y < dernier - 2;
+    if (descend) haut_.classList.add('cache');
+    if (monte || y < 160) haut_.classList.remove('cache');
+    haut_.classList.toggle('plein', y > 24);
+    let s = P.toujoursSombre === true;
+    if (!s) {
+      const ligne = 50;
+      s = sombres().some(el => { const r = el.getBoundingClientRect(); return r.top <= ligne && r.bottom > ligne; });
+    }
+    haut_.classList.toggle('sombre', s);
+    dernier = y;
+  };
+  AU_DEFILEMENT.add(majHaut);
+  majHaut();
+
+  // L'apparition au défilement
+  if (H.classList.contains('anim')) {
+    // Un élément voilé (clip-path) ne se voit pas lui-même : on guette son parent
+    const io = new IntersectionObserver(es => es.forEach(e => {
+      if (!e.isIntersecting) return;
+      (e.target.cibles || [e.target]).forEach(x => x.classList.add('in'));
+      io.unobserve(e.target);
+    }), { rootMargin: '0px 0px -6% 0px', threshold: 0.06 });
+    $$('[data-r]').forEach(el => {
+      const guet = el.dataset.r === 'voile' ? el.parentElement : el;
+      if (!guet.cibles) guet.cibles = guet.hasAttribute('data-r') && guet.dataset.r !== 'voile' ? [guet] : [];
+      if (!guet.cibles.includes(el)) guet.cibles.push(el);
+      io.observe(guet);
+    });
+    NETTOIE.push(() => io.disconnect());
+  }
+
+  // Les vidéos ne tournent que sous les yeux
+  const vio = new IntersectionObserver(es => es.forEach(e => {
+    const v = e.target;
+    if (e.isIntersecting) { const p = v.play(); if (p && p.catch) p.catch(() => {}); } else v.pause();
+  }), { threshold: 0.25 });
+  $$('video[data-auto]').forEach(v => { v.muted = true; vio.observe(v); });
+  NETTOIE.push(() => vio.disconnect());
+
+  reels();
+  rails();
+  copies();
+  demos();
+  flotteur();
+  if (P.brancher) P.brancher();
+  suiviRegard();
+}
+
+// Le réel : les images au rythme du réel de la Comédie-Française (0,3 s, 0,6 s… 5,5 s)
+function reels() {
+  $$('[data-reel]').forEach(box => {
+    const r = $('.reel', box);
+    if (!r) return;
+    const imgs = $$('img', r);
+    const t = JSON.parse(r.dataset.t);
+    const pel = $$('.pellicule li', box);
+    let i = 0;
+    let minuteur = null;
+    let vu = false;
+    const montre = k => {
+      imgs.forEach((x, j) => x.classList.toggle('on', j === k));
+      pel.forEach((x, j) => x.classList.toggle('on', j === k));
+    };
+    const suite = () => {
+      montre(i);
+      const d = i < t.length - 1 ? t[i + 1] - t[i] : 2.4;
+      i = (i + 1) % t.length;
+      minuteur = setTimeout(() => { minuteur = null; if (vu) suite(); }, Math.max(0.12, d) * 1000);
+    };
+    pel.forEach((li, j) => li.addEventListener('click', () => { i = j; montre(j); }));
+    montre(0);
+    if (REDUIT) return;
+    imgs.forEach(x => { x.loading = 'eager'; });
+    const o = new IntersectionObserver(es => {
+      vu = es[0].isIntersecting;
+      if (vu && !minuteur) suite();
+      if (!vu && minuteur) { clearTimeout(minuteur); minuteur = null; }
+    }, { threshold: 0.3 });
+    o.observe(r);
+    NETTOIE.push(() => { o.disconnect(); clearTimeout(minuteur); });
+  });
+}
+
+// Les bandes qui défilent de côté, avec leurs flèches
+function rails() {
+  $$('[data-rail]').forEach(w => {
+    const r = $('.rail', w);
+    const pas = () => Math.max(260, r.clientWidth * 0.8);
+    const a = $('[data-prec]', w);
+    const b = $('[data-suiv]', w);
+    if (a) a.addEventListener('click', () => r.scrollBy({ left: -pas(), behavior: REDUIT ? 'auto' : 'smooth' }));
+    if (b) b.addEventListener('click', () => r.scrollBy({ left: pas(), behavior: REDUIT ? 'auto' : 'smooth' }));
+  });
+}
+
+// Copier un code couleur ou une feuille de style
+function copies() {
+  $$('[data-copie]').forEach(b => b.addEventListener('click', () => {
+    const t = b.dataset.copie === 'pre' ? $('pre', b.closest('.bl')).textContent : b.dataset.copie;
+    const fin = ok => {
+      const avant = b.dataset.lib || b.innerHTML;
+      b.dataset.lib = avant;
+      b.classList.add('copie');
+      b.setAttribute('aria-label', ok ? 'Copié' : 'Copie impossible');
+      setTimeout(() => { b.classList.remove('copie'); }, 1400);
+    };
+    try { navigator.clipboard.writeText(t).then(() => fin(true), () => fin(false)); } catch (e) { fin(false); }
+  }));
+}
+
+// Les démonstrations du mouvement
+function demos() {
+  $$('[data-demo]').forEach(d => {
+    const joue = () => { d.classList.remove('joue'); void d.offsetWidth; d.classList.add('joue'); };
+    const b = $('[data-rejouer]', d.parentElement);
+    if (b) b.addEventListener('click', joue);
+    const o = new IntersectionObserver(es => { if (es[0].isIntersecting) { joue(); o.disconnect(); } }, { threshold: 0.5 });
+    o.observe(d);
+    NETTOIE.push(() => o.disconnect());
+  });
+}
+
+// La vignette qui suit le pointeur, comme la photo de l'accueil du site
+function flotteur() {
+  const f = $('#flot');
+  if (!f || !matchMedia('(hover: hover)').matches) return;
+  let x = 0;
+  let y = 0;
+  let fx = 0;
+  let fy = 0;
+  let on = false;
+  let boucle = 0;
+  const anime = () => {
+    fx += (x - fx) * 0.14;
+    fy += (y - fy) * 0.14;
+    f.style.transform = `translate3d(${fx + 28}px,${fy - 90}px,0)`;
+    if (on) boucle = requestAnimationFrame(anime);
+  };
+  $$('[data-vign]').forEach(a => {
+    a.addEventListener('mouseenter', e => {
+      f.innerHTML = VIGNETTES[a.dataset.vign] ? VIGNETTES[a.dataset.vign]() : '';
+      x = e.clientX; y = e.clientY;
+      if (!on) { fx = x; fy = y; on = true; boucle = requestAnimationFrame(anime); }
+      f.classList.add('on');
+    });
+    a.addEventListener('mousemove', e => { x = e.clientX; y = e.clientY; });
+    a.addEventListener('mouseleave', () => { f.classList.remove('on'); on = false; cancelAnimationFrame(boucle); });
+  });
+  NETTOIE.push(() => { on = false; cancelAnimationFrame(boucle); });
+}
+
+// Le repère du regard : le chapitre en cours et le numéro de la page du PDF
+function suiviRegard() {
+  const secs = $$('[data-n]');
+  const rep = $$('[data-suivi-g]');
+  const num = $('#suivi-n');
+  const grp = $('#suivi-g');
+  const barre = $('#suivi-l');
+  const suivi = $('.b-suivi');
+  if (!secs.length || E.vue !== 'regard' || E.piste === 'defile') return;
+  const maj = () => {
+    const mi = innerHeight * 0.45;
+    let cur = secs[0];
+    for (const s of secs) { if (s.getBoundingClientRect().top <= mi) cur = s; else break; }
+    const g = cur.dataset.g;
+    rep.forEach(a => a.classList.toggle('on', a.dataset.suiviG === g));
+    const nav = $('.a-repere');
+    if (nav) nav.classList.toggle('loin', cur === secs[0] || cur.id === 'fin');
+    if (num) num.classList.toggle('loin', cur.id === 'fin');
+    if (num) num.textContent = String(cur.dataset.n).padStart(2, '0') + ' / ' + D.regard.length;
+    if (grp) grp.textContent = GR[g];
+    if (barre) {
+      const t = document.documentElement.scrollHeight - innerHeight;
+      barre.style.transform = `scaleX(${t > 0 ? Math.min(1, scrollY / t) : 0})`;
+    }
+    if (suivi) {
+      const bas = innerHeight - 20;
+      suivi.classList.toggle('sombre', $$('[data-sombre]').some(el => { const r = el.getBoundingClientRect(); return r.top <= bas && r.bottom > bas; }));
+    }
+  };
+  AU_DEFILEMENT.add(maj);
+  maj();
+  const touches = e => {
+    if (e.target.closest('input,textarea,select,button') || e.metaKey || e.ctrlKey || e.altKey) return;
+    const bas = ['ArrowDown', 'PageDown', 'ArrowRight'].includes(e.key);
+    const hautT = ['ArrowUp', 'PageUp', 'ArrowLeft'].includes(e.key);
+    if (!bas && !hautT) return;
+    const tops = secs.map(s => s.getBoundingClientRect().top);
+    let cible = null;
+    if (bas) cible = secs[tops.findIndex(t => t > 8)];
+    else { const k = tops.map((t, i) => [t, i]).filter(([t]) => t < -8).pop(); cible = k ? secs[k[1]] : secs[0]; }
+    if (cible) { e.preventDefault(); cible.scrollIntoView({ behavior: REDUIT ? 'auto' : 'smooth' }); }
+  };
+  addEventListener('keydown', touches);
+  NETTOIE.push(() => removeEventListener('keydown', touches));
+}
+
+// ——— Des morceaux communs ———
+const premiers = {};
+D.regard.forEach(s => { if (!premiers[s.groupe]) premiers[s.groupe] = s.slug; });
+
+function lecteur(s) {
+  const t = s.temps.map(x => parseFloat(x.replace(',', '.')));
+  return `<div class="reel" data-t="${JSON.stringify(t)}" role="img" aria-label="Le réel de la saison, image par image">${s.temps.map((x, i) => im('reel-' + i, i ? '' : 'on')).join('')}</div>`;
+}
+const pellicule = s => `<ol class="pellicule">${s.temps.map((t, i) => `<li class="${i ? '' : 'on'}"><div class="cadre">${im('reel-' + i)}</div>${t}</li>`).join('')}</ol>`;
+
+function gabarits(gab) {
+  const ent = '<div class="w-ent"><b></b><i></i></div>';
+  const tr = l => `<div class="w-tr">${l.map(f => im(f)).join('')}</div>`;
+  const b = (n, c) => `<div class="w-b ${c || ''}">${'<i></i>'.repeat(n)}</div>`;
+  const w = [
+    `${ent}<div class="w-blanc"></div>${b(2, 'c')}${tr(['er-cf-creme', 'er-cf-or-brun', 'er-cf-visage'])}`,
+    `${ent}<p class="w-t">YMCA-Press</p>${tr(['er-cf-orange', 'er-cf-or-brun', 'er-cf-fenetre'])}${b(2)}${b(5)}`,
+    `${ent}<p class="w-t c">Anna<br>Akhmatova</p>${b(2, 'c')}<div class="w-sm"><i></i><i></i><i></i><i></i></div><div class="w-li"><i></i><i></i><i></i><i></i><i></i></div><div class="w-blanc"></div>`,
+  ];
+  return w.map((x, i) => `<figure class="gab" data-r style="--d:${i * 150}ms"><div class="w">${x}</div><figcaption><b>${gab[i].titre}</b> ${gab[i].texte}</figcaption></figure>`).join('');
+}
+
+function reglesEx(R) {
+  const ex = [
+    [`<span class="x-lien">${R[0].oui}&nbsp;→</span>`, `<span class="x-pilule">${R[0].non}</span>`],
+    [`<span class="x-libelle">${R[1].oui}</span>`, `<span class="x-caps">${R[1].non}</span>`],
+    [`<span class="x-livre">${R[2].oui}</span>`, `<span class="x-g">${R[2].non}</span>`],
+    ['<span class="x-filet"></span>', '<span class="x-boite"></span>'],
+  ];
+  return R.map((r, i) => `<div class="regle" data-r style="--d:${i * 100}ms"><h3>${r.titre}</h3><div class="ex"><b>oui</b>${ex[i][0]}</div><div class="ex non"><b>non</b>${ex[i][1]}</div></div>`).join('');
+}
+
+const nuancier = (titre, l) => `<div class="nuancier" data-r><p class="lab">${titre}</p><ul>${l.map(c => `<li><i style="background:${c.hex}"></i><span>${c.nom}</span><span class="g">${c.hex}</span></li>`).join('')}</ul></div>`;
+const blocs3 = l => l.map((b, i) => `<div class="bloc3" data-r style="--d:${i * 120}ms"><h3>${b.titre}</h3><p>${b.texte}</p></div>`).join('');
+const disque = (d, cls) => `<div class="disque ${cls || ''}" data-r><div class="pochette"><span class="vinyle"></span><span class="poch-f"><span class="lab">${d.artiste}</span><span class="poch-t">${d.titre}</span></span></div><p class="d-t">${d.texte}</p>${d.href ? `<a class="lien" href="${d.href}" target="_blank" rel="noopener">${fleche(d.lien)}</a>` : ''}</div>`;
+
+// ——— La charte : les blocs des chapitres, communs aux trois pistes ————————————————————————
+const tBl = t => (t ? `<h2 class="bl-t" data-r>${t}</h2>` : '');
+const sect = (cls, html, t) => `<section class="bl ${cls}">${tBl(t)}${html}</section>`;
+
+function exemple(x, oui) {
+  const v = oui ? x.oui : x.non;
+  switch (x.cle) {
+    case 'lien': return oui ? `<span class="x-lien">${v}</span>` : `<span class="x-pilule">${v}</span>`;
+    case 'sousmenu': return oui ? `<span class="x-sousmenu">${v.split('   ').map(m => `<span>${m}</span>`).join('')}</span>` : `<span class="x-pilule">${v}</span>`;
+    case 'filet': return oui ? '<span class="x-filet"></span>' : '<span class="x-boite"></span>';
+    case 'livre': return oui ? `<span class="x-livre">${v}</span>` : `<span class="x-g">${v}</span>`;
+    default: return `<span class="x-g">${v}</span>`;
+  }
+}
+
+function couverture(petit) {
+  return `<div class="couv-m${petit ? ' p' : ''}"><span class="cm-a">Лидия Чуковская</span><span class="cm-t">Записки об Анне Ахматовой</span><span class="lg-couv"><span>y</span>mca-press<br>parıs</span></div>`;
+}
+
+const APPLI = {
+  site: () => `<div class="ap-site">${im('site-ymca')}</div>`,
+  affiche: () => `<div class="ap-affiche"><p class="ap-cit">Une institution culturelle, et d’abord une maison de lettres : des images qui parlent de création et de poésie à mi-voix, par l’allusion et la sensation.</p>
+    <p class="ap-nom">Les Mercredis des Éditeurs</p><p class="ap-ligne">Rencontres, lectures, expositions · rue de la Montagne-Sainte-Geneviève</p>
+    <div class="ap-couvs">${['m-anthologie-1', 'm-anthologie-2', 'm-anthologie-3', 'm-anthologie-4'].map(f => im(f)).join('')}</div><p class="ap-ed"><span>y</span>mca-press</p></div>`,
+  youtube: () => `<div class="ap-yt">${im('er-cf-bleu-nuit')}<div class="ap-yt-v"></div><span class="ap-yt-l">${logoCS('V1')}</span><span class="ap-yt-t">L’histoire<br>d’YMCA-Press</span></div>`,
+  partage: () => `<div class="ap-partage"><span>${logoCS('V2')}</span></div>`,
+  couverture: () => `<div class="ap-couv">${im('m-couv-mm')}${couverture(true)}</div>`,
+  carte: () => `<div class="ap-carte"><span class="ap-carte-l">${logoCS('V2')}</span><span class="ap-carte-a">11, rue de la Montagne-Sainte-Geneviève<br>75005 Paris</span></div>`,
+  carrousel: () => `<div class="ap-car">${['m-deux-lecteurs', 'm-lecteur', 'm-photographe'].map(f => `<div class="cadre">${im(f)}</div>`).join('')}</div>`,
+};
+
+const DEMO = {
+  titre: () => `<div class="dm-titre"><span class="ln"><span>Évoquer plutôt</span></span><span class="ln"><span>que montrer</span></span></div>`,
+  fondu: () => `<div class="dm-fondu"><div class="dm-p1"><span class="lab">L’objectif</span><b>Évoquer plutôt que montrer</b></div><div class="dm-p2"><span class="lab">Cinq mots</span><b>Flou</b><b>Artistique</b><b>Nuit</b></div></div>`,
+  rideau: () => `<div class="dm-rideau"><i></i><b>Sasha Mongin</b></div>`,
+  zoom: () => `<div class="dm-zoom">${im('sm-1')}</div>`,
+};
+
+function courbe() {
+  return `<svg class="courbe" viewBox="0 0 120 120" aria-hidden="true"><path d="M10 110 H110 M10 110 V10" class="ax"/><path d="M10 110 C30 40 20 10 110 10" class="cb"/><circle cx="30" cy="40" r="2.6"/><circle cx="20" cy="10" r="2.6"/><path d="M10 110 L30 40 M110 10 L20 10" class="poi"/></svg>`;
+}
+
+const BLOCS = {
+  maisons: b => sect('bl-maisons', `<div class="bl-g3">${b.items.map((x, i) => `<article data-r style="--d:${i * 120}ms"><div class="cadre bl-img">${im(x.f)}</div><p class="lab">${x.role}</p><h3 class="bl-h">${x.nom}</h3><p class="bl-p">${x.texte}</p></article>`).join('')}</div>`),
+  citation: b => sect('bl-citation', `<p class="bl-cit" data-r>${deuxTons(b.premier, b.suite)}</p>`),
+  deux: b => sect('bl-deux', `<div class="bl-g2">${b.items.map(x => `<div class="bl-item" data-r><h3 class="bl-h">${x.titre}</h3><p class="bl-p">${x.texte}</p></div>`).join('')}</div>`),
+  bande: b => `<figure class="bl bl-bande" data-r><div class="cadre">${im(b.f)}</div><figcaption class="lab">${b.legende}</figcaption></figure>`,
+  architecture: b => sect('bl-arch', `<div class="bl-g3">${b.items.map((x, i) => `<article data-r style="--d:${i * 120}ms"><div class="bl-plaque pl-${x.marque}">${x.marque === 'ymca' ? logoY() : x.marque === 'cs' ? logoCS('V5a') : '<span class="bl-er">Les Éditeurs réunis</span>'}</div><p class="lab">${x.role}</p><h3 class="bl-h">${x.nom}</h3><p class="bl-p">${x.texte}</p></article>`).join('')}</div>`),
+  regles: b => sect('bl-regles', `<div class="bl-rg">${b.items.map((x, i) => `<div class="bl-regle" data-r style="--d:${(i % 2) * 100}ms"><h3 class="bl-h">${x.titre}</h3><div class="ex"><b>oui</b>${exemple(x, true)}</div><div class="ex non"><b>non</b>${exemple(x, false)}</div><p class="bl-p">${x.texte}</p></div>`).join('')}</div>`, b.titre),
+  formules: b => sect('bl-formules', `<dl>${b.items.map(x => `<div data-r><dt class="lab">${x.nom}</dt><dd>${x.texte}</dd></div>`).join('')}</dl>`, b.titre),
+  note: b => `<p class="bl bl-note" data-r>${b.texte}</p>`,
+  logos: b => sect('bl-logos', `<div class="bl-g3">${b.items.map((x, i) => `<figure data-r style="--d:${i * 120}ms"><div class="bl-plaque pl-${x.cle.toLowerCase()}">${logoCS(x.cle)}</div><figcaption><b>${x.titre}</b> ${x.texte}</figcaption></figure>`).join('')}</div>`),
+  blocs: b => sect('bl-blocs', `<div class="bl-g2">${b.items.map((x, i) => `<figure data-r style="--d:${i * 120}ms"><div class="bl-plaque pl-blanc pl-${x.cle.toLowerCase()}">${logoCS(x.cle)}</div><figcaption><b>${x.titre}</b> ${x.texte}</figcaption></figure>`).join('')}</div>`),
+  ymca: b => sect('bl-ymca', `<figure data-r><div class="bl-plaque pl-blanc pl-grand">${logoY()}</div><figcaption><b>${b.titre}</b> ${b.texte}</figcaption></figure>`),
+  'couv-zone': b => sect('bl-cz', `<div class="bl-g2"><figure data-r><div class="bl-plaque pl-papier pl-haut">${couverture()}</div><figcaption><b>${b.couv.titre}</b> ${b.couv.texte}</figcaption></figure>
+    <figure data-r style="--d:120ms"><div class="bl-plaque pl-fond pl-haut"><div class="zone">${logoCS('V2')}<span class="zx zx-h">x</span><span class="zx zx-g">x</span></div></div><figcaption><b>${b.zone.titre}</b> ${b.zone.texte}</figcaption></figure></div>`),
+  eviter: b => {
+    const m = [
+      '<span class="ev-caps">CENTRE SOLJENITSYNE</span>',
+      '<span class="ev-autre">Centre Soljenitsyne</span>',
+      `<span class="ev-deforme"><span class="c"><img src="img/dessin.png" alt=""></span>Centre Soljenitsyne</span>`,
+      '<span class="ev-ombre">Centre Soljenitsyne</span>',
+    ];
+    return sect('bl-eviter', `<div class="bl-g4">${b.items.map((x, i) => `<figure data-r style="--d:${i * 90}ms"><div class="bl-plaque pl-fond pl-bas"><span class="ev-x" aria-hidden="true">✕</span>${m[i]}</div><figcaption>${x}</figcaption></figure>`).join('')}</div>`, b.titre);
+  },
+  fontes: b => sect('bl-fontes', `<div class="bl-g3">${b.items.map((x, i) => `<article data-r style="--d:${i * 120}ms"><p class="fo-ex fo-${x.cls}">${x.ex}</p><p class="lab">${x.nom}</p><p class="bl-p">${x.role}</p></article>`).join('')}</div>`),
+  usage: b => sect('bl-usage', `<div class="us" data-r><p class="us-nom">${b.nom}</p><p class="us-ru">${b.nom_ru}</p>
+    <p class="us-chapo">${deuxTons(b.date, b.date_suite)}</p><p class="us-livres">${b.livres.map(l => `<em>${l}</em>`).join(', ')}</p>
+    <div class="us-bas"><span class="us-lib">${b.lib}</span><p class="us-txt">${b.texte}</p><span class="lien">${fleche(b.lien)}</span></div></div>`),
+  echelle: b => sect('bl-echelle', `<div class="ech">${b.items.map(x => `<div class="ech-l" data-r><span class="ech-ex" style="font-family:${x.police === 'Inter' ? 'var(--i)' : 'var(--g)'};font-size:${Math.min(x.px, 88)}px">${x.nom}</span><span class="ech-d"><b>${x.police}, ${x.taille}</b>${x.usage}</span></div>`).join('')}</div>`, b.titre),
+  liste: b => sect('bl-liste', `<div class="bl-g2 bl-li">${b.items.map(x => `<div class="bl-item" data-r><h3 class="bl-h">${x.titre}</h3><p class="bl-p">${x.texte}</p></div>`).join('')}</div>`, b.titre),
+  accords: b => sect('bl-accords', b.items.map(a => `<div class="acc" style="--cb:${a.bg};--cf:${a.fg};--ca:${a.ac}" data-r><span class="acc-l">${a.l}</span><span class="acc-m">${maj(a.m)}</span><span class="acc-u">${a.usage}</span><span class="acc-h">${a.hex.map(h => `<button type="button" class="hex" data-copie="${h}" aria-label="Copier ${h}"><i style="background:${h}"></i>${h}</button>`).join('')}</span></div>`).join('')),
+  palette: b => sect('bl-palette', `<ul class="pal">${b.items.map(c => `<li data-r><button type="button" data-copie="${c.hex}" aria-label="Copier ${c.hex}"><i style="background:${c.hex}"></i><span>${c.nom}</span><span class="g">${c.hex}</span></button></li>`).join('')}</ul><p class="bl-aide">Un clic sur une couleur copie son code.</p>`, b.titre),
+  proportions: b => sect('bl-prop', `<div class="prop" data-r>${b.items.map(x => `<span style="flex:${x.part};background:${x.hex}"></span>`).join('')}</div><div class="prop-l">${b.items.map(x => `<span style="flex:${x.part}">${x.nom}, ${x.part}&nbsp;%</span>`).join('')}</div>`, b.titre),
+  mots: b => sect('bl-mots', `<ol class="mots-l">${b.items.map(m => `<li data-r><h3>${m.mot}</h3><p>${m.texte}</p></li>`).join('')}</ol>`),
+  triptyque: b => sect('bl-trip', `<div class="trip">${b.imgs.map((f, i) => `<div class="cadre" data-r="voile" style="--d:${i * 140}ms">${im(f)}</div>`).join('')}</div><p class="bl-p bl-p-l" data-r>${b.texte}</p>`, b.titre),
+  references: b => sect('bl-refs', `<div class="bl-g4">${b.items.map((x, i) => `<a href="${L(x.sec)}" class="ref" data-r style="--d:${i * 100}ms"><div class="cadre">${im(x.f)}</div><span class="lab">${x.n}</span><b>${x.nom}</b><span class="ref-t">${x.texte}</span><span class="ref-v">${fleche('Voir dans le regard')}</span></a>`).join('')}</div>`, b.titre),
+  graph: b => sect('bl-graph', `<div class="bl-g4">${b.items.map((r, i) => `<figure data-r style="--d:${i * 100}ms"><div class="cadre gr-c">${im(r.f)}</div><figcaption>${deuxTons(r.t, r.d)}</figcaption></figure>`).join('')}</div>`),
+  principes: b => sect('bl-principes', `<div class="bl-g4">${b.items.map(x => `<div class="bl-item" data-r><h3 class="bl-h">${x.titre}</h3><p class="bl-p">${x.texte}</p>${x.code ? `${courbe()}<code>${x.code}</code>` : ''}</div>`).join('')}</div>`),
+  demos: b => sect('bl-demos', `<div class="bl-g4">${b.items.map(x => `<figure class="dm"><div class="dm-s d-${x.cle}" data-demo>${DEMO[x.cle]()}</div><figcaption><b>${x.titre}</b> ${x.texte}</figcaption><button type="button" class="lien dm-b" data-rejouer>Rejouer</button></figure>`).join('')}</div>`, b.titre),
+  video: b => sect('bl-video', `<div class="bl-g2 bl-vid"><div class="cadre" data-r><video data-auto muted loop playsinline preload="none" poster="${src(b.poster)}" src="video/${b.video}"></video></div><p class="bl-p bl-p-l" data-r>${chapo(b.texte)}</p></div>`, b.titre),
+  applications: b => sect('bl-apps', `<div class="apps">${b.items.map((x, i) => `<figure class="app app-${x.cle}" data-r style="--d:${(i % 3) * 100}ms"><div class="app-v">${APPLI[x.cle]()}</div><figcaption><b>${x.titre}</b> ${x.texte}</figcaption></figure>`).join('')}</div><p class="bl-aide">Maquettes : l’affiche, la vignette, l’aperçu et la carte montrent la règle, pas des documents réels.</p>`),
+  liens: b => sect('bl-liens', `<ul class="liens">${b.items.map(x => `<li data-r><a href="${x.href}" target="_blank" rel="noopener"><b>${x.titre}</b><span>${x.texte}</span><span class="li-f">↗</span></a></li>`).join('')}</ul>`, b.titre),
+  code: b => sect('bl-code', `<div class="code" data-r><pre>${b.code}</pre><button type="button" class="lien" data-copie="pre">Copier</button></div>`, b.titre),
+  chapo: b => sect('bl-chapo', `<div class="bl-g2"><p class="bl-cit" data-r>${deuxTons(b.premier, b.suite)}</p><p class="bl-p bl-p-l" data-r>${b.texte}</p></div>`, b.titre),
+};
+const bloc = b => (BLOCS[b.t] ? BLOCS[b.t](b) : '');
+
+// Les vignettes des chapitres, pour les sommaires
+const VIGNETTES = {
+  maison: () => im('m-peintre'),
+  marques: () => `<div class="vg vg-marques"><span class="vg-y">${logoY()}</span><span class="vg-cs">${logoCS('V2')}</span><span class="vg-er">Les Éditeurs réunis</span></div>`,
+  logos: () => `<div class="vg vg-logos"><img src="img/dessin.png" alt=""></div>`,
+  typographie: () => `<div class="vg vg-typo"><span>Alexandre<br>Soljenitsyne</span><em>L’Archipel du Goulag</em><small>Nos expositions</small></div>`,
+  couleurs: () => `<div class="vg vg-coul"><i style="background:#2C1F17"></i><i style="background:#7A5233"></i><i style="background:#6B2A27"></i><i style="background:#101642"></i></div>`,
+  photographie: () => im('er-cf-fenetre'),
+  graphisme: () => `<div class="vg vg-gr">${im('gr-ammann')}</div>`,
+  ecriture: () => `<div class="vg vg-ecr"><span>Lundi 30 novembre 2026, 19 h,</span> <span class="g">rencontre avec l’historien Nicolas Werth.</span></div>`,
+  mouvement: () => im('er-cf-bleu-nuit'),
+  applications: () => im('m-couv-mm'),
+  ressources: () => `<div class="vg vg-res"><span>EB Garamond</span><span class="vg-i">Inter</span><small>#FEFCF8 · #1C1C1C · #2C1F17 · #101642</small></div>`,
+};
+
+// ——— A · L'écrin : le blanc, l'image posée au centre comme un bijou ——————————————————————
+const teteA = s => `<p class="lab" data-r>${s.label || s.ref || ''}</p><h2 class="a-titre" data-r="ligne">${lignes(s.titre)}</h2>${s.lead ? `<p class="a-lead" data-r>${chapo(s.lead)}</p>` : ''}`;
+const figA = (p, i) => `<figure class="a-fig" data-r style="--d:${(i || 0) * 140}ms"><div class="cadre" style="aspect-ratio:${ratio(p.f)}">${im(p.f)}</div><figcaption><b>${p.l ? p.l + ' · ' : ''}${p.titre}</b> ${p.texte}</figcaption></figure>`;
+const blocA = b => (b ? `<div class="a-bloc" data-r><h3>${b.titre}</h3><p>${b.texte}</p></div>` : '');
+const versCharte = (s, t) => `<div class="a-centre a-vers"><a class="lien" href="${L(s.chap)}" data-r>${fleche(t + ', dans la charte')}</a></div>`;
+
+const A = {
+  couv: s => {
+    const [l1, l2] = s.titre.split('<br>');
+    return `<div class="a-couv">
+      <p class="lab" data-r>${s.ligne}</p>
+      <h1 class="a-couv-h"><span class="a-g1" data-r="ligne">${lignes(l1)}</span>
+      <span class="a-bijou cadre" data-r="voile" style="--d:150ms">${im(s.imgs[0], '', true)}</span>
+      <span class="a-g2" data-r="ligne" style="--d:250ms">${lignes(l2)}</span></h1>
+      <p class="a-sous" data-r style="--d:500ms">${s.surtitre}</p>
+      <p class="lab a-suite" data-r style="--d:600ms">${s.suite}</p>
+      <a class="a-defiler" href="${L('objectif')}"><i></i><span>Défiler</span></a></div>`;
+  },
+  objectif: s => `<div class="a-centre">
+    <p class="lab" data-r>${s.label}</p>
+    <h2 class="a-titre-xl" data-r="ligne">${lignes(s.titre.replace(' que ', '<br>que '))}</h2>
+    <span class="a-filet" data-r="filet"></span>
+    <p class="a-chapo" data-r>${deuxTons(s.chapo, s.suite)}</p></div>`,
+  mots: s => `<div class="a-mots" style="--n:${s.mots.length}"><div class="a-mots-scene">
+    <p class="lab">${s.label}</p>
+    <div class="a-mots-pile">${s.mots.map((m, i) => `<div class="a-mot${i ? '' : ' on'}"><h3>${m.mot}</h3><p>${m.texte}</p></div>`).join('')}</div>
+    <ol class="a-mots-index">${s.mots.map((m, i) => `<li class="${i ? '' : 'on'}">${m.mot}</li>`).join('')}</ol></div></div>`,
+  ecoute: s => `<div class="a-centre">${teteA(s)}</div><div class="a-disques">${s.disques.map((d, i) => disque(d, 'd' + i)).join('')}</div>`,
+  site1: s => `<div class="a-centre">${teteA(s)}</div><div class="a-trio a-bijoux">${s.photos.map(figA).join('')}</div>`,
+  survol: s => `<div class="a-centre">${teteA(s)}</div>
+    <div class="a-video" data-r><video data-auto muted loop playsinline preload="none" poster="${src(s.poster)}" src="video/${s.video}"></video></div>
+    <div class="a-blocs">${blocs3(s.blocs)}</div>`,
+  site3: s => `<div class="a-centre">${teteA(s)}</div><div class="a-grille">${s.photos.map(figA).join('')}</div>`,
+  typo: s => `<div class="a-centre">
+    <p class="lab" data-r>${s.label}</p>
+    <div class="a-spec" data-r><p class="a-spec-n">${s.nom}</p><p class="a-spec-ru">${s.nom_ru}</p>
+    <p class="a-spec-l">${s.livres.map(l => `<em>${l}</em>`).join('<span> · </span>')}</p></div>
+    <h2 class="a-titre" data-r="ligne">${lignes(s.titre)}</h2>
+    <p class="a-chapo" data-r>${deuxTons(s.texte, s.suite)}</p>
+    <p class="a-inter" data-r>${s.inter}</p></div>${versCharte(s, 'La typographie')}`,
+  couleur: s => `<div class="a-centre">${teteA(s)}</div>
+    <div class="a-cols">${s.accords.map((a, i) => `<div class="a-col" style="--cb:${a.bg};--cf:${a.fg};--ca:${a.ac};--d:${i * 140}ms" data-r="voile"><span class="a-col-l">${a.l}</span><span class="a-col-m">${maj(a.m)}</span><span class="a-col-u">${a.usage}</span><span class="a-col-h">${a.hex.join('   ')}</span></div>`).join('')}</div>
+    <div class="a-nuanciers">${nuancier('Les photos', s.photos)}${nuancier('Le site', s.site)}</div>${versCharte(s, 'Les couleurs')}`,
+  graph: s => `<div class="a-centre"><p class="lab" data-r>${s.label}</p><h2 class="a-titre" data-r="ligne">${lignes(s.titre)}</h2><p class="a-lead" data-r>${deuxTons(s.chapo[0], s.chapo[1])}</p></div>
+    <div class="a-refs">${s.refs.map((r, i) => `<figure class="a-ref" data-r style="--d:${i * 120}ms"><div class="cadre">${im(r.f)}</div><figcaption>${deuxTons(r.t, r.d)}</figcaption></figure>`).join('')}</div>${versCharte(s, 'Le graphisme')}`,
+  schema: s => `<div class="a-centre">${teteA(s)}</div><div class="a-gabs">${gabarits(s.gab)}</div>
+    <div class="a-regles">${reglesEx(s.regles)}</div>${versCharte(s, 'Les applications')}`,
+  ouv: s => `<div class="a-centre a-ouv">
+    <p class="lab" data-r><i class="a-pastille" style="background:${s.bg}"></i>${s.num}</p>
+    <h2 class="a-titre-xl" data-r="ligne">${lignes(s.titre)}</h2>
+    <div class="a-tript">${s.imgs.map((f, i) => `<div class="cadre" data-r="voile" style="--d:${i * 160}ms">${im(f)}</div>`).join('')}</div>
+    <p class="a-chapo" data-r>${deuxTons(s.sous, s.texte)}</p>
+    <ul class="a-traits">${s.traits.map((t, i) => `<li data-r style="--d:${(i % 3) * 110}ms"><b>${t.mot}</b><span>${t.texte}</span></li>`).join('')}</ul>
+    ${s.credit ? `<p class="lab a-credit" data-r>${s.credit}</p>` : ''}</div>`,
+  rangee: s => `<div class="a-centre">${teteA(s)}</div><div class="a-trio a-decale">${s.photos.map(figA).join('')}</div>`,
+  papier: s => `<div class="a-centre">${teteA(s)}</div><div class="a-duo">${s.photos.map(figA).join('')}</div><p class="a-phrase" data-r>${s.phrase}</p>`,
+  reel: s => `<div class="a-centre">${teteA(s)}</div>
+    <div class="a-reel" data-reel><div class="a-reel-tel" data-r>${lecteur(s)}</div><div class="a-reel-pel" data-r>${pellicule(s)}</div></div>
+    <div class="a-blocs">${blocs3(s.blocs)}</div>`,
+  aff: s => `<div class="a-centre">${teteA({ ref: s.ref, titre: s.titre, lead: s.chapo })}</div>
+    <div class="a-affiches">${s.photos.map(figA).join('')}</div><p class="lab a-credit a-centre">${s.credit}</p>`,
+  metro: s => `<div class="a-centre">${teteA(s)}</div><div class="a-metro">${s.photos.map(figA).join('')}</div>${blocA(s.bloc)}`,
+  large: s => `<div class="a-centre">${teteA(s)}</div><div class="a-large">${figA(s.photo)}</div>`,
+  duo: s => `<div class="a-centre">${teteA(s)}</div><div class="a-duo">${s.photos.map(figA).join('')}</div>${blocA(s.bloc)}`,
+  carrousel: s => `<div class="a-centre">${teteA(s)}</div>
+    <div class="a-bande">${s.imgs.map((f, i) => `<div class="cadre" data-r="voile" style="--d:${i * 130}ms">${im(f)}</div>`).join('')}</div>${blocA(s.bloc)}`,
+  pratique: s => `<div class="a-centre">${teteA(s)}</div><div class="a-prat">${blocs3(s.blocs)}</div>`,
+  fin: s => `<div class="a-fin">
+    <h2 class="a-fin-m" data-r="ligne">${s.mots.map((m, i) => `<span class="ln" style="--k:${i}"><span>${m}</span></span>`).join('')}</h2>
+    <div class="a-fin-logo" data-r style="--d:700ms">${marque(['V5a'])}</div>
+    <a class="lien" href="${L('charte')}" data-r style="--d:800ms">${fleche('Entrer dans la charte')}</a></div>`,
+};
+
+PIST.ecrin = {
+  regard() {
+    const sections = D.regard.map(s => `<section class="s a-s a-s-${s.type}" id="${s.slug}" data-g="${s.groupe}" data-n="${s.n}">${A[s.type](s)}</section>`).join('');
+    const rep = D.groupes.map(g => `<a href="${L(premiers[g.slug])}" data-suivi-g="${g.slug}">${g.nom}</a>`).join('');
+    return `<div class="a-regard">${sections}</div>
+      <nav class="a-repere" aria-label="Le regard">${rep}<a class="a-rep-c" href="${L('charte')}">${fleche('La charte')}</a></nav>
+      <p class="a-num" id="suivi-n" aria-hidden="true"></p>`;
+  },
+  sommaire() {
+    return `<div class="a-som">
+      <p class="lab" data-r>Onze chapitres</p>
+      <h1 class="a-titre-xl" data-r="ligne">${lignes('La charte')}</h1>
+      <p class="a-chapo" data-r>${deuxTons('Le guide de la maison.', 'Les marques, les logos, la typographie, les couleurs, la photographie, et la manière de les faire vivre ensemble.')}</p>
+      <ol class="a-som-l">${D.charte.map((c, i) => `<li data-r style="--d:${i * 50}ms"><a href="${L(c.slug)}" data-vign="${c.slug}"><span class="a-som-n">${c.n}</span><span class="a-som-t">${c.titre}</span><span class="a-som-d">${c.desc}</span></a></li>`).join('')}</ol>
+      <a class="lien" href="${L('')}" data-r>${fleche('Revoir le regard')}</a>
+      <div class="flot" id="flot" aria-hidden="true"></div></div>`;
+  },
+  chapitre(c) {
+    return `<div class="a-chap">
+      <nav class="a-index" aria-label="La charte"><a href="${L('charte')}" class="a-index-s">La charte</a>${D.charte.map(x => `<a href="${L(x.slug)}" class="${x === c ? 'on' : ''}"><span>${x.n}</span>${x.titre}</a>`).join('')}</nav>
+      <article class="a-chap-c">
+        <header class="a-chap-t"><p class="lab" data-r>${c.n}</p><h1 class="a-titre-xl" data-r="ligne">${lignes(c.titre)}</h1>
+        <p class="a-chapo" data-r>${deuxTons(c.lead[0], c.lead[1])}</p></header>
+        ${c.blocs.map(bloc).join('')}
+        ${navChap(c)}</article></div>`;
+  },
+  brancher() {
+    // Cinq mots : le mot change au défilement, au centre de l'écran
+    const m = $('.a-mots');
+    if (m && H.classList.contains('anim')) {
+      const mots = $$('.a-mot', m);
+      const idx = $$('.a-mots-index li', m);
+      const maj = () => {
+        const r = m.getBoundingClientRect();
+        const p = Math.min(0.999, Math.max(0, -r.top / Math.max(1, r.height - innerHeight)));
+        const k = Math.floor(p * mots.length);
+        mots.forEach((x, j) => x.classList.toggle('on', j === k));
+        idx.forEach((x, j) => x.classList.toggle('on', j === k));
+      };
+      AU_DEFILEMENT.add(maj);
+      maj();
+    }
+  },
+};
+
+// ——— B · La revue : l'éditorial, les photos pleine page, les très grands titres ————————————
+const teteB = (s, cls) => `<div class="b-tete ${cls || ''}"><div><p class="lab" data-r>${s.label || s.ref || ''}</p><h2 class="b-grand" data-r="ligne">${lignes(s.titre)}</h2></div>${s.lead ? `<p class="b-chapo" data-r>${chapo(s.lead)}</p>` : '<span></span>'}</div>`;
+const figB = (p, i) => `<figure class="b-fig" data-r style="--d:${(i || 0) * 120}ms"><div class="cadre" data-r="zoom">${im(p.f)}</div><figcaption><b>${p.l ? p.l + ' · ' : ''}${p.titre}</b> ${p.texte}</figcaption></figure>`;
+const ecran = p => `<div class="b-nav" aria-hidden="true"><i></i><i></i><i></i></div><div class="cadre">${im(p.f)}</div><figcaption><b>${p.titre}</b> ${p.texte}</figcaption>`;
+const encart = b => (b ? `<div class="b-encart" data-r><h3>${b.titre}</h3><p>${b.texte}</p></div>` : '');
+const versCharteB = (s, t) => `<p class="b-vers"><a class="lien" href="${L(s.chap)}">${fleche(t + ', dans la charte')}</a></p>`;
+
+const B = {
+  couv: s => `<div class="b-couv" data-sombre>
+    <div class="b-imgs">${s.imgs.map((f, i) => `<div class="b-ci" data-r="zoom" style="--d:${i * 140}ms">${im(f, '', true)}</div>`).join('')}</div>
+    <div class="b-voile"></div>
+    <div class="b-couv-t"><p class="b-ligne" data-r>${s.ligne}</p>
+    <h1 class="b-geant" data-r="ligne" style="--d:300ms">${lignes(s.titre)}</h1>
+    <div class="b-couv-bas"><p data-r style="--d:700ms">${deuxTons(s.surtitre, s.suite)}</p><a href="${L('objectif')}" class="b-defiler" data-r style="--d:800ms">Défiler&nbsp;↓</a></div></div></div>`,
+  objectif: s => `<div class="b-page">
+    <p class="lab" data-r>${s.label}</p>
+    <h2 class="b-tres" data-r="ligne">${lignes(s.titre.replace(' que ', '<br>que '))}</h2>
+    <span class="b-filet" data-r="filet"></span>
+    <div class="b-2col"><span></span><p class="b-chapo" data-r>${deuxTons(s.chapo, s.suite)}</p></div></div>`,
+  mots: s => `<div class="b-page"><p class="lab" data-r>${s.label}</p>
+    <ol class="b-mots">${s.mots.map(m => `<li><h3 data-r="ligne">${lignes(m.mot)}</h3><p data-r style="--d:200ms">${m.texte}</p></li>`).join('')}</ol></div>`,
+  ecoute: s => `<div class="b-page b-ecoute"><div>${teteB({ label: s.label, titre: s.titre })}<p class="b-chapo" data-r>${s.lead}</p></div>
+    <div class="b-disques">${s.disques.map((d, i) => disque(d, 'd' + i)).join('')}</div></div>`,
+  site1: s => `<div class="b-page">${teteB(s)}
+    <figure class="b-ecran b-e1" data-r>${ecran(s.photos[0])}</figure>
+    <div class="b-paire">${s.photos.slice(1).map(p => `<figure class="b-ecran" data-r>${ecran(p)}</figure>`).join('')}</div></div>`,
+  survol: s => `<div class="b-page">${teteB(s)}
+    <div class="b-video" data-r><video data-auto muted loop playsinline preload="none" poster="${src(s.poster)}" src="video/${s.video}"></video></div>
+    <div class="b-blocs">${blocs3(s.blocs)}</div></div>`,
+  site3: s => `<div class="b-page">${teteB(s)}</div>
+    <div class="b-railw" data-rail><div class="rail b-rail">${s.photos.map(p => `<figure class="b-ecran" data-r>${ecran(p)}</figure>`).join('')}</div>
+    <div class="b-railc"><button type="button" data-prec aria-label="Précédent">←</button><button type="button" data-suiv aria-label="Suivant">→</button></div></div>`,
+  typo: s => `<div class="b-page b-typo">${teteB({ label: s.label, titre: s.titre, lead: s.inter })}
+    <p class="b-justif" data-r>${s.texte} <span class="g">${s.suite}</span></p>
+    <div class="b-spec" data-r><span class="b-spec-n">${s.nom}</span><span class="b-spec-ru">${s.nom_ru}</span></div>${versCharteB(s, 'La typographie')}</div>`,
+  couleur: s => `<div class="b-page b-sans-bas">${teteB(s)}</div>
+    ${s.accords.map(a => `<div class="b-accord" style="--cb:${a.bg};--cf:${a.fg};--ca:${a.ac}" data-sombre><p class="lab">${a.l}</p>
+    <h3 data-r="ligne">${lignes(maj(a.m))}</h3><div class="b-accord-d" data-r><p>${a.usage}</p><p class="b-hex">${a.hex.map(h => `<i style="background:${h}"></i>${h}`).join('')}</p></div></div>`).join('')}
+    <div class="b-page b-nuanc">${nuancier('La palette du site', s.site)}${nuancier('La couleur des photos', s.photos)}${versCharteB(s, 'Les couleurs')}</div>`,
+  graph: s => `<div class="b-page">${teteB({ label: s.label, titre: s.titre, lead: s.chapo.join(' ') })}
+    <div class="b-alt">${s.refs.map((r, i) => `<figure class="b-alt-r${i % 2 ? ' inv' : ''}" data-r><div class="cadre">${im(r.f)}</div><figcaption><p class="b-moyen">${r.t}</p><p>${r.d}</p></figcaption></figure>`).join('')}</div>
+    ${versCharteB(s, 'Le graphisme')}</div>`,
+  schema: s => `<div class="b-page">${teteB(s)}<div class="b-gabs">${gabarits(s.gab)}</div>
+    <div class="b-regles">${reglesEx(s.regles)}</div>${versCharteB(s, 'Les applications')}</div>`,
+  ouv: s => `<div class="b-ouv" style="--cb:${s.bg};--cf:${s.fg};--ca:${s.ac}" data-sombre>
+    <p class="lab" data-r>${s.num}</p>
+    <div class="b-ouv-tr">${s.imgs.map((f, i) => `<div class="cadre" data-r="voile" style="--d:${i * 160}ms">${im(f)}</div>`).join('')}</div>
+    <h2 class="b-ouv-nom" data-r="ligne" style="--d:350ms">${lignes(s.titre)}</h2>
+    <div class="b-ouv-bas"><p class="b-chapo" data-r>${deuxTons(s.sous, s.texte)}</p>
+    <ul class="b-traits">${s.traits.map(t => `<li data-r><b>${t.mot}</b>${t.texte}</li>`).join('')}</ul></div>
+    ${s.credit ? `<p class="lab b-credit" data-r>${s.credit}</p>` : ''}</div>`,
+  rangee: s => `<div class="b-page">${teteB(s)}<div class="b-asym">${s.photos.map(figB).join('')}</div></div>`,
+  papier: s => `<div class="b-page">${teteB(s)}<div class="b-paire b-dec">${s.photos.map(figB).join('')}</div><p class="b-justif b-phrase" data-r>${s.phrase}</p></div>`,
+  reel: s => `<div class="b-page b-reel" data-reel><div class="b-reel-g">${teteB(s, 'b-tete-1')}<div class="b-blocs b-blocs-1">${blocs3(s.blocs)}</div></div>
+    <div class="b-reel-d"><div class="b-reel-tel">${lecteur(s)}</div></div><div class="b-reel-p">${pellicule(s)}</div></div>`,
+  aff: s => `<div class="b-page">${teteB({ ref: s.ref, titre: s.titre, lead: s.chapo })}<div class="b-aff">${s.photos.map(figB).join('')}</div><p class="lab b-credit">${s.credit}</p></div>`,
+  metro: s => `<div class="b-page b-sans-bas">${teteB(s)}</div>
+    <figure class="b-pleine" data-r="zoom">${im(s.photos[0].f)}</figure>
+    <div class="b-page"><p class="b-leg"><b>${s.photos[0].l} · ${s.photos[0].titre}</b> ${s.photos[0].texte}</p>
+    <div class="b-paire">${s.photos.slice(1, 3).map(figB).join('')}</div><div class="b-paire b-paire-c">${s.photos.slice(3).map(figB).join('')}</div>${encart(s.bloc)}</div>`,
+  large: s => `<div class="b-page b-sans-bas">${teteB(s)}</div><figure class="b-pleine" data-r="zoom">${im(s.photo.f)}</figure>
+    <div class="b-page b-sans-haut"><p class="b-leg"><b>${s.photo.titre}</b> ${s.photo.texte}</p></div>`,
+  duo: s => `<div class="b-page">${teteB(s)}<div class="b-paire b-dec">${s.photos.map(figB).join('')}</div>${encart(s.bloc)}</div>`,
+  carrousel: s => `<div class="b-page b-sans-bas">${teteB(s)}</div>
+    <div class="b-bande" data-sombre>${s.imgs.map((f, i) => `<div class="cadre" data-r="voile" style="--d:${i * 130}ms">${im(f)}</div>`).join('')}</div>
+    <div class="b-page">${encart(s.bloc)}</div>`,
+  pratique: s => `<div class="b-page">${teteB(s)}<div class="b-prat">${blocs3(s.blocs)}</div></div>`,
+  fin: s => `<div class="b-fin" data-sombre>
+    <div class="b-imgs">${['er-cf-visage', 'sm-7', 'vb-brume'].map((f, i) => `<div class="b-ci" data-r="zoom" style="--d:${i * 140}ms">${im(f)}</div>`).join('')}</div><div class="b-voile"></div>
+    <div class="b-couv-t"><h2 class="b-geant b-fin-m" data-r="ligne">${s.mots.map((m, i) => `<span class="ln" style="--k:${i}"><span>${m}</span></span>`).join('')}</h2>
+    <div class="b-couv-bas"><span class="b-fin-logo" data-r>${marque(['V1'])}</span><a class="lien" href="${L('charte')}" data-r>${fleche('Entrer dans la charte')}</a></div></div></div>`,
+};
+
+PIST.revue = {
+  regard() {
+    const sections = D.regard.map(s => `<section class="s b-s b-s-${s.type}" id="${s.slug}" data-g="${s.groupe}" data-n="${s.n}">${B[s.type](s)}</section>`).join('');
+    return `<div class="b-regard">${sections}</div>
+      <div class="b-suivi" aria-hidden="true"><span id="suivi-g">Ouverture</span><span class="b-suivi-l"><i id="suivi-l"></i></span><span id="suivi-n">01 / 32</span></div>`;
+  },
+  sommaire() {
+    return `<div class="b-page b-som">${teteB({ label: 'Onze chapitres', titre: 'La charte', lead: 'Le guide de la maison. Les marques, les logos, la typographie, les couleurs, la photographie, et la manière de les faire vivre ensemble.' }, 'b-tete-som')}
+      <ol class="b-som-g">${D.charte.map((c, i) => `<li data-r style="--d:${(i % 3) * 110}ms"><a href="${L(c.slug)}"><div class="b-vign">${VIGNETTES[c.slug]()}</div><span class="lab">${c.n}</span><h2>${c.titre}</h2><p>${c.desc}</p></a></li>`).join('')}</ol></div>`;
+  },
+  chapitre(c) {
+    return `<div class="b-page b-chap-t"><p class="lab" data-r>${c.n}</p><h1 class="b-tres" data-r="ligne">${lignes(c.titre)}</h1></div>
+      <nav class="b-menu" aria-label="La charte"><div class="scroll">${D.charte.map(x => `<a href="${L(x.slug)}" class="${x === c ? 'on' : ''}">${x.titre}</a>`).join('')}</div></nav>
+      <div class="b-page b-chap-l"><div class="b-2col"><span></span><p class="b-chapo" data-r>${deuxTons(c.lead[0], c.lead[1])}</p></div></div>
+      <div class="b-chap-c">${c.blocs.map(bloc).join('')}</div><div class="b-page">${navChap(c)}</div>`;
+  },
+};
+
+// ——— C · Le défilé : la nuit ; on fait défiler les pages de côté, comme les passages d'un défilé ———
+let nLook = 0;
+const numero = () => String(++nLook).padStart(2, '0');
+const capC = (nom, desc) => `<figcaption><span class="c-num">${numero()}</span>${nom ? `<b>${nom}</b>` : ''}${desc ? `<span>${desc}</span>` : ''}</figcaption>`;
+const photoC = (f, cap, h) => `<figure class="c-look c-photo" style="--ar:${ratio(f)};--h:${h || 56}" data-r><div class="cadre">${im(f)}</div>${cap || ''}</figure>`;
+const carton = (html, cls) => `<div class="c-look c-carton ${cls || ''}">${html}</div>`;
+const tC = s => carton(`<p class="lab" data-r>${s.label || s.ref || ''}</p><h2 class="c-titre" data-r="ligne">${lignes(s.titre)}</h2>${s.lead ? `<p class="c-texte" data-r>${chapo(s.lead)}</p>` : ''}`);
+const blocC = b => (b ? carton(`<h3 class="c-moyen" data-r>${b.titre}</h3><p class="c-texte" data-r>${b.texte}</p>`, 'c-etroit') : '');
+const figsC = (photos, h) => photos.map(p => photoC(p.f, capC((p.l ? p.l + ' · ' : '') + p.titre, p.texte), h)).join('');
+const lienC = (s, t) => `<a class="lien" href="${L(s.chap)}">${fleche(t + ', dans la charte')}</a>`;
+const barreC = () => `<div class="c-barre"><button type="button" class="c-fl" data-c-prec aria-label="Précédent">←</button><span id="cbg">Ouverture</span><span class="c-bl"><i id="cbl"></i></span><span id="cbn"></span><button type="button" class="c-fl" data-c-suiv aria-label="Suivant">→</button></div>`;
+
+const CC = {
+  couv: s => carton(`<p class="lab" data-r>${s.ligne}</p><h1 class="c-geant" data-r="ligne">${lignes(s.titre)}</h1><p class="c-texte" data-r>${deuxTons(s.surtitre, s.suite)}</p><p class="c-cue" data-r><span>Faire défiler</span><i></i></p>`, 'c-ouverture')
+    + s.imgs.map(f => photoC(f, '', 66)).join(''),
+  objectif: s => carton(`<p class="lab" data-r>${s.label}</p><h2 class="c-tres" data-r="ligne">${lignes(s.titre.replace(' que ', '<br>que '))}</h2><p class="c-texte c-texte-l" data-r>${deuxTons(s.chapo, s.suite)}</p>`, 'c-tres-l'),
+  mots: s => carton(`<h2 class="c-titre" data-r="ligne">${lignes(s.label.replace(' ', '<br>'))}</h2>`, 'c-mini') + s.mots.map(m => `<div class="c-look c-mot" data-r><h3>${m.mot}</h3><p>${m.texte}</p></div>`).join(''),
+  ecoute: s => tC(s) + s.disques.map((d, i) => `<div class="c-look c-disque">${disque(d, 'd' + i)}</div>`).join(''),
+  site1: s => tC(s) + figsC(s.photos, 48),
+  survol: s => tC(s) + `<figure class="c-look c-photo c-vid" style="--ar:1.7778;--h:50" data-r><div class="cadre"><video data-auto muted loop playsinline preload="none" poster="${src(s.poster)}" src="video/${s.video}"></video></div>${capC('L’accueil de la bêta', 'Quinze secondes.')}</figure>` + s.blocs.map(blocC).join(''),
+  site3: s => tC(s) + figsC(s.photos, 46),
+  typo: s => carton(`<p class="lab" data-r>${s.label}</p><h2 class="c-titre" data-r="ligne">${lignes(s.titre)}</h2><p class="c-texte" data-r>${s.inter}</p>`)
+    + carton(`<p class="c-spec-n" data-r>${s.nom}</p><p class="c-spec-ru" data-r>${s.nom_ru}</p><p class="c-spec-l" data-r>${s.livres.map(l => `<em>${l}</em>`).join(' · ')}</p><p class="c-texte" data-r>${deuxTons(s.texte, s.suite)}</p>${lienC(s, 'La typographie')}`, 'c-tres-l c-typo'),
+  couleur: s => tC(s) + s.accords.map(a => `<div class="c-look c-aplat" style="--cb:${a.bg};--cf:${a.fg};--ca:${a.ac}" data-r="voile"><span class="c-al">${a.l}</span><h3>${maj(a.m)}</h3><p>${a.usage}</p><span class="c-hex">${a.hex.join('   ')}</span></div>`).join('')
+    + carton(nuancier('La palette du site', s.site) + nuancier('La couleur des photos', s.photos) + lienC(s, 'Les couleurs'), 'c-palette'),
+  graph: s => tC({ label: s.label, titre: s.titre, lead: s.chapo.join(' ') }) + s.refs.map(r => photoC(r.f, capC(r.t, r.d), 50)).join('') + carton(lienC(s, 'Le graphisme'), 'c-mini'),
+  schema: s => tC(s) + `<div class="c-look c-gabs">${gabarits(s.gab)}</div>` + carton(`<div class="c-regles">${reglesEx(s.regles)}</div>${lienC(s, 'Les applications')}`, 'c-large'),
+  ouv: s => `<div class="c-look c-rideau" style="--cb:${s.bg};--cf:${s.fg};--ca:${s.ac}" data-r="voile"><p class="c-al">${s.num}</p><h2 class="c-nom">${s.titre}</h2><p class="c-texte">${deuxTons(s.sous, s.texte)}</p>${s.credit ? `<p class="c-al">${s.credit}</p>` : ''}</div>`
+    + s.imgs.map(f => photoC(f, capC('', ''), 62)).join('')
+    + carton(`<ul class="c-traits">${s.traits.map(t => `<li data-r><b>${t.mot}</b> ${t.texte}</li>`).join('')}</ul>`, 'c-large'),
+  rangee: s => tC(s) + figsC(s.photos, 56),
+  papier: s => tC(s) + figsC(s.photos, 58) + carton(`<p class="c-phrase" data-r>${s.phrase}</p>`, 'c-large'),
+  reel: s => tC(s) + `<div class="c-look c-reelbox" data-reel><div class="c-reel-tel">${lecteur(s)}</div><div class="c-reel-pel">${pellicule(s)}</div></div>` + s.blocs.map(blocC).join(''),
+  aff: s => tC({ ref: s.ref, titre: s.titre, lead: s.chapo }) + figsC(s.photos, 48) + carton(`<p class="lab">${s.credit}</p>`, 'c-etroit'),
+  metro: s => tC(s) + figsC(s.photos, 46) + blocC(s.bloc),
+  large: s => tC(s) + photoC(s.photo.f, capC(s.photo.titre, s.photo.texte), 60),
+  duo: s => tC(s) + figsC(s.photos, 58) + blocC(s.bloc),
+  carrousel: s => tC(s) + `<div class="c-look c-bande" data-r>${s.imgs.map(f => `<div class="cadre">${im(f)}</div>`).join('')}</div>` + blocC(s.bloc),
+  pratique: s => tC(s) + s.blocs.map(blocC).join(''),
+  fin: s => carton(`<h2 class="c-fin-m" data-r="ligne">${s.mots.map((m, i) => `<span class="ln" style="--k:${i}"><span>${m}</span></span>`).join('')}</h2>
+    <div class="c-fin-bas" data-r><span class="c-fin-logo">${marque(['V1'])}</span><a class="lien" href="${L('charte')}">${fleche('Entrer dans la charte')}</a></div>`, 'c-final'),
+};
+
+function pisteC() {
+  const box = $('#piste');
+  if (!box) return;
+  const rail = $('#rail');
+  const secs = $$('.c-sec', rail);
+  const bl = $('#cbl');
+  const bg = $('#cbg');
+  const bn = $('#cbn');
+  const total = secs.filter(s => s.dataset.n).length;
+  let max = 0;
+  let haut0 = 0;
+  let courant = null;
+  const photos = $$('.c-photo img, .c-vign img', rail);
+  const maj = () => {
+    const x = Math.min(max, Math.max(0, scrollY - haut0));
+    rail.style.transform = `translate3d(${-x}px,0,0)`;
+    if (bl) bl.style.transform = `scaleX(${max ? x / max : 0})`;
+    const seuil = x + innerWidth * 0.42;
+    let cur = secs[0];
+    for (const s of secs) { if (s.offsetLeft <= seuil) cur = s; else break; }
+    if (cur !== courant) {
+      courant = cur;
+      if (bg) bg.textContent = cur.dataset.titre || GR[cur.dataset.g] || '';
+      if (bn) bn.textContent = cur.dataset.n ? `${String(cur.dataset.n).padStart(2, '0')} / ${String(total).padStart(2, '0')}` : '';
+    }
+    if (!REDUIT) {
+      // Les photos glissent un peu moins vite que le défilé : une légère profondeur
+      for (const p of photos) {
+        const r = p.parentElement.getBoundingClientRect();
+        if (r.right < -200 || r.left > innerWidth + 200) continue;
+        const c = (r.left + r.width / 2 - innerWidth / 2) / innerWidth;
+        p.style.transform = `translate3d(${(-c * 7).toFixed(2)}%,0,0) scale(1.16)`;
+      }
+    }
+  };
+  const mesure = () => {
+    max = Math.max(0, rail.scrollWidth - innerWidth);
+    box.style.height = (max + innerHeight) + 'px';
+    haut0 = box.getBoundingClientRect().top + scrollY;
+    maj();
+  };
+  mesure();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(mesure);
+  const ro = new ResizeObserver(mesure);
+  ro.observe(rail);
+  AU_DEFILEMENT.add(maj);
+  const vers = s => { if (s) scrollTo({ top: haut0 + Math.min(max, Math.max(0, s.offsetLeft - innerWidth * 0.06)), behavior: REDUIT ? 'auto' : 'smooth' }); };
+  const pas = d => {
+    const x = scrollY - haut0;
+    const k = secs.findIndex(s => s.offsetLeft - innerWidth * 0.06 > x + 4);
+    if (d > 0) vers(k < 0 ? secs[secs.length - 1] : secs[k]);
+    else {
+      const avant = secs.filter(s => s.offsetLeft - innerWidth * 0.06 < x - 4);
+      vers(avant.length ? avant[avant.length - 1] : secs[0]);
+    }
+  };
+  const touches = e => {
+    if (e.target.closest('input,textarea,select') || e.metaKey || e.ctrlKey || e.altKey) return;
+    if (['ArrowRight', 'ArrowDown', 'PageDown'].includes(e.key)) { e.preventDefault(); pas(1); }
+    if (['ArrowLeft', 'ArrowUp', 'PageUp'].includes(e.key)) { e.preventDefault(); pas(-1); }
+  };
+  // Un geste de côté sur le pavé tactile fait aussi défiler
+  const roue = e => { if (Math.abs(e.deltaX) > Math.abs(e.deltaY) && Math.abs(e.deltaX) > 2) { e.preventDefault(); scrollBy(0, e.deltaX); } };
+  addEventListener('keydown', touches);
+  box.addEventListener('wheel', roue, { passive: false });
+  const a = $('[data-c-prec]');
+  const b = $('[data-c-suiv]');
+  if (a) a.addEventListener('click', () => pas(-1));
+  if (b) b.addEventListener('click', () => pas(1));
+  PIST.defile.allerA = (slug, doux) => {
+    const s = document.getElementById(slug);
+    if (!s || !box.contains(s)) return false;
+    scrollTo({ top: haut0 + Math.min(max, Math.max(0, s.offsetLeft - innerWidth * 0.06)), behavior: doux && !REDUIT ? 'smooth' : 'auto' });
+    return true;
+  };
+  NETTOIE.push(() => { ro.disconnect(); removeEventListener('keydown', touches); PIST.defile.allerA = null; });
+}
+
+PIST.defile = {
+  toujoursSombre: true,
+  sansPied: vue => vue !== 'chap',
+  regard() {
+    nLook = 0;
+    const sections = D.regard.map(s => `<section class="c-sec c-s-${s.type}" id="${s.slug}" data-g="${s.groupe}" data-n="${s.n}">${CC[s.type](s)}</section>`).join('');
+    return `<div class="c-piste" id="piste"><div class="c-scene"><div class="c-rail" id="rail">${sections}</div>${barreC()}</div></div>`;
+  },
+  sommaire() {
+    const chap = D.charte.map(c => `<section class="c-sec" id="ch-${c.slug}" data-titre="${c.titre}" data-n="${c.n}"><a class="c-look c-chapl" href="${L(c.slug)}" data-r><div class="c-vign">${VIGNETTES[c.slug]()}</div><span class="c-num">${c.n}</span><b>${c.titre}</b><span class="c-cd">${c.desc}</span></a></section>`).join('');
+    const tete = `<section class="c-sec" data-titre="La charte">${carton(`<p class="lab" data-r>Le guide de la maison</p><h1 class="c-geant" data-r="ligne">${lignes('La charte')}</h1><p class="c-texte" data-r>${deuxTons('Onze chapitres à faire défiler.', 'De la maison aux ressources : les marques, les logos, la typographie, les couleurs, la photographie.')}</p><p class="c-cue" data-r><span>Faire défiler</span><i></i></p>`, 'c-ouverture')}</section>`;
+    const fin = `<section class="c-sec" data-titre="Le regard">${carton(`<p class="lab">Et aussi</p><h2 class="c-titre">${lignes('Le regard')}</h2><p class="c-texte">Les photos du nouveau site, de l’objectif aux références.</p><a class="lien" href="${L('')}">${fleche('Revoir le regard')}</a>`, 'c-etroit')}</section>`;
+    return `<div class="c-piste" id="piste"><div class="c-scene"><div class="c-rail" id="rail">${tete}${chap}${fin}</div>${barreC()}</div></div>`;
+  },
+  chapitre(c) {
+    const i = D.charte.indexOf(c);
+    return `<div class="c-chap"><header class="c-chap-t"><p class="lab" data-r>${c.n} / ${D.charte.length}</p><h1 class="c-titre-xl" data-r="ligne">${lignes(c.titre)}</h1>
+      <p class="c-texte c-chap-chapo" data-r>${deuxTons(c.lead[0], c.lead[1])}</p></header>
+      <div class="c-chap-c">${c.blocs.map(bloc).join('')}</div>${navChap(c)}</div>
+      <div class="c-progres" aria-hidden="true"><span>${c.n}</span><span class="c-bl"><i style="transform:scaleX(${((i + 1) / D.charte.length).toFixed(3)})"></i></span><span>${D.charte.length}</span></div>`;
+  },
+  brancher() { pisteC(); },
+};
+
+addEventListener('hashchange', rendre);
+rendre();
+}
+</script>
+</body>
+</html>

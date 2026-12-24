@@ -264,6 +264,21 @@ plus loin : » et un lien par ligne) ; puis « == présentation == » et « == b
 *l'italique*, une citation en lignes « > » avec sa source en dernière ligne « > — … », les rangées en `[er_rangee …]`.
 Un fichier qui change se pose au passage suivant.
 
+## Le site de la direction artistique
+
+Le guide de la maison, en site à part, sur la bêta : https://editeursreunis.kinsta.cloud/direction-artistique/ (24 déc.
+2026, « code les trois sur un site test », André). D'abord « Le regard » : le PDF « Direction artistique photo »,
+recomposé pour l'écran en 32 sections qui défilent ; puis la charte, en onze chapitres. Les trois pistes à comparer ont
+chacune leur adresse : `#ecrin` (L'écrin), `#revue` (La revue), `#defile` (Le défilé) ; un chapitre de la charte se lit
+à `#revue-logos`, une section du regard à `#defile-sasha-mongin`. En haut de chaque page, la barre des pistes, et
+l'interrupteur qui remplace le logo du Centre Soljenitsyne par celui d'YMCA-Press (le choix reste dans le navigateur).
+
+Un site statique dans `direction-artistique/` (la page, ses images, ses polices et la vidéo de l'accueil), sans
+WordPress ni base : nginx le sert tel quel. Il est fait hors de ce dépôt, puis copié ici tel quel ;
+`direction-artistique.yml` l'envoie chez Kinsta à chaque poussée sur main qui le touche, vide le cache et vérifie
+l'adresse. La page est fermée aux moteurs (`noindex`). Les photos des références (la Comédie-Française, Sasha Mongin,
+Sarah Moon, Vincent Bousserez) y sont pour la manière : elles n'iront pas sur le site.
+
 ## Les livres
 
 La fiche d'un livre est coupée en deux moitiés (la version C du canevas, retenue le 24 nov. 2026) : à gauche, sur le
