@@ -168,6 +168,7 @@ add_action(
 					'chercherLivre' => __( 'Ajouter un livre du catalogue', 'er-librairie' ),
 					'aucunLivre'   => __( 'Aucun livre trouvé.', 'er-librairie' ),
 					'retirer'      => __( 'Retirer', 'er-librairie' ),
+					'enAvant'      => __( 'Mettre en avant sur la page du livre', 'er-librairie' ),
 					'langues'      => __( 'langues', 'er-librairie' ),
 					'ici'          => __( 'cet article', 'er-librairie' ),
 					'traduit'      => __( 'ouvrir', 'er-librairie' ),

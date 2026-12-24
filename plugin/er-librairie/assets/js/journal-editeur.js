@@ -176,6 +176,18 @@
 		var ecrire = function ( liste ) {
 			editerMeta( 'er_livres', liste.join( ',' ) );
 		};
+		// « Mettre en avant sur la page du livre » (la piste A de la page d'un livre, 24 déc. 2026) : l'article y prend la
+		// place de la scène, sous la présentation. La méta er_en_avant : les identifiants des livres.
+		var enAvant = ( props.a.meta.er_en_avant || [] ).map( Number );
+		var avancer = function ( id, oui ) {
+			var liste = enAvant.filter( function ( x ) {
+				return x !== id;
+			} );
+			if ( oui ) {
+				liste.push( id );
+			}
+			editerMeta( 'er_en_avant', liste );
+		};
 		return el( 'div', { className: 'er-fiche__livres' },
 			el( 'ul', { className: 'er-fiche__lignes' }, refs.map( function ( r ) {
 				var l = livres.filter( function ( x ) {
@@ -183,7 +195,12 @@
 				} )[ 0 ];
 				return el( 'li', { key: r },
 					l && l.image ? el( 'img', { className: 'er-fiche__couv', src: l.image, alt: '' } ) : el( 'span', { className: 'er-fiche__picto est-livre' }, el( Picto, { nom: 'livre' } ) ),
-					el( 'span', { className: 'er-fiche__mots' }, el( 'span', null, l ? l.titre : r ), l && l.auteurs ? el( 'span', { className: 'er-fiche__discret' }, l.auteurs ) : null ),
+					el( 'span', { className: 'er-fiche__mots' }, el( 'span', null, l ? l.titre : r ), l && l.auteurs ? el( 'span', { className: 'er-fiche__discret' }, l.auteurs ) : null,
+						l && l.id ? el( 'label', { className: 'er-fiche__avant' },
+							el( 'input', { type: 'checkbox', checked: enAvant.indexOf( Number( l.id ) ) >= 0, onChange: function ( e ) {
+								avancer( Number( l.id ), e.target.checked );
+							} } ),
+							M.enAvant ) : null ),
 					el( 'button', { type: 'button', className: 'er-fiche__retirer', 'aria-label': M.retirer + ' : ' + ( l ? l.titre : r ), onClick: function () {
 						ecrire( refs.filter( function ( x ) {
 							return x !== r;
