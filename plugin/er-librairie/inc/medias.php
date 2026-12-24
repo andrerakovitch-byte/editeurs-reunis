@@ -652,7 +652,48 @@ function er_media_bloc_liste( $genre ) {
  * sauf si le manifeste dit « format » : « horizontal » (un entretien filmé couché). Elle arrive avec ses versions
  * sous-titrées, une par langue (« versions »), ou seule et sans sous-titres (« video ») : sa page écrit alors le
  * texte sous l'image (les surtitres).
+ *
+ * Le même paquet porte des épisodes de podcast (24 déc. 2026, « Les podcasts à livre ouvert ») : une entrée de genre
+ * « podcast » et son fichier son (« son »). Un épisode déjà au site par SoundCloud garde sa fiche, qui reçoit le fichier.
  */
+
+/**
+ * Met un fichier du paquet dans la médiathèque, attaché à son contenu.
+ *
+ * @param string $source  Le fichier.
+ * @param string $nom     Son nom dans la médiathèque, sans extension.
+ * @param string $legende Son titre.
+ * @param int    $id      Le contenu.
+ * @return int|WP_Error La pièce jointe.
+ */
+function er_media_poser_fichier( $source, $nom, $legende, $id ) {
+	if ( ! is_readable( $source ) ) {
+		return new WP_Error( 'er_videos', 'Fichier introuvable : ' . $source );
+	}
+	require_once ABSPATH . 'wp-admin/includes/file.php';
+	require_once ABSPATH . 'wp-admin/includes/media.php';
+	require_once ABSPATH . 'wp-admin/includes/image.php';
+	// media_handle_sideload déplace le fichier : on lui en donne une copie.
+	$copie = wp_tempnam( $source );
+	copy( $source, $copie );
+	return media_handle_sideload(
+		array(
+			'name'     => $nom . '.' . strtolower( pathinfo( $source, PATHINFO_EXTENSION ) ),
+			'tmp_name' => $copie,
+		),
+		$id,
+		$legende
+	);
+}
+
+/**
+ * Un lien vers un fichier son (mp3, m4a…), que la barre d'écoute sait jouer ; pas une page (SoundCloud, Spotify).
+ *
+ * @param string $url Le lien.
+ */
+function er_media_est_un_son( $url ) {
+	return (bool) preg_match( '/\.(mp3|m4a|aac|ogg|oga|opus|wav)$/i', (string) wp_parse_url( (string) $url, PHP_URL_PATH ) );
+}
 
 /**
  * Pose une vidéo sous-titrée (un Reel, ou une vidéo couchée), ses versions sous-titrées et son affiche.
@@ -682,9 +723,6 @@ function er_media_poser_verticale( $v, $dossier, $date ) {
 	if ( $deja ) {
 		return 'déjà là (' . $deja[0] . '), laissée telle quelle';
 	}
-	require_once ABSPATH . 'wp-admin/includes/file.php';
-	require_once ABSPATH . 'wp-admin/includes/media.php';
-	require_once ABSPATH . 'wp-admin/includes/image.php';
 
 	$titre = (string) $v['titre'];
 	$id    = wp_insert_post(
@@ -713,21 +751,7 @@ function er_media_poser_verticale( $v, $dossier, $date ) {
 		return $erreur;
 	};
 	$poser = function ( $fichier, $nom, $legende ) use ( $id, $dossier, &$poses ) {
-		$source = trailingslashit( $dossier ) . basename( (string) $fichier );
-		if ( ! is_readable( $source ) ) {
-			return new WP_Error( 'er_videos', 'Fichier introuvable : ' . $source );
-		}
-		// media_handle_sideload déplace le fichier : on lui en donne une copie.
-		$copie = wp_tempnam( $source );
-		copy( $source, $copie );
-		$piece = media_handle_sideload(
-			array(
-				'name'     => $nom . '.' . strtolower( pathinfo( $source, PATHINFO_EXTENSION ) ),
-				'tmp_name' => $copie,
-			),
-			$id,
-			$legende
-		);
+		$piece = er_media_poser_fichier( trailingslashit( $dossier ) . basename( (string) $fichier ), $nom, $legende, $id );
 		if ( ! is_wp_error( $piece ) ) {
 			$poses[] = (int) $piece;
 		}
@@ -787,6 +811,133 @@ function er_media_poser_verticale( $v, $dossier, $date ) {
 }
 
 /**
+ * Les champs qu'une entrée du manifeste donne à la fiche d'un épisode : toujours le titre, et l'adresse qui en vient ;
+ * la présentation seulement si la fiche n'en a pas (on ne reprend pas un texte écrit au back-office) ; la date de
+ * parution seulement si on ne la connaissait pas (une piste de SoundCloud a reçu celle de son import).
+ *
+ * @param array  $v           L'entrée : { titre, texte, date (« 2020-11-18 17:28:10 », heure du site) }.
+ * @param string $contenu     Le texte de la fiche, '' pour un épisode neuf.
+ * @param bool   $date_connue La date de la fiche est-elle celle de la parution ?
+ * @return array Pour wp_insert_post() ou wp_update_post().
+ */
+function er_media_champs_episode( $v, $contenu, $date_connue ) {
+	$titre  = (string) $v['titre'];
+	$champs = array(
+		'post_title' => $titre,
+		'post_name'  => sanitize_title( $titre ),
+	);
+	if ( '' === trim( wp_strip_all_tags( $contenu ) ) && ! empty( $v['texte'] ) ) {
+		$blocs = '';
+		foreach ( preg_split( '/\R{2,}/', trim( (string) $v['texte'] ) ) as $p ) {
+			$blocs .= '<!-- wp:paragraph --><p>' . esc_html( trim( $p ) ) . '</p><!-- /wp:paragraph -->';
+		}
+		$champs['post_content'] = $blocs;
+	}
+	if ( ! $date_connue && ! empty( $v['date'] ) ) {
+		$champs['post_date']     = (string) $v['date'];
+		$champs['post_date_gmt'] = get_gmt_from_date( (string) $v['date'] );
+	}
+	return $champs;
+}
+
+/**
+ * Pose un épisode de podcast : son fichier son dans la médiathèque, puis sa fiche. L'épisode se reconnaît à son
+ * identifiant (er_ident) : s'il est déjà au site par SoundCloud (« soundcloud:… »), sa fiche reste la même, avec sa
+ * série et ses étiquettes, et son ancienne adresse mène à la nouvelle ; elle reçoit le fichier à la place du lien, et se
+ * joue alors dans la barre d'écoute, sur sa page en gros plan. Une fiche qui a déjà son fichier n'est pas touchée.
+ *
+ * @param array  $v       { ident, titre, texte, serie, date, duree (secondes), son, nom (du fichier) }.
+ * @param string $dossier Le dossier des fichiers.
+ * @param string $date    La date d'un épisode neuf dont le manifeste ne dit pas la parution.
+ * @return string|WP_Error Ce qui a été fait.
+ */
+function er_media_poser_episode( $v, $dossier, $date ) {
+	$ident = sanitize_text_field( (string) ( $v['ident'] ?? '' ) );
+	$son   = basename( (string) ( $v['son'] ?? '' ) );
+	if ( '' === $ident || empty( $v['titre'] ) || ! er_media_est_un_son( '/' . $son ) ) {
+		return new WP_Error( 'er_videos', 'Entrée incomplète : ' . $ident );
+	}
+	$deja = get_posts(
+		array(
+			'post_type'   => 'er_media',
+			'post_status' => 'any',
+			'meta_key'    => 'er_ident', // phpcs:ignore WordPress.DB.SlowDBQuery
+			'meta_value'  => $ident, // phpcs:ignore WordPress.DB.SlowDBQuery
+			'numberposts' => 1,
+			'lang'        => '',
+		)
+	);
+	$neuf = ! $deja;
+	if ( $neuf ) {
+		$id = wp_insert_post(
+			wp_slash(
+				array_merge(
+					array(
+						'post_type'   => 'er_media',
+						'post_status' => 'draft',
+						'post_date'   => $date,
+					),
+					er_media_champs_episode( $v, '', false )
+				)
+			),
+			true
+		);
+		if ( is_wp_error( $id ) ) {
+			return $id;
+		}
+	} else {
+		$id    = (int) $deja[0]->ID;
+		$liens = er_media_liens( $id );
+		if ( $liens && er_media_est_un_son( $liens[0][1] ) ) {
+			return 'a déjà son fichier (' . $id . '), laissé tel quel';
+		}
+	}
+
+	$nom   = sanitize_title( (string) ( $v['nom'] ?? '' ) );
+	$piece = er_media_poser_fichier( trailingslashit( $dossier ) . $son, '' !== $nom ? $nom : sanitize_title( (string) $v['titre'] ), (string) $v['titre'], $id );
+	$lien  = is_wp_error( $piece ) ? '' : (string) wp_get_attachment_url( $piece );
+	if ( '' === $lien ) {
+		if ( $neuf ) {
+			wp_delete_post( $id, true );
+		}
+		return is_wp_error( $piece ) ? $piece : new WP_Error( 'er_videos', 'Le fichier n’a pas d’adresse : ' . $son );
+	}
+
+	// Le fichier est en place : la fiche peut changer.
+	$secondes = (float) ( $v['duree'] ?? 0 );
+	if ( $secondes <= 0 ) {
+		$infos    = wp_get_attachment_metadata( $piece );
+		$secondes = (float) ( $infos['length'] ?? 0 );
+	}
+	update_post_meta( $id, 'er_lien', $lien );
+	update_post_meta( $id, 'er_genre', 'podcast' );
+	update_post_meta( $id, 'er_duree', $secondes > 0 ? (string) max( 1, (int) round( $secondes / 60 ) ) : '' );
+	if ( $neuf ) {
+		update_post_meta( $id, 'er_ident', $ident );
+		if ( ! empty( $v['serie'] ) ) {
+			wp_set_object_terms( $id, (string) $v['serie'], 'er_serie' );
+		}
+		if ( function_exists( 'pll_set_post_language' ) ) {
+			pll_set_post_language( $id, 'fr' );
+		}
+		if ( function_exists( 'er_etiqueter' ) && function_exists( 'er_evt_auteurs_connus' ) ) {
+			er_etiqueter( $id, $v['titre'] . ' ' . (string) ( $v['texte'] ?? '' ), er_evt_auteurs_connus() );
+		}
+		$champs = array( 'post_status' => 'publish' );
+	} else {
+		$champs = er_media_champs_episode( $v, (string) $deja[0]->post_content, '1' === (string) get_post_meta( $id, 'er_date_connue', true ) );
+	}
+	$fait = wp_update_post( wp_slash( array_merge( array( 'ID' => $id ), $champs ) ), true );
+	if ( is_wp_error( $fait ) ) {
+		return $fait;
+	}
+	if ( ! empty( $v['date'] ) ) {
+		update_post_meta( $id, 'er_date_connue', '1' );
+	}
+	return ( $neuf ? 'créé' : 'sa fiche a reçu le fichier' ) . ' (' . $id . '), ' . get_post_field( 'post_name', $id );
+}
+
+/**
  * Le format d'une vidéo du manifeste : « vertical » (un Reel, par défaut), ou rien pour une vidéo couchée.
  *
  * @param array $v L'entrée du manifeste.
@@ -797,8 +948,8 @@ function er_media_format_du_manifeste( $v ) {
 
 if ( defined( 'WP_CLI' ) && WP_CLI ) {
 	/**
-	 * Pose les vidéos sous-titrées d'un dossier : wp er videos importer <dossier> (son manifeste.json, les vidéos et les
-	 * affiches).
+	 * Pose les vidéos sous-titrées et les épisodes de podcast d'un dossier : wp er videos importer <dossier> (son
+	 * manifeste.json, les vidéos, les affiches et les sons).
 	 *
 	 * @param array $args Le dossier.
 	 */
@@ -817,7 +968,8 @@ if ( defined( 'WP_CLI' ) && WP_CLI ) {
 			$date = current_time( 'mysql' );
 			$rate = 0;
 			foreach ( $manifeste as $v ) {
-				$fait = er_media_poser_verticale( (array) $v, $dossier, $date );
+				$v    = (array) $v;
+				$fait = 'podcast' === ( $v['genre'] ?? '' ) ? er_media_poser_episode( $v, $dossier, $date ) : er_media_poser_verticale( $v, $dossier, $date );
 				if ( is_wp_error( $fait ) ) {
 					WP_CLI::warning( ( $v['ident'] ?? '?' ) . ' : ' . $fait->get_error_message() );
 					++$rate;
@@ -826,9 +978,9 @@ if ( defined( 'WP_CLI' ) && WP_CLI ) {
 				WP_CLI::log( ( $v['ident'] ?? '?' ) . ' : ' . $fait );
 			}
 			if ( $rate ) {
-				WP_CLI::error( $rate . ' vidéo(s) non posée(s).' );
+				WP_CLI::error( $rate . ' vidéo(s) ou épisode(s) non posé(s).' );
 			}
-			WP_CLI::success( 'Vidéos posées.' );
+			WP_CLI::success( 'Vidéos et épisodes posés.' );
 		}
 	);
 

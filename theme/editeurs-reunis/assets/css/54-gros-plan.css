@@ -139,6 +139,7 @@
 .er-gp-titre { grid-row: 4; grid-column: 2 / 6; align-self: end; }
 .er-gp-sur { margin-bottom: 12px !important; font-size: 0.8125rem; line-height: 1.35; color: rgba(254, 252, 248, 0.68); }
 .er-gp-h1 {
+	color: var(--er-gp-blanc); /* Sinon le noir de tous les titres (theme.json), invisible sur l'aplat. */
 	font-family: var(--er-gp-gar);
 	font-size: 2.125rem;
 	font-weight: 400;

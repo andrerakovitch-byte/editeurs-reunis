@@ -355,6 +355,10 @@ function get_the_post_thumbnail( $p, $taille = '', $attributs = array() ) {
 	$id = is_object( $p ) ? $p->ID : (int) $p;
 	return $GLOBALS['er_test_affiches'][ $id ] ?? '';
 }
+// Une date du site (l'heure de Paris) en temps universel, comme WordPress pour post_date_gmt.
+function get_gmt_from_date( $date, $format = 'Y-m-d H:i:s' ) {
+	return ( new DateTimeImmutable( $date, new DateTimeZone( 'Europe/Paris' ) ) )->setTimezone( new DateTimeZone( 'UTC' ) )->format( $format );
+}
 defined( 'DAY_IN_SECONDS' ) || define( 'DAY_IN_SECONDS', 86400 );
 // La page d'une rencontre (inc/rencontre.php) : les métas qu'on écrit, le chapô, les liens.
 if ( ! function_exists( 'get_transient' ) ) {

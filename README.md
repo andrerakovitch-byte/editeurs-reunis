@@ -582,6 +582,16 @@ Toutes arrivent par un paquet `videos-…` (une publication du dépôt, `wp er v
 `"format": "horizontal"` marque une vidéo couchée, `"versions"` donne les versions sous-titrées et `"video"` la vidéo
 seule d'une vidéo longue. `wp er videos retirer <slug>` met une vidéo à la corbeille (une ancienne, remplacée).
 
+**Les épisodes de podcast** se jouent dans la barre d'écoute et ont leur page en gros plan dès que leur lien est un
+fichier son (mp3, m4a…) ; un lien SoundCloud garde le lecteur de SoundCloud. Les dix épisodes des « Podcasts à livre
+ouvert », venus de SoundCloud, ont leur fichier dans la médiathèque depuis le 24 décembre 2026. Ils arrivent par le même
+paquet : une entrée `"genre": "podcast"`, avec `"son"` (le fichier), `"nom"` (son nom dans la médiathèque), `"titre"`
+(« Épisode 1 : … »), `"texte"`, `"date"` (la parution, à l'heure de Paris), `"duree"` (en secondes), `"serie"` et
+`"ident"`. Si la fiche existe (le même `er_ident`), elle est complétée : le titre et l'adresse changent, l'ancienne
+adresse mène à la nouvelle, un texte ou une date déjà saisis restent. Une fiche qui a son fichier n'est plus touchée.
+Le paquet peut aussi être une branche temporaire `videos-…`, le manifeste et les fichiers à sa racine : lancer alors
+« Déployer chez Kinsta » avec son nom dans « videos » ; la branche est effacée à la fin.
+
 Pour YouTube et les réseaux, hors du site : les versions sous-titrées dans l'image (le cartouche nuit, en Garamond) et
 les vignettes. Une vignette, comme le carton de présentation au début d'une vidéo, porte toujours le logo
 « Centre Soljenitsyne » en grand, en Garamond, sous le titre, qui reste l'information principale (André, 3 déc. 2026).

@@ -178,3 +178,68 @@ function test_une_video_dont_le_texte_est_dans_la_langue_n_a_pas_la_mention() {
 	egal( 'Sergei Guriev, a reader of Solzhenitsyn', $parties['title'], 'le titre de l’onglet' );
 	unset( $GLOBALS['er_test_id'], $GLOBALS['er_test_page'] );
 }
+
+/* Les épisodes de podcast d'un paquet (wp er videos importer) -------------------------------------------------- */
+
+function test_un_fichier_son_n_est_pas_une_page() {
+	vrai( er_media_est_un_son( 'https://exemple.org/uploads/a-livre-ouvert-01.mp3' ), 'un mp3' );
+	vrai( er_media_est_un_son( 'https://exemple.org/333270.MP3?jeton=1' ), 'en capitales, avec une requête' );
+	vrai( ! er_media_est_un_son( 'https://soundcloud.com/editeursreunis/episode-4-linstruction' ), 'une page de SoundCloud' );
+	vrai( ! er_media_est_un_son( 'https://exemple.org/entretien.mp4' ), 'une vidéo' );
+}
+
+function test_la_fiche_d_un_episode_de_soundcloud_se_complete() {
+	$champs = er_media_champs_episode(
+		array(
+			'titre' => 'Épisode 1 : Le Triton de l’Archipel',
+			'texte' => "Que vient faire un triton au goulag ?\n\nLes camps & leurs récits.",
+			'date'  => '2020-11-18 17:28:10',
+		),
+		'',
+		false
+	);
+	egal( 'Épisode 1 : Le Triton de l’Archipel', $champs['post_title'] );
+	egal( sanitize_title( 'Épisode 1 : Le Triton de l’Archipel' ), $champs['post_name'], 'l’adresse suit le titre' );
+	egal(
+		'<!-- wp:paragraph --><p>Que vient faire un triton au goulag ?</p><!-- /wp:paragraph --><!-- wp:paragraph --><p>Les camps &amp; leurs récits.</p><!-- /wp:paragraph -->',
+		$champs['post_content'],
+		'un bloc par paragraphe'
+	);
+	egal( array( '2020-11-18 17:28:10', '2020-11-18 16:28:10' ), array( $champs['post_date'], $champs['post_date_gmt'] ), 'la date de parution, et en temps universel' );
+}
+
+function test_ce_que_l_equipe_a_ecrit_dans_la_fiche_reste() {
+	$champs = er_media_champs_episode(
+		array(
+			'titre' => 'Épisode 4 : L’instruction',
+			'texte' => 'Une présentation du paquet.',
+			'date'  => '2020-12-02 16:47:06',
+		),
+		'<!-- wp:paragraph --><p>Une présentation écrite au back-office.</p><!-- /wp:paragraph -->',
+		true
+	);
+	egal( array( 'post_title', 'post_name' ), array_keys( $champs ), 'ni le texte ni la date' );
+}
+
+function test_un_episode_qui_a_son_fichier_n_est_pas_repris() {
+	er_test_article(
+		911,
+		array(
+			'post_type' => 'er_media',
+			'metas'     => array(
+				'er_ident' => 'soundcloud:episode-4-linstruction',
+				'er_lien'  => 'https://exemple.org/uploads/a-livre-ouvert-04.mp3',
+			),
+		)
+	);
+	$GLOBALS['er_test_get_posts'] = array( get_post( 911 ) );
+	$entree                       = array(
+		'ident' => 'soundcloud:episode-4-linstruction',
+		'titre' => 'Épisode 4 : L’instruction',
+		'son'   => 'a-livre-ouvert-04.mp3',
+	);
+	egal( 'a déjà son fichier (911), laissé tel quel', er_media_poser_episode( $entree, '/tmp', '2026-12-24 09:00:00' ) );
+	unset( $GLOBALS['er_test_get_posts'] );
+	vrai( is_wp_error( er_media_poser_episode( array_merge( $entree, array( 'son' => 'manifeste.json' ) ), '/tmp', '' ) ), 'sans fichier son : refusé' );
+	vrai( is_wp_error( er_media_poser_episode( array_merge( $entree, array( 'ident' => '' ) ), '/tmp', '' ) ), 'sans identifiant : refusé' );
+}
