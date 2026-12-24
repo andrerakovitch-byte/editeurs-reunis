@@ -1,0 +1,542 @@
+/* --------------------------------------------------------------------------
+   La page d'un livre en piste A, l'index (Figma, « La page d'un livre — L'Archipel (24 décembre) », retenue le 24 déc.
+   2026), par-dessus 38-fiche-c.css, 39-fiche-bas.css et 58-fiche-editions.css.
+   La tête : les mentions au-dessus du titre (l'éditeur, l'année, la langue, les pages), le titre français sous un
+   titre russe, l'auteur souligné, le prix et « Ajouter au panier » côte à côte, à angles droits, puis le stock et le
+   retrait ; les éditions en cartes, celle de la page cernée de noir.
+   La scène : un encart sobre, sur le beige de la bande de la couverture : l'article mis en avant (son image, son
+   titre, sa signature, son chapô), le passage d'une vidéo qui nomme le livre (la vidéo sans le son, les lignes de son
+   texte qui défilent, la phrase entendue soulignée de pervenche), la maison et sa collection (les livres en cartes,
+   le cadre de la couverture en clair), la rencontre consacrée au livre (la date fait l'image).
+   « Autour de… » : l'index en lignes entre des filets, groupées sous leur titre ; à droite, collée, l'image de la ligne
+   survolée ou la vidéo qu'on a lancée. « D'un livre à l'autre » : la rangée qui défile, chaque raison sous son titre et
+   son filet, le trait et les deux flèches en bas. Le contenu : er-librairie/inc/fiche-tete.php, fiche-autour.php,
+   fiche-rangee.php, editions.php ; le jeu : assets/js/fiche-livre.js.
+   -------------------------------------------------------------------------- */
+
+.er-fiche-c {
+	--er-fa-gar: "EB Garamond", Garamond, "Times New Roman", serif;
+	--er-fa-beige: #F3F2EE;
+	--er-fa-pale: #8C8C87;
+}
+
+/* La tête ------------------------------------------------------------------------------------------------------- */
+
+.er-fiche-c .er-fiche-mentions {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	margin: 0 0 12px !important;
+	font-size: 0.8125rem;
+	line-height: 1.4;
+	color: var(--wp--preset--color--discret);
+}
+.er-fiche-c .er-fiche-mentions > * + *::before { content: "·"; margin: 0 0.7em; color: var(--wp--preset--color--discret); }
+.er-fiche-c .er-fiche-mentions a { color: inherit; text-decoration: none; }
+.er-fiche-c .er-fiche-mentions a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.er-fiche-c .er-fiche-mentions__mention--nouveaute { color: var(--wp--preset--color--accent-texte) !important; }
+
+/* Sous un titre russe, son titre français : en Garamond italique, en gris pâle, comme l'autre alphabet ailleurs. */
+.er-fiche-c .er-fiche-glose {
+	margin: clamp(4px, 0.6vw, 10px) auto 0 !important;
+	font-family: var(--er-fa-gar);
+	-webkit-font-smoothing: auto;
+	-moz-osx-font-smoothing: auto;
+	font-size: clamp(1.375rem, 2.5vw, 2.25rem);
+	font-style: italic;
+	font-weight: 400;
+	line-height: 1.1;
+	text-align: center;
+	color: var(--er-fa-pale);
+	text-wrap: balance;
+}
+.er-fiche-c .er-fiche-tete .er-fiche-auteur a {
+	text-decoration: underline;
+	text-decoration-thickness: 1px;
+	text-underline-offset: 0.24em;
+}
+
+/* Le prix et le bouton côte à côte ; le stock et le retrait dessous. */
+.er-fiche-c .er-fiche-achat {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: center;
+	gap: 12px 24px;
+	margin: 32px 0 0 !important;
+}
+.er-fiche-c .er-fiche-achat > * { margin: 0 !important; }
+.er-fiche-c .er-fiche-achat .er-fiche-prix { font-size: 1.625rem; }
+.er-fiche-c .er-fiche-achat .er-fiche-panier form.cart { margin: 0 !important; }
+.er-fiche-c .er-fiche-panier .single_add_to_cart_button,
+.woocommerce .er-fiche-c .er-fiche-panier button.button.alt,
+.er-fiche-bandeau__achat .er-carte__ajouter { border-radius: 0 !important; }
+.er-fiche-c .er-fiche-dispo { margin: 16px 0 0 !important; font-size: 0.8125rem; line-height: 1.5; color: var(--wp--preset--color--encre-2); }
+.er-fiche-c .er-fiche-retrait { margin: 4px auto 0 !important; max-width: 40rem; font-size: 0.8125rem; line-height: 1.5; text-align: center; color: var(--wp--preset--color--discret); }
+
+/* Les éditions, en cartes ----------------------------------------------------------------------------------------- */
+
+.er-fiche-c .er-editions { max-width: none; margin: 56px auto 0; padding-top: 0; border-top: 0; }
+.er-fiche-c .er-editions__titre { margin: 0 0 16px; font-size: 0.8125rem; font-weight: 600; color: var(--wp--preset--color--contrast); }
+.er-fiche-c .er-editions__titre em { font-style: italic; }
+.er-fiche-c .er-editions__liste { gap: 12px; }
+.er-fiche-c .er-editions__lien {
+	display: grid;
+	grid-template-columns: 48px minmax(0, 1fr);
+	column-gap: 14px;
+	align-items: start;
+	box-sizing: border-box;
+	width: 312px;
+	max-width: none;
+	height: 100%;
+	padding: 14px 16px;
+	border: 1px solid var(--wp--preset--color--filet);
+	background: var(--wp--preset--color--base);
+	transition: border-color 0.2s ease;
+}
+.er-fiche-c a.er-editions__lien:is(:hover, :focus-visible) { border-color: var(--wp--preset--color--contrast); }
+.er-fiche-c .er-editions__livre.est-ici .er-editions__lien { padding: 13.5px 15.5px; border: 1.5px solid var(--wp--preset--color--contrast); }
+.er-fiche-c .er-editions__couv { width: 48px; }
+.er-fiche-c .er-editions__couv .er-couverture-typo { width: 48px; }
+.er-fiche-c .er-editions__mots { gap: 1px; font-size: 0.8125rem; line-height: 1.4; }
+.er-fiche-c .er-editions__etiquette { font-size: 0.75rem; color: var(--wp--preset--color--discret); }
+.er-fiche-c .er-editions__nom {
+	margin: 2px 0 1px;
+	font-family: var(--er-fa-gar);
+	-webkit-font-smoothing: auto;
+	-moz-osx-font-smoothing: auto;
+	font-size: 1.0625rem;
+	font-style: italic;
+	line-height: 1.15;
+	color: var(--wp--preset--color--contrast);
+}
+.er-fiche-c a.er-editions__lien:is(:hover, :focus-visible) .er-editions__nom { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.er-fiche-c .er-editions__parution { font-weight: 400; color: var(--wp--preset--color--encre-2); }
+.er-fiche-c a.er-editions__lien:is(:hover, :focus-visible) .er-editions__parution { text-decoration: none; }
+.er-fiche-c .er-editions__details { font-size: 0.8125rem; color: var(--wp--preset--color--discret); }
+.er-fiche-c .er-editions__prix { margin-top: 4px; }
+.er-fiche-c .er-editions__oeuvre { margin-top: 18px; }
+
+/* La présentation reprise d'une autre édition : sa source, en petit. */
+.er-fiche-c .er-fiche-resume p.er-fiche-resume__source {
+	margin-top: 18px !important;
+	font-family: var(--wp--preset--font-family--inter);
+	font-size: 0.8125rem;
+	line-height: 1.5;
+	letter-spacing: 0;
+	text-align: left;
+	-webkit-hyphens: manual;
+	hyphens: manual;
+	color: var(--wp--preset--color--discret);
+}
+.er-fiche-c .er-fiche-resume__source a { color: inherit; }
+
+/* Les livres en carte habituelle (la rangée, la scène de la maison) ---------------------------------------------------- */
+
+.er-rangee__livre { flex: none; width: 200px; margin: 0; scroll-snap-align: start; }
+.er-rangee__livre > a { display: flex; flex-direction: column; color: inherit; text-decoration: none; }
+.er-rangee__case { display: flex; align-items: center; justify-content: center; height: 240px; background: var(--er-fa-beige, #F3F2EE); }
+.er-rangee__case img { display: block; width: auto !important; height: 76% !important; max-width: 72%; object-fit: contain; box-shadow: var(--er-ombre-livre); }
+.er-rangee__case .er-couverture-typo { width: auto; height: 76%; max-width: 72%; }
+.er-rangee__titre {
+	margin-top: 14px;
+	padding-right: 8px;
+	font-family: var(--er-fa-gar, "EB Garamond", Garamond, serif);
+	-webkit-font-smoothing: auto;
+	-moz-osx-font-smoothing: auto;
+	font-size: 1.1875rem;
+	font-style: italic;
+	line-height: 1.12;
+	text-wrap: balance;
+}
+.er-rangee__glose,
+.er-rangee__auteur { margin-top: 6px; padding-right: 8px; font-size: 0.875rem; line-height: 1.35; color: var(--wp--preset--color--discret); }
+.er-rangee__glose { font-style: italic; }
+.er-rangee__livre :is(.er-reco-prix, .er-reco-epuise) { display: block; margin-top: 6px; font-size: 0.875rem; font-weight: 400; color: var(--wp--preset--color--encre-2); }
+.er-rangee__livre > a:is(:hover, :focus-visible) .er-rangee__titre { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+
+/* La scène -------------------------------------------------------------------------------------------------------- */
+
+.er-fiche-c > .er-scene {
+	margin: 0 !important;
+	padding: 88px var(--wp--style--root--padding-right) 80px var(--wp--style--root--padding-left);
+	background: var(--er-fa-beige);
+}
+.er-scene__g {
+	display: grid;
+	grid-template-columns: 520px minmax(0, 1fr);
+	column-gap: clamp(40px, 5.6vw, 80px);
+	align-items: center;
+}
+.er-scene__texte { max-width: 760px; }
+.er-scene--passage.est-debout .er-scene__g,
+.er-scene--passage.est-audio .er-scene__g,
+.er-scene--rencontre .er-scene__g { grid-template-columns: 300px minmax(0, 1fr); }
+.er-scene--maison .er-scene__g { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: start; }
+.er-scene--maison .er-scene__texte { max-width: none; }
+.er-scene__sur { margin: 0 0 14px; font-size: 0.8125rem; line-height: 1.4; color: var(--wp--preset--color--discret); }
+.er-scene__titre {
+	margin: 0;
+	font-family: var(--er-fa-gar);
+	-webkit-font-smoothing: auto;
+	-moz-osx-font-smoothing: auto;
+	font-size: clamp(1.625rem, 2.35vw, 2.125rem);
+	font-weight: 400;
+	line-height: 1.12;
+	letter-spacing: -0.01em;
+	text-wrap: pretty;
+}
+.er-scene__titre a { color: inherit; text-decoration: none; }
+.er-scene__titre a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.16em; }
+.er-scene__titre em em,
+.er-autour__ligne-titre em em { font-style: normal; }
+.er-scene__meta { margin: 12px 0 0; font-size: 0.875rem; line-height: 1.5; color: var(--wp--preset--color--encre-2); }
+.er-scene__chapo { margin: 18px 0 0; font-size: 1.1875rem; font-weight: 500; line-height: 1.42; color: var(--wp--preset--color--encre-2); }
+.er-scene__lien { margin: 24px 0 0; font-size: 0.9375rem; font-weight: 500; line-height: 1.4; }
+.er-scene__lien + .er-scene__lien { margin-top: 10px; }
+.er-scene__lien a { color: var(--wp--preset--color--contrast); text-decoration: none; }
+.er-scene__lien a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.er-scene__image { margin: 0; }
+.er-scene__image img { display: block; width: 100%; height: auto; }
+.er-scene__image figcaption { margin-top: 10px; font-size: 0.78125rem; line-height: 1.45; color: var(--wp--preset--color--discret); }
+
+/* La rencontre : la date fait l'image. */
+.er-scene__date {
+	margin: 0;
+	font-family: var(--er-fa-gar);
+	-webkit-font-smoothing: auto;
+	-moz-osx-font-smoothing: auto;
+	font-size: clamp(3rem, 5.6vw, 5rem);
+	font-weight: 400;
+	line-height: 1;
+	letter-spacing: -0.02em;
+}
+.er-scene__date span { display: block; }
+
+/* La maison : son nom en grand, ce qu'elle est, ses deux liens ; à droite, les livres de sa collection. */
+.er-scene__maison {
+	margin: 4px 0 0;
+	font-family: var(--er-fa-gar);
+	-webkit-font-smoothing: auto;
+	-moz-osx-font-smoothing: auto;
+	font-size: clamp(2.5rem, 4.4vw, 3.75rem);
+	font-weight: 400;
+	line-height: 1;
+	letter-spacing: -0.02em;
+}
+.er-scene__phrase { margin: 18px 0 0; max-width: 30em; font-size: 0.9375rem; line-height: 1.55; color: var(--wp--preset--color--encre-2); }
+.er-scene__collection {
+	margin: 0 0 18px;
+	font-family: var(--wp--preset--font-family--inter);
+	font-size: 0.875rem;
+	font-style: normal;
+	font-weight: 600;
+	line-height: 1.4;
+	letter-spacing: 0;
+}
+.er-scene__collection em { font-style: italic; }
+.er-scene__livres { display: flex; flex-wrap: wrap; gap: 24px 16px; margin: 0; padding: 0; list-style: none; }
+.er-scene__livres .er-rangee__livre { width: 168px; }
+/* Sur la bande beige, les fonds s'inversent : le cadre de la couverture en clair. */
+.er-scene .er-rangee__case { height: 210px; background: var(--wp--preset--color--base); }
+
+/* Les lecteurs sobres (la scène, la colonne de l'index) ------------------------------------------------------------ */
+
+.er-lecteur__cadre { position: relative; overflow: hidden; background: var(--wp--preset--color--contrast); }
+.er-lecteur__cadre.est-debout { width: 300px; max-width: 100%; aspect-ratio: 9 / 16; }
+.er-lecteur__cadre.est-couche { width: 100%; aspect-ratio: 16 / 9; }
+.er-lecteur__cadre.est-carre { width: 300px; max-width: 100%; aspect-ratio: 1; background: var(--wp--preset--color--pierre); }
+.er-lecteur__cadre > video,
+.er-lecteur__cadre > img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; }
+/* Un voile, en bas, pour que les pictos se lisent sur toutes les images. */
+.er-lecteur__cadre::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	background: linear-gradient(to top, rgba(0, 0, 0, 0.32), rgba(0, 0, 0, 0) 22%);
+	pointer-events: none;
+}
+.er-lecteur__bouton {
+	position: absolute;
+	bottom: 8px;
+	z-index: 1;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 36px;
+	height: 36px;
+	padding: 0;
+	border: 0;
+	background: none;
+	color: #FEFCF8;
+	cursor: pointer;
+	filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.45));
+}
+.er-lecteur__bouton:focus-visible { outline: 2px solid var(--wp--preset--color--accent); outline-offset: 0; }
+.er-lecteur__pause { left: 6px; }
+.er-lecteur__son { right: 6px; }
+.er-lecteur__pause .er-picto--lire,
+.er-lecteur__pause.est-arrete .er-picto--pause,
+.er-lecteur__son .er-picto--son,
+.er-lecteur__son[aria-pressed="true"] .er-picto--muet { display: none; }
+.er-lecteur__pause.est-arrete .er-picto--lire,
+.er-lecteur__son[aria-pressed="true"] .er-picto--son { display: block; }
+/* Un podcast : le bouton au milieu de son image, sur un rond sombre. */
+.est-carre .er-lecteur__pause {
+	inset: 50% auto auto 50%;
+	width: 64px;
+	height: 64px;
+	border-radius: 50%;
+	background: rgba(28, 28, 28, 0.74);
+	transform: translate(-50%, -50%);
+	filter: none;
+}
+.er-lecteur__trait { position: absolute; right: 0; bottom: 0; left: 0; z-index: 1; height: 2px; background: rgba(254, 252, 248, 0.35); }
+.er-lecteur__trait > span { display: block; width: 0; height: 100%; background: #FEFCF8; transition: width 0.25s linear; }
+
+/* Les lignes du texte, qui défilent avec la voix : la phrase entendue soulignée de pervenche, les précédentes en gris. */
+.er-lecteur__defile {
+	position: relative;
+	height: 150px;
+	margin-top: 14px;
+	overflow: hidden;
+	font-family: var(--er-fa-gar);
+	-webkit-font-smoothing: auto;
+	-moz-osx-font-smoothing: auto;
+	font-size: 1.375rem;
+	line-height: 1.5;
+	color: var(--wp--preset--color--contrast);
+	-webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 20%, #000 80%, transparent 100%);
+	mask-image: linear-gradient(to bottom, transparent 0, #000 20%, #000 80%, transparent 100%);
+}
+.er-lecteur__defile p { margin: 0; padding: 28px 0 72px; }
+.er-lecteur__vers { cursor: pointer; transition: color 0.3s ease; }
+.er-lecteur__vers.est-passee { color: #A5A5A0; }
+.er-lecteur__vers.est-dite {
+	box-shadow: inset 0 -3px var(--wp--preset--color--accent);
+	-webkit-box-decoration-break: clone;
+	box-decoration-break: clone;
+}
+
+/* « Autour de… », l'index ------------------------------------------------------------------------------------------ */
+
+.er-fiche-c > .er-autour { margin: 0 !important; padding: 96px var(--wp--style--root--padding-right) 104px var(--wp--style--root--padding-left); }
+.er-autour__sur,
+.er-rangee__sur { margin: 0; font-size: 0.8125rem; line-height: 1.4; color: var(--wp--preset--color--discret); }
+.er-autour__titre,
+.er-rangee__titre {
+	margin: 16px 0 0;
+	font-family: var(--er-fa-gar);
+	-webkit-font-smoothing: auto;
+	-moz-osx-font-smoothing: auto;
+	font-size: clamp(2.25rem, 3.9vw, 3.5rem);
+	font-weight: 400;
+	line-height: 1.04;
+	letter-spacing: -0.02em;
+	text-wrap: balance;
+}
+.er-autour__menu { display: flex; flex-wrap: wrap; gap: 6px 28px; margin-top: 32px; border-bottom: 1px solid var(--wp--preset--color--filet); }
+.er-autour__menu[hidden] { display: none; }
+.er-autour__menu button {
+	margin: 0 0 -1px;
+	padding: 6px 0 10px;
+	border: 0;
+	border-bottom: 1.5px solid transparent;
+	background: none;
+	font-family: inherit;
+	font-size: 0.875rem;
+	line-height: 1.4;
+	color: var(--wp--preset--color--discret);
+	cursor: pointer;
+}
+.er-autour__menu button:hover { color: var(--wp--preset--color--contrast); }
+.er-autour__menu button[aria-pressed="true"] { border-bottom-color: var(--wp--preset--color--contrast); color: var(--wp--preset--color--contrast); }
+.er-autour__g {
+	display: grid;
+	grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+	column-gap: clamp(40px, 6vw, 96px);
+	align-items: start;
+	margin-top: 40px;
+}
+.er-autour__groupe { margin: 0; }
+.er-autour__groupe[hidden] { display: none; }
+.er-autour__groupe + .er-autour__groupe { margin-top: 36px; }
+.er-autour__groupe-titre {
+	margin: 0;
+	padding-bottom: 10px;
+	border-bottom: 1px solid var(--wp--preset--color--filet);
+	font-family: var(--wp--preset--font-family--inter);
+	font-size: 0.8125rem;
+	font-style: normal;
+	font-weight: 600;
+	line-height: 1.4;
+	letter-spacing: 0;
+}
+.er-autour__lignes { margin: 0; padding: 0; list-style: none; }
+.er-autour__ligne { margin: 0; border-bottom: 1px solid var(--wp--preset--color--filet); }
+.er-autour__lien {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) auto;
+	column-gap: 24px;
+	align-items: end;
+	padding: 14px 0 16px;
+	color: inherit;
+	text-decoration: none;
+}
+.er-autour__ligne-sur { display: block; font-size: 0.78125rem; line-height: 1.4; color: var(--wp--preset--color--discret); }
+.er-autour__ligne-titre {
+	display: block;
+	margin-top: 6px;
+	max-width: 34em;
+	font-family: var(--er-fa-gar);
+	-webkit-font-smoothing: auto;
+	-moz-osx-font-smoothing: auto;
+	font-size: 1.625rem;
+	line-height: 1.15;
+	letter-spacing: -0.01em;
+	text-wrap: pretty;
+}
+.er-autour__lien:is(:hover, :focus-visible) .er-autour__ligne-titre { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
+.er-autour__droite { padding-bottom: 5px; font-size: 0.78125rem; line-height: 1.4; white-space: nowrap; color: var(--wp--preset--color--contrast); }
+.er-autour__ligne.est-en-lecture .er-autour__droite { font-weight: 600; }
+.er-autour__vignette { display: none; }
+
+/* À droite : l'image de la ligne survolée, ou la vidéo lancée, collée pendant qu'on descend. */
+.er-autour__cote { position: sticky; top: 112px; align-self: start; }
+.er-autour__vue { display: none; margin: 0; }
+.er-autour__vue.est-vue { display: block; }
+.er-autour__vue img { display: block; width: auto; max-width: 100%; height: auto; max-height: min(60vh, 520px); object-fit: contain; }
+.er-autour__vue figcaption,
+.er-autour__jeu-titre {
+	margin: 12px 0 0;
+	font-family: var(--er-fa-gar);
+	-webkit-font-smoothing: auto;
+	-moz-osx-font-smoothing: auto;
+	font-size: 1.125rem;
+	line-height: 1.25;
+}
+.er-autour.est-en-lecture .er-autour__vue { display: none; }
+.er-autour__lecture[hidden] { display: none; }
+.er-autour__lecteur .er-lecteur__cadre.est-debout { width: 240px; }
+.er-autour__lecteur .er-lecteur__defile { height: 10em; margin-top: 10px; font-size: 1.0625rem; }
+.er-autour__lecteur .er-scene__lien { margin-top: 12px; font-size: 0.875rem; }
+
+/* « D'un livre à l'autre », la rangée --------------------------------------------------------------------------------- */
+
+.er-fiche-c > .er-rangee { margin: 0 !important; padding: 96px 0 96px; border-top: 1px solid var(--wp--preset--color--filet); }
+.er-rangee__tete { margin: 0 var(--wp--style--root--padding-right) 0 var(--wp--style--root--padding-left); }
+.er-rangee__phrase { margin: 16px 0 0; max-width: 44em; font-size: 1.0625rem; line-height: 1.5; color: var(--wp--preset--color--encre-2); }
+.er-rangee__piste {
+	display: flex;
+	align-items: flex-start;
+	gap: 40px;
+	margin-top: 48px;
+	padding: 0 var(--wp--style--root--padding-right) 0 var(--wp--style--root--padding-left);
+	overflow-x: auto;
+	overscroll-behavior-x: contain;
+	scroll-snap-type: x mandatory;
+	scroll-padding-inline: var(--wp--style--root--padding-left) var(--wp--style--root--padding-right);
+	scrollbar-width: none;
+}
+.er-rangee__piste::-webkit-scrollbar { display: none; }
+.er-rangee__piste:focus-visible { outline: 2px solid var(--wp--preset--color--accent-texte); outline-offset: 4px; }
+.er-rangee__groupe { flex: none; min-width: 0; margin: 0; }
+.er-rangee__raison {
+	display: flex;
+	align-items: flex-end;
+	min-height: 2.7em;
+	margin: 0;
+	padding-bottom: 12px;
+	border-bottom: 1px solid var(--wp--preset--color--filet);
+	font-family: var(--wp--preset--font-family--inter);
+	font-size: 0.875rem;
+	font-style: normal;
+	font-weight: 600;
+	line-height: 1.35;
+	letter-spacing: 0;
+}
+.er-rangee__raison em { font-style: italic; }
+.er-rangee__livres { display: flex; gap: 24px; margin: 20px 0 0; padding: 0; list-style: none; }
+
+/* En bas : le trait qui avance (sa longueur, la part qu'on voit ; sa place, où l'on en est) et les deux flèches. */
+.er-rangee__bas { display: flex; align-items: center; gap: 32px; margin: 48px var(--wp--style--root--padding-right) 0 var(--wp--style--root--padding-left); }
+.er-rangee:not(.est-pilotee) .er-rangee__bas,
+.er-rangee.est-courte .er-rangee__bas { display: none; }
+.er-rangee__barre { position: relative; flex: 1; height: 2px; background: var(--wp--preset--color--filet); }
+.er-rangee__barre > span {
+	position: absolute;
+	top: 0;
+	left: var(--er-rg-x, 0%);
+	width: var(--er-rg-w, 60%);
+	height: 2px;
+	background: var(--wp--preset--color--contrast);
+	transition: left 0.15s linear;
+}
+.er-rangee__fleches { display: flex; align-items: center; gap: 12px; }
+.er-rangee__fleche {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 44px;
+	height: 44px;
+	padding: 0;
+	border: 1.5px solid var(--wp--preset--color--contrast);
+	border-radius: 50%;
+	background: var(--wp--preset--color--base);
+	color: var(--wp--preset--color--contrast);
+	cursor: pointer;
+	transition: background-color 0.2s ease, color 0.2s ease;
+}
+.er-rangee__fleche[hidden] { display: none; }
+.er-rangee__fleche:hover:not(:disabled) { background: var(--wp--preset--color--contrast); color: var(--wp--preset--color--base); }
+.er-rangee__fleche:disabled { border-color: var(--wp--preset--color--filet); color: #B5B5B0; cursor: default; }
+.er-rangee__fleche:focus-visible { outline: 2px solid var(--wp--preset--color--accent-texte); outline-offset: 4px; }
+
+@media (prefers-reduced-motion: reduce) {
+	.er-lecteur__trait > span,
+	.er-rangee__barre > span,
+	.er-lecteur__vers { transition: none; }
+}
+
+/* Sous 1 100 px : l'index sur une colonne, sans la colonne de droite ; chaque ligne porte sa vignette. ------------------ */
+
+@media (max-width: 1099px) {
+	.er-scene__g,
+	.er-scene--passage.est-debout .er-scene__g,
+	.er-scene--passage.est-audio .er-scene__g,
+	.er-scene--rencontre .er-scene__g,
+	.er-scene--maison .er-scene__g { grid-template-columns: minmax(0, 1fr); row-gap: 32px; }
+	.er-scene__visuel { max-width: 560px; }
+	.er-autour__g { grid-template-columns: minmax(0, 1fr); }
+	.er-autour__cote { display: none; }
+	.er-autour__lien { grid-template-columns: minmax(0, 1fr) 64px; column-gap: 16px; align-items: start; }
+	.er-autour__mots { grid-column: 1; grid-row: 1; }
+	.er-autour__droite { grid-column: 1; grid-row: 2; margin-top: 8px; padding: 0; color: var(--wp--preset--color--discret); }
+	.er-autour__vignette { display: block; grid-column: 2; grid-row: 1 / span 2; width: 64px; height: 64px; overflow: hidden; background: var(--wp--preset--color--pierre); }
+	.er-autour__vignette img { display: block; width: 100%; height: 100%; object-fit: cover; }
+}
+
+/* Au téléphone ------------------------------------------------------------------------------------------------------ */
+
+@media (max-width: 781px) {
+	.er-fiche-c .er-fiche-achat { margin-top: 36px !important; }
+	.er-fiche-c .er-fiche-achat .er-fiche-prix { font-size: 1.375rem; }
+	.er-fiche-c .er-editions { margin-top: 44px; }
+	.er-fiche-c .er-editions__liste { flex-direction: column; align-items: stretch; }
+	.er-fiche-c .er-editions__lien { width: 100%; }
+	.er-fiche-c > .er-scene { padding-top: 56px; padding-bottom: 56px; }
+	.er-lecteur__cadre.est-debout,
+	.er-lecteur__cadre.est-carre { width: min(62vw, 300px); }
+	.er-lecteur__defile { height: 132px; font-size: 1.25rem; }
+	.er-scene__chapo { font-size: 1.0625rem; }
+	.er-scene__livres .er-rangee__livre { width: calc(50% - 8px); }
+	.er-fiche-c > .er-autour { padding-top: 64px; padding-bottom: 72px; }
+	.er-autour__ligne-titre { font-size: 1.375rem; }
+	.er-fiche-c > .er-rangee { padding-top: 64px; padding-bottom: 72px; }
+	.er-rangee__piste { gap: 28px; margin-top: 32px; }
+	.er-rangee__livres { gap: 16px; }
+	.er-rangee__livre { width: 168px; }
+	.er-rangee__case { height: 210px; }
+	.er-rangee__bas { margin-top: 32px; }
+	.er-rangee__fleches { display: none; }
+}

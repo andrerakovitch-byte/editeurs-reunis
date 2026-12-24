@@ -69,6 +69,9 @@ function er_rangee_raisons( $id ) {
 	$exclus  = array_merge( array( (int) $id ), function_exists( 'er_editions_du_livre' ) ? array_map( 'intval', er_editions_du_livre( $id ) ) : array(), er_fiche_montres() );
 	$modules = function_exists( 'er_continuer' ) ? er_continuer( $id )['modules'] : array();
 	$auteur  = function_exists( 'er_reco_de' ) ? array_map( 'intval', er_reco_de( $id )['auteur'] ) : array();
+	$siens   = wp_get_post_terms( $id, 'auteur', array( 'fields' => 'ids' ) );
+	$siens   = is_wp_error( $siens ) ? array() : array_map( 'intval', $siens );
+	$cites   = array();
 	$avant   = array();
 	$apres   = array();
 	foreach ( $modules as $m ) {
@@ -79,12 +82,47 @@ function er_rangee_raisons( $id ) {
 			$auteur = array_merge( array_map( 'intval', $m['livres'] ), $auteur );
 			continue;
 		}
+		// Un livre cité dans la présentation, du même auteur : en tête de « Du même auteur ».
+		if ( 'cite' === $m['type'] && $siens ) {
+			$memes       = array_values(
+				array_filter(
+					array_map( 'intval', $m['livres'] ),
+					function ( $pid ) use ( $siens ) {
+						$les_siens = wp_get_post_terms( $pid, 'auteur', array( 'fields' => 'ids' ) );
+						return ! is_wp_error( $les_siens ) && array_intersect( $siens, array_map( 'intval', $les_siens ) );
+					}
+				)
+			);
+			$cites       = array_merge( $cites, $memes );
+			$m['livres'] = array_values( array_diff( array_map( 'intval', $m['livres'] ), $memes ) );
+			if ( ! $m['livres'] ) {
+				continue;
+			}
+		}
 		if ( in_array( $m['type'], array( 'volumes', 'numeros' ), true ) ) {
 			$avant[] = $m;
 		} else {
 			$apres[] = $m;
 		}
 	}
+	// Du même auteur : les livres dans la langue du livre de la page d'abord (sous un livre en français, l'édition
+	// russe en dernier), comme la colonne qu'elle remplace.
+	$langues   = function ( $pid ) {
+		$l = wp_get_post_terms( $pid, 'langue', array( 'fields' => 'slugs' ) );
+		return is_wp_error( $l ) ? array() : (array) $l;
+	};
+	$la_sienne = $langues( $id );
+	$etranger  = function ( $pid ) use ( $langues, $la_sienne ) {
+		$l = $langues( $pid );
+		if ( in_array( 'bilingue-russe-francais', $l, true ) || in_array( 'bilingue-russe-francais', $la_sienne, true ) ) {
+			return 0;
+		}
+		return (int) ( ( in_array( 'francais', $la_sienne, true ) && in_array( 'russe', $l, true ) && ! in_array( 'francais', $l, true ) )
+			|| ( in_array( 'russe', $la_sienne, true ) && in_array( 'francais', $l, true ) && ! in_array( 'russe', $l, true ) ) );
+	};
+	$auteur = array_values( array_unique( $auteur ) );
+	usort( $auteur, fn( $a, $b ) => $etranger( $a ) <=> $etranger( $b ) );
+	$auteur = array_values( array_unique( array_merge( $cites, $auteur ) ) );
 	$liste = $avant;
 	if ( $auteur ) {
 		$liste[] = array(

@@ -88,3 +88,30 @@ function test_fiche_a_le_passage_d_une_video() {
 	egal( 0.0, $p['fin'], 'jusqu’au bout' );
 	egal( -1, er_fiche_passage( array(), 4 )['a'] );
 }
+
+/**
+ * « de » devant un titre : l'article d'un titre fait d'un nom commun, sinon la contraction du moteur.
+ */
+function test_fiche_a_de_devant_un_titre() {
+	egal( 'de l’{{Anthologie de la poésie russe}}', er_fiche_de_titre( 'Anthologie de la poésie russe' ) );
+	egal( 'du {{Journal de La Roue Rouge}}', er_fiche_de_titre( 'Journal de La Roue Rouge' ) );
+	egal( 'des {{Contes populaires slaves}}', er_fiche_de_titre( 'Contes populaires slaves' ) );
+	egal( 'du {{Premier Cercle}}', er_fiche_de_titre( 'Le Premier Cercle' ) );
+	egal( 'de {{Sartre et l’URSS}}', er_fiche_de_titre( 'Sartre et l’URSS' ) );
+}
+
+/**
+ * Une série se reconnaît au début commun des titres, de trois mots au moins.
+ */
+function test_fiche_a_une_serie_par_le_debut_du_titre() {
+	$autres = array(
+		1 => 'Anthologie de la poésie russe – XIXe siècle',
+		2 => 'Anthologie de la poésie russe, la renaissance du XXe siècle',
+		3 => 'Anthologie de la poésie russe du début du XXIe siècle',
+		4 => 'Poésie russe',
+	);
+	$s      = er_fiche_serie( 'Anthologie de la poésie russe-XVIIIe siècle', $autres );
+	egal( 'Anthologie de la poésie russe', $s['tete'] );
+	egal( array( 1, 2, 3 ), $s['titres'] );
+	egal( '', er_fiche_serie( 'Le Premier Cercle', $autres )['tete'] );
+}

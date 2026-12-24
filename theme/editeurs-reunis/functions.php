@@ -160,13 +160,24 @@ add_action(
 				'in_footer' => true,
 			)
 		);
-		// « Feuilleter » sur la fiche d'un livre (er/fiche-feuilleter) : la fenêtre des pages.
+		// « Feuilleter » sur la fiche d'un livre (er/fiche-feuilleter) : la fenêtre des pages. Et la piste A (24 déc.
+		// 2026) : les vidéos de la scène et de l'index, le sous-menu de l'index, la rangée qui défile.
 		if ( function_exists( 'is_product' ) && is_product() ) {
 			wp_enqueue_script(
 				'editeurs-reunis-feuilleter',
 				get_theme_file_uri( 'assets/js/feuilleter.js' ),
 				array(),
 				$version . '.' . filemtime( get_theme_file_path( 'assets/js/feuilleter.js' ) ),
+				array(
+					'strategy'  => 'defer',
+					'in_footer' => true,
+				)
+			);
+			wp_enqueue_script(
+				'editeurs-reunis-fiche-livre',
+				get_theme_file_uri( 'assets/js/fiche-livre.js' ),
+				array(),
+				$version . '.' . filemtime( get_theme_file_path( 'assets/js/fiche-livre.js' ) ),
 				array(
 					'strategy'  => 'defer',
 					'in_footer' => true,

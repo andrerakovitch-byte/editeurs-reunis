@@ -385,8 +385,9 @@ function er_autour_ligne( $cid, $mention, $titres, $c = array(), $famille = arra
 /* Le choix : la scène, puis l'index ----------------------------------------------------------------------------- */
 
 /**
- * Les livres de la scène d'un livre de la maison : les autres livres de sa collection, sinon d'autres livres
- * d'YMCA-Press ; et le titre qui les présente.
+ * Les livres de la scène d'un livre de la maison : les autres livres de sa collection ; sinon ceux de sa série, les
+ * livres d'YMCA-Press dont le titre commence comme le sien (les volumes de l'Anthologie de la poésie russe) ; sinon
+ * d'autres livres d'YMCA-Press. Et le titre qui les présente, en HTML.
  *
  * @param int   $id      Le livre.
  * @param int[] $famille Le livre et ses autres éditions.
@@ -397,11 +398,26 @@ function er_autour_maison( $id, $famille ) {
 	$terme  = $co['termes'] ? $co['termes'][0] : null;
 	$livres = $terme && function_exists( 'er_reco_livres' ) ? er_reco_livres( array( array( 'taxonomy' => 'er_collection', 'terms' => array( (int) $terme->term_id ) ) ), $famille, 3 ) : array();
 	/* translators: %s: le nom de la collection. */
-	$titre = $terme ? sprintf( __( 'Dans la collection « %s »', 'er-librairie' ), html_entity_decode( $terme->name, ENT_QUOTES, 'UTF-8' ) ) : '';
+	$titre = $terme ? er_fiche_citations( esc_html( sprintf( __( 'Dans la collection « %s »', 'er-librairie' ), html_entity_decode( $terme->name, ENT_QUOTES, 'UTF-8' ) ) ) ) : '';
+	if ( ! $livres && function_exists( 'er_continuer_index' ) ) {
+		$titres = array();
+		foreach ( er_continuer_index()['livres'] ?? array() as $pid => $l ) {
+			if ( ! in_array( (int) $pid, $famille, true ) && 'ymca press' === er_fiche_norme( (string) ( $l['ed'] ?? '' ) ) && ! empty( $l['t'] ) ) {
+				$titres[ (int) $pid ] = (string) $l['t'];
+			}
+		}
+		$serie = er_fiche_serie( html_entity_decode( get_the_title( $id ), ENT_QUOTES, 'UTF-8' ), $titres );
+		if ( $serie['titres'] ) {
+			$livres = array_slice( $serie['titres'], 0, 3 );
+			usort( $livres, fn( $a, $b ) => strnatcmp( $titres[ $a ], $titres[ $b ] ) );
+			/* translators: %s: « de l'Anthologie de la poésie russe ». */
+			$titre = sprintf( esc_html__( 'Les autres volumes %s, chez YMCA‑Press', 'er-librairie' ), er_continuer_html( er_fiche_de_titre( $serie['tete'] ) ) );
+		}
+	}
 	if ( ! $livres && function_exists( 'er_reco_livres' ) ) {
 		$ymca   = get_term_by( 'name', 'YMCA-Press', 'er_editeur' );
 		$livres = $ymca ? er_reco_livres( array( array( 'taxonomy' => 'er_editeur', 'terms' => array( (int) $ymca->term_id ) ) ), $famille, 3 ) : array();
-		$titre  = __( 'D’autres livres de la maison', 'er-librairie' );
+		$titre  = esc_html__( 'D’autres livres de la maison', 'er-librairie' );
 	}
 	return array(
 		'livres' => array_map( 'intval', $livres ),
@@ -754,7 +770,7 @@ function er_autour_cadre( $lecture, $image, $titre ) {
 	return '<div class="er-lecteur__cadre ' . ( $lecture['debout'] ? 'est-debout' : 'est-couche' ) . '">'
 		. '<video class="er-lecteur__media" muted playsinline preload="none"' . ( '' !== $affiche ? ' poster="' . esc_url( $affiche ) . '"' : '' ) . ' data-src="' . esc_url( $lecture['source'] ) . '" aria-label="' . esc_attr( $titre ) . '"></video>'
 		. '<button type="button" class="er-lecteur__bouton er-lecteur__pause est-arrete" aria-label="' . esc_attr__( 'Lire la vidéo', 'er-librairie' ) . '" data-lire="' . esc_attr__( 'Lire la vidéo', 'er-librairie' ) . '" data-pause="' . esc_attr__( 'Mettre en pause', 'er-librairie' ) . '">' . er_autour_picto( 'pause' ) . er_autour_picto( 'lire' ) . '</button>'
-		. '<button type="button" class="er-lecteur__bouton er-lecteur__son" aria-pressed="false" aria-label="' . esc_attr__( 'Mettre le son', 'er-librairie' ) . '">' . er_autour_picto( 'muet' ) . er_autour_picto( 'son' ) . '</button>'
+		. '<button type="button" class="er-lecteur__bouton er-lecteur__son" aria-pressed="false" aria-label="' . esc_attr__( 'Mettre le son', 'er-librairie' ) . '" data-muet="' . esc_attr__( 'Mettre le son', 'er-librairie' ) . '" data-son="' . esc_attr__( 'Couper le son', 'er-librairie' ) . '">' . er_autour_picto( 'muet' ) . er_autour_picto( 'son' ) . '</button>'
 		. $trait . '</div>';
 }
 
@@ -870,7 +886,7 @@ function er_autour_scene_html( $id ) {
 			. '<p class="er-scene__phrase">' . wp_kses( __( 'Ce livre est une édition YMCA-Press, la maison qui a publié <em>L’Archipel du Goulag</em> en 1973, ici même, au 11, rue de la Montagne-Sainte-Geneviève.', 'er-librairie' ), array( 'em' => array() ) ) . '</p>'
 			. '<p class="er-scene__lien"><a href="' . $maison . '">' . esc_html__( 'La maison d’édition', 'er-librairie' ) . "\u{00A0}→</a></p>"
 			. '<p class="er-scene__lien"><a href="' . $catalog . '">' . esc_html__( 'Le catalogue', 'er-librairie' ) . "\u{00A0}→</a></p>";
-		$texte   = '<h3 class="er-scene__collection">' . er_fiche_citations( esc_html( $scene['titre'] ) ) . '</h3>'
+		$texte   = '<h3 class="er-scene__collection">' . $scene['titre'] . '</h3>'
 			. '<ul class="er-scene__livres">' . $livres . '</ul>';
 	} else {
 		$l      = $scene['ligne'];
@@ -918,7 +934,7 @@ function er_autour_ligne_html( $l ) {
 		. '<a class="er-autour__lien" href="' . esc_url( $l['lien'] ) . '">'
 		. '<span class="er-autour__mots"><span class="er-autour__ligne-sur">' . esc_html( $l['sur'] ) . '</span>'
 		. '<span class="er-autour__ligne-titre">' . $l['titre'] . '</span></span>'
-		. '<span class="er-autour__droite" data-moment="' . esc_attr( $l['droite'] ) . '">' . esc_html( $l['droite'] ) . '</span>'
+		. '<span class="er-autour__droite" data-moment="' . esc_attr( $l['droite'] ) . '"' . ( $jeu ? ' data-en-lecture="' . esc_attr__( 'En lecture', 'er-librairie' ) . '"' : '' ) . '>' . esc_html( $l['droite'] ) . '</span>'
 		. $vignette . '</a>' . $jeu . '</li>';
 }
 
@@ -971,7 +987,7 @@ function er_autour_bloc( $id ) {
 		$menu .= '</div>';
 	}
 	$titre = function_exists( 'er_continuer_de' ) && function_exists( 'er_continuer_html' )
-		? er_continuer_html( 'Autour ' . er_continuer_de( '{{' . $a['nom'] . '}}' ) )
+		? er_continuer_html( 'Autour ' . er_fiche_de_titre( $a['nom'] ) )
 		/* translators: %s: le titre du livre. */
 		: sprintf( esc_html__( 'Autour de %s', 'er-librairie' ), '<em>' . esc_html( $a['nom'] ) . '</em>' );
 	return '<section class="er-autour alignfull' . ( '' === $vues ? ' sans-images' : '' ) . '" aria-labelledby="er-autour-titre">'
@@ -1051,12 +1067,12 @@ if ( defined( 'WP_CLI' ) && WP_CLI ) {
 				if ( ! $s ) {
 					WP_CLI::log( '  Scène : aucune' );
 				} elseif ( 'maison' === $s['type'] ) {
-					WP_CLI::log( '  Scène : maison, ' . $s['titre'] . ' — ' . implode( ' ; ', array_map( fn( $p ) => html_entity_decode( get_the_title( $p ), ENT_QUOTES, 'UTF-8' ), $s['livres'] ) ) );
+					WP_CLI::log( '  Scène : maison, ' . $nu( $s['titre'] ) . ' — ' . implode( ' ; ', array_map( fn( $p ) => html_entity_decode( get_the_title( $p ), ENT_QUOTES, 'UTF-8' ), $s['livres'] ) ) );
 				} else {
 					$l = $s['ligne'] ?? null;
 					WP_CLI::log( '  Scène : ' . $s['type'] . ', ' . html_entity_decode( get_the_title( $s['cid'] ), ENT_QUOTES, 'UTF-8' ) . ( $l && $l['lecture'] ? ' (de ' . er_fiche_temps( $l['lecture']['debut'] ) . ', nommé à ' . er_fiche_temps( $l['lecture']['nomme'] ) . ', ' . count( $l['lecture']['vers'] ) . ' lignes de texte)' : '' ) );
 				}
-				WP_CLI::log( '  Autour ' . $nu( er_continuer_html( er_continuer_de( '{{' . $a['nom'] . '}}' ) ) ) . ' :' . ( $a['groupes'] ? '' : ' rien' ) );
+				WP_CLI::log( '  Autour ' . $nu( er_continuer_html( er_fiche_de_titre( $a['nom'] ) ) ) . ' :' . ( $a['groupes'] ? '' : ' rien' ) );
 				foreach ( $a['groupes'] as $g ) {
 					WP_CLI::log( '    [' . $g['cle'] . '] ' . $g['titre'] );
 					foreach ( $g['lignes'] as $l ) {

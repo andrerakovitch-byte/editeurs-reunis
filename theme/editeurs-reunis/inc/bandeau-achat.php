@@ -4,7 +4,9 @@
  * « La page d'un livre : ce qu'on voit en l'ouvrant ») : en version C, la couverture occupe l'écran à l'ouverture et le
  * titre, le prix et le bouton passent sous le bas. Un bandeau monte donc en bas de l'écran, avec la couverture en
  * petit, le titre, l'auteur, le prix et « Ajouter au panier », tant que le vrai bouton n'est pas encore à l'écran ; il
- * redescend dès qu'il y arrive. Seulement pour un livre qu'on peut acheter. Le dessin : assets/css/40-bandeau-achat.css.
+ * redescend dès qu'il y arrive. Plus bas dans la page (piste A, 24 déc. 2026), il revient dès qu'on remonte, et
+ * redescend quand on repart vers le bas. Seulement pour un livre qu'on peut acheter. Le dessin :
+ * assets/css/40-bandeau-achat.css.
  *
  * @package editeurs-reunis
  */
@@ -39,9 +41,20 @@ add_action(
 (function () {
 	var b = document.querySelector('.er-fiche-bandeau'), f = document.querySelector('.er-fiche-panier');
 	if (!b || !f || !('IntersectionObserver' in window)) { return; }
+	// Où est le vrai bouton : dessous (pas encore atteint), vu, ou dessus (dépassé) ; et va-t-on vers le haut ?
+	var ou = 'dessous', remonte = false, y = window.pageYOffset;
+	function poser() { b.classList.toggle('est-vu', 'dessous' === ou || ('dessus' === ou && remonte)); }
 	new IntersectionObserver(function (e) {
-		b.classList.toggle('est-vu', !e[0].isIntersecting && e[0].boundingClientRect.top > 0);
+		ou = e[0].isIntersecting ? 'vu' : (e[0].boundingClientRect.top > 0 ? 'dessous' : 'dessus');
+		poser();
 	}).observe(f);
+	window.addEventListener('scroll', function () {
+		var n = window.pageYOffset;
+		if (Math.abs(n - y) < 8) { return; }
+		remonte = n < y;
+		y = n;
+		poser();
+	}, { passive: true });
 })();
 </script>
 		<?php

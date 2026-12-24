@@ -143,7 +143,16 @@ function er_fiche_retrait( $id ) {
 	$phrase = $achat && er_fiche_retrait_gratuit()
 		? __( 'Retrait gratuit à la librairie, 11, rue de la Montagne-Sainte-Geneviève, du mardi au samedi.', 'er-librairie' )
 		: __( 'Vous pouvez aussi le demander à la librairie, 11, rue de la Montagne-Sainte-Geneviève, du mardi au samedi.', 'er-librairie' );
-	return '<p class="er-fiche-retrait">' . esc_html( $phrase ) . '</p>';
+	// Le stock, comme WooCommerce le dit (« 2 en stock », « Épuisé pour l'instant ») ; « En stock » quand il se tait.
+	$stock = '';
+	if ( $p ) {
+		$dispo = $p->get_availability();
+		$stock = trim( wp_strip_all_tags( (string) ( $dispo['availability'] ?? '' ) ) );
+		if ( '' === $stock && $p->is_in_stock() ) {
+			$stock = __( 'En stock', 'er-librairie' );
+		}
+	}
+	return ( '' !== $stock ? '<p class="er-fiche-dispo">' . esc_html( $stock ) . '</p>' : '' ) . '<p class="er-fiche-retrait">' . esc_html( $phrase ) . '</p>';
 }
 
 /* La présentation ------------------------------------------------------------------------------------------------ */

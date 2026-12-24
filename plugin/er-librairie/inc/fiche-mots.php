@@ -231,3 +231,86 @@ function er_fiche_montres( $ajout = array() ) {
 	$ids = array_values( array_unique( array_merge( $ids, array_map( 'intval', (array) $ajout ) ) ) );
 	return $ids;
 }
+
+/**
+ * « de » devant le titre d'un livre, avec l'article qu'appelle un titre fait d'un nom commun (« de l'Anthologie de la
+ * poésie russe », « du Journal de La Roue Rouge », « des Contes populaires slaves ») ; sinon comme le moteur de « Pour
+ * aller plus loin » (« du Premier Cercle », « de Sartre et l'URSS »). L'article reste hors du titre, en romain : le
+ * titre est entre les marques {{ }}.
+ *
+ * @param string $titre Le titre.
+ */
+function er_fiche_de_titre( $titre ) {
+	$titre   = trim( (string) $titre );
+	$noms    = array(
+		'Anthologie'     => 'de l’',
+		'Histoire'       => 'de l’',
+		'Encyclopédie'   => 'de l’',
+		'Album'          => 'de l’',
+		'Atlas'          => 'de l’',
+		'Dictionnaire'   => 'du ',
+		'Journal'        => 'du ',
+		'Manuel'         => 'du ',
+		'Catalogue'      => 'du ',
+		'Recueil'        => 'du ',
+		'Livre'          => 'du ',
+		'Roman'          => 'du ',
+		'Récit'          => 'du ',
+		'Correspondance' => 'de la ',
+		'Grammaire'      => 'de la ',
+		'Chronique'      => 'de la ',
+		'Lettres'        => 'des ',
+		'Mémoires'       => 'des ',
+		'Œuvres'         => 'des ',
+		'Poésies'        => 'des ',
+		'Poèmes'         => 'des ',
+		'Récits'         => 'des ',
+		'Contes'         => 'des ',
+		'Nouvelles'      => 'des ',
+		'Carnets'        => 'des ',
+		'Cahiers'        => 'des ',
+		'Chroniques'     => 'des ',
+		'Essais'         => 'des ',
+		'Souvenirs'      => 'des ',
+		'Écrits'         => 'des ',
+		'Entretiens'     => 'des ',
+		'Notes'          => 'des ',
+		'Pensées'        => 'des ',
+	);
+	$premier = (string) ( preg_split( '/[\s,:;.]+/u', $titre, 2 )[0] ?? '' );
+	if ( isset( $noms[ $premier ] ) ) {
+		return $noms[ $premier ] . '{{' . $titre . '}}';
+	}
+	return function_exists( 'er_continuer_de' ) ? er_continuer_de( '{{' . $titre . '}}' ) : 'de {{' . $titre . '}}';
+}
+
+/**
+ * Le début commun d'un titre et de ceux de ses voisins (une série : « Anthologie de la poésie russe », pour les volumes
+ * du XVIIIe au XXIe siècle) : le plus long, de trois mots au moins, que partage au moins un autre titre ; '' sinon.
+ *
+ * @param string   $titre   Le titre.
+ * @param string[] $autres  Les titres voisins.
+ * @return array{tete:string,titres:int[]} Le début, dans la graphie du titre ; les clés des titres qui le partagent.
+ */
+function er_fiche_serie( $titre, $autres ) {
+	$mots  = preg_split( '/[\s\-–—:,;.()]+/u', trim( (string) $titre ), -1, PREG_SPLIT_NO_EMPTY );
+	$formes = array();
+	foreach ( (array) $autres as $k => $t ) {
+		$formes[ $k ] = ' ' . er_fiche_norme( $t ) . ' ';
+	}
+	for ( $n = count( $mots ) - 1; $n >= 3; $n-- ) {
+		$tete   = implode( ' ', array_slice( $mots, 0, $n ) );
+		$cle    = ' ' . er_fiche_norme( $tete ) . ' ';
+		$titres = array_keys( array_filter( $formes, fn( $f ) => 0 === strpos( $f, $cle ) ) );
+		if ( $titres ) {
+			return array(
+				'tete'   => $tete,
+				'titres' => $titres,
+			);
+		}
+	}
+	return array(
+		'tete'   => '',
+		'titres' => array(),
+	);
+}

@@ -241,7 +241,7 @@ function er_fiche_editions( $id ) {
 	$nom   = function_exists( 'er_fiche_nom' ) ? er_fiche_nom( $id ) : html_entity_decode( get_the_title( $id ), ENT_QUOTES, 'UTF-8' );
 	$titre = function_exists( 'er_continuer_de' ) && function_exists( 'er_continuer_html' )
 		/* translators: %s: « de L'Archipel du Goulag », « du Premier Cercle ». */
-		? sprintf( esc_html__( 'Les éditions %s en librairie', 'er-librairie' ), er_continuer_html( er_continuer_de( '{{' . $nom . '}}' ) ) )
+		? sprintf( esc_html__( 'Les éditions %s en librairie', 'er-librairie' ), er_continuer_html( function_exists( 'er_fiche_de_titre' ) ? er_fiche_de_titre( $nom ) : er_continuer_de( '{{' . $nom . '}}' ) ) )
 		: esc_html__( 'Les éditions en librairie', 'er-librairie' );
 	// La page de l'œuvre, quand elle en a une (deux éditions en ligne, 22 déc. 2026, inc/oeuvre-page.php).
 	$oeuvre = function_exists( 'er_oeuvre_du_livre' ) && function_exists( 'er_oeuvre_page_lien' ) ? er_oeuvre_page_lien( er_oeuvre_du_livre( $id ) ) : '';

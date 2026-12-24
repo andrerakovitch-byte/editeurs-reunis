@@ -5,15 +5,17 @@
  * Categories: editeurs-reunis
  * Inserter: no
  *
- * Version C (canevas « La page d'un livre », retenue le 30 nov. 2026) : en haut, le fil d'Ariane (inc/fil.php) ; le livre au centre, sur une bande beige de
- * marge à marge, avec « Feuilleter » dessous quand le livre a des pages à montrer (er/fiche-feuilleter,
- * inc/extraits.php) ; dessous, centrés, les mentions, le titre en Garamond italique, l'auteur en capitales, le prix,
- * puis « Ajouter au panier », et sous le bouton les autres éditions du même livre (er/fiche-editions, 17 déc. 2026,
- * inc/editions.php de l'extension) ; après un filet, le triptyque des pages types : le mot du libraire à gauche
- * (er/fiche-libraire), la présentation au milieu, en Garamond comme le texte des pages types, la fiche à droite
- * (rayon, langue, auteur, référence…) ; « Du même auteur » sous la présentation (er/fiche-auteur). Dessous, de marge
- * à marge, « Pour aller plus loin » : les modules choisis pour ce livre (er/fiche-continuer, inc/continuer.php de
- * l'extension). Le dessin : assets/css/38-fiche-c.css.
+ * Version C (canevas « La page d'un livre », retenue le 30 nov. 2026), puis piste A, l'index (Figma, « La page d'un
+ * livre — L'Archipel (24 décembre) », retenue le 24 déc. 2026). En haut, le fil d'Ariane (inc/fil.php) ; le livre au
+ * centre, sur une bande beige de marge à marge, avec « Feuilleter » dessous (er/fiche-feuilleter) ; la tête, centrée :
+ * les mentions (Nouveauté…, puis l'éditeur, l'année, la langue, les pages : er/fiche-mentions), le titre en Garamond
+ * italique, sous un titre russe son titre français (er/fiche-glose), l'auteur, le prix et « Ajouter au panier » côte à
+ * côte, le stock et le retrait à la librairie (er/fiche-retrait), puis les éditions du livre en cartes
+ * (er/fiche-editions). Après un filet, le triptyque : le mot du libraire, la présentation (ses règles :
+ * er-librairie/inc/fiche-tete.php), la fiche. Dessous, de marge à marge : la scène, un seul moment fort
+ * (er/fiche-scene) ; « Autour de… », l'index des articles, rencontres, vidéos et podcasts (er/fiche-autour) ; « D'un
+ * livre à l'autre », la rangée qui défile (er/fiche-rangee). Les règles : er-librairie/inc/fiche-autour.php et
+ * fiche-rangee.php ; le dessin : assets/css/38-fiche-c.css, puis 60-fiche-a.css ; le jeu : assets/js/fiche-livre.js.
  *
  * @package editeurs-reunis
  */
@@ -39,17 +41,23 @@
 
 	<!-- wp:group {"align":"full","className":"er-fiche-tete","layout":{"type":"default"}} -->
 	<div class="wp-block-group alignfull er-fiche-tete">
-		<!-- wp:post-terms {"term":"product_tag","className":"er-mentions"} /-->
+		<!-- wp:er/fiche-mentions /-->
 
 		<!-- wp:post-title {"level":1,"className":"er-fiche-titre","__woocommerceNamespace":"woocommerce/product-query/product-title"} /-->
 
+		<!-- wp:er/fiche-glose /-->
+
 		<!-- wp:post-terms {"term":"auteur","className":"er-fiche-auteur"} /-->
 
-		<!-- wp:woocommerce/product-price {"className":"er-fiche-prix"} /-->
+		<!-- wp:group {"className":"er-fiche-achat","layout":{"type":"default"}} -->
+		<div class="wp-block-group er-fiche-achat">
+			<!-- wp:woocommerce/product-price {"className":"er-fiche-prix"} /-->
 
-		<!-- wp:woocommerce/product-stock-indicator {"className":"er-fiche-stock"} /-->
+			<!-- wp:woocommerce/add-to-cart-form {"className":"er-fiche-panier"} /-->
+		</div>
+		<!-- /wp:group -->
 
-		<!-- wp:woocommerce/add-to-cart-form {"className":"er-fiche-panier"} /-->
+		<!-- wp:er/fiche-retrait /-->
 
 		<!-- wp:er/fiche-editions /-->
 	</div>
@@ -84,21 +92,15 @@
 				<!-- wp:woocommerce/product-sku {"prefix":"<?php echo er_attr( _x( 'Référence', 'fiche d’un livre', 'editeurs-reunis' ) ); ?>"} /-->
 			</div>
 			<!-- /wp:group -->
-
-			<!-- wp:paragraph {"className":"er-fiche-retrait","fontSize":"small"} -->
-			<p class="er-fiche-retrait has-small-font-size"><?php esc_html_e( 'Vous pouvez aussi le demander à la librairie, 11, rue de la Montagne-Sainte-Geneviève, du mardi au samedi.', 'editeurs-reunis' ); ?></p>
-			<!-- /wp:paragraph -->
-		</div>
-		<!-- /wp:group -->
-
-		<!-- wp:group {"className":"er-fiche-meme-auteur","layout":{"type":"default"}} -->
-		<div class="wp-block-group er-fiche-meme-auteur">
-			<!-- wp:er/fiche-auteur /-->
 		</div>
 		<!-- /wp:group -->
 	</div>
 	<!-- /wp:group -->
 
-	<!-- wp:er/fiche-continuer /-->
+	<!-- wp:er/fiche-scene /-->
+
+	<!-- wp:er/fiche-autour /-->
+
+	<!-- wp:er/fiche-rangee /-->
 </main>
 <!-- /wp:group -->
