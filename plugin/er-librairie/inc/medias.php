@@ -655,6 +655,8 @@ function er_media_bloc_liste( $genre ) {
  *
  * Le même paquet porte des épisodes de podcast (24 déc. 2026, « Les podcasts à livre ouvert ») : une entrée de genre
  * « podcast » et son fichier son (« son »). Un épisode déjà au site par SoundCloud garde sa fiche, qui reçoit le fichier.
+ * Un paquet peut ensuite compléter la fiche : la transcription calée sur la voix (« transcription »), une ligne de
+ * générique (« generique »), un son refait (« remplacer »).
  */
 
 /**
@@ -844,9 +846,10 @@ function er_media_champs_episode( $v, $contenu, $date_connue ) {
  * Pose un épisode de podcast : son fichier son dans la médiathèque, puis sa fiche. L'épisode se reconnaît à son
  * identifiant (er_ident) : s'il est déjà au site par SoundCloud (« soundcloud:… »), sa fiche reste la même, avec sa
  * série et ses étiquettes, et son ancienne adresse mène à la nouvelle ; elle reçoit le fichier à la place du lien, et se
- * joue alors dans la barre d'écoute, sur sa page en gros plan. Une fiche qui a déjà son fichier n'est pas touchée.
+ * joue alors dans la barre d'écoute, sur sa page en gros plan. Une fiche qui a déjà son fichier garde son titre, sa date
+ * et sa présentation : le paquet ne peut que la compléter (er_media_completer_episode()).
  *
- * @param array  $v       { ident, titre, texte, serie, date, duree (secondes), son, nom (du fichier) }.
+ * @param array  $v       { ident, titre, texte, serie, date, duree (secondes), son, nom (du fichier) }, et ce qui la complète.
  * @param string $dossier Le dossier des fichiers.
  * @param string $date    La date d'un épisode neuf dont le manifeste ne dit pas la parution.
  * @return string|WP_Error Ce qui a été fait.
@@ -854,8 +857,8 @@ function er_media_champs_episode( $v, $contenu, $date_connue ) {
 function er_media_poser_episode( $v, $dossier, $date ) {
 	$ident = sanitize_text_field( (string) ( $v['ident'] ?? '' ) );
 	$son   = basename( (string) ( $v['son'] ?? '' ) );
-	if ( '' === $ident || empty( $v['titre'] ) || ! er_media_est_un_son( '/' . $son ) ) {
-		return new WP_Error( 'er_videos', 'Entrée incomplète : ' . $ident );
+	if ( '' === $ident ) {
+		return new WP_Error( 'er_videos', 'Entrée sans identifiant.' );
 	}
 	$deja = get_posts(
 		array(
@@ -868,6 +871,19 @@ function er_media_poser_episode( $v, $dossier, $date ) {
 		)
 	);
 	$neuf = ! $deja;
+	if ( $deja ) {
+		$liens = er_media_liens( $deja[0]->ID );
+		if ( $liens && er_media_est_un_son( $liens[0][1] ) ) {
+			$faits = er_media_completer_episode( (int) $deja[0]->ID, $v, $dossier );
+			if ( is_wp_error( $faits ) ) {
+				return $faits;
+			}
+			return $faits ? 'complété (' . $deja[0]->ID . ') : ' . implode( ' ; ', $faits ) : 'a déjà son fichier (' . $deja[0]->ID . '), laissé tel quel';
+		}
+	}
+	if ( empty( $v['titre'] ) || ! er_media_est_un_son( '/' . $son ) ) {
+		return new WP_Error( 'er_videos', 'Entrée incomplète : ' . $ident );
+	}
 	if ( $neuf ) {
 		$id = wp_insert_post(
 			wp_slash(
@@ -886,11 +902,7 @@ function er_media_poser_episode( $v, $dossier, $date ) {
 			return $id;
 		}
 	} else {
-		$id    = (int) $deja[0]->ID;
-		$liens = er_media_liens( $id );
-		if ( $liens && er_media_est_un_son( $liens[0][1] ) ) {
-			return 'a déjà son fichier (' . $id . '), laissé tel quel';
-		}
+		$id = (int) $deja[0]->ID;
 	}
 
 	$nom   = sanitize_title( (string) ( $v['nom'] ?? '' ) );
@@ -934,7 +946,106 @@ function er_media_poser_episode( $v, $dossier, $date ) {
 	if ( ! empty( $v['date'] ) ) {
 		update_post_meta( $id, 'er_date_connue', '1' );
 	}
-	return ( $neuf ? 'créé' : 'sa fiche a reçu le fichier' ) . ' (' . $id . '), ' . get_post_field( 'post_name', $id );
+	$faits = er_media_completer_episode( $id, array_diff_key( $v, array( 'remplacer' => 1 ) ), $dossier );
+	if ( is_wp_error( $faits ) ) {
+		return $faits;
+	}
+	return implode( ' ; ', array_merge( array( ( $neuf ? 'créé' : 'sa fiche a reçu le fichier' ) . ' (' . $id . '), ' . get_post_field( 'post_name', $id ) ), $faits ) );
+}
+
+/**
+ * Complète la fiche d'un épisode qui a son fichier son :
+ * - « transcription » : le fichier du paquet qui porte son texte (medias-texte.php). Il remplace celui d'un paquet
+ *   précédent, jamais un texte corrigé depuis dans la fiche ; « relu » le montre sur la page ;
+ * - « generique » : une ligne ajoutée au bas de sa présentation, si elle n'y est pas déjà ;
+ * - « remplacer » : le son du paquet prend la place de l'ancien, dans le même fichier de la médiathèque (un montage
+ *   refait, à la même adresse).
+ *
+ * @param int    $id      L'épisode.
+ * @param array  $v       L'entrée du manifeste.
+ * @param string $dossier Le dossier des fichiers.
+ * @return string[]|WP_Error Ce qui a été fait.
+ */
+function er_media_completer_episode( $id, $v, $dossier ) {
+	$faits = array();
+	if ( ! empty( $v['remplacer'] ) ) {
+		$fait = er_media_remplacer_son( $id, trailingslashit( $dossier ) . basename( (string) ( $v['son'] ?? '' ) ) );
+		if ( is_wp_error( $fait ) ) {
+			return $fait;
+		}
+		$faits[] = $fait;
+	}
+	if ( ! empty( $v['transcription'] ) ) {
+		$fichier = trailingslashit( $dossier ) . basename( (string) $v['transcription'] );
+		if ( ! is_readable( $fichier ) ) {
+			return new WP_Error( 'er_videos', 'Fichier introuvable : ' . $fichier );
+		}
+		$source = trim( str_replace( array( "\r\n", "\r" ), "\n", (string) file_get_contents( $fichier ) ) ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- un fichier local du workflow.
+		$avant  = (string) get_post_meta( $id, 'er_texte_source', true );
+		if ( '' !== $avant && md5( $avant ) !== (string) get_post_meta( $id, 'er_texte_paquet', true ) ) {
+			$faits[] = 'son texte a été corrigé dans la fiche, laissé tel quel';
+		} else {
+			$texte = er_media_texte_enregistrer( $id, $source );
+			if ( ! $texte ) {
+				return new WP_Error( 'er_videos', 'Transcription illisible : ' . $fichier );
+			}
+			update_post_meta( $id, 'er_texte_paquet', md5( $source ) );
+			if ( ! empty( $v['relu'] ) ) {
+				update_post_meta( $id, 'er_texte_relu', '1' );
+			}
+			$faits[] = sprintf( 'son texte, %1$d répliques, %2$d paragraphes, %3$d personnes et livres nommés', count( $texte['cues'] ), count( $texte['paragraphes'] ), count( $texte['notes'] ) );
+		}
+	}
+	if ( ! empty( $v['generique'] ) ) {
+		$ligne   = trim( (string) $v['generique'] );
+		$contenu = (string) get_post_field( 'post_content', $id );
+		if ( false === strpos( html_entity_decode( wp_strip_all_tags( $contenu ), ENT_QUOTES, 'UTF-8' ), $ligne ) ) {
+			$fait = wp_update_post(
+				wp_slash(
+					array(
+						'ID'           => $id,
+						'post_content' => rtrim( $contenu ) . '<!-- wp:paragraph --><p>' . esc_html( $ligne ) . '</p><!-- /wp:paragraph -->',
+					)
+				),
+				true
+			);
+			if ( is_wp_error( $fait ) ) {
+				return $fait;
+			}
+			$faits[] = 'son générique';
+		}
+	}
+	return $faits;
+}
+
+/**
+ * Remplace le son d'un épisode par un autre, dans le même fichier de la médiathèque : son adresse ne change pas.
+ *
+ * @param int    $id     L'épisode.
+ * @param string $source Le nouveau fichier.
+ * @return string|WP_Error Ce qui a été fait.
+ */
+function er_media_remplacer_son( $id, $source ) {
+	$liens  = er_media_liens( $id );
+	$piece  = $liens ? (int) attachment_url_to_postid( $liens[0][1] ) : 0;
+	$chemin = $piece ? (string) get_attached_file( $piece ) : '';
+	if ( ! er_media_est_un_son( '/' . basename( $source ) ) || ! is_readable( $source ) || '' === $chemin || ! file_exists( $chemin ) ) {
+		return new WP_Error( 'er_videos', 'Son à remplacer introuvable : ' . basename( $source ) );
+	}
+	if ( md5_file( $source ) === md5_file( $chemin ) ) {
+		return 'son fichier est déjà celui-là';
+	}
+	if ( ! copy( $source, $chemin ) ) {
+		return new WP_Error( 'er_videos', 'Le son n’a pas pu être remplacé : ' . basename( $chemin ) );
+	}
+	require_once ABSPATH . 'wp-admin/includes/image.php';
+	require_once ABSPATH . 'wp-admin/includes/media.php';
+	$infos = wp_generate_attachment_metadata( $piece, $chemin );
+	wp_update_attachment_metadata( $piece, $infos );
+	if ( ! empty( $infos['length'] ) ) {
+		update_post_meta( $id, 'er_duree', (string) max( 1, (int) round( $infos['length'] / 60 ) ) );
+	}
+	return 'son fichier remplacé';
 }
 
 /**

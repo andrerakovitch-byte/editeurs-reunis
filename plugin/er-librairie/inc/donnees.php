@@ -530,6 +530,10 @@ function er_donnees_tete() {
 			return array();
 		}
 		$texte = has_excerpt( $p ) ? html_entity_decode( wp_strip_all_tags( $p->post_excerpt ), ENT_QUOTES, 'UTF-8' ) : '';
+		// Un épisode de podcast : sa présentation, avant sa transcription (elle commence par le générique de la série).
+		if ( '' === $texte && 'podcast' === get_post_meta( $p->ID, 'er_genre', true ) ) {
+			$texte = er_donnees_texte( (string) $p->post_content );
+		}
 		if ( '' === $texte && function_exists( 'er_media_texte_minute' ) && function_exists( 'er_vid_transcription' ) ) {
 			$minute = er_media_texte_minute( $p->ID );
 			$texte  = $minute ? str_replace( "\n\n", ' ', er_vid_transcription( $minute ) ) : '';

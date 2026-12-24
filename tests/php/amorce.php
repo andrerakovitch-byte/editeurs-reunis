@@ -381,6 +381,21 @@ function delete_post_meta( $id, $cle ) {
 function wp_slash( $valeur ) {
 	return is_string( $valeur ) ? addslashes( $valeur ) : $valeur;
 }
+function get_post_field( $champ, $id = 0 ) {
+	return $GLOBALS['er_test_articles'][ $id ]['post']->$champ ?? '';
+}
+// Ce qu'on demande d'enregistrer, retenu tel quel, et posé sur l'article du test.
+function wp_update_post( $champs, $erreur = false ) {
+	foreach ( $champs as $k => $v ) {
+		if ( 'ID' !== $k ) {
+			$GLOBALS['er_test_articles'][ $champs['ID'] ]['post']->$k = $v;
+		}
+	}
+	return $champs['ID'];
+}
+function trailingslashit( $t ) {
+	return rtrim( (string) $t, '/\\' ) . '/';
+}
 function get_page_by_path( $chemin, $sortie = null, $type = 'page' ) {
 	return null;
 }

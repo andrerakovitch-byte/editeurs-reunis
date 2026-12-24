@@ -604,6 +604,15 @@ paquet : une entrée `"genre": "podcast"`, avec `"son"` (le fichier), `"nom"` (s
 (« Épisode 1 : … »), `"texte"`, `"date"` (la parution, à l'heure de Paris), `"duree"` (en secondes), `"serie"` et
 `"ident"`. Si la fiche existe (le même `er_ident`), elle est complétée : le titre et l'adresse changent, l'ancienne
 adresse mène à la nouvelle, un texte ou une date déjà saisis restent. Une fiche qui a son fichier n'est plus touchée.
+**Le texte d'un épisode, calé sur la voix.** Un paquet complète la fiche d'un épisode qui a déjà son fichier (il n'en
+touche ni le titre, ni la date, ni la présentation) : l'entrée ne porte alors que `"genre"`, `"ident"` et ce qu'elle
+apporte. `"transcription"` : le fichier du texte, un WebVTT dont la première ligne est `WEBVTT - répliques` (chaque
+sous-titre reste une réplique, `NOTE paragraphe` ouvre un paragraphe ; sans cette mention, les sous-titres se recousent
+en phrases) ; `"relu": true` le montre sur la page (la phrase qu'on entend, en grand, et « Lire tout le texte »). Une
+réplique tient en une centaine de signes : au-delà, elle déborde sous les ondes. Un nouveau paquet remplace le texte du
+précédent, jamais un texte corrigé depuis dans la fiche. `"generique"` : une ligne ajoutée au bas de la présentation, si
+elle n'y est pas. `"remplacer": true`, avec `"son"` : un montage refait prend la place de l'ancien, à la même adresse.
+
 Le paquet peut aussi être une branche temporaire `videos-…`, le manifeste et les fichiers à sa racine : lancer alors
 « Déployer chez Kinsta » avec son nom dans « videos » ; la branche est effacée à la fin.
 

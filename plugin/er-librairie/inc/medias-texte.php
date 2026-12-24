@@ -10,6 +10,10 @@
  * auteurs du site, nommés en entier, et les livres liés à la série de l'épisode. Le texte ne s'affiche qu'une fois la
  * case « relu » cochée (er_texte_relu).
  *
+ * Un paquet peut aussi apporter ce texte (medias.php, er_media_completer_episode()), déjà coupé en répliques et calé sur
+ * la voix : un WebVTT dont la première ligne est « WEBVTT - répliques » (24 déc. 2026, « Les podcasts à livre ouvert »).
+ * Dans la fiche, on y corrige un mot sans déplacer le reste.
+ *
  * @package er-librairie
  */
 
@@ -34,6 +38,8 @@ function er_media_texte_seconde( $t ) {
  * parenthèse), ou au bout de 60 mots. Un paragraphe commence après un silence d'au moins 1,5 seconde entre deux
  * phrases, ou après six phrases.
  *
+ * Un WebVTT « répliques » garde sa coupe : un sous-titre, une réplique ; « NOTE paragraphe » ouvre un paragraphe.
+ *
  * @param string $source Ce qu'on a collé.
  * @return array{cues:array,paragraphes:array,notes:array}|null Les phrases ({ a, fin, fr }), les débuts de
  *                                                                paragraphe, les notes (vides) ; null si rien.
@@ -56,8 +62,14 @@ function er_media_texte_lire( $source ) {
 	}
 
 	// Les sous-titres : un temps « début --> fin », puis le texte jusqu'à la ligne vide.
-	$sous = array();
+	$coupe = (bool) preg_match( '/^WEBVTT[^\n]*r[ée]pliques/iu', $source );
+	$ouvre = false;
+	$sous  = array();
 	foreach ( preg_split( '/\n{2,}/', $source ) as $bloc ) {
+		if ( $coupe && preg_match( '/^\s*NOTE\s+paragraphe\s*$/iu', $bloc ) ) {
+			$ouvre = true;
+			continue;
+		}
 		$lignes = explode( "\n", trim( $bloc ) );
 		$texte  = array();
 		$debut  = null;
@@ -72,11 +84,33 @@ function er_media_texte_lire( $source ) {
 		}
 		$texte = trim( preg_replace( '/\s+/u', ' ', implode( ' ', $texte ) ) );
 		if ( null !== $debut && '' !== $texte ) {
-			$sous[] = array( $debut, $fin, $texte );
+			$sous[] = array( $debut, $fin, $texte, $ouvre );
+			$ouvre  = false;
 		}
 	}
 	if ( ! $sous ) {
 		return null;
+	}
+
+	// Déjà coupé et calé sur la voix : tel quel.
+	if ( $coupe ) {
+		$phrases     = array();
+		$paragraphes = array( 0 );
+		foreach ( $sous as $i => list( $debut, $fin, $texte, $nouveau ) ) {
+			$phrases[] = array(
+				'a'   => $debut,
+				'fin' => $fin,
+				'fr'  => $texte,
+			);
+			if ( $nouveau && $i > 0 ) {
+				$paragraphes[] = $i;
+			}
+		}
+		return array(
+			'cues'        => $phrases,
+			'paragraphes' => $paragraphes,
+			'notes'       => array(),
+		);
 	}
 
 	// Recoudre en phrases.
@@ -187,6 +221,44 @@ function er_media_texte_notes( $cues, $personnes, $livres ) {
 }
 
 /**
+ * Enregistre la transcription d'un épisode, collée dans la fiche ou apportée par un paquet : la source, et ce qu'on en
+ * lit (les phrases, les paragraphes, les personnes et les livres nommés). Une source illisible n'enregistre rien.
+ *
+ * @param int    $id     L'épisode.
+ * @param string $source La transcription.
+ * @return array|null Le texte minuté, ou null si la source est illisible.
+ */
+function er_media_texte_enregistrer( $id, $source ) {
+	$texte = er_media_texte_lire( $source );
+	if ( ! $texte ) {
+		return null;
+	}
+	if ( ! $texte['notes'] ) {
+		$personnes = get_terms(
+			array(
+				'taxonomy'   => 'auteur',
+				'hide_empty' => false,
+				'fields'     => 'names',
+			)
+		);
+		$livres    = array();
+		foreach ( wp_get_post_terms( $id, 'er_serie', array( 'fields' => 'ids' ) ) as $serie ) {
+			foreach ( array_filter( array_map( 'trim', explode( ',', (string) get_term_meta( $serie, 'er_livres', true ) ) ) ) as $ref ) {
+				$livre = ctype_digit( $ref ) ? (int) $ref : ( function_exists( 'wc_get_product_id_by_sku' ) ? (int) wc_get_product_id_by_sku( $ref ) : 0 );
+				if ( $livre ) {
+					$auteurs  = wp_get_post_terms( $livre, 'auteur', array( 'fields' => 'names' ) );
+					$livres[] = array( html_entity_decode( get_the_title( $livre ), ENT_QUOTES, 'UTF-8' ), is_wp_error( $auteurs ) ? '' : implode( ', ', $auteurs ) );
+				}
+			}
+		}
+		$texte['notes'] = er_media_texte_notes( $texte['cues'], is_wp_error( $personnes ) ? array() : $personnes, $livres );
+	}
+	update_post_meta( $id, 'er_texte_source', wp_slash( $source ) );
+	update_post_meta( $id, 'er_texte_minute', wp_slash( wp_json_encode( $texte, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES ) ) );
+	return $texte;
+}
+
+/**
  * Le texte d'un épisode à montrer : seulement relu.
  *
  * @param int $id Le contenu.
@@ -228,37 +300,14 @@ add_action(
 			return;
 		}
 		update_post_meta( $id, 'er_texte_relu', isset( $_POST['er_texte_relu'] ) ? '1' : '' );
-		$source = sanitize_textarea_field( wp_unslash( $_POST['er_texte_source'] ?? '' ) );
+		// Le formulaire rend des fins de ligne « \r\n » : sans ça, un texte inchangé semblerait corrigé.
+		$source = str_replace( array( "\r\n", "\r" ), "\n", sanitize_textarea_field( wp_unslash( $_POST['er_texte_source'] ?? '' ) ) );
 		if ( $source === (string) get_post_meta( $id, 'er_texte_source', true ) ) {
 			return; // Le texte n'a pas changé : rien à relire.
 		}
-		$texte = er_media_texte_lire( $source );
-		if ( ! $texte ) {
+		if ( ! er_media_texte_enregistrer( $id, $source ) ) {
 			delete_post_meta( $id, 'er_texte_source' );
 			delete_post_meta( $id, 'er_texte_minute' );
-			return;
 		}
-		if ( ! $texte['notes'] ) {
-			$personnes = get_terms(
-				array(
-					'taxonomy'   => 'auteur',
-					'hide_empty' => false,
-					'fields'     => 'names',
-				)
-			);
-			$livres    = array();
-			foreach ( wp_get_post_terms( $id, 'er_serie', array( 'fields' => 'ids' ) ) as $serie ) {
-				foreach ( array_filter( array_map( 'trim', explode( ',', (string) get_term_meta( $serie, 'er_livres', true ) ) ) ) as $ref ) {
-					$livre = ctype_digit( $ref ) ? (int) $ref : ( function_exists( 'wc_get_product_id_by_sku' ) ? (int) wc_get_product_id_by_sku( $ref ) : 0 );
-					if ( $livre ) {
-						$auteurs  = wp_get_post_terms( $livre, 'auteur', array( 'fields' => 'names' ) );
-						$livres[] = array( html_entity_decode( get_the_title( $livre ), ENT_QUOTES, 'UTF-8' ), is_wp_error( $auteurs ) ? '' : implode( ', ', $auteurs ) );
-					}
-				}
-			}
-			$texte['notes'] = er_media_texte_notes( $texte['cues'], is_wp_error( $personnes ) ? array() : $personnes, $livres );
-		}
-		update_post_meta( $id, 'er_texte_source', $source );
-		update_post_meta( $id, 'er_texte_minute', wp_slash( wp_json_encode( $texte, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES ) ) );
 	}
 );
