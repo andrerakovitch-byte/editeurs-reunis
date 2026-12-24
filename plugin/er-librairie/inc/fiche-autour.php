@@ -238,7 +238,11 @@ function er_autour_titre_html( $titre, $titres ) {
 		$t   = esc_html( $t );
 		$pos = '' !== $t ? strpos( $html, $t ) : false;
 		if ( false !== $pos ) {
-			$html = substr_replace( $html, '<em>' . $t . '</em>', $pos, strlen( $t ) );
+			// Déjà en italique (le titre est toute la citation, ou dans une citation) : on n'y touche pas.
+			$avant = substr( $html, 0, $pos );
+			if ( substr_count( $avant, '<em>' ) <= substr_count( $avant, '</em>' ) ) {
+				$html = substr_replace( $html, '<em>' . $t . '</em>', $pos, strlen( $t ) );
+			}
 			break;
 		}
 	}

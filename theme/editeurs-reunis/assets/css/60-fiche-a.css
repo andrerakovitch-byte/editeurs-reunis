@@ -138,7 +138,8 @@
 .er-alautre__case { display: flex; align-items: center; justify-content: center; height: 240px; background: var(--er-fa-beige, #F3F2EE); }
 .er-alautre__case img { display: block; width: auto !important; height: 76% !important; max-width: 72%; object-fit: contain; box-shadow: var(--er-ombre-livre); }
 .er-alautre__case .er-couverture-typo { width: auto; height: 76%; max-width: 72%; }
-.er-alautre__titre {
+.er-alautre__nom {
+	display: block;
 	margin-top: 14px;
 	padding-right: 8px;
 	font-family: var(--er-fa-gar, "EB Garamond", Garamond, serif);
@@ -153,7 +154,7 @@
 .er-alautre__auteur { margin-top: 6px; padding-right: 8px; font-size: 0.875rem; line-height: 1.35; color: var(--wp--preset--color--discret); }
 .er-alautre__glose { font-style: italic; }
 .er-alautre__livre :is(.er-reco-prix, .er-reco-epuise) { display: block; margin-top: 6px; font-size: 0.875rem; font-weight: 400; color: var(--wp--preset--color--encre-2); }
-.er-alautre__livre > a:is(:hover, :focus-visible) .er-alautre__titre { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.er-alautre__livre > a:is(:hover, :focus-visible) .er-alautre__nom { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
 
 /* La scène -------------------------------------------------------------------------------------------------------- */
 

@@ -50,7 +50,7 @@ function er_rangee_carte( $pid, $auteurs_page = array() ) {
 	$image   = function_exists( 'er_carte_couverture' ) ? er_carte_couverture( $p, '(max-width: 781px) 42vw, 200px' ) : '';
 	return '<li class="er-alautre__livre"><a href="' . esc_url( $p->get_permalink() ) . '">'
 		. '<span class="er-alautre__case">' . $image . '</span>'
-		. '<span class="er-alautre__titre"' . ( $russe ? ' lang="ru"' : '' ) . '>' . esc_html( wptexturize( $titre ) ) . '</span>'
+		. '<span class="er-alautre__nom"' . ( $russe ? ' lang="ru"' : '' ) . '>' . esc_html( wptexturize( $titre ) ) . '</span>'
 		. ( '' !== $glose ? '<span class="er-alautre__glose" lang="fr">' . esc_html( $glose ) . '</span>' : '' )
 		. $auteur
 		. ( function_exists( 'er_reco_prix' ) ? er_reco_prix( $p ) : '' )
@@ -68,7 +68,8 @@ function er_rangee_carte( $pid, $auteurs_page = array() ) {
 function er_rangee_raisons( $id ) {
 	$exclus  = array_merge( array( (int) $id ), function_exists( 'er_editions_du_livre' ) ? array_map( 'intval', er_editions_du_livre( $id ) ) : array(), er_fiche_montres() );
 	$modules = function_exists( 'er_continuer' ) ? er_continuer( $id )['modules'] : array();
-	$auteur  = function_exists( 'er_reco_de' ) ? array_map( 'intval', er_reco_de( $id )['auteur'] ) : array();
+	// Assez de livres du même auteur pour en choisir cinq dans la langue du livre de la page.
+	$auteur  = function_exists( 'er_recommandations' ) ? array_map( 'intval', er_recommandations( $id, 24 )['auteur'] ) : array();
 	$siens   = wp_get_post_terms( $id, 'auteur', array( 'fields' => 'ids' ) );
 	$siens   = is_wp_error( $siens ) ? array() : array_map( 'intval', $siens );
 	$cites   = array();
