@@ -40,21 +40,20 @@ add_action(
 <script>
 (function () {
 	var b = document.querySelector('.er-fiche-bandeau'), f = document.querySelector('.er-fiche-panier');
-	if (!b || !f || !('IntersectionObserver' in window)) { return; }
-	// Où est le vrai bouton : dessous (pas encore atteint), vu, ou dessus (dépassé) ; et va-t-on vers le haut ?
-	var ou = 'dessous', remonte = false, y = window.pageYOffset;
-	function poser() { b.classList.toggle('est-vu', 'dessous' === ou || ('dessus' === ou && remonte)); }
-	new IntersectionObserver(function (e) {
-		ou = e[0].isIntersecting ? 'vu' : (e[0].boundingClientRect.top > 0 ? 'dessous' : 'dessus');
-		poser();
-	}).observe(f);
-	window.addEventListener('scroll', function () {
-		var n = window.pageYOffset;
-		if (Math.abs(n - y) < 8) { return; }
-		remonte = n < y;
-		y = n;
-		poser();
-	}, { passive: true });
+	if (!b || !f) { return; }
+	// Où est le vrai bouton (encore dessous, à l'écran, ou dépassé), et va-t-on vers le haut ? Lu à chaque défilement :
+	// un saut (une ancre, un geste rapide) passe par-dessus le bouton sans qu'un observateur le voie.
+	var y = window.pageYOffset, remonte = false, attente = 0;
+	function poser() {
+		attente = 0;
+		var r = f.getBoundingClientRect(), n = window.pageYOffset;
+		if (Math.abs(n - y) >= 8) { remonte = n < y; y = n; }
+		b.classList.toggle('est-vu', r.top > window.innerHeight || (r.bottom < 0 && remonte));
+	}
+	function plusTard() { if (!attente) { attente = window.requestAnimationFrame(poser); } }
+	window.addEventListener('scroll', plusTard, { passive: true });
+	window.addEventListener('resize', plusTard);
+	poser();
 })();
 </script>
 		<?php
