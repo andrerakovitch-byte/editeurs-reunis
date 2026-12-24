@@ -63,6 +63,11 @@ require __DIR__ . '/inc/nouveautes.php';
 require __DIR__ . '/inc/doublons.php';
 require __DIR__ . '/inc/ventes.php';
 require __DIR__ . '/inc/editions.php';
+// La page d'un livre en piste A (24 déc. 2026) : la tête, la scène et « Autour de… », « D'un livre à l'autre ».
+require __DIR__ . '/inc/fiche-mots.php';
+require __DIR__ . '/inc/fiche-tete.php';
+require __DIR__ . '/inc/fiche-autour.php';
+require __DIR__ . '/inc/fiche-rangee.php';
 require __DIR__ . '/inc/oeuvres.php';
 require __DIR__ . '/inc/oeuvre-page.php';
 require __DIR__ . '/inc/journal.php';

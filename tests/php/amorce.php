@@ -640,6 +640,7 @@ foreach ( array(
 	'plugin/er-librairie/inc/facettes.php',
 	'plugin/er-librairie/inc/rayonnage.php',
 	'plugin/er-librairie/inc/continuer-modules.php',
+	'plugin/er-librairie/inc/fiche-mots.php',
 	'plugin/er-librairie/inc/oeuvre-page.php',
 	'plugin/er-bascule/inc/etiquettes.php',
 	'plugin/er-bascule/inc/phrases.php',
