@@ -1,4 +1,93 @@
-446 livres ont une traduction, en 445 traductions (1 partagées par plusieurs éditions).
-  93 sans traduction : sans œuvre
-  319 sans traduction : traducteur inconnu
-Success: 446 livres rattachés ou changés.
+
+L’Archipel du Goulag (195)
+  Après L’Archipel du Goulag : le texte russe, Une journée d’Ivan Denissovitch, des livres sur Soljenitsyne et une rencontre au centre, à revoir en vidéo.
+  [langue] En version originale / Le texte russe
+      Paru chez YMCA-Press en 1989.
+      · Архипелаг ГУЛаг
+  [cite] Cité dans la notice / Une journée d’Ivan Denissovitch
+      · Une journée d’Ivan Denissovitch
+  [sur-auteur] Sur Alexandre Soljenitsyne / Ce qu’on a écrit sur Soljenitsyne
+      Un livre d’histoire, une biographie, un essai et une rencontre au centre, à revoir en vidéo.
+      · L’Archipel du Goulag, un séisme littéraire – Catalogue d’exposition
+      · Alexandre Soljénitsyne, un écrivain en lutte avec son siècle
+      · Soljénitsyne et la France
+      ◦ L’Archipel du Goulag sur la Montagne Sainte Geneviève
+  [centre] Au centre culturel / Au centre, autour de ce livre
+      ◦ Présentation du livre L’Archipel du Goulag, 50 ans après
+      ◦ Rencontre avec Stig Fredrikson, journaliste suédois
+Rendu : 12549 octets, 5 « Ajouter » ; colonne « Du même auteur » : 4 livres.
+
+Sartre et l’URSS (1572)
+  Après Sartre et l’URSS : d’autres livres d’histoire littéraire, une rencontre au centre, à revoir en vidéo et des essais sur l’après-guerre et le Dégel.
+  [epoque] Les mêmes années / L’après-guerre et le Dégel, 1945-1964
+      Trois essais, de Luba Jurgenson, d’Anne-Marie Pelletier et de Tatiana Victoroff, et un livre d’histoire de Larissa Zakharova.
+      · Le semeur d’yeux
+      · Résister avec Vassili Grossman
+      · Anna Akhmatova, requiem pour l’Europe
+      · De Moscou aux terres les plus lointaines
+  [sujet] Sur le même thème / L’histoire littéraire
+      Trois essais et un journal de Soljenitsyne.
+      · Faut-il brûler Pouchkine?
+      · Soljénitsyne et la France
+      · По, Бодлер, Достоевский: Блеск и нищета национального гения
+      · Journal de La Roue Rouge
+  [centre] Au centre culturel / Une rencontre autour de ce livre
+      ◦ Présentation par Cécile Vaissié du livre Sartre et l’URSS
+Rendu : 16951 octets, 8 « Ajouter » ; colonne « Du même auteur » : 1 livres.
+
+Anthologie de la poésie russe-XVIIIe siècle (1601)
+  Après Anthologie de la poésie russe-XVIIIe siècle : des livres écrits au XVIIIe siècle, d’autres livres sur la traduction et une rencontre au centre, à revoir en vidéo.
+  [epoque] Écrits à la même époque / Le XVIIIe siècle
+      Un récit de voyage de Vassili Grigorovitch-Barski et des lettres de Nikolaï Karamzine.
+      · Pérégrinations (1723-1747)
+      · Lettres d’un voyageur russe
+  [sujet] Sur le même thème / La traduction
+      Une anthologie, un dictionnaire d’André Markowicz sur Pouchkine et deux récits, d’Efim Etkind et d’Ossip Mandelstam.
+      · Anthologie de la poésie russe – XIXe siècle
+      · Dictionnaire amoureux de Pouchkine
+      · La traductrice
+      · La Quatrième prose
+  [centre] Au centre culturel / Une rencontre autour de ce livre
+      ◦ Lancement de L’Anthologie de la poésie russe du XVIIIe siècle paru en bilingue aux éditions YMCA-PRESS
+Rendu : 12869 octets, 6 « Ajouter » ; colonne « Du même auteur » : 1 livres.
+
+Le premier cercle (657)
+  Après Le premier cercle : le texte russe, d’autres livres du même auteur, une autre traduction de Louis Martinez et des livres sur Soljenitsyne.
+  [langue] En version originale / Le texte russe
+      Paru chez YMCA-Press en 1989.
+      · В круге первом
+  [auteur] L’œuvre d’Alexandre Soljenitsyne / Lire encore Soljenitsyne
+      Un récit, son journal et un livre d’histoire.
+      · Une journée d’Ivan Denissovitch
+      · L’Archipel du Goulag
+      · Journal de La Roue Rouge
+  [traduction] De la même main / Louis Martinez
+      On lui doit aussi la traduction de Poésies, de Pouchkine.
+      · Poésies
+  [sur-auteur] Sur Alexandre Soljenitsyne / Ce qu’on a écrit sur Soljenitsyne
+      Un livre d’histoire, une biographie, une correspondance de Chalamov et une rencontre au centre, à revoir en vidéo.
+      · L’Archipel du Goulag, un séisme littéraire – Catalogue d’exposition
+      · Alexandre Soljénitsyne, un écrivain en lutte avec son siècle
+      · Correspondance avec Alexandre Soljenitsyne et Nadejda Mandelstam
+      ◦ L’Archipel du Goulag sur la Montagne Sainte Geneviève
+Rendu : 16334 octets, 8 « Ajouter » ; colonne « Du même auteur » : 4 livres.
+
+Contes populaires slaves (1024)
+  Après Contes populaires slaves : d’autres livres pour enfants, des livres écrits au temps du grand roman et des livres sur l’Ukraine.
+  [rayon] Dans le même rayon / Dès 9 ans
+      Des contes d’Alexandre Afanassiev et un livre pour enfants.
+      · Contes russes et ukrainiens
+      · La liturgie expliquée aux jeunes
+  [epoque] Écrits à la même époque / La Russie des grandes réformes, 1855-1890
+      Des contes d’Ely Halpérine-Kaminsky, deux romans, dont L’Idiot de Dostoïevski, et des nouvelles en russe.
+      · Tolstoï pour les enfants
+      · Князь Серебреный
+      · Откровенные рассказы странника духовному своему отцу
+      · L’Idiot
+  [sujet] Les mêmes lieux / L’Ukraine
+      Des contes d’Isaac Babel, un roman de Kourkov, des poèmes de Vasyl Stus et un récit d’Alexandre Kouprine.
+      · Contes d’Odessa
+      · Le coeur de Kiev
+      · Palimpsestes
+      · Olessia
+Rendu : 17784 octets, 9 « Ajouter » ; colonne « Du même auteur » : 0 livres.
