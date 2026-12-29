@@ -118,18 +118,21 @@ add_action(
 			'editeurs-reunis-titres-kalice',
 			'erTitres',
 			array(
-				'polices'    => array(
+				'polices'      => array(
 					'regulier'       => er_titres_kalice_noms( 'Regular' ),
 					'italique'       => er_titres_kalice_noms( 'Italic' ),
 					'medium'         => er_titres_kalice_noms( 'Medium' ),
 					'mediumItalique' => er_titres_kalice_noms( 'MediumItalic' ),
 				),
-				'cyrillique' => er_titres_kalice_noms( 'Regular', false ),
-				'famille'    => '^kalice',
-				'absente'    => __( 'Kalice introuvable : installe les fontes d’essai, puis relance Chrome', 'editeurs-reunis' ),
-				'refus'      => __( 'Chrome n’a pas accès aux polices : autorise-le (le cadenas, à gauche de l’adresse)', 'editeurs-reunis' ),
-				'safari'     => __( 'Safari ne lit pas les polices installées : ouvre la page dans Chrome', 'editeurs-reunis' ),
-				'russe'      => __( 'Kalice Cyrillic manque : le russe reste en Garamond', 'editeurs-reunis' ),
+				'cyrillique'   => er_titres_kalice_noms( 'Regular', false ),
+				'famille'      => 'kalice',
+				'absente'      => __( 'Kalice introuvable : installe les fontes d’essai, puis relance Chrome', 'editeurs-reunis' ),
+				/* translators: %d : le nombre de polices que Chrome a lues sur l'ordinateur. */
+				'absenteParmi' => __( 'Kalice n’est pas parmi les %d polices que Chrome voit : installe-la, puis quitte Chrome (⌘Q) et rouvre-le', 'editeurs-reunis' ),
+				'sansListe'    => __( 'Ce navigateur ne donne pas la liste des polices : ouvre la page dans Chrome', 'editeurs-reunis' ),
+				'refus'        => __( 'Chrome n’a pas accès aux polices : autorise-le (le cadenas, à gauche de l’adresse)', 'editeurs-reunis' ),
+				'safari'       => __( 'Safari ne lit pas les polices installées : ouvre la page dans Chrome', 'editeurs-reunis' ),
+				'russe'        => __( 'Kalice Cyrillic manque : le russe reste en Garamond', 'editeurs-reunis' ),
 			)
 		);
 		wp_add_inline_style( wp_style_is( 'er-barre', 'enqueued' ) ? 'er-barre' : 'admin-bar', er_titres_kalice_css() );

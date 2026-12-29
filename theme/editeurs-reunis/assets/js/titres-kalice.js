@@ -107,10 +107,11 @@
 		return String( style || '' ).toLowerCase().replace( /[\s_-]+/g, '' );
 	}
 
-	// Les polices Kalice de l'ordinateur, rangées par face : la version cyrillique d'abord (elle a aussi le latin).
+	// Les polices Kalice de l'ordinateur (le mot dans la famille ou dans le nom), rangées par face : la version
+	// cyrillique d'abord (elle a aussi le latin).
 	function inventaire( fontes ) {
 		var kalice = fontes.filter( function ( f ) {
-			return motif.test( f.family || '' );
+			return motif.test( f.family || '' ) || motif.test( f.fullName || '' ) || motif.test( f.postscriptName || '' );
 		} );
 		if ( ! kalice.length ) {
 			return null;
@@ -154,7 +155,7 @@
 					return { etat: 'refus' };
 				}
 				var noms = inventaire( fontes );
-				return noms ? { etat: 'trouvee', noms: noms } : { etat: 'absente' };
+				return noms ? { etat: 'trouvee', noms: noms } : { etat: 'absente', total: fontes.length };
 			},
 			function () {
 				return { etat: 'refus' };
@@ -219,15 +220,22 @@
 			dire( noms.cyrillique ? '' : reglages.russe );
 		}
 
-		function renoncer( etat ) {
+		// Ce qui manque : Chrome (Safari ou un navigateur sans la liste), la permission, ou la police (parmi tant d'autres).
+		function renoncer( etat, total ) {
 			retirer();
 			garder( CLE, null );
 			garder( CLE_NOMS, null );
 			montrer( 'garamond' );
 			if ( safari() ) {
 				dire( reglages.safari );
+			} else if ( 'sans' === etat ) {
+				dire( reglages.sansListe );
+			} else if ( 'refus' === etat ) {
+				dire( reglages.refus );
+			} else if ( total ) {
+				dire( String( reglages.absenteParmi || reglages.absente ).replace( '%d', String( total ) ) );
 			} else {
-				dire( 'refus' === etat ? reglages.refus : reglages.absente );
+				dire( reglages.absente );
 			}
 		}
 
@@ -242,7 +250,7 @@
 					if ( noms ) {
 						appliquer( noms );
 					} else {
-						renoncer( reponse.etat );
+						renoncer( reponse.etat, reponse.total );
 					}
 				} );
 			} );
