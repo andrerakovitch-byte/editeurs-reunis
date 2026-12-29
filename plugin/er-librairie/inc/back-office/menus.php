@@ -228,11 +228,12 @@ add_filter( 'menu_order', fn( $ordre ) => er_bo_ordre_menu( (array) $ordre ), 99
 // La barre du haut, comme sur la planche (André, 18 déc. : « retire ») : le nom du site à gauche, le compte à droite ;
 // sur le site, « Modifier » en plus. Tout le reste s'en va, pour tous les profils : les mises à jour, la palette de
 // commandes, le filtre des langues de Polylang, le cache de Kinsta, la pastille « En ligne » de WooCommerce… Les mises
-// à jour restent sous Tableau de bord, le cache de Kinsta dans le menu.
+// à jour restent sous Tableau de bord, le cache de Kinsta dans le menu. « er-titres » : l'essai de Kalice pour les titres,
+// sur le site (thème, inc/titres-kalice.php).
 add_action(
 	'admin_bar_menu',
 	function ( $barre ) {
-		$gardes = array( 'site-name', 'my-account', 'menu-toggle', 'top-secondary', 'root-default', 'er-chemin', 'er-site', 'er-attente', 'er-chercher', 'er-menu-mobile', 'er-loupe', 'er-retour' );
+		$gardes = array( 'site-name', 'my-account', 'menu-toggle', 'top-secondary', 'root-default', 'er-chemin', 'er-site', 'er-attente', 'er-chercher', 'er-menu-mobile', 'er-loupe', 'er-retour', 'er-titres' );
 		foreach ( (array) $barre->get_nodes() as $noeud ) {
 			$parent = (string) ( $noeud->parent ?? '' );
 			if ( in_array( $noeud->id, $gardes, true ) ) {
