@@ -67,6 +67,7 @@ require __DIR__ . '/inc/editions.php';
 require __DIR__ . '/inc/fiche-mots.php';
 require __DIR__ . '/inc/fiche-tete.php';
 require __DIR__ . '/inc/fiche-autour.php';
+require __DIR__ . '/inc/fiche-dossier.php';
 require __DIR__ . '/inc/fiche-rangee.php';
 require __DIR__ . '/inc/oeuvres.php';
 require __DIR__ . '/inc/oeuvre-page.php';

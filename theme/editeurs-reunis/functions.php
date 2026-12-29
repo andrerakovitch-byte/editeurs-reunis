@@ -184,6 +184,19 @@ add_action(
 					'in_footer' => true,
 				)
 			);
+			// Le dossier en diapos des quelques titres qui en ont un (er-librairie/inc/fiche-dossier.php).
+			if ( function_exists( 'er_dossier' ) && er_dossier( get_queried_object_id() ) ) {
+				wp_enqueue_script(
+					'editeurs-reunis-fiche-dossier',
+					get_theme_file_uri( 'assets/js/fiche-dossier.js' ),
+					array(),
+					$version . '.' . filemtime( get_theme_file_path( 'assets/js/fiche-dossier.js' ) ),
+					array(
+						'strategy'  => 'defer',
+						'in_footer' => true,
+					)
+				);
+			}
 		}
 		// L'en-tête plein écran : un clic sur une maison montre son menu, l'en-tête accroché, la barre d'informations.
 		wp_enqueue_script(

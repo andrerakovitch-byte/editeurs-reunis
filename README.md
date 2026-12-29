@@ -319,6 +319,24 @@ connu (le nom ou ses « Autres graphies »), sinon le début du nom latin transc
 (`plugin/…/inc/recherche.php`) : toute nouvelle vignette d'initiale s'en sert (les initiales des signatures du journal,
 côté centre, aussi).
 
+**Le dossier d'un livre, en diapos** (29 déc. 2026 ; la maquette du 28 déc., « La page d'un livre — le dossier en
+questions », acceptée par André « sauf pour la présentation du livre en lui-même », qui reste celle de tous les livres).
+Réservé à quelques titres, *L'Archipel du Goulag* d'abord : un livre a un dossier quand
+`plugin/er-librairie/donnees/dossiers/<son adresse>.php` existe ; il prend alors la place de la scène et de l'index
+« Autour de… », et l'index ne garde que les contenus reliés après coup, que le dossier ne montre pas. Sur une page en
+russe ou en anglais, la scène et l'index reviennent : les textes du dossier sont en français.
+
+- **Le contenu** : des questions de lecteur (« Que raconte *L'Archipel du Goulag* ? », « Quelle sorte de livre
+  est-ce ? »…) et, pour chacune, des diapos : un panneau (une phrase en grand, un chiffre, une photo, un document, le
+  plan, des noms, une vidéo), un texte, de quoi écouter le passage, des liens ; dessous, les autres contenus en lignes.
+  Aucun texte n'est écrit pour la page : tout est pris mot pour mot dans ce que la maison a déjà publié, la provenance
+  notée au-dessus de chaque diapo, « […] » pour une coupe. Une phrase du livre lui-même : moins de quinze mots.
+- **Les renvois** (`media:…`, `article:…`, `rencontre:…`, `livre:…`) se lisent dans les fiches : ce qui n'est pas en
+  ligne ne se montre pas. `wp er fiche dossier <livre>` liste ce qui manque (le workflow, champ « boutique » :
+  `fiche dossier larchipel-du-goulag`).
+- **Où** : `inc/fiche-dossier.php` (le bloc `er/fiche-dossier`), `assets/css/61-fiche-dossier.css`,
+  `assets/js/fiche-dossier.js`, `tests/php/fiche-dossier-test.php`.
+
 **Les titres liés** (décision du 24 nov. 2026, pour tout le site) : dans chaque texte, le titre d'un livre de la
 librairie devient un lien vers sa fiche, et sa vignette paraît au survol (la couverture, la mention, le titre,
 l'auteur, le prix ; au clavier aussi ; au toucher, le lien suffit). `plugin/…/inc/liens-livres.php`,

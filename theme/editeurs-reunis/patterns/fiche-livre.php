@@ -16,6 +16,8 @@
  * (er/fiche-scene) ; « Autour de… », l'index des articles, rencontres, vidéos et podcasts (er/fiche-autour) ; « D'un
  * livre à l'autre », la rangée qui défile (er/fiche-rangee). Les règles : er-librairie/inc/fiche-autour.php et
  * fiche-rangee.php ; le dessin : assets/css/38-fiche-c.css, puis 60-fiche-a.css ; le jeu : assets/js/fiche-livre.js.
+ * Quelques titres ont un dossier (er/fiche-dossier, 29 déc. 2026) : des questions en diapos, à la place de la scène et
+ * de l'index ; er-librairie/inc/fiche-dossier.php, assets/css/61-fiche-dossier.css, assets/js/fiche-dossier.js.
  *
  * @package editeurs-reunis
  */
@@ -96,6 +98,8 @@
 		<!-- /wp:group -->
 	</div>
 	<!-- /wp:group -->
+
+	<!-- wp:er/fiche-dossier /-->
 
 	<!-- wp:er/fiche-scene /-->
 

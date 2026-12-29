@@ -20,6 +20,9 @@
  * vidéo cliquée s'y joue, sans le son, au moment où le livre est nommé, son texte défilant dessous. Le sous-menu ne
  * paraît qu'à partir de six lignes et deux groupes ; sans aucun contenu, la section disparaît.
  *
+ * Un livre qui a un dossier (inc/fiche-dossier.php) n'a pas de scène, et son index ne garde que les contenus reliés
+ * après coup, que le dossier ne montre pas ; d'ordinaire aucun, et la section disparaît.
+ *
  * Les blocs : er/fiche-scene et er/fiche-autour (patterns/fiche-livre.php du thème) ; le dessin :
  * assets/css/60-fiche-a.css ; le jeu (les lecteurs, l'index) : assets/js/fiche-livre.js, du thème.
  *
@@ -264,6 +267,33 @@ function er_autour_son( $mid ) {
 		}
 	}
 	return '';
+}
+
+/**
+ * Le lien d'une série de podcasts : sa partie de la page « Nos podcasts » (une série n'a pas de page à elle, son
+ * adresse mène à l'accueil). '' sans série.
+ *
+ * @param WP_Term|false $terme La série (er_serie).
+ */
+function er_autour_lien_serie( $terme ) {
+	if ( ! $terme instanceof WP_Term ) {
+		return '';
+	}
+	$page = get_page_by_path( 'centre-culturel/podcasts' );
+	$page = $page && function_exists( 'er_traduction' ) ? get_post( er_traduction( $page->ID ) ) : $page;
+	return ( $page ? (string) get_permalink( $page ) : home_url( '/centre-culturel/podcasts/' ) ) . '#serie-' . rawurlencode( $terme->slug );
+}
+
+/**
+ * Les lignes de l'index que le dossier du livre ne montre pas ; toutes quand il n'a pas de dossier.
+ *
+ * @param int   $id     Le livre.
+ * @param array $lignes Les lignes (er_autour_ligne).
+ * @return array
+ */
+function er_autour_hors_dossier( $id, $lignes ) {
+	$montres = er_dossier_montres( $id );
+	return $montres ? array_values( array_filter( $lignes, fn( $l ) => ! in_array( (int) $l['cid'], $montres, true ) ) ) : $lignes;
 }
 
 /**
@@ -523,11 +553,11 @@ function er_autour_grouper( $lignes, $maison, $titres ) {
 		usort( $cids, fn( $a, $b ) => $lignes[ $a ]['date'] <=> $lignes[ $b ]['date'] );
 		$l       = $lignes[ $cids[0] ];
 		$nom     = html_entity_decode( $l['serie']->name, ENT_QUOTES, 'UTF-8' );
-		$lien    = get_term_link( $l['serie'] );
+		$lien    = er_autour_lien_serie( $l['serie'] );
 		$l['sur']    = __( 'Podcast', 'er-librairie' );
 		$l['texte']  = $nom;
 		$l['titre']  = er_autour_titre_html( $nom, $titres );
-		$l['lien']   = is_wp_error( $lien ) ? $l['lien'] : (string) $lien;
+		$l['lien']   = '' !== $lien ? $lien : $l['lien'];
 		/* translators: %d: un nombre d'épisodes. */
 		$l['droite']  = sprintf( _n( '%d épisode', '%d épisodes', count( $cids ), 'er-librairie' ), count( $cids ) );
 		$l['lecture'] = null;
@@ -815,11 +845,14 @@ function er_autour_fleche( $lien, $texte ) {
 }
 
 /**
- * La scène d'un livre ; '' sans scène.
+ * La scène d'un livre ; '' sans scène, ou quand le livre a un dossier.
  *
  * @param int $id Le livre.
  */
 function er_autour_scene_html( $id ) {
+	if ( er_dossier( $id ) ) {
+		return '';
+	}
 	$a     = er_autour( $id );
 	$scene = $a['scene'];
 	if ( ! $scene ) {
@@ -949,7 +982,13 @@ function er_autour_ligne_html( $l ) {
  */
 function er_autour_bloc( $id ) {
 	$a       = er_autour( $id );
-	$groupes = $a['groupes'];
+	$groupes = array();
+	foreach ( $a['groupes'] as $g ) {
+		$g['lignes'] = er_autour_hors_dossier( $id, $g['lignes'] );
+		if ( $g['lignes'] ) {
+			$groupes[] = $g;
+		}
+	}
 	if ( ! $groupes ) {
 		return '';
 	}

@@ -161,7 +161,7 @@
 		return racine.erLecteur;
 	}
 
-	document.querySelectorAll( '.er-scene.er-lecteur' ).forEach( function ( racine ) {
+	document.querySelectorAll( '.er-scene.er-lecteur, .er-planche__lecteur' ).forEach( function ( racine ) {
 		lecteur( racine, false );
 	} );
 

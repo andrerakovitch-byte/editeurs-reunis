@@ -1,0 +1,252 @@
+/* --------------------------------------------------------------------------
+   Le dossier d'un livre, en diapos (29 déc. 2026), sous la présentation, à la place de la scène et de l'index de
+   60-fiche-a.css. En tête, une phrase en grand et le sous-menu des questions. Chaque question : ses onglets, sa piste
+   de diapos, le trait et les deux flèches de « D'un livre à l'autre », puis ses lignes, celles de l'index.
+   Une diapo : à gauche un panneau carré sur le beige de la bande de la couverture (la phrase du livre en Garamond
+   italique, le chiffre, la photo, le document, le plan, les noms, la vidéo) ; à droite son texte et, en bas, de quoi
+   écouter et lire. La diapo suivante dépasse à droite : c'est elle qui dit qu'on peut continuer. Sur le beige, les
+   panneaux passent en clair. Au téléphone, une diapo par écran, le panneau au-dessus du texte.
+   Le contenu : er-librairie/inc/fiche-dossier.php ; le jeu : assets/js/fiche-dossier.js.
+   -------------------------------------------------------------------------- */
+
+.er-dossier {
+	--er-do-g: var(--wp--style--root--padding-left);
+	--er-do-d: var(--wp--style--root--padding-right);
+	--er-do-panneau: var(--er-fa-beige);
+}
+.er-fiche-c > .er-dossier { margin-block: 0 !important; border-top: 1px solid var(--wp--preset--color--filet); }
+.er-dossier :is(.er-dossier__epigraphe, .er-dossier__question, .er-dossier__chapo, .er-planche__mots, .er-planche__chiffre, .er-planche__plan, .er-planche__code, .er-planche__titre, .er-planche__texte, .er-planche__voix) {
+	font-family: var(--er-fa-gar);
+	-webkit-font-smoothing: auto;
+	-moz-osx-font-smoothing: auto;
+}
+/* Un titre dans une phrase déjà en italique revient en romain. */
+.er-dossier em em { font-style: normal; }
+.er-dossier .er-soude { white-space: nowrap; }
+
+/* La phrase en tête, puis le sous-menu --------------------------------------------------------------------------- */
+
+.er-dossier__epigraphe { margin: 0; padding: 112px var(--er-do-d) 104px var(--er-do-g); text-align: center; }
+.er-dossier__epigraphe blockquote { margin: 0 auto; padding: 0; border: 0; max-width: 21em; font-size: clamp(2rem, 4vw, 3.5rem); line-height: 1.1; letter-spacing: -0.02em; text-wrap: balance; }
+.er-dossier__epigraphe p { margin: 0; }
+.er-dossier__epigraphe figcaption { margin-top: 28px; font-family: var(--wp--preset--font-family--inter); font-size: 0.8125rem; line-height: 1.6; color: var(--wp--preset--color--discret); }
+.er-dossier__epigraphe figcaption a { margin-left: 0.6em; font-weight: 500; white-space: nowrap; color: var(--wp--preset--color--contrast); text-decoration: none; }
+.er-dossier__menu ul {
+	display: flex;
+	gap: 28px;
+	margin: 0 var(--er-do-d) 0 var(--er-do-g);
+	padding: 0;
+	overflow-x: auto;
+	border-bottom: 1px solid var(--wp--preset--color--filet);
+	list-style: none;
+	scrollbar-width: none;
+}
+.er-dossier__menu ul::-webkit-scrollbar { display: none; }
+.er-dossier__menu li { flex: none; margin: 0; }
+.er-dossier__menu a { display: block; padding: 6px 0 12px; font-size: 0.875rem; line-height: 1.4; color: var(--wp--preset--color--discret); text-decoration: none; }
+.er-dossier :is(.er-dossier__menu a, figcaption a, .er-planche__liens a):is(:hover, :focus-visible) { color: var(--wp--preset--color--contrast); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+
+/* Une question --------------------------------------------------------------------------------------------------- */
+
+.er-dossier__partie { padding: 88px 0 104px; }
+.er-dossier__partie.a-fond { --er-do-panneau: var(--wp--preset--color--base); background: var(--er-fa-beige); }
+/* Sans fond entre les deux, l'espace d'une seule suffit ; un lien du sous-menu s'arrête quand même sous l'en-tête. */
+.er-dossier__partie:not(.a-fond) + .er-dossier__partie:not(.a-fond) { padding-top: 0; scroll-margin-top: 88px; }
+.er-dossier__tete { margin: 0 var(--er-do-d) 0 var(--er-do-g); }
+.er-dossier__question { margin: 0; max-width: 20em; font-size: clamp(2.125rem, 3.5vw, 3.125rem); font-weight: 400; line-height: 1.06; letter-spacing: -0.02em; text-wrap: balance; }
+.er-dossier__chapo { margin: 18px 0 0; max-width: 34em; font-size: 1.4375rem; line-height: 1.4; color: var(--wp--preset--color--encre-2); text-wrap: balance; }
+.er-dossier__photo { margin: 0; }
+.er-dossier__photo img { display: block; width: 100%; height: min(56.25vw, 88vh); object-fit: cover; object-position: 50% 40%; filter: grayscale(1); }
+.er-dossier__photo figcaption { padding: 12px var(--er-do-d) 14px var(--er-do-g); font-size: 0.75rem; line-height: 1.5; color: var(--wp--preset--color--discret); }
+.er-dossier__photo:has(+ .a-fond) { background: var(--er-fa-beige); }
+
+/* Les onglets et la piste ----------------------------------------------------------------------------------------- */
+
+.er-planches { margin-top: 36px; }
+.er-planches__onglets { display: flex; gap: 26px; margin: 0 var(--er-do-d) 28px var(--er-do-g); overflow-x: auto; border-bottom: 1px solid var(--wp--preset--color--filet); scrollbar-width: none; }
+.er-planches__onglets[hidden] { display: none; }
+.er-planches__onglets::-webkit-scrollbar { display: none; }
+.er-planches__onglets button {
+	flex: none;
+	margin: 0;
+	padding: 6px 0 10px;
+	border: 0;
+	border-bottom: 1.5px solid transparent;
+	background: none;
+	font-family: inherit;
+	font-size: 0.875rem;
+	line-height: 1.4;
+	white-space: nowrap;
+	color: var(--wp--preset--color--discret);
+	cursor: pointer;
+}
+.er-planches__onglets button:hover { color: var(--wp--preset--color--contrast); }
+.er-planches__onglets button[aria-current="true"] { border-bottom-color: var(--wp--preset--color--contrast); color: var(--wp--preset--color--contrast); }
+.er-planches__onglets button:focus-visible { outline: 2px solid var(--wp--preset--color--accent-texte); outline-offset: -2px; }
+.er-planches__piste {
+	--er-planche-l: min(1120px, calc(100% - 72px));
+	--er-planche-e: 48px;
+	display: flex;
+	align-items: flex-start;
+	gap: var(--er-planche-e);
+	padding: 0 var(--er-do-d) 16px var(--er-do-g);
+	overflow: auto hidden;
+	overscroll-behavior-x: contain;
+	scroll-snap-type: x mandatory;
+	scroll-padding-inline: var(--er-do-g) var(--er-do-d);
+	scrollbar-width: none;
+}
+.er-planches__piste::-webkit-scrollbar { display: none; }
+.er-planches__piste:focus-visible { outline: 2px solid var(--wp--preset--color--accent-texte); outline-offset: 4px; }
+/* De quoi amener la dernière diapo au bord gauche, comme les autres. */
+.er-planches__piste::after { content: ""; flex: none; width: calc(100% - var(--er-planche-l) - var(--er-planche-e)); }
+.er-planches__bas { margin-top: 20px; }
+.er-planches:not(.est-pilotee) .er-planches__bas,
+.er-planches.est-courte .er-planches__bas { display: none; }
+.a-fond .er-alautre__fleche { background: transparent; }
+
+/* Une diapo -------------------------------------------------------------------------------------------------------- */
+
+.er-planche {
+	display: grid;
+	flex: none;
+	grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+	column-gap: 56px;
+	align-items: start;
+	width: var(--er-planche-l);
+	scroll-snap-align: start;
+	scroll-snap-stop: always;
+}
+.er-planche__visuel { margin: 0; }
+.er-planche__visuel figcaption { margin-top: 10px; font-size: 0.75rem; line-height: 1.5; color: var(--wp--preset--color--discret); text-wrap: pretty; }
+.er-planche__panneau { position: relative; display: flex; aspect-ratio: 1; overflow: hidden; background: var(--er-do-panneau); }
+.er-planche__cote { display: flex; flex-direction: column; aspect-ratio: 1; }
+.er-planche__sur { margin: 0 0 10px; font-size: 0.8125rem; line-height: 1.4; color: var(--wp--preset--color--discret); }
+.er-planche__titre { margin: 0; font-size: clamp(1.75rem, 2.65vw, 2.375rem); font-weight: 400; line-height: 1.08; letter-spacing: -0.015em; text-wrap: balance; }
+.er-planche__texte { margin-top: 20px; font-size: clamp(1.25rem, 1.6vw, 1.4375rem); line-height: 1.42; }
+.er-planche__texte p { margin: 0; text-wrap: pretty; }
+.er-planche__texte p + p { margin-top: 0.7em; }
+.er-planche__signe { margin: 18px 0 0; font-size: 0.8125rem; line-height: 1.5; color: var(--wp--preset--color--discret); }
+.er-planche__bas { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 32px; margin-top: auto; padding-top: 28px; }
+.er-planche__liens { display: flex; flex-wrap: wrap; gap: 8px 28px; margin: 0; padding: 0; list-style: none; }
+.er-planche__liens li { margin: 0; }
+.er-planche__liens a { font-size: 0.9375rem; font-weight: 500; line-height: 1.4; color: var(--wp--preset--color--contrast); text-decoration: none; }
+
+/* La phrase en grand, en bas du panneau ; plus elle est courte, plus elle est grande. */
+.er-planche__mots { display: flex; align-items: flex-end; width: 100%; margin: 0; padding: 40px 36px 38px 40px; border: 0; line-height: 1.04; letter-spacing: -0.02em; }
+.er-planche__mots p { margin: 0; text-wrap: balance; }
+.er-planche__mots.est-court { font-size: clamp(3rem, 6vw, 5.375rem); line-height: 0.96; letter-spacing: -0.03em; }
+.er-planche__mots.est-moyen { font-size: clamp(2.25rem, 4.1vw, 3.625rem); }
+.er-planche__mots.est-long { font-size: clamp(1.875rem, 3.2vw, 2.875rem); line-height: 1.08; }
+.er-planche__mots.est-tres-long { font-size: clamp(1.5rem, 2.55vw, 2.25rem); line-height: 1.14; letter-spacing: -0.01em; }
+.er-planche__chiffre { display: flex; flex-direction: column; justify-content: flex-end; width: 100%; margin: 0; padding: 40px; font-variant-numeric: lining-nums; }
+.er-planche__chiffre strong { font-size: clamp(5rem, 9.6vw, 8.625rem); font-weight: 400; line-height: 0.86; letter-spacing: -0.045em; white-space: nowrap; }
+.er-planche__chiffre span { margin-top: 18px; font-size: 1.5rem; font-style: italic; line-height: 1.2; }
+
+/* Le plan du livre ; les noms de code : un carré, plus haut quand la liste ne tient pas. */
+:is(.er-planche.est-plan, .er-planche.est-noms) .er-planche__visuel { container-type: inline-size; }
+:is(.er-planche.est-plan, .er-planche.est-noms) .er-planche__panneau { aspect-ratio: auto; min-height: 100cqi; }
+.er-planche__plan { display: flex; flex-direction: column; justify-content: center; width: 100%; margin: 0; padding: 28px 40px; counter-reset: partie; list-style: none; font-size: clamp(1.375rem, 2.1vw, 1.875rem); line-height: 1.1; letter-spacing: -0.01em; }
+.er-planche__plan li { display: grid; grid-template-columns: 44px minmax(0, 1fr); align-items: baseline; margin: 0; padding: 14px 0 15px; border-bottom: 1px solid var(--wp--preset--color--filet); counter-increment: partie; }
+.er-planche__plan li:last-child { border-bottom: 0; }
+.er-planche__plan li::before { content: counter(partie, upper-roman); font-family: var(--wp--preset--font-family--inter); font-size: 0.75rem; letter-spacing: 0; color: var(--wp--preset--color--discret); }
+.er-planche__noms { display: flex; flex-direction: column; justify-content: center; width: 100%; margin: 0; padding: 20px 36px; }
+.er-planche__noms > div { display: grid; grid-template-columns: 148px minmax(0, 1fr); column-gap: 16px; align-items: baseline; padding: 10px 0 11px; border-bottom: 1px solid var(--wp--preset--color--filet); }
+.er-planche__noms > div:last-child { border-bottom: 0; }
+.er-planche__code { font-size: 1.5rem; font-style: italic; font-weight: 400; line-height: 1.1; }
+.er-planche__noms dd { margin: 0; font-size: 0.8125rem; line-height: 1.4; color: var(--wp--preset--color--encre-2); text-wrap: pretty; }
+.er-planche__noms dd strong { display: block; font-size: 0.875rem; font-weight: 600; color: var(--wp--preset--color--contrast); }
+.er-planche__noms dd em { font-style: italic; }
+@container (max-width: 500px) {
+	.er-planche__noms { padding: 12px 22px; }
+	.er-planche__noms > div { grid-template-columns: 88px minmax(0, 1fr); column-gap: 12px; padding: 9px 0 10px; }
+	.er-planche__code { font-size: 1.25rem; }
+}
+
+/* Les photos remplissent le panneau ; les documents et les couvertures y sont posés, entiers. */
+.er-recadre { position: relative; display: block; overflow: hidden; }
+.er-recadre img { position: absolute; top: calc(-100% * var(--er-y)); left: calc(-100% * var(--er-x)); display: block; width: calc(100% * var(--er-l)) !important; max-width: none !important; height: auto !important; }
+.er-planche.est-image .er-planche__panneau > :is(img, .er-recadre) { display: block; width: 100%; height: 100%; object-fit: cover; }
+.er-planche.est-objet .er-planche__panneau { align-items: center; justify-content: center; padding: 34px; }
+.er-planche.est-objet .er-planche__panneau > :is(img, .er-recadre) { width: auto; max-width: 100%; height: 100%; object-fit: contain; }
+.er-planche.est-objet .er-planche__panneau > .er-recadre { box-shadow: var(--er-ombre-livre); }
+.er-planche.est-objet .er-planche__panneau > img { filter: drop-shadow(0 10px 18px rgba(28, 28, 28, 0.2)); }
+.er-planche.est-gris img { filter: grayscale(1) contrast(1.12); }
+.er-planche.est-terne img { filter: saturate(0.42); }
+.er-planche.est-video .er-planche__panneau { justify-content: center; }
+.er-planche__lecteur { height: 100%; }
+.er-planche__lecteur .er-lecteur__cadre.est-debout { width: auto; height: 100%; }
+
+/* Écouter : le bouton des flèches, ses mots, le trait qui avance quand on a commencé. */
+.er-son { position: relative; }
+.er-son__bouton { display: inline-flex; align-items: center; gap: 12px; margin: 0; padding: 0; border: 0; background: none; font-family: inherit; font-size: 0.9375rem; font-weight: 500; line-height: 1.4; color: var(--wp--preset--color--contrast); cursor: pointer; }
+.er-son__rond { display: inline-flex; flex: none; align-items: center; justify-content: center; width: 44px; height: 44px; border: 1.5px solid currentColor; border-radius: 50%; transition: background-color 0.2s ease, color 0.2s ease; }
+.er-son__bouton:hover .er-son__rond,
+.er-son.est-en-cours .er-son__rond { border-color: var(--wp--preset--color--contrast); background: var(--wp--preset--color--contrast); color: var(--wp--preset--color--base); }
+.er-son__bouton:focus-visible { outline: 2px solid var(--wp--preset--color--accent-texte); outline-offset: 4px; }
+.er-son__bouton .er-lecteur__picto--lire,
+.er-son__bouton.est-arrete .er-lecteur__picto--pause { display: none; }
+.er-son__bouton.est-arrete .er-lecteur__picto--lire { display: block; margin-left: 2px; }
+.er-son__trait { position: absolute; right: 0; bottom: -14px; left: 0; display: block; height: 2px; background: var(--wp--preset--color--filet); opacity: 0; transition: opacity 0.2s ease; }
+.er-son.a-joue .er-son__trait { opacity: 1; }
+.er-son__trait > span { display: block; width: 0; height: 100%; background: var(--wp--preset--color--contrast); }
+
+/* Trois voix côte à côte : le visage, la phrase, le nom. */
+.er-planches.est-tiers .er-planches__piste { --er-planche-l: calc((100% - 64px) / 3); --er-planche-e: 32px; }
+.er-planches.est-tiers .er-planches__piste::after { content: none; }
+.est-tiers .er-planche { display: flex; flex-direction: column; align-self: stretch; }
+.est-tiers .er-planche__panneau { aspect-ratio: 4 / 3; }
+.est-tiers .er-planche__cote { flex: 1; aspect-ratio: auto; }
+.est-tiers .er-planche__voix { margin: 20px 0 22px; padding: 0; border: 0; font-size: clamp(1.5rem, 2.05vw, 1.8125rem); line-height: 1.16; letter-spacing: -0.01em; }
+.est-tiers .er-planche__voix p { margin: 0; text-wrap: pretty; }
+.er-dossier .est-tiers .er-planche__titre { font-family: var(--wp--preset--font-family--inter); font-size: 0.9375rem; font-weight: 600; line-height: 1.4; letter-spacing: 0; }
+.er-dossier .est-tiers .er-planche__texte { margin-top: 2px; font-family: var(--wp--preset--font-family--inter); font-size: 0.9375rem; line-height: 1.45; color: var(--wp--preset--color--encre-2); }
+.est-tiers .er-planche__bas { padding-top: 16px; }
+
+/* Les autres contenus de la question, en deux colonnes. */
+.er-dossier__lignes { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 56px; margin: 64px var(--er-do-d) 0 var(--er-do-g); border-top: 1px solid var(--wp--preset--color--filet); }
+.er-dossier__lignes .er-autourde__lien { grid-template-columns: minmax(0, 1fr) auto; column-gap: 24px; align-items: end; height: 100%; box-sizing: border-box; }
+.er-dossier__lignes .er-autourde__droite { grid-column: auto; grid-row: auto; margin: 0; padding-bottom: 5px; font-size: 0.875rem; font-weight: 500; color: var(--wp--preset--color--contrast); }
+
+@media (max-width: 1099px) {
+	.er-planches__piste { transition: height 0.25s ease; }
+	.er-planche { column-gap: 40px; }
+	.er-planche__cote { aspect-ratio: auto; min-height: 100%; }
+	.er-dossier__lignes { column-gap: 40px; }
+}
+
+/* Au téléphone : une diapo par écran, la suivante qui dépasse un peu. ------------------------------------------------- */
+
+@media (max-width: 781px) {
+	.er-dossier__epigraphe { padding-top: 72px; padding-bottom: 64px; }
+	.er-dossier__epigraphe figcaption a { display: block; margin: 8px 0 0; }
+	.er-dossier__menu ul,
+	.er-planches__onglets { gap: 22px; margin-right: 0; padding-right: var(--er-do-d); }
+	.er-dossier__partie { padding: 72px 0; }
+	.er-dossier__chapo { font-size: 1.25rem; }
+	.er-dossier__photo img { height: auto; aspect-ratio: 4 / 3; }
+	.er-planches { margin-top: 28px; }
+	.er-planches__onglets { margin-bottom: 20px; }
+	.er-planches__piste,
+	.er-planches.est-tiers .er-planches__piste { --er-planche-l: calc(100% - 26px); --er-planche-e: 14px; }
+	.er-planche { display: block; }
+	.est-tiers .er-planche__cote { margin-top: 0; }
+	.er-planche__cote { min-height: 0; margin-top: 22px; }
+	.er-planche__texte { margin-top: 14px; }
+	.er-planche__bas { margin-top: 0; padding-top: 22px; }
+	.er-planche__mots { padding: 26px 22px 24px 24px; }
+	.er-planche__chiffre { padding: 24px; }
+	.er-planche__chiffre strong { font-size: 4.875rem; }
+	.er-planche__chiffre span { margin-top: 12px; font-size: 1.25rem; }
+	.er-planche.est-objet .er-planche__panneau { padding: 24px; }
+	.er-planche__plan { padding: 12px 24px; }
+	.er-planche__plan li { grid-template-columns: 34px minmax(0, 1fr); padding: 10px 0 11px; }
+	.er-planches__bas { margin-top: 12px; }
+	.er-dossier__lignes { grid-template-columns: minmax(0, 1fr); margin-top: 40px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.er-planches__piste,
+	.er-son__rond,
+	.er-son__trait { transition: none; }
+}
