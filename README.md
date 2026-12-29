@@ -349,6 +349,9 @@ russe ou en anglais, la scène et l'index reviennent : les textes du dossier son
 - **Les renvois** (`media:…`, `article:…`, `rencontre:…`, `livre:…`) se lisent dans les fiches : ce qui n'est pas en
   ligne ne se montre pas. `wp er fiche dossier <livre>` liste ce qui manque (le workflow, champ « boutique » :
   `fiche dossier larchipel-du-goulag`).
+- **Les blancs** : quatre mesures en tête de la feuille de style (`--er-do-air` autour d'une question, `--er-do-pas`
+  entre ses étages, `--er-do-entre` entre deux colonnes ou deux diapos, `--er-do-bord` dans un panneau) règlent tout le
+  dossier. De la diapo suivante, on ne voit qu'une bande de panneau, sans mots coupés.
 - **Où** : `inc/fiche-dossier.php` (le bloc `er/fiche-dossier`), `assets/css/61-fiche-dossier.css`,
   `assets/js/fiche-dossier.js`, `tests/php/fiche-dossier-test.php`.
 

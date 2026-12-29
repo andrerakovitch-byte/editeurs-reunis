@@ -20,6 +20,7 @@ function test_dossier_un_texte_ses_italiques_et_ses_espaces() {
 	egal( "<em>L’Archipel</em>, «{$i}<em>là</em>{$i}» &amp; 12{$i}000 vers", er_dossier_texte( '*L’Archipel*, « *là* » & 12 000 vers' ) );
 	egal( "Quoi{$i}? Rien{$i}:{$i}– non –.", er_dossier_texte( 'Quoi ? Rien : – non –.' ) );
 	egal( 'Comment <span class="er-soude">l’a-t-on</span> lu', er_dossier_texte( 'Comment l’a-t-on lu' ) );
+	egal( "Le 11{$i}avril 1975, à 17{$i}h{$i}45, 12 hommes", er_dossier_texte( 'Le 11 avril 1975, à 17 h 45, 12 hommes' ) );
 }
 
 function test_dossier_la_taille_d_une_phrase() {

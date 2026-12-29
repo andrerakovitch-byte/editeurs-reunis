@@ -151,7 +151,8 @@ function er_dossier_montres( $id ) {
 function er_dossier_texte( $texte ) {
 	$html = (string) preg_replace( '/\*([^*]+)\*/u', '<em>$1</em>', esc_html( (string) $texte ) );
 	$html = (string) preg_replace( array( '/ ([;:!?»])/u', '/« /u', '/ – /u', '/(\d) (?=\d{3}\b)/u' ), array( "\u{00A0}$1", "«\u{00A0}", "\u{00A0}– ", "$1\u{00A0}" ), $html );
-	// « l'a-t-on » ne se coupe pas au bout d'une ligne.
+	// « 11 avril », « 17 h 45 », « l'a-t-on » ne se coupent pas au bout d'une ligne.
+	$html = (string) preg_replace( array( '/\b(\d{1,2}|1er) (?=(?:h|janvier|février|mars|avril|mai|juin|juillet|août|septembre|octobre|novembre|décembre)\b)/u', '/(\d\x{00A0}h) (?=\d)/u' ), "$1\u{00A0}", $html );
 	return (string) preg_replace( '/[\p{L}’]+-t-\p{L}+/u', '<span class="er-soude">$0</span>', $html );
 }
 

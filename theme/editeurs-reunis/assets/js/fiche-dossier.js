@@ -3,7 +3,8 @@
  *
  * Une piste par question : les deux flèches et le trait, comme la rangée « D'un livre à l'autre » (une flèche avance
  * d'une diapo) ; les onglets mènent au début de chaque groupe, celui de la diapo qu'on voit est souligné. Sur un écran
- * étroit, la piste prend la hauteur de la diapo qu'on voit. Un passage s'écoute sur place, du bon moment ; un seul à la fois.
+ * étroit, la piste prend la hauteur de la diapo qu'on voit ; au téléphone, seule celle-ci montre son texte. Un passage
+ * s'écoute sur place, du bon moment ; un seul à la fois.
  * Sans ce script, la piste défile au doigt ou au pavé, et les liens mènent aux pages.
  */
 ( function () {
@@ -55,12 +56,15 @@
 			bloc.style.setProperty( '--er-rg-w', ( vu * 100 ).toFixed( 3 ) + '%' );
 			bloc.style.setProperty( '--er-rg-x', ( ( max > 0 ? Math.min( 1, x / max ) : 0 ) * ( 1 - vu ) * 100 ).toFixed( 3 ) + '%' );
 			fleches[ 0 ].disabled = x <= 2;
-			fleches[ 1 ].disabled = x >= max - 2;
+			fleches[ 1 ].disabled = x >= max - 2 || i === diapos.length - 1;
 			bloc.classList.toggle( 'est-courte', max <= 2 );
 			if ( i === ici ) {
 				return;
 			}
 			ici = i;
+			diapos.forEach( function ( d, k ) {
+				d.classList.toggle( 'est-la', k === ici );
+			} );
 			hauteur();
 			var courant = null;
 			onglets.forEach( function ( o ) {
