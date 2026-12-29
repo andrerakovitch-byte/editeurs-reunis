@@ -277,10 +277,11 @@ L'accueil de L'écrin reprend la maquette Figma « A1 · L'écrin · l'accueil �
 (29 déc.). Sous chaque titre du regard, une photo suit la souris et les lettres qu'elle couvre passent en blanc, comme
 sur l'accueil du nouveau site ; au téléphone, elle reste posée au bout du titre (sur l'accueil, au-dessus).
 Juste après l'accueil, « Inspirations » (l'ancienne section « Graphisme », `#ecrin-inspirations`) : un moodboard sur
-fond blanc, très aéré, les références graphiques et une photo de chaque référence, sans photo sous le titre ; les
+fond blanc, très aéré, les références graphiques seules, sans photo sous le titre ; les
 commentaires restent dans la charte. Au téléphone, les images se suivent une à une, et sur « Cinq mots » un balayage
-mène au mot suivant, jamais plus loin (classe `mot-a-mot`, posée quand le défilement s'arrête). Les captures du site,
-blanches, se posent sur une bande de papier. Le diaporama (`#ecrin-diaporama`) suit le regard ; ses
+mène au mot suivant (les mots défilent dans leur propre écran, `.a-mots.suite` ; ne jamais mettre `scroll-snap` sur la
+page elle-même : Safari y ramène sans cesse). Au téléphone aussi, la photo d'un titre suit le doigt. Les captures du
+site, blanches, se posent sur une bande de papier. Le diaporama (`#ecrin-diaporama`) suit le regard ; ses
 textes modifiés gardent leur clé quand une diapositive change de place (champ `o` de `diaporama.json`).
 
 Un site statique dans `direction-artistique/` (la page, ses images, ses polices et la vidéo de l'accueil), sans
