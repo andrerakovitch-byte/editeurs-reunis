@@ -273,7 +273,7 @@ chacune leur adresse : `#ecrin` (L'écrin), `#revue` (La revue), `#defile` (Le d
 à `#revue-logos`, une section du regard à `#defile-sasha-mongin`. L'écrin est la piste choisie : la barre des pistes et
 l'interrupteur du logo sont retirés (29 déc.), les deux autres ne s'ouvrent que par leur adresse.
 
-L'accueil de L'écrin reprend la maquette Figma « A1 · L'écrin · l'accueil » : « Direction [la photo] artistique »
+L'accueil de L'écrin reprend la maquette Figma « A1 · L'écrin · l'accueil » : « Charte [la photo] graphique »
 (29 déc.). Sous chaque titre du regard, une photo suit la souris et les lettres qu'elle couvre passent en blanc, comme
 sur l'accueil du nouveau site ; au téléphone, elle reste posée au bout du titre (sur l'accueil, au-dessus).
 Juste après l'accueil, « Inspirations » (l'ancienne section « Graphisme », `#ecrin-inspirations`) : un moodboard sur
