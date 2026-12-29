@@ -284,7 +284,8 @@ page elle-même : Safari y ramène sans cesse). Au téléphone aussi, la photo d
 site, blanches, se posent sur une bande de papier. Chaque référence s'ouvre sur un triptyque de très longues
 verticales qu'on défile (une seule photo pleine page pour Sarah Moon), le nom en travers, blanc sur les photos.
 Les photos qui suivent la souris viennent toutes de la Comédie-Française, sauf « Artistique » (Sasha Mongin). Le regard finit
-sur le logo ymca-press, sur une photo de nuit (`img/outro-large.jpg`, `img/outro-haut.jpg`), qui tient lieu de pied de page ;
+sur une outro qu'on déroule sur trois écrans et demi : la photo de nuit (`img/outro.jpg`, grain à part dans `img/grain.png`)
+défile derrière le logo ymca-press, qui passe du filé au net ; elle tient lieu de pied de page et
 « Décembre 2026 » y mène au diaporama. Le diaporama (`#ecrin-diaporama`) suit le regard ; ses
 textes modifiés gardent leur clé quand une diapositive change de place (champ `o` de `diaporama.json`).
 
