@@ -4,61 +4,80 @@
  *
  * Les faces ajoutées portent le nom et les réglages de celles de l'EB Garamond du thème (400 et 600, droit et italique,
  * assets/css/36-titres-garamond.css) : déclarées après elles, elles passent en premier ; un caractère que Kalice n'a
- * pas revient de lui-même à l'EB Garamond. Le choix se garde d'une page à l'autre.
+ * pas revient de lui-même à l'EB Garamond.
+ *
+ * Pour trouver Kalice sous son nom exact, le module lit la liste des polices de l'ordinateur (queryLocalFonts, dans
+ * Chrome ; le navigateur demande la permission une fois) : seulement les noms, jamais les fichiers. Sans elle
+ * (permission refusée, autre navigateur), il essaie les noms probables. Les noms trouvés se gardent, avec le choix,
+ * d'une page à l'autre.
  */
 ( function () {
 	'use strict';
 
 	var reglages = window.erTitres || {};
-	var polices = reglages.polices || {};
 	var CLE = 'er-titres';
+	var CLE_NOMS = 'er-titres-noms';
 	var ID = 'er-titres-kalice';
+	var motif = new RegExp( reglages.famille || '^kalice', 'i' );
+	// Chaque face : son poids, son style, sa clé, le style de Kalice qui la remplace, et à défaut, dans l'ordre.
+	var FACES = [
+		[ 400, 'normal', 'regulier', 'regular', [] ],
+		[ 400, 'italic', 'italique', 'italic', [ 'regulier' ] ],
+		[ 600, 'normal', 'medium', 'medium', [ 'regulier' ] ],
+		[ 600, 'italic', 'mediumItalique', 'mediumitalic', [ 'italique', 'regulier' ] ],
+	];
 
-	function lire() {
+	function lire( cle ) {
 		try {
-			return window.localStorage.getItem( CLE );
+			return window.localStorage.getItem( cle );
 		} catch ( e ) {
 			return null;
 		}
 	}
 
-	function garder( valeur ) {
+	function garder( cle, valeur ) {
 		try {
-			if ( valeur ) {
-				window.localStorage.setItem( CLE, valeur );
+			if ( null === valeur ) {
+				window.localStorage.removeItem( cle );
 			} else {
-				window.localStorage.removeItem( CLE );
+				window.localStorage.setItem( cle, valeur );
 			}
 		} catch ( e ) {
 			// Sans stockage, le choix vaut pour la page seulement.
 		}
 	}
 
+	function nomsGardes() {
+		try {
+			return JSON.parse( lire( CLE_NOMS ) || 'null' );
+		} catch ( e ) {
+			return null;
+		}
+	}
+
 	function sources( noms ) {
-		return ( noms || [] ).map( function ( nom ) {
+		return ( noms || [] ).filter( Boolean ).map( function ( nom ) {
 			return 'local("' + String( nom ).replace( /"/g, '' ) + '")';
 		} ).join( ', ' );
 	}
 
-	function feuille() {
-		var faces = [
-			[ 400, 'normal', 'regulier' ],
-			[ 400, 'italic', 'italique' ],
-			[ 600, 'normal', 'medium' ],
-			[ 600, 'italic', 'mediumItalique' ],
-		];
-		return faces.map( function ( f ) {
-			return '@font-face{font-family:"EB Garamond";font-weight:' + f[ 0 ] + ';font-style:' + f[ 1 ] + ';src:' + sources( polices[ f[ 2 ] ] ) + ';}';
-		} ).join( '\n' );
+	function liste( noms, face ) {
+		var cles = [ face[ 2 ] ].concat( face[ 4 ] );
+		for ( var i = 0; i < cles.length; i++ ) {
+			if ( noms[ cles[ i ] ] && noms[ cles[ i ] ].length ) {
+				return noms[ cles[ i ] ];
+			}
+		}
+		return [];
 	}
 
-	function poser() {
-		if ( document.getElementById( ID ) ) {
-			return;
-		}
+	function poser( noms ) {
+		retirer();
 		var style = document.createElement( 'style' );
 		style.id = ID;
-		style.textContent = feuille();
+		style.textContent = FACES.map( function ( face ) {
+			return '@font-face{font-family:"EB Garamond";font-weight:' + face[ 0 ] + ';font-style:' + face[ 1 ] + ';src:' + sources( liste( noms, face ) ) + ';}';
+		} ).join( '\n' );
 		( document.head || document.documentElement ).appendChild( style );
 	}
 
@@ -72,7 +91,7 @@
 	// Une police est-elle sur l'ordinateur ? Une face d'essai, chargée puis oubliée.
 	function trouvee( noms ) {
 		if ( ! window.FontFace || ! noms || ! noms.length ) {
-			return Promise.resolve( true );
+			return Promise.resolve( false );
 		}
 		return new window.FontFace( 'er-titres-essai', sources( noms ) ).load().then(
 			function () {
@@ -84,9 +103,92 @@
 		);
 	}
 
-	// Dès le chargement, avant l'affichage : le choix gardé.
-	if ( 'kalice' === lire() ) {
-		poser();
+	function norme( style ) {
+		return String( style || '' ).toLowerCase().replace( /[\s_-]+/g, '' );
+	}
+
+	// Les polices Kalice de l'ordinateur, rangées par face : la version cyrillique d'abord (elle a aussi le latin).
+	function inventaire( fontes ) {
+		var kalice = fontes.filter( function ( f ) {
+			return motif.test( f.family || '' );
+		} );
+		if ( ! kalice.length ) {
+			return null;
+		}
+		var cyrilliques = kalice.filter( function ( f ) {
+			return /cyril/i.test( f.family );
+		} );
+		var rangees = cyrilliques.concat( kalice.filter( function ( f ) {
+			return ! /cyril/i.test( f.family );
+		} ) );
+		var noms = { cyrillique: cyrilliques.length > 0 };
+		FACES.forEach( function ( face ) {
+			noms[ face[ 2 ] ] = [];
+			rangees.forEach( function ( f ) {
+				if ( norme( f.style ) === face[ 3 ] ) {
+					noms[ face[ 2 ] ].push( f.postscriptName, f.fullName );
+				}
+			} );
+		} );
+		if ( ! noms.regulier.length ) {
+			noms.regulier = [ rangees[ 0 ].postscriptName, rangees[ 0 ].fullName ];
+		}
+		return noms;
+	}
+
+	// Dans Chrome : la liste des polices. À appeler dans le clic (la permission le demande).
+	function chercher() {
+		if ( ! window.queryLocalFonts ) {
+			return Promise.resolve( { etat: 'sans' } );
+		}
+		var demande;
+		try {
+			demande = window.queryLocalFonts();
+		} catch ( e ) {
+			return Promise.resolve( { etat: 'refus' } );
+		}
+		return demande.then(
+			function ( fontes ) {
+				// Permission refusée, Chrome rend une liste vide : un ordinateur a toujours des polices.
+				if ( ! fontes || ! fontes.length ) {
+					return { etat: 'refus' };
+				}
+				var noms = inventaire( fontes );
+				return noms ? { etat: 'trouvee', noms: noms } : { etat: 'absente' };
+			},
+			function () {
+				return { etat: 'refus' };
+			}
+		);
+	}
+
+	// Sans la liste : les noms probables (les fontes d'essai, puis celles de la licence).
+	function deviner() {
+		var probables = reglages.polices || {};
+		return trouvee( probables.regulier ).then( function ( latine ) {
+			if ( ! latine ) {
+				return null;
+			}
+			return trouvee( reglages.cyrillique ).then( function ( russe ) {
+				return {
+					regulier: probables.regulier,
+					italique: probables.italique,
+					medium: probables.medium,
+					mediumItalique: probables.mediumItalique,
+					cyrillique: russe,
+				};
+			} );
+		} );
+	}
+
+	function safari() {
+		var ua = window.navigator.userAgent || '';
+		return /safari/i.test( ua ) && ! /chrome|chromium|crios|android|edg|firefox|fxios/i.test( ua );
+	}
+
+	// Dès le chargement, avant l'affichage : le choix gardé, avec les noms trouvés.
+	if ( 'kalice' === lire( CLE ) ) {
+		poser( nomsGardes() || reglages.polices || {} );
 	}
 
 	function brancher() {
@@ -103,34 +205,52 @@
 			} );
 		}
 
-		function dire( texte, detail ) {
+		function dire( texte ) {
 			if ( avis ) {
 				avis.textContent = texte || '';
-				avis.title = detail || '';
+			}
+		}
+
+		function appliquer( noms ) {
+			poser( noms );
+			garder( CLE, 'kalice' );
+			garder( CLE_NOMS, JSON.stringify( noms ) );
+			montrer( 'kalice' );
+			dire( noms.cyrillique ? '' : reglages.russe );
+		}
+
+		function renoncer( etat ) {
+			retirer();
+			garder( CLE, null );
+			garder( CLE_NOMS, null );
+			montrer( 'garamond' );
+			if ( safari() ) {
+				dire( reglages.safari );
+			} else {
+				dire( 'refus' === etat ? reglages.refus : reglages.absente );
 			}
 		}
 
 		function kalice() {
-			return trouvee( polices.regulier ).then( function ( latine ) {
-				if ( ! latine ) {
-					retirer();
-					garder( null );
-					montrer( 'garamond' );
-					dire( reglages.absente, reglages.absenteDit );
+			// queryLocalFonts tout de suite, pendant le clic ; les noms probables ensuite, si la liste n'a rien donné.
+			return chercher().then( function ( reponse ) {
+				if ( 'trouvee' === reponse.etat ) {
+					appliquer( reponse.noms );
 					return;
 				}
-				poser();
-				garder( 'kalice' );
-				montrer( 'kalice' );
-				return trouvee( reglages.cyrillique ).then( function ( russe ) {
-					dire( russe ? '' : reglages.russe, russe ? '' : reglages.russeDit );
+				return deviner().then( function ( noms ) {
+					if ( noms ) {
+						appliquer( noms );
+					} else {
+						renoncer( reponse.etat );
+					}
 				} );
 			} );
 		}
 
 		function garamond() {
 			retirer();
-			garder( null );
+			garder( CLE, null );
 			montrer( 'garamond' );
 			dire( '' );
 		}
@@ -147,8 +267,17 @@
 			} );
 		} );
 
-		if ( 'kalice' === lire() ) {
-			kalice();
+		// Le choix gardé : la police est-elle toujours là ?
+		if ( 'kalice' === lire( CLE ) ) {
+			var gardes = nomsGardes() || reglages.polices || {};
+			montrer( 'kalice' );
+			trouvee( gardes.regulier ).then( function ( toujours ) {
+				if ( toujours ) {
+					dire( false === gardes.cyrillique ? reglages.russe : '' );
+				} else {
+					renoncer( 'absente' );
+				}
+			} );
 		}
 	}
 

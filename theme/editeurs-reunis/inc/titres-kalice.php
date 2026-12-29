@@ -13,9 +13,11 @@
  *   fenêtre est étroite (le mode téléphone de Chrome), où la barre ne montre plus l'interrupteur.
  * - Le cyrillique vient de Kalice Cyrillic ; si seule la Kalice latine est installée, le russe reste en EB Garamond, et
  *   l'interrupteur le dit.
- * - Dans Chrome ou Firefox : Safari ne laisse pas les sites employer les polices installées par l'utilisateur.
- * - Les noms cherchés couvrent les fontes d'essai (« Kalice Cyrillic Trial ») et celles de la licence (« Kalice
- *   Cyrillic »), si on l'achète pour l'ordinateur.
+ * - Dans Chrome : Safari ne laisse pas les sites employer les polices installées par l'utilisateur.
+ * - Le nom exact de Kalice : Chrome donne la liste des polices de l'ordinateur (queryLocalFonts, après une permission
+ *   demandée une fois), et le module y prend les noms des faces de Kalice (les noms seulement, jamais les fichiers).
+ *   Sans elle, il essaie les noms probables, des fontes d'essai (« Kalice Cyrillic Trial ») et de la licence (« Kalice
+ *   Cyrillic »), si on l'achète pour l'ordinateur. L'interrupteur dit ce qui manque : la police, la permission, Chrome.
  *
  * Le script : assets/js/titres-kalice.js. À retirer la décision prise (ou, la licence achetée, à remplacer par les
  * fichiers de Kalice servis par le site, dans assets/css/36-titres-garamond.css).
@@ -123,10 +125,11 @@ add_action(
 					'mediumItalique' => er_titres_kalice_noms( 'MediumItalic' ),
 				),
 				'cyrillique' => er_titres_kalice_noms( 'Regular', false ),
-				'absente'    => __( 'Kalice introuvable sur cet ordinateur', 'editeurs-reunis' ),
-				'absenteDit' => __( 'Installe les fontes d’essai de Claude Type (Kalice Cyrillic Trial), puis relance le navigateur. Safari ne les montre pas : prends Chrome.', 'editeurs-reunis' ),
-				'russe'      => __( 'le russe reste en Garamond', 'editeurs-reunis' ),
-				'russeDit'   => __( 'Seule la Kalice latine est installée : installe aussi Kalice Cyrillic Trial.', 'editeurs-reunis' ),
+				'famille'    => '^kalice',
+				'absente'    => __( 'Kalice introuvable : installe les fontes d’essai, puis relance Chrome', 'editeurs-reunis' ),
+				'refus'      => __( 'Chrome n’a pas accès aux polices : autorise-le (le cadenas, à gauche de l’adresse)', 'editeurs-reunis' ),
+				'safari'     => __( 'Safari ne lit pas les polices installées : ouvre la page dans Chrome', 'editeurs-reunis' ),
+				'russe'      => __( 'Kalice Cyrillic manque : le russe reste en Garamond', 'editeurs-reunis' ),
 			)
 		);
 		wp_add_inline_style( wp_style_is( 'er-barre', 'enqueued' ) ? 'er-barre' : 'admin-bar', er_titres_kalice_css() );
