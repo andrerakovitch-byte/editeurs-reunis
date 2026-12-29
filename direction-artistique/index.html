@@ -635,29 +635,38 @@ html.anim .disque.in .vinyle,html:not(.anim) .vinyle{transform:translateX(24%)}
 @media (max-width:560px){.a-gabs+.a-regles{grid-template-columns:1fr;gap:64px}}
 @media (max-width:820px){.a-regles{grid-template-columns:repeat(2,minmax(0,1fr))}.a-gabs{grid-template-columns:1fr;max-width:340px}}
 
-/* L'ouverture d'une référence : une rupture, la photo pleine page, le texte en bas à gauche */
-.a-s-ouv{padding-top:0;scroll-margin-top:-110px}
-.a-rup{position:relative;height:100vh;height:100svh;min-height:560px;overflow:hidden;background:var(--cb);color:var(--creme);text-align:left}
-.a-rup-imgs{position:absolute;inset:0;display:grid}
-.a-rup-2 .a-rup-imgs{grid-template-columns:repeat(2,minmax(0,1fr))}
-.a-rup-3 .a-rup-imgs{grid-template-columns:repeat(3,minmax(0,1fr))}
-.a-rup-i{overflow:hidden}
+/* L'ouverture d'une référence : un triptyque de très longues verticales, bien séparées et décalées, qu'on défile ;
+   le nom passe en travers, noir sur le blanc et blanc sur les photos */
+.a-s-ouv{padding-top:0}
+.a-rup{position:relative;container-type:inline-size;--nom-y:56vh}
+.a-rup>.lab{position:absolute;top:calc(var(--av-s) + 17vh);left:0;right:0;text-align:center} /* dans le blanc, au-dessus de la photo du milieu */
+.a-rup-long{--ec:clamp(28px,4.6vw,96px);--l:calc((100cqw - (var(--n) - 1)*var(--ec))/var(--n));display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:var(--ec);width:calc(100% - 2*var(--mx));margin:0 auto;padding-top:var(--av-s)}
+.a-rup-i{position:relative;overflow:hidden;height:var(--h);margin-top:var(--bas)}
+.a-rup-long>.a-rup-i{--h:175vh;--bas:0vh}
+.a-rup-long>.a-rup-i:nth-of-type(2){--bas:38vh}
+.a-rup-long>.a-rup-i:nth-of-type(3){--bas:16vh}
+.a-rup-i>div{height:100%}
+.a-rup-long>.a-rup-i::after{content:'';position:absolute;left:0;right:0;top:calc(var(--nom-y) - var(--bas) - 24vh);height:62vh;background:radial-gradient(closest-side,rgba(16,11,8,.36),rgba(16,11,8,0)) 50% 50%/240% 100%} /* le nom reste lisible sur les photos claires */
 .a-rup-i img{width:100%;height:100%;object-fit:cover;object-position:var(--pos,50% 50%)}
-.a-rup-voile{position:absolute;inset:0;background:linear-gradient(to top,rgba(16,11,8,.86) 0%,rgba(16,11,8,.6) 26%,rgba(16,11,8,.2) 60%,rgba(16,11,8,.46) 100%)}
-.a-rup-l,.a-rup-c{text-shadow:0 1px 10px rgba(16,11,8,.5)}
-.a-rup-t{position:absolute;left:var(--mx);right:var(--mx);bottom:clamp(76px,12vh,128px)}
-.a-rup-l{font:13px/1.4 var(--i);color:rgba(244,235,221,.78)}
-.a-rup-nom{font:400 clamp(54px,9.4vw,152px)/.9 var(--g);letter-spacing:-.025em;margin:.26em 0 .36em -.04em}
-.a-rup-bas{display:flex;justify-content:space-between;align-items:flex-end;gap:20px 48px;font:400 clamp(18px,1.6vw,22px)/1.35 var(--g)}
-.a-rup-bas>p:first-child{max-width:660px}
-.a-rup .g{color:inherit;opacity:.68}
-.a-rup-c{flex:none;max-width:280px;font:12px/1.45 var(--i);color:rgba(244,235,221,.7);text-align:right}
+.a-rup-nom{position:absolute;left:0;top:calc(var(--av-s) + var(--nom-y));width:100cqw;text-align:center;font:400 clamp(54px,9.4vw,168px)/.95 var(--g);letter-spacing:-.025em;margin:0;pointer-events:none}
+.a-rup-i>.a-rup-nom{z-index:1;color:var(--creme);left:calc(-1*var(--i)*(var(--l) + var(--ec)));top:calc(var(--nom-y) - var(--bas))}
+/* Une seule photo, à l'horizontale : pleine page */
+.a-rup-seul{height:100vh;height:100svh;min-height:560px;overflow:hidden;background:var(--cb);color:var(--creme);margin-top:var(--av-s)}
+.a-rup-seul>.lab{z-index:2;color:rgba(244,235,221,.78);top:clamp(96px,14vh,130px)}
+.a-rup-seul>.a-rup-nom{display:none}
+.a-rup-seul>.a-rup-i{--h:100%;--bas:0vh;--l:0px;--ec:0px}
+.a-rup-seul>.a-rup-i::after{content:'';position:absolute;inset:0;background:rgba(16,11,8,.34)}
+.a-s-ouv>.a-centre{padding-top:var(--av-s)}
+.a-rup-c{font:12px/1.45 var(--i);color:var(--mute);margin-top:32px}
 @media (max-width:640px){
-  .a-rup-2 .a-rup-imgs,.a-rup-3 .a-rup-imgs{grid-template-columns:1fr}
-  .a-rup-i:not(:first-child){display:none}
-  .a-rup-nom{font-size:clamp(42px,11.5vw,64px)}
-  .a-rup-bas{flex-direction:column;align-items:flex-start}
-  .a-rup-c{text-align:left}
+  .a-rup-long{display:block;padding-top:var(--av-s);--l:0px;--ec:0px}
+  .a-rup-long>.a-rup-i{--h:130vh;--h:130svh;--bas:0vh;width:78%}
+  .a-rup-long>.a-rup-i:nth-of-type(n+2){--bas:clamp(110px,22svh,200px)}
+  .a-rup-long>.a-rup-i:nth-of-type(2){margin-left:auto}
+  .a-rup-long>.a-rup-i:nth-of-type(n+2)>.a-rup-nom,.a-rup-long>.a-rup-i:nth-of-type(n+2)::after{display:none}
+  .a-rup-long>.lab{top:calc(var(--av-s) - 58px)}
+  .a-rup{--nom-y:62svh}
+  .a-rup-nom{font-size:clamp(48px,15vw,72px)}
 }
 .a-traits{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:80px clamp(40px,6vw,96px);max-width:1040px;margin:clamp(140px,24vh,280px) auto 0;text-align:left}
 .a-traits li{border-top:1px solid var(--line);padding-top:28px}
@@ -1695,9 +1704,9 @@ const RUPTURES = {
   'comedie-francaise': ['er-cf-visage', 'er-cf-fenetre', 'er-cf-bleu-nuit'],
   'sasha-mongin': ['sm-1', 'sm-4', 'sm-6'],
   'sarah-moon': ['mo-jardin'],
-  'vincent-bousserez': ['vb-yeux', 'vb-brume'],
+  'vincent-bousserez': ['vb-yeux', 'vb-brume', 'vb-lampes'],
 };
-const CADRAGES = { 'mo-jardin': '63% 50%' };
+const CADRAGES = { 'mo-jardin': '63% 50%', 'sm-1': '46% 50%', 'sm-4': '50% 50%', 'sm-6': '46% 50%', 'vb-yeux': '42% 50%', 'vb-brume': '62% 50%', 'vb-lampes': '66% 50%' };
 
 // ——— La photo qui suit la souris sous un titre, comme sur l'accueil du nouveau site : un temps de retard, et les lettres
 // qu'elle couvre passent en blanc. La photo (.a-vole) porte une copie de chaque texte qu'elle peut croiser, calée au pixel
@@ -1943,16 +1952,18 @@ const A = {
     }).join('')}</div>${versCharte(s, 'Le graphisme')}`,
   schema: s => `<div class="a-centre">${teteA(s)}</div><div class="a-gabs">${gabarits(s.gab)}</div>
     <div class="a-regles">${reglesEx(s.regles)}</div>${versCharte(s, 'Les applications')}`,
-  // L'ouverture d'une référence : une rupture, la photo pleine page, puis ce qu'on en retient
+  // L'ouverture d'une référence : un triptyque de très longues verticales qu'on défile, le nom posé en travers
+  // (noir sur le blanc, blanc sur les photos : chaque photo porte sa copie du nom, calée en CSS), puis ce qu'on en retient
   ouv: s => {
     const imgs = RUPTURES[s.slug] || s.imgs;
-    return `<div class="a-rup a-rup-${imgs.length}" style="--cb:${s.bg};--ca:${s.ac}" data-sombre>
-    <div class="a-rup-imgs">${imgs.map((f, i) => `<div class="a-rup-i" data-r="zoom" style="--d:${i * 140}ms${CADRAGES[f] ? ';--pos:' + CADRAGES[f] : ''}">${im(f)}</div>`).join('')}</div>
-    <div class="a-rup-voile"></div>
-    <div class="a-rup-t"><p class="a-rup-l" data-r>${s.num}</p>
-    <h2 class="a-rup-nom" data-r="ligne" style="--d:250ms">${lignes(s.titre)}</h2>
-    <div class="a-rup-bas"><p data-r style="--d:550ms">${deuxTons(s.sous, s.texte)}</p>${s.credit ? `<p class="a-rup-c" data-r style="--d:650ms">${s.credit}</p>` : ''}</div></div></div>
-    <div class="a-centre"><ul class="a-traits">${s.traits.map((t, i) => `<li data-r style="--d:${(i % 3) * 110}ms"><b>${t.mot}</b><span>${t.texte}</span></li>`).join('')}</ul></div>`;
+    const nom = `${lignes(s.titre)}`;
+    const long = imgs.length > 1;
+    return `<div class="a-rup ${long ? 'a-rup-long' : 'a-rup-seul'}"${long ? '' : ' data-sombre'} style="--n:${imgs.length};--cb:${s.bg}">
+    <p class="lab" data-r>${s.num}</p>
+    <h2 class="a-rup-nom" data-r="ligne" style="--d:250ms">${nom}</h2>
+    ${imgs.map((f, i) => `<div class="a-rup-i" style="--i:${i}"><div data-r="zoom" style="--d:${i * 140}ms${CADRAGES[f] ? ';--pos:' + CADRAGES[f] : ''}">${im(f)}</div><span class="a-rup-nom" aria-hidden="true" data-r="ligne" style="--d:250ms">${nom}</span></div>`).join('')}</div>
+    <div class="a-centre"><p class="a-chapo" data-r>${deuxTons(s.sous, s.texte)}</p>${s.credit ? `<p class="a-rup-c" data-r>${s.credit}</p>` : ''}
+    <ul class="a-traits">${s.traits.map((t, i) => `<li data-r style="--d:${(i % 3) * 110}ms"><b>${t.mot}</b><span>${t.texte}</span></li>`).join('')}</ul></div>`;
   },
   rangee: s => `<div class="a-centre">${teteA(s)}</div><div class="a-trio a-decale">${s.photos.map(figA).join('')}</div>`,
   papier: s => `<div class="a-centre">${teteA(s)}</div><div class="a-duo">${s.photos.map(figA).join('')}</div><p class="a-phrase" data-r>${s.phrase}</p>`,

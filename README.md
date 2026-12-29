@@ -281,7 +281,8 @@ fond blanc, très aéré, les références graphiques seules, sans photo sous le
 commentaires restent dans la charte. Au téléphone, les images se suivent une à une, et sur « Cinq mots » un balayage
 mène au mot suivant (les mots défilent dans leur propre écran, `.a-mots.suite` ; ne jamais mettre `scroll-snap` sur la
 page elle-même : Safari y ramène sans cesse). Au téléphone aussi, la photo d'un titre suit le doigt. Les captures du
-site, blanches, se posent sur une bande de papier. Le diaporama (`#ecrin-diaporama`) suit le regard ; ses
+site, blanches, se posent sur une bande de papier. Chaque référence s'ouvre sur un triptyque de très longues
+verticales qu'on défile (une seule photo pleine page pour Sarah Moon), le nom en travers, blanc sur les photos. Le diaporama (`#ecrin-diaporama`) suit le regard ; ses
 textes modifiés gardent leur clé quand une diapositive change de place (champ `o` de `diaporama.json`).
 
 Un site statique dans `direction-artistique/` (la page, ses images, ses polices et la vidéo de l'accueil), sans
