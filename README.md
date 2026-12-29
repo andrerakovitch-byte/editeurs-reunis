@@ -279,6 +279,10 @@ WordPress ni base : nginx le sert tel quel. Il est fait hors de ce dépôt, puis
 l'adresse. La page est fermée aux moteurs (`noindex`). Les photos des références (la Comédie-Française, Sasha Mongin,
 Sarah Moon, Vincent Bousserez) y sont pour la manière : elles n'iront pas sur le site.
 
+Le logotype d'YMCA-Press est un tracé, `direction-artistique/img/ymca-press.svg` (les jambages courts, retenus le
+29 déc. 2026 ; canevas « Le logotype ymca-press », planche LY7), et non du texte en EB Garamond resserré : dans la page,
+`logoY()` pose ce même tracé. À reprendre dans la source, hors de ce dépôt, avant de refaire la page.
+
 ## Les livres
 
 La fiche d'un livre est coupée en deux moitiés (la version C du canevas, retenue le 24 nov. 2026) : à gauche, sur le
