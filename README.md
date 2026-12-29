@@ -281,7 +281,8 @@ Sarah Moon, Vincent Bousserez) y sont pour la manière : elles n'iront pas sur l
 
 Le logotype d'YMCA-Press est un tracé, `direction-artistique/img/ymca-press.svg` (la version jointive retenue le
 4 déc. 2026, confirmée le 29 ; canevas « Le logotype ymca-press », planche LY6, graisse 400), et non du texte en EB
-Garamond resserré : dans la page, `logoY()` pose ce même tracé. À reprendre dans la source, hors de ce dépôt, avant de refaire la page.
+Garamond resserré : dans la page, `logoY()` pose ce même tracé. L'en-tête du site porte ce logotype (29 déc.) ;
+le pied garde le Centre Soljenitsyne. À reprendre dans la source, hors de ce dépôt, avant de refaire la page.
 
 ## Les livres
 
