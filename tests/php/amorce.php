@@ -99,6 +99,9 @@ function esc_url( $u ) {
 function wp_strip_all_tags( $t ) {
 	return trim( strip_tags( preg_replace( '@<(script|style)[^>]*?>.*?</\\1>@si', '', (string) $t ) ) );
 }
+function force_balance_tags( $html ) {
+	return (string) $html;
+}
 function sanitize_key( $k ) {
 	return preg_replace( '/[^a-z0-9_\-]/', '', strtolower( (string) $k ) );
 }
@@ -633,6 +636,7 @@ foreach ( array(
 	'plugin/er-librairie/inc/personnes.php',
 	'plugin/er-librairie/inc/intervenants.php',
 	'plugin/er-librairie/inc/journal-auteurs.php',
+	'plugin/er-librairie/inc/journal-notes.php',
 	'plugin/er-librairie/inc/videos-donnees.php',
 	'plugin/er-librairie/inc/liens-personnes.php',
 	'plugin/er-librairie/inc/auteurs-essai.php',

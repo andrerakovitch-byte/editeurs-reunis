@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Les Éditeurs réunis — librairie
  * Description: Les données de la librairie : auteurs et langues des livres, les rencontres du centre et leur billetterie, et des traductions de secours pour WooCommerce tant que son paquet de langue français n'est pas installé. Séparée du thème : la direction artistique peut changer sans toucher aux livres.
- * Version: 0.6.7
+ * Version: 0.6.8
  * Requires Plugins: woocommerce
  * Text Domain: er-librairie
  * Domain Path: /languages
@@ -73,6 +73,7 @@ require __DIR__ . '/inc/oeuvre-page.php';
 require __DIR__ . '/inc/journal.php';
 require __DIR__ . '/inc/journal-une.php';
 require __DIR__ . '/inc/journal-auteurs.php';
+require __DIR__ . '/inc/journal-notes.php';
 require __DIR__ . '/inc/lettre.php';
 require __DIR__ . '/inc/expositions.php';
 require __DIR__ . '/inc/collections.php';

@@ -644,6 +644,12 @@ le champ `er_mots` et la recherche du site les lit, avec la signature. Un articl
 ni l'import ni `wp er sujets deviner` n'y ajoutent d'étiquette devinée. Sous l'article, « À la librairie » montre les
 livres qu'il cite, puis ceux des auteurs dont il parle (en stock, six au plus, ceux de la signature mis à part).
 
+**Les notes** (29 déc. 2026) : seize articles repris de Wix ont des notes dont les liens menaient au tableau de bord de
+Wix. À l'affichage, l'appel mène à sa note, la note ramène à l'appel, chaque note a sa ligne ; le texte enregistré ne
+change pas, puisqu'une dernière reprise de l'export de Wix le remplacerait (`inc/journal-notes.php`,
+`assets/css/62-journal-notes.css`). `wp er journal relier <article>… <livre>` ajoute un livre à ceux d'un article ; la
+reprise de l'export garde ce lien.
+
 ### La page du journal
 
 Le journal se lit comme un journal en ligne (la piste D du canevas « Le journal du centre », d'après le système

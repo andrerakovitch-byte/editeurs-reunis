@@ -1,0 +1,16 @@
+/* --------------------------------------------------------------------------
+   Les notes d'un article du journal (29 déc. 2026) : l'appel « [1] » dans le texte, sans soulignement ; à la fin, une
+   note par ligne, en plus petit, son numéro dans une colonne à lui. Un clic sur l'appel mène à la note, qui se colore
+   le temps qu'on la trouve ; son numéro ramène au texte. Le contenu : er-librairie/inc/journal-notes.php.
+   -------------------------------------------------------------------------- */
+
+.er-appel { text-decoration: none !important; color: var(--wp--preset--color--discret) !important; font-size: 0.8em; font-variant-numeric: lining-nums tabular-nums; }
+.er-appel:is(:hover, :focus-visible) { color: var(--wp--preset--color--contrast) !important; text-decoration: underline !important; text-decoration-thickness: 1px !important; text-underline-offset: 3px; }
+.er-note { position: relative; padding-left: 3em; }
+.er-ja-texte p.er-note.er-note { margin-block: 0 0.5em; font-size: 1.1875rem; line-height: 1.42; text-align: left; hyphens: manual; }
+.er-note__repere { position: absolute; left: 0; color: var(--wp--preset--color--discret) !important; font-variant-numeric: lining-nums tabular-nums; text-decoration: none !important; }
+a.er-note__repere:is(:hover, :focus-visible) { color: var(--wp--preset--color--contrast) !important; text-decoration: underline !important; text-decoration-thickness: 1px !important; text-underline-offset: 3px; }
+.er-note,
+.er-appel { scroll-margin-top: 140px; }
+.er-note:target { background: var(--er-fa-beige, #f3f2ee); box-shadow: 0 0 0 8px var(--er-fa-beige, #f3f2ee); }
+.er-appel:target { background: var(--er-fa-beige, #f3f2ee); box-shadow: 0 0 0 3px var(--er-fa-beige, #f3f2ee); color: var(--wp--preset--color--contrast) !important; }

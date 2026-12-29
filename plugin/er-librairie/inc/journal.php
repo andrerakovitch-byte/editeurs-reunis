@@ -1,7 +1,8 @@
 <?php
 /**
- * Le journal du centre : la signature d'un article (« Par Yves Hamant »), les anciennes adresses du blog de Wix, et
- * l'import de ses articles (`wp er journal importer`, le fichier que fait outils/wix/journal.py).
+ * Le journal du centre : la signature d'un article (« Par Yves Hamant »), les anciennes adresses du blog de Wix,
+ * l'import de ses articles (`wp er journal importer`, le fichier que fait outils/wix/journal.py), et les livres d'un
+ * article (`wp er journal relier <article>… <livre>`).
  *
  * @package er-librairie
  */
@@ -150,3 +151,55 @@ add_action(
 		}
 	}
 );
+
+/**
+ * Ajoute un livre à ceux d'un article (er_livres, à la suite), par sa référence, ou son numéro s'il n'en a pas.
+ *
+ * @param int $article L'article.
+ * @param int $livre   Le livre.
+ * @return bool Vrai s'il n'y était pas encore.
+ */
+function er_journal_relier( $article, $livre ) {
+	$produit = function_exists( 'wc_get_product' ) ? wc_get_product( $livre ) : null;
+	if ( ! $produit || 'post' !== get_post_type( $article ) ) {
+		return false;
+	}
+	$ref  = '' !== (string) $produit->get_sku() ? (string) $produit->get_sku() : (string) $livre;
+	$refs = array_values( array_filter( array_map( 'trim', explode( ',', (string) get_post_meta( $article, 'er_livres', true ) ) ) ) );
+	if ( in_array( $ref, $refs, true ) || in_array( (string) $livre, $refs, true ) ) {
+		return false;
+	}
+	$refs[] = $ref;
+	update_post_meta( $article, 'er_livres', wp_slash( implode( ', ', $refs ) ) );
+	if ( function_exists( 'er_continuer_perimer' ) ) {
+		er_continuer_perimer(); // Une méta seule ne refait pas l'index des contenus d'un livre.
+	}
+	return true;
+}
+
+if ( defined( 'WP_CLI' ) && WP_CLI ) {
+	WP_CLI::add_command(
+		'er journal relier',
+		/**
+		 * Relie des articles à un livre : wp er journal relier <adresse d'article>… <adresse du livre>
+		 *
+		 * @param array $args Les adresses des articles, puis celle du livre.
+		 */
+		function ( $args ) {
+			$livre = get_page_by_path( sanitize_title( (string) array_pop( $args ) ), OBJECT, 'product' );
+			if ( ! $livre || ! $args ) {
+				WP_CLI::error( 'wp er journal relier <article>… <livre>' );
+			}
+			foreach ( $args as $adresse ) {
+				$article = get_page_by_path( sanitize_title( $adresse ), OBJECT, 'post' );
+				if ( ! $article ) {
+					WP_CLI::warning( 'Article introuvable : ' . $adresse );
+					continue;
+				}
+				$fait = er_journal_relier( $article->ID, $livre->ID );
+				WP_CLI::log( ( $fait ? 'Relié : ' : 'Déjà relié : ' ) . get_the_title( $article ) . ' → ' . get_the_title( $livre ) . ' (' . get_post_meta( $article->ID, 'er_livres', true ) . ')' );
+			}
+			WP_CLI::success( 'Fait.' );
+		}
+	);
+}

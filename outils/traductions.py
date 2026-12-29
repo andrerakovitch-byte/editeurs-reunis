@@ -1563,6 +1563,9 @@ T = {
          'Одна строка на рабочий день («mardi 10:00-19:00», дни по-французски); отсутствующий день — выходной. Информационная строка вверху сайта показывает по ним «Сейчас открыто» или «Сейчас закрыто».'),
     # La une écran par écran (patterns/une-ecrans.php).
     (None, 'Faire défiler'): ('Scroll', 'Листать'),
+    # Les notes du journal (29 déc. 2026)
+    (None, 'Note %s'): ('Note %s', 'Примечание %s'),
+    (None, 'Note %s, revenir au texte'): ('Note %s, back to the text', 'Примечание %s, вернуться к тексту'),
     (None, 'Pause'): ('Pause', 'Пауза'),
     (None, 'Ses traductions'): ('Translations', 'Переводы'),
     (None, 'Sous sa direction'): ('Edited by them', 'Под его редакцией'),
