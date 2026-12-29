@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Direction artistique</title>
+<link rel="artifact-thumbnail" href="thumb.jpg">
 <meta name="claude:search" content="Le site de direction artistique des Éditeurs réunis, d’YMCA-Press et du Centre Soljenitsyne : une présentation défilable des photos du nouveau site, puis une charte graphique en onze chapitres. Trois pistes à comparer, L’écrin, La revue et Le défilé, et un interrupteur qui remplace le logo du centre par celui d’YMCA-Press. Un guide de marque à la manière des maisons de mode, en Garamond, sur le blanc cassé et des aplats chauds.">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#FEFCF8">
@@ -425,6 +426,8 @@ main{animation:entree 1s var(--ease) both}
 /* ——— A · L'écrin ————————————————————————————————————————————————————————————————————————— */
 [data-piste=ecrin] .entete{grid-template-columns:1fr auto 1fr}
 [data-piste=ecrin] .e-regard{justify-self:start}
+[data-piste=ecrin] .e-gauche{justify-self:start;display:flex;align-items:center;gap:clamp(18px,2.2vw,32px)}
+@media (max-width:700px){.e-diapo{display:none}}
 [data-piste=ecrin] .e-charte{justify-self:end}
 .a-s{padding:var(--av-s) 0;position:relative}
 .a-centre{max-width:1000px;margin:0 auto;padding:0 var(--mx);text-align:center}
@@ -627,6 +630,7 @@ html.anim .disque.in .vinyle,html:not(.anim) .vinyle{transform:translateX(24%)}
 .a-repere a.on,.a-repere a:hover{color:var(--ink)}
 .a-repere a.on::before{content:'';display:inline-block;width:14px;height:1px;background:currentColor;vertical-align:4px;margin-right:8px}
 .a-rep-c{margin-top:12px;color:var(--ink)!important}
+.a-rep-c2{margin-top:0}
 .a-num{position:fixed;left:var(--mx);bottom:24px;font:12px/1 var(--i);color:var(--mute);z-index:20;transition:opacity .6s,color .4s}
 .a-num.loin{opacity:0}
 /* Au-dessus d'une rupture, le repère passe en clair et le numéro s'efface */
@@ -977,6 +981,100 @@ html.anim .disque.in .vinyle,html:not(.anim) .vinyle{transform:translateX(24%)}
   .c-gabs{width:min(240vw,900px)}
 }
 
+/* ——— Le diaporama : L'écrin, animé ——————————————————————————————————————————————————————————— */
+html[data-vue=diapo],html[data-vue=diapo] body{height:100%;overflow:hidden;overscroll-behavior:none}
+html[data-vue=diapo] body{background:var(--fond)}
+.dp{position:fixed;inset:0;overflow:hidden;background:var(--fond);color:var(--encre);outline:none;-webkit-user-select:none;user-select:none;touch-action:manipulation;--s:1;--cx:0px;--cy:0px;--hd:0px}
+.dp-charge{position:absolute;inset:0;margin:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px;font:400 28px/1.3 var(--g);color:var(--gris);text-align:center}
+.dp-charge a{font:13px/1 var(--i);color:var(--encre);text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
+
+/* une diapositive : le fond qui déborde, la scène de 1440 × 900, l'en-tête et le sommaire accrochés aux bords */
+.dp-d{position:absolute;inset:0;overflow:hidden}
+.dp-fond{position:absolute;inset:0;overflow:hidden}
+.dp-calque{position:absolute;left:0;top:0;width:1440px;height:900px;transform-origin:0 0;pointer-events:none}
+.dp-scene{transform:translate(var(--cx),var(--cy)) scale(var(--s));overflow:hidden}
+.dp-hg{transform:scale(var(--s))}
+.dp-hc{transform:translateX(var(--cx)) scale(var(--s))}
+.dp-hd{transform:translateX(var(--hd)) scale(var(--s))}
+.dp-som{transform:translate(var(--hd),var(--cy)) scale(var(--s))}
+.dp-bh{position:absolute;left:0;right:0;top:0;height:calc(var(--bh) * var(--s) * 1px)}
+.dp-calque a{pointer-events:auto;color:inherit;text-decoration:none}
+
+/* les textes : posés à leur place, recomposés dans leur bloc, ou montant de leur masque */
+.dp-t{position:absolute;display:flex;width:0}
+.dp-t.dp-flux{display:block}
+.dp-tx{flex:none;margin:0;white-space:pre}
+.dp-flux .dp-tx{white-space:pre-wrap}
+.dp-bal .dp-tx{text-wrap:balance}
+.dp-mq{display:inline-block;flex:none;overflow:hidden;padding:.16em .25em .3em;margin:-.16em -.25em -.3em}
+.dp-mq .dp-tx{display:block}
+.dp-u{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
+
+/* les images, les aplats, le disque */
+.dp-i{position:absolute;overflow:hidden}
+.dp-col{top:0;bottom:0}
+.dp-ph{position:absolute;inset:0}
+.dp-ph img{display:block;width:100%;height:100%;max-width:none}
+.dp-voile{position:absolute;inset:-1px}
+.dp-r{position:absolute}
+.dp-plein{inset:0}
+.dp-v{position:absolute;border-radius:50%;background:radial-gradient(circle,#e8dfd2 0 3.2%,#1a1918 3.4% 14%,#c9a36a 14.3% 15.6%,#1a1918 16% 17%,transparent 17.2%),repeating-radial-gradient(circle,#141312 0 1.4px,#232120 1.6px 3px)}
+
+/* le logo suit l'interrupteur du site (Centre Soljenitsyne ou ymca-press) */
+.dp-logo{position:absolute;left:720px;width:0;display:flex;justify-content:center;align-items:center;color:var(--encre);pointer-events:none}
+a.dp-logo{pointer-events:auto}
+.dp-logo>*{flex:none}
+.dp-logo .v1{display:none}
+.dp-sombre .dp-logo{color:var(--creme)}
+.dp-sombre .dp-logo .v5a{display:none}
+.dp-sombre .dp-logo .v1{display:inline-flex}
+.dp-va:hover span{color:var(--encre)!important}
+.dp-sombre .dp-va:hover span{color:var(--creme)!important}
+.dp-calque a:focus-visible{outline:1px solid currentColor;outline-offset:4px}
+
+/* la modification des textes */
+.dp-edition .dp-tx[contenteditable]{pointer-events:auto;cursor:text;-webkit-user-select:text;user-select:text;outline:1px dashed transparent;outline-offset:6px}
+.dp-edition .dp-tx[contenteditable]:hover{outline-color:rgba(201,163,106,.85)}
+.dp-edition .dp-tx[contenteditable]:focus{outline:1px solid #C9A36A}
+.dp-edition .dp-mq{overflow:visible}
+.dp-edition .dp-cache{pointer-events:none}
+.dp-edition .dp-calque a:not(.dp-va){pointer-events:none}
+
+/* les commandes : le compteur reste, comme le folio ; le reste s'efface quand la souris se tait */
+.dp-ui{position:absolute;left:0;right:0;bottom:0;z-index:3;display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:10px 28px;padding:8px max(16px,calc(56px * var(--s))) max(14px,calc(24px * var(--s)));font:12px/1.4 var(--i);color:var(--encre);pointer-events:none;transition:background-color .4s}
+.dp-ui p{margin:0;display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 22px;pointer-events:auto}
+.dp-n{color:var(--gris);font-variant-numeric:tabular-nums}
+.dp-etat{color:var(--gris)}
+.dp-ui button{appearance:none;-webkit-appearance:none;border:0;background:none;padding:6px 0;margin:-6px 0;font:inherit;color:inherit;cursor:pointer}
+.dp-ui button:disabled{opacity:.3;cursor:default}
+.dp-ui a{color:inherit;text-decoration:none}
+.dp-ui button:not(:disabled):hover,.dp-ui a:hover,.dp-etapes .on{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
+.dp-ui :focus-visible{outline:1px solid currentColor;outline-offset:4px}
+.dp-fl{display:inline-flex;gap:16px}
+.dp-etapes{display:inline-flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline}
+.dp-et-l{color:var(--gris)}
+.dp-confirme{color:var(--reliure)}
+.dp-ud{transition:opacity .6s var(--ease)}
+.dp-calme{cursor:none}
+.dp-calme .dp-ud:not(:focus-within){opacity:0;pointer-events:none}
+.dp-tourner{display:none}
+@media (orientation:portrait) and (max-width:700px){.dp-tourner{display:inline}}
+.dp-sur-sombre .dp-ui{color:var(--creme);text-shadow:0 1px 10px rgba(16,11,8,.6)}
+.dp-sur-sombre .dp-n,.dp-sur-sombre .dp-etat,.dp-sur-sombre .dp-et-l{color:rgba(244,235,221,.62)}
+.dp-sur-sombre .dp-confirme{color:#e7b9a8}
+.dp-ui::before{content:'';position:absolute;inset:-10px 0 0;z-index:-1;background:linear-gradient(to top,rgba(254,252,248,.95) 48%,rgba(254,252,248,0));transition:opacity .6s var(--ease);pointer-events:none}
+.dp-sur-sombre .dp-ui::before{background:linear-gradient(to top,rgba(16,11,8,.85) 48%,rgba(16,11,8,0))}
+.dp-calme .dp-ui::before{opacity:0}
+/* en modification, les commandes montent à la place de l'en-tête : rien à changer là-haut, et tout le bas reste libre */
+.dp-edition .dp-ui{top:0;bottom:auto;align-items:center;padding:max(10px,calc(14px * var(--s))) max(16px,calc(56px * var(--s))) 26px}
+.dp-edition .dp-ui::before{inset:0 0 -6px;background:linear-gradient(to bottom,rgba(254,252,248,.97) 64%,rgba(254,252,248,0))}
+.dp-edition.dp-sur-sombre .dp-ui::before{background:linear-gradient(to bottom,rgba(16,11,8,.9) 64%,rgba(16,11,8,0))}
+.dp-edition .dp-hg,.dp-edition .dp-hc,.dp-edition .dp-hd,.dp-edition .dp-bh{visibility:hidden}
+.dp-progres{position:absolute;left:0;right:0;bottom:0;z-index:4;height:1px;background:var(--encre);opacity:0;transform:scaleX(0);transform-origin:left;transition:opacity .4s;pointer-events:none}
+.dp-progres.on{opacity:.2}
+.dp-sur-sombre .dp-progres{background:var(--creme)}
+.dp-annonce{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
 .attente{min-height:100vh;display:grid;place-items:center;font:400 28px/1 var(--g);color:var(--mute)}
 </style>
 <script>(function(){var h=document.documentElement;try{if(localStorage.getItem('da-logo')==='ymca')h.dataset.logo='ymca';}catch(e){}
@@ -987,6 +1085,7 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserve
 <script type="application/json" id="donnees">{"groupes": [{"slug": "ouverture", "nom": "Ouverture"}, {"slug": "site", "nom": "Le site"}, {"slug": "style", "nom": "Le style"}, {"slug": "cf", "nom": "La Comédie-Française"}, {"slug": "sm", "nom": "Sasha Mongin"}, {"slug": "mo", "nom": "Sarah Moon"}, {"slug": "vb", "nom": "Vincent Bousserez"}, {"slug": "serie", "nom": "La série"}], "regard": [{"slug": "ouverture", "type": "couv", "groupe": "ouverture", "titre": "Les photos<br>du <em>nouveau<\/em> site", "ligne": "Direction artistique · décembre 2026", "surtitre": "Flou, artistique, nuit, parisien, couleurs chaudes.", "suite": "Pour le site des Éditeurs réunis, d’YMCA-Press et du Centre Soljenitsyne, rue de la Montagne-Sainte-Geneviève, à Paris.", "imgs": ["er-cf-or-brun", "er-cf-creme", "er-cf-orange"], "n": 1}, {"slug": "objectif", "type": "objectif", "groupe": "ouverture", "label": "L’objectif", "titre": "Évoquer plutôt que montrer", "chapo": "Une institution culturelle, et d’abord une maison de lettres : des images qui parlent de création et de poésie à mi-voix, par l’allusion et la sensation.", "suite": "L’histoire de la maison et l’exigence de son catalogue passent par la couleur, une palette retenue et toute en nuances, et par une élégance empruntée à la photographie de mode.", "n": 2}, {"slug": "cinq-mots", "type": "mots", "groupe": "ouverture", "label": "Cinq mots", "mots": [{"mot": "Flou", "texte": "Un flou de bougé, pris pendant une pose lente : l’appareil bouge, le lieu file. On devine un geste, une présence, sans jamais tout voir."}, {"mot": "Artistique", "texte": "Des images qui tiennent seules, avec l’élégance d’une série de mode : du grain, des cadrages libres, rien de lisse ni de publicitaire."}, {"mot": "Nuit", "texte": "La lumière du soir telle qu’elle est : lampes, vitrine allumée, réverbères. Des noirs profonds, des ombres franches."}, {"mot": "Parisien", "texte": "Le quartier autant que la librairie : la rue de la Montagne-Sainte-Geneviève, le Panthéon, les façades, les passants."}, {"mot": "Couleurs chaudes", "texte": "Des tons chauds et retenus, en deux accords : les bruns et l’or, pour la chaleur ; les bruns et la crème, qui rappellent le papier des livres. Jamais de blanc pur ni de lumière froide."}], "n": 3}, {"slug": "a-ecouter", "type": "ecoute", "groupe": "ouverture", "label": "La musique", "titre": "À écouter", "lead": "Deux disques qui donnent l’humeur de la série.", "disques": [{"titre": "« Vanities »", "artiste": "Malibu", "texte": "Le morceau-titre du premier album de Malibu, productrice française d’ambient (YEAR0001, 2025). À écouter pour l’humeur de la série.", "href": "https://www.youtube.com/watch?v=PHqRDtmOmA8", "lien": "Écouter sur YouTube", "pochette": "disque-malibu-vanities"}, {"titre": "<em>async<\/em>", "artiste": "Ryuichi Sakamoto", "texte": "Sakamoto l’a rêvé comme la musique d’un film de Tarkovski qui n’existe pas, tissé de souvenirs de ses films (2017) : piano, nappes, sons d’objets, et un poème d’Arseni Tarkovski, le père du cinéaste.", "href": "", "lien": "", "pochette": "disque-sakamoto-async"}], "n": 4}, {"slug": "ou-iront-les-photos", "type": "site1", "groupe": "site", "label": "Le site", "titre": "Où iront les photos", "lead": "La bêta du nouveau site : chaque page s’ouvre sur son titre et sur un triptyque. En attendant la série, les filés de la Comédie-Française tiennent la place.", "photos": [{"f": "site-accueil", "titre": "L’accueil", "texte": "Une phrase qui change toutes les six secondes et, dessous, bord à bord, un triptyque."}, {"f": "site-ymca", "titre": "YMCA-Press", "texte": "Le grand titre en Garamond, puis le triptyque : deux filés et une photo d’archive."}, {"f": "site-centre", "titre": "Le centre culturel", "texte": "Trois images de la même famille, sans texte, liées à la page ouverte."}], "n": 5}, {"slug": "la-photo-qui-suit", "type": "survol", "groupe": "site", "label": "Le site · en mouvement", "titre": "La photo qui suit", "lead": "Sur l’accueil, la photo de la phrase suit la souris avec un léger retard ; les mots qu’elle couvre passent en blanc par-dessus. Ici, la rencontre avec Nicolas Werth et le filé bleu nuit.", "video": "survol.mp4", "poster": "survol-5.5", "blocs": [{"titre": "L’effet", "texte": "La photo paraît dès que le pointeur passe sur la phrase, se pose à sa droite et le suit ; elle disparaît quand il s’en va."}, {"titre": "Ce que ça demande", "texte": "Des images qui tiennent en petit et en mouvement, avec une forme lisible : une silhouette, une lampe, une tache claire sur un fond sombre."}], "n": 6}, {"slug": "les-pages-du-site", "type": "site3", "groupe": "site", "label": "Le site", "titre": "Les pages du site", "lead": "Une page d’auteur est son article d’encyclopédie : le nom en très grand, puis ses livres, puis ce qui l’entoure. Les autres pages suivent le même ordre.", "photos": [{"f": "site-a-soljenitsyne", "titre": "Une page d’auteur", "texte": "Le nom en très grand, le nom russe dessous, un chapô centré."}, {"f": "site-bio", "titre": "La biographie", "texte": "Un livre plus qu’une page web : le numéro du chapitre, le titre centré en Garamond, le texte justifié, les titres de livres en italique."}, {"f": "site-a-akhmatova", "titre": "Ses livres", "texte": "Les couvertures sur le fond papier, les filtres à gauche."}, {"f": "site-a-akhmatova-2", "titre": "Autour d’elle", "texte": "Photos d’archive et couvertures, chacune à sa forme."}, {"f": "site-journal", "titre": "Le journal", "texte": "Le grand titre, le sous-menu, l’article à la une et, à droite, le fil."}, {"f": "site-rencontre", "titre": "Une rencontre", "texte": "La date et le titre d’une traite, en une phrase."}], "n": 7}, {"slug": "cahier-typographie", "type": "typo", "groupe": "style", "label": "Cahier de style · 1", "titre": "Typographie", "texte": "Deux polices pour tout le site : l’EB Garamond pour les noms, Alexandre Soljenitsyne, Anna Akhmatova, Marina Tsvetaïeva, Nikolaï Berdiaev, pour les titres des pages et, en italique, pour ceux des livres, <em>L’Archipel du Goulag<\/em>, <em>Requiem<\/em>, <em>Le Maître et Marguerite<\/em>, sans gras ni capitales.", "suite": "Les dates s’écrivent comme on les dit, lundi 30 novembre 2026, 19 h, et les liens se soulignent d’un trait, comme <u>Nos expositions<\/u>.", "inter": "Puis l’Inter, pour le texte courant et les libellés : en petit, en bas de casse, la première lettre seule en capitale.", "nom": "Alexandre Soljenitsyne", "nom_ru": "Александр Солженицын", "livres": ["L’Archipel du Goulag", "Requiem", "Le Maître et Marguerite"], "chap": "typographie", "n": 8}, {"slug": "cahier-couleur", "type": "couleur", "groupe": "style", "label": "Cahier de style · 2", "titre": "La couleur", "lead": "Quatre accords pris dans la palette du site. Les photos les reprennent ou s’y posent.", "accords": [{"l": "Les bruns et l’or", "m": "la chaleur", "bg": "#2C1F17", "fg": "#EFE4D0", "ac": "#C9A36A", "hex": ["#2C1F17", "#A87F32"], "usage": "Lampes, laiton, bois ciré : la lumière du soir dans la librairie."}, {"l": "Les bruns et la crème", "m": "le papier", "bg": "#7A5233", "fg": "#F4EBDD", "ac": "#F1E9DA", "hex": ["#7A5233", "#F1E9DA"], "usage": "Pages, couvertures, crème des livres anciens : le fond des images calmes."}, {"l": "Le rouge reliure", "m": "la reliure", "bg": "#6B2A27", "fg": "#F6E8DA", "ac": "#F0C3A0", "hex": ["#6B2A27", "#F1E9DA"], "usage": "Le rouge sombre des dos de livres, du velours, du théâtre."}, {"l": "Le bleu nuit et la pervenche", "m": "la nuit", "bg": "#101642", "fg": "#EEE8DC", "ac": "#9DB5F5", "hex": ["#101642", "#9DB5F5"], "usage": "L’aplat du site, sur lequel les photos viennent se poser."}], "photos": [{"nom": "Noir chaud", "hex": "#0D0606"}, {"nom": "Brun sombre", "hex": "#382014"}, {"nom": "Brun", "hex": "#643F22"}, {"nom": "Or", "hex": "#A97031"}, {"nom": "Taupe", "hex": "#A79580"}, {"nom": "Crème", "hex": "#CEC5BB"}], "site": [{"nom": "Fond", "hex": "#FEFCF8"}, {"nom": "Papier", "hex": "#F1E9DA"}, {"nom": "Filet", "hex": "#DBD9D4"}, {"nom": "Encre secondaire", "hex": "#4A4A48"}, {"nom": "Encre", "hex": "#1C1C1C"}, {"nom": "Ocre", "hex": "#A87F32"}, {"nom": "Cuir", "hex": "#7A5233"}, {"nom": "Reliure", "hex": "#6B2A27"}, {"nom": "Aplat brun", "hex": "#2C1F17"}, {"nom": "Aplat nuit", "hex": "#101642"}, {"nom": "Pervenche", "hex": "#9DB5F5"}], "chap": "couleurs", "n": 9}, {"slug": "cahier-graphisme", "type": "graph", "groupe": "style", "label": "Cahier de style · 3", "titre": "Graphisme", "chapo": ["Le texte fait l’image.", "Un seul caractère, l’encre sur le papier, beaucoup de blanc : une photo s’y pose comme sur la page d’un livre."], "refs": [{"f": "gr-ammann", "t": "L'affiche d'Ammann Verlag pour Ossip Mandelstam.", "d": "Une longue citation en Garamond, justifiée et coupée, en grand corps sur la moitié haute ; le nom de l’auteur plus grand dessous, une ligne minuscule, une rangée de petites couvertures, le nom de l’éditeur immense en pied. Tout en noir sur le papier."}, {"f": "gr-paris-pittoresque", "t": "« Paris Pittoresque », au Cadre d'Or, sur Instagram.", "d": "Une seule phrase : le titre en grand, puis les noms, le lieu et les dates d’une traite. Dessous, une gravure en noir, sa légende à la verticale."}, {"f": "gr-radigue", "t": "Éliane Radigue, une pochette de disque.", "d": "Le nom, petit et gris, tout en haut ; la photo posée dessous, avec sa marge blanche. Beaucoup de blanc, rien d’autre."}, {"f": "gr-radigue-occam", "t": "Éliane Radigue, OCCAM XIII, OCCAM RIVER XI, OCCAM V.", "d": "L’image posée en haut à droite, beaucoup de blanc ; en bas, le nom, puis les titres en capitales sur une seule ligne. Tout le texte d’une seule encre, un bleu-gris."}, {"f": "gr-hermes-depliant", "t": "Hermès, un dépliant imprimé.", "d": "Des noms en très grand, d’une seule encre, un rouge carmin sur le papier blanc ; les lignes calées tantôt à gauche, tantôt à droite, coupées par le bord ; le logo minuscule au milieu."}, {"f": "gr-hermes-carrousel", "t": "Hermès, un carrousel pour les ombres à paupières.", "d": "Un aplat rouge et un grand titre en italique, « <em>Je choisis une palette de couleurs<\/em> » ; au-dessus, « <em>Étape 02<\/em> » dans un cadre au trait fin ; dessous, un petit filet, puis trois lignes en capitales espacées. Tout est centré, en noir sur le rouge."}], "chap": "graphisme", "n": 10}, {"slug": "cahier-schema", "type": "schema", "groupe": "style", "label": "Cahier de style · 4", "titre": "La page, en schéma", "lead": "Trois gabarits : beaucoup de blanc, un très grand titre, puis les images bord à bord.", "gab": [{"titre": "L’accueil", "texte": "Une phrase, puis le triptyque."}, {"titre": "Une rubrique", "texte": "Le titre, le triptyque, le chapô, une colonne de texte."}, {"titre": "Un auteur", "texte": "Le nom centré, le sous-menu, les livres."}], "regles": [{"titre": "Les liens", "oui": "Voir l’exposition", "non": "Voir l’exposition"}, {"titre": "Les libellés", "oui": "Nos expositions", "non": "NOS EXPOSITIONS"}, {"titre": "Les titres de livres", "oui": "Le Maître et Marguerite", "non": "« Le Maître et Marguerite »"}, {"titre": "Les séparations", "oui": "", "non": ""}], "chap": "applications", "n": 11}, {"slug": "comedie-francaise", "type": "ouv", "groupe": "cf", "num": "Référence 1", "titre": "La Comédie-Française", "sous": "Le filé, la brume, le grain.", "texte": "Des photos prises pendant une pose lente, l’appareil en mouvement. Elles donnent la manière ; elles n’iront pas sur le site.", "traits": [{"mot": "Une dominante", "texte": "Une seule couleur par image."}, {"mot": "Les noirs", "texte": "Profonds, jamais tout à fait noirs."}, {"mot": "Le lieu", "texte": "Avant les gens : une silhouette, un geste, rarement un visage."}, {"mot": "Le grain", "texte": "Fin, le même d’une image à l’autre."}, {"mot": "Le flou", "texte": "Sur toute l’image, assumé."}], "imgs": ["er-cf-visage", "er-cf-fenetre", "er-cf-bleu-nuit"], "bg": "#2C1F17", "fg": "#EFE4D0", "ac": "#C9A36A", "credit": "", "n": 12}, {"slug": "la-chaleur", "type": "rangee", "groupe": "cf", "ref": "La Comédie-Française", "titre": "La chaleur qu’on cherche", "lead": "Des bruns profonds et de l’or : la chaleur d’une salle le soir. Ici, la manière comme la couleur sont celles qu’on cherche.", "photos": [{"f": "er-cf-or-brun", "titre": "Or et brun", "texte": "La salle, le velours, les dorures : un filé qui tourne, et l’or devient matière."}, {"f": "er-cf-orange", "titre": "Noir et orange", "texte": "Un noir franc d’un côté, une lumière orangée qui coule de l’autre : le contraste qu’on cherche la nuit."}, {"f": "er-cf-visage", "titre": "Un visage, à peine", "texte": "Cadré bas, pris entre deux bandes sombres : on devine quelqu’un sans le reconnaître."}], "n": 13}, {"slug": "le-papier", "type": "papier", "groupe": "cf", "ref": "La Comédie-Française", "titre": "La couleur du papier", "phrase": "Des bruns adoucis et de la crème, la teinte d’une page ancienne : des tons clairs qui ne tournent jamais au blanc.", "photos": [{"f": "er-cf-fenetre", "titre": "Fenêtre et silhouette", "texte": "Le lieu avant les gens : la lumière d’une fenêtre, une silhouette qui passe au premier plan."}, {"f": "er-cf-creme", "titre": "Contre-jour crème", "texte": "Presque abstrait : des blancs qui tirent sur le papier, jamais blancs purs."}], "n": 14}, {"slug": "le-geste", "type": "rangee", "groupe": "cf", "ref": "La Comédie-Française", "titre": "Le geste et la nuit", "lead": "Ces trois filés valent pour la manière, le mouvement, la silhouette, le grain, et pour leur part d’ombre : la nuit et le sombre ont aussi leur place.", "photos": [{"f": "er-cf-bleu-nuit", "titre": "Bleu nuit", "texte": "Une silhouette qui file dans la nuit : le mouvement, et une obscurité qu’on peut chercher aussi."}, {"f": "er-cf-ciel-pale", "titre": "Ciel pâle", "texte": "Le dehors en mouvement : la rue et le ciel."}, {"f": "er-cf-noir-blanc", "titre": "Noir et blanc", "texte": "La preuve que le geste tient sans la couleur."}], "n": 15}, {"slug": "le-reel", "type": "reel", "groupe": "cf", "ref": "La Comédie-Française", "titre": "Le réel de la saison", "lead": "La saison 2026-2027 de la Comédie-Française, annoncée en sept secondes : les mêmes filés, montés les uns après les autres.", "temps": ["0,3 s", "0,6 s", "0,8 s", "1,0 s", "1,2 s", "1,4 s", "1,6 s", "3,3 s", "4,4 s", "5,5 s"], "blocs": [{"titre": "Le rythme", "texte": "Six images défilent en un peu plus d’une seconde, un cinquième de seconde chacune ; trois autres sont tenues plus longtemps, et le nom de la maison se pose sur la dernière."}, {"titre": "Des photos fixes", "texte": "Rien ne bouge dans les plans : tout le mouvement tient au flou des photos et au montage. Le grain reste le même d’une image à l’autre."}, {"titre": "Pour nous", "texte": "Les photos serviront aussi aux réseaux du centre : une série dont les images se répondent se monte ainsi en réel, sans tourner de vidéo."}], "n": 16}, {"slug": "les-affiches", "type": "aff", "groupe": "cf", "ref": "La Comédie-Française", "titre": "Les affiches de la saison", "chapo": "Dans le métro, les mêmes filés deviennent des affiches : une photo en pleine page, le nom de la maison en capitales à empattements, un chiffre énorme par-dessus.", "photos": [{"f": "aff-2027", "titre": "2027", "texte": "Le filé noir et orange en pleine page ; le chiffre se pose dans sa partie la plus calme.", "l": "A"}, {"f": "aff-2026", "titre": "2026", "texte": "Le noir et blanc, avec une seule couleur ajoutée : le rose du chiffre et du tampon.", "l": "B"}, {"f": "aff-bleu", "titre": "Le bleu", "texte": "Un filé bleu et rose, presque abstrait : l’image sert de fond, le texte se lit dessus sans cadre.", "l": "C"}, {"f": "aff-brun", "titre": "La troupe", "texte": "Un filé brun, comme un bois ou un velours, sous la liste des comédiens.", "l": "D"}], "credit": "Création graphique et visuels : Bernard Lagacé et Lysandre Le Cléac’h.", "n": 17}, {"slug": "le-metro", "type": "metro", "groupe": "cf", "ref": "La Comédie-Française", "titre": "Dans le métro", "lead": "Les affiches vont par deux et se répondent, comme nos triptyques ; chaque image garde une large zone calme, où le texte peut se poser.", "photos": [{"f": "metro-2627", "titre": "26 / 27", "texte": "Deux images côte à côte, l’une chaude, l’autre en noir et blanc.", "l": "E"}, {"f": "metro-passant", "titre": "Le passant", "texte": "L’affiche dans le couloir : le flou de l’image et le pas de celui qui passe.", "l": "F"}, {"f": "metro-couloir", "titre": "Le couloir", "texte": "Le carrelage blanc et vert du métro : un décor parisien qui leur va.", "l": "G"}, {"f": "aff-saison", "titre": "La saison", "texte": "Un bleu nuit très sombre : la photo s’efface presque derrière le texte.", "l": "H"}, {"f": "aff-portraits", "titre": "Les portraits", "texte": "Le contrepoint : les portraits de la troupe sont nets, sur fonds unis. Le flou est réservé à l’atmosphère.", "l": "I"}], "bloc": {"titre": "Pour notre série", "texte": "Garder dans certaines photos une large zone calme, sombre ou unie, où un titre pourra se poser : les affiches d’événements et les réseaux du centre s’en serviront."}, "n": 18}, {"slug": "sasha-mongin", "type": "ouv", "groupe": "sm", "num": "Référence 2", "titre": "Sasha Mongin", "sous": "Éthéré, onirique, magazine, flou.", "texte": "Une seconde référence, à côté des filés : là où la Comédie-Française montre un lieu en mouvement, ces portraits font rayonner la lumière autour d’une personne.", "traits": [{"mot": "Éthéré", "texte": "Les lumières rayonnent et bavent : un voile sur toute l’image, comme prise à travers une vitre ou un filtre de diffusion. Aucun contour franc."}, {"mot": "Onirique", "texte": "Des scènes qui semblent rêvées plutôt que vues : un lieu réel, mais une lumière, des reflets et des couleurs qui le font glisser hors du temps."}, {"mot": "Magazine", "texte": "Des portraits de mode : le modèle posé, de face ou de profil, en pied ou à mi-corps, le regard tenu. Un cadrage vertical, la personne au centre."}, {"mot": "Flou", "texte": "Un flou de mise au point et de diffusion plutôt que de bougé : l’image est douce, le visage à peine plus net que le reste."}, {"mot": "La lumière", "texte": "Des sources visibles ou devinées (une lampe rouge, un trait jaune, un halo derrière la tête) et des voiles de couleur qui entrent par les bords."}, {"mot": "La couleur", "texte": "Une dominante chaude, ambre, or, rose ou bordeaux, avec des contrepoints verts ou violets dans les ombres ; des noirs profonds, un grain de pellicule."}], "imgs": ["sm-1", "sm-4", "sm-6"], "bg": "#6B2A27", "fg": "#F6E8DA", "ac": "#F0C3A0", "credit": "Sasha Mongin, sashamongin.com.", "n": 19}, {"slug": "ethere", "type": "rangee", "groupe": "sm", "ref": "Sasha Mongin", "titre": "Éthéré", "lead": "La lumière fait halo : elle bave, voile l’image et fond les contours. Une brume chaude plutôt qu’un filé.", "photos": [{"f": "sm-1", "titre": "Profil et halo", "texte": "Un profil noyé dans l’or : un disque de lumière derrière la tête, tout le reste fondu dans une brume chaude."}, {"f": "sm-3", "titre": "Rose et violet", "texte": "Une lumière rose qui glisse sur le mur, des ombres violettes ; le visage à peine plus net que le reste."}, {"f": "sm-4", "titre": "L’escalier", "texte": "Le manteau qui s’envole au-dessus d’une rampe en fer forgé, un mur qui passe de l’orange au vert : le seul bougé de la série."}], "n": 20}, {"slug": "magazine", "type": "rangee", "groupe": "sm", "ref": "Sasha Mongin", "titre": "Magazine", "lead": "Des portraits de mode, posés et frontaux, sur des fonds sombres que traversent des voiles de couleur. Le flou adoucit sans effacer la personne.", "photos": [{"f": "sm-5", "titre": "Noir sur noir", "texte": "La matière du pull sur un fond sombre, un voile ambré qui entre par le coin : les noirs restent profonds."}, {"f": "sm-6", "titre": "Le costume", "texte": "La pose de mode, tenue ; dans le fond, un dégradé de l’ambre au violet, comme une lumière parasite."}, {"f": "sm-2", "titre": "La nuit colorée", "texte": "Un monte-charge, une lampe rouge, un trait de lumière jaune : les lumières du lieu entrent dans l’image et bavent."}], "n": 21}, {"slug": "onirique", "type": "large", "groupe": "sm", "ref": "Sasha Mongin", "titre": "Onirique", "lead": "Un lieu réel, vu comme en rêve : la lumière des lampes, un reflet sur la porte, des couleurs profondes. C’est aussi l’exemple d’une horizontale.", "photo": {"f": "sm-7", "titre": "La salle rouge", "texte": "Des murs bordeaux, une lampe à deux globes qui rayonne, des fauteuils turquoise, un sol en damier et, sur la porte, un reflet flou. Une seule personne, de profil, prise dans le décor : un lieu de nuit, comme rêvé."}, "n": 22}, {"slug": "une-serie-intime", "type": "duo", "groupe": "sm", "ref": "Sasha Mongin", "titre": "Une série intime", "lead": "Deux images de « Le mourant qui ne mourait pas », sa série la plus personnelle : la lumière avale les formes, la nuit devient irréelle.", "photos": [{"f": "sm-8", "titre": "Le visage", "texte": "Un visage noyé de lumière, violet et orangé, traversé de reflets : on ne voit plus que la lumière."}, {"f": "sm-9", "titre": "La lune", "texte": "Un ciel turquoise, une lune voilée, des toits en ombre chinoise et un mur blanc : une nuit irréelle."}], "bloc": {"titre": "Ce qu’on en retient", "texte": "La lumière qui dévore la forme, les reflets qui flottent devant l’image, la nuit qui bascule dans le rêve. Le turquoise reste chez elle : notre nuit est chaude."}, "n": 23}, {"slug": "sarah-moon", "type": "ouv", "groupe": "mo", "num": "Référence 3", "titre": "Sarah Moon", "sous": "Le flou comme un souvenir.", "texte": "Photographe française, d’abord mannequin, connue depuis les années 1970 pour ses photos de mode puis ses Polaroid. La référence la plus ancienne : la source de ce flou rêveur.", "traits": [{"mot": "Le flou rêveur", "texte": "Un flou qui tient du souvenir plus que du mouvement : les modèles semblent pris dans une mémoire, pas dans l’instant."}, {"mot": "La matière", "texte": "Le grain, la trame, les accidents du Polaroid (rayures, déchirures, bords abîmés) gardés dans l’image plutôt que corrigés."}, {"mot": "La pose longue", "texte": "De longues expositions, qui défont l’image en grain ; des cadrages inattendus, presque ceux d’un peintre."}, {"mot": "La couleur", "texte": "Des couleurs volontairement fausses ou très saturées, et beaucoup de noir et blanc."}, {"mot": "Ce qu’on prend", "texte": "La matière et le flou-souvenir. La couleur, elle, reste la nôtre : les bruns, l’or, la crème."}], "imgs": ["mo-silhouette", "mo-jardin", "mo-portrait"], "bg": "#1E1916", "fg": "#E8DFD2", "ac": "#B9A58A", "credit": "", "n": 24}, {"slug": "le-souvenir", "type": "duo", "groupe": "mo", "ref": "Sarah Moon", "titre": "Le souvenir", "lead": "Des scènes de rue et des portraits qui semblent remonter de la mémoire : le flou ne cache rien, il éloigne.", "photos": [{"f": "mo-jardin", "titre": "Le jardin", "texte": "Une silhouette de dos, un chien, une chaise vide : les taches de soleil font la lumière de toute l’image."}, {"f": "mo-portrait", "titre": "Le portrait", "texte": "Les yeux fermés, une cigarette, la fenêtre floue derrière : un visage pris dans sa rêverie."}], "n": 25}, {"slug": "la-matiere", "type": "duo", "groupe": "mo", "ref": "Sarah Moon", "titre": "La matière", "lead": "Le film lui-même entre dans l’image : ses bords, son grain, ses couleurs qui dérivent.", "photos": [{"f": "mo-silhouette", "titre": "La silhouette", "texte": "Une robe noire qui bouge sur un fond gris, le visage coupé ; les bords du film restent dans l’image."}, {"f": "mo-robe", "titre": "La robe à pois", "texte": "Un vert de Polaroid, des couleurs volontairement fausses : la mode devient presque une peinture."}], "bloc": {"titre": "Ce qu’on en retient", "texte": "Le noir et blanc chaud, presque sépia ; le grain ; les bords du film gardés dans l’image ; des visages qui ne nous regardent pas. La couleur, quand elle vient, est fausse : chez nous, elle reste chaude."}, "n": 26}, {"slug": "vincent-bousserez", "type": "ouv", "groupe": "vb", "num": "Référence 4", "titre": "Vincent Bousserez", "sous": "L’impression, la sensation.", "texte": "Une nuit au club Essaim, à Paris, photographiée pour elektroclique : le cadrage reste sur le détail, et c’est l’impression de la soirée qui passe, plus que la salle.", "traits": [{"mot": "Le cadrage", "texte": "Serré, sur le détail : une main, une lampe, un sourire, un bord de table. Jamais la vue d’ensemble."}, {"mot": "L’impression", "texte": "Ce qu’on garde d’une soirée plutôt que ce qu’on y a vu : une couleur, une chaleur, un geste."}, {"mot": "La sensation", "texte": "La fumée, le grain et le flou font sentir la nuit avant de la montrer."}, {"mot": "Sur le vif", "texte": "Personne ne pose : un sourire, des yeux fermés, une main sur la table de mixage."}, {"mot": "La couleur", "texte": "Une couleur franche par image, rouge, ambre ou magenta ; quand deux se rencontrent, elles s’affrontent."}, {"mot": "Ce qu’on prend", "texte": "Le cadrage serré et la sensation, à la lumière des lampes. Pas le cyan des néons : notre nuit reste chaude."}], "imgs": ["vb-lampes", "vb-yeux", "vb-brume"], "bg": "#2E1013", "fg": "#F3DCD2", "ac": "#E98A6E", "credit": "Vincent Bousserez, pour elektroclique, à Essaim (Paris), le 24 octobre 2026.", "n": 27}, {"slug": "le-detail", "type": "rangee", "groupe": "vb", "ref": "Vincent Bousserez", "titre": "Le détail", "lead": "Cadrer serré sur un fragment : une main, une lampe, un sourire. L’impression d’une soirée plutôt que la vue de la salle.", "photos": [{"f": "vb-main", "titre": "La main", "texte": "Un geste sur la table, la lampe en arc : le détail raconte la soirée."}, {"f": "vb-lampes", "titre": "Les lampes", "texte": "Les cols de cygne au premier plan, flous, et le visage net juste derrière."}, {"f": "vb-sourire", "titre": "Le sourire", "texte": "Un rire en plein geste, la lumière rouge et ambre sur la peau."}], "n": 28}, {"slug": "la-sensation", "type": "rangee", "groupe": "vb", "ref": "Vincent Bousserez", "titre": "La sensation", "lead": "Même dans la salle, pas de vue d’ensemble : la fumée, une couleur, un visage suffisent à faire sentir la nuit.", "photos": [{"f": "vb-yeux", "titre": "Les yeux fermés", "texte": "Un portrait sans regard, rose et orangé, presque peint."}, {"f": "vb-salle", "titre": "La salle rouge", "texte": "Une seule couleur, un seul visage éclairé dans la foule."}, {"f": "vb-brume", "titre": "La brume", "texte": "Des bras levés en contre-jour dans une fumée blanche : les gens deviennent des silhouettes."}], "n": 29}, {"slug": "le-carrousel", "type": "carrousel", "groupe": "vb", "ref": "Vincent Bousserez", "titre": "Le carrousel", "lead": "Sur Instagram, la série se lit comme une bande : les photos débordent d’une vignette à la suivante, sur un fond de grain. La première et la dernière portent le titre.", "imgs": ["vb-c1", "vb-c2", "vb-c3", "vb-c17"], "bloc": {"titre": "Pour les réseaux du centre", "texte": "Une soirée, une série, une bande : c’est une forme simple à reprendre pour les rencontres, avec des photos qui se répondent d’une vignette à l’autre."}, "n": 30}, {"slug": "pour-la-serie", "type": "pratique", "groupe": "serie", "label": "En pratique", "titre": "Pour la série", "lead": "Quelques repères, à prendre comme un cadre et non comme une liste de prises de vue.", "blocs": [{"titre": "Le quartier", "texte": "Toute liberté pour se promener dans le quartier et y prendre des photos d’atmosphère : la rue de la Montagne-Sainte-Geneviève, le Panthéon, les rues voisines, les vitrines éclairées, les passants."}, {"titre": "Les formats", "texte": "Surtout des verticales, pour les triptyques en tête de page. Quelques horizontales, pour les images qui couvrent toute la largeur. Dans certaines, une zone calme où poser un titre."}, {"titre": "Les lumières", "texte": "Celles qui sont déjà là : les lampes de la librairie, la vitrine, les réverbères, les phares qui passent. Pas de flash."}, {"titre": "À éviter", "texte": "Le net et le lisse. La lumière froide, néons et LED blanches. Les dominantes bleues."}], "n": 31}, {"slug": "fin", "type": "fin", "groupe": "serie", "mots": ["Flou,", "<em>artistique,<\/em>", "nuit,", "<em>parisien,<\/em>", "couleurs chaudes."], "phrase": "Flou, artistique, nuit, parisien, couleurs chaudes.", "n": 32}], "charte": [{"slug": "maison", "titre": "La maison", "lead": ["Trois maisons, une même voix.", "Une maison d’édition centenaire, la plus vieille librairie russe de Paris et un centre culturel partagent la même adresse, rue de la Montagne-Sainte-Geneviève. La direction artistique les fait parler d’une seule voix : celle d’une institution culturelle, et d’abord d’une maison de lettres."], "blocs": [{"t": "maisons", "items": [{"nom": "YMCA-Press", "role": "La maison d’édition historique", "f": "m-couv-mm", "texte": "Un siècle d’édition russe libre à Paris, cinq prix Nobel de littérature au catalogue, et <em>L’Archipel du Goulag<\/em>, publié ici le 28 décembre 1973."}, {"nom": "Les Éditeurs réunis", "role": "La plus vieille librairie russe de Paris", "f": "m-peintre", "texte": "Des livres russes et français, neufs et anciens, et le coin des livres d’occasion, où l’on cherche longtemps."}, {"nom": "Le Centre Soljenitsyne", "role": "Pour la liberté de création littéraire", "f": "m-signature", "texte": "Ouvert en 2016, il œuvre aussi à la sauvegarde de la mémoire de la dissidence : rencontres avec des auteurs, expositions, vidéos et podcasts."}]}, {"t": "citation", "premier": "Une institution, pas une boutique.", "suite": "L’histoire de la maison et l’exigence de son catalogue passent par une palette retenue et toute en nuances, et par une élégance empruntée à la photographie de mode."}, {"t": "deux", "items": [{"titre": "Le lieu, dans son jus", "texte": "À la librairie, le lieu reste tel qu’il est, organique et un peu négligé : on le découvre en flânant."}, {"titre": "L’institution, sur les écrans et le papier", "texte": "C’est sur le site, les affiches, les réseaux et les couvertures que la maison prend toute sa place : son histoire, ses prix Nobel, son catalogue."}]}, {"t": "bande", "f": "m-facade", "legende": "La vitrine des Éditeurs réunis, rue de la Montagne-Sainte-Geneviève."}], "desc": "Trois maisons, une même voix.", "n": "01"}, {"slug": "marques", "titre": "Les marques", "lead": ["Deux marques et une enseigne.", "YMCA-Press chapeaute le site, le Centre Soljenitsyne signe la programmation, et la librairie garde son enseigne, Les Éditeurs réunis."], "blocs": [{"t": "architecture", "items": [{"marque": "ymca", "nom": "YMCA-Press", "role": "La marque ombrelle", "texte": "En tête du site, au pied des affiches, sur les couvertures : pour une maison patrimoniale, c’est le nom le plus fort."}, {"marque": "cs", "nom": "Centre Soljenitsyne", "role": "La programmation", "texte": "Les rencontres, les expositions, les vidéos, les podcasts et les réseaux du centre."}, {"marque": "er", "nom": "Les Éditeurs réunis", "role": "La librairie", "texte": "La boutique, en ligne et sur la rue : le nom s’écrit en toutes lettres, en Garamond."}]}, {"t": "regles", "titre": "Les noms dans le texte", "items": [{"titre": "YMCA-Press", "oui": "d’YMCA-Press", "non": "de Ymca Press", "texte": "Dans le texte, le nom garde ses capitales et s’élide ; en minuscules, c’est le logotype."}, {"titre": "Le centre", "oui": "le Centre Soljenitsyne", "non": "Centre Soljenitsyne pour la liberté de création", "texte": "Le nom seul, sans sous-titre."}, {"titre": "L’auteur", "oui": "Soljenitsyne", "non": "Soljénitsyne", "texte": "Sans accent, comme dans le logo, partout sur le site."}, {"titre": "La librairie", "oui": "Les Éditeurs réunis", "non": "LES EDITEURS REUNIS", "texte": "Une capitale au premier mot, et ses accents."}]}, {"t": "formules", "titre": "Les présentations", "items": [{"nom": "Les Éditeurs réunis", "texte": "la plus vieille librairie russe de Paris"}, {"nom": "YMCA-Press", "texte": "la maison d’édition historique"}, {"nom": "Le Centre Soljenitsyne", "texte": "pour la liberté de création littéraire et la sauvegarde de la mémoire de la dissidence"}]}, {"t": "note", "texte": "Le switch, en haut de chaque page, remplace le logo du centre par celui d’YMCA-Press : le même guide sert aux deux marques."}], "desc": "YMCA-Press, le centre, la librairie.", "n": "02"}, {"slug": "logos", "titre": "Les logos", "lead": ["Deux marques, tracées pour durer.", "Le portrait au fusain et le nom en Garamond pour le centre ; « ymca-press », en minuscules et lettres serrées, pour la maison d’édition. On ne les redessine jamais."], "blocs": [{"t": "logos", "items": [{"cle": "V2", "titre": "Sur le papier blanc", "texte": "Le carré parchemin : cartes, lettres, en-têtes, onglet du site."}, {"cle": "V1", "titre": "Sur le noir", "texte": "Le carré d’un ivoire plus soutenu : vignettes des vidéos, affiches de nuit."}, {"cle": "V5a", "titre": "Sur le site", "texte": "Le dessin seul, sans carré, calé sur le C du nom."}]}, {"t": "blocs", "items": [{"cle": "R1a", "titre": "Le bloc des supports", "texte": "Le carré à la hauteur des capitales, devant le nom sur une ligne : toujours celui-ci sur le papier, les cartes et les invitations."}, {"cle": "R2", "titre": "Le bloc des partenariats", "texte": "Le nom sur deux lignes, le carré couvrant les deux : quand plusieurs logos se côtoient."}]}, {"t": "ymca", "titre": "ymca-press", "texte": "Le logotype de la maison d’édition : Garamond romain, en minuscules, sur une ligne, lettres jointives, un peu d’air entre le y et le m."}, {"t": "couv-zone", "couv": {"titre": "La marque des couvertures", "texte": "« ymca-press / paris » sur deux lignes, sans point sur le i, comme sur les couvertures de la maison."}, "zone": {"titre": "La zone de protection", "texte": "Autour du logo, un vide égal au côté du carré (x). En dessous de 24 px de haut, le nom seul, sans le dessin."}}, {"t": "eviter", "titre": "À éviter", "items": ["Les capitales espacées", "Une autre police", "Le carré déformé", "Une ombre, un contour"]}, {"t": "note", "texte": "Sur les vignettes des vidéos, le logo du centre en grand, en Garamond, mais jamais plus grand que le titre : le titre reste l’information principale."}], "desc": "Le portrait au fusain, le nom en Garamond.", "n": "03"}, {"slug": "typographie", "titre": "La typographie", "lead": ["Deux polices, pas une de plus : le Garamond pour ce qui se lit comme un livre, l’Inter pour ce qui se lit comme un mode d’emploi.", ""], "blocs": [{"t": "fontes", "items": [{"nom": "EB Garamond, romain", "role": "Les titres de pages et les noms : grands, sans gras, sans capitales.", "ex": "Alexandre Soljenitsyne", "cls": "g"}, {"nom": "EB Garamond, italique", "role": "Les titres de livres, toujours, et jamais entre guillemets.", "ex": "L’Archipel du Goulag", "cls": "gi"}, {"nom": "Inter", "role": "Le texte courant et les libellés, petits, en bas de casse, la première lettre seule en capitale. Jamais en italique.", "ex": "Nos expositions", "cls": "i"}]}, {"t": "usage", "nom": "Alexandre Soljenitsyne", "nom_ru": "Александр Солженицын", "date": "Lundi 30 novembre 2026, 19 h,", "date_suite": "rencontre avec l’historien Nicolas Werth.", "livres": ["L’Archipel du Goulag", "Requiem", "Le Maître et Marguerite"], "lib": "Nos expositions", "texte": "YMCA-Press publie depuis un siècle, à Paris, ce que Moscou interdisait.", "lien": "Voir l’exposition"}, {"t": "echelle", "titre": "L’échelle, sur ordinateur", "items": [{"nom": "Le très grand titre", "police": "EB Garamond", "taille": "104 à 210 px", "usage": "Les pages types, la librairie", "px": 88}, {"nom": "Le titre", "police": "EB Garamond", "taille": "56 à 72 px", "usage": "L’accueil, les rubriques", "px": 56}, {"nom": "Le chapô", "police": "EB Garamond", "taille": "24 à 28 px", "usage": "La première phrase à l’encre, la suite en gris", "px": 26}, {"nom": "Le texte", "police": "Inter", "taille": "16 px", "usage": "Le texte courant", "px": 16}, {"nom": "Le libellé", "police": "Inter", "taille": "13 px", "usage": "Menus, sous-menus, liens", "px": 13}, {"nom": "La légende", "police": "Inter", "taille": "12 px", "usage": "En gris, sous les images", "px": 12}]}, {"t": "liste", "titre": "Les règles", "items": [{"titre": "La hiérarchie", "texte": "Ni gras ni capitales espacées : tout tient à la taille et au gris."}, {"titre": "Les espaces", "texte": "Une espace insécable avant les deux-points, le point-virgule, les points d’exclamation et d’interrogation, et à l’intérieur des guillemets."}, {"titre": "Les signes", "texte": "Les guillemets français, « comme ceci », et l’apostrophe typographique."}, {"titre": "Le cyrillique", "texte": "Les deux polices le couvrent : le nom russe se compose dans le même Garamond, sous le nom français."}]}], "desc": "Le Garamond, l’Inter, rien d’autre.", "n": "04"}, {"slug": "couleurs", "titre": "Les couleurs", "lead": ["Peu de couleur, et toujours la même.", "Le blanc cassé et l’encre portent tout. Les couleurs de la maison n’arrivent qu’en aplats, pour ouvrir un chapitre ; la chaleur, ce sont les photos qui l’apportent."], "blocs": [{"t": "accords", "items": [{"l": "Les bruns et l’or", "m": "la chaleur", "bg": "#2C1F17", "fg": "#EFE4D0", "ac": "#C9A36A", "hex": ["#2C1F17", "#A87F32"], "usage": "Lampes, laiton, bois ciré : la lumière du soir dans la librairie."}, {"l": "Les bruns et la crème", "m": "le papier", "bg": "#7A5233", "fg": "#F4EBDD", "ac": "#F1E9DA", "hex": ["#7A5233", "#F1E9DA"], "usage": "Pages, couvertures, crème des livres anciens : le fond des images calmes."}, {"l": "Le rouge reliure", "m": "la reliure", "bg": "#6B2A27", "fg": "#F6E8DA", "ac": "#F0C3A0", "hex": ["#6B2A27", "#F1E9DA"], "usage": "Le rouge sombre des dos de livres, du velours, du théâtre."}, {"l": "Le bleu nuit et la pervenche", "m": "la nuit", "bg": "#101642", "fg": "#EEE8DC", "ac": "#9DB5F5", "hex": ["#101642", "#9DB5F5"], "usage": "L’aplat du site, sur lequel les photos viennent se poser."}]}, {"t": "palette", "titre": "La palette du site", "items": [{"nom": "Fond", "hex": "#FEFCF8"}, {"nom": "Papier", "hex": "#F1E9DA"}, {"nom": "Filet", "hex": "#DBD9D4"}, {"nom": "Encre secondaire", "hex": "#4A4A48"}, {"nom": "Encre", "hex": "#1C1C1C"}, {"nom": "Ocre", "hex": "#A87F32"}, {"nom": "Cuir", "hex": "#7A5233"}, {"nom": "Reliure", "hex": "#6B2A27"}, {"nom": "Aplat brun", "hex": "#2C1F17"}, {"nom": "Aplat nuit", "hex": "#101642"}, {"nom": "Pervenche", "hex": "#9DB5F5"}]}, {"t": "proportions", "titre": "Les proportions", "items": [{"nom": "Le blanc cassé", "part": 70, "hex": "#FEFCF8"}, {"nom": "L’encre", "part": 20, "hex": "#1C1C1C"}, {"nom": "Les aplats", "part": 10, "hex": "#2C1F17"}]}, {"t": "palette", "titre": "La couleur des photos", "items": [{"nom": "Noir chaud", "hex": "#0D0606"}, {"nom": "Brun sombre", "hex": "#382014"}, {"nom": "Brun", "hex": "#643F22"}, {"nom": "Or", "hex": "#A97031"}, {"nom": "Taupe", "hex": "#A79580"}, {"nom": "Crème", "hex": "#CEC5BB"}]}, {"t": "note", "texte": "Pas de couleur attitrée à chaque maison : les aplats suivent les photos du moment, pas l’adresse de la page."}], "desc": "Le blanc, l’encre, quatre aplats.", "n": "05"}, {"slug": "photographie", "titre": "La photographie", "lead": ["Évoquer plutôt que montrer.", "Flou, artistique, nuit, parisien, couleurs chaudes : des images qui parlent de création à mi-voix, par l’allusion et la sensation."], "blocs": [{"t": "mots", "items": [{"mot": "Flou", "texte": "Un flou de bougé, pris pendant une pose lente : l’appareil bouge, le lieu file. On devine un geste, une présence, sans jamais tout voir."}, {"mot": "Artistique", "texte": "Des images qui tiennent seules, avec l’élégance d’une série de mode : du grain, des cadrages libres, rien de lisse ni de publicitaire."}, {"mot": "Nuit", "texte": "La lumière du soir telle qu’elle est : lampes, vitrine allumée, réverbères. Des noirs profonds, des ombres franches."}, {"mot": "Parisien", "texte": "Le quartier autant que la librairie : la rue de la Montagne-Sainte-Geneviève, le Panthéon, les façades, les passants."}, {"mot": "Couleurs chaudes", "texte": "Des tons chauds et retenus, en deux accords : les bruns et l’or, pour la chaleur ; les bruns et la crème, qui rappellent le papier des livres. Jamais de blanc pur ni de lumière froide."}]}, {"t": "triptyque", "titre": "Le triptyque", "texte": "Trois photos sans texte, côte à côte, en tête de chaque page du site : un triptyque lié à la page ouverte (la librairie, la maison d’édition, les expositions, les rencontres…). D’où une majorité de verticales.", "imgs": ["er-cf-creme", "er-cf-or-brun", "er-cf-visage"]}, {"t": "references", "titre": "Les références", "items": [{"sec": "comedie-francaise", "f": "er-cf-fenetre", "n": "Référence 1", "nom": "La Comédie-Française", "texte": "Le filé, la brume, le grain."}, {"sec": "sasha-mongin", "f": "sm-1", "n": "Référence 2", "nom": "Sasha Mongin", "texte": "Éthéré, onirique, magazine, flou."}, {"sec": "sarah-moon", "f": "mo-silhouette", "n": "Référence 3", "nom": "Sarah Moon", "texte": "Le flou comme un souvenir."}, {"sec": "vincent-bousserez", "f": "vb-lampes", "n": "Référence 4", "nom": "Vincent Bousserez", "texte": "L’impression, la sensation."}]}, {"t": "liste", "titre": "Pour la série", "items": [{"titre": "Le quartier", "texte": "Toute liberté pour se promener dans le quartier et y prendre des photos d’atmosphère : la rue de la Montagne-Sainte-Geneviève, le Panthéon, les rues voisines, les vitrines éclairées, les passants."}, {"titre": "Les formats", "texte": "Surtout des verticales, pour les triptyques en tête de page. Quelques horizontales, pour les images qui couvrent toute la largeur. Dans certaines, une zone calme où poser un titre."}, {"titre": "Les lumières", "texte": "Celles qui sont déjà là : les lampes de la librairie, la vitrine, les réverbères, les phares qui passent. Pas de flash."}, {"titre": "À éviter", "texte": "Le net et le lisse. La lumière froide, néons et LED blanches. Les dominantes bleues."}]}], "desc": "Flou, artistique, nuit, parisien.", "n": "06"}, {"slug": "graphisme", "titre": "Le graphisme", "lead": ["Le texte fait l’image.", "Un seul caractère, l’encre sur le papier, beaucoup de blanc : une photo s’y pose comme sur la page d’un livre."], "blocs": [{"t": "graph", "items": [{"f": "gr-ammann", "t": "L'affiche d'Ammann Verlag pour Ossip Mandelstam.", "d": "Une longue citation en Garamond, justifiée et coupée, en grand corps sur la moitié haute ; le nom de l’auteur plus grand dessous, une ligne minuscule, une rangée de petites couvertures, le nom de l’éditeur immense en pied. Tout en noir sur le papier."}, {"f": "gr-paris-pittoresque", "t": "« Paris Pittoresque », au Cadre d'Or, sur Instagram.", "d": "Une seule phrase : le titre en grand, puis les noms, le lieu et les dates d’une traite. Dessous, une gravure en noir, sa légende à la verticale."}, {"f": "gr-radigue", "t": "Éliane Radigue, une pochette de disque.", "d": "Le nom, petit et gris, tout en haut ; la photo posée dessous, avec sa marge blanche. Beaucoup de blanc, rien d’autre."}, {"f": "gr-radigue-occam", "t": "Éliane Radigue, OCCAM XIII, OCCAM RIVER XI, OCCAM V.", "d": "L’image posée en haut à droite, beaucoup de blanc ; en bas, le nom, puis les titres en capitales sur une seule ligne. Tout le texte d’une seule encre, un bleu-gris."}, {"f": "gr-hermes-depliant", "t": "Hermès, un dépliant imprimé.", "d": "Des noms en très grand, d’une seule encre, un rouge carmin sur le papier blanc ; les lignes calées tantôt à gauche, tantôt à droite, coupées par le bord ; le logo minuscule au milieu."}, {"f": "gr-hermes-carrousel", "t": "Hermès, un carrousel pour les ombres à paupières.", "d": "Un aplat rouge et un grand titre en italique, « <em>Je choisis une palette de couleurs<\/em> » ; au-dessus, « <em>Étape 02<\/em> » dans un cadre au trait fin ; dessous, un petit filet, puis trois lignes en capitales espacées. Tout est centré, en noir sur le rouge."}]}, {"t": "liste", "titre": "Les affiches", "items": [{"titre": "Une rencontre", "texte": "La citation en Garamond, justifiée et coupée, en grand corps sur la moitié haute ; le nom de l’auteur plus grand dessous ; le nom de l’éditeur immense en pied."}, {"titre": "Le programme", "texte": "« À venir » en une seule phrase justifiée ; les rencontres passées en grille d’affiches, en noir et blanc."}, {"titre": "À terme", "texte": "Une saisie, plusieurs sorties : les affiches tirées d’elles-mêmes de la fiche de l’événement."}]}, {"t": "regles", "titre": "Les éléments", "items": [{"titre": "Les liens", "oui": "Voir l’exposition →", "non": "Voir l’exposition", "cle": "lien", "texte": "Une ligne soulignée, suivie d’une flèche. Ni bulle ni bouton en pilule."}, {"titre": "Les sous-menus", "oui": "La librairie   La maison   Le centre", "non": "La librairie", "cle": "sousmenu", "texte": "Une bande sous le titre, entre deux filets, à la place des pastilles."}, {"titre": "Les séparations", "oui": "", "non": "", "cle": "filet", "texte": "Un filet fin, jamais de boîte."}]}], "desc": "Le texte fait l’image.", "n": "07"}, {"slug": "ecriture", "titre": "L’écriture", "lead": ["Écrire comme on parle à un lecteur.", "Un français simple et précis, sans jargon ni anglicismes ; les dates comme on les dit, les titres de livres en italique, et rien qu’on ne dirait pas à la librairie."], "blocs": [{"t": "regles", "titre": "Les règles", "items": [{"titre": "Les dates", "oui": "Lundi 30 novembre 2026, 19 h", "non": "30/11/2026 – 19h00", "texte": "Comme on les dit, le jour en toutes lettres."}, {"titre": "Les titres de livres", "oui": "Le Maître et Marguerite", "non": "« Le Maître et Marguerite »", "cle": "livre", "texte": "En italique, jamais entre guillemets."}, {"titre": "Les libellés", "oui": "Nos expositions", "non": "NOS EXPOSITIONS", "texte": "En bas de casse, la première lettre seule en capitale."}, {"titre": "Les intitulés", "oui": "Autour du livre", "non": "Le sujet du livre", "texte": "Des intitulés qui parlent ; jamais d’étiquette de base de données."}]}, {"t": "chapo", "titre": "Le chapô en deux tons", "premier": "Lundi 30 novembre 2026, 19 h,", "suite": "rencontre avec l’historien Nicolas Werth, autour de son dernier livre.", "texte": "La première phrase à l’encre, la suite en gris : on lit l’essentiel d’un coup d’œil."}, {"t": "liste", "titre": "Ce qu’on n’écrit pas", "items": [{"titre": "Les prix", "texte": "Le prix d’un livre ne s’affiche que dans la librairie."}, {"titre": "Les compteurs", "texte": "Ni nombre d’épisodes, ni durée, ni langue sur les vidéos : la version sous-titrée suit la langue du site."}, {"titre": "« Écrit par Claude »", "texte": "Les textes tirés des notices portent : « Suggestion automatique d’après les notices de la librairie et relue par l’équipe »."}]}, {"t": "note", "texte": "Chaque texte existe en français, en russe et en anglais."}], "desc": "Les dates comme on les dit.", "n": "08"}, {"slug": "mouvement", "titre": "Le mouvement", "lead": ["Lent, et toujours fondu.", "Rien ne rebondit, rien ne tourne : les pages se relaient comme les lumières d’une salle qui baissent, puis se rallument."], "blocs": [{"t": "principes", "items": [{"titre": "La durée", "texte": "De 0,9 à 1,2 s pour passer d’une page à l’autre ; 6 s pour le lent zoom d’une photo."}, {"titre": "La courbe", "texte": "Une seule pour tout : un départ franc, une arrivée très douce.", "code": "cubic-bezier(0.2, 0.7, 0.1, 1)"}, {"titre": "L’ordre", "texte": "L’image d’abord, puis le titre, puis le texte, à 150 ms d’écart."}, {"titre": "La lecture", "texte": "Au défilement, aux flèches, au doigt. Sans mouvement si l’appareil le demande."}]}, {"t": "demos", "titre": "En mouvement", "items": [{"cle": "titre", "titre": "Le titre", "texte": "Il monte de derrière un cache, ligne par ligne."}, {"cle": "fondu", "titre": "Le fondu enchaîné", "texte": "La page s’efface pendant que la suivante monte de 12 px."}, {"cle": "rideau", "titre": "Le rideau", "texte": "La couleur du chapitre monte du bas, puis le nom apparaît."}, {"cle": "zoom", "titre": "Le zoom lent", "texte": "La photo grandit de 3 % en 6 s, à peine."}]}, {"t": "video", "titre": "La photo qui suit", "texte": "Sur l’accueil, la photo de la phrase suit la souris avec un léger retard ; les mots qu’elle couvre passent en blanc par-dessus. Ici, la rencontre avec Nicolas Werth et le filé bleu nuit.", "video": "survol.mp4", "poster": "survol-5.5"}, {"t": "liste", "titre": "Les vidéos", "items": [{"titre": "Au téléphone", "texte": "Les Reels se lancent seuls, sans le son."}, {"titre": "En boucle", "texte": "Le fil des Reels tourne sans fin, comme une vitrine."}, {"titre": "Les entretiens", "texte": "Les sous-titres dans l’image, et la question en cours au survol de la frise."}]}], "desc": "Lent, et toujours fondu.", "n": "09"}, {"slug": "applications", "titre": "Les applications", "lead": ["La même voix partout.", "Le site, les affiches, les réseaux, les couvertures et le papier suivent les mêmes règles : le Garamond, beaucoup de blanc, un aplat, une photo."], "blocs": [{"t": "applications", "items": [{"cle": "site", "titre": "Le site", "texte": "L’en-tête blanc, le très grand titre en Garamond, le triptyque, le sous-menu."}, {"cle": "affiche", "titre": "L’affiche d’une rencontre", "texte": "La citation justifiée, le nom de l’auteur, l’éditeur immense en pied."}, {"cle": "youtube", "titre": "La vignette d’une vidéo", "texte": "Le logo du centre en grand, le titre plus grand encore."}, {"cle": "partage", "titre": "L’aperçu d’un lien", "texte": "La version papier, le logo en grand, à la même taille partout."}, {"cle": "couverture", "titre": "La couverture", "texte": "La marque « ymca-press / paris », comme sur les livres de la maison."}, {"cle": "carte", "titre": "La carte et l’invitation", "texte": "Le bloc du logo sur le blanc, le carré parchemin."}, {"cle": "carrousel", "titre": "Le carrousel", "texte": "Une soirée, une série, une bande : les photos débordent d’une vignette à l’autre."}]}], "desc": "Le site, les affiches, le papier.", "n": "10"}, {"slug": "ressources", "titre": "Les ressources", "lead": ["De quoi s’y mettre.", "Les polices, les couleurs en code, les maquettes et les crédits des images de référence."], "blocs": [{"t": "liens", "titre": "Les polices", "items": [{"titre": "EB Garamond", "texte": "Licence libre (SIL Open Font License), sur Google Fonts.", "href": "https://fonts.google.com/specimen/EB+Garamond"}, {"titre": "Inter", "texte": "Licence libre (SIL Open Font License), sur Google Fonts.", "href": "https://fonts.google.com/specimen/Inter"}]}, {"t": "code", "titre": "Les couleurs, en code", "code": ":root {\n  --fond: #FEFCF8;\n  --papier: #F1E9DA;\n  --filet: #DBD9D4;\n  --encre-secondaire: #4A4A48;\n  --encre: #1C1C1C;\n  --ocre: #A87F32;\n  --cuir: #7A5233;\n  --reliure: #6B2A27;\n  --aplat-brun: #2C1F17;\n  --aplat-nuit: #101642;\n  --pervenche: #9DB5F5;\n}"}, {"t": "liens", "titre": "Les maquettes", "items": [{"titre": "Direction artistique — le site, propositions (24 décembre)", "texte": "La page Figma des trois pistes.", "href": "https://www.figma.com/design/XMsWAZ2u9f5i9y90XJWGzK?node-id=330-712"}]}, {"t": "liste", "titre": "Les crédits", "items": [{"titre": "La Comédie-Française", "texte": "Les filés et les affiches de la saison ; création graphique et visuels : Bernard Lagacé et Lysandre Le Cléac’h."}, {"titre": "Sasha Mongin", "texte": "sashamongin.com."}, {"titre": "Sarah Moon", "texte": "Photos de mode et Polaroid."}, {"titre": "Vincent Bousserez", "texte": "Pour elektroclique, à Essaim (Paris), le 24 octobre 2026."}]}, {"t": "note", "texte": "Ces images donnent la manière ; elles n’iront pas sur le site."}], "desc": "Les polices, les codes, les crédits.", "n": "11"}], "img": {"aff-2026": [1300, 1300], "aff-2027": [1300, 1300], "aff-bleu": [1300, 1300], "aff-brun": [1300, 1300], "aff-portraits": [1300, 1300], "aff-saison": [1300, 1300], "disque-malibu-vanities": [1000, 1000], "disque-sakamoto-async": [878, 878], "er-cf-bleu-nuit": [640, 1098], "er-cf-ciel-pale": [640, 1082], "er-cf-creme": [640, 1076], "er-cf-fenetre": [640, 1077], "er-cf-noir-blanc": [640, 1083], "er-cf-or-brun": [640, 1097], "er-cf-orange": [640, 1096], "er-cf-visage": [640, 1072], "gr-ammann": [348, 555], "gr-hermes-carrousel": [983, 983], "gr-hermes-depliant": [902, 962], "gr-paris-pittoresque": [914, 1300], "gr-radigue": [1300, 1286], "gr-radigue-occam": [600, 600], "imprimerie": [650, 786], "m-anthologie-1": [202, 327], "m-anthologie-2": [202, 326], "m-anthologie-3": [202, 332], "m-anthologie-4": [197, 315], "m-couv-mm": [619, 950], "m-deux-lecteurs": [1025, 1300], "m-facade": [1800, 391], "m-lecteur": [888, 1300], "m-peintre": [1022, 1300], "m-photographe": [865, 1300], "m-signature": [1016, 1300], "metro-2627": [1400, 931], "metro-couloir": [1400, 931], "metro-passant": [1400, 931], "mo-jardin": [1140, 641], "mo-portrait": [680, 1024], "mo-robe": [580, 735], "mo-silhouette": [960, 1200], "reel-0": [720, 1280], "reel-1": [720, 1280], "reel-2": [720, 1280], "reel-3": [720, 1280], "reel-4": [720, 1280], "reel-5": [720, 1280], "reel-6": [720, 1280], "reel-7": [720, 1280], "reel-8": [720, 1280], "reel-9": [720, 1280], "site-a-akhmatova": [1300, 1047], "site-a-akhmatova-2": [1300, 1047], "site-a-soljenitsyne": [1300, 1047], "site-a-soljenitsyne-2": [1300, 1047], "site-accueil": [1600, 1288], "site-bio": [1300, 908], "site-centre": [1600, 1288], "site-expo": [1300, 1047], "site-journal": [1300, 1047], "site-rencontre": [1300, 1047], "site-ymca": [1600, 1288], "sm-1": [533, 799], "sm-2": [533, 799], "sm-3": [533, 799], "sm-4": [533, 799], "sm-5": [533, 799], "sm-6": [533, 799], "sm-7": [1024, 683], "sm-8": [533, 800], "sm-9": [533, 799], "survol-2.5": [1300, 731], "survol-5.5": [1440, 810], "survol-7": [1300, 731], "survol-9": [1300, 731], "vb-brume": [1100, 1502], "vb-c1": [900, 1200], "vb-c17": [900, 1200], "vb-c2": [900, 1200], "vb-c3": [900, 1200], "vb-lampes": [952, 1300], "vb-main": [952, 1300], "vb-salle": [952, 1300], "vb-sourire": [952, 1300], "vb-yeux": [1100, 1502], "dessin": [453, 600]}}</script>
 <script>
 {
+const DP_V = '6c79d9315c';
 // ——— Le socle : données, aides, logos, en-tête, routage, mouvement ————————————————————————
 'use strict';
 const D = JSON.parse(document.getElementById('donnees').textContent);
@@ -1059,7 +1158,7 @@ function haut() {
   return `<header class="haut" id="haut">
   <div class="reglages"><nav class="pistes" aria-label="Pistes">${pistes}</nav>
   <button class="switch" type="button" role="switch" aria-checked="${H.dataset.logo === 'ymca'}" aria-label="Logo : Centre Soljenitsyne ou ymca-press"><span class="s-cs">Centre Soljenitsyne</span><span class="s-t" aria-hidden="true"><i></i></span><span class="s-y"><span>y</span>mca-press</span></button></div>
-  <div class="entete"><a class="e-regard${E.vue === 'regard' ? ' on' : ''}" href="#${p}">Le regard</a>
+  <div class="entete">${p === 'ecrin' ? '<span class="e-gauche">' : ''}<a class="e-regard${E.vue === 'regard' ? ' on' : ''}" href="#${p}">Le regard</a>${p === 'ecrin' ? '<a class="e-diapo" href="#ecrin-diaporama">Le diaporama</a></span>' : ''}
   <a class="e-logo" href="#${p}" aria-label="Le regard, depuis le début">${marque(['V5a', 'V1'])}</a>
   <a class="e-charte${E.vue !== 'regard' ? ' on' : ''}" href="#${p}-charte">La charte</a></div></header>`;
 }
@@ -1067,7 +1166,7 @@ function haut() {
 function pied() {
   return `<footer class="pied"><p>Les Éditeurs réunis · YMCA-Press · Centre Soljenitsyne<br>Rue de la Montagne-Sainte-Geneviève, Paris</p>
   <p class="p-m">${marque([E.piste === 'defile' ? 'V1' : 'V5a'])}</p>
-  <p class="p-d"><a href="#${E.piste}">Le regard</a> · <a href="#${E.piste}-charte">La charte</a><br>Direction artistique · décembre 2026</p></footer>`;
+  <p class="p-d"><a href="#${E.piste}">Le regard</a> · <a href="#${E.piste}-charte">La charte</a>${E.piste === 'ecrin' ? ' · <a href="#ecrin-diaporama">Le diaporama</a>' : ''}<br>Direction artistique · décembre 2026</p></footer>`;
 }
 
 function navChap(c) {
@@ -1088,6 +1187,8 @@ function lireRoute() {
   const piste = ok ? tete : (PISTES.some(x => x.slug === memo) ? memo : 'ecrin');
   const r = ok && i > 0 ? h.slice(i + 1) : '';
   if (r === 'charte') return { piste, vue: 'charte' };
+  const dp = r.match(/^diaporama(?:-(\d+))?$/);
+  if (dp) return { piste, vue: 'diapo', diapo: dp[1] ? +dp[1] - 1 : 0 };
   if (CHAP[r]) return { piste, vue: 'chap', chap: r };
   return { piste, vue: 'regard', sec: SEC[r] ? r : null };
 }
@@ -1117,6 +1218,18 @@ function rendre() {
   garder('da-piste', R.piste);
   if (cle === vueCourante && R.vue === 'regard') {
     if (R.sec) allerA(R.sec, true); else scrollTo({ top: 0, behavior: REDUIT ? 'auto' : 'smooth' });
+    return;
+  }
+  if (R.vue === 'diapo') {
+    // le diaporama : plein écran, sans l'en-tête ni le pied du site
+    if (cle === vueCourante) { DIAPO.aller(R.diapo); return; }
+    vueCourante = cle;
+    arreter();
+    H.dataset.piste = R.piste;
+    H.dataset.vue = R.vue;
+    $('#app').innerHTML = '<div class="dp" id="dp" aria-label="Le diaporama de L’écrin"></div>';
+    document.title = 'Le diaporama · L’écrin · Direction artistique';
+    DIAPO.ouvrir($('#dp'), R.diapo);
     return;
   }
   vueCourante = cle;
@@ -1618,7 +1731,7 @@ PIST.ecrin = {
     const sections = D.regard.map(s => `<section class="s a-s a-s-${s.type}" id="${s.slug}" data-g="${s.groupe}" data-n="${s.n}">${A[s.type](s)}</section>`).join('');
     const rep = D.groupes.map(g => `<a href="${L(premiers[g.slug])}" data-suivi-g="${g.slug}">${g.nom}</a>`).join('');
     return `<div class="a-regard">${sections}</div>
-      <nav class="a-repere" aria-label="Le regard">${rep}<a class="a-rep-c" href="${L('charte')}">${fleche('La charte')}</a></nav>
+      <nav class="a-repere" aria-label="Le regard">${rep}<a class="a-rep-c" href="${L('diaporama')}">${fleche('Le diaporama')}</a><a class="a-rep-c a-rep-c2" href="${L('charte')}">${fleche('La charte')}</a></nav>
       <p class="a-num" id="suivi-n" aria-hidden="true"></p>`;
   },
   sommaire() {
@@ -1893,6 +2006,799 @@ PIST.defile = {
   },
   brancher() { pisteC(); },
 };
+
+// ——— Le diaporama : L'écrin, animé — les dix-sept écrans de Figma, et des textes que l'on peut changer ——————————
+// Chaque diapositive rejoue les calques relevés sur le site (positions, styles, pistes d'animation) sur une scène de
+// 1440 × 900 mise à l'échelle de la fenêtre. L'en-tête et le sommaire restent accrochés aux bords, les photos pleine
+// page vont jusqu'aux bords. Les textes changés se gardent dans la base de la page (pour tous ceux qui l'ouvrent),
+// à défaut dans le navigateur.
+const DIAPO = (() => {
+  const COURBE = 'cubic-bezier(.2,.7,.1,1)';
+  const POSE = 2.5; // le temps de regarder, après les animations, en lecture automatique
+  const FONDU = 500;
+  const ID = /^\d\d-[0-9a-f]{8}$/;
+  const PLAIN = (() => {
+    try { const d = document.createElement('div'); d.contentEditable = 'plaintext-only'; return d.contentEditable === 'plaintext-only'; } catch (e) { return false; }
+  })();
+  let DATA = null;
+  let N = 0;
+  let racine = null;
+  let ui = null;
+  let cur = null;
+  let jeton = 0;
+  let lecture = !REDUIT;
+  let edition = false;
+  let etape = -1;
+  let minuteur = 0;
+  let calmeT = 0;
+  let progres = null;
+  let ro = null;
+  const attente = new Map(); // un texte en cours de frappe → son minuteur d'enregistrement
+
+  const el = (tag, cls, parent) => {
+    const e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (parent) parent.append(e);
+    return e;
+  };
+  const px = v => v + 'px';
+  const pause = ms => new Promise(r => setTimeout(r, ms));
+  const deux = n => String(n).padStart(2, '0');
+
+  // ——— La base : les textes changés, partagés si la page en a une, sinon gardés dans ce navigateur ———
+  const BASE = (() => {
+    let mode = 'attente';
+    let db = null;
+    let lance = false;
+    const textes = new Map();
+    const enCours = new Map();
+    const chaines = new Map();
+    const ecoute = new Set();
+    const CLE = 'da-diaporama';
+    const signaler = (quoi, detail) => ecoute.forEach(f => { try { f(quoi, detail); } catch (e) { /* rien */ } });
+    function valide(x) {
+      if (!x || typeof x !== 'object' || typeof x.id !== 'string' || !ID.test(x.id) || !Array.isArray(x.seg) || x.seg.length > 400) return null;
+      const seg = [];
+      for (const s of x.seg) {
+        if (!s || typeof s.t !== 'string' || !Number.isInteger(s.r) || s.r < 0 || s.r > 60) return null;
+        seg.push({ t: s.t.slice(0, 4000), r: s.r });
+      }
+      return { id: x.id, seg };
+    }
+    function local() {
+      mode = 'local';
+      try {
+        const o = JSON.parse(localStorage.getItem(CLE) || '{}');
+        for (const x of Object.values(o)) { const v = valide(x); if (v) textes.set(v.id, v); }
+      } catch (e) { /* rien */ }
+      signaler('mode');
+      signaler('textes');
+    }
+    function garderLocal() {
+      try { localStorage.setItem(CLE, JSON.stringify(Object.fromEntries(textes))); return true; } catch (e) { return false; }
+    }
+    async function demarrer() {
+      if (lance) return;
+      lance = true;
+      const c = window.claude;
+      if (!c || typeof c.use !== 'function') { local(); return; }
+      let ns = null;
+      try { ns = await Promise.race([c.use('db'), pause(10000).then(() => null)]); } catch (e) { ns = null; }
+      if (!ns) { local(); return; }
+      db = ns;
+      let premier = true;
+      const garde = setTimeout(() => { if (premier) { premier = false; mode = 'base'; signaler('mode'); } }, 10000);
+      try {
+        db.collection('diaporama').onSnapshot(snap => {
+          const cache = !!(snap && snap.metadata && snap.metadata.fromCache);
+          textes.clear();
+          for (const doc of (snap && snap.docs) || []) {
+            let x = null;
+            try { x = doc.data(); } catch (e) { x = null; }
+            const v = valide(x);
+            if (v) textes.set(v.id, v);
+          }
+          if (premier && !cache) { premier = false; clearTimeout(garde); mode = 'base'; signaler('mode'); }
+          signaler('textes');
+        }, () => {
+          clearTimeout(garde);
+          if (premier) { premier = false; textes.clear(); local(); } else signaler('erreur');
+        });
+      } catch (e) {
+        clearTimeout(garde);
+        local();
+      }
+    }
+    const lire = id => (enCours.has(id) ? enCours.get(id) : textes.get(id) || null);
+    function poser(id, x) {
+      if (mode === 'local') {
+        if (x) textes.set(id, x); else textes.delete(id);
+        signaler(garderLocal() ? 'ok' : 'erreur', 'navigateur');
+        return Promise.resolve();
+      }
+      if (mode !== 'base' || !db) return Promise.reject(new Error('base pas prête'));
+      enCours.set(id, x);
+      signaler('ecrit');
+      const avant = chaines.get(id) || Promise.resolve();
+      const p = avant.catch(() => {}).then(() => (x ? db.doc('diaporama/' + id).set(x) : db.doc('diaporama/' + id).delete()));
+      chaines.set(id, p);
+      return p.then(() => {
+        if (x) textes.set(id, x); else textes.delete(id);
+        if (chaines.get(id) === p) enCours.delete(id);
+        signaler('ok');
+      }, e => {
+        if (chaines.get(id) === p) enCours.delete(id);
+        signaler('erreur', 'base');
+        throw e;
+      });
+    }
+    const ecrire = (id, x) => poser(id, x);
+    const effacer = id => (lire(id) ? poser(id, null) : Promise.resolve());
+    const ids = n => [...new Set([...textes.keys(), ...enCours.keys()])].filter(id => id.startsWith(n + '-') && lire(id));
+    return { demarrer, lire, ecrire, effacer, ids, ecouter: f => ecoute.add(f), get mode() { return mode; } };
+  })();
+
+  // ——— Les pistes d'animation : celles de Figma, jouées par le navigateur ———
+  const VAL = {
+    o: v => ({ opacity: v }),
+    y: v => ({ translate: `0px ${v}px` }),
+    x: v => ({ transform: `translateX(${v}px)` }),
+    s: v => ({ scale: String(v) }),
+    sx: v => ({ transform: `scaleX(${v})` }),
+    sy: v => ({ transform: `scaleY(${v})` }),
+    c: v => ({ color: v }),
+  };
+  function cles(p, d) {
+    const k = p.k;
+    const f = VAL[p.p];
+    const fr = [];
+    if (k[0][0] > 0) fr.push({ offset: 0, easing: 'linear', ...f(k[0][1]) });
+    k.forEach(([t, v], i) => fr.push({ offset: Math.min(1, Math.max(0, t / d)), easing: i < k.length - 1 ? COURBE : 'linear', ...f(v) }));
+    if (k[k.length - 1][0] < d) fr.push({ offset: 1, ...f(k[k.length - 1][1]) });
+    return fr;
+  }
+  function creer(cible, p, d) {
+    if (p.p === 'sx') cible.style.transformOrigin = 'left center';
+    if (p.p === 'sy') cible.style.transformOrigin = 'center top';
+    const a = cible.animate(cles(p, d), { duration: d * 1000, fill: 'both' });
+    a.pause();
+    return a;
+  }
+
+  // ——— Les calques ———
+  const ALIGNE = { l: 'flex-start', c: 'center', r: 'flex-end' };
+  const TA = { l: 'left', c: 'center', r: 'right' };
+  function police(e, r) {
+    const g = r.f[0] === 'G';
+    e.style.fontFamily = g ? 'var(--g)' : 'var(--i)';
+    e.style.fontWeight = g ? 400 : (+r.f[1] || 4) * 100;
+    e.style.fontStyle = r.f.endsWith('i') ? 'italic' : 'normal';
+    e.style.fontSize = px(r.z);
+    e.style.letterSpacing = r.l ? px(r.l) : 'normal';
+  }
+  function origine(n) {
+    const seg = [];
+    let pos = 0;
+    n.runs.forEach((r, i) => {
+      if (r.a > pos) { if (seg.length) seg[seg.length - 1].t += n.ch.slice(pos, r.a); else seg.push({ t: n.ch.slice(pos, r.a), r: i }); }
+      seg.push({ t: n.ch.slice(r.a, r.b), r: i });
+      pos = r.b;
+    });
+    if (pos < n.ch.length) { if (seg.length) seg[seg.length - 1].t += n.ch.slice(pos); else seg.push({ t: n.ch, r: 0 }); }
+    return seg;
+  }
+  // Un texte, morceau par morceau : chaque morceau garde le style du passage d'origine (italique, gris…)
+  function remplir(tx, n, seg) {
+    tx.textContent = '';
+    for (const s of seg) {
+      const k = n.runs[s.r] ? s.r : 0;
+      const r = n.runs[k];
+      const sp = el('span', r.u ? 'dp-u' : '', tx);
+      sp.dataset.dr = String(k); // (pas data-r : le site s'en sert pour ses apparitions)
+      police(sp, r);
+      if (!n.c) sp.style.color = r.c;
+      sp.textContent = s.t;
+    }
+  }
+  function faitTexte(n, parent, specs, lien) {
+    const b = el('div', 'dp-t' + (n.bw ? ' dp-flux' : '') + (n.bal ? ' dp-bal' : ''), parent);
+    b.style.top = px(n.y);
+    if (n.bw) {
+      b.style.left = px(n.bx);
+      b.style.width = px(n.bw);
+      b.style.textAlign = TA[n.al];
+    } else {
+      b.style.left = px(n.ax);
+      b.style.justifyContent = ALIGNE[n.al];
+    }
+    let hote = b;
+    if (n.m) {
+      // une ligne de titre qui monte de son masque
+      hote = el('span', 'dp-mq', b);
+      hote.style.fontSize = px(n.runs[0].z);
+    }
+    const tx = el(lien ? 'a' : 'div', 'dp-tx', hote); // un lien : le texte lui-même, pour qu'on puisse le viser
+    tx.style.lineHeight = px(n.lh);
+    tx.style.textAlign = TA[n.al];
+    if (n.ind) tx.style.textIndent = px(n.ind);
+    police(tx, n.runs[0]);
+    tx.style.color = n.c ? n.c[0][1] : n.runs[0].c;
+    if (n.fx) tx.style.textShadow = n.fx;
+    remplir(tx, n, origine(n));
+    for (const p of n.a || []) specs.push([n.m && p.p === 'y' ? tx : b, p]);
+    if (n.c) specs.push([tx, { p: 'c', k: n.c }]);
+    return { b, tx };
+  }
+  function faitImage(n, scene, fond, specs, imgs) {
+    const c = el('div', 'dp-i' + (n.b ? ' dp-col' : ''), n.b ? fond : scene);
+    if (n.b) {
+      c.style.left = n.b[0] + '%';
+      c.style.width = n.b[1] + '%';
+    } else {
+      const [x, y, w, h] = n.c;
+      Object.assign(c.style, { left: px(x), top: px(y), width: px(w), height: px(h) });
+    }
+    if (n.r) c.style.borderRadius = px(n.r);
+    if (n.op) c.style.opacity = n.op;
+    const ph = el('div', 'dp-ph', c);
+    if (n.bo) {
+      const [x, y, w, h] = n.bo;
+      Object.assign(ph.style, { left: px(x), top: px(y), width: px(w), height: px(h), right: 'auto', bottom: 'auto' });
+    }
+    const im = el('img', '', ph);
+    im.alt = '';
+    im.decoding = 'async';
+    im.draggable = false;
+    im.style.objectFit = n.fit;
+    im.style.objectPosition = n.pos;
+    im.src = n.src;
+    imgs.push(im);
+    for (const p of n.a || []) specs.push([c, p]);
+    for (const p of n.ap || []) specs.push([ph, p]);
+    if (n.v) {
+      const v = el('div', 'dp-voile', c);
+      v.style.background = n.v;
+      for (const p of n.av || []) specs.push([v, p]);
+    }
+  }
+  // le logo, celui du site : il suit l'interrupteur (Centre Soljenitsyne ou ymca-press)
+  function faitLogo(parent, n, variantes, cx, lien) {
+    const lg = el(lien ? 'a' : 'div', 'dp-logo', parent);
+    Object.assign(lg.style, { left: px(cx), top: px(n.y), height: px(n.lh), fontSize: px(n.z) });
+    lg.innerHTML = marque(variantes);
+    return lg;
+  }
+  const fonds = f => f.slice().reverse().map(x => (x.startsWith('linear') ? x : `linear-gradient(${x},${x})`)).join(',');
+  function faitRect(n, parent, specs) {
+    const r = el('div', 'dp-r' + (n.b ? ' dp-plein' : ''), parent);
+    if (!n.b) Object.assign(r.style, { left: px(n.x), top: px(n.y), width: px(n.w), height: px(n.h) });
+    if (n.f.length) r.style.background = fonds(n.f);
+    if (n.st) r.style.boxShadow = `inset 0 0 0 ${n.st[0]}px ${n.st[1]}`;
+    if (n.r) r.style.borderRadius = px(n.r);
+    for (const p of n.a || []) specs.push([r, p]);
+  }
+
+  function construire(j) {
+    const d = DATA.diapos[j];
+    const s = el('section', 'dp-d' + (d.sombre ? ' dp-sombre' : ''));
+    s.style.background = d.fond;
+    s.setAttribute('aria-roledescription', 'diapositive');
+    s.setAttribute('aria-label', `${d.nom}, ${j + 1} sur ${N}`);
+    const fond = el('div', 'dp-fond', s);
+    const scene = el('div', 'dp-scene dp-calque', s);
+    const specs = [];
+    const imgs = [];
+    const textes = [];
+    for (const n of d.contenu) {
+      if (n.t === 'x') {
+        const t = faitTexte(n, scene, specs, false);
+        if (n.e) {
+          Object.assign(t, { n, id: d.n + '-' + n.k, diapo: d.n });
+          t.tx.dataset.k = n.k;
+          t.tx._dp = t;
+          textes.push(t);
+        }
+      } else if (n.t === 'logo') {
+        const lg = faitLogo(scene, n, ['V5a'], n.cx);
+        for (const p of n.a || []) specs.push([lg, p]);
+      } else if (n.t === 'i') faitImage(n, scene, fond, specs, imgs);
+      else if (n.t === 'v') {
+        const v = el('div', 'dp-v', scene);
+        Object.assign(v.style, { left: px(n.x), top: px(n.y), width: px(n.w), height: px(n.h) });
+        for (const p of n.a || []) specs.push([v, p]);
+      } else faitRect(n, n.b ? fond : scene, specs);
+    }
+    // L'en-tête : son fond sur toute la largeur, puis le regard à gauche, le logo au centre, la charte à droite
+    const barre = d.haut.find(n => n.t === 'barre');
+    if (barre) {
+      const b = el('div', 'dp-bh', s);
+      b.style.setProperty('--bh', barre.h);
+      if (barre.f.length) b.style.background = fonds(barre.f);
+    }
+    const hg = el('div', 'dp-hg dp-calque', s);
+    const hc = el('div', 'dp-hc dp-calque', s);
+    const hd = el('div', 'dp-hd dp-calque', s);
+    for (const n of d.haut) {
+      if (n.t === 'barre') continue;
+      if (n.t === 'logo') {
+        const a = faitLogo(hc, n, ['V5a', 'V1'], 720, true);
+        a.href = '#ecrin-diaporama';
+        a.setAttribute('aria-label', 'Le diaporama, depuis le début');
+        a.addEventListener('click', e => { e.preventDefault(); aller(0); });
+        continue;
+      }
+      const { tx } = faitTexte(n, n.an === 'g' ? hg : n.an === 'd' ? hd : hc, specs, !!n.lien);
+      if (n.lien) tx.href = n.lien;
+    }
+    // Le sommaire, accroché à droite : chaque partie mène à sa première diapositive
+    const som = el('div', 'dp-som dp-calque', s);
+    for (const n of d.som) {
+      if (n.t === 'r') { faitRect(n, som, specs); continue; }
+      const lien = n.va !== undefined || !!n.lien;
+      const { tx } = faitTexte(n, som, specs, lien);
+      if (n.va !== undefined) {
+        tx.href = '#ecrin-diaporama' + (n.va ? '-' + (n.va + 1) : '');
+        tx.classList.add('dp-va');
+        tx.addEventListener('click', e => { e.preventDefault(); aller(n.va); });
+      } else if (n.lien) tx.href = n.lien;
+    }
+    return { i: j, d, el: s, specs, imgs, textes, anims: [], t0: 0 };
+  }
+
+  // ——— Les textes changés ———
+  function appliquer(sl) {
+    if (!sl) return;
+    for (const t of sl.textes) {
+      if (document.activeElement === t.tx || attente.has(t.tx)) continue;
+      const o = BASE.lire(t.id);
+      remplir(t.tx, t.n, o ? o.seg : origine(t.n));
+    }
+  }
+  // ce que contient un texte après la frappe, morceau par morceau
+  function lireTx(tx) {
+    const seg = [];
+    const pousse = (t, r) => {
+      if (!t) return;
+      const d = seg[seg.length - 1];
+      if (d && d.r === r) d.t += t; else seg.push({ t, r });
+    };
+    const marche = (nd, r) => {
+      for (const c of nd.childNodes) {
+        if (c.nodeType === 3) pousse(c.data.replace(/\u200b/g, ''), r);
+        else if (c.nodeType === 1) {
+          if (c.tagName === 'BR') { pousse('\n', r); continue; }
+          const rr = c.dataset && c.dataset.dr !== undefined ? (parseInt(c.dataset.dr, 10) || 0) : r;
+          if (/^(DIV|P)$/.test(c.tagName) && seg.length) pousse('\n', rr);
+          marche(c, rr);
+        }
+      }
+    };
+    marche(tx, 0);
+    const der = seg[seg.length - 1];
+    if (der && der.t.endsWith('\n')) { der.t = der.t.slice(0, -1); if (!der.t) seg.pop(); }
+    return seg;
+  }
+  const sig = (seg, n) => {
+    const out = [];
+    for (const s of seg) {
+      const r = n.runs[s.r] || n.runs[0];
+      const k = [r.f, r.z, r.c, r.l || 0, r.u || 0].join('|');
+      const d = out[out.length - 1];
+      if (d && d[1] === k) d[0] += s.t; else if (s.t) out.push([s.t, k]);
+    }
+    return JSON.stringify(out);
+  };
+  function sauver(tx) {
+    clearTimeout(attente.get(tx));
+    attente.delete(tx);
+    const t = tx._dp;
+    if (!t) return;
+    const seg = lireTx(tx);
+    const avant = BASE.lire(t.id);
+    const ici = sig(seg, t.n);
+    if (ici === sig(origine(t.n), t.n)) {
+      if (avant) BASE.effacer(t.id).catch(() => {});
+    } else if (!avant || ici !== sig(avant.seg, t.n)) {
+      BASE.ecrire(t.id, { id: t.id, diapo: t.diapo, cle: t.n.k, seg, orig: t.n.ch, quand: Date.now() }).catch(() => {});
+    }
+    majUi();
+  }
+  function finirTexte() {
+    const a = document.activeElement;
+    if (a && a._dp && racine && racine.contains(a)) a.blur();
+    [...attente.keys()].forEach(sauver);
+  }
+  const visible = t => parseFloat(getComputedStyle(t.b).opacity) > 0.5;
+  function rendreModifiable(on) {
+    if (!cur) return;
+    const pret = on && BASE.mode !== 'attente';
+    for (const t of cur.textes) {
+      const vu = !on || visible(t);
+      t.b.classList.toggle('dp-cache', on && !vu);
+      if (pret && vu) {
+        t.tx.contentEditable = PLAIN ? 'plaintext-only' : 'true';
+        t.tx.spellcheck = false;
+        t.tx.setAttribute('role', 'textbox');
+        t.tx.setAttribute('aria-label', 'Texte de la diapositive');
+      } else {
+        t.tx.removeAttribute('contenteditable');
+        t.tx.removeAttribute('role');
+        t.tx.removeAttribute('aria-label');
+      }
+    }
+  }
+  const tx = e => (e.target && e.target.closest ? e.target.closest('.dp-tx[data-k]') : null);
+  function brancherEdition() {
+    racine.addEventListener('input', e => {
+      const t = tx(e);
+      if (!t) return;
+      clearTimeout(attente.get(t));
+      attente.set(t, setTimeout(() => sauver(t), 700));
+    });
+    racine.addEventListener('focusout', e => {
+      const t = tx(e);
+      if (!t || !t._dp) return;
+      sauver(t);
+      remplir(t, t._dp.n, lireTx(t)); // la forme propre, sans les balises du navigateur
+    });
+    racine.addEventListener('keydown', e => {
+      const t = tx(e);
+      if (!t || !t.isContentEditable) return;
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        if (e.shiftKey) document.execCommand('insertLineBreak'); else t.blur();
+      } else if (e.key === 'Escape') {
+        e.preventDefault();
+        t.blur();
+      }
+    });
+    racine.addEventListener('beforeinput', e => {
+      if (!tx(e)) return;
+      if (/^format/.test(e.inputType) || e.inputType === 'insertParagraph' || e.inputType === 'insertFromDrop') e.preventDefault();
+    });
+    racine.addEventListener('paste', e => {
+      if (!tx(e)) return;
+      e.preventDefault();
+      const t = ((e.clipboardData || window.clipboardData).getData('text/plain') || '').replace(/\s*[\r\n]+\s*/g, ' ');
+      document.execCommand('insertText', false, t);
+    });
+    racine.addEventListener('drop', e => { if (tx(e)) e.preventDefault(); });
+  }
+
+  // ——— Le temps : jouer, figer, enchaîner ———
+  function demarrerAnims(sl) {
+    const t0 = document.timeline.currentTime;
+    sl.anims.forEach(a => { a.play(); if (t0 != null) a.startTime = t0; });
+    sl.t0 = performance.now();
+    if (REDUIT) sl.anims.forEach(a => { a.pause(); a.currentTime = sl.d.d * 1000; });
+    return t0;
+  }
+  function figer() {
+    if (!cur) return;
+    const t = etape >= 0 && cur.d.etapes ? cur.d.etapes[etape][1] : cur.d.d;
+    cur.anims.forEach(a => { a.pause(); a.currentTime = Math.min(t, cur.d.d) * 1000; });
+  }
+  function programmer() {
+    clearTimeout(minuteur);
+    if (progres) { progres.cancel(); progres = null; }
+    const barre = racine && racine.querySelector('.dp-progres');
+    if (!barre) return;
+    if (!lecture || edition || !cur || cur.i >= N - 1) { barre.classList.remove('on'); return; }
+    const total = (cur.d.d + POSE) * 1000;
+    const ecoule = Math.max(0, Math.min(total - 1200, performance.now() - (cur.t0 || performance.now())));
+    barre.classList.add('on');
+    progres = barre.animate([{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: total, easing: 'linear', fill: 'both' });
+    progres.currentTime = ecoule;
+    const ici = cur;
+    minuteur = setTimeout(() => { if (cur === ici && lecture && !edition) aller(cur.i + 1); }, total - ecoule);
+  }
+  function precharger(j) {
+    if (!DATA || j < 0 || j >= N) return;
+    const d = DATA.diapos[j];
+    for (const n of d.contenu) if (n.t === 'i') { const im = new Image(); im.decoding = 'async'; im.src = n.src; }
+  }
+
+  async function aller(j, o = {}) {
+    if (!DATA || !racine) return;
+    j = Math.max(0, Math.min(N - 1, j | 0));
+    if (cur && cur.i === j && !o.force) return;
+    const mon = ++jeton;
+    finirTexte();
+    clearTimeout(minuteur);
+    const ancien = cur;
+    racine.querySelectorAll('.dp-d').forEach(x => { if (!ancien || x !== ancien.el) x.remove(); });
+    const neuf = construire(j);
+    racine.insertBefore(neuf.el, ui);
+    neuf.anims = neuf.specs.map(([c, p]) => creer(c, p, neuf.d.d));
+    cur = neuf;
+    etape = neuf.d.etapes ? neuf.d.etapes.length - 1 : -1;
+    appliquer(neuf);
+    racine.classList.toggle('dp-sur-sombre', !!neuf.d.sombre);
+    racine.querySelector('.dp-annonce').textContent = `${neuf.d.nom}, ${j + 1} sur ${N}`;
+    majUi();
+    try { history.replaceState(history.state, '', '#' + E.piste + '-diaporama' + (j ? '-' + (j + 1) : '')); } catch (e) { /* rien */ }
+    precharger(j + 1);
+    if (edition || REDUIT) {
+      if (ancien) ancien.el.remove();
+      if (edition) { figer(); rendreModifiable(true); } else demarrerAnims(neuf);
+      programmer();
+      return;
+    }
+    let fondu = null;
+    if (ancien) { fondu = neuf.el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: FONDU, easing: COURBE, fill: 'both' }); fondu.pause(); }
+    await Promise.race([Promise.all(neuf.imgs.map(im => (im.decode ? im.decode().catch(() => {}) : null))), pause(o.premier ? 1500 : 700)]);
+    if (mon !== jeton || cur !== neuf) return;
+    const t0 = demarrerAnims(neuf);
+    if (fondu) {
+      fondu.play();
+      if (t0 != null) fondu.startTime = t0;
+      fondu.finished.then(() => { if (ancien.el.isConnected) ancien.el.remove(); }, () => {});
+    }
+    programmer();
+  }
+
+  // ——— Les commandes ———
+  const q = s => ui.querySelector(s);
+  function majUi() {
+    if (!ui || !cur) return;
+    q('.dp-n').textContent = deux(cur.i + 1) + ' / ' + deux(N);
+    q('.dp-prec').disabled = cur.i === 0;
+    q('.dp-suiv').disabled = cur.i === N - 1;
+    const l = q('.dp-lecture');
+    l.hidden = edition;
+    l.textContent = lecture ? 'Pause' : 'Lecture';
+    l.setAttribute('aria-pressed', String(!lecture));
+    q('.dp-modif').textContent = edition ? 'Terminer' : 'Modifier les textes';
+    const p = q('.dp-plein');
+    p.hidden = edition || !document.fullscreenEnabled;
+    p.textContent = document.fullscreenElement ? 'Quitter le plein écran' : 'Plein écran';
+    const r = q('.dp-retablir');
+    r.hidden = !edition || !BASE.ids(cur.d.n).length;
+    if (!r.classList.contains('dp-confirme')) r.textContent = 'Rétablir les textes d’origine';
+    q('.dp-etat').hidden = !edition;
+    const et = q('.dp-etapes');
+    et.hidden = !edition || !cur.d.etapes;
+    et.textContent = '';
+    if (!et.hidden) {
+      el('span', 'dp-et-l', et).textContent = 'Mot\u00a0:';
+      cur.d.etapes.forEach(([nom], k) => {
+        const b = el('button', k === etape ? 'on' : '', et);
+        b.type = 'button';
+        b.textContent = nom;
+        b.setAttribute('aria-pressed', String(k === etape));
+        b.addEventListener('click', () => { finirTexte(); etape = k; figer(); rendreModifiable(true); majUi(); });
+      });
+    }
+  }
+  const MESSAGES = {
+    attente: 'Connexion à la base…',
+    base: 'Cliquez sur un texte pour le changer : il est enregistré pour tous ceux qui ouvrent cette page.',
+    local: 'Cliquez sur un texte pour le changer : il est gardé dans ce navigateur.',
+    ecrit: 'Enregistrement…',
+    ok: 'Enregistré.',
+  };
+  function etat(quoi, detail) {
+    if (!ui) return;
+    const s = q('.dp-etat');
+    if (quoi === 'erreur') s.textContent = detail === 'navigateur' ? 'Pas enregistré : le navigateur refuse de garder les changements.' : 'Pas enregistré : cette page ne vous laisse peut-être pas changer ses textes.';
+    else if (quoi === 'mode') s.textContent = MESSAGES[BASE.mode];
+    else if (MESSAGES[quoi]) s.textContent = MESSAGES[quoi];
+  }
+  function basculerLecture() {
+    lecture = !lecture;
+    if (lecture && cur && cur.i === N - 1) { aller(0); majUi(); return; }
+    programmer();
+    majUi();
+  }
+  function basculerEdition(on) {
+    if (!cur || on === edition) return;
+    if (!on) finirTexte();
+    edition = on;
+    racine.classList.toggle('dp-edition', on);
+    if (on) {
+      reveiller();
+      etape = cur.d.etapes ? cur.d.etapes.length - 1 : -1;
+      figer();
+      rendreModifiable(true);
+      etat('mode');
+    } else {
+      rendreModifiable(false);
+      demarrerAnims(cur);
+    }
+    majUi();
+    programmer();
+  }
+  function retablir(b) {
+    if (!b.classList.contains('dp-confirme')) {
+      b.classList.add('dp-confirme');
+      b.textContent = 'Confirmer : revenir au texte d’origine';
+      clearTimeout(b._t);
+      b._t = setTimeout(() => { b.classList.remove('dp-confirme'); majUi(); }, 4000);
+      return;
+    }
+    clearTimeout(b._t);
+    b.classList.remove('dp-confirme');
+    finirTexte();
+    const ici = cur;
+    const fait = () => { if (cur === ici) { appliquer(cur); majUi(); } };
+    Promise.all(BASE.ids(cur.d.n).map(id => BASE.effacer(id))).then(fait, fait);
+    fait();
+  }
+  function pleinEcran() {
+    if (!document.fullscreenEnabled || !racine) return;
+    if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+    else racine.requestFullscreen().catch(() => {});
+  }
+  function fermer() {
+    const slug = cur ? cur.d.slug : '';
+    location.hash = '#ecrin' + (slug && slug !== 'ouverture' ? '-' + slug : '');
+  }
+  function reveiller() {
+    if (!racine) return;
+    racine.classList.remove('dp-calme');
+    clearTimeout(calmeT);
+    if (!edition) calmeT = setTimeout(() => { if (racine && !edition) racine.classList.add('dp-calme'); }, 2600);
+  }
+
+  function construireUi() {
+    ui = el('div', 'dp-ui', racine);
+    ui.innerHTML = `<p class="dp-ug"><span class="dp-n"></span><span class="dp-etat" hidden></span>
+      <span class="dp-tourner">Tournez le téléphone : le diaporama se regarde à l’horizontale.</span></p>
+      <p class="dp-ud"><span class="dp-etapes" hidden></span>
+      <button type="button" class="dp-retablir" hidden></button>
+      <span class="dp-fl"><button type="button" class="dp-prec" aria-label="Diapositive précédente">←</button><button type="button" class="dp-suiv" aria-label="Diapositive suivante">→</button></span>
+      <button type="button" class="dp-lecture"></button>
+      <button type="button" class="dp-modif"></button>
+      <button type="button" class="dp-plein" hidden></button>
+      <a class="dp-fermer" href="#ecrin">Fermer</a></p>`;
+    el('div', 'dp-progres', racine);
+    const an = el('p', 'dp-annonce', racine);
+    an.setAttribute('aria-live', 'polite');
+    q('.dp-prec').addEventListener('click', () => aller(cur.i - 1));
+    q('.dp-suiv').addEventListener('click', () => aller(cur.i + 1));
+    q('.dp-lecture').addEventListener('click', basculerLecture);
+    q('.dp-modif').addEventListener('click', () => basculerEdition(!edition));
+    q('.dp-plein').addEventListener('click', pleinEcran);
+    q('.dp-retablir').addEventListener('click', e => retablir(e.currentTarget));
+    q('.dp-fermer').addEventListener('click', e => { e.preventDefault(); fermer(); });
+  }
+
+  function caler() {
+    if (!racine) return;
+    const W = racine.clientWidth || innerWidth;
+    const Hh = racine.clientHeight || innerHeight;
+    let s = Math.min(W / DATA.w, Hh / DATA.h);
+    const c = Math.max(W / DATA.w, Hh / DATA.h);
+    if (c / s <= 1.07) s = c; // à peu près le bon format : on remplit, quitte à rogner un peu
+    const st = racine.style;
+    st.setProperty('--s', s);
+    st.setProperty('--cx', px((W - DATA.w * s) / 2));
+    st.setProperty('--cy', px((Hh - DATA.h * s) / 2));
+    st.setProperty('--hd', px(W - DATA.w * s));
+  }
+
+  async function ouvrir(hote, i) {
+    racine = hote;
+    racine.tabIndex = -1;
+    racine.innerHTML = '<p class="dp-charge">Le diaporama</p>';
+    BASE.demarrer();
+    if (!DATA) {
+      try {
+        const r = await fetch('diaporama.json?v=' + DP_V);
+        if (!r.ok) throw new Error(String(r.status));
+        DATA = await r.json();
+        N = DATA.diapos.length;
+      } catch (e) {
+        if (racine === hote) racine.innerHTML = '<p class="dp-charge">Le diaporama n’a pas pu se charger. <a href="#ecrin">Revenir au regard</a></p>';
+        return;
+      }
+    }
+    if (racine !== hote || !hote.isConnected) return;
+    if (document.fonts && document.fonts.load) {
+      const f = ['400 40px "EB Garamond"', 'italic 400 40px "EB Garamond"', '400 13px Inter', '500 13px Inter'];
+      await Promise.race([Promise.all(f.map(x => document.fonts.load(x).catch(() => {}))), pause(1500)]);
+    }
+    if (racine !== hote || !hote.isConnected) return;
+    racine.textContent = '';
+    construireUi();
+    brancherEdition();
+    caler();
+    ro = new ResizeObserver(caler);
+    ro.observe(racine);
+
+    const touche = e => {
+      if (!racine || e.ctrlKey || e.metaKey || e.altKey) return;
+      const t = e.target;
+      if (t && t.isContentEditable) return;
+      reveiller();
+      const k = e.key;
+      if (t && t.closest && t.closest('button, a') && (k === 'Enter' || k === ' ')) return;
+      const nav = ['ArrowRight', 'ArrowDown', 'PageDown', ' ', 'ArrowLeft', 'ArrowUp', 'PageUp', 'Home', 'End'].includes(k);
+      if (nav && t && t.closest && t.closest('.dp-ui')) racine.focus({ preventScroll: true }); // on quitte le bouton qu'on avait cliqué
+      if (['ArrowRight', 'ArrowDown', 'PageDown', ' '].includes(k)) { e.preventDefault(); aller(cur.i + 1); }
+      else if (['ArrowLeft', 'ArrowUp', 'PageUp'].includes(k)) { e.preventDefault(); aller(cur.i - 1); }
+      else if (k === 'Home') { e.preventDefault(); aller(0); }
+      else if (k === 'End') { e.preventDefault(); aller(N - 1); }
+      else if (k === 'f' || k === 'F') pleinEcran();
+      else if (k === 'Escape') { if (edition) basculerEdition(false); else if (!document.fullscreenElement) fermer(); }
+    };
+    let roue = 0;
+    let roueBloque = false;
+    let roueT = 0;
+    const molette = e => {
+      if (edition) return;
+      e.preventDefault();
+      reveiller();
+      clearTimeout(roueT);
+      roueT = setTimeout(() => { roueBloque = false; roue = 0; }, 260);
+      if (roueBloque) return;
+      roue += Math.abs(e.deltaY) >= Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
+      if (Math.abs(roue) > 40) { aller(cur.i + (roue > 0 ? 1 : -1)); roueBloque = true; roue = 0; }
+    };
+    let depart = null;
+    let glisse = false;
+    let etaitCalme = false;
+    racine.addEventListener('pointerdown', e => {
+      glisse = false;
+      etaitCalme = racine.classList.contains('dp-calme');
+      depart = e.pointerType === 'mouse' ? null : [e.clientX, e.clientY];
+      reveiller();
+    });
+    racine.addEventListener('pointerup', e => {
+      if (!depart) return;
+      const dx = e.clientX - depart[0];
+      const dy = e.clientY - depart[1];
+      depart = null;
+      if (edition || Math.abs(dx) < 45 || Math.abs(dx) < Math.abs(dy)) return;
+      glisse = true;
+      aller(cur.i + (dx < 0 ? 1 : -1));
+    });
+    racine.addEventListener('click', e => {
+      if (glisse) { glisse = false; return; }
+      if (!cur || e.target.closest('a, button, .dp-ui, [contenteditable]')) return;
+      if (edition) return;
+      // un doigt posé là où dormaient les commandes les réveille, sans tourner la page
+      if (etaitCalme && ui && e.clientY >= ui.getBoundingClientRect().top) return;
+      aller(cur.i + 1);
+    });
+    const bouge = () => reveiller();
+    const plein = () => { majUi(); setTimeout(caler, 50); };
+    addEventListener('keydown', touche);
+    racine.addEventListener('wheel', molette, { passive: false });
+    racine.addEventListener('pointermove', bouge);
+    document.addEventListener('fullscreenchange', plein);
+    NETTOIE.push(() => {
+      finirTexte();
+      clearTimeout(minuteur);
+      clearTimeout(calmeT);
+      removeEventListener('keydown', touche);
+      document.removeEventListener('fullscreenchange', plein);
+      if (ro) ro.disconnect();
+      if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+      ro = null;
+      cur = null;
+      ui = null;
+      racine = null;
+      edition = false;
+    });
+    racine.focus({ preventScroll: true });
+    reveiller();
+    aller(i, { force: true, premier: true });
+  }
+
+  // la base prévient quand un texte change (ici ou sur un autre appareil)
+  BASE.ecouter((quoi, detail) => {
+    if (!racine || !cur || !ui) return;
+    if (quoi === 'textes' || quoi === 'mode' || quoi === 'erreur') {
+      appliquer(cur);
+      if (edition) rendreModifiable(true);
+      majUi();
+    }
+    if (quoi !== 'textes') etat(quoi, detail);
+  });
+
+  return { ouvrir, aller: j => aller(j) };
+})();
 
 addEventListener('hashchange', rendre);
 rendre();
